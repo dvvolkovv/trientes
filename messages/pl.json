@@ -286,7 +286,7 @@
       "claim_pending": "Ktoś już zgłosił to miejsce i jesteśmy w trakcie weryfikacji.",
       "too_many_pending": "Masz zbyt wiele miejsc oczekujących na weryfikację.",
       "type_invalid": "Nieobsługiwany typ miejsca.",
-      "name_required": "Miejsce nie ma nazwy — dodaj ją w swoim panelu.",
+      "name_required": "Miejsce nie ma nazwy — dodaj ją w swoim panelu",
       "coords_invalid": "Miejsce nie ma użytecznych współrzędnych.",
       "website_invalid": "Adres strony nie jest prawidłowy.",
       "logo_invalid": "Adres logo nie jest prawidłowy."
@@ -1154,7 +1154,7 @@
         "locale": "Język panelu",
         "body": "Treść wiadomości",
         "sent": "Wysłano",
-        "hint": "Osoba czyta Twoje odpowiedzi w rozmowie powyżej; zamknięcie zgłoszenia wysyła jej też jedno powiadomienie w języku panelu.",
+        "hint": "Ta osoba czyta Twoje odpowiedzi w rozmowie powyżej; zamknięcie zgłoszenia wyśle jej też jedno powiadomienie w języku panelu.",
         "singleSignOff": "Zgłoszenie do supportu wymaga jednego podpisu: jego zamknięcie nic nie publikuje."
       },
       "dispute": {
@@ -2147,7 +2147,7 @@
           "not_pending": "To zaproszenie zostało już rozpatrzone."
         }
       },
-      "inviteSentPending": "Zaproszenie wysłane — pojawia się w ich panelu i czeka na odpowiedź."
+      "inviteSentPending": "Zaproszenie wysłane — pojawi się w ich panelu i będzie czekać na odpowiedź."
     },
     "kyb": {
       "title": "Weryfikacja firmy (KYB)",
@@ -2619,8 +2619,8 @@
     "tile": {},
     "modules": {
       "title": "Działalności i moduły firmy",
-      "subtitle": "Wybierz, czym zajmuje się firma. Panel pokaże wtedy tylko potrzebne Ci sekcje — studio jogi nie zobaczy magazynów, a sklep nie zobaczy grafiku zajęć.",
-      "unset": "Działalności firmy nie są jeszcze wybrane, więc pokazane są wszystkie moduły. Wybierz działalności, a panel zostawi tylko to, czego potrzebujesz.",
+      "subtitle": "Wybierz, czym zajmuje się firma. Panel pokaże tylko potrzebne sekcje — studio jogi nie zobaczy magazynów, sklep nie zobaczy grafiku zajęć.",
+      "unset": "Działalności firmy nie są jeszcze wybrane, więc pokazywane są wszystkie moduły. Wybierz działalności, a panel zostawi tylko to, czego potrzebujesz.",
       "activitiesTitle": "Czym zajmuje się firma",
       "activitiesHint": "Może być kilka naraz: kawiarnia ze sklepem dostaje i menu, i magazyn.",
       "modulesTitle": "Moduły",
@@ -2664,7 +2664,7 @@
       "offCount": "Wyłączone sekcje: {count}. Otwórz, aby włączyć kasę, raporty lub płatności.",
       "mode": {
         "heading": "Tryb pracy",
-        "hint": "Tylko reklama oznacza brak kasy, raportów i przyjmowania płatności — panel trzyma tylko wizytówkę i mapę. Możesz zmienić to w każdej chwili.",
+        "hint": "Tylko reklama oznacza brak kasy, raportów i przyjmowania płatności — panel zachowa witrynę i mapę. Możesz przełączyć tryb w każdej chwili.",
         "ads": "Tylko reklama",
         "adsHint": "Karta, miejsca na mapie, towary i usługi z cenami, promocje.",
         "sales": "Reklama i sprzedaż",
@@ -2693,7 +2693,7 @@
       },
       "todoHint": {
         "profile": "Nazwa prawna, kraj i miasto — moderator czyta je, podejmując decyzję o notowaniu.",
-        "activities": "Wybierz, czym zajmuje się firma: panel zachowa tylko potrzebne Ci sekcje.",
+        "activities": "Wybierz, czym zajmuje się firma: panel zostawi tylko potrzebne sekcje.",
         "place": "Uzupełnij opis i logo, dodaj miejsce, do którego przychodzą kupujący.",
         "items": "Utwórz pierwszy paszport z jego ceną — to właśnie pokazuje witryna.",
         "marketing": "Promocja, baner na karcie lub stawka cashbacku.",
@@ -2702,7 +2702,7 @@
       },
       "doneHint": {
         "profile": "Dane są na miejscu.",
-        "activities": "Działalności są wybrane, panel jest do nich dostrojony.",
+        "activities": "Działalności są wybrane, panel jest do nich dopasowany.",
         "place": "Karta jest uzupełniona, a miejsce jest na mapie.",
         "items": "Jest co sprzedawać i jest to dostępne.",
         "marketing": "Marketing został uruchomiony.",
@@ -3028,7 +3028,7 @@
       "passwordNone": "Logujesz się przez Google, GitHub lub Telegram. Hasło daje Ci drugi sposób logowania.",
       "mfa": {
         "title": "Uwierzytelnianie dwuskładnikowe",
-        "note": "Kod z aplikacji uwierzytelniającej oprócz hasła. Gdy jest włączone, kod jest wymagany za każdym razem, gdy otwierasz swój panel.",
+        "note": "Kod z aplikacji uwierzytelniającej oprócz Twojego hasła. Gdy to włączysz, kod będzie wymagany za każdym razem, gdy otworzysz swój panel",
         "staffNote": "Konta pracowników muszą mieć włączony drugi składnik: kod jest wymagany przy każdym logowaniu do panelu admina.",
         "on": "Włączone od {date}.",
         "off": "Jeszcze nie ustawione.",
@@ -4707,7 +4707,7 @@
       }
     },
     "companyInvite": {
-      "text": "{company} zaprasza Cię do swojego zespołu na Trientes. Wejdź do panelu, żeby zaakceptować lub odrzucić zaproszenie",
+      "text": "{company} zaprasza Cię do swojego zespołu na Trientes. Wejdź do swojego panelu, aby zaakceptować lub odrzucić.",
       "subject": "Zaproszenie do zespołu od {company}"
     },
     "serviceOrder": {
@@ -4715,11 +4715,11 @@
       "body": "Coś zmieniło się w Twoim zleceniu: {what}"
     },
     "dossierRequest": {
-      "text": "{company} prosi o dostęp do Twojego dossier na Trientes. Wejdź do panelu, żeby udostępnić wszystkie dokumenty, wybrane albo odmówić",
+      "text": "{company} prosi o dostęp do Twojego dossier na Trientes. Wejdź do swojego panelu, aby udostępnić wszystkie dokumenty, wybrane albo odmówić.",
       "subject": "Prośba o dostęp do dossier od {company}"
     },
     "dossierGranted": {
-      "text": "Specjalista udostępnił Ci swoje dossier na Trientes. Wejdź do panelu firmy, żeby je przeczytać",
+      "text": "Specjalista otworzył Ci swoje dossier na Trientes. Wejdź do panelu firmy, żeby je przeczytać.",
       "subject": "Przyznano dostęp do dossier"
     },
     "dossierDenied": {
@@ -4813,7 +4813,7 @@
         "subject": "Przypomnienie: {name} o {when}",
         "body": "{company} · „{name}”\n{when}\n{place}",
         "link": "Link do streamu: {url}",
-        "linkSoon": "Link do streamu pojawi się w Twoim panelu {min} min przed startem."
+        "linkSoon": "Link do streama pojawi się w Twoim panelu na {min} min przed startem."
       },
       "cancelledBatch": {
         "subject": "Zajęcia odwołane: {name}",
@@ -4821,7 +4821,7 @@
       },
       "waitlistOffer": {
         "subject": "Zwolniło się miejsce: {name}",
-        "body": "Zwolniło się miejsce na „{name}” ({company}), {when}.\n\nJest zarezerwowane dla Ciebie do {until}. Zajmij je w swoim panelu, inaczej przejdzie do następnej osoby w kolejce."
+        "body": "Zwolniło się miejsce na „{name}” ({company}), {when}.\n\nJest zarezerwowane dla Ciebie do {until}. Weź je w swoim panelu, inaczej przejdzie do następnej osoby w kolejce."
       },
       "waitlistCancelled": {
         "subject": "Zajęcia odwołane: {name}",
@@ -4829,7 +4829,7 @@
       },
       "contactsAsked": {
         "subject": "{company} prosi o Twoje kontakty",
-        "body": "Studio {company} chciałoby zobaczyć Twój telefon i e‑mail, żeby móc kontaktować się z Tobą w sprawie zajęć. Ty decydujesz: udostępnij je w swoim panelu, w „Moje zajęcia”, albo prowadź rozmowy tylko w Trientes."
+        "body": "Studio {company} chce zobaczyć Twój telefon i e-mail, żeby móc się z Tobą kontaktować w sprawie zajęć. To Ty decydujesz: udostępnij je w swoim panelu, w „Moje zajęcia”, albo zostaw tylko wiadomości w Trientes."
       },
       "remindManual": {
         "subject": "Przypomnienie: {name}",
@@ -4849,7 +4849,7 @@
     "passes": {
       "issued": {
         "subject": "Twój karnet w {company}",
-        "body": "Karnet od {company}: {name} ({terms}).\n\nKod aktywacyjny: {code}\n\nAktywuj go w swoim panelu Trientes — okres ważności zacznie się od tego momentu. Kod działa do {until}."
+        "body": "Karnet od {company}: {name} ({terms}).\n\nKod aktywacyjny: {code}\n\nAktywuj go w swoim panelu Trientes — od tego momentu liczy się okres ważności. Kod działa do {until}."
       },
       "visit": {
         "subject": "Na Twoim karnecie został naliczony wejściowy",
@@ -4888,7 +4888,7 @@
     "recall": {
       "recall_seller_withdraw": {
         "subject": "Wycofanie partii: wstrzymaj sprzedaż {name}",
-        "body": "Producent wycofał {name}. Partie: {batches}. Powód: {reason}. Instrukcja dla kupujących: {instruction}\n\nTwoja cena schodzi z półki. Jeśli żadna z wycofanych partii nie jest na Twojej półce, otwórz ten produkt w swoim panelu i potwierdź sprawdzenie — Twoja cena wróci."
+        "body": "Producent wycofał {name}. Partie: {batches}. Powód: {reason}. Instrukcja dla kupujących: {instruction}\n\nTwoja cena jest zdjęta z półki. Jeśli żadna z wycofanych partii nie jest na Twojej półce, otwórz ten produkt w swoim panelu i potwierdź sprawdzenie — Twoja cena wróci."
       },
       "recall_seller_block": {
         "subject": "Wycofanie partii: sprzedaż {name} zablokowana",
@@ -4928,7 +4928,7 @@
     "productMember": {
       "invited": {
         "subject": "Zaproszono Cię do paszportu „{product}”",
-        "text": "{steward} zaprasza Cię do współtworzenia paszportu „{product}”. Zaproponowane bloki: {blocks}. Wejdź do swojego panelu, aby przyjąć i wybrać, która z Twoich firm dołącza."
+        "text": "{steward} zaprasza Cię do uzupełnienia paszportu „{product}”. Zaproponowane bloki: {blocks}. Wejdź do swojego panelu, aby zaakceptować i wybrać, która z Twoich firm dołącza."
       },
       "joined": {
         "subject": "Nowy uczestnik w „{product}”",
@@ -5000,7 +5000,7 @@
     "priceRequest": {
       "opened": {
         "subject": "Kupujący pyta o cenę: {product}",
-        "body": "Kupujący zapytał o cenę {product}. Odpowiedz w swoim panelu."
+        "body": "Kupujący poprosił o cenę na {product}. Odpowiedz w swoim panelu."
       },
       "round_seller": {
         "subject": "Sprzedawca odpowiedział w sprawie ceny: {product}",
@@ -5032,7 +5032,7 @@
     "companyOffer": {
       "offer": {
         "subject": "{company} ma dla Ciebie ofertę",
-        "body": "{company} napisała do Ciebie w Trientes. Wejdź do swojego panelu, aby zaakceptować, odrzucić lub odpowiedzieć"
+        "body": "{company} napisała do Ciebie na Trientes. Wejdź do swojego panelu, aby zaakceptować, odrzucić lub odpisać."
       },
       "reply": {
         "subject": "{company} odpowiedziała",
@@ -5049,17 +5049,17 @@
     },
     "referral": {
       "subject": "Twoje polecenie doprowadziło do zakupu",
-      "text": "Twój link przyniósł zakup: {product} u {company}.\n\nObiecane Tobie: {amount}. Będzie gotowe około {date}, gdy minie okres zwrotu u sprzedawcy.\n\nNic nie jest jeszcze wypłacone: platforma nie ma portfela. Wszystkie Twoje polecenia są w Twoim panelu"
+      "text": "Twój link przyniósł zakup: {product} w {company}.\n\nObiecane Tobie: {amount}. Kwota będzie gotowa około {date}, kiedy minie sprzedawcy okres na zwroty.\n\nNic nie jest jeszcze wypłacane: platforma nie ma portfela. Wszystkie Twoje polecenia są w Twoim panelu."
     },
     "support": {
       "resolved": {
         "subject": "Twoje zgłoszenie do wsparcia zostało rozwiązane",
-        "body": "Zamknęliśmy Twoje zgłoszenie do wsparcia jako rozwiązane. Cała rozmowa zostaje w Twoim panelu",
+        "body": "Zamknęliśmy Twoje zgłoszenie do supportu jako rozwiązane. Cała rozmowa zostaje w Twoim panelu.",
         "bodyWithReason": "Zamknęliśmy Twoje zgłoszenie do wsparcia jako rozwiązane. {reason}"
       },
       "closed": {
         "subject": "Twoje zgłoszenie do wsparcia zostało zamknięte",
-        "body": "Zamknęliśmy Twoje zgłoszenie do wsparcia. Cała rozmowa zostaje w Twoim panelu",
+        "body": "Zamknęliśmy Twoje zgłoszenie do supportu. Cała rozmowa zostaje w Twoim panelu.",
         "bodyWithReason": "Zamknęliśmy Twoje zgłoszenie do wsparcia. {reason}"
       }
     },
@@ -5197,7 +5197,7 @@
     "employment": {
       "sent": {
         "subject": "Umowa o pracę z {company}",
-        "text": "📄 {company} wysłała Ci umowę na stanowisko {position}. Przeczytaj ją i podpisz w swoim panelu."
+        "text": "📄 {company} wysłała Ci umowę na stanowisko {position}. Przeczytaj i podpisz w swoim panelu."
       },
       "signed": {
         "subject": "Umowa podpisana: {position}",
@@ -5229,11 +5229,11 @@
       },
       "ended": {
         "subject": "Minął ostatni dzień pracy: {position}",
-        "text": "Twoja umowa na stanowisko {position} zakończyła się i dostęp do panelu został zamknięty. Twój profil, ocena i historia pracy pozostają z Tobą."
+        "text": "Twoja umowa na stanowisko {position} zakończyła się i dostęp do panelu jest zamknięty. Twój profil, ocena i historia pracy zostają przy Tobie."
       },
       "endedCompany": {
         "subject": "Umowa zakończona: {position}",
-        "text": "Minął ostatni dzień pracy; dostęp do panelu dla stanowiska {position} został zamknięty."
+        "text": "Minął ostatni dzień pracy; dostęp do panelu dla stanowiska {position} jest zamknięty."
       }
     },
     "returns": {
@@ -5491,7 +5491,7 @@
     "scanCreate": "Utwórz",
     "whereToBuy": {
       "heading": "Gdzie kupić",
-      "empty": "Nikt tego jeszcze nie sprzedaje. Jeśli sprzedajesz, opublikuj swoją cenę z panelu firmy.",
+      "empty": "Nikt jeszcze tego nie sprzedaje. Jeśli sprzedajesz, opublikuj swoją cenę z panelu firmy.",
       "inStock": "Dostępne",
       "outOfStock": "Chwilowo niedostępne",
       "cashback": "cashback {percent}%",
@@ -6249,7 +6249,7 @@
     "ask": {
       "note": "Twoje pytanie trafi do skrzynki sprzedawcy; odpowiedź pojawi się w Twoich „Wiadomościach do sklepów”.",
       "button": "Zapytaj sprzedawcę",
-      "member": "To Twój własny sklep — odpowiedz z panelu firmy"
+      "member": "To jest Twój własny sklep — odpowiedz z panelu firmy"
     },
     "referralBadge": "Polecane przez {who}"
   },
@@ -6957,7 +6957,7 @@
       "invitePending": "Zaproszono: {blocks}. Oczekiwanie na odpowiedź do {date}",
       "dropInvite": "Wycofaj zaproszenie",
       "inviteHeading": "Zaproś uczestnika",
-      "inviteHint": "Wpisz nazwę użytkownika osoby, którą zapraszasz. Ona wybiera, która z jej firm dołącza do paszportu: uczestnikiem jest firma, a jej własny panel decyduje, którzy pracownicy pracują nad paszportem. Jeśli ta osoba nie ma własnej firmy, zamiast tego zaproś ją do swojego zespołu i nadaj jej rolę, która otwiera tylko sekcję Produkty",
+      "inviteHint": "Wpisz nazwę użytkownika osoby, którą zapraszasz. Ona wybiera, która z jej firm dołącza do paszportu: uczestnikiem jest firma, a jej własny panel decyduje, kto z jej zespołu pracuje nad paszportem. Jeśli ta osoba nie ma własnej firmy, zaproś ją zamiast tego do swojego zespołu i nadaj jej rolę, która otwiera tylko sekcję Produkty",
       "identifierPlaceholder": "nazwa użytkownika lub email",
       "daysLabel": "Okres dostępu w dniach (zostaw puste bez ograniczenia)",
       "daysPlaceholder": "na przykład 90",
@@ -8195,7 +8195,7 @@
     "journalLink": "Otwórz dziennik aktywności →",
     "roles": {
       "title": "Role",
-      "subtitle": "Rola to zestaw uprawnień dla sekcji panelu. Zacznij od szablonu, potem zaznacz, czego potrzebujesz.",
+      "subtitle": "Rola to zestaw uprawnień do sekcji panelu. Zacznij od szablonu, potem zaznacz, czego potrzebujesz.",
       "empty": "Nie ma jeszcze ról — Twój zespół używa podstawowych ról właściciel/edytor/podgląd.",
       "newTitle": "Nowa rola",
       "editTitle": "Edytuj rolę",
@@ -8770,7 +8770,7 @@
     "supplierName": "Nazwa",
     "portalCompany": "Firma na Trientes",
     "portalNone": "Nie ma na Trientes",
-    "portalHint": "Dostawca, który sam jest firmą na Trientes, dostaje portal: Twoje zamówienie otwiera się w jego własnym panelu i tam potwierdzają datę. Dla każdego innego zamówienie pozostaje Twoim dokumentem.",
+    "portalHint": "Dostawca, który sam jest firmą na Trientes, dostaje portal: Twoje zamówienie otwiera się w jego własnym panelu i tam potwierdza on termin. Dla wszystkich pozostałych zamówienie pozostaje Twoim własnym dokumentem.",
     "contactName": "Osoba kontaktowa",
     "email": "E-mail",
     "phone": "Telefon",
@@ -8985,7 +8985,7 @@
     "threadEmpty": "Nie ma jeszcze żadnych wiadomości.",
     "threadPlaceholder": "Napisz do drugiej strony tego zamówienia",
     "threadSend": "Wyślij",
-    "threadNoPortal": "Ten dostawca nie ma panelu na platformie, więc nikt tu nie przeczyta wiadomości — zadzwoń do niego albo napisz maila.",
+    "threadNoPortal": "Ten dostawca nie ma panelu na platformie, więc nikt tu nie przeczyta wiadomości — zadzwoń lub napisz maila.",
     "threadClosed": "Zamówienie jest zamknięte: rozmowa tylko do odczytu.",
     "proposeNotePlaceholder": "dlaczego, jeśli to pomoże",
     "changesHeadingSelf": "Twoja propozycja dla linii",
@@ -9085,7 +9085,7 @@
       "unanswered_limit": "Poczekaj, aż sklep odpowie, zanim napiszesz ponownie.",
       "blocked": "Sklep zamknął tę rozmowę.",
       "company_inactive": "Ten sklep chwilowo nie przyjmuje wiadomości.",
-      "own_company": "To jest Twój własny sklep — odpowiedz z jego panelu.",
+      "own_company": "To Twój własny sklep — odpowiedz z jego panelu.",
       "reason_too_short": "Napisz powód w kilku słowach albo zostaw puste.",
       "forbidden": "Nie możesz tego zrobić.",
       "not_found": "Ta rozmowa już nie istnieje.",
@@ -9448,7 +9448,7 @@
     "kicker": "Zaproszenie projektu",
     "proved": "Potwierdziliśmy, że mail przyszedł z domeny {domain}.",
     "what": {
-      "COIN_CARD": "Przyjmij je, a karta monety stanie się Twoja: opis, logo, linki, tokenomika i reszta będą edytowalne w Twoim panelu.",
+      "COIN_CARD": "Zaakceptuj, a karta monety stanie się Twoja: opis, logo, linki, tokenomia i reszta będą edytowalne w Twoim panelu.",
       "FINTECH": "Przyjmij je, a profil fintechu będzie Twój do utrzymywania na bieżąco.",
       "PRODUCT": "Przyjmij je, a paszport produktu trafi do Twojej firmy: decydujesz o edycjach proponowanych przez sprzedawców i ustawiasz fakty o marce — gwarancję, dokumenty, certyfikację."
     },
@@ -9518,7 +9518,7 @@
     "newSale": "Nowa sprzedaż",
     "showAgain": "Pokaż QR ponownie",
     "reissueHint": "To jest nowy link; poprzedni już nie działa.",
-    "alreadyClaimed": "Kupujący zapisał już ten paragon w swoim panelu.",
+    "alreadyClaimed": "Kupujący ma już zapisany ten paragon w swoim panelu.",
     "cancel": "Anuluj paragon",
     "cancelReason": "Dlaczego jest anulowany?",
     "cancelConfirm": "Anuluj i zwróć towar na półkę",
@@ -9570,7 +9570,7 @@
     "passName": "Wystawiono dla (imię kupującego na karnecie przed aktywacją)",
     "passHint": "Karnet jest wystawiany przy sprzedaży, a kod aktywacyjny od razu wysyłany emailem. Bez emaila — podaj kupującemu kod poniżej",
     "passCodes": "Kody aktywacyjne",
-    "passCodesHint": "Pokazane tylko raz: przechowywany jest tylko hash. Kupujący aktywuje karnet w swoim panelu",
+    "passCodesHint": "Pokazywane raz: zapisujemy tylko hash. Kupujący aktywuje karnet w swoim panelu.",
     "negotiablePrice": "Do negocjacji",
     "lot": "Partia",
     "lotPick": "Wybierz partię",
@@ -9726,7 +9726,7 @@
       "scopeHint": {
         "sales:read": "Paragony i podsumowanie za okres.",
         "events:read": "Sprzedaż, stany magazynowe i wiadomości od kupujących w formie kanału zdarzeń.",
-        "catalogue:read": "Twoje paszporty produktów i oferty, w formacie JSON lub takim samym CSV jak w panelu.",
+        "catalogue:read": "Twoje paszporty i oferty, JSON lub ten sam CSV co w panelu.",
         "offers:write": "Ustaw cenę, jednostkę, cashback i stawkę podatku, wstrzymaj lub usuń swoją ofertę, poproś producenta o zgodę na sprzedaż.",
         "stock:write": "Odczytuj stany wszystkich swoich magazynów i rejestruj przyjęcia, wydania i korekty. Klucz nie ma uprawnień punktu sprzedaży: działa na poziomie całej firmy."
       },
@@ -9800,7 +9800,7 @@
     "noPurchase": "brak zakupów",
     "notReachable": "wysyłki wyłączone",
     "truncated": "Lista jest ucięta — pokazujemy tylko pierwsze osoby",
-    "anonymous": "Paragony bez przypisanego kupującego: {count}. Te sprzedaże są dla nas anonimowe: kupujący nie zapisał paragonu do panelu.",
+    "anonymous": "Paragony bez przypisanego kupującego: {count}. Te sprzedaże są dla nas anonimowe: kupujący nie zapisał paragonu w panelu.",
     "privacy": "Widzisz tylko nazwę do logowania. E‑mail i telefon nie są pokazane: osoba Ci ich nie podała.",
     "card": {
       "purchases": "Zakupy",
@@ -9990,18 +9990,18 @@
     "fee": "Usługa płatności zatrzymuje {percent}% każdej płatności.",
     "payButton": "Zapłać",
     "step1Title": "Krok 1. Skonfiguruj swój sklep",
-    "step1Body": "Samodzielnie rejestrujesz sklep w panelu płatności Trientes: nazwa sklepu, moneta i adres, na który chcesz otrzymywać płatności, oraz portfel, którym się logujesz. Nie bierzemy udziału w tym kroku i nigdy nie widzimy Twoich kluczy.",
+    "step1Body": "Sam rejestrujesz sklep w panelu płatności Trientes: nazwa sklepu, moneta i adres, na który chcesz przyjmować płatności, oraz portfel, którym się logujesz. Nie bierzemy udziału w tym kroku i nigdy nie widzimy Twoich kluczy.",
     "connect": "Połącz płatności",
     "step2Title": "Krok 2. Udowodnij, że ten link jest Twój",
-    "step2Body": "W panelu płatności otwórz „Linki” → Twój link → „Nazwa” i dodaj ten kod do nazwy linku. Panel podpisuje tę edycję Twoim portfelem sklepu, więc tylko Ty możesz to zrobić. Po zapisaniu możesz z powrotem usunąć kod z nazwy.",
-    "codeWarning": "Ten kod wpisujesz samodzielnie, w swoim panelu. Nikomu go nie podawaj — zespół Trientes nigdy o niego nie prosi.",
+    "step2Body": "W panelu płatności otwórz «Linki» → Twój link → «Nazwa» i dodaj ten kod do nazwy linku. Panel podpisuje tę edycję portfelem Twojego sklepu, więc tylko Ty możesz to zrobić. Po zapisaniu możesz z powrotem usunąć kod z nazwy.",
+    "codeWarning": "Wpisujesz ten kod samodzielnie, we własnym panelu. Nigdy nikomu go nie podawaj — zespół Trientes nigdy o niego nie prosi.",
     "getCode": "Pobierz kod",
     "codeExpires": "Ważny do {when}",
     "step3Title": "Krok 3. Wklej link do płatności",
-    "step3Body": "W panelu płatności otwórz „Linki” → „Nowy link” i skopiuj adres, który otrzymasz. Wklej go tutaj. Zapisywany jest tylko id linku — przycisk Zapłać jest na jego podstawie budowany.",
+    "step3Body": "W panelu płatności otwórz «Linki» → «Nowy link» i skopiuj podany tam adres. Wklej go tutaj. Zapisujemy tylko id linku — przycisk Zapłać jest na jego podstawie budowany.",
     "check": "Sprawdź link",
     "confirmLine": "Sklep: {merchant} ({merchantId}), link: {title}, kwota: {amount}",
-    "confirmWarning": "Nazwę sklepu ustawia właściciel linku; Trientes jej nie weryfikuje. Sprawdź id sklepu z tym w swoim panelu.",
+    "confirmWarning": "Nazwę sklepu ustala właściciel linku; Trientes jej nie weryfikuje. Sprawdź id sklepu z tym w Twoim panelu.",
     "confirmDelayed": "Ten link należy do innego sklepu, więc zacznie działać {when}. Twój obecny link będzie działał do tego czasu, a my wyślemy Ci wiadomość.",
     "confirmYes": "Tak, to mój sklep",
     "amountFree": "kupujący wybiera kwotę",
@@ -10011,8 +10011,8 @@
     "removeConfirm": "Przycisk Zapłać zniknie z Twojej karty. Zawsze możesz podłączyć go ponownie.",
     "removeYes": "Tak, usuń",
     "removed": "Link do płatności został usunięty.",
-    "disabledNote": "Usługa płatności zgłasza, że ten link jest wyłączony w Twoim panelu. Kupujący zobaczą to na stronie płatności.",
-    "hiddenMissing": "Usługa płatności nie zna już tego linku, więc przycisk Zapłać jest ukryty. Utwórz nowy link w swoim panelu i wklej go tutaj.",
+    "disabledNote": "Serwis płatności zgłasza, że ten link jest wyłączony w Twoim panelu. Kupujący zobaczą to na stronie płatności.",
+    "hiddenMissing": "Serwis płatności nie zna już tego linku, więc przycisk Zapłać jest ukryty. Utwórz nowy link w swoim panelu i wklej go tutaj.",
     "hiddenMismatch": "Ten link zgłasza teraz inne id sklepu niż to przypięte tutaj, więc przycisk Zapłać jest ukryty. Skontaktuj się z nami, zanim znów go użyjesz.",
     "pendingTitle": "Zmiana oczekuje",
     "pendingBody": "Link sklepu {merchant} ({merchantId}) zacznie działać {when}.",
@@ -10051,12 +10051,12 @@
       "bad_link": "To nie jest link do płatności Trientes. Powinien wyglądać jak https://trientes.org/exchange/#/l/pl_… lub być samym id pl_….",
       "too_many_checks": "Zbyt wiele sprawdzeń w ostatniej godzinie. Spróbuj ponownie później.",
       "link_missing": "Serwis płatności nie zna tego linku.",
-      "link_off": "Ten link jest wyłączony w Twoim panelu płatności. Włącz go tam najpierw.",
+      "link_off": "Ten link jest wyłączony w Twoim panelu płatności. Najpierw włącz go tam.",
       "link_later": "Serwis płatności nie odpowiedział. Spróbuj ponownie później.",
       "stale_login": "Zalogowałeś się zbyt dawno temu.",
-      "code_required": "Kodu nie ma jeszcze w nazwie linku. Dodaj go w swoim panelu płatności („Linki” → Twój link → „Nazwa”) i sprawdź ponownie.",
+      "code_required": "W nazwie linku nie ma jeszcze kodu. Dodaj go w swoim panelu płatności („Linki” → Twój link → „Nazwa”) i sprawdź ponownie.",
       "contact_frozen": "Zmieniłeś email lub Telegram swojego konta w ciągu ostatnich 24 godzin, więc linki do płatności są do tego czasu zablokowane.",
-      "no_channel": "Aby zmienić istniejący link, musimy móc się z Tobą skontaktować, a teraz nie możemy: połącz Telegram ze swoim kontem albo włącz powiadomienia email dla zweryfikowanego adresu (Panel → Alerty → kanały powiadomień).",
+      "no_channel": "Aby zmienić istniejący link, musimy móc się z Tobą skontaktować, a teraz nie możemy: połącz Telegram z kontem albo włącz powiadomienia e‑mail dla swojego zweryfikowanego adresu (Panel → Alerty → kanały powiadomień).",
       "same_link": "Ten link jest już na Twojej karcie.",
       "no_pending": "Nie ma oczekującej zmiany.",
       "no_link": "Na tej karcie nie ma linku do płatności."
@@ -10092,11 +10092,11 @@
       },
       "missing": {
         "subject": "Twój link do płatności Trientes już nie działa",
-        "body": "Serwis płatności nie zna już linku sklepu {merchant}, więc przycisk „Zapłać” jest ukryty na Twojej karcie. Utwórz nowy link w swoim panelu płatności i wklej go tutaj: {link}"
+        "body": "Serwis płatności nie zna już linku sklepu {merchant}, dlatego przycisk Pay jest ukryty na Twojej karcie. Utwórz nowy link w swoim panelu płatności i wklej go tutaj: {link}"
       },
       "disabled": {
         "subject": "Twój link płatniczy Trientes jest wyłączony",
-        "body": "Serwis płatności zgłasza, że link sklepu {merchant} jest wyłączony w Twoim panelu. Włącz go tam ponownie albo usuń tutaj: {link}"
+        "body": "Serwis płatności zgłasza link sklepu {merchant} jako wyłączony w Twoim panelu. Włącz go tam ponownie albo usuń go tutaj: {link}"
       },
       "mismatch": {
         "subject": "Twój link płatniczy Trientes wskazuje inny sklep",
@@ -10129,7 +10129,7 @@
     "cardBlockHidden": "Link płatniczy {merchant} nie działa, więc przycisk „Zapłać” jest ukryty na Twojej karcie.",
     "cardBlockManage": "Ustawienia płatności",
     "cardBlockHaveLink": "Masz już sklep? Wklej swój link płatniczy",
-    "noChannelHint": "Nie możemy się teraz z Tobą skontaktować: połącz Telegram albo włącz powiadomienia email dla swojego zweryfikowanego adresu (Panel → Alerty → kanały powiadomień). Do tego czasu istniejący link płatniczy nie może być zmieniony — właśnie przed cichą zmianą chroni Cię to opóźnienie."
+    "noChannelHint": "Nie możemy się teraz z Tobą skontaktować: połącz Telegram albo włącz powiadomienia e‑mail dla swojego zweryfikowanego adresu (Panel → Alerty → kanały powiadomień). Do tego czasu istniejący link płatności nie może zostać zmieniony — przed cichą zmianą właśnie chroni Cię to opóźnienie."
   },
   "reauth": {
     "kicker": "Bezpieczeństwo",
@@ -11098,9 +11098,9 @@
         "no_link": "Sprzedawca nie podał jeszcze linku do transmisji.",
         "cancelled": "Zajęcia zostały odwołane, więc linku nie ma."
       },
-      "publicHint": "Zajęcia online: link do transmisji pojawi się w Twoim panelu {min} min przed rozpoczęciem.",
+      "publicHint": "Zajęcia online: link do streamu pojawi się w Twoim panelu {min} min przed startem.",
       "publicNoLink": "Zajęcia online: sprzedawca nie podał jeszcze linku do transmisji.",
-      "ticketHint": "Link do transmisji znajdziesz w swoim panelu, w „Moje zajęcia”, {min} min przed rozpoczęciem — nie na tym bilecie."
+      "ticketHint": "Link do streamu jest w Twoim panelu, w „Moje zajęcia”, {min} min przed startem — nie na tym bilecie."
     },
     "cancelBy": "Darmowe anulowanie do {at} ({hours} h przed rozpoczęciem)",
     "cancel": {
@@ -11246,7 +11246,7 @@
   "cabinetClasses": {
     "title": "Grafik zajęć",
     "subtitle": "Dla zajęć grafik to ich dostępność: terminy, miejsca i przypisany instruktor.",
-    "notListed": "Dopóki karta sklepu nie zostanie zatwierdzona, grafik jest tylko w panelu: kupujący jeszcze nie widzą tych zajęć.",
+    "notListed": "Dopóki karta sklepu nie zostanie zatwierdzona, grafik pozostaje w panelu: kupujący jeszcze nie widzą tych zajęć.",
     "onlyMine": "Widzisz zajęcia, które masz przypisane do prowadzenia.",
     "empty": "Brak zaplanowanych zajęć.",
     "online": "Online",
@@ -11384,7 +11384,7 @@
       "clear": "Usuń notatkę",
       "cancel": "Anuluj",
       "placeholder": "Co nauczyciel powinien wiedzieć — kontuzja, poziom, preferencje",
-      "privacy": "Uczeń nie widzi tej notatki w swoim panelu, ale może o nią poprosić przy pobraniu danych osobowych",
+      "privacy": "Uczeń nie widzi tej notatki w swoim panelu, ale może o nią poprosić w ramach pobrania danych osobowych.",
       "by": "Prywatna notatka · ostatnia edycja: {who}",
       "byUnknown": "Prywatna notatka",
       "err": {
@@ -11997,7 +11997,7 @@
       "placeholder": "Cześć! Czy to ogłoszenie jest nadal aktualne?",
       "send": "Wyślij",
       "cancel": "Anuluj",
-      "hint": "Rozmowa otworzy się w Twoim panelu; sprzedawca odpowie tam",
+      "hint": "Rozmowa otwiera się w Twoim panelu; sprzedawca odpowiada tam.",
       "err": {
         "unauth": "Zaloguj się ponownie",
         "not_found": "To notowanie nie jest już dostępne",
@@ -12235,7 +12235,7 @@
   "cabinetCourses": {
     "studio": {
       "heading": "Zajęcia kursu",
-      "intro": "Zajęcia są częścią paszportu: kupujący widzi je na stronie kursu i ogląda w panelu.",
+      "intro": "Lekcje są częścią paszportu: kupujący widzi je na stronie kursu i ogląda w panelu.",
       "protection": "Szczerze o sile ochrony: link do odtwarzania jest podpisany i działa około sześciu godzin. Nie ma ochrony przed kopiowaniem — link, który wyjdzie z rąk kupującego, działa do czasu wygaśnięcia.",
       "notConfigured": "Odtwarzanie wideo nie jest skonfigurowane na tym serwerze: poproś administratora o COURSE_LINK_SECRET.",
       "terms": "Warunki dostępu wynikają z Twojej oferty: dni {days} (0 — bez limitu czasu), urządzenia {limit} (0 — bez limitu).",
@@ -12439,7 +12439,7 @@
   "developers": {
     "kicker": "Otwarty API",
     "title": "Portal dla deweloperów",
-    "subtitle": "Światowy paszport produktu jest czytelny maszynowo. Dane publiczne nie wymagają klucza; dane własne firmy odczytasz kluczem wydanym w jej panelu",
+    "subtitle": "Światowy paszport produktu jest odczytywalny maszynowo. Dane publiczne nie wymagają klucza; dane własne firmy są odczytywane kluczem wydanym w jej panelu.",
     "public": {
       "title": "Publiczny odczyt — bez klucza",
       "body": "Wyszukuj i czytaj paszporty: nazwa, marka, zdjęcia, atrybuty, tabela rozmiarów, pochodzenie (kraj produkcji, surowce, łańcuch dostaw), dokumenty, gwarancja, ograniczenia, blok eksportowy, cykl życia, warianty, średnia ocena, potwierdzenia ekspertów oraz aktualne oferty z cenami i miejscami. Do paszportu można się odwołać naszym slugiem, naszym id lub jego kodem kreskowym",
@@ -12460,11 +12460,11 @@
       },
       "limits": "{hour} zgłoszeń na godzinę na klucz. Klucz bez uprawnienia dostaje 403 scope_missing — nie pustą listę: pusta odpowiedź brzmiałaby jak «nie masz danych»",
       "journal": "Eksport oferty produktowej jest zapisywany w dzienniku firmy: wyniesienie danych z platformy to osobna akcja. Częste odczyty nie są tam zapisywane — zasypałyby pracę ludzi; każdy klucz niesie czas ostatniego użycia",
-      "csv": "Z format=csv odpowiedź jest bajt w bajt tym samym plikiem, który eksportuje panel, więc «eksport, popraw kolumnę, import» domyka się także przez API"
+      "csv": "Z format=csv odpowiedź bajt w bajt powtarza plik, który eksportuje panel, więc «eksport, popraw kolumnę, import» domyka się także przez API."
     },
     "write": {
       "title": "Zapisy — z kluczem",
-      "body": "Dwa prawa do zapisu: offers:write do cen i stock:write do stanów. Każdy zapis przechodzi przez dokładnie tę samą funkcję, której używa panel, więc obowiązują te same zabezpieczenia: zgoda producenta na sprzedaż, filtr krajów, wymóg licencji, aktywne wycofanie partii oraz zasada, że tylko właściciel kursu może sprzedawać kurs",
+      "body": "Dwa prawa zapisu: offers:write do cen i stock:write do stanów magazynowych. Każdy zapis przechodzi przez dokładnie tę samą funkcję, z której korzysta panel, więc obowiązują te same zabezpieczenia: zgoda producenta na sprzedaż, filtr kraju, wymóg licencji, aktywne wycofanie partii produktu i zasada, że tylko właściciel kursu może go sprzedawać.",
       "partial": "Zapis jest częściowy: czego nie nazwiesz, to się nie zmienia. Oferta niesie jeszcze kilkadziesiąt pól — zajęcia, karnet, kurs, gwarancja i zasady krajowe — a podmiana całego wiersza po cichu skasowałaby to, o czym Twój system nic nie wie. Nieznane pole jest odrzucane po nazwie zamiast być ignorowane",
       "idempotency": "Powtórzenie PUT z natury jest nieszkodliwe; powtórzenie przyjęcia towaru — nie. Przekaż external_id — swój własny klucz ruchu — a powtórka zwróci dokładnie ten sam ruch z duplicate: true zamiast włożyć towar na półkę drugi raz",
       "kinds": "Akceptowane ruchy: RECEIPT, ISSUE i ADJUST (korekta wymaga notatki). Przesunięcie z przewoźnikiem nie jest akceptowane i mówi o tym: wymaga trzech kroków z osobą odpowiedzialną za każdy, a drzwi, które potrafią tylko pierwszy, zostawiłyby towar na zawsze u przewoźnika",
@@ -12875,7 +12875,7 @@
     "education": "Wykształcenie",
     "certificates": "Certyfikaty",
     "empty": "Ta osoba nie udostępniła jeszcze nic na swoim profilu",
-    "emptySelf": "Twój profil jest zamknięty: wszystko startuje jako prywatne, a Ty decydujesz, co udostępnić. Otwórz pola w swoim panelu"
+    "emptySelf": "Twój profil jest zamknięty: wszystko startuje jako prywatne i to Ty decydujesz, co otworzyć. Otwieraj pola w swoim panelu."
   },
   "companyOffers": {
     "personTitle": "Oferty od firm",
@@ -13054,7 +13054,7 @@
     },
     "settings": {
       "title": "Powiadomienia",
-      "intro": "Gdzie Cię dosięgamy, jak często i kiedy mamy milczeć. Kanał w Twoim panelu zawsze zachowuje wszystko — te ustawienia decydują tylko o tym, czy Ci przerywamy.",
+      "intro": "Gdzie do Ciebie docieramy, jak często i kiedy mamy milczeć. Kanał w Twoim panelu zawsze zachowuje wszystko — te ustawienia decydują tylko, czy Ci przerywamy.",
       "timezone": "Twoja strefa czasowa",
       "timezoneNone": "Nie ustawiono",
       "timezoneGuess": "Użyj {zone}",
@@ -13413,7 +13413,7 @@
       "forbidden": "Możesz obejrzeć dziennik, ale pobieranie wymaga uprawnień do edycji raportów"
     },
     "elsewhere": {
-      "heading": "Gdzie indziej w Twoim panelu",
+      "heading": "W innych miejscach Twojego panelu",
       "reports": "Raporty: przychód, podatek, koszt i marża za okres",
       "crypto": "Księga krypto: monety otrzymane, zamienione i wypłacone",
       "tax": "Reżim podatkowy i profil kraju",
@@ -13560,7 +13560,7 @@
     "submittedAt": "Wysłane {date}",
     "requestedLastDay": "Proponowany ostatni dzień pracy: {date}",
     "agreedLastDay": "Ustalony ostatni dzień pracy: {date}",
-    "accessNote": "Dostęp do panelu zamknie się automatycznie w ostatnim dniu pracy.",
+    "accessNote": "Dostęp do panelu sam zamyka się w ostatnim dniu pracy.",
     "noPdf": "Nie ma jeszcze PDF: wydrukuj stronę, jeśli potrzebujesz kopii.",
     "staffCount": "Obowiązujące umowy: {count}",
     "error": {
@@ -13595,7 +13595,7 @@
       "not_yours": "To nie jest Twoja umowa",
       "user_not_found": "Brak konta Trientes z takim loginem lub e‑mailem",
       "no_termination": "Nic nie czeka na decyzję",
-      "not_member_role": "Wybierz rolę w panelu"
+      "not_member_role": "Wybierz rolę w panelu."
     },
     "cancel": "Anuluj",
     "withdrawNotice": "Wycofaj wypowiedzenie",
@@ -14080,7 +14080,7 @@
     "fee": "Usługa płatności zatrzymuje {percent}% każdej płatności. Trientes nigdy nie przetrzymuje Twoich pieniędzy.",
     "wallet": {
       "title": "Krok 0 — Twój portfel",
-      "hint": "Płatności trafiają do portfela kryptowalutowego, który kontrolujesz. Aplikacja portfela Trientes jest w przygotowaniu; na razie użyj dowolnego portfela, który potrafi zalogować się do panelu płatności.",
+      "hint": "Płatności trafiają do portfela krypto, który kontrolujesz. Aplikacja portfela Trientes jest w drodze; na razie użyj dowolnego portfela, który potrafi zalogować się do panelu płatniczego.",
       "appStore": "App Store — wkrótce",
       "googlePlay": "Google Play — wkrótce",
       "soon": "Nasza własna aplikacja portfela nie jest jeszcze opublikowana. Masz już portfel? Przejdź od razu do kroku 1."
@@ -14093,7 +14093,7 @@
     "stateHidden": "Nie znaleziono",
     "step1": {
       "title": "1. Pobierz kod",
-      "hint": "Wklej ten kod w tytuł linku w panelu płatności. Potwierdza on, że link jest Twój — nikt nie może podsunąć Ci innego linku do wklejenia.",
+      "hint": "Wklej ten kod w tytuł linku w panelu płatniczym. To dowód, że link jest Twój — nikt nie może podsunąć Ci innego linku do wklejenia.",
       "cta": "Pobierz kod",
       "again": "Pobierz nowy kod",
       "until": "Ważny do {when}"
@@ -14101,7 +14101,7 @@
     "step2": {
       "title": "2. Utwórz link",
       "hint": "Zaloguj się swoim portfelem, utwórz sklep i link do płatności, a kod wstaw w jego tytuł.",
-      "cta": "Otwórz panel płatności"
+      "cta": "Otwórz panel płatniczy"
     },
     "step3": {
       "title": "3. Wklej tu numer",
@@ -14114,7 +14114,7 @@
     "savedReplace": "Zmieniono. Stary link nie należy już do tej strony.",
     "dropped": "Odłączono.",
     "drop": "Odłącz",
-    "dropConfirm": "Link pozostaje Twój w panelu płatności — tutaj tylko go zapominamy. Naciśnij ponownie, aby potwierdzić.",
+    "dropConfirm": "Link zostaje Twój w panelu płatniczym — tylko tutaj go zapominamy. Naciśnij ponownie, aby potwierdzić.",
     "dropYes": "Tak, odłącz",
     "copied": "Skopiowano",
     "copyLink": "Skopiuj link",
@@ -14135,7 +14135,7 @@
       "widgetLabel": "Zapłać"
     },
     "hiddenNote": "Usługa płatności już nie zna tego linku. Utwórz nowy i połącz go ponownie.",
-    "disabledNote": "Link jest wyłączony w panelu płatności. Włącz go tam z powrotem albo podłącz inny.",
+    "disabledNote": "Link jest wyłączony w panelu płatniczym. Włącz go tam ponownie albo podepnij inny.",
     "staleLogin": "Byłeś zalogowany już jakiś czas temu. Potwierdź, że to Ty — ta strona zmienia, gdzie trafiają Twoje pieniądze.",
     "reauth": "Potwierdź, że to ja",
     "safetyNote": "Nigdy nie przechowujemy Twoich kluczy i nie dotykamy pieniędzy. Zapamiętujemy tylko numer linku, aby Twoje strony mogły pokazać przycisk Zapłać.",
@@ -14148,10 +14148,10 @@
       "bad_link": "To nie jest link do płatności Trientes.",
       "too_many_checks": "Za dużo sprawdzeń pod rząd. Spróbuj ponownie za godzinę.",
       "link_missing": "Usługa płatności nie zna tego linku.",
-      "link_off": "Ten link jest wyłączony w panelu płatności.",
+      "link_off": "Ten link jest wyłączony w panelu płatniczym.",
       "link_later": "Usługa płatności nie odpowiedziała. Spróbuj ponownie za kilka minut.",
       "stale_login": "Byłeś zalogowany już jakiś czas temu — najpierw potwierdź, że to Ty.",
-      "code_required": "Wpisz kod w tytule linku w panelu płatności, potem sprawdź ponownie.",
+      "code_required": "Wstaw kod w tytuł linku w panelu płatniczym, a potem sprawdź ponownie.",
       "same_link": "Ten link jest już podłączony."
     },
     "notify": {}

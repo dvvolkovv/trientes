@@ -1154,7 +1154,7 @@
         "locale": "Idioma do painel",
         "body": "O que a pessoa escreveu",
         "sent": "Enviado",
-        "hint": "A pessoa lê suas respostas no tópico acima; encerrar a solicitação também envia a ela um aviso no idioma do painel",
+        "hint": "A pessoa lê suas respostas no tópico acima; fechar a solicitação também envia uma notificação no idioma do painel dela.",
         "singleSignOff": "Uma solicitação de suporte precisa de uma assinatura: encerrá-la não publica nada"
       },
       "dispute": {
@@ -1957,7 +1957,7 @@
       "more": "{count} a mais pelo caminho — reduza seus interesses ou o corredor.",
       "truncated": "Lugares demais ao longo desta rota; a lista não está completa.",
       "guestHint": "Entre para escolher quais locais procurar.",
-      "prefsHint": "Os interesses e o corredor ficam no seu painel.",
+      "prefsHint": "Interesses e o corredor ficam no seu painel.",
       "cryptoOnly": "Estes são locais que aceitam cripto — não é toda parada na rota.",
       "markHint": "Um local marcado é um lembrete, não um desvio: a rota permanece como está, e a voz avisa antes de você chegar.",
       "open": "Mostrar no mapa",
@@ -2619,8 +2619,8 @@
     "tile": {},
     "modules": {
       "title": "Atividades e módulos da empresa",
-      "subtitle": "Escolha o que a empresa faz. O painel então mostra apenas as seções de que você precisa — um estúdio de yoga não verá estoques, uma loja não verá horários de aulas.",
-      "unset": "As atividades da empresa ainda não foram escolhidas, então todos os módulos são mostrados. Escolha as atividades e o painel manterá apenas o que você precisa.",
+      "subtitle": "Escolha o que a empresa faz. O painel então mostra só as seções de que você precisa — um estúdio de yoga não verá depósitos, uma loja não verá horários de aulas.",
+      "unset": "As atividades da empresa ainda não foram escolhidas, então todos os módulos são mostrados. Escolha as atividades e o painel manterá só o que você precisa.",
       "activitiesTitle": "O que a empresa faz",
       "activitiesHint": "Várias ao mesmo tempo não tem problema: um café com loja recebe tanto o cardápio quanto o estoque.",
       "modulesTitle": "Módulos",
@@ -2664,7 +2664,7 @@
       "offCount": "Seções desativadas: {count}. Abra para ativar o caixa, relatórios ou pagamentos",
       "mode": {
         "heading": "Modo de trabalho",
-        "hint": "Somente anúncio significa sem caixa, sem relatórios e sem aceitação de pagamento — o painel mantém a vitrine e o mapa. Você pode mudar a qualquer momento.",
+        "hint": "Somente publicidade significa sem caixa, sem relatórios e sem aceitação de pagamentos — o painel mantém a vitrine e o mapa. Você pode trocar a qualquer momento.",
         "ads": "Somente anúncio",
         "adsHint": "Card, pontos no mapa, produtos e serviços com preços, promoções.",
         "sales": "Anúncio e vendas",
@@ -2693,7 +2693,7 @@
       },
       "todoHint": {
         "profile": "Razão social, país e cidade — o moderador os lê ao decidir sobre a listagem.",
-        "activities": "Escolha o que a empresa faz: o painel manterá apenas as seções de que você precisa.",
+        "activities": "Escolha o que a empresa faz: o painel manterá só as seções de que você precisa.",
         "place": "Preencha a descrição e o logo, adicione o ponto onde os clientes chegam.",
         "items": "Crie o primeiro passaporte com seu preço — é isso que aparece na vitrine",
         "marketing": "Uma promoção, um banner no cartão ou uma taxa de cashback",
@@ -2702,7 +2702,7 @@
       },
       "doneHint": {
         "profile": "Os detalhes estão em ordem",
-        "activities": "As atividades foram escolhidas, o painel foi ajustado para elas",
+        "activities": "As atividades foram escolhidas, o painel foi ajustado a elas.",
         "place": "O cartão está preenchido e o ponto está no mapa",
         "items": "Há algo para vender e está disponível",
         "marketing": "O marketing foi iniciado",
@@ -3028,7 +3028,7 @@
       "passwordNone": "Você entra pelo Google, GitHub ou Telegram. Uma senha dá uma segunda forma de acesso.",
       "mfa": {
         "title": "Autenticação de dois fatores",
-        "note": "Um código de um aplicativo autenticador além da sua senha. Depois de ativada, o código será solicitado sempre que você abrir seu painel.",
+        "note": "Um código de um app autenticador além da sua senha. Depois de ativado, o código é pedido sempre que você abrir seu painel.",
         "staffNote": "Contas de equipe devem manter o segundo fator ativado: o código é solicitado a cada acesso à área de administração.",
         "on": "Ativado desde {date}.",
         "off": "Ainda não configurado.",
@@ -4707,7 +4707,7 @@
       }
     },
     "companyInvite": {
-      "text": "{company} convida você para participar da equipe deles na Trientes. Abra seu painel para aceitar ou recusar",
+      "text": "{company} convida você para se juntar à equipe deles na Trientes. Abra seu painel para aceitar ou recusar.",
       "subject": "Convite para a equipe de {company}"
     },
     "serviceOrder": {
@@ -4715,11 +4715,11 @@
       "body": "Algo mudou no seu pedido de serviço: {what}."
     },
     "dossierRequest": {
-      "text": "{company} solicita acesso ao seu dossiê no Trientes. Abra seu gabinete para autorizar todos os documentos, apenas alguns, ou recusar.",
+      "text": "{company} pede acesso ao seu dossiê na Trientes. Abra seu painel para liberar todos os documentos, apenas alguns ou recusar.",
       "subject": "Solicitação de acesso ao dossiê de {company}"
     },
     "dossierGranted": {
-      "text": "Um especialista disponibilizou o próprio dossiê para você no Trientes. Abra o gabinete da sua empresa para lê-lo.",
+      "text": "Um especialista abriu o dossiê dele para você na Trientes. Abra seu painel da empresa para lê-lo.",
       "subject": "Acesso ao dossiê concedido"
     },
     "dossierDenied": {
@@ -4821,7 +4821,7 @@
       },
       "waitlistOffer": {
         "subject": "Uma vaga ficou disponível: {name}",
-        "body": "Uma vaga ficou disponível em “{name}” ({company}), {when}.\n\nEla está reservada para você até {until}. Aceite no seu painel, caso contrário irá para a próxima pessoa na fila."
+        "body": "Uma vaga liberou em “{name}” ({company}), {when}.\n\nEla fica reservada para você até {until}. Pegue-a no seu painel, caso contrário ela vai para a próxima pessoa na fila."
       },
       "waitlistCancelled": {
         "subject": "Aula cancelada: {name}",
@@ -4829,7 +4829,7 @@
       },
       "contactsAsked": {
         "subject": "{company} pede seus contatos",
-        "body": "O estúdio {company} gostaria de ver seu telefone e e-mail para poder falar com você sobre as aulas. Você decide: abri-los no seu painel, em “Minhas aulas”, ou deixar mensagens apenas no Trientes."
+        "body": "O estúdio {company} gostaria de ver seu telefone e e-mail para poder falar com você sobre as aulas. Você decide: abra-os no seu painel, em “Minhas aulas”, ou deixe apenas mensagens na Trientes."
       },
       "remindManual": {
         "subject": "Lembrete: {name}",
@@ -4849,7 +4849,7 @@
     "passes": {
       "issued": {
         "subject": "Seu passe em {company}",
-        "body": "Um passe de {company}: {name} ({terms}).\n\nCódigo de ativação: {code}\n\nAtive-o no seu painel Trientes — o período de validade começa nesse momento. O código é válido até {until}."
+        "body": "Um passe de {company}: {name} ({terms}).\n\nCódigo de ativação: {code}\n\nAtive-o no seu painel na Trientes — o período de validade começa nesse momento. O código funciona até {until}."
       },
       "visit": {
         "subject": "Uma visita foi contabilizada no seu passe",
@@ -4888,7 +4888,7 @@
     "recall": {
       "recall_seller_withdraw": {
         "subject": "Recall: pare de vender {name}",
-        "body": "O fabricante fez recall de {name}. Lotes: {batches}. Motivo: {reason}. Instrução para compradores: {instruction}\n\nSeu preço está fora da prateleira. Se nenhum dos lotes em recall estiver na sua prateleira, abra o item no seu painel e confirme a verificação — seu preço volta."
+        "body": "O fabricante fez recall de {name}. Lotes: {batches}. Motivo: {reason}. Instrução para compradores: {instruction}\n\nSeu preço sai da prateleira. Se nenhum dos lotes em recall estiver na sua prateleira, abra o item no seu painel e confirme a verificação — seu preço volta."
       },
       "recall_seller_block": {
         "subject": "Recall: as vendas de {name} estão bloqueadas",
@@ -4928,7 +4928,7 @@
     "productMember": {
       "invited": {
         "subject": "Você foi convidado para o passaporte \"{product}\"",
-        "text": "{steward} convida você a ajudar a preencher o passaporte \"{product}\". Blocos oferecidos: {blocks}. Abra seu painel para aceitar e escolher qual das suas empresas participa."
+        "text": "{steward} convida você a ajudar a preencher o passaporte \"{product}\". Blocos propostos: {blocks}. Abra seu painel para aceitar e escolher qual das suas empresas participa."
       },
       "joined": {
         "subject": "Novo participante no \"{product}\"",
@@ -5000,7 +5000,7 @@
     "priceRequest": {
       "opened": {
         "subject": "Um comprador pede um preço: {product}",
-        "body": "Um comprador pediu um preço sobre {product}. Responda no seu painel."
+        "body": "Um comprador pediu um preço para {product}. Responda no seu painel."
       },
       "round_seller": {
         "subject": "O vendedor respondeu sobre o preço: {product}",
@@ -5032,7 +5032,7 @@
     "companyOffer": {
       "offer": {
         "subject": "{company} tem uma oferta para você",
-        "body": "{company} escreveu para você no Trientes. Abra o seu painel para aceitar, recusar ou responder."
+        "body": "{company} escreveu para você na Trientes. Abra seu painel para aceitar, recusar ou responder."
       },
       "reply": {
         "subject": "{company} respondeu",
@@ -5049,17 +5049,17 @@
     },
     "referral": {
       "subject": "Sua recomendação levou a uma compra",
-      "text": "Seu link trouxe uma compra: {product} em {company}.\n\nPrometido para você: {amount}. Fica disponível por volta de {date}, quando a janela de devolução do vendedor se encerra.\n\nNada é pago ainda: a plataforma não tem carteira. Todas as suas recomendações estão no seu painel."
+      "text": "Seu link trouxe uma compra: {product} em {company}.\n\nPrometido a você: {amount}. Fica pronto por volta de {date}, quando o prazo de devolução do vendedor fecha.\n\nNada é pago ainda: a plataforma não tem carteira. Todas as suas recomendações estão no seu painel."
     },
     "support": {
       "resolved": {
         "subject": "Sua solicitação de suporte foi resolvida",
-        "body": "Encerramos sua solicitação de suporte como resolvida. O histórico completo permanece no seu painel.",
+        "body": "Encerramos sua solicitação de suporte como resolvida. A conversa completa permanece no seu painel.",
         "bodyWithReason": "Encerramos sua solicitação de suporte como resolvida. {reason}"
       },
       "closed": {
         "subject": "Sua solicitação de suporte foi encerrada",
-        "body": "Encerramos sua solicitação de suporte. O histórico completo permanece no seu painel.",
+        "body": "Encerramos sua solicitação de suporte. A conversa completa permanece no seu painel.",
         "bodyWithReason": "Encerramos sua solicitação de suporte. {reason}"
       }
     },
@@ -5229,11 +5229,11 @@
       },
       "ended": {
         "subject": "Último dia de trabalho passou: {position}",
-        "text": "Seu contrato para {position} foi encerrado e o acesso ao painel foi fechado. Seu perfil, avaliação e histórico de trabalho permanecem com você."
+        "text": "Seu contrato para {position} terminou e o acesso ao painel foi encerrado. Seu perfil, avaliação e histórico de trabalho ficam com você."
       },
       "endedCompany": {
         "subject": "Contrato encerrado: {position}",
-        "text": "O último dia de trabalho passou; o acesso ao painel para {position} foi fechado."
+        "text": "O último dia de trabalho passou; o acesso ao painel para {position} foi encerrado."
       }
     },
     "returns": {
@@ -5491,7 +5491,7 @@
     "scanCreate": "Criar um",
     "whereToBuy": {
       "heading": "Onde comprar",
-      "empty": "Ninguém vende isso ainda. Se você vende, publique seu preço no seu painel empresarial",
+      "empty": "Ninguém vende isto ainda. Se você vende, publique seu preço no seu painel da empresa.",
       "inStock": "Em estoque",
       "outOfStock": "Sem estoque no momento",
       "cashback": "cashback de {percent}%",
@@ -6021,7 +6021,7 @@
       "note": "Do que você precisa e por quê",
       "send": "Enviar",
       "cancel": "Cancelar",
-      "hint": "O vendedor responde no seu painel. O pagamento acontece fora da plataforma.",
+      "hint": "O vendedor responde no seu painel. O pagamento acontece fora da plataforma",
       "error": {
         "generic": "Não foi possível enviar a solicitação.",
         "unauth": "Faça login primeiro.",
@@ -6249,7 +6249,7 @@
     "ask": {
       "note": "Sua pergunta vai para a caixa de entrada do vendedor; a resposta aparecerá em «Mensagens às lojas»",
       "button": "Perguntar ao vendedor",
-      "member": "Esta é a sua própria loja — responda pelo painel da empresa"
+      "member": "Esta é a sua própria loja — responda a partir do painel da empresa"
     },
     "referralBadge": "Recomendado por {who}"
   },
@@ -6957,7 +6957,7 @@
       "invitePending": "Convidado: {blocks}. Aguardando resposta até {date}",
       "dropInvite": "Cancelar convite",
       "inviteHeading": "Convidar um participante",
-      "inviteHint": "Informe o nome de usuário da pessoa que você está convidando. Ela escolhe qual de suas empresas entra no passaporte: o participante é uma empresa, e seu próprio painel decide quais de seus funcionários trabalham no passaporte. Se a pessoa não tiver uma empresa própria, convide-a para sua equipe e dê a ela uma função que abra apenas a seção Produtos.",
+      "inviteHint": "Digite o nome de usuário da pessoa que você está convidando. Ela escolhe qual das empresas dela entra no passaporte: a participante é uma empresa, e o próprio painel dela decide quais membros da equipe trabalham no passaporte. Se a pessoa não tiver empresa própria, convide-a para a sua equipe e dê a ela um papel que abra apenas a seção Produtos",
       "identifierPlaceholder": "nome de usuário ou e-mail",
       "daysLabel": "Período de acesso em dias (deixe em branco para ilimitado)",
       "daysPlaceholder": "por exemplo, 90",
@@ -8195,7 +8195,7 @@
     "journalLink": "Abrir o registro de atividades →",
     "roles": {
       "title": "Funções",
-      "subtitle": "Uma função é um conjunto de permissões por seção do painel. Comece com um modelo, depois marque o que precisar.",
+      "subtitle": "Uma função é um conjunto de permissões por seção do painel. Comece por um modelo, depois marque o que você precisa",
       "empty": "Ainda não há funções — sua equipe usa as funções básicas de proprietário/editor/visualizador.",
       "newTitle": "Nova função",
       "editTitle": "Editar função",
@@ -8245,7 +8245,7 @@
         "forbidden": "Somente proprietários.",
         "name_invalid": "Dê à função um nome de 2 a 40 caracteres.",
         "name_taken": "Já existe uma função com esse nome.",
-        "permissions_empty": "Marque ao menos uma permissão — uma função sem permissões oculta todo o painel.",
+        "permissions_empty": "Marque ao menos uma permissão — uma função sem permissões oculta completamente o painel",
         "too_many": "Funções demais — exclua uma primeiro.",
         "not_found": "Essa função não existe mais."
       }
@@ -8487,7 +8487,7 @@
       "PRODUCT_IMAGE_GENERATED": "Imagem do produto criada com IA",
       "PRODUCT_IMAGE_SAVED": "Imagem de IA salva no passaporte",
       "COMPANY_ACTIVITIES_SET": "Atividades comerciais definidas",
-      "COMPANY_MODULE_SET": "Módulo do painel alternado",
+      "COMPANY_MODULE_SET": "Módulo do painel alterado",
       "COMPANY_MODE_SET": "Modo de trabalho alterado",
       "CLASS_GROUP_MESSAGE": "Escreveu no grupo da turma",
       "CLASS_HOMEWORK_SENT": "Lição de casa definida após a aula",
@@ -8770,7 +8770,7 @@
     "supplierName": "Nome",
     "portalCompany": "Empresa no Trientes",
     "portalNone": "Não está no Trientes",
-    "portalHint": "Um fornecedor que também é uma empresa no Trientes recebe um portal: seu pedido abre no próprio painel deles, e eles confirmam a data lá. Para qualquer outra pessoa o pedido continua sendo seu próprio documento.",
+    "portalHint": "Um fornecedor que também é uma empresa na Trientes ganha um portal: seu pedido abre no próprio painel dele, e ele confirma a data lá. Para qualquer outro, o pedido continua sendo o seu próprio documento",
     "contactName": "Pessoa de contato",
     "email": "E-mail",
     "phone": "Telefone",
@@ -8985,7 +8985,7 @@
     "threadEmpty": "Ainda não há mensagens.",
     "threadPlaceholder": "Escreva para a outra parte deste pedido",
     "threadSend": "Enviar",
-    "threadNoPortal": "Este fornecedor não tem painel na plataforma, então não há ninguém aqui para ler a mensagem — ligue ou envie um e-mail.",
+    "threadNoPortal": "Este fornecedor não tem painel na plataforma, então não há ninguém aqui para ler uma mensagem — ligue ou envie um e-mail para ele",
     "threadClosed": "O pedido está encerrado: o tópico é somente leitura.",
     "proposeNotePlaceholder": "por quê, se ajudar",
     "changesHeadingSelf": "Sua proposta nas linhas",
@@ -9085,7 +9085,7 @@
       "unanswered_limit": "Aguarde a resposta da loja antes de escrever novamente.",
       "blocked": "A loja fechou esta conversa.",
       "company_inactive": "Esta loja não está aceitando mensagens no momento.",
-      "own_company": "Esta é a sua própria loja — responda pelo painel dela.",
+      "own_company": "Esta é a sua própria loja — responda pelo painel dela",
       "reason_too_short": "Escreva o motivo em poucas palavras ou deixe em branco.",
       "forbidden": "Você não tem permissão para fazer isso.",
       "not_found": "A conversa não existe mais.",
@@ -9448,7 +9448,7 @@
     "kicker": "Convite de projeto",
     "proved": "Confirmamos que o e-mail veio de {domain}.",
     "what": {
-      "COIN_CARD": "Aceite e o card da moeda se torna seu: descrição, logo, links, tokenomics e o restante ficam editáveis no seu painel.",
+      "COIN_CARD": "Aceite e o card da moeda será seu: descrição, logo, links, tokenomics e o restante poderão ser editados no seu painel",
       "FINTECH": "Aceite e o perfil de fintech se torna seu para manter atualizado.",
       "PRODUCT": "Aceite e o passaporte do produto passa a ser da sua empresa: você decide sobre as edições propostas pelos vendedores e define os fatos da marca — garantia, documentos, certificação."
     },
@@ -9511,14 +9511,14 @@
     "record": "Registrar recibo",
     "saving": "Registrando…",
     "doneHeading": "Recibo nº {number} registrado",
-    "doneHint": "Mostre o código QR ao cliente — o recibo abre no celular dele e ele pode guardá-lo no painel.",
+    "doneHint": "Mostre o código QR ao cliente — o comprovante abre no telefone dele e ele pode guardá-lo no painel",
     "shareTitle": "Seu recibo",
     "shareText": "Recibo nº {number}",
     "openReceipt": "Abrir recibo",
     "newSale": "Nova venda",
     "showAgain": "Mostrar QR novamente",
     "reissueHint": "Este é um novo link; o anterior não funciona mais.",
-    "alreadyClaimed": "O cliente já salvou este recibo no painel.",
+    "alreadyClaimed": "O cliente já salvou este comprovante no painel",
     "cancel": "Cancelar recibo",
     "cancelReason": "Por que foi cancelado?",
     "cancelConfirm": "Cancelar e devolver os produtos à prateleira",
@@ -9570,7 +9570,7 @@
     "passName": "Emitido para (nome do comprador no passe antes da ativação)",
     "passHint": "O passe é emitido com a venda e o código de ativação é enviado por e-mail imediatamente. Sem e-mail — forneça o código abaixo ao comprador.",
     "passCodes": "Códigos de ativação",
-    "passCodesHint": "Mostrado uma vez: apenas o hash é armazenado. O comprador ativa o passe no seu painel.",
+    "passCodesHint": "Mostrado uma vez: apenas o hash é armazenado. O comprador ativa o passe no painel dele",
     "negotiablePrice": "Negociável",
     "lot": "Lote",
     "lotPick": "Escolha um lote",
@@ -9617,7 +9617,7 @@
     "cashier": "Caixa: {name}",
     "save": "Salvar no meu painel",
     "saving": "Salvando…",
-    "signInToSave": "Faça login para manter este recibo no seu painel.",
+    "signInToSave": "Entre para manter este recibo no seu painel.",
     "signIn": "Fazer login",
     "openMyReceipts": "Abrir meus recibos",
     "alreadyMine": "Este recibo está no seu painel.",
@@ -9726,7 +9726,7 @@
       "scopeHint": {
         "sales:read": "Recibos e o resumo de um período.",
         "events:read": "Vendas, estoque e mensagens de clientes em um feed.",
-        "catalogue:read": "Seus passaportes e ofertas, em JSON ou no mesmo CSV do painel.",
+        "catalogue:read": "Seus passaportes e ofertas, JSON ou o mesmo CSV que no painel.",
         "offers:write": "Defina o preço, unidade, cashback e alíquota de imposto, pause ou remova sua oferta, peça permissão a um fabricante para vender.",
         "stock:write": "Leia os saldos de todos os seus armazéns e registre entradas, saídas e correções. Uma chave não tem escopo de ponto de venda: ela funciona na empresa toda."
       },
@@ -9800,7 +9800,7 @@
     "noPurchase": "sem compras",
     "notReachable": "envios desativados",
     "truncated": "A lista foi cortada — apenas as primeiras pessoas são mostradas.",
-    "anonymous": "Recibos sem comprador vinculado: {count}. Essas vendas são anônimas para nós: o comprador não salvou o recibo no gabinete.",
+    "anonymous": "Recibos sem comprador vinculado: {count}. Essas vendas são anônimas para nós: o comprador não salvou o recibo em um painel.",
     "privacy": "Você vê apenas o nome de login. E-mail e telefone não são mostrados: a pessoa não os forneceu a você.",
     "card": {
       "purchases": "Compras",
@@ -9810,7 +9810,7 @@
       "followYes": "sim",
       "followNo": "não",
       "mutedYes": "sim, envios silenciados",
-      "promosOff": "os mailings da loja estão desativados nesse gabinete",
+      "promosOff": "envios da loja estão desativados nesse painel",
       "turnover": "Faturamento nesta loja",
       "noTurnover": "Ainda não há compras concluídas.",
       "cashbackCounted": "cashback contabilizado: {amount}",
@@ -9990,18 +9990,18 @@
     "fee": "O serviço de pagamento retém {percent}% de cada pagamento.",
     "payButton": "Pagar",
     "step1Title": "Etapa 1. Configure sua loja",
-    "step1Body": "Você mesmo cadastra a loja no painel de pagamentos da Trientes: nome da loja, a moeda e o endereço no qual quer receber, e a carteira com a qual você entra. Nós não participamos dessa etapa e nunca vemos suas chaves.",
+    "step1Body": "Você registra a loja por conta própria no painel de pagamentos da Trientes: nome da loja, a moeda e o endereço em que quer receber, e a carteira com a qual você entra. Não participamos dessa etapa e nunca vemos suas chaves.",
     "connect": "Conectar pagamentos",
     "step2Title": "Etapa 2. Prove que o link é seu",
-    "step2Body": "No painel de pagamentos, abra «Links» → seu link → «Nome» e adicione este código ao nome do link. O painel assina essa edição com a carteira da sua loja, então só você pode fazê-la. Após salvar, você pode remover o código do nome novamente.",
-    "codeWarning": "Você digita este código por conta própria, no seu próprio painel. Nunca o diga a ninguém — a equipe da Trientes nunca vai pedi-lo.",
+    "step2Body": "No painel de pagamentos abra «Links» → seu link → «Nome» e adicione este código ao nome do link. O painel assina essa edição com a carteira da sua loja, então só você pode fazer isso. Depois de salvar você pode remover o código do nome novamente.",
+    "codeWarning": "Você mesmo digita esse código, no seu próprio painel. Nunca o conte a ninguém — a equipe da Trientes nunca o pedirá.",
     "getCode": "Obter um código",
     "codeExpires": "Válido até {when}",
     "step3Title": "Etapa 3. Cole o link de pagamento",
-    "step3Body": "No painel de pagamentos, abra «Links» → «Novo link» e copie o endereço que ele gerar. Cole-o aqui. Somente o id do link é armazenado — o botão Pagar é montado a partir dele.",
+    "step3Body": "No painel de pagamentos abra «Links» → «Novo link» e copie o endereço que ele gerar. Cole aqui. Apenas o id do link é armazenado — o botão Pagar é montado a partir dele.",
     "check": "Verificar o link",
     "confirmLine": "Loja: {merchant} ({merchantId}), link: {title}, valor: {amount}",
-    "confirmWarning": "O nome da loja é definido por quem é dono do link; a Trientes não o verifica. Confira o id da loja no seu painel.",
+    "confirmWarning": "O nome da loja é definido por quem é dono do link; a Trientes não o verifica. Confira o id da loja em relação ao seu painel.",
     "confirmDelayed": "Este link pertence a outra loja, então entrará em vigor em {when}. Seu link atual continuará funcionando até lá e nós avisaremos você.",
     "confirmYes": "Sim, esta é minha loja",
     "amountFree": "o comprador escolhe o valor",
@@ -10011,8 +10011,8 @@
     "removeConfirm": "O botão Pagar desaparecerá do seu cartão. Você pode vinculá-lo novamente a qualquer momento.",
     "removeYes": "Sim, remover",
     "removed": "O link de pagamento foi removido.",
-    "disabledNote": "O serviço de pagamentos informa que esse link está desligado no seu painel. Os compradores verão isso na página de pagamento.",
-    "hiddenMissing": "O serviço de pagamentos não reconhece mais esse link, então o botão Pagar está oculto. Crie um novo link no seu painel e cole-o aqui.",
+    "disabledNote": "O serviço de pagamentos informa que este link está desativado no seu painel. Os compradores verão isso na página de pagamento.",
+    "hiddenMissing": "O serviço de pagamentos não conhece mais este link, então o botão Pagar fica oculto. Crie um novo link no seu painel e cole aqui.",
     "hiddenMismatch": "Este link agora informa um ID da loja diferente daquele fixado aqui, então o botão Pagar está oculto. Entre em contato conosco antes de usá-lo novamente.",
     "pendingTitle": "Uma alteração está pendente",
     "pendingBody": "Um link da loja {merchant} ({merchantId}) entra em vigor em {when}.",
@@ -10031,7 +10031,7 @@
       "APPLIED": "Alteração agendada aplicada",
       "CANCELLED": "Alteração cancelada",
       "REMOVED": "Link removido",
-      "DISABLED": "Link desligado no painel",
+      "DISABLED": "Link desativado no painel",
       "HIDDEN": "Botão Pagar oculto"
     },
     "field": {
@@ -10051,12 +10051,12 @@
       "bad_link": "Isso não é um link de pagamento da Trientes. Ele deve parecer com https://trientes.org/exchange/#/l/pl_… ou ser o próprio ID pl_….",
       "too_many_checks": "Verificações demais na última hora. Tente novamente mais tarde.",
       "link_missing": "O serviço de pagamentos não reconhece esse link.",
-      "link_off": "Esse link está desligado no seu painel de pagamentos. Ative-o lá primeiro.",
+      "link_off": "Este link está desativado no seu painel de pagamentos. Ative-o lá primeiro.",
       "link_later": "O serviço de pagamentos não respondeu. Tente novamente mais tarde.",
       "stale_login": "Você entrou há muito tempo.",
       "code_required": "O código ainda não está no nome do link. Adicione-o no seu painel de pagamentos («Links» → seu link → «Nome») e verifique novamente.",
       "contact_frozen": "Você alterou o e-mail ou o Telegram da sua conta nas últimas 24 horas, então os links de pagamento ficam congelados até lá.",
-      "no_channel": "Para alterar um link existente, precisamos conseguir contatar você e, no momento, não podemos: vincule o Telegram à sua conta ou ative as notificações por e-mail para o seu endereço verificado (Painel → Alertas → canais de notificação).",
+      "no_channel": "Para alterar um link existente precisamos conseguir entrar em contato com você, e agora não conseguimos: conecte o Telegram à sua conta ou ative as notificações por email para seu endereço verificado (Painel → Alertas → canais de notificação).",
       "same_link": "Este link já está no seu cartão.",
       "no_pending": "Não há alteração pendente.",
       "no_link": "Não há link de pagamento neste cartão."
@@ -10092,11 +10092,11 @@
       },
       "missing": {
         "subject": "Seu link de pagamento Trientes não funciona mais",
-        "body": "O serviço de pagamentos não reconhece mais o link da loja {merchant}, portanto o botão Pagar está oculto no seu cartão. Crie um novo link no seu painel de pagamentos e cole-o aqui: {link}"
+        "body": "O serviço de pagamentos não conhece mais o link da loja {merchant}, então o botão Pagar fica oculto no seu card. Crie um novo link no seu painel de pagamentos e cole aqui: {link}"
       },
       "disabled": {
         "subject": "Seu link de pagamento Trientes está desativado",
-        "body": "O serviço de pagamentos informa que o link da loja {merchant} está desativado no seu painel. Reative-o lá ou remova-o aqui: {link}"
+        "body": "O serviço de pagamentos informa o link da loja {merchant} como desativado no seu painel. Reative-o lá ou remova-o aqui: {link}"
       },
       "mismatch": {
         "subject": "Seu link de pagamento Trientes informa uma loja diferente",
@@ -10129,7 +10129,7 @@
     "cardBlockHidden": "O link de pagamento de {merchant} não está funcionando, então o botão Pagar está oculto no seu cartão.",
     "cardBlockManage": "Configurações de pagamento",
     "cardBlockHaveLink": "Já tem uma loja? Cole seu link de pagamento",
-    "noChannelHint": "Não conseguimos contatar você no momento: vincule o Telegram ou ative as notificações por e-mail para o seu endereço verificado (Painel → Alertas → canais de notificação). Até lá, um link de pagamento existente não pode ser alterado — uma alteração silenciosa é exatamente do que o atraso protege você."
+    "noChannelHint": "No momento não conseguimos entrar em contato com você: conecte o Telegram ou ative as notificações por email para seu endereço verificado (Painel → Alertas → canais de notificação). Até lá um link de pagamento existente não pode ser alterado — uma mudança silenciosa é exatamente o que o atraso protege você contra."
   },
   "reauth": {
     "kicker": "Segurança",
@@ -11100,7 +11100,7 @@
       },
       "publicHint": "Aula online: o link da transmissão aparece no seu painel {min} min antes do início.",
       "publicNoLink": "Aula online: o vendedor ainda não forneceu um link de transmissão.",
-      "ticketHint": "O link da transmissão fica no seu painel, em “Minhas aulas”, {min} min antes do início — não neste ingresso."
+      "ticketHint": "O link da transmissão está no seu painel, em “Minhas aulas”, {min} min antes do início — não neste ingresso."
     },
     "cancelBy": "Cancelamento grátis até {at} ({hours} h antes do início)",
     "cancel": {
@@ -11246,7 +11246,7 @@
   "cabinetClasses": {
     "title": "Agenda de aulas",
     "subtitle": "Para uma aula, a agenda é sua disponibilidade: horários, vagas e o instrutor designado.",
-    "notListed": "Até que o perfil da loja seja aprovado a agenda fica dentro do painel: os compradores ainda não veem essas aulas.",
+    "notListed": "Até o card da loja ser aprovado a agenda fica dentro do painel: os compradores ainda não veem essas aulas.",
     "onlyMine": "Você vê as aulas às quais foi designado a ministrar.",
     "empty": "Nenhuma aula agendada.",
     "online": "Online",
@@ -11384,7 +11384,7 @@
       "clear": "Remover a nota",
       "cancel": "Cancelar",
       "placeholder": "O que o professor deve saber — uma lesão, um nível, uma preferência",
-      "privacy": "O aluno não vê esta nota no seu painel, mas pode solicitá-la na exportação de dados pessoais.",
+      "privacy": "O aluno não vê esta anotação no painel, mas pode solicitá-la na exportação dos seus dados pessoais",
       "by": "Nota privada · última edição por {who}",
       "byUnknown": "Nota privada",
       "err": {
@@ -11630,7 +11630,7 @@
       "hint": "O período de validade começa no momento em que você ativa, não quando o passe foi vendido.",
       "myPasses": "Meus passes",
       "error": {
-        "unauth": "Entre primeiro — o passe fica guardado no seu painel.",
+        "unauth": "Entre primeiro — o passe é armazenado no seu painel",
         "code_invalid": "Isso não é um código Trientes. Ele é assim: TRN-XXXX-XXXX.",
         "not_found": "Nenhum passe com esse código. Confira o e-mail do vendedor.",
         "already_activated": "Este passe já foi ativado.",
@@ -11773,7 +11773,7 @@
         "unauth": "Entre primeiro.",
         "forbidden": "Não permitido.",
         "not_found": "Passe não encontrado.",
-        "already_activated": "O passe já está ativado — ele está no painel do titular.",
+        "already_activated": "O passe já está ativado — ele fica no painel do titular",
         "cancelled": "O passe foi cancelado.",
         "email_invalid": "Esse endereço de e-mail não parece correto."
       }
@@ -11997,7 +11997,7 @@
       "placeholder": "Olá! Ainda está disponível?",
       "send": "Enviar",
       "cancel": "Cancelar",
-      "hint": "A conversa abre no seu painel; o vendedor responde por lá.",
+      "hint": "A conversa abre no seu painel; o vendedor responde por lá",
       "err": {
         "unauth": "Faça login novamente, por favor.",
         "not_found": "Este anúncio não está mais disponível.",
@@ -12194,15 +12194,15 @@
     "accessForever": "Você tem acesso sem prazo — aberto por {company}.",
     "accessExpired": "Seu acesso a este curso terminou.",
     "accessRevoked": "O vendedor encerrou seu acesso. Motivo: {reason}",
-    "deviceNote": "Dispositivos usados: {used} de {limit}. Você pode desvincular um dispositivo no seu painel.",
-    "receiptClaim": "Este recibo inclui cursos em vídeo ({n}). Salve o recibo na sua conta e os cursos serão abertos no seu painel.",
-    "receiptMine": "Os cursos em vídeo deste recibo ({n}) estão abertos no seu painel.",
+    "deviceNote": "Dispositivos usados: {used} de {limit}. Você pode desvincular um dispositivo no seu painel",
+    "receiptClaim": "Este recibo inclui cursos em vídeo ({n}). Salve o recibo na sua conta e os cursos abrem no seu painel",
+    "receiptMine": "Os cursos em vídeo deste recibo ({n}) estão abertos no seu painel",
     "watchError": {
       "no_video": "Vídeo ainda não enviado.",
       "need_access": "Entre com a conta que possui este curso.",
       "access_expired": "Seu acesso a este curso foi encerrado.",
       "access_revoked": "O vendedor fechou seu acesso.",
-      "device_limit": "Você atingiu o limite de dispositivos. Desvincule um dispositivo no seu painel para assistir aqui.",
+      "device_limit": "Você atingiu o limite de dispositivos. Desvincule um dispositivo no seu painel para assistir aqui",
       "not_configured": "A reprodução de vídeo ainda não está configurada neste servidor.",
       "not_found": "Aula não encontrada.",
       "bad_request": "Aula não encontrada.",
@@ -12235,7 +12235,7 @@
   "cabinetCourses": {
     "studio": {
       "heading": "Aulas do curso",
-      "intro": "As aulas fazem parte do passaporte: o comprador as vê na página do curso e as assiste no painel.",
+      "intro": "As aulas fazem parte do passaporte: o comprador as vê na página do curso e as assiste no painel",
       "protection": "Honestos sobre a segurança: o link de reprodução é assinado e dura cerca de seis horas. Não há proteção contra cópia — um link que sair das mãos do comprador funciona até expirar.",
       "notConfigured": "A reprodução de vídeo não está configurada neste servidor: peça ao administrador o COURSE_LINK_SECRET.",
       "terms": "Os termos de acesso vêm da sua oferta: dias {days} (0 — sem limite de tempo), dispositivos {limit} (0 — sem limite).",
@@ -12439,7 +12439,7 @@
   "developers": {
     "kicker": "API aberta",
     "title": "Portal do desenvolvedor",
-    "subtitle": "O passaporte mundial de produtos é legível por máquina. Dados públicos não precisam de chave; os dados da própria empresa são lidos com uma chave emitida em seu painel.",
+    "subtitle": "O passaporte mundial de produtos é legível por máquina. Dados públicos não precisam de chave; dados próprios de uma empresa são lidos com uma chave emitida no seu painel",
     "public": {
       "title": "Leitura pública — sem chave",
       "body": "Pesquise e leia passaportes: nome, marca, fotos, atributos, tabela de tamanhos, documentos, garantia, restrições, bloqueio de exportação, ciclo de vida, variantes, avaliação média, confirmações de especialistas e ofertas em tempo real com preços e locais. Um passaporte pode ser referenciado pelo nosso slug, pelo nosso id ou por seu código de barras.",
@@ -12450,7 +12450,7 @@
     },
     "keys": {
       "title": "Dados da própria empresa — com chave",
-      "body": "O proprietário emite chaves no painel, seção Relatórios, e marca o que cada chave pode ler:",
+      "body": "O titular emite chaves no painel, na seção Relatórios, e marca o que cada chave pode ler:",
       "scope": {
         "sales:read": "recibos e o resumo do período",
         "events:read": "o feed de eventos da empresa",
@@ -12460,11 +12460,11 @@
       },
       "limits": "{hour} solicitações por hora por chave. Uma chave sem a permissão recebe 403 scope_missing — não uma lista vazia: uma resposta vazia soaria como «você não tem dados».",
       "journal": "Exportar o portfólio de produtos é registrado no registro da empresa: tirar dados da plataforma é uma ação separada. Leituras frequentes não são registradas ali — elas soterrariam o trabalho das pessoas; cada chave carrega o momento em que foi usada pela última vez.",
-      "csv": "Com format=csv, a resposta é byte por byte o mesmo arquivo que o painel exporta, então «exportar, corrigir uma coluna, importar» funciona pela API também."
+      "csv": "Com format=csv a resposta é, byte a byte, o mesmo arquivo que o painel exporta, então «exportar, corrigir uma coluna, importar» também se fecha pela API"
     },
     "write": {
       "title": "Gravação — com uma chave",
-      "body": "Duas permissões de escrita: offers:write para preços e stock:write para saldos. Toda escrita passa pela mesma função que o painel usa, então as mesmas proteções se aplicam: a permissão do fabricante para vender, o filtro por país, a exigência de licença, um recall ativo de produto e a regra de que só o dono do curso pode vender um curso.",
+      "body": "Dois direitos de escrita: offers:write para preços e stock:write para saldos. Toda escrita passa exatamente pela mesma função que o painel usa, então valem os mesmos controles: a permissão do fabricante para vender, o filtro de país, a exigência de licença, um recall de produto ativo e a regra de que só o dono do curso pode vender um curso",
       "partial": "Uma escrita é parcial: o que você não indicar não muda. Uma oferta carrega mais duas dezenas de campos — classe, passe, curso, garantia e termos por país — e substituir a linha inteira apagaria silenciosamente o que o seu sistema não conhece. Um campo desconhecido é recusado pelo nome em vez de ignorado.",
       "idempotency": "Repetir um PUT é inofensivo por natureza; repetir uma entrada de mercadorias não é. Passe external_id — a sua própria chave para a movimentação — e uma repetição retornará exatamente a mesma movimentação com duplicate: true em vez de colocar as mercadorias no estoque duas vezes",
       "kinds": "Movimentações aceitas: RECEIPT, ISSUE e ADJUST (uma correção precisa de uma observação). Uma transferência com uma transportadora não é aceita e informa isso: ela exige três etapas com um responsável por cada, e uma porta que só consegue fazer a primeira deixaria as mercadorias com a transportadora para sempre.",
@@ -12875,7 +12875,7 @@
     "education": "Formação",
     "certificates": "Certificados",
     "empty": "Esta pessoa ainda não abriu nada no perfil",
-    "emptySelf": "Seu perfil está fechado: tudo começa como privado, e você decide o que abrir. Abra campos no seu painel"
+    "emptySelf": "Seu perfil está fechado: tudo começa como privado e você decide o que abrir. Abra campos no seu painel"
   },
   "companyOffers": {
     "personTitle": "Ofertas de empresas",
@@ -13054,7 +13054,7 @@
     },
     "settings": {
       "title": "Notificações",
-      "intro": "Por onde vamos falar com você, com que frequência e quando ficar em silêncio. O feed no seu painel sempre guarda tudo — estas configurações só definem se vamos interromper você",
+      "intro": "Onde falar com você, com que frequência e quando ficar em silêncio. O feed no seu painel sempre guarda tudo — estas configurações só definem se vamos interromper você",
       "timezone": "Seu fuso horário",
       "timezoneNone": "Não definido",
       "timezoneGuess": "Usar {zone}",
@@ -13413,7 +13413,7 @@
       "forbidden": "Você pode ver o diário, mas para baixar é preciso ter acesso de edição a relatórios"
     },
     "elsewhere": {
-      "heading": "Em outras partes do seu gabinete",
+      "heading": "Em outras partes do seu painel",
       "reports": "Relatórios: receita, imposto, custo e margem para o período",
       "crypto": "Razão de crypto: moedas recebidas, convertidas e sacadas",
       "tax": "Regime tributário e o perfil do país",
@@ -13471,7 +13471,7 @@
       "SERVICES": "Serviços (autônomo)"
     },
     "positionLabel": "Cargo",
-    "roleLabel": "Função no painel após a assinatura",
+    "roleLabel": "Função no painel após assinatura",
     "roleHint": "Proprietário não pode ser concedido por contrato: isso permitiria que um contrato concedesse o direito de conceder direitos",
     "teamRoleLabel": "Função na equipe (opcional)",
     "teamRoleNone": "Direitos legados (editor vê todas as seções)",
@@ -13560,13 +13560,13 @@
     "submittedAt": "Enviado em {date}",
     "requestedLastDay": "Último dia de trabalho solicitado: {date}",
     "agreedLastDay": "Último dia de trabalho acordado: {date}",
-    "accessNote": "O acesso ao gabinete se encerra automaticamente no último dia de trabalho.",
+    "accessNote": "O acesso ao painel se encerra sozinho no último dia de trabalho",
     "noPdf": "Ainda não há PDF: imprima a página se precisar de uma cópia.",
     "staffCount": "Contratos em vigor: {count}",
     "error": {
       "kind_invalid": "Escolha o tipo de contrato.",
       "position_required": "Informe o cargo.",
-      "role_invalid": "Escolha uma função de gabinete na lista.",
+      "role_invalid": "Escolha uma função de painel na lista",
       "rate_required": "Um contrato de trabalho precisa de uma taxa.",
       "rate_invalid": "Informe a taxa como um número.",
       "currency_invalid": "Escolha uma moeda na lista.",
@@ -13595,7 +13595,7 @@
       "not_yours": "Este não é o seu contrato.",
       "user_not_found": "Nenhuma conta Trientes com este nome de usuário ou e-mail.",
       "no_termination": "Nada está aguardando uma decisão.",
-      "not_member_role": "Escolha uma função de gabinete."
+      "not_member_role": "Escolha uma função de painel"
     },
     "cancel": "Cancelar",
     "withdrawNotice": "Retirar o aviso",
@@ -14080,7 +14080,7 @@
     "fee": "O serviço de pagamento retém {percent}% de cada pagamento. A Trientes nunca mantém o seu dinheiro.",
     "wallet": {
       "title": "Passo 0 — sua carteira",
-      "hint": "Os pagamentos caem em uma carteira cripto que você controla. O app de carteira Trientes está a caminho; por enquanto use qualquer carteira que consiga fazer login no gabinete de pagamentos.",
+      "hint": "Pagamentos chegam em uma carteira cripto que você controla. O app de carteira da Trientes está a caminho; por enquanto use qualquer carteira que possa entrar no painel de pagamentos",
       "appStore": "App Store — em breve",
       "googlePlay": "Google Play — em breve",
       "soon": "Nosso próprio app de carteira ainda não foi publicado. Já tem uma carteira? Vá direto para o passo 1."
@@ -14093,7 +14093,7 @@
     "stateHidden": "Não encontrado",
     "step1": {
       "title": "1. Pegue o código",
-      "hint": "Cole este código no título do link no gabinete de pagamentos. Isso prova que o link é seu — ninguém consegue lhe entregar outro link para colar no lugar.",
+      "hint": "Cole este código no título do link no painel de pagamentos. Ele prova que o link é seu — ninguém pode lhe passar outro link para colar no lugar",
       "cta": "Pegar o código",
       "again": "Pegar um novo código",
       "until": "Válido até {when}"
@@ -14114,7 +14114,7 @@
     "savedReplace": "Substituído. O link antigo não pertence mais a esta página",
     "dropped": "Desconectado",
     "drop": "Desconectar",
-    "dropConfirm": "O link continua sendo seu no painel de pagamentos — nós só o esquecemos aqui. Aperte de novo para confirmar",
+    "dropConfirm": "O link continua sendo seu no painel de pagamentos — só vamos esquecê-lo aqui. Aperte de novo para confirmar",
     "dropYes": "Sim, desconectar",
     "copied": "Copiado",
     "copyLink": "Copiar o link",
@@ -14135,7 +14135,7 @@
       "widgetLabel": "Pagar"
     },
     "hiddenNote": "O serviço de pagamento não conhece mais este link. Crie um novo e conecte novamente",
-    "disabledNote": "O link está desligado no painel de pagamentos. Ligue-o de novo lá ou conecte outro",
+    "disabledNote": "O link está desativado no painel de pagamentos. Ative-o novamente lá ou conecte outro",
     "staleLogin": "Você entrou há algum tempo. Confirme que é você — esta página altera para onde o seu dinheiro vai",
     "reauth": "Confirmar que sou eu",
     "safetyNote": "Nunca guardamos suas chaves e nunca tocamos no dinheiro. Só lembramos o número do link para que suas páginas possam mostrar um botão Pagar",
@@ -14148,10 +14148,10 @@
       "bad_link": "Isto não é um link de pagamento Trientes",
       "too_many_checks": "Muitas verificações seguidas. Tente de novo em uma hora",
       "link_missing": "O serviço de pagamento não conhece este link",
-      "link_off": "Este link está desativado no painel de pagamento",
+      "link_off": "Este link está desativado no painel de pagamentos",
       "link_later": "O serviço de pagamento não respondeu. Tente novamente em alguns minutos",
       "stale_login": "Você entrou há algum tempo — confirme primeiro que é você",
-      "code_required": "Coloque o código no título do link no painel de pagamento e depois verifique novamente",
+      "code_required": "Coloque o código no título do link no painel de pagamentos e então verifique novamente",
       "same_link": "Este link já está conectado"
     },
     "notify": {}

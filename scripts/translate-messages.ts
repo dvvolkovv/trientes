@@ -477,6 +477,60 @@ const GLOSSARY: Record<string, string> = {
     // в названии шага обе части обязаны быть существительными.
     "preview and publish (step name) → предпросмотр и публикация",
   ].join("\n"),
+  /**
+   * Починка IC: слово «кабинет» ушло в переводы чужим и неверным.
+   *
+   * Живая проверка 21 декабря: по-немецки стояло «Kabinett» (это кабинет министров или
+   * шкаф) и 35 раз английское «Cabinet» прямо в немецкой прозе; по-корейски «캐비닛» и
+   * по-японски «キャビネット» — транслитерация английского, то есть мебель; по-турецки
+   * «Kabin» — кабина самолёта; в испанском и португальском в прозе всплывал «gabinete»
+   * при выбранном «Panel/Painel»; по-французски заголовок «Espace», а рядом «Retour au
+   * cabinet». Одна вещь разными словами — болезнь BQ, и половина этих слов вдобавок
+   * неверна. Здесь слово закреплено за каждым языком.
+   */
+  de: [
+    "Trientes — brand name, never translate.",
+    "cabinet (user area) → Mein Konto (short: Konto), never «Kabinett», never «Cabinet»",
+    "business cabinet → Unternehmenskonto; payment cabinet (pay.trientes.com) → Zahlungsportal",
+    "Use informal 'du' consistently, as common on German product UIs.",
+  ].join("\n"),
+  fr: [
+    "Trientes — brand name, never translate.",
+    "cabinet (user area) → espace personnel (short: espace), never «cabinet»",
+    "business cabinet → espace entreprise; payment cabinet → espace de paiement",
+  ].join("\n"),
+  es: [
+    "Trientes — brand name, never translate.",
+    "cabinet (user area) → panel, never «gabinete»",
+    "business cabinet → panel de empresa; payment cabinet → panel de pagos",
+  ].join("\n"),
+  "pt-BR": [
+    "Trientes — brand name, never translate.",
+    "cabinet (user area) → painel, never «gabinete»",
+    "business cabinet → painel da empresa; payment cabinet → painel de pagamentos",
+  ].join("\n"),
+  tr: [
+    "Trientes — brand name, never translate.",
+    "cabinet (user area) → panel, never «kabin» (kabin = aircraft cabin)",
+    "business cabinet → işletme paneli; payment cabinet → ödeme paneli",
+  ].join("\n"),
+  ko: [
+    "Trientes — brand name, never translate.",
+    "cabinet (user area) → 마이페이지, never «캐비닛» (that word means a furniture cabinet)",
+    "business cabinet → 비즈니스 페이지; payment cabinet → 결제 페이지",
+    "Never leave English words or clauses inside a Korean string.",
+  ].join("\n"),
+  ja: [
+    "Trientes — brand name, never translate.",
+    "cabinet (user area) → マイページ, never «キャビネット» (that word means a furniture cabinet)",
+    "business cabinet → ビジネスページ; payment cabinet → 決済ページ",
+    "Never leave English words or clauses inside a Japanese string.",
+  ].join("\n"),
+  "zh-CN": [
+    "Trientes — brand name, never translate.",
+    "cabinet (user area) → 个人中心; business cabinet → 企业中心; payment cabinet → 支付中心",
+    "Never leave English words or clauses inside a Chinese string.",
+  ].join("\n"),
   hr: [
     "Trientes — brand name, never translate.",
     // Слайс GT: мастер запуска предприятия. «Company details» — именно «данные компании»:
@@ -509,7 +563,9 @@ const GLOSSARY: Record<string, string> = {
     "fee → naknada; gas → gas; block → blok; finality → konačnost",
     "staking → stakanje; validator → validator; mining → rudarenje",
     "listing → uvrštenje; request → zahtjev; alert → upozorenje",
-    "cabinet (user area) → profil; business cabinet → poslovni profil",
+    // Починка IC: «profil» в хорватском занят разделом «Профиль» **внутри** кабинета (BT),
+    // и одним словом звались две разные вещи — болезнь BQ.
+    "cabinet (user area) → moj račun, never «profil» (profil = the Profile section inside it); business cabinet → poslovni račun",
     "point (physical place accepting crypto) → lokacija",
     "merchant → trgovac; navigator (map of places) → navigator",
     "sign in → prijava; sign up / register → registracija; settings → postavke",
@@ -532,7 +588,8 @@ const GLOSSARY: Record<string, string> = {
     "fee → poplatok; gas → gas; block → blok; finality → finalita",
     "staking → staking; validator → validátor; mining → mining",
     "listing → zaradenie; request → žiadosť; alert → upozornenie",
-    "cabinet (user area) → profil; business cabinet → firemný profil",
+    // Починка IC: та же причина, что в хорватском — «profil» это раздел внутри кабинета.
+    "cabinet (user area) → môj účet, never «profil» (profil = the Profile section inside it); business cabinet → firemný účet",
     "point (physical place accepting crypto) → miesto",
     "merchant → obchodník; navigator (map of places) → navigátor",
     "sign in → prihlásenie; sign up / register → registrácia; settings → nastavenia",

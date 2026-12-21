@@ -18,7 +18,7 @@
     "themeSystem": "System",
     "markets": "Märkte",
     "business": "Unternehmen",
-    "cabinet": "Kabinett",
+    "cabinet": "Mein Konto",
     "fintech": "Fintech",
     "companies": "Unternehmen",
     "services": "Dienste",
@@ -105,7 +105,7 @@
       "exchange": "DEX",
       "crypto": "Krypto",
       "notifications": "Meldungen",
-      "cabinet": "Kabinett",
+      "cabinet": "Konto",
       "login": "Anmelden"
     },
     "install": {
@@ -286,7 +286,7 @@
       "claim_pending": "Jemand hat diesen Ort bereits beansprucht und wir prüfen dies gerade.",
       "too_many_pending": "Du hast zu viele Orte, die auf eine Prüfung warten.",
       "type_invalid": "Nicht unterstützter Ortstyp.",
-      "name_required": "Der Ort hat keinen Namen — füge in deinem Bereich einen hinzu.",
+      "name_required": "Der Ort hat keinen Namen — füge einen in deinem Konto hinzu.",
       "coords_invalid": "Der Ort hat keine verwendbaren Koordinaten.",
       "website_invalid": "Die Website-Adresse ist nicht gültig.",
       "logo_invalid": "Die Logo-Adresse ist nicht gültig."
@@ -1151,10 +1151,10 @@
         "title": "Support-Anfrage",
         "topic": "Thema",
         "company": "Zum Unternehmen",
-        "locale": "Sprache des Kontos",
+        "locale": "Kontosprache",
         "body": "Was die Person geschrieben hat",
         "sent": "Gesendet",
-        "hint": "Die Person liest deine Antworten im obigen Verlauf; das Schließen der Anfrage schickt ihr außerdem eine Benachrichtigung in der Sprache ihres Kontos",
+        "hint": "Die Person liest deine Antworten im obigen Thread; das Schließen der Anfrage sendet ihr außerdem eine Benachrichtigung in ihrer Kontosprache",
         "singleSignOff": "Eine Support-Anfrage braucht eine Unterschrift: Ihr Schließen veröffentlicht nichts"
       },
       "dispute": {
@@ -1957,7 +1957,7 @@
       "more": "{count} weitere entlang der Strecke — Interessen oder Korridor eingrenzen",
       "truncated": "Zu viele Orte entlang dieser Route; die Liste ist nicht vollständig.",
       "guestHint": "Melde dich an, um auszuwählen, nach welchen Orten gesucht werden soll.",
-      "prefsHint": "Interessen und der Korridor sind in deinem Account.",
+      "prefsHint": "Interessen und der Korridor liegen in deinem Konto",
       "cryptoOnly": "Dies sind Orte, die Krypto akzeptieren — nicht jeder Stopp auf der Strecke.",
       "markHint": "Ein markierter Ort ist eine Erinnerung, kein Umweg: Die Route bleibt wie sie ist, und die Stimme informiert dich, bevor du ihn erreichst.",
       "open": "Auf Karte anzeigen",
@@ -2147,7 +2147,7 @@
           "not_pending": "Diese Einladung wurde bereits beantwortet."
         }
       },
-      "inviteSentPending": "Einladung gesendet — sie erscheint in deren Bereich und wartet auf deren Antwort."
+      "inviteSentPending": "Einladung gesendet — sie erscheint in ihrem Konto und wartet auf ihre Antwort."
     },
     "kyb": {
       "title": "Geschäftsprüfung (KYB)",
@@ -2619,8 +2619,8 @@
     "tile": {},
     "modules": {
       "title": "Geschäftsaktivitäten und Module",
-      "subtitle": "Wählen Sie aus, was das Unternehmen macht. Das Cockpit zeigt dann nur die Bereiche, die Sie brauchen — ein Yoga-Studio sieht keine Lager, ein Laden keinen Kursplan.",
-      "unset": "Geschäftsaktivitäten sind noch nicht gewählt, daher wird jedes Modul angezeigt. Wählen Sie die Aktivitäten, und das Cockpit behält nur, was Sie brauchen.",
+      "subtitle": "Wähle, was das Unternehmen macht. Das Konto zeigt dir dann nur die Bereiche, die du brauchst — ein Yogastudio sieht keine Lager, ein Laden keinen Kursplan.",
+      "unset": "Die Geschäftstätigkeiten sind noch nicht gewählt, daher werden alle Module angezeigt. Wähle die Tätigkeiten und das Konto behält nur, was du brauchst.",
       "activitiesTitle": "Was das Unternehmen macht",
       "activitiesHint": "Mehrere auf einmal sind in Ordnung: Ein Café mit Laden bekommt sowohl die Speisekarte als auch das Lager.",
       "modulesTitle": "Module",
@@ -2664,7 +2664,7 @@
       "offCount": "Sektionen deaktiviert: {count}. Öffnen, um Kasse, Berichte oder Zahlungen zu aktivieren",
       "mode": {
         "heading": "Arbeitsmodus",
-        "hint": "Nur Werbung bedeutet: keine Kasse, keine Berichte und keine Zahlungsannahme – im Cabinet bleiben die Karte und der Eintrag auf der Landkarte. Du kannst jederzeit umschalten.",
+        "hint": "Nur Werbung bedeutet keine Kasse, keine Berichte und keine Zahlungsannahme — das Konto behält nur die Ausstellung und die Karte. Du kannst das jederzeit ändern.",
         "ads": "Nur Werbung",
         "adsHint": "Karte, Punkte auf der Landkarte, Waren und Dienstleistungen mit Preisen, Aktionen.",
         "sales": "Werbung und Verkauf",
@@ -2693,7 +2693,7 @@
       },
       "todoHint": {
         "profile": "Rechtlicher Name, Land und Stadt – der Moderator liest sie, wenn er über die Listung entscheidet.",
-        "activities": "Wähle, was das Unternehmen tut: Das Cabinet behält nur die Bereiche, die du brauchst.",
+        "activities": "Wähle, was das Unternehmen macht: Das Konto behält nur die Bereiche, die du brauchst.",
         "place": "Beschreibung und Logo ausfüllen, den Ort hinzufügen, an den die Kunden kommen.",
         "items": "Den ersten Pass mit seinem Preis anlegen – genau das zeigt das Schaufenster.",
         "marketing": "Eine Aktion, ein Banner auf der Karte oder ein Cashback-Satz.",
@@ -2702,7 +2702,7 @@
       },
       "doneHint": {
         "profile": "Daten sind vorhanden.",
-        "activities": "Tätigkeiten sind gewählt, das Cabinet ist darauf abgestimmt.",
+        "activities": "Tätigkeiten sind gewählt, das Konto ist darauf abgestimmt.",
         "place": "Die Karte ist ausgefüllt und der Punkt ist auf der Landkarte.",
         "items": "Es gibt etwas zu verkaufen und es ist verfügbar.",
         "marketing": "Marketing wurde gestartet.",
@@ -2743,8 +2743,8 @@
     "kybUploading": "Wird hochgeladen…"
   },
   "cabinet": {
-    "kicker": "Bereich · Kabinett",
-    "title": "Ihr Kabinett",
+    "kicker": "Bereich · Mein Konto",
+    "title": "Dein Konto",
     "subtitle": "Verwalten Sie Profil, Einstellungen und Benachrichtigungen.",
     "profile": {
       "title": "Profil",
@@ -2976,7 +2976,7 @@
       }
     },
     "hub": {
-      "back": "Zurück zum Cabinet",
+      "back": "Zurück zum Konto",
       "editProfile": "Profil bearbeiten",
       "noEmail": "Noch keine E-Mail",
       "hint": {
@@ -3028,7 +3028,7 @@
       "passwordNone": "Du meldest dich über Google, GitHub oder Telegram an. Ein Passwort gibt dir eine zweite Anmeldemöglichkeit.",
       "mfa": {
         "title": "Zwei-Faktor-Authentifizierung",
-        "note": "Zusätzlich zu deinem Passwort ein Code aus einer Authenticator‑App. Sobald sie aktiviert ist, wird der Code jedes Mal abgefragt, wenn du deinen Bereich öffnest.",
+        "note": "Ein Code aus einer Authenticator-App zusätzlich zu deinem Passwort. Sobald er aktiviert ist, wird der Code jedes Mal abgefragt, wenn du dein Konto öffnest.",
         "staffNote": "Mitarbeiterkonten müssen den zweiten Faktor aktiviert lassen: Der Code wird bei jeder Anmeldung im Admin‑Bereich abgefragt.",
         "on": "Aktiv seit {date}.",
         "off": "Noch nicht eingerichtet.",
@@ -4707,7 +4707,7 @@
       }
     },
     "companyInvite": {
-      "text": "{company} lädt Sie ein, ihrem Team auf Trientes beizutreten. Öffnen Sie Ihren Account, um anzunehmen oder abzulehnen",
+      "text": "{company} lädt dich ein, ihrem Team auf Trientes beizutreten. Öffne dein Konto, um anzunehmen oder abzulehnen.",
       "subject": "Teameinladung von {company}"
     },
     "serviceOrder": {
@@ -4715,11 +4715,11 @@
       "body": "In Ihrem Serviceauftrag hat sich etwas getan: {what}."
     },
     "dossierRequest": {
-      "text": "{company} bittet um Zugriff auf dein Dossier auf Trientes. Öffne deinen Bereich, um alle Dokumente freizugeben, nur ausgewählte zuzulassen oder abzulehnen.",
+      "text": "{company} bittet um Zugriff auf dein Dossier auf Trientes. Öffne dein Konto, um alle Dokumente, ausgewählte oder keinen freizugeben.",
       "subject": "Anfrage auf Dossierzugriff von {company}"
     },
     "dossierGranted": {
-      "text": "Ein Spezialist hat dir sein Dossier auf Trientes freigegeben. Öffne deinen Unternehmensbereich, um es zu lesen.",
+      "text": "Eine Fachkraft hat dir ihr Dossier auf Trientes geöffnet. Öffne dein Unternehmenskonto, um es zu lesen.",
       "subject": "Dossierzugriff gewährt"
     },
     "dossierDenied": {
@@ -4813,7 +4813,7 @@
         "subject": "Erinnerung: {name} um {when}",
         "body": "{company} · „{name}“\n{when}\n{place}",
         "link": "Stream-Link: {url}",
-        "linkSoon": "Der Stream-Link erscheint in deinem Bereich {min} Min vor dem Start."
+        "linkSoon": "Der Stream-Link erscheint in deinem Konto {min} Min vor dem Start."
       },
       "cancelledBatch": {
         "subject": "Kurse abgesagt: {name}",
@@ -4821,7 +4821,7 @@
       },
       "waitlistOffer": {
         "subject": "Ein Platz ist frei geworden: {name}",
-        "body": "Ein Platz ist bei „{name}“ ({company}) frei geworden, {when}.\n\nEr ist bis {until} für Sie reserviert. Nehmen Sie ihn in Ihrem Konto an, sonst geht er an die nächste Person in der Warteschlange."
+        "body": "Ein Platz ist frei geworden bei „{name}“ ({company}), {when}.\n\nEr ist bis {until} für dich reserviert. Nimm ihn in deinem Konto, sonst geht er an die nächste Person in der Warteschlange."
       },
       "waitlistCancelled": {
         "subject": "Kurs abgesagt: {name}",
@@ -4829,7 +4829,7 @@
       },
       "contactsAsked": {
         "subject": "{company} bittet um deine Kontaktdaten",
-        "body": "Das Studio {company} möchte deine Telefonnummer und E-Mail-Adresse sehen, damit es dich zu Kursen kontaktieren kann. Du entscheidest: Öffne sie in deinem Konto unter „Meine Kurse“ oder lass Nachrichten nur in Trientes"
+        "body": "Das Studio {company} möchte deine Telefonnummer und E-Mail sehen, um dich zu Kursen zu kontaktieren. Du entscheidest: gib sie in deinem Konto unter „Meine Kurse“ frei oder lass Nachrichten nur in Trientes zu."
       },
       "remindManual": {
         "subject": "Erinnerung: {name}",
@@ -4849,7 +4849,7 @@
     "passes": {
       "issued": {
         "subject": "Ihr Pass bei {company}",
-        "body": "Ein Pass von {company}: {name} ({terms}).\n\nAktivierungscode: {code}\n\nAktiviere ihn in deinem Trientes-Konto — der Gültigkeitszeitraum beginnt in diesem Moment. Der Code funktioniert bis {until}."
+        "body": "Ein Pass von {company}: {name} ({terms}).\n\nAktivierungscode: {code}\n\nAktiviere ihn in deinem Trientes-Konto – der Gültigkeitszeitraum startet in diesem Moment. Der Code funktioniert bis {until}."
       },
       "visit": {
         "subject": "Ein Besuch wurde auf Ihrem Pass verbucht",
@@ -4888,7 +4888,7 @@
     "recall": {
       "recall_seller_withdraw": {
         "subject": "Rückruf: Verkauf von {name} stoppen",
-        "body": "Der Hersteller hat {name} zurückgerufen. Chargen: {batches}. Grund: {reason}. Anleitung für Käufer: {instruction}\n\nDein Preis ist aus dem Regal. Wenn keine der zurückgerufenen Chargen in deinem Regal ist, öffne den Artikel in deinem Schrank und bestätige die Prüfung — dein Preis kehrt zurück."
+        "body": "Der Hersteller hat {name} zurückgerufen. Chargen: {batches}. Grund: {reason}. Anleitung für Käufer: {instruction}\n\nDein Preis ist aus dem Regal genommen. Wenn keine der zurückgerufenen Chargen in deinem Regal ist, öffne den Artikel in deinem Konto und bestätige die Prüfung – dein Preis wird wiederhergestellt."
       },
       "recall_seller_block": {
         "subject": "Rückruf: Verkäufe von {name} sind blockiert",
@@ -4928,7 +4928,7 @@
     "productMember": {
       "invited": {
         "subject": "Sie sind zum Pass \"{product}\" eingeladen",
-        "text": "{steward} lädt Sie ein, beim Ausfüllen des Passes \"{product}\" zu helfen. Vorgeschlagene Blöcke: {blocks}. Öffnen Sie Ihr Cabinet, um anzunehmen und auszuwählen, welches Ihrer Unternehmen beitritt."
+        "text": "{steward} lädt dich ein, beim Ausfüllen des Passes „{product}“ zu helfen. Vorgeschlagene Blöcke: {blocks}. Öffne dein Konto, um anzunehmen und auszuwählen, welches deiner Unternehmen mitmacht."
       },
       "joined": {
         "subject": "Neuer Teilnehmer in \"{product}\"",
@@ -5000,7 +5000,7 @@
     "priceRequest": {
       "opened": {
         "subject": "Ein Käufer fragt nach einem Preis: {product}",
-        "body": "Ein Käufer hat einen Preis für {product} angefragt. Antworte in deinem Konto"
+        "body": "Ein Käufer hat einen Preis für {product} angefragt. Antworte in deinem Konto."
       },
       "round_seller": {
         "subject": "Der Verkäufer hat zum Preis geantwortet: {product}",
@@ -5032,7 +5032,7 @@
     "companyOffer": {
       "offer": {
         "subject": "{company} hat ein Angebot für dich",
-        "body": "{company} hat dir auf Trientes geschrieben. Öffne dein Konto, um anzunehmen, abzulehnen oder zu antworten"
+        "body": "{company} hat dir auf Trientes geschrieben. Öffne dein Konto, um anzunehmen, abzulehnen oder zu antworten."
       },
       "reply": {
         "subject": "{company} hat geantwortet",
@@ -5049,17 +5049,17 @@
     },
     "referral": {
       "subject": "Deine Empfehlung hat zu einem Kauf geführt",
-      "text": "Dein Link hat einen Kauf gebracht: {product} bei {company}.\n\nDir zugesagt: {amount}. Es wird etwa um {date} bereit, wenn die Rückgabefrist des Verkäufers endet.\n\nEs wird noch nichts ausgezahlt: Die Plattform hat kein Wallet. Alle deine Empfehlungen findest du in deinem Bereich."
+      "text": "Dein Link hat einen Kauf gebracht: {product} bei {company}.\n\nDir versprochen: {amount}. Es wird etwa um {date} bereit, wenn das Rückgaberecht des Verkäufers abläuft.\n\nEs wird noch nichts ausgezahlt: Die Plattform hat kein Wallet. Alle deine Empfehlungen findest du in deinem Konto."
     },
     "support": {
       "resolved": {
         "subject": "Ihre Support-Anfrage wurde gelöst",
-        "body": "Wir haben Ihre Support-Anfrage als gelöst geschlossen. Der gesamte Verlauf bleibt in Ihrem Benutzerbereich",
+        "body": "Wir haben deine Support-Anfrage als gelöst geschlossen. Der gesamte Verlauf bleibt in deinem Konto.",
         "bodyWithReason": "Wir haben Ihre Support-Anfrage als gelöst geschlossen. {reason}"
       },
       "closed": {
         "subject": "Ihre Support-Anfrage ist geschlossen",
-        "body": "Wir haben Ihre Support-Anfrage geschlossen. Der gesamte Verlauf bleibt in Ihrem Bereich erhalten",
+        "body": "Wir haben deine Support-Anfrage geschlossen. Der gesamte Verlauf bleibt in deinem Konto.",
         "bodyWithReason": "Wir haben Ihre Support-Anfrage geschlossen. {reason}"
       }
     },
@@ -5197,7 +5197,7 @@
     "employment": {
       "sent": {
         "subject": "Arbeitsvertrag von {company}",
-        "text": "📄 {company} hat dir einen Vertrag für die Position {position} geschickt. Lies ihn und unterschreibe ihn in deinem Schreibtisch."
+        "text": "📄 {company} hat dir einen Vertrag für die Position {position} gesendet. Lies und unterschreibe ihn in deinem Konto."
       },
       "signed": {
         "subject": "Vertrag unterschrieben: {position}",
@@ -5229,11 +5229,11 @@
       },
       "ended": {
         "subject": "Letzter Arbeitstag ist vorbei: {position}",
-        "text": "Dein Vertrag für {position} ist beendet und der Zugriff auf den Schreibtisch ist geschlossen. Dein Profil, dein Rating und deine Arbeitshistorie bleiben bei dir."
+        "text": "Dein Vertrag für {position} ist beendet und der Kontozugriff ist geschlossen. Dein Profil, deine Bewertung und deine Arbeitshistorie bleiben bei dir."
       },
       "endedCompany": {
         "subject": "Vertrag beendet: {position}",
-        "text": "Der letzte Arbeitstag ist vorbei; der Zugriff auf den Schreibtisch für {position} ist geschlossen."
+        "text": "Der letzte Arbeitstag ist vorbei; der Kontozugriff für {position} ist geschlossen."
       }
     },
     "returns": {
@@ -5491,7 +5491,7 @@
     "scanCreate": "Erstellen",
     "whereToBuy": {
       "heading": "Wo kaufen",
-      "empty": "Niemand verkauft das bisher. Wenn doch, veröffentliche deinen Preis in deinem Unternehmensbereich",
+      "empty": "Niemand verkauft das bisher. Wenn du es tust, veröffentliche deinen Preis aus deinem Unternehmenskonto.",
       "inStock": "Auf Lager",
       "outOfStock": "Derzeit nicht auf Lager",
       "cashback": "Cashback {percent}%",
@@ -6021,7 +6021,7 @@
       "note": "Was Sie brauchen und warum",
       "send": "Senden",
       "cancel": "Abbrechen",
-      "hint": "Der Verkäufer antwortet in Ihrem Bereich. Die Zahlung erfolgt außerhalb der Plattform.",
+      "hint": "Der Verkäufer antwortet in deinem Konto. Die Zahlung erfolgt außerhalb der Plattform.",
       "error": {
         "generic": "Die Anfrage konnte nicht gesendet werden.",
         "unauth": "Melden Sie sich zuerst an.",
@@ -6249,7 +6249,7 @@
     "ask": {
       "note": "Ihre Frage geht in das Postfach des Verkäufers; die Antwort landet in Ihren «Nachrichten an Shops».",
       "button": "Verkäufer fragen",
-      "member": "Das ist Ihr eigener Shop – antworten Sie aus dem Firmenkonto."
+      "member": "Das ist dein eigener Store – antworte über dein Unternehmenskonto"
     },
     "referralBadge": "Empfohlen von {who}"
   },
@@ -6530,7 +6530,7 @@
         "documents": "Dokumente und Bestätigungen",
         "history": "Passnummer, wer ihn erstellt hat und der Bearbeitungsverlauf"
       },
-      "keptHeading": "Bleibt in Ihrem Bereich",
+      "keptHeading": "Bleibt in deinem Konto",
       "keptField": {
         "purchasePrice": "Einkaufspreis und Marge",
         "suppliers": "Lieferanten, Lieferaufträge und Verträge",
@@ -6620,7 +6620,7 @@
         "loading": "Pass wird geprüft…",
         "publishedHint": "Der Pass ist in der Trientes-Cloud veröffentlicht und dein Angebot steht im Schaufenster",
         "viewAsBuyer": "Als Käufer ansehen",
-        "toPassport": "Pass im Cabinet öffnen",
+        "toPassport": "Passport im Konto öffnen",
         "claimHint": "Du hast angegeben, dass dies dein eigenes Produkt ist. Bestätige die Herstellerrechte, dann erhält die Karte ein Markenzeichen.",
         "claim": "Bestätigen, dass dies deine Marke ist"
       },
@@ -6957,7 +6957,7 @@
       "invitePending": "Eingeladen: {blocks}. Warten auf eine Antwort bis {date}",
       "dropInvite": "Einladung zurückziehen",
       "inviteHeading": "Teilnehmer einladen",
-      "inviteHint": "Geben Sie den Benutzernamen der Person ein, die Sie einladen. Sie wählt, welches ihrer Unternehmen dem Pass beitritt: Der Teilnehmer ist ein Unternehmen, und dessen eigenes Cabinet entscheidet, welche seiner Mitarbeitenden am Pass arbeiten. Hat die Person kein eigenes Unternehmen, laden Sie sie stattdessen in Ihr Team ein und geben Sie ihr eine Rolle, die nur den Bereich Produkte öffnet.",
+      "inviteHint": "Gib den Benutzernamen der Person ein, die du einlädst. Sie wählt, welche ihrer Firmen dem Passport beitritt: Der Teilnehmer ist eine Firma und ihr eigenes Konto entscheidet, welche Mitarbeitenden am Passport arbeiten. Wenn die Person keine eigene Firma hat, lade sie stattdessen in dein Team ein und gib ihr eine Rolle, die nur den Bereich Produkte öffnet",
       "identifierPlaceholder": "Benutzername oder E‑Mail",
       "daysLabel": "Zugriffszeitraum in Tagen (leer lassen für keine Begrenzung)",
       "daysPlaceholder": "zum Beispiel 90",
@@ -8195,7 +8195,7 @@
     "journalLink": "Aktivitätsprotokoll öffnen →",
     "roles": {
       "title": "Rollen",
-      "subtitle": "Eine Rolle ist ein Satz von Berechtigungen pro Bereich des Kontos. Beginnen Sie mit einer Vorlage und aktivieren Sie dann, was Sie benötigen.",
+      "subtitle": "Eine Rolle ist ein Satz von Berechtigungen pro Kontobereich. Starte mit einer Vorlage und markiere dann, was du brauchst.",
       "empty": "Noch keine Rollen — Ihr Team verwendet die grundlegenden Rollen Eigentümer/Bearbeiter/Betrachter.",
       "newTitle": "Neue Rolle",
       "editTitle": "Rolle bearbeiten",
@@ -8245,7 +8245,7 @@
         "forbidden": "Nur Eigentümer.",
         "name_invalid": "Gib der Rolle einen Namen mit 2 bis 40 Zeichen.",
         "name_taken": "Eine Rolle mit diesem Namen existiert bereits.",
-        "permissions_empty": "Wähle mindestens eine Berechtigung — eine Rolle ohne Berechtigungen blendet den Bereich vollständig aus.",
+        "permissions_empty": "Wähle mindestens eine Berechtigung aus – eine Rolle ohne Berechtigungen blendet das Konto vollständig aus.",
         "too_many": "Zu viele Rollen — lösche zuerst eine.",
         "not_found": "Diese Rolle existiert nicht mehr."
       }
@@ -8487,7 +8487,7 @@
       "PRODUCT_IMAGE_GENERATED": "Produktbild mit KI erstellt",
       "PRODUCT_IMAGE_SAVED": "KI-Bild im Pass gespeichert",
       "COMPANY_ACTIVITIES_SET": "Geschäftstätigkeiten festgelegt",
-      "COMPANY_MODULE_SET": "Cabinet-Modul gewechselt",
+      "COMPANY_MODULE_SET": "Kontomodul gewechselt",
       "COMPANY_MODE_SET": "Arbeitsmodus gewechselt",
       "CLASS_GROUP_MESSAGE": "Hat in die Klassengruppe geschrieben",
       "CLASS_HOMEWORK_SENT": "Hausaufgabe nach dem Unterricht gestellt",
@@ -8770,7 +8770,7 @@
     "supplierName": "Name",
     "portalCompany": "Unternehmen auf Trientes",
     "portalNone": "Nicht auf Trientes",
-    "portalHint": "Ein Lieferant, der selbst ein Unternehmen auf Trientes ist, erhält ein Portal: Ihre Bestellung öffnet sich in deren eigenem Bereich, und dort bestätigen sie das Datum. Für alle anderen bleibt die Bestellung Ihr eigenes Dokument.",
+    "portalHint": "Ein Lieferant, der selbst ein Unternehmen auf Trientes ist, erhält ein Portal: Deine Bestellung wird in seinem eigenen Konto geöffnet und er bestätigt dort das Datum. Für alle anderen bleibt die Bestellung dein eigenes Dokument.",
     "contactName": "Kontaktperson",
     "email": "E-Mail",
     "phone": "Telefon",
@@ -8985,7 +8985,7 @@
     "threadEmpty": "Noch keine Nachrichten.",
     "threadPlaceholder": "Schreiben Sie an die Gegenseite dieser Bestellung",
     "threadSend": "Senden",
-    "threadNoPortal": "Dieser Lieferant hat kein Cabinet auf der Plattform, daher gibt es hier niemanden, der eine Nachricht lesen kann — rufen Sie an oder schreiben Sie eine E-Mail.",
+    "threadNoPortal": "Dieser Lieferant hat kein Konto auf der Plattform, daher liest hier niemand eine Nachricht – rufe an oder schreib eine E-Mail.",
     "threadClosed": "Die Bestellung ist geschlossen: Der Thread ist schreibgeschützt.",
     "proposeNotePlaceholder": "warum, falls hilfreich",
     "changesHeadingSelf": "Ihr Vorschlag zu den Positionen",
@@ -9077,7 +9077,7 @@
     "mySubtitle": "Eine Unterhaltung pro Shop: Deine Fragen und deren Antworten.",
     "myEmpty": "Du hast noch keinem Shop geschrieben.",
     "myCount": "Unterhaltungen: {count}",
-    "backToCabinet": "Kabinett",
+    "backToCabinet": "Konto",
     "errors": {
       "body_required": "Schreibe zuerst eine Nachricht.",
       "body_too_long": "Die Nachricht ist zu lang.",
@@ -9085,7 +9085,7 @@
       "unanswered_limit": "Warte auf die Antwort des Shops, bevor du erneut schreibst.",
       "blocked": "Der Shop hat diese Unterhaltung geschlossen.",
       "company_inactive": "Dieser Shop nimmt derzeit keine Nachrichten entgegen.",
-      "own_company": "Das ist dein eigener Shop — antworte aus dessen Kabinett.",
+      "own_company": "Das ist dein eigener Shop – antworte aus seinem Konto.",
       "reason_too_short": "Schreibe den Grund in wenigen Worten oder lasse das Feld leer.",
       "forbidden": "Du bist nicht berechtigt, das zu tun.",
       "not_found": "Die Unterhaltung existiert nicht mehr.",
@@ -9448,7 +9448,7 @@
     "kicker": "Projekteinladung",
     "proved": "Wir haben bestätigt, dass die E-Mail von {domain} kam.",
     "what": {
-      "COIN_CARD": "Akzeptiere sie und die Coin-Karte gehört dir: Beschreibung, Logo, Links, Tokenomics und der Rest sind in deinem Bereich bearbeitbar.",
+      "COIN_CARD": "Nimm sie an, und die Coin-Karte gehört dir: Beschreibung, Logo, Links, Tokenomics und der Rest sind in deinem Konto bearbeitbar.",
       "FINTECH": "Akzeptiere sie und das Fintech-Profil gehört dir, um es aktuell zu halten.",
       "PRODUCT": "Akzeptieren Sie es, und der Produktpass gehört Ihrem Unternehmen: Sie entscheiden über von Verkäufern vorgeschlagene Änderungen, und Sie legen die Markenfakten fest — Garantie, Dokumente, Zertifizierung."
     },
@@ -9511,14 +9511,14 @@
     "record": "Beleg erfassen",
     "saving": "Wird erfasst…",
     "doneHeading": "Beleg Nr. {number} erfasst",
-    "doneHint": "Zeigen Sie dem Kunden den QR-Code — der Beleg öffnet sich auf seinem Handy und er kann ihn in seiner Ablage behalten.",
+    "doneHint": "Zeige dem Kunden den QR-Code – der Beleg öffnet sich auf seinem Handy und er kann ihn in seinem Konto speichern.",
     "shareTitle": "Ihr Beleg",
     "shareText": "Beleg Nr. {number}",
     "openReceipt": "Beleg öffnen",
     "newSale": "Neuer Verkauf",
     "showAgain": "QR erneut anzeigen",
     "reissueHint": "Dies ist ein neuer Link; der vorherige funktioniert nicht mehr.",
-    "alreadyClaimed": "Der Kunde hat diesen Beleg bereits in seiner Ablage gespeichert.",
+    "alreadyClaimed": "Der Kunde hat diesen Beleg bereits in seinem Konto gespeichert.",
     "cancel": "Beleg stornieren",
     "cancelReason": "Warum wird storniert?",
     "cancelConfirm": "Stornieren und Waren zurück ins Regal legen",
@@ -9570,7 +9570,7 @@
     "passName": "Ausgestellt an (Name des Käufers auf dem Pass vor der Aktivierung)",
     "passHint": "Der Pass wird mit dem Verkauf ausgestellt und der Aktivierungscode sofort per E-Mail versendet. Keine E-Mail — geben Sie dem Käufer den untenstehenden Code.",
     "passCodes": "Aktivierungscodes",
-    "passCodesHint": "Nur einmal angezeigt: Es wird nur der Hash gespeichert. Der Käufer aktiviert den Pass in seinem Bereich.",
+    "passCodesHint": "Nur einmal angezeigt: Es wird nur der Hash gespeichert. Der Käufer aktiviert den Pass in seinem Konto.",
     "negotiablePrice": "Verhandelbar",
     "lot": "Charge",
     "lotPick": "Charge auswählen",
@@ -9615,18 +9615,18 @@
     "cashbackPending": "Zum vom Verkäufer veröffentlichten Kurs. Die Gutschrift beginnt mit dem Plattform-Wallet.",
     "outsidePlatform": "Die Zahlung erfolgt außerhalb der Plattform; der Verkäufer ist für den Verkauf verantwortlich.",
     "cashier": "Kassierer: {name}",
-    "save": "In meiner Ablage speichern",
+    "save": "In meinem Konto speichern",
     "saving": "Speichern…",
-    "signInToSave": "Melde dich an, um diesen Beleg in deiner Ablage zu behalten.",
+    "signInToSave": "Melde dich an, um diesen Beleg in deinem Konto zu behalten.",
     "signIn": "Anmelden",
     "openMyReceipts": "Meine Belege öffnen",
-    "alreadyMine": "Dieser Beleg ist in deiner Ablage.",
+    "alreadyMine": "Dieser Beleg ist in deinem Konto.",
     "claimedByOther": "Dieser Beleg wurde bereits von einem anderen Kunden gespeichert.",
     "error": {
       "unauth": "Bitte melde dich erneut an.",
       "not_found": "Beleg nicht gefunden.",
       "already_claimed": "Dieser Beleg wurde bereits von einem anderen Kunden gespeichert.",
-      "already_yours": "Dieser Beleg ist bereits in deiner Ablage.",
+      "already_yours": "Dieser Beleg ist bereits in deinem Konto.",
       "company_not_listed": "Dieser Verkäufer ist derzeit nicht im Plattform-Schaufenster, daher kann der Beleg nicht gespeichert werden.",
       "link_expired": "Der Link ist abgelaufen. Bitte den Verkäufer, den QR-Code erneut zu zeigen."
     },
@@ -9726,7 +9726,7 @@
       "scopeHint": {
         "sales:read": "Belege und die Zusammenfassung für einen Zeitraum.",
         "events:read": "Verkäufe, Bestand und Kundenmeldungen als Feed.",
-        "catalogue:read": "Ihre Pässe und Angebote, als JSON oder dasselbe CSV wie im Cabinet.",
+        "catalogue:read": "Deine Pässe und Angebote, JSON oder dieselbe CSV wie im Konto",
         "offers:write": "Legen Sie Preis, Einheit, Cashback und Steuersatz fest, pausieren oder entfernen Sie Ihr Angebot, bitten Sie einen Hersteller um die Verkaufserlaubnis.",
         "stock:write": "Lesen Sie die Bestände all Ihrer Lager und buchen Sie Wareneingänge, Warenausgänge und Korrekturen. Ein Schlüssel hat keinen Point-of-Sale‑Geltungsbereich: Er gilt für das gesamte Unternehmen."
       },
@@ -9800,7 +9800,7 @@
     "noPurchase": "keine Käufe",
     "notReachable": "Mailings aus",
     "truncated": "Die Liste ist abgeschnitten — es werden nur die ersten Personen angezeigt.",
-    "anonymous": "Belege ohne zugeordneten Käufer: {count}. Diese Verkäufe sind für uns anonym: Der Käufer hat den Beleg nicht in ein Cabinet gespeichert.",
+    "anonymous": "Belege ohne zugeordneten Käufer: {count}. Diese Verkäufe sind für uns anonym: Der Käufer hat den Beleg nicht in einem Konto gespeichert",
     "privacy": "Sie sehen nur den Anmeldenamen. E-Mail und Telefon werden nicht angezeigt: Die Person hat sie Ihnen nicht gegeben.",
     "card": {
       "purchases": "Käufe",
@@ -9810,7 +9810,7 @@
       "followYes": "ja",
       "followNo": "nein",
       "mutedYes": "ja, Mailings stummgeschaltet",
-      "promosOff": "Shop-Mailings sind in jenem Cabinet deaktiviert",
+      "promosOff": "Shop-Mails sind in diesem Konto ausgeschaltet",
       "turnover": "Umsatz in diesem Shop",
       "noTurnover": "Noch keine abgeschlossenen Käufe.",
       "cashbackCounted": "Cashback erfasst: {amount}",
@@ -9990,18 +9990,18 @@
     "fee": "Der Zahlungsdienst behält {percent}% jeder Zahlung ein.",
     "payButton": "Bezahlen",
     "step1Title": "Schritt 1. Richten Sie Ihren Shop ein",
-    "step1Body": "Sie registrieren den Shop selbst im Trientes-Zahlungs-Cabinet: Shopname, den Coin und die Adresse, auf die Sie bezahlt werden möchten, sowie die Wallet, mit der Sie sich anmelden. Wir sind an diesem Schritt nicht beteiligt und sehen Ihre Schlüssel niemals.",
+    "step1Body": "Du registrierst den Shop selbst im Trientes-Zahlungsportal: Shopname, die Coin und die Adresse, auf die du bezahlt werden willst, und die Wallet, mit der du dich anmeldest. Wir sind an diesem Schritt nicht beteiligt und sehen deine Keys nie",
     "connect": "Zahlungen verbinden",
     "step2Title": "Schritt 2. Bestätigen Sie, dass der Link Ihnen gehört",
-    "step2Body": "Öffnen Sie im Zahlungs-Cabinet «Links» → Ihren Link → «Name» und fügen Sie diesen Code zum Linknamen hinzu. Das Cabinet signiert diese Änderung mit der Wallet Ihres Shops, sodass nur Sie das tun können. Nach dem Speichern können Sie den Code wieder aus dem Namen entfernen.",
-    "codeWarning": "Sie geben diesen Code selbst in Ihrem eigenen Cabinet ein. Geben Sie ihn niemals weiter — Trientes-Mitarbeiter werden nie danach fragen.",
+    "step2Body": "Öffne im Zahlungsportal «Links» → deinen Link → «Name» und füge diesen Code zum Linknamen hinzu. Das Portal signiert diese Änderung mit der Wallet deines Shops, sodass nur du sie durchführen kannst. Nach dem Speichern kannst du den Code wieder aus dem Namen entfernen",
+    "codeWarning": "Du tippst diesen Code selbst in deinem eigenen Konto. Gib ihn niemals jemandem weiter – Trientes-Mitarbeiter werden nie danach fragen",
     "getCode": "Code anfordern",
     "codeExpires": "Gültig bis {when}",
     "step3Title": "Schritt 3. Fügen Sie den Zahlungslink ein",
-    "step3Body": "Öffnen Sie im Zahlungs-Cabinet «Links» → «Neuer Link» und kopieren Sie die dort angegebene Adresse. Fügen Sie sie hier ein. Es wird nur die Link-ID gespeichert — der Bezahlen-Button wird daraus aufgebaut.",
+    "step3Body": "Öffne im Zahlungsportal «Links» → «Neuer Link» und kopiere die Adresse, die du dort bekommst. Füge sie hier ein. Es wird nur die Link-ID gespeichert – der Pay-Button wird daraus gebaut",
     "check": "Link prüfen",
     "confirmLine": "Shop: {merchant} ({merchantId}), Link: {title}, Betrag: {amount}",
-    "confirmWarning": "Den Shopnamen legt der Besitzer des Links fest; Trientes prüft ihn nicht. Vergleichen Sie die Shop-ID mit Ihrem Cabinet.",
+    "confirmWarning": "Der Shopname wird von demjenigen festgelegt, dem der Link gehört; Trientes prüft ihn nicht. Vergleiche die Shop-ID mit deinem Konto",
     "confirmDelayed": "Dieser Link gehört zu einem anderen Shop und wird daher erst ab {when} wirksam. Ihr aktueller Link funktioniert bis dahin weiter, und wir benachrichtigen Sie.",
     "confirmYes": "Ja, das ist mein Shop",
     "amountFree": "der Käufer wählt den Betrag",
@@ -10011,8 +10011,8 @@
     "removeConfirm": "Der Bezahlen-Button verschwindet von Ihrer Karte. Sie können ihn jederzeit wieder verbinden.",
     "removeYes": "Ja, entfernen",
     "removed": "Der Zahlungslink wurde entfernt.",
-    "disabledNote": "Der Zahlungsdienst meldet diesen Link in Ihrem Cabinet als ausgeschaltet. Käufer sehen das auf der Zahlungsseite.",
-    "hiddenMissing": "Der Zahlungsdienst kennt diesen Link nicht mehr, daher ist der Bezahlen-Button ausgeblendet. Erstellen Sie in Ihrem Cabinet einen neuen Link und fügen Sie ihn hier ein.",
+    "disabledNote": "Der Zahlungsdienst meldet diesen Link als in deinem Konto ausgeschaltet. Käufer sehen das auf der Zahlungsseite",
+    "hiddenMissing": "Der Zahlungsdienst kennt diesen Link nicht mehr, daher wird der Pay-Button verborgen. Erstelle einen neuen Link in deinem Konto und füge ihn hier ein",
     "hiddenMismatch": "Dieser Link meldet jetzt eine andere Shop-ID als die hier hinterlegte, daher ist der Bezahlen-Button ausgeblendet. Bitte kontaktieren Sie uns, bevor Sie ihn erneut verwenden.",
     "pendingTitle": "Eine Änderung steht aus",
     "pendingBody": "Ein Link des Shops {merchant} ({merchantId}) wird ab {when} wirksam.",
@@ -10031,7 +10031,7 @@
       "APPLIED": "Geplante Änderung angewendet",
       "CANCELLED": "Änderung abgebrochen",
       "REMOVED": "Link entfernt",
-      "DISABLED": "Link im Zahlungsbereich ausgeschaltet",
+      "DISABLED": "Link im Konto ausgeschaltet",
       "HIDDEN": "Pay-Button ausgeblendet"
     },
     "field": {
@@ -10051,12 +10051,12 @@
       "bad_link": "Das ist kein Trientes-Zahlungslink. Er muss wie https://trientes.org/exchange/#/l/pl_… aussehen oder die pl_…-ID selbst sein.",
       "too_many_checks": "Zu viele Prüfungen in der letzten Stunde. Versuchen Sie es später erneut.",
       "link_missing": "Der Zahlungsdienst kennt diesen Link nicht.",
-      "link_off": "Dieser Link ist in Ihrem Zahlungsbereich ausgeschaltet. Schalten Sie ihn dort zuerst ein.",
+      "link_off": "Dieser Link ist in deinem Zahlungsportal ausgeschaltet. Schalte ihn dort zuerst ein",
       "link_later": "Der Zahlungsdienst hat nicht geantwortet. Bitte versuchen Sie es später erneut.",
       "stale_login": "Ihre Anmeldung ist zu lange her.",
-      "code_required": "Der Code steht noch nicht im Linknamen. Fügen Sie ihn in Ihrem Zahlungsbereich hinzu («Links» → Ihr Link → «Name») und prüfen Sie erneut.",
+      "code_required": "Der Code steht noch nicht im Linknamen. Füge ihn in deinem Zahlungsportal hinzu («Links» → dein Link → «Name») und prüfe dann erneut",
       "contact_frozen": "Sie haben in den letzten 24 Stunden die E-Mail oder Telegram Ihres Kontos geändert, daher sind Zahlungslinks bis dahin eingefroren.",
-      "no_channel": "Um einen bestehenden Link zu ändern, müssen wir Sie erreichen können, und das ist derzeit nicht möglich: Verknüpfen Sie Telegram mit Ihrem Konto oder aktivieren Sie E‑Mail‑Benachrichtigungen für Ihre verifizierte Adresse (Cabinet → Alerts → Benachrichtigungskanäle).",
+      "no_channel": "Um einen bestehenden Link zu ändern, müssen wir dich erreichen können, und im Moment können wir das nicht: Verknüpfe Telegram mit deinem Konto oder schalte E-Mail-Benachrichtigungen für deine verifizierte Adresse ein (Konto → Alerts → Benachrichtigungskanäle)",
       "same_link": "Dieser Link ist bereits auf Ihrer Karte.",
       "no_pending": "Es gibt keine ausstehende Änderung.",
       "no_link": "Auf dieser Karte gibt es keinen Zahlungslink."
@@ -10092,11 +10092,11 @@
       },
       "missing": {
         "subject": "Ihr Trientes-Zahlungslink funktioniert nicht mehr",
-        "body": "Der Zahlungsdienst kennt den Link des Shops {merchant} nicht mehr, daher ist der Pay-Button auf Ihrer Karte ausgeblendet. Erstellen Sie in Ihrem Zahlungsbereich einen neuen Link und fügen Sie ihn hier ein: {link}"
+        "body": "Der Zahlungsdienst kennt den Link des Shops {merchant} nicht mehr, daher ist der Pay-Button auf deiner Karte verborgen. Erstelle einen neuen Link in deinem Zahlungsportal und füge ihn hier ein: {link}"
       },
       "disabled": {
         "subject": "Ihr Trientes-Zahlungslink ist ausgeschaltet",
-        "body": "Der Zahlungsdienst meldet den Link des Shops {merchant} als in Ihrem Zahlungsbereich ausgeschaltet. Schalten Sie ihn dort wieder ein oder entfernen Sie ihn hier: {link}"
+        "body": "Der Zahlungsdienst meldet den Link des Shops {merchant} als in deinem Konto ausgeschaltet. Schalte ihn dort wieder ein oder entferne ihn hier: {link}"
       },
       "mismatch": {
         "subject": "Ihr Trientes-Zahlungslink meldet einen anderen Shop",
@@ -10129,7 +10129,7 @@
     "cardBlockHidden": "Der Zahlungslink von {merchant} funktioniert nicht, daher ist der Pay-Button auf Ihrer Karte ausgeblendet.",
     "cardBlockManage": "Zahlungseinstellungen",
     "cardBlockHaveLink": "Sie haben bereits einen Shop? Fügen Sie Ihren Zahlungslink ein",
-    "noChannelHint": "Wir können Sie derzeit nicht erreichen: Verknüpfen Sie Telegram oder aktivieren Sie E‑Mail‑Benachrichtigungen für Ihre verifizierte Adresse (Cabinet → Alerts → Benachrichtigungskanäle). Bis dahin kann ein bestehender Zahlungslink nicht geändert werden — eine stille Änderung ist genau das, wovor die Verzögerung Sie schützt."
+    "noChannelHint": "Wir können dich im Moment nicht erreichen: Verknüpfe Telegram oder schalte E-Mail-Benachrichtigungen für deine verifizierte Adresse ein (Konto → Alerts → Benachrichtigungskanäle). Bis dahin kann ein bestehender Zahlungslink nicht geändert werden – genau vor einer stillen Änderung schützt dich diese Verzögerung"
   },
   "reauth": {
     "kicker": "Sicherheit",
@@ -10374,7 +10374,7 @@
       "placeholder": "Beschreiben Sie den Auftrag: was ist kaputt, wo, und wann es Ihnen passt.",
       "send": "Senden",
       "cancel": "Abbrechen",
-      "hint": "Der Spezialist antwortet im Trientes-Konto; Ihre Telefonnummer bleibt privat.",
+      "hint": "Der Spezialist antwortet im Trientes-Konto; deine Telefonnummer bleibt privat",
       "err": {
         "body_required": "Schreiben Sie ein paar Worte zum Auftrag.",
         "body_too_long": "Die Nachricht ist zu lang.",
@@ -11098,9 +11098,9 @@
         "no_link": "Der Verkäufer hat noch keinen Stream-Link angegeben.",
         "cancelled": "Der Kurs wurde abgesagt, daher gibt es keinen Link."
       },
-      "publicHint": "Online-Kurs: Der Stream-Link erscheint in deinem Bereich {min} Min. vor dem Start.",
+      "publicHint": "Onlinekurs: Der Stream-Link erscheint {min} Min vor Beginn in deinem Konto",
       "publicNoLink": "Online-Kurs: Der Verkäufer hat noch keinen Stream-Link angegeben.",
-      "ticketHint": "Der Stream-Link befindet sich in deinem Bereich unter „Meine Kurse“ {min} Min. vor dem Start — nicht auf diesem Ticket."
+      "ticketHint": "Der Stream-Link ist {min} Min vor Beginn in deinem Konto unter „Meine Kurse“ – nicht auf diesem Ticket"
     },
     "cancelBy": "Kostenlose Stornierung bis {at} ({hours} Std. vor Beginn)",
     "cancel": {
@@ -11246,7 +11246,7 @@
   "cabinetClasses": {
     "title": "Kursplan",
     "subtitle": "Für einen Kurs ist der Plan seine Verfügbarkeit: Zeitfenster, Plätze und die zugewiesene Lehrkraft.",
-    "notListed": "Bis die Shop-Karte genehmigt ist, bleibt der Plan im Bereich: Käufer sehen diese Kurse noch nicht.",
+    "notListed": "Solange die Shopkarte nicht freigegeben ist, bleibt der Stundenplan im Konto: Käufer sehen diese Kurse noch nicht",
     "onlyMine": "Sie sehen die Kurse, die Ihnen zur Durchführung zugewiesen sind.",
     "empty": "Keine Kurse geplant.",
     "online": "Online",
@@ -11384,7 +11384,7 @@
       "clear": "Notiz entfernen",
       "cancel": "Abbrechen",
       "placeholder": "Was die Lehrkraft wissen sollte — eine Verletzung, ein Level, eine Präferenz",
-      "privacy": "Der/die Schüler/in sieht diese Notiz nicht in seinem/ihrem Bereich, kann sie aber im Export seiner/ihrer personenbezogenen Daten anfordern.",
+      "privacy": "Der Schüler sieht diese Notiz in seinem Konto nicht, kann sie aber in seinem Export der personenbezogenen Daten anfordern",
       "by": "Private Notiz · zuletzt bearbeitet von {who}",
       "byUnknown": "Private Notiz",
       "err": {
@@ -11630,7 +11630,7 @@
       "hint": "Die Gültigkeitsdauer beginnt mit der Aktivierung, nicht mit dem Verkauf des Passes.",
       "myPasses": "Meine Pässe",
       "error": {
-        "unauth": "Melden Sie sich zuerst an — der Pass wird in Ihrem Bereich gespeichert.",
+        "unauth": "Melde dich zuerst an – der Pass wird in deinem Konto gespeichert",
         "code_invalid": "Das ist kein Trientes-Code. Er sieht so aus: TRN-XXXX-XXXX.",
         "not_found": "Kein Pass mit diesem Code. Prüfe den Brief des Verkäufers.",
         "already_activated": "Dieser Pass wurde bereits aktiviert.",
@@ -11700,7 +11700,7 @@
     },
     "cancelledWith": "Der Verkäufer hat diesen Pass storniert: {reason}",
     "staffOnlyHistory": "Besuchszeiten werden dem Personal des Unternehmens angezeigt.",
-    "openInCabinet": "Im Konto öffnen",
+    "openInCabinet": "In meinem Konto öffnen",
     "openPassport": "Passbeschreibung öffnen",
     "payOutside": "Die Zahlung erfolgt durch den Verkäufer, außerhalb der Plattform."
   },
@@ -11773,7 +11773,7 @@
         "unauth": "Melden Sie sich zuerst an.",
         "forbidden": "Nicht erlaubt.",
         "not_found": "Pass nicht gefunden.",
-        "already_activated": "Der Pass ist bereits aktiviert — er befindet sich im Bereich des Inhabers.",
+        "already_activated": "Der Pass ist bereits aktiviert – er befindet sich im Konto des Inhabers",
         "cancelled": "Der Pass wurde storniert.",
         "email_invalid": "Diese E-Mail-Adresse sieht nicht richtig aus."
       }
@@ -11997,7 +11997,7 @@
       "placeholder": "Hallo! Ist das noch verfügbar?",
       "send": "Senden",
       "cancel": "Abbrechen",
-      "hint": "Die Unterhaltung öffnet sich in Ihrem Bereich; der Verkäufer antwortet dort.",
+      "hint": "Das Gespräch öffnet sich in deinem Konto; der Verkäufer antwortet dort",
       "err": {
         "unauth": "Bitte melden Sie sich erneut an.",
         "not_found": "Dieses Listing ist nicht mehr verfügbar.",
@@ -12194,15 +12194,15 @@
     "accessForever": "Du hast unbegrenzten Zugriff — freigeschaltet von {company}.",
     "accessExpired": "Dein Zugriff auf diesen Kurs ist abgelaufen.",
     "accessRevoked": "Der Verkäufer hat dir den Zugriff entzogen. Grund: {reason}",
-    "deviceNote": "Verwendete Geräte: {used} von {limit}. Du kannst ein Gerät in deinem Konto trennen.",
-    "receiptClaim": "Dieser Beleg enthält Videokurse ({n}). Speichere den Beleg in deinem Konto und die Kurse öffnen sich in deinem Konto.",
-    "receiptMine": "Die Videokurse aus diesem Beleg ({n}) sind in deinem Konto freigeschaltet.",
+    "deviceNote": "Verwendete Geräte: {used} von {limit}. Du kannst ein Gerät in deinem Konto trennen",
+    "receiptClaim": "Dieser Beleg enthält Videokurse ({n}). Speichere den Beleg in deinem Konto und die Kurse öffnen sich dort",
+    "receiptMine": "Videokurse aus diesem Beleg ({n}) sind in deinem Konto geöffnet",
     "watchError": {
       "no_video": "Video noch nicht hochgeladen.",
       "need_access": "Melde dich mit dem Konto an, dem dieser Kurs gehört.",
       "access_expired": "Dein Zugriff auf diesen Kurs ist abgelaufen.",
       "access_revoked": "Der Verkäufer hat dir den Zugriff entzogen.",
-      "device_limit": "Du hast das Geräte-Limit erreicht. Entferne ein Gerät in deinem Konto, um hier ansehen zu können.",
+      "device_limit": "Du hast das Geräte-Limit erreicht. Trenne ein Gerät in deinem Konto, um hier zu schauen",
       "not_configured": "Die Videowiedergabe ist auf diesem Server noch nicht eingerichtet.",
       "not_found": "Lektion nicht gefunden.",
       "bad_request": "Lektion nicht gefunden.",
@@ -12235,7 +12235,7 @@
   "cabinetCourses": {
     "studio": {
       "heading": "Kurslektionen",
-      "intro": "Lektionen sind Teil des Passes: Der Käufer sieht sie auf der Kursseite und schaut sie im Cabinet.",
+      "intro": "Lektionen sind Teil des Passes: Der Käufer sieht sie auf der Kursseite und schaut sie im Konto",
       "protection": "Ehrlich zur Stärke: Der Wiedergabelink ist signiert und gilt etwa sechs Stunden. Es gibt keinen Kopierschutz — ein Link, der die Hände des Käufers verlässt, funktioniert bis er abläuft.",
       "notConfigured": "Videowiedergabe ist auf diesem Server nicht eingerichtet: Bitten Sie den Administrator um COURSE_LINK_SECRET.",
       "terms": "Zugangsbedingungen stammen aus Ihrem Angebot: Tage {days} (0 — keine Zeitbegrenzung), Geräte {limit} (0 — kein Limit).",
@@ -12439,7 +12439,7 @@
   "developers": {
     "kicker": "Offene API",
     "title": "Entwicklerportal",
-    "subtitle": "Der weltweite Produktpass ist maschinenlesbar. Öffentliche Daten benötigen keinen Schlüssel; firmeneigene Daten werden mit einem im Firmenbereich ausgestellten Schlüssel gelesen.",
+    "subtitle": "Der weltweite Produktpass ist maschinenlesbar. Öffentliche Daten brauchen keinen Schlüssel; eigene Firmendaten werden mit einem Schlüssel gelesen, der in ihrem Konto ausgestellt wird",
     "public": {
       "title": "Öffentliches Lesen — kein Schlüssel",
       "body": "Suche und lies Pässe: Name, Marke, Fotos, Attribute, Größentabelle, Dokumente, Garantie, Einschränkungen, Exportblock, Lebenszyklus, Varianten, durchschnittliche Bewertung, Expertenbestätigungen und Live-Angebote mit Preisen und Orten. Ein Pass kann über unseren slug, unsere id oder über seinen Barcode adressiert werden.",
@@ -12450,7 +12450,7 @@
     },
     "keys": {
       "title": "Firmeneigene Daten — mit Schlüssel",
-      "body": "Der Inhaber stellt im Firmenbereich, Bereich Berichte, Schlüssel aus und markiert, was jeder Schlüssel lesen darf:",
+      "body": "Der Inhaber stellt Schlüssel im Konto im Bereich Berichte aus und legt fest, was jeder Schlüssel lesen darf:",
       "scope": {
         "sales:read": "Belege und die Periodenzusammenfassung",
         "events:read": "den Ereignis-Feed des Unternehmens",
@@ -12460,11 +12460,11 @@
       },
       "limits": "{hour} Anfragen pro Stunde und Schlüssel. Ein Schlüssel ohne Recht erhält 403 scope_missing — nicht eine leere Liste: Eine leere Antwort würde wie «Sie haben keine Daten» wirken.",
       "journal": "Der Export des Produktsortiments wird im Unternehmensjournal protokolliert: Daten aus der Plattform herauszutragen ist eine gesonderte Aktion. Häufige Lesezugriffe werden dort nicht protokolliert — sie würden die Arbeit von Menschen begraben; jeder Schlüssel trägt die Zeit, zu der er zuletzt verwendet wurde.",
-      "csv": "Mit format=csv ist die Antwort Byte für Byte dieselbe Datei, die das Cabinet exportiert, sodass sich «export, eine Spalte korrigieren, importieren» auch über die API schließen lässt."
+      "csv": "Mit format=csv ist die Antwort Byte für Byte dieselbe Datei, die das Konto exportiert, sodass sich „exportieren, Spalte korrigieren, importieren“ auch über die API schließen lässt"
     },
     "write": {
       "title": "Schreiben — mit einem Schlüssel",
-      "body": "Zwei Schreibrechte: offers:write für Preise und stock:write für Bestände. Jeder Schreibvorgang läuft durch genau dieselbe Funktion, die das Cabinet benutzt, daher gelten dieselben Schutzmechanismen: die Verkaufserlaubnis des Herstellers, der Länderfilter, die Lizenzpflicht, ein aktiver Produktrückruf und die Regel, dass nur der Kursinhaber einen Kurs verkaufen darf.",
+      "body": "Zwei Schreibrechte: offers:write für Preise und stock:write für Bestände. Jeder Schreibzugriff läuft über genau dieselbe Funktion wie im Konto, daher gelten dieselben Schutzmechanismen: die Verkaufserlaubnis des Herstellers, der Länderfilter, die Lizenzpflicht, ein aktiver Produktrückruf und die Regel, dass nur der Kursinhaber einen Kurs verkaufen darf",
       "partial": "Ein Schreibvorgang ist partiell: Was du nicht nennst, ändert sich nicht. Ein Angebot trägt zwei Dutzend weitere Felder — Klasse, Pass, Kurs, Garantie- und Länderbedingungen — und das Ersetzen der ganzen Zeile würde stillschweigend löschen, was dein System nicht kennt. Ein unbekanntes Feld wird namentlich abgewiesen statt ignoriert.",
       "idempotency": "Das Wiederholen eines PUT ist seiner Natur nach unbedenklich; das Wiederholen eines Wareneingangs ist es nicht. Übergeben Sie external_id – Ihren eigenen Schlüssel für die Bewegung – und ein erneuter Aufruf liefert exakt dieselbe Bewegung mit duplicate: true zurück, statt die Ware doppelt ins Regal zu legen.",
       "kinds": "Zulässige Bewegungen: RECEIPT, ISSUE und ADJUST (eine Korrektur benötigt eine Notiz). Eine Übergabe mit Frachtführer wird nicht akzeptiert und sagt das auch: Sie erfordert drei Schritte mit je einer verantwortlichen Person, und eine Tür, die nur den ersten kann, ließe die Ware beim Frachtführer für immer.",
@@ -12473,7 +12473,7 @@
     },
     "hooks": {
       "title": "Ausgehende Benachrichtigungen",
-      "body": "Ein Unternehmen kann im Cabinet (Bereich Automatisierung) eine https-Adresse registrieren und Ereignisse empfangen, sobald sie auftreten:",
+      "body": "Ein Unternehmen kann im Konto (Bereich Automatisierung) eine https-Adresse registrieren und Ereignisse beim Eintreten empfangen:",
       "retry": "Die Signatur ist HMAC-SHA256 über «timestamp.body» mit dem Secret dieser Adresse; der Zeitstempel ist Teil der Signatur, also ist eine abgefangene Anfrage morgen nicht mehr gültig. Retries: 1 min, 5, 30, 2 h, 6 h. 4xx ist Ihre Antwort und wird nicht erneut versucht; 5xx, 429 und eine unterbrochene Verbindung werden so behandelt, als sei die Leitung ausgefallen.",
       "audience": "Ein Webhook gehört zu einem Unternehmen und empfängt nur Ereignisse zu Pässen, an denen es beteiligt ist: als Verwalter, als Verkäufer mit einem Angebot oder als eingeladener Mitwirkender. Pass-Ereignisse enthalten die Liste der geänderten Felder und Ihre Rolle in diesem Pass, nicht die Feldwerte — lesen Sie den neuen Zustand über die öffentliche API aus. Ein Verkäuferpreis wird nur an diesen Verkäufer und an den Pass-Verwalter gesendet, niemals an Wettbewerber.",
       "noDelivery": "Der Lieferstatus gehört nicht zu den Ereignissen: Die Plattform hat überhaupt kein Liefermodell, und ein Ereignis ohne zugrunde liegende Tatsache wäre eher ein Versprechen als ein Ereignis."
@@ -12486,7 +12486,7 @@
     },
     "absent": {
       "title": "Was es hier nicht gibt — ganz offen",
-      "write": "Schreiben über die API: Angebote, Preise und Lagerbestand werden weiterhin nur im Cabinet geändert. Ein Lagerbestand hat innerhalb der Plattform genau einen Autor, ebenso eine Belegnummer, und eine zweite Tür zum selben Datensatz muss durch genau dieselben Funktionen gehen — genau das bauen wir als Nächstes.",
+      "write": "Ausfüllen des Passes selbst, seiner Varianten und Formate; Anlegen von Lagern, Punkten und Unternehmen; Belege und Rückerstattungen; Überweisungen in Transit; Kaufanfragen und Lieferstatus. Preise, Angebote und Lagerbestand sind beschreibbar – siehe oben",
       "sandbox": "Eine Sandbox und ein SDK: Eine Sandbox ist eine zweite Umgebung mit eigener Datenbank, keine Seite, und eine zu versprechen, die wir nicht betreiben, wäre schlechter, als das hier zu sagen.",
       "dpp": "Das Format des EU Digital Product Passport: Die delegierten Rechtsakte der ESPR sind nicht veröffentlicht, daher wäre jeder Export in diesem «Format» unsere eigene Erfindung.",
       "chain": "Das Register aus einer Blockchain lesen: Das Projekt hat noch keine einzige Transaktion gesendet, und das Signieren von API-Aktionen in einer Chain wartet darauf.",
@@ -12535,7 +12535,7 @@
     "kicker": "Preis",
     "title": "Preisanfragen",
     "subtitle": "Hier findest du verhandelbare und auf Anfrage erhältliche Preise: deine Anfragen, die Angebote des Verkäufers und den vereinbarten Preis.",
-    "back": "Bereich",
+    "back": "Konto",
     "empty": "Noch keine Preisanfragen.",
     "seller": "Verkäufer: {name}",
     "qtyShort": "Menge: {qty}",
@@ -12875,7 +12875,7 @@
     "education": "Ausbildung",
     "certificates": "Zertifikate",
     "empty": "Diese Person hat noch nichts in ihrem Profil freigegeben",
-    "emptySelf": "Dein Profil ist geschlossen: Alles ist zunächst privat, und du entscheidest, was du freigibst. Öffne Felder in deinem Bereich"
+    "emptySelf": "Dein Profil ist geschlossen: Alles startet privat, und du entscheidest, was du öffnest. Öffne Felder in deinem Konto"
   },
   "companyOffers": {
     "personTitle": "Angebote von Unternehmen",
@@ -13054,7 +13054,7 @@
     },
     "settings": {
       "title": "Benachrichtigungen",
-      "intro": "Wo wir dich erreichen, wie oft und wann wir still bleiben. Der Feed in deinem Bereich behält immer alles – diese Einstellungen bestimmen nur, ob wir dich unterbrechen.",
+      "intro": "Wo wir dich erreichen, wie oft und wann wir ruhig bleiben. Der Feed in deinem Konto behält immer alles – diese Einstellungen entscheiden nur, ob wir dich unterbrechen",
       "timezone": "Deine Zeitzone",
       "timezoneNone": "Nicht festgelegt",
       "timezoneGuess": "{zone} verwenden",
@@ -13413,7 +13413,7 @@
       "forbidden": "Sie können das Journal ansehen, aber zum Herunterladen ist Bearbeitungszugriff auf Berichte nötig"
     },
     "elsewhere": {
-      "heading": "An anderer Stelle in Ihrem Bereich",
+      "heading": "Anderswo in deinem Konto",
       "reports": "Berichte: Umsatz, Steuer, Kosten und Marge für den Zeitraum",
       "crypto": "Krypto‑Ledger: erhaltene, umgetauschte und abgehobene Coins",
       "tax": "Steuerregime und Länderprofil",
@@ -13471,7 +13471,7 @@
       "SERVICES": "Dienstleistungen (selbstständig)"
     },
     "positionLabel": "Position",
-    "roleLabel": "Cabinet-Rolle nach Unterzeichnung",
+    "roleLabel": "Konto-Rolle nach Unterzeichnung",
     "roleHint": "Owner kann nicht per Vertrag vergeben werden: Ein Vertrag dürfte kein Recht verleihen, weitere Rechte zu vergeben.",
     "teamRoleLabel": "Teamrolle (optional)",
     "teamRoleNone": "Legacy-Rechte (Editor sieht jeden Bereich)",
@@ -13560,13 +13560,13 @@
     "submittedAt": "Eingereicht am {date}",
     "requestedLastDay": "Gewünschter letzter Arbeitstag: {date}",
     "agreedLastDay": "Vereinbarter letzter Arbeitstag: {date}",
-    "accessNote": "Der Zugang zum Cabinet endet automatisch am letzten Arbeitstag.",
+    "accessNote": "Der Zugriff auf das Konto endet automatisch am letzten Arbeitstag",
     "noPdf": "Noch kein PDF: Drucken Sie die Seite, wenn Sie eine Kopie brauchen.",
     "staffCount": "Laufende Verträge: {count}",
     "error": {
       "kind_invalid": "Wählen Sie die Vertragsart.",
       "position_required": "Geben Sie die Position an.",
-      "role_invalid": "Wählen Sie eine Cabinet-Rolle aus der Liste.",
+      "role_invalid": "Wähle eine Konto-Rolle aus der Liste",
       "rate_required": "Ein Arbeitsvertrag benötigt einen Satz.",
       "rate_invalid": "Geben Sie den Satz als Zahl ein.",
       "currency_invalid": "Wählen Sie eine Währung aus der Liste.",
@@ -13595,7 +13595,7 @@
       "not_yours": "Dies ist nicht dein Vertrag.",
       "user_not_found": "Kein Trientes-Konto mit diesem Benutzernamen oder dieser E-Mail.",
       "no_termination": "Nichts wartet auf eine Entscheidung.",
-      "not_member_role": "Wähle eine Kabinettsrolle."
+      "not_member_role": "Wähle eine Konto-Rolle"
     },
     "cancel": "Abbrechen",
     "withdrawNotice": "Kündigung zurückziehen",
@@ -14080,7 +14080,7 @@
     "fee": "Der Zahlungsdienst behält {percent}% jeder Zahlung ein. Trientes verwahrt dein Geld niemals.",
     "wallet": {
       "title": "Schritt 0 — deine Wallet",
-      "hint": "Zahlungen landen in einer Krypto-Wallet, die du kontrollierst. Die Trientes-Wallet-App ist in Vorbereitung; bis dahin nutze jede Wallet, die sich im Zahlungscabinet anmelden kann.",
+      "hint": "Zahlungen landen in einer Krypto-Wallet, die du kontrollierst. Die Trientes Wallet-App ist in Arbeit; bis dahin nutze jede Wallet, die sich im Zahlungsportal anmelden kann",
       "appStore": "App Store — demnächst",
       "googlePlay": "Google Play — demnächst",
       "soon": "Unsere eigene Wallet-App ist noch nicht veröffentlicht. Du hast bereits eine Wallet? Gehe direkt zu Schritt 1."
@@ -14093,7 +14093,7 @@
     "stateHidden": "Nicht gefunden",
     "step1": {
       "title": "1. Code holen",
-      "hint": "Füge diesen Code in den Linktitel im Zahlungscabinet ein. Er beweist, dass der Link dir gehört – niemand kann dir stattdessen einen anderen Link zum Einfügen geben.",
+      "hint": "Füge diesen Code im Zahlungsportal in den Linktitel ein. Er beweist, dass der Link dir gehört – niemand kann dir stattdessen einen anderen Link zum Einfügen geben",
       "cta": "Code holen",
       "again": "Neuen Code holen",
       "until": "Gültig bis {when}"
@@ -14101,7 +14101,7 @@
     "step2": {
       "title": "2. Link erstellen",
       "hint": "Melde dich mit deiner Wallet an, erstelle einen Shop und einen Zahlungslink und trage den Code in dessen Titel ein.",
-      "cta": "Zahlungscabinet öffnen"
+      "cta": "Zahlungsportal öffnen"
     },
     "step3": {
       "title": "3. Nummer hier einfügen",
@@ -14114,7 +14114,7 @@
     "savedReplace": "Ersetzt. Der alte Link gehört nicht mehr zu dieser Seite.",
     "dropped": "Getrennt.",
     "drop": "Trennen",
-    "dropConfirm": "Der Link bleibt im Zahlungscabinet weiterhin deiner – wir vergessen ihn nur hier. Zum Bestätigen erneut drücken.",
+    "dropConfirm": "Der Link bleibt im Zahlungsportal weiter deiner – wir vergessen ihn nur hier. Drücke noch einmal zur Bestätigung",
     "dropYes": "Ja, trennen",
     "copied": "Kopiert",
     "copyLink": "Link kopieren",
@@ -14135,7 +14135,7 @@
       "widgetLabel": "Bezahlen"
     },
     "hiddenNote": "Der Zahlungsdienst kennt diesen Link nicht mehr. Erstelle einen neuen und verbinde ihn erneut.",
-    "disabledNote": "Der Link ist im Zahlungscabinet ausgeschaltet. Schalte ihn dort wieder ein oder verbinde einen anderen.",
+    "disabledNote": "Der Link ist im Zahlungsportal deaktiviert. Schalte ihn dort wieder ein oder verbinde einen anderen",
     "staleLogin": "Du hast dich vor einiger Zeit angemeldet. Bestätige, dass du es bist – auf dieser Seite wird geändert, wohin dein Geld geht.",
     "reauth": "Bestätigen, dass ich es bin",
     "safetyNote": "Wir verwahren deine Keys nie und berühren das Geld nicht. Wir merken uns nur die Linknummer, damit deine Seiten einen Bezahlen-Button anzeigen können.",
@@ -14148,10 +14148,10 @@
       "bad_link": "Dies ist kein Trientes-Zahlungslink.",
       "too_many_checks": "Zu viele Prüfungen hintereinander. Versuche es in einer Stunde erneut.",
       "link_missing": "Der Zahlungsdienst kennt diesen Link nicht.",
-      "link_off": "Dieser Link ist im Zahlungscabinet deaktiviert.",
+      "link_off": "Dieser Link ist im Zahlungsportal deaktiviert",
       "link_later": "Der Zahlungsdienst hat nicht geantwortet. Versuche es in ein paar Minuten erneut.",
       "stale_login": "Du hast dich vor einer Weile angemeldet – bestätige zuerst, dass du es bist.",
-      "code_required": "Füge den Code in den Linktitel im Zahlungscabinet ein und prüfe dann erneut.",
+      "code_required": "Füge den Code im Zahlungsportal in den Linktitel ein und prüfe dann erneut",
       "same_link": "Dieser Link ist bereits verbunden."
     },
     "notify": {}

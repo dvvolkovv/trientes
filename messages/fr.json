@@ -18,7 +18,7 @@
     "themeSystem": "Système",
     "markets": "Marchés",
     "business": "Entreprises",
-    "cabinet": "Espace personnel",
+    "cabinet": "Espace",
     "fintech": "Fintech",
     "companies": "Entreprises",
     "services": "Services",
@@ -286,7 +286,7 @@
       "claim_pending": "Quelqu'un a déjà revendiqué cet endroit et nous l'examinons.",
       "too_many_pending": "Vous avez trop de lieux en attente d'examen.",
       "type_invalid": "Type de lieu non pris en charge.",
-      "name_required": "Le lieu n’a pas de nom — ajoutez-en un dans votre cabinet.",
+      "name_required": "Le lieu n’a pas de nom — ajoutez-en un dans votre espace personnel",
       "coords_invalid": "Le lieu n’a pas de coordonnées utilisables.",
       "website_invalid": "L’adresse du site web n’est pas valide.",
       "logo_invalid": "L’adresse du logo n’est pas valide."
@@ -1151,10 +1151,10 @@
         "title": "Demande d’assistance",
         "topic": "Sujet",
         "company": "À propos de l’entreprise",
-        "locale": "Langue du cabinet",
+        "locale": "Langue de l’espace personnel",
         "body": "Ce que la personne a écrit",
         "sent": "Envoyé",
-        "hint": "La personne lit vos réponses dans le fil ci-dessus ; fermer la demande lui envoie aussi une notification dans la langue de son cabinet",
+        "hint": "La personne lit vos réponses dans le fil ci-dessus ; la clôture de la demande lui envoie aussi une notification dans la langue de son espace personnel",
         "singleSignOff": "Une demande d’assistance nécessite une signature : la fermer ne publie rien"
       },
       "dispute": {
@@ -1957,7 +1957,7 @@
       "more": "{count} de plus en chemin — affinez vos centres d’intérêt ou votre corridor",
       "truncated": "Trop de lieux le long de cet itinéraire ; la liste n’est pas complète",
       "guestHint": "Connectez-vous pour choisir les lieux à rechercher",
-      "prefsHint": "Les centres d’intérêt et le corridor se trouvent dans votre espace",
+      "prefsHint": "Les centres d’intérêt et le couloir se règlent dans votre espace personnel",
       "cryptoOnly": "Ce sont des lieux qui acceptent la crypto — pas tous les arrêts sur la route",
       "markHint": "Un lieu marqué est un rappel, pas un détour : l’itinéraire reste tel quel et la voix vous prévient avant de l’atteindre",
       "open": "Afficher sur la carte",
@@ -2147,7 +2147,7 @@
           "not_pending": "Cette invitation a déjà reçu une réponse."
         }
       },
-      "inviteSentPending": "Invitation envoyée — elle apparaît dans leur espace et attend leur réponse."
+      "inviteSentPending": "Invitation envoyée — elle apparaît dans son espace personnel et attend sa réponse"
     },
     "kyb": {
       "title": "Vérification d'entreprise (KYB)",
@@ -2619,8 +2619,8 @@
     "tile": {},
     "modules": {
       "title": "Activités et modules commerciaux",
-      "subtitle": "Choisissez ce que fait l’entreprise. Le tableau de bord n’affiche alors que les sections dont vous avez besoin — un studio de yoga ne verra pas les entrepôts, une boutique ne verra pas les plannings de cours",
-      "unset": "Les activités de l’entreprise ne sont pas encore choisies, donc tous les modules sont affichés. Choisissez les activités et le tableau de bord ne gardera que ce dont vous avez besoin",
+      "subtitle": "Choisissez ce que fait l'entreprise. L'espace n'affichera alors que les sections dont vous avez besoin — un studio de yoga ne verra pas les entrepôts, une boutique ne verra pas les emplois du temps des cours",
+      "unset": "Les activités de l'entreprise ne sont pas encore choisies, donc tous les modules sont affichés. Choisissez les activités et l'espace ne gardera que ce dont vous avez besoin",
       "activitiesTitle": "Ce que fait l’entreprise",
       "activitiesHint": "Plusieurs à la fois, c’est possible : un café avec boutique obtient à la fois le menu et l’entrepôt",
       "modulesTitle": "Modules",
@@ -2664,7 +2664,7 @@
       "offCount": "Sections désactivées : {count}. Ouvrez pour activer la caisse, les rapports ou les paiements",
       "mode": {
         "heading": "Mode de fonctionnement",
-        "hint": "« Publicité uniquement » signifie pas de caisse, pas de rapports et pas d’acceptation de paiements — le cabinet garde la vitrine et la carte. Vous pouvez changer à tout moment",
+        "hint": "« Publicité uniquement » signifie pas de caisse, pas de rapports et pas d’acceptation de paiements — l'espace garde la vitrine et la carte. Vous pouvez changer à tout moment",
         "ads": "Publicité uniquement",
         "adsHint": "Fiche, points sur la carte, biens et services avec prix, promos",
         "sales": "Publicité et ventes",
@@ -2693,7 +2693,7 @@
       },
       "todoHint": {
         "profile": "Raison sociale, pays et ville — le modérateur les lit pour décider de l’ajout à la liste",
-        "activities": "Choisissez ce que fait l’entreprise : le cabinet ne gardera que les sections dont vous avez besoin",
+        "activities": "Choisissez ce que fait l'entreprise : l'espace ne gardera que les sections dont vous avez besoin",
         "place": "Remplissez la description et le logo, ajoutez le point où les clients viennent",
         "items": "Créez le premier passeport avec son prix — c’est ce que la vitrine affiche",
         "marketing": "Une promo, une bannière sur la fiche ou un taux de cashback",
@@ -2702,7 +2702,7 @@
       },
       "doneHint": {
         "profile": "Les informations sont en place",
-        "activities": "Les activités sont choisies, le cabinet est ajusté en conséquence",
+        "activities": "Les activités sont choisies, l'espace y est adapté",
         "place": "La fiche est remplie et le point est sur la carte",
         "items": "Il y a quelque chose à vendre et c’est disponible",
         "marketing": "Le marketing a été lancé",
@@ -2743,8 +2743,8 @@
     "kybUploading": "Téléversement…"
   },
   "cabinet": {
-    "kicker": "Section · Espace personnel",
-    "title": "Votre espace",
+    "kicker": "Section · Espace",
+    "title": "Votre espace personnel",
     "subtitle": "Gérez votre profil, vos préférences et vos alertes.",
     "profile": {
       "title": "Profil",
@@ -2976,7 +2976,7 @@
       }
     },
     "hub": {
-      "back": "Retour au cabinet",
+      "back": "Retour à l'espace",
       "editProfile": "Modifier le profil",
       "noEmail": "Pas encore d’e-mail",
       "hint": {
@@ -3028,7 +3028,7 @@
       "passwordNone": "Vous vous connectez via Google, GitHub ou Telegram. Un mot de passe vous offre un second moyen d’accès.",
       "mfa": {
         "title": "Authentification à deux facteurs",
-        "note": "Un code d’une application d’authentification en plus de votre mot de passe. Une fois activée, la saisie du code est demandée chaque fois que vous ouvrez votre espace.",
+        "note": "Un code provenant d'une application d'authentification en plus de votre mot de passe. Une fois activé, ce code est demandé chaque fois que vous ouvrez votre espace",
         "staffNote": "Les comptes du personnel doivent garder le second facteur activé : le code est demandé à chaque connexion à la zone d’administration.",
         "on": "Activée depuis {date}.",
         "off": "Pas encore configurée.",
@@ -4707,7 +4707,7 @@
       }
     },
     "companyInvite": {
-      "text": "{company} vous invite à rejoindre son équipe sur Trientes. Ouvrez votre espace pour accepter ou refuser",
+      "text": "{company} vous invite à rejoindre son équipe sur Trientes. Ouvrez votre espace personnel pour accepter ou refuser",
       "subject": "Invitation à rejoindre l'équipe de {company}"
     },
     "serviceOrder": {
@@ -4715,11 +4715,11 @@
       "body": "Un changement a eu lieu dans votre commande de service : {what}."
     },
     "dossierRequest": {
-      "text": "{company} demande l'accès à votre dossier sur Trientes. Ouvrez votre cabinet pour autoriser tous les documents, une sélection, ou refuser",
+      "text": "{company} demande l’accès à votre dossier sur Trientes. Ouvrez votre espace personnel pour autoriser tous les documents, seulement certains, ou refuser",
       "subject": "Demande d'accès à votre dossier par {company}"
     },
     "dossierGranted": {
-      "text": "Un spécialiste vous a ouvert son dossier sur Trientes. Ouvrez le cabinet de votre entreprise pour le consulter",
+      "text": "Un spécialiste vous a ouvert son dossier sur Trientes. Ouvrez votre espace entreprise pour le lire",
       "subject": "Accès au dossier accordé"
     },
     "dossierDenied": {
@@ -4813,7 +4813,7 @@
         "subject": "Rappel: {name} à {when}",
         "body": "{company} · « {name} »\n{when}\n{place}",
         "link": "Lien du stream: {url}",
-        "linkSoon": "Le lien du flux apparaît dans votre espace {min} min avant le début"
+        "linkSoon": "Le lien du stream apparaît dans votre espace personnel {min} min avant le début"
       },
       "cancelledBatch": {
         "subject": "Cours annulés : {name}",
@@ -4821,7 +4821,7 @@
       },
       "waitlistOffer": {
         "subject": "Une place s’est libérée : {name}",
-        "body": "Une place s’est libérée à “{name}” ({company}), {when}.\n\nElle est réservée pour vous jusqu’à {until}. Prenez-la dans votre espace, sinon elle ira à la personne suivante dans la file."
+        "body": "Une place s’est libérée à « {name} » ({company}), {when}.\n\nElle est réservée pour vous jusqu’à {until}. Prenez-la dans votre espace personnel, sinon elle passe à la personne suivante dans la file d’attente"
       },
       "waitlistCancelled": {
         "subject": "Cours annulé : {name}",
@@ -4829,7 +4829,7 @@
       },
       "contactsAsked": {
         "subject": "{company} demande vos coordonnées",
-        "body": "Le studio {company} souhaite voir votre téléphone et votre e-mail afin de pouvoir vous contacter au sujet des cours. C’est vous qui décidez : ouvrez-les dans votre espace personnel, dans « Mes cours », ou laissez les messages uniquement dans Trientes."
+        "body": "Le studio {company} souhaite voir votre téléphone et votre email pour pouvoir vous joindre à propos des cours. À vous de décider : ouvrez-les dans votre espace personnel, dans « Mes cours », ou laissez uniquement des messages dans Trientes"
       },
       "remindManual": {
         "subject": "Rappel : {name}",
@@ -4849,7 +4849,7 @@
     "passes": {
       "issued": {
         "subject": "Votre pass chez {company}",
-        "body": "Un pass de {company} : {name} ({terms}).\n\nCode d'activation : {code}\n\nActivez-le dans votre espace Trientes — la période de validité commence à ce moment-là. Le code fonctionne jusqu'à {until}."
+        "body": "Un pass de {company} : {name} ({terms}).\n\nCode d’activation : {code}\n\nActivez-le dans votre espace personnel Trientes — la période de validité commence à ce moment-là. Le code fonctionne jusqu’à {until}"
       },
       "visit": {
         "subject": "Une visite a été comptabilisée sur votre pass",
@@ -4888,7 +4888,7 @@
     "recall": {
       "recall_seller_withdraw": {
         "subject": "Rappel : arrêtez de vendre {name}",
-        "body": "Le fabricant a rappelé {name}. Lots : {batches}. Raison : {reason}. Consigne pour les acheteurs : {instruction}\n\nVotre prix est retiré du rayon. Si aucun des lots rappelés n’est sur votre rayon, ouvrez l’article dans votre espace et confirmez la vérification — votre prix sera rétabli."
+        "body": "Le fabricant a rappelé {name}. Lots : {batches}. Raison : {reason}. Consigne pour les acheteurs : {instruction}\n\nVotre prix est retiré de l’étagère. Si aucun des lots rappelés n’est sur votre étagère, ouvrez l’article dans votre espace personnel et confirmez la vérification — votre prix reviendra"
       },
       "recall_seller_block": {
         "subject": "Rappel : les ventes de {name} sont bloquées",
@@ -4928,7 +4928,7 @@
     "productMember": {
       "invited": {
         "subject": "Vous êtes invité au passeport « {product} »",
-        "text": "{steward} vous invite à aider à remplir le passeport « {product} ». Blocs proposés : {blocks}. Ouvrez votre espace pour accepter et choisir laquelle de vos entreprises participe."
+        "text": "{steward} vous invite à aider à remplir le passeport « {product} ». Blocs proposés : {blocks}. Ouvrez votre espace personnel pour accepter et choisir laquelle de vos entreprises participe"
       },
       "joined": {
         "subject": "Nouveau participant dans « {product} »",
@@ -5000,7 +5000,7 @@
     "priceRequest": {
       "opened": {
         "subject": "Un acheteur demande un prix : {product}",
-        "body": "Un acheteur a demandé un prix pour {product}. Répondez dans votre espace."
+        "body": "Un acheteur a demandé un prix pour {product}. Répondez dans votre espace personnel"
       },
       "round_seller": {
         "subject": "Le vendeur a répondu au sujet du prix : {product}",
@@ -5032,7 +5032,7 @@
     "companyOffer": {
       "offer": {
         "subject": "{company} a une offre pour vous",
-        "body": "{company} vous a écrit sur Trientes. Ouvrez votre compte pour accepter, refuser ou répondre"
+        "body": "{company} vous a écrit sur Trientes. Ouvrez votre espace personnel pour accepter, refuser ou répondre"
       },
       "reply": {
         "subject": "{company} a répondu",
@@ -5049,17 +5049,17 @@
     },
     "referral": {
       "subject": "Votre recommandation a mené à un achat",
-      "text": "Votre lien a apporté un achat : {product} chez {company}.\n\nPromis pour vous : {amount}. Il sera prêt vers {date}, lorsque le délai de retour du vendeur sera expiré.\n\nRien n’est encore versé : la plateforme n’a pas de portefeuille. Toutes vos recommandations sont dans votre espace"
+      "text": "Votre lien a amené un achat : {product} chez {company}.\n\nPromis pour vous : {amount}. Il devient disponible vers {date}, quand le délai de retour du vendeur se termine.\n\nRien n’est encore versé : la plateforme n’a pas de portefeuille. Toutes vos recommandations sont dans votre espace personnel"
     },
     "support": {
       "resolved": {
         "subject": "Votre demande d’assistance est résolue",
-        "body": "Nous avons clôturé votre demande d’assistance en tant que résolue. La conversation complète reste disponible dans votre espace personnel",
+        "body": "Nous avons clôturé votre demande d’assistance comme résolue. L’intégralité de la discussion reste dans votre espace personnel",
         "bodyWithReason": "Nous avons clôturé votre demande d’assistance en tant que résolue. {reason}"
       },
       "closed": {
         "subject": "Votre demande d’assistance est clôturée",
-        "body": "Nous avons clôturé votre demande d'assistance. L'intégralité de la conversation reste dans votre espace personnel",
+        "body": "Nous avons clôturé votre demande d’assistance. L’intégralité de la discussion reste dans votre espace personnel",
         "bodyWithReason": "Nous avons clôturé votre demande d'assistance. {reason}"
       }
     },
@@ -5197,7 +5197,7 @@
     "employment": {
       "sent": {
         "subject": "Contrat de travail de la part de {company}",
-        "text": "📄 {company} vous a envoyé un contrat pour le poste de {position}. Lisez-le et signez-le dans votre cabinet."
+        "text": "📄 {company} vous a envoyé un contrat pour le poste de {position}. Lisez-le et signez-le dans votre espace personnel"
       },
       "signed": {
         "subject": "Contrat signé : {position}",
@@ -5229,11 +5229,11 @@
       },
       "ended": {
         "subject": "Dernier jour de travail passé : {position}",
-        "text": "Votre contrat pour {position} est terminé et l'accès au cabinet est fermé. Votre profil, votre note et votre historique de travail restent avec vous."
+        "text": "Votre contrat pour {position} a pris fin et l’accès à l’espace est fermé. Votre profil, votre note et votre historique de travail restent avec vous"
       },
       "endedCompany": {
         "subject": "Contrat terminé : {position}",
-        "text": "Le dernier jour de travail est passé ; l'accès au cabinet pour {position} est fermé."
+        "text": "Le dernier jour de travail est passé ; l’accès à l’espace pour {position} est fermé"
       }
     },
     "returns": {
@@ -5491,7 +5491,7 @@
     "scanCreate": "En créer un",
     "whereToBuy": {
       "heading": "Où acheter",
-      "empty": "Personne ne le vend encore. Si c'est votre cas, publiez votre prix depuis votre espace professionnel.",
+      "empty": "Personne ne le vend encore. Si vous le faites, publiez votre prix depuis votre espace entreprise",
       "inStock": "En stock",
       "outOfStock": "En rupture de stock pour le moment",
       "cashback": "cashback {percent} %",
@@ -6021,7 +6021,7 @@
       "note": "Ce dont vous avez besoin et pourquoi",
       "send": "Envoyer",
       "cancel": "Annuler",
-      "hint": "Le vendeur répond dans votre espace. Le paiement se fait en dehors de la plateforme.",
+      "hint": "Le vendeur répond dans votre espace personnel. Le paiement a lieu en dehors de la plateforme",
       "error": {
         "generic": "Impossible d'envoyer la demande.",
         "unauth": "Connectez-vous d'abord.",
@@ -6249,7 +6249,7 @@
     "ask": {
       "note": "Votre question est envoyée dans la messagerie du vendeur ; la réponse arrive dans vos «Messages aux boutiques».",
       "button": "Contacter le vendeur",
-      "member": "C'est votre propre boutique — répondez depuis l'espace entreprise."
+      "member": "C’est votre propre boutique — répondez depuis l’espace entreprise"
     },
     "referralBadge": "Recommandé par {who}"
   },
@@ -6530,7 +6530,7 @@
         "documents": "Documents et confirmations",
         "history": "Numéro de passeport, auteur et historique des modifications"
       },
-      "keptHeading": "Reste dans votre cabinet",
+      "keptHeading": "Reste dans votre espace personnel",
       "keptField": {
         "purchasePrice": "Prix d’achat et marge",
         "suppliers": "Fournisseurs, commandes d’approvisionnement et contrats",
@@ -6620,7 +6620,7 @@
         "loading": "Vérification du passeport…",
         "publishedHint": "Le passeport est publié dans le cloud Trientes et votre offre est en vitrine.",
         "viewAsBuyer": "Voir comme un acheteur",
-        "toPassport": "Ouvrir le passeport dans le cabinet",
+        "toPassport": "Ouvrir le passeport dans l’espace personnel",
         "claimHint": "Vous avez indiqué qu’il s’agit de votre propre produit. Confirmez les droits du fabricant et la fiche recevra un marquage de marque.",
         "claim": "Confirmer que c’est votre marque"
       },
@@ -6957,7 +6957,7 @@
       "invitePending": "Invité : {blocks}. En attente d'une réponse jusqu'au {date}",
       "dropInvite": "Retirer l'invitation",
       "inviteHeading": "Inviter un participant",
-      "inviteHint": "Saisissez le nom d’utilisateur de la personne que vous invitez. Elle choisit laquelle de ses entreprises rejoint le passeport : le participant est une entreprise, et son propre cabinet décide quels membres de son personnel travaillent sur le passeport. Si la personne n’a pas sa propre entreprise, invitez-la plutôt dans votre équipe et donnez-lui un rôle qui n’ouvre que la section Produits.",
+      "inviteHint": "Saisissez le nom d’utilisateur de la personne que vous invitez. Elle choisit laquelle de ses entreprises rejoint le passeport : le participant est une entreprise, et son propre espace entreprise décide lesquels de ses employés travaillent sur le passeport. Si la personne n’a pas sa propre entreprise, invitez-la plutôt dans votre équipe et donnez-lui un rôle qui n’ouvre que la section Produits",
       "identifierPlaceholder": "nom d'utilisateur ou e-mail",
       "daysLabel": "Période d'accès en jours (laisser vide pour aucune limite)",
       "daysPlaceholder": "par exemple 90",
@@ -8195,7 +8195,7 @@
     "journalLink": "Ouvrir le journal d'activité →",
     "roles": {
       "title": "Rôles",
-      "subtitle": "Un rôle est un ensemble d'autorisations par section de l'espace. Commencez à partir d'un modèle, puis cochez ce dont vous avez besoin.",
+      "subtitle": "Un rôle est un ensemble d’autorisations par section de l’espace. Commencez par un modèle, puis cochez ce dont vous avez besoin.",
       "empty": "Pas encore de rôles — votre équipe utilise les rôles de base propriétaire/éditeur/lecteur.",
       "newTitle": "Nouveau rôle",
       "editTitle": "Modifier le rôle",
@@ -8245,7 +8245,7 @@
         "forbidden": "Réservé aux propriétaires.",
         "name_invalid": "Donnez au rôle un nom de 2 à 40 caractères.",
         "name_taken": "Un rôle portant ce nom existe déjà.",
-        "permissions_empty": "Cochez au moins une autorisation — un rôle sans autorisations masque entièrement l'espace.",
+        "permissions_empty": "Cochez au moins une autorisation — un rôle sans autorisations masque totalement l’espace.",
         "too_many": "Trop de rôles — supprimez-en un d'abord.",
         "not_found": "Ce rôle n'existe plus."
       }
@@ -8487,7 +8487,7 @@
       "PRODUCT_IMAGE_GENERATED": "Photo produit créée avec l’IA",
       "PRODUCT_IMAGE_SAVED": "Photo IA enregistrée dans le passeport",
       "COMPANY_ACTIVITIES_SET": "Activités commerciales définies",
-      "COMPANY_MODULE_SET": "Module de cabinet changé",
+      "COMPANY_MODULE_SET": "Module de l’espace basculé",
       "COMPANY_MODE_SET": "Mode de travail modifié",
       "CLASS_GROUP_MESSAGE": "A écrit au groupe de la classe",
       "CLASS_HOMEWORK_SENT": "Devoir donné après le cours",
@@ -8770,7 +8770,7 @@
     "supplierName": "Nom",
     "portalCompany": "Entreprise sur Trientes",
     "portalNone": "Pas sur Trientes",
-    "portalHint": "Un fournisseur qui est lui-même une entreprise sur Trientes dispose d’un portail : votre commande s’ouvre dans son propre espace et il y confirme la date. Pour tout autre, la commande reste votre propre document.",
+    "portalHint": "Un fournisseur qui est lui-même une entreprise sur Trientes dispose d’un portail : votre commande s’ouvre dans son propre espace, et il y confirme la date. Pour tout autre fournisseur, la commande reste votre propre document.",
     "contactName": "Personne de contact",
     "email": "E-mail",
     "phone": "Téléphone",
@@ -8985,7 +8985,7 @@
     "threadEmpty": "Aucun message pour le moment.",
     "threadPlaceholder": "Écrivez à l’autre partie de cette commande",
     "threadSend": "Envoyer",
-    "threadNoPortal": "Ce fournisseur n’a pas d’espace sur la plateforme, donc personne ici ne peut lire un message — appelez‑le ou envoyez‑lui un e‑mail.",
+    "threadNoPortal": "Ce fournisseur n’a pas d’espace sur la plateforme, donc personne n’est là pour lire un message — appelez-le ou envoyez-lui un e-mail.",
     "threadClosed": "La commande est clôturée : le fil est en lecture seule.",
     "proposeNotePlaceholder": "pourquoi, si cela aide",
     "changesHeadingSelf": "Votre proposition sur les lignes",
@@ -9077,7 +9077,7 @@
     "mySubtitle": "Une conversation par boutique : vos questions et leurs réponses.",
     "myEmpty": "Vous n'avez encore écrit à aucune boutique.",
     "myCount": "Conversations : {count}",
-    "backToCabinet": "Espace personnel",
+    "backToCabinet": "Espace",
     "errors": {
       "body_required": "Rédigez d'abord un message.",
       "body_too_long": "Le message est trop long.",
@@ -9085,7 +9085,7 @@
       "unanswered_limit": "Attendez que la boutique réponde avant d'écrire à nouveau.",
       "blocked": "La boutique a fermé cette conversation.",
       "company_inactive": "Cette boutique n'accepte pas de messages pour le moment.",
-      "own_company": "Il s'agit de votre propre boutique — répondez depuis son espace personnel.",
+      "own_company": "C’est votre propre boutique — répondez depuis son espace.",
       "reason_too_short": "Écrivez la raison en quelques mots, ou laissez vide.",
       "forbidden": "Vous n'êtes pas autorisé à faire cela.",
       "not_found": "La conversation a disparu.",
@@ -9511,14 +9511,14 @@
     "record": "Enregistrer le reçu",
     "saving": "Enregistrement…",
     "doneHeading": "Reçu n° {number} enregistré",
-    "doneHint": "Montrez le code QR au client — le reçu s’ouvre sur son téléphone et il peut le conserver dans son espace",
+    "doneHint": "Montrez le code QR au client — le reçu s’ouvre sur son téléphone et il peut le conserver dans son espace.",
     "shareTitle": "Votre reçu",
     "shareText": "Reçu n° {number}",
     "openReceipt": "Ouvrir le reçu",
     "newSale": "Nouvelle vente",
     "showAgain": "Afficher le QR à nouveau",
     "reissueHint": "Ceci est un nouveau lien ; le précédent ne fonctionne plus",
-    "alreadyClaimed": "Le client a déjà enregistré ce reçu dans son espace",
+    "alreadyClaimed": "Le client a déjà enregistré ce reçu dans son espace.",
     "cancel": "Annuler le reçu",
     "cancelReason": "Pourquoi est-il annulé ?",
     "cancelConfirm": "Annuler et remettre les articles en rayon",
@@ -9570,7 +9570,7 @@
     "passName": "Délivré à (nom de l'acheteur sur le pass avant l'activation)",
     "passHint": "Le pass est délivré lors de la vente et le code d’activation est envoyé immédiatement par e-mail. Pas d’e-mail — donnez le code ci-dessous à l’acheteur.",
     "passCodes": "Codes d’activation",
-    "passCodesHint": "Affiché une seule fois : seul le hachage est conservé. L’acheteur active le pass dans son espace.",
+    "passCodesHint": "Affichés une seule fois : seul le hash est stocké. L’acheteur active le pass dans son espace.",
     "negotiablePrice": "Négociable",
     "lot": "Lot",
     "lotPick": "Choisissez un lot",
@@ -9726,7 +9726,7 @@
       "scopeHint": {
         "sales:read": "Les reçus et le récapitulatif pour une période.",
         "events:read": "Ventes, stock et messages clients sous forme de flux.",
-        "catalogue:read": "Vos passeports et offres, en JSON ou en CSV identique à celui du tableau de bord.",
+        "catalogue:read": "Vos passeports et offres, JSON ou le même CSV que dans l’espace.",
         "offers:write": "Définir le prix, l’unité, le cashback et le taux de taxe, mettre votre offre en pause ou la supprimer, demander à un fabricant l’autorisation de vendre",
         "stock:write": "Lire les soldes de tous vos entrepôts et enregistrer les entrées, sorties et corrections de marchandises. Une clé n’a pas de périmètre point de vente : elle fonctionne pour toute l’entreprise"
       },
@@ -9800,7 +9800,7 @@
     "noPurchase": "aucun achat",
     "notReachable": "envois désactivés",
     "truncated": "La liste est tronquée — seules les premières personnes sont affichées.",
-    "anonymous": "Reçus sans acheteur associé : {count}. Ces ventes nous sont anonymes : l'acheteur n'a pas enregistré le reçu dans un cabinet.",
+    "anonymous": "Reçus sans acheteur associé : {count}. Ces ventes sont anonymes pour nous : l’acheteur n’a pas enregistré le reçu dans un espace.",
     "privacy": "Vous ne voyez que l'identifiant de connexion. L'email et le téléphone ne sont pas affichés : la personne ne vous les a pas donnés.",
     "card": {
       "purchases": "Achats",
@@ -9810,7 +9810,7 @@
       "followYes": "oui",
       "followNo": "non",
       "mutedYes": "oui, envois en sourdine",
-      "promosOff": "les envois de la boutique sont désactivés dans ce cabinet",
+      "promosOff": "les envois du magasin sont désactivés dans cet espace",
       "turnover": "Chiffre d'affaires dans cette boutique",
       "noTurnover": "Aucun achat finalisé pour l'instant.",
       "cashbackCounted": "cashback comptabilisé : {amount}",
@@ -9990,18 +9990,18 @@
     "fee": "Le service de paiement conserve {percent}% de chaque paiement.",
     "payButton": "Payer",
     "step1Title": "Étape 1. Configurez votre boutique",
-    "step1Body": "Vous enregistrez vous‑même la boutique dans la console des paiements Trientes : nom de la boutique, la pièce et l’adresse à laquelle vous souhaitez être payé, et le portefeuille avec lequel vous vous connectez. Nous ne participons pas à cette étape et ne voyons jamais vos clés.",
+    "step1Body": "Vous enregistrez vous-même la boutique dans l’espace de paiement Trientes : nom de la boutique, la pièce et l’adresse où vous souhaitez être payé, et le portefeuille avec lequel vous vous connectez. Nous ne participons pas à cette étape et ne voyons jamais vos clés.",
     "connect": "Connecter les paiements",
     "step2Title": "Étape 2. Prouvez que le lien est à vous",
-    "step2Body": "Dans la console des paiements, ouvrez « Liens » → votre lien → « Nom » et ajoutez ce code au nom du lien. La console signe cette modification avec le portefeuille de votre boutique, donc vous seul pouvez le faire. Une fois enregistré, vous pouvez retirer le code du nom à nouveau.",
-    "codeWarning": "Vous saisissez ce code vous‑même, dans votre propre console. Ne le communiquez jamais à qui que ce soit — l’équipe Trientes ne le demandera jamais.",
+    "step2Body": "Dans l’espace de paiement ouvrez « Liens » → votre lien → « Nom » et ajoutez ce code au nom du lien. L’espace signe cette modification avec le portefeuille de votre boutique, donc vous seul pouvez le faire. Une fois enregistré, vous pouvez retirer le code du nom.",
+    "codeWarning": "Vous saisissez vous-même ce code dans votre propre espace. Ne le communiquez jamais à personne — l’équipe Trientes ne vous le demandera jamais.",
     "getCode": "Obtenir un code",
     "codeExpires": "Valide jusqu’au {when}",
     "step3Title": "Étape 3. Collez le lien de paiement",
-    "step3Body": "Dans la console des paiements, ouvrez « Liens » → « Nouveau lien » et copiez l’adresse qu’elle vous donne. Collez‑la ici. Seul l’identifiant du lien est stocké — le bouton Payer est construit à partir de celui‑ci.",
+    "step3Body": "Dans l’espace de paiement ouvrez « Liens » → « Nouveau lien » et copiez l’adresse qu’il vous donne. Collez-la ici. Seul l’identifiant du lien est stocké — le bouton Payer est construit à partir de celui-ci.",
     "check": "Vérifier le lien",
     "confirmLine": "Boutique : {merchant} ({merchantId}), lien : {title}, montant : {amount}",
-    "confirmWarning": "Le nom de la boutique est défini par le propriétaire du lien ; Trientes ne le vérifie pas. Comparez l’identifiant de la boutique dans votre console.",
+    "confirmWarning": "Le nom de la boutique est défini par le propriétaire du lien ; Trientes ne le vérifie pas. Comparez l’identifiant de la boutique avec votre espace.",
     "confirmDelayed": "Ce lien appartient à une autre boutique, il prendra donc effet à {when}. Votre lien actuel continue de fonctionner d’ici là, et nous vous enverrons un message.",
     "confirmYes": "Oui, c’est ma boutique",
     "amountFree": "l’acheteur choisit le montant",
@@ -10011,8 +10011,8 @@
     "removeConfirm": "Le bouton Payer disparaîtra de votre carte. Vous pourrez le reconnecter à tout moment.",
     "removeYes": "Oui, le supprimer",
     "removed": "Le lien de paiement a été supprimé.",
-    "disabledNote": "Le service de paiement indique que ce lien est désactivé dans votre console. Les acheteurs le verront sur la page de paiement.",
-    "hiddenMissing": "Le service de paiement ne connaît plus ce lien, le bouton Payer est donc masqué. Créez un nouveau lien dans votre console et collez‑le ici.",
+    "disabledNote": "Le service de paiement signale que ce lien est désactivé dans votre espace. Les acheteurs le verront sur la page de paiement.",
+    "hiddenMissing": "Le service de paiement ne connaît plus ce lien, donc le bouton Payer est masqué. Créez un nouveau lien dans votre espace et collez-le ici.",
     "hiddenMismatch": "Ce lien indique maintenant un identifiant de boutique différent de celui épinglé ici, le bouton Payer est donc masqué. Veuillez nous contacter avant de l’utiliser de nouveau.",
     "pendingTitle": "Une modification est en attente",
     "pendingBody": "Un lien de la boutique {merchant} ({merchantId}) prendra effet à {when}.",
@@ -10031,7 +10031,7 @@
       "APPLIED": "Modification planifiée appliquée",
       "CANCELLED": "Modification annulée",
       "REMOVED": "Lien supprimé",
-      "DISABLED": "Lien désactivé dans le tableau de bord",
+      "DISABLED": "Lien désactivé dans l’espace",
       "HIDDEN": "Bouton de paiement masqué"
     },
     "field": {
@@ -10051,12 +10051,12 @@
       "bad_link": "Ce n’est pas un lien de paiement Trientes. Il doit ressembler à https://trientes.org/exchange/#/l/pl_… ou être l’ID pl_… lui-même.",
       "too_many_checks": "Trop de vérifications durant la dernière heure. Réessayez plus tard.",
       "link_missing": "Le service de paiements ne connaît pas ce lien.",
-      "link_off": "Ce lien est désactivé dans votre tableau de bord des paiements. Activez-le là-bas d’abord.",
+      "link_off": "Ce lien est désactivé dans votre espace de paiement. Réactivez-le là-bas d’abord.",
       "link_later": "Le service de paiements n’a pas répondu. Veuillez réessayer plus tard.",
       "stale_login": "Vous vous êtes connecté il y a trop longtemps.",
-      "code_required": "Le code n’est pas encore dans le nom du lien. Ajoutez-le dans votre tableau de bord des paiements («Links» → votre lien → «Name») puis vérifiez de nouveau.",
+      "code_required": "Le code n’est pas encore dans le nom du lien. Ajoutez-le dans votre espace de paiement (« Liens » → votre lien → « Nom ») et vérifiez de nouveau.",
       "contact_frozen": "Vous avez changé l’email ou Telegram de votre compte au cours des 24 dernières heures, les liens de paiement sont donc gelés jusque-là.",
-      "no_channel": "Pour modifier un lien existant, nous devons pouvoir vous joindre, et pour l'instant nous ne le pouvons pas : associez Telegram à votre compte, ou activez les notifications par e-mail pour votre adresse vérifiée (Cabinet → Alerts → notification channels).",
+      "no_channel": "Pour modifier un lien existant nous devons pouvoir vous joindre, et pour l’instant nous ne le pouvons pas : liez Telegram à votre compte ou activez les notifications par email pour votre adresse vérifiée (Espace → Alertes → canaux de notification).",
       "same_link": "Ce lien est déjà sur votre carte.",
       "no_pending": "Il n’y a aucun changement en attente.",
       "no_link": "Il n’y a pas de lien de paiement sur cette carte."
@@ -10092,11 +10092,11 @@
       },
       "missing": {
         "subject": "Votre lien de paiement Trientes ne fonctionne plus",
-        "body": "Le service de paiement ne reconnaît plus le lien de la boutique {merchant}, donc le bouton Payer est masqué sur votre carte. Créez un nouveau lien dans votre espace de paiements et collez-le ici : {link}"
+        "body": "Le service de paiement ne connaît plus le lien de la boutique {merchant}, donc le bouton Payer est masqué sur votre fiche. Créez un nouveau lien dans votre espace de paiement et collez-le ici : {link}"
       },
       "disabled": {
         "subject": "Votre lien de paiement Trientes est désactivé",
-        "body": "Le service de paiement indique que le lien de la boutique {merchant} est désactivé dans votre espace. Réactivez-le là-bas, ou supprimez-le ici : {link}"
+        "body": "Le service de paiement signale que le lien de la boutique {merchant} est désactivé dans votre espace. Réactivez-le là-bas ou supprimez-le ici : {link}"
       },
       "mismatch": {
         "subject": "Votre lien de paiement Trientes signale une autre boutique",
@@ -10129,7 +10129,7 @@
     "cardBlockHidden": "Le lien de paiement de {merchant} ne fonctionne pas, donc le bouton Payer est masqué sur votre carte.",
     "cardBlockManage": "Paramètres de paiement",
     "cardBlockHaveLink": "Vous avez déjà une boutique ? Collez votre lien de paiement",
-    "noChannelHint": "Nous ne pouvons pas vous joindre pour le moment : associez Telegram, ou activez les notifications par e-mail pour votre adresse vérifiée (Cabinet → Alerts → notification channels). D'ici là, un lien de paiement existant ne peut pas être modifié — une modification silencieuse est précisément ce contre quoi le délai vous protège."
+    "noChannelHint": "Nous ne pouvons pas vous joindre pour l’instant : liez Telegram ou activez les notifications par email pour votre adresse vérifiée (Espace → Alertes → canaux de notification). D’ici là, un lien de paiement existant ne peut pas être modifié — une modification silencieuse est précisément ce contre quoi le délai vous protège."
   },
   "reauth": {
     "kicker": "Sécurité",
@@ -10374,7 +10374,7 @@
       "placeholder": "Décrivez la tâche : ce qui ne va pas, où, et quand cela vous convient.",
       "send": "Envoyer",
       "cancel": "Annuler",
-      "hint": "Le spécialiste répond dans le cabinet Trientes ; votre numéro de téléphone reste privé.",
+      "hint": "Le spécialiste répond dans l’espace Trientes ; votre numéro de téléphone reste privé.",
       "err": {
         "body_required": "Écrivez quelques mots sur la tâche.",
         "body_too_long": "Le message est trop long.",
@@ -11056,9 +11056,9 @@
       }
     },
     "myBookings": {
-      "kicker": "Tableau de bord",
+      "kicker": "Espace personnel",
       "title": "Mes cours",
-      "back": "Tableau de bord",
+      "back": "Espace",
       "empty": "Vous n'avez pas encore de réservations.",
       "past": "Le cours est terminé",
       "showTicket": "Afficher le billet",
@@ -11098,9 +11098,9 @@
         "no_link": "Le vendeur n'a pas encore fourni de lien de diffusion.",
         "cancelled": "Le cours a été annulé, il n'y a donc pas de lien."
       },
-      "publicHint": "Cours en ligne : le lien du flux apparaît dans votre espace {min} min avant le début.",
+      "publicHint": "Cours en ligne : le lien de diffusion apparaît dans votre espace personnel {min} min avant le début",
       "publicNoLink": "Cours en ligne : le vendeur n’a pas encore fourni de lien de diffusion.",
-      "ticketHint": "Le lien de diffusion se trouve dans votre espace, sous « Mes cours », {min} min avant le début — pas sur ce billet."
+      "ticketHint": "Le lien de diffusion est dans votre espace personnel, sous « Mes cours », {min} min avant le début — pas sur ce billet"
     },
     "cancelBy": "Annulation gratuite jusqu’au {at} ({hours} h avant le début)",
     "cancel": {
@@ -11246,7 +11246,7 @@
   "cabinetClasses": {
     "title": "Planning des cours",
     "subtitle": "Pour un cours, le planning correspond à sa disponibilité : créneaux, places et l'instructeur assigné.",
-    "notListed": "Jusqu'à l'approbation de la fiche boutique, le planning reste dans le cabinet : les acheteurs ne voient pas encore ces cours.",
+    "notListed": "Tant que la fiche boutique n’est pas approuvée, le planning reste dans l’espace personnel : les acheteurs ne voient pas encore ces cours",
     "onlyMine": "Vous voyez les cours que vous êtes chargé d'animer.",
     "empty": "Aucun cours programmé.",
     "online": "En ligne",
@@ -11384,7 +11384,7 @@
       "clear": "Supprimer la note",
       "cancel": "Annuler",
       "placeholder": "Ce que l’enseignant doit savoir — une blessure, un niveau, une préférence",
-      "privacy": "L’élève ne voit pas cette note dans son espace, mais il peut la demander dans l’export de ses données personnelles.",
+      "privacy": "L’élève ne voit pas cette note dans son espace personnel, mais il peut la demander dans l’export de ses données personnelles",
       "by": "Note privée · dernière modification par {who}",
       "byUnknown": "Note privée",
       "err": {
@@ -11630,7 +11630,7 @@
       "hint": "La période de validité commence au moment de l'activation, et non à la vente du pass.",
       "myPasses": "Mes pass",
       "error": {
-        "unauth": "Connectez-vous d'abord — le pass est enregistré dans votre espace.",
+        "unauth": "Connectez-vous d’abord — le pass est enregistré dans votre espace personnel",
         "code_invalid": "Ce n'est pas un code Trientes. Il ressemble à TRN-XXXX-XXXX.",
         "not_found": "Aucun pass avec ce code. Vérifiez l'e-mail du vendeur.",
         "already_activated": "Ce pass a déjà été activé.",
@@ -11700,7 +11700,7 @@
     },
     "cancelledWith": "Le vendeur a annulé ce pass : {reason}",
     "staffOnlyHistory": "Les dates de visite sont visibles par le personnel de l'entreprise.",
-    "openInCabinet": "Ouvrir dans mon espace",
+    "openInCabinet": "Ouvrir dans mon espace personnel",
     "openPassport": "Ouvrir la description du pass",
     "payOutside": "Le paiement est géré par le vendeur, en dehors de la plateforme."
   },
@@ -11773,7 +11773,7 @@
         "unauth": "Connectez‑vous d’abord.",
         "forbidden": "Non autorisé.",
         "not_found": "Pass introuvable.",
-        "already_activated": "Le pass est déjà activé — il se trouve dans l’espace du détenteur.",
+        "already_activated": "Le pass est déjà activé — il se trouve dans l’espace personnel du titulaire",
         "cancelled": "Le pass a été annulé.",
         "email_invalid": "Cette adresse e‑mail ne semble pas correcte."
       }
@@ -11997,7 +11997,7 @@
       "placeholder": "Bonjour ! Est-ce toujours disponible ?",
       "send": "Envoyer",
       "cancel": "Annuler",
-      "hint": "La conversation s'ouvre dans votre espace ; le vendeur y répond.",
+      "hint": "La conversation s’ouvre dans votre espace personnel ; le vendeur y répond",
       "err": {
         "unauth": "Veuillez vous reconnecter.",
         "not_found": "Cette annonce n'est plus disponible.",
@@ -12194,15 +12194,15 @@
     "accessForever": "Vous avez un accès sans limite de temps — accès ouvert par {company}.",
     "accessExpired": "Votre accès à ce cours a pris fin.",
     "accessRevoked": "Le vendeur a fermé votre accès. Raison : {reason}",
-    "deviceNote": "Appareils utilisés : {used} sur {limit}. Vous pouvez dissocier un appareil dans votre espace.",
-    "receiptClaim": "Ce reçu inclut des cours vidéo ({n}). Enregistrez le reçu sur votre compte et les cours s’ouvriront dans votre espace.",
-    "receiptMine": "Les cours vidéo de ce reçu ({n}) sont ouverts dans votre espace.",
+    "deviceNote": "Appareils utilisés : {used} sur {limit}. Vous pouvez dissocier un appareil dans votre espace personnel",
+    "receiptClaim": "Ce reçu comprend des cours vidéo ({n}). Enregistrez le reçu sur votre compte et les cours s’ouvriront dans votre espace personnel",
+    "receiptMine": "Les cours vidéo de ce reçu ({n}) sont ouverts dans votre espace personnel",
     "watchError": {
       "no_video": "Vidéo non encore mise en ligne.",
       "need_access": "Connectez‑vous avec le compte qui possède ce cours.",
       "access_expired": "Votre accès à ce cours a pris fin.",
       "access_revoked": "Le vendeur a fermé votre accès.",
-      "device_limit": "Vous avez atteint la limite d’appareils. Dissociez un appareil dans votre espace pour regarder ici.",
+      "device_limit": "Vous avez atteint la limite d’appareils. Dissociez un appareil dans votre espace personnel pour regarder ici",
       "not_configured": "La lecture vidéo n’est pas encore configurée sur ce serveur.",
       "not_found": "Leçon introuvable.",
       "bad_request": "Leçon introuvable.",
@@ -12235,7 +12235,7 @@
   "cabinetCourses": {
     "studio": {
       "heading": "Leçons du cours",
-      "intro": "Les leçons font partie du passeport: l’acheteur les voit sur la page du cours et les regarde dans l’espace.",
+      "intro": "Les leçons font partie du passeport : l’acheteur les voit sur la page du cours et les regarde dans l’espace personnel",
       "protection": "Transparents sur la robustesse: le lien de lecture est signé et dure environ six heures. Il n’y a pas de protection contre la copie — un lien qui quitte les mains de l’acheteur fonctionne jusqu’à son expiration.",
       "notConfigured": "La lecture vidéo n’est pas configurée sur ce serveur: demandez à l’administrateur COURSE_LINK_SECRET.",
       "terms": "Les conditions d’accès proviennent de votre offre: jours {days} (0 — pas de limite de temps), appareils {limit} (0 — pas de limite).",
@@ -12439,7 +12439,7 @@
   "developers": {
     "kicker": "API ouverte",
     "title": "Portail développeurs",
-    "subtitle": "Le passeport produit mondial est lisible par machine. Les données publiques n’ont pas besoin de clé ; les données propres d’une entreprise se lisent avec une clé émise dans son cabinet.",
+    "subtitle": "Le passeport produit mondial est lisible par machine. Les données publiques ne nécessitent pas de clé ; les données propres à une entreprise se lisent avec une clé émise dans son espace personnel",
     "public": {
       "title": "Lecture publique — sans clé",
       "body": "Recherchez et lisez des passeports : nom, marque, photos, attributs, guide des tailles, documents, garantie, restrictions, bloc d’export, cycle de vie, variantes, note moyenne, confirmations d’experts et offres en temps réel avec prix et lieux. Un passeport peut être adressé par notre slug, par notre id ou par son code-barres.",
@@ -12450,7 +12450,7 @@
     },
     "keys": {
       "title": "Données propres d’une entreprise — avec une clé",
-      "body": "Le propriétaire émet des clés dans le cabinet, section Rapports, et indique ce que chaque clé peut lire :",
+      "body": "Le propriétaire émet des clés dans l’espace personnel, section Rapports, et indique ce que chaque clé peut lire",
       "scope": {
         "sales:read": "reçus et synthèse de période",
         "events:read": "le flux d’événements de l’entreprise",
@@ -12460,11 +12460,11 @@
       },
       "limits": "{hour} requêtes par heure et par clé. Une clé sans le droit reçoit 403 scope_missing — pas une liste vide : une réponse vide se lirait comme « vous n’avez pas de données ».",
       "journal": "L’export de l’assortiment est inscrit dans le journal de l’entreprise : sortir des données de la plateforme est une action à part. Les lectures fréquentes n’y sont pas inscrites — elles enterreraient le travail des personnes ; chaque clé porte l’heure de sa dernière utilisation.",
-      "csv": "Avec format=csv, la réponse est octet par octet le même fichier que celui exporté par le cabinet, donc «export, corriger une colonne, import» se fait aussi via l'API."
+      "csv": "Avec format=csv, la réponse est, octet pour octet, le même fichier que celui exporté par l’espace personnel, donc « exporter, corriger une colonne, importer » se boucle aussi via l’API"
     },
     "write": {
       "title": "Écriture — avec une clé",
-      "body": "Deux droits d'écriture : offers:write pour les prix et stock:write pour les quantités. Chaque écriture passe par exactement la même fonction que celle utilisée par le cabinet, donc les mêmes garde‑fous s'appliquent : l'autorisation du fabricant de vendre, le filtre pays, l'exigence de licence, un rappel produit actif et la règle selon laquelle seul le propriétaire du cours peut vendre un cours.",
+      "body": "Deux droits d’écriture : offers:write pour les prix et stock:write pour les stocks. Chaque écriture passe par la même fonction que celle utilisée par l’espace personnel, donc les mêmes garde-fous s’appliquent : autorisation du fabricant pour vendre, filtre pays, exigence de licence, rappel produit en cours et règle selon laquelle seul le propriétaire du cours peut vendre un cours",
       "partial": "Une écriture est partielle : ce que vous ne nommez pas ne change pas. Une offre porte deux douzaines de champs de plus — classe, pass, cours, garantie et conditions par pays — et remplacer toute la ligne effacerait silencieusement ce que votre système ne connaît pas. Un champ inconnu est refusé par son nom plutôt qu'ignoré.",
       "idempotency": "Répéter un PUT est inoffensif par nature ; répéter une entrée de marchandises ne l’est pas. Passez external_id — votre propre clé pour le mouvement — et une répétition renverra exactement le même mouvement avec duplicate: true au lieu de mettre les marchandises en stock deux fois",
       "kinds": "Mouvements acceptés : RECEIPT, ISSUE et ADJUST (une correction nécessite une note). Un transfert avec un transporteur n'est pas accepté et le dit : il se fait en trois étapes avec une personne responsable de chacune, et une porte qui ne peut faire que la première laisserait les marchandises au transporteur pour de bon.",
@@ -12473,7 +12473,7 @@
     },
     "hooks": {
       "title": "Notifications sortantes",
-      "body": "Une entreprise peut enregistrer une adresse https dans le cabinet (section Automatisation) et recevoir les événements au fur et à mesure:",
+      "body": "Une entreprise peut enregistrer une adresse https dans l’espace personnel (section Automatisation) et recevoir les événements au fur et à mesure",
       "retry": "La signature est un HMAC-SHA256 sur «timestamp.body» avec le secret de cette adresse; le timestamp fait partie de la signature, donc une requête interceptée n'est pas valable demain. Relances: 1 min, 5, 30, 2 h, 6 h. Un 4xx est votre réponse et n'est pas relancé; 5xx, 429 et une connexion rompue sont traités comme une panne de la ligne.",
       "audience": "Un webhook appartient à une entreprise et ne reçoit que les événements des passeports avec lesquels elle est impliquée : en tant que gestionnaire, en tant que vendeur avec une offre, ou en tant que contributeur invité. Les événements de passeport contiennent la liste des champs modifiés et votre rôle dans ce passeport, pas les valeurs des champs — lisez le nouvel état via l'API publique. Le prix d’un vendeur est envoyé à ce vendeur et au gestionnaire du passeport uniquement, jamais aux concurrents.",
       "noDelivery": "Le statut de livraison ne fait pas partie des événements : la plateforme n’a tout simplement aucun modèle de livraison, et un événement sans fait sous-jacent serait une promesse plutôt qu’un événement."
@@ -12486,7 +12486,7 @@
     },
     "absent": {
       "title": "Ce qui n'est pas là — clairement",
-      "write": "Écriture via l'API : les offres, les prix et le stock sont encore modifiés uniquement dans le cabinet. Un niveau de stock a un seul auteur au sein de la plateforme, tout comme un numéro de reçu, et une deuxième porte vers le même enregistrement doit passer par exactement les mêmes fonctions — c'est ce que nous construisons ensuite.",
+      "write": "Rédaction du passeport lui-même, de ses variantes et formats ; création d’entrepôts, de points et d’entreprises ; reçus et remboursements ; transferts en transit ; demandes d’achat et statuts de livraison. Prix, offres et stock sont modifiables — voir ci-dessus",
       "sandbox": "Un bac à sable et un SDK: un bac à sable est un second environnement avec sa propre base de données, pas une page, et promettre un que nous n'exploitons pas serait pire que de le dire ainsi.",
       "dpp": "Le format de passeport produit numérique de l'UE: les actes délégués de l'ESPR ne sont pas publiés, donc toute exportation dans ce «format» serait notre propre invention.",
       "chain": "Lecture du registre depuis une blockchain: le projet n'a jamais envoyé la moindre transaction, et la signature des actions de l'API sur chaîne attend cela.",
@@ -12875,7 +12875,7 @@
     "education": "Éducation",
     "certificates": "Certificats",
     "empty": "Cette personne n’a encore rien ouvert sur son profil",
-    "emptySelf": "Votre profil est fermé : tout commence en privé, et c’est vous qui décidez quoi ouvrir. Ouvrez des champs dans votre cabinet"
+    "emptySelf": "Votre profil est fermé : tout est privé au départ, et c’est vous qui décidez ce que vous ouvrez. Ouvrez des champs dans votre espace personnel"
   },
   "companyOffers": {
     "personTitle": "Offres d'entreprises",
@@ -13054,7 +13054,7 @@
     },
     "settings": {
       "title": "Notifications",
-      "intro": "Où nous vous joignons, à quelle fréquence, et quand rester discret. Le flux dans votre espace conserve toujours tout — ces réglages décident seulement si nous vous interrompons.",
+      "intro": "Où nous vous joignons, à quelle fréquence, et quand rester silencieux. Le flux dans votre espace personnel garde toujours tout — ces réglages décident seulement si nous vous interrompons",
       "timezone": "Votre fuseau horaire",
       "timezoneNone": "Non défini",
       "timezoneGuess": "Utiliser {zone}",
@@ -13413,7 +13413,7 @@
       "forbidden": "Vous pouvez consulter le journal, mais le téléchargement nécessite l'accès en modification aux rapports."
     },
     "elsewhere": {
-      "heading": "Ailleurs dans votre cabinet",
+      "heading": "Ailleurs dans votre espace personnel",
       "reports": "Rapports : chiffre d'affaires, impôt, coût et marge pour la période",
       "crypto": "Grand livre crypto : coins reçus, convertis et retirés",
       "tax": "Régime fiscal et profil du pays",
@@ -13471,7 +13471,7 @@
       "SERVICES": "Prestations (indépendant)"
     },
     "positionLabel": "Poste",
-    "roleLabel": "Rôle dans le cabinet après signature",
+    "roleLabel": "Rôle dans l’espace personnel après signature",
     "roleHint": "Le rôle Propriétaire ne peut pas être accordé par un contrat : cela permettrait à un contrat de donner le droit d’accorder des droits.",
     "teamRoleLabel": "Rôle d’équipe (facultatif)",
     "teamRoleNone": "Droits hérités (l’éditeur voit chaque section)",
@@ -13560,13 +13560,13 @@
     "submittedAt": "Soumise le {date}",
     "requestedLastDay": "Dernier jour travaillé demandé : {date}",
     "agreedLastDay": "Dernier jour travaillé convenu : {date}",
-    "accessNote": "L’accès au cabinet se ferme automatiquement le dernier jour ouvrable.",
+    "accessNote": "L’accès à l’espace personnel se ferme automatiquement le dernier jour travaillé",
     "noPdf": "Pas encore de PDF : imprimez la page si vous avez besoin d’une copie.",
     "staffCount": "Contrats en vigueur : {count}",
     "error": {
       "kind_invalid": "Choisissez le type de contrat.",
       "position_required": "Indiquez le poste.",
-      "role_invalid": "Choisissez un rôle de cabinet dans la liste.",
+      "role_invalid": "Choisissez un rôle dans l’espace personnel dans la liste.",
       "rate_required": "Un contrat de travail nécessite un taux.",
       "rate_invalid": "Saisissez le taux sous forme de nombre.",
       "currency_invalid": "Choisissez une devise dans la liste.",
@@ -13595,7 +13595,7 @@
       "not_yours": "Ce n’est pas votre contrat",
       "user_not_found": "Aucun compte Trientes avec ce nom d’utilisateur ou cet email",
       "no_termination": "Rien n’attend de décision",
-      "not_member_role": "Choisissez un rôle de cabinet"
+      "not_member_role": "Choisissez un rôle dans l’espace personnel."
     },
     "cancel": "Annuler",
     "withdrawNotice": "Retirer le préavis",
@@ -14080,7 +14080,7 @@
     "fee": "Le service de paiement conserve {percent}% de chaque paiement. Trientes ne détient jamais votre argent.",
     "wallet": {
       "title": "Étape 0 — votre portefeuille",
-      "hint": "Les paiements arrivent dans un portefeuille crypto que vous contrôlez. L’app portefeuille Trientes est en préparation ; utilisez pour l’instant tout portefeuille pouvant se connecter au cabinet de paiement.",
+      "hint": "Les paiements arrivent dans un portefeuille crypto que vous contrôlez. L’app portefeuille Trientes est en préparation ; pour l’instant utilisez n’importe quel portefeuille qui peut se connecter à l’espace de paiement.",
       "appStore": "App Store — bientôt disponible",
       "googlePlay": "Google Play — bientôt disponible",
       "soon": "Notre propre application de portefeuille n’est pas encore publiée. Vous avez déjà un portefeuille ? Passez directement à l’étape 1."
@@ -14093,7 +14093,7 @@
     "stateHidden": "Introuvable",
     "step1": {
       "title": "1. Obtenir le code",
-      "hint": "Collez ce code dans le titre du lien dans le cabinet de paiement. Il prouve que le lien vous appartient — personne ne peut vous donner un autre lien à coller à la place.",
+      "hint": "Collez ce code dans le titre du lien dans l’espace de paiement. Il prouve que le lien est à vous — personne ne peut vous donner un autre lien à coller à la place.",
       "cta": "Obtenir le code",
       "again": "Obtenir un nouveau code",
       "until": "Valable jusqu’à {when}"
@@ -14101,7 +14101,7 @@
     "step2": {
       "title": "2. Créer le lien",
       "hint": "Connectez-vous avec votre portefeuille, créez une boutique et un lien de paiement, et mettez le code dans son titre.",
-      "cta": "Ouvrir le cabinet de paiement"
+      "cta": "Ouvrir l’espace de paiement"
     },
     "step3": {
       "title": "3. Collez le numéro ici",
@@ -14114,7 +14114,7 @@
     "savedReplace": "Remplacé. L’ancien lien n’appartient plus à cette page.",
     "dropped": "Déconnecté",
     "drop": "Déconnecter",
-    "dropConfirm": "Le lien reste à vous dans le cabinet de paiement — nous l’oublions seulement ici. Appuyez de nouveau pour confirmer.",
+    "dropConfirm": "Le lien reste à vous dans l’espace de paiement — nous l’oublions seulement ici. Appuyez de nouveau pour confirmer.",
     "dropYes": "Oui, déconnecter",
     "copied": "Copié",
     "copyLink": "Copier le lien",
@@ -14135,7 +14135,7 @@
       "widgetLabel": "Payer"
     },
     "hiddenNote": "Le service de paiement ne connaît plus ce lien. Créez-en un nouveau et reconnectez-le.",
-    "disabledNote": "Le lien est désactivé dans le cabinet de paiement. Réactivez-le là-bas, ou connectez-en un autre.",
+    "disabledNote": "Le lien est désactivé dans l’espace de paiement. Réactivez-le là-bas, ou connectez-en un autre.",
     "staleLogin": "Vous vous êtes connecté il y a un moment. Confirmez que c’est bien vous — cette page modifie la destination de votre argent.",
     "reauth": "Confirmer que c’est moi",
     "safetyNote": "Nous ne détenons jamais vos clés et ne touchons jamais à l’argent. Nous mémorisons seulement le numéro du lien pour que vos pages puissent afficher un bouton Payer.",
@@ -14148,10 +14148,10 @@
       "bad_link": "Ce n’est pas un lien de paiement Trientes.",
       "too_many_checks": "Trop de vérifications à la suite. Réessayez dans une heure.",
       "link_missing": "Le service de paiement ne connaît pas ce lien.",
-      "link_off": "Ce lien est désactivé dans le cabinet de paiement.",
+      "link_off": "Ce lien est désactivé dans l’espace de paiement.",
       "link_later": "Le service de paiement n’a pas répondu. Réessayez dans quelques minutes.",
       "stale_login": "Vous vous êtes connecté il y a un moment — confirmez d’abord que c’est bien vous.",
-      "code_required": "Mettez le code dans le titre du lien dans le cabinet de paiement, puis vérifiez de nouveau.",
+      "code_required": "Mettez le code dans le titre du lien dans l’espace de paiement, puis vérifiez de nouveau.",
       "same_link": "Ce lien est déjà connecté."
     },
     "notify": {}

@@ -18,7 +18,7 @@
     "themeSystem": "Sustav",
     "markets": "Tržišta",
     "business": "Poslovanje",
-    "cabinet": "Profil",
+    "cabinet": "Moj račun",
     "fintech": "Fintech",
     "companies": "Tvrtke",
     "services": "Usluge",
@@ -105,7 +105,7 @@
       "exchange": "DEX",
       "crypto": "Kripto",
       "notifications": "Obavijesti",
-      "cabinet": "Profil",
+      "cabinet": "Račun",
       "login": "Prijava"
     },
     "install": {
@@ -286,7 +286,7 @@
       "claim_pending": "Netko je već preuzeo ovu lokaciju i trenutačno je pregledavamo.",
       "too_many_pending": "Imate previše lokacija na čekanju za pregled.",
       "type_invalid": "Nepodržana vrsta lokacije.",
-      "name_required": "Lokacija nema naziv — dodajte ga u svom profilu.",
+      "name_required": "Lokacija nema naziv — dodajte ga u svom računu",
       "coords_invalid": "Lokacija nema upotrebljive koordinate.",
       "website_invalid": "Adresa web-stranice nije valjana.",
       "logo_invalid": "Adresa logotipa nije valjana."
@@ -1151,10 +1151,10 @@
         "title": "Zahtjev za podršku",
         "topic": "Tema",
         "company": "O poduzeću",
-        "locale": "Jezik profila",
+        "locale": "Jezik mojeg računa",
         "body": "Što je osoba napisala",
         "sent": "Poslano",
-        "hint": "Osoba čita vaše odgovore u niti iznad; zatvaranje zahtjeva također joj šalje jednu obavijest na jeziku njezina profila",
+        "hint": "Korisnik čita vaše odgovore u niti iznad; zatvaranje zahtjeva također šalje jednu obavijest na jeziku njegova računa",
         "singleSignOff": "Zahtjev za podršku zahtijeva jedan potpis: njegovo zatvaranje ništa ne objavljuje"
       },
       "dispute": {
@@ -1957,7 +1957,7 @@
       "more": "{count} još usput — suzite interese ili koridor.",
       "truncated": "Previše mjesta na ovoj ruti; popis nije potpun.",
       "guestHint": "Prijavite se da odaberete koja mjesta tražiti.",
-      "prefsHint": "Interesi i koridor nalaze se u vašem profilu.",
+      "prefsHint": "Interesi i koridor nalaze se u odjeljku Moj račun",
       "cryptoOnly": "Ovo su mjesta koja prihvaćaju kripto — ne svako stajalište na cesti.",
       "markHint": "Označeno mjesto je podsjetnik, ne i obilazak: ruta ostaje kakva jest, a glas vas obavještava prije nego što ga dosegnete.",
       "open": "Prikazati na karti",
@@ -1990,7 +1990,7 @@
     "natgas": "Prirodni plin"
   },
   "business": {
-    "title": "Poslovni profil",
+    "title": "Poslovni račun",
     "profileIntro": "Vaš javni profil tvrtke.",
     "registerCompany": "Registrirajte tvrtku",
     "saveProfile": "Spremite profil",
@@ -2147,7 +2147,7 @@
           "not_pending": "Na ovaj je poziv već odgovoreno."
         }
       },
-      "inviteSentPending": "Poziv poslan — pojavit će se u njihovom profilu i čekati njihov odgovor."
+      "inviteSentPending": "Pozivnica je poslana — pojavit će se u njihovu odjeljku Moj račun i čekati njihov odgovor"
     },
     "kyb": {
       "title": "Poslovna verifikacija (KYB)",
@@ -2619,8 +2619,8 @@
     "tile": {},
     "modules": {
       "title": "Poslovne aktivnosti i moduli",
-      "subtitle": "Odabrati čime se tvrtka bavi. Profil će tada prikazivati samo potrebne odjeljke — studio joge neće vidjeti skladišta, trgovina neće vidjeti rasporede satova.",
-      "unset": "Poslovne aktivnosti još nisu odabrane, pa su prikazani svi moduli. Odabrati aktivnosti i profil će zadržati samo ono što je potrebno.",
+      "subtitle": "Odabrati čime se tvrtka bavi. Poslovni račun tada prikazuje samo potrebne odjeljke — studio joge neće vidjeti skladišta, trgovina neće vidjeti rasporede satova",
+      "unset": "Poslovne aktivnosti još nisu odabrane, pa je prikazan svaki modul. Odaberite aktivnosti i poslovni račun će zadržati samo ono što vam treba",
       "activitiesTitle": "Čime se tvrtka bavi",
       "activitiesHint": "Može i nekoliko odjednom: kafić s trgovinom dobiva i jelovnik i skladište.",
       "modulesTitle": "Moduli",
@@ -2664,7 +2664,7 @@
       "offCount": "Isključeni odjeljci: {count}. Otvoriti za uključivanje blagajne, izvješća ili plaćanja",
       "mode": {
         "heading": "Radni način",
-        "hint": "Samo oglašavanje znači bez blagajne, bez izvještaja i bez prihvata plaćanja — profil zadržava izlog i kartu. Način se može promijeniti u bilo kojem trenutku.",
+        "hint": "Način rada „samo oglašavanje” znači bez blagajne, bez izvještaja i bez prihvata plaćanja — poslovni račun zadržava samo izlog i kartu. Način se može promijeniti u bilo kojem trenutku",
         "ads": "Samo oglašavanje",
         "adsHint": "Kartica, lokacije na karti, roba i usluge s cijenama, promocije.",
         "sales": "Oglašavanje i prodaja",
@@ -2693,7 +2693,7 @@
       },
       "todoHint": {
         "profile": "Pravni naziv, država i grad — moderator ih čita pri odlučivanju o uvrštenju.",
-        "activities": "Odabrati čime se tvrtka bavi: profil će zadržati samo sekcije koje su vam potrebne.",
+        "activities": "Odabrati čime se tvrtka bavi: poslovni račun će zadržati samo potrebne odjeljke",
         "place": "Ispuniti opis i logotip, dodati lokaciju na koju dolaze kupci.",
         "items": "Stvoriti prvu putovnicu s njezinom cijenom — to je ono što se prikazuje na izlogu.",
         "marketing": "Promocija, banner na kartici ili stopa povrata novca.",
@@ -2702,7 +2702,7 @@
       },
       "doneHint": {
         "profile": "Podaci su postavljeni.",
-        "activities": "Aktivnosti su odabrane, profil je prilagođen njima.",
+        "activities": "Aktivnosti su odabrane, poslovni račun je prilagođen njima",
         "place": "Kartica je ispunjena i lokacija je na karti.",
         "items": "Ima nešto za prodaju i dostupno je.",
         "marketing": "Marketing je pokrenut.",
@@ -2743,8 +2743,8 @@
     "kybUploading": "Učitavanje…"
   },
   "cabinet": {
-    "kicker": "Odjeljak · Profil",
-    "title": "Vaš profil",
+    "kicker": "Odjeljak · Moj račun",
+    "title": "Moj račun",
     "subtitle": "Upravljajte svojim profilom, postavkama i upozorenjima.",
     "profile": {
       "title": "Profil",
@@ -2976,7 +2976,7 @@
       }
     },
     "hub": {
-      "back": "Natrag na profil",
+      "back": "Natrag na Moj račun",
       "editProfile": "Uredite profil",
       "noEmail": "Još nema e-pošte",
       "hint": {
@@ -3028,7 +3028,7 @@
       "passwordNone": "Prijavljujete se putem Googlea, GitHuba ili Telegrama. Lozinka pruža drugi način prijave.",
       "mfa": {
         "title": "Dvofaktorska autentikacija",
-        "note": "Kod iz aplikacije za autentifikaciju uz vašu lozinku. Kada je uključena, kod se traži svaki put kad otvorite svoj profil.",
+        "note": "Kod iz aplikacije autentifikatora uz vašu lozinku. Kada je uključen, kod se traži svaki put kada otvorite Moj račun",
         "staffNote": "Računi osoblja moraju imati drugi faktor uključen: kod se traži pri svakoj prijavi u administratorsko područje.",
         "on": "Uključeno od {date}.",
         "off": "Još nije postavljeno.",
@@ -4707,7 +4707,7 @@
       }
     },
     "companyInvite": {
-      "text": "{company} poziva vas da se pridružite njihovom timu na Trientesu. Otvorite svoj profil kako biste prihvatili ili odbili",
+      "text": "{company} vas poziva da se pridružite njihovom timu na Trientes. Otvorite moj račun kako biste prihvatili ili odbili.",
       "subject": "Poziv u tim od {company}"
     },
     "serviceOrder": {
@@ -4715,11 +4715,11 @@
       "body": "Nešto se promijenilo u vašoj narudžbi usluge: {what}."
     },
     "dossierRequest": {
-      "text": "{company} traži pristup vašem dosjeu na Trientesu. Otvorite profil kako biste odobrili sve dokumente, odabrane ili odbili.",
+      "text": "{company} traži pristup vašem dosjeu na Trientes. Otvorite moj račun kako biste dopustili sve dokumente, odabrane ili odbili.",
       "subject": "Zahtjev za pristup dosjeu od {company}"
     },
     "dossierGranted": {
-      "text": "Specijalist vam je otvorio svoj dosje na Trientesu. Otvorite poslovni profil kako biste ga pročitali.",
+      "text": "Specijalist vam je na Trientes otvorio svoj dosje. Otvorite svoj poslovni račun kako biste ga pročitali.",
       "subject": "Odobren pristup dosjeu"
     },
     "dossierDenied": {
@@ -4813,7 +4813,7 @@
         "subject": "Podsjetnik: {name} u {when}",
         "body": "{company} · „{name}“\n{when}\n{place}",
         "link": "Poveznica za prijenos: {url}",
-        "linkSoon": "Poveznica za prijenos pojavljuje se u vašem profilu {min} min prije početka."
+        "linkSoon": "Poveznica na prijenos pojavit će se u vašem računu za {min} min prije početka."
       },
       "cancelledBatch": {
         "subject": "Satovi otkazani: {name}",
@@ -4821,7 +4821,7 @@
       },
       "waitlistOffer": {
         "subject": "Oslobodilo se mjesto: {name}",
-        "body": "Oslobodilo se mjesto na „{name}” ({company}), {when}.\n\nZadržano je za vas do {until}. Preuzmite ga u profilu, inače ide sljedećoj osobi u redu."
+        "body": "Oslobodilo se mjesto na „{name}” ({company}), {when}.\n\nZadržano je za vas do {until}. Preuzmite ga u svom računu, inače prelazi na sljedeću osobu u redu."
       },
       "waitlistCancelled": {
         "subject": "Sat otkazan: {name}",
@@ -4829,7 +4829,7 @@
       },
       "contactsAsked": {
         "subject": "{company} traži vaše kontakte",
-        "body": "Studio {company} želi vidjeti vaš telefon i e-poštu kako bi vas mogli kontaktirati u vezi s tečajevima. Vi odlučujete: otvoriti ih u svojem profilu, u „Moji tečajevi”, ili ostaviti poruke samo u Trientesu"
+        "body": "Studio {company} želi vidjeti vaš telefon i e-mail kako bi vas mogao kontaktirati u vezi s terminima. Vi odlučujete: otvoriti ih u svom računu, u „Moji termini”, ili ostaviti komunikaciju samo unutar Trientes."
       },
       "remindManual": {
         "subject": "Podsjetnik: {name}",
@@ -4849,7 +4849,7 @@
     "passes": {
       "issued": {
         "subject": "Vaša propusnica kod {company}",
-        "body": "Propusnica od {company}: {name} ({terms}).\n\nAktivacijski kod: {code}\n\nAktivirajte je u svom Trientes profilu — razdoblje valjanosti počinje u tom trenutku. Kod vrijedi do {until}."
+        "body": "Propusnica od {company}: {name} ({terms}).\n\nAktivacijski kod: {code}\n\nAktivirajte je u svom Trientes računu — razdoblje valjanosti počinje od tog trenutka. Kod vrijedi do {until}."
       },
       "visit": {
         "subject": "Na vašoj propusnici evidentiran je posjet",
@@ -4888,7 +4888,7 @@
     "recall": {
       "recall_seller_withdraw": {
         "subject": "Opoziv: prestanite prodavati {name}",
-        "body": "Proizvođač je opozvao {name}. Serije: {batches}. Razlog: {reason}. Uputa za kupce: {instruction}\n\nVaša je cijena skinuta s police. Ako nijedna od opozvanih serija nije na vašoj polici, otvorite stavku u svom profilu i potvrdite provjeru — vaša se cijena vraća."
+        "body": "Proizvođač je povukao {name}. Serije: {batches}. Razlog: {reason}. Uputa za kupce: {instruction}\n\nVaša je cijena skinuta s police. Ako nijedna od povučenih serija nije na vašoj polici, otvorite artikl u svom računu i potvrdite provjeru — vaša se cijena vraća."
       },
       "recall_seller_block": {
         "subject": "Opoziv: prodaja {name} je blokirana",
@@ -4928,7 +4928,7 @@
     "productMember": {
       "invited": {
         "subject": "Pozvani ste u putovnicu \"{product}\"",
-        "text": "{steward} vas poziva da pomognete ispuniti putovnicu \"{product}\". Ponuđeni blokovi: {blocks}. Otvorite svoj profil kako biste prihvatili i odabrali koja se od vaših tvrtki pridružuje"
+        "text": "{steward} vas poziva da pomognete popuniti putovnicu „{product}”. Predloženi blokovi: {blocks}. Otvorite svoj račun kako biste prihvatili i odabrali koja od vaših kompanija sudjeluje."
       },
       "joined": {
         "subject": "Novi sudionik u \"{product}\"",
@@ -5000,7 +5000,7 @@
     "priceRequest": {
       "opened": {
         "subject": "Kupac traži cijenu: {product}",
-        "body": "Kupac je zatražio cijenu za {product}. Odgovorite u profilu."
+        "body": "Kupac je zatražio cijenu za {product}. Odgovorite u svom računu."
       },
       "round_seller": {
         "subject": "Prodavatelj je odgovorio o cijeni: {product}",
@@ -5032,7 +5032,7 @@
     "companyOffer": {
       "offer": {
         "subject": "{company} ima ponudu za vas",
-        "body": "{company} vam je pisao na Trientes. Otvoriti profil kako biste prihvatili, odbili ili odgovorili"
+        "body": "{company} vam je pisao na Trientes. Otvorite svoj račun kako biste prihvatili, odbili ili odgovorili."
       },
       "reply": {
         "subject": "{company} je odgovorio",
@@ -5049,17 +5049,17 @@
     },
     "referral": {
       "subject": "Vaša preporuka je dovela do kupnje",
-      "text": "Vaša je poveznica dovela do kupnje: {product} na {company}.\n\nObećano vama: {amount}. Bit će spremno oko {date}, kada istekne rok za povrat kod prodavatelja.\n\nJoš ništa nije isplaćeno: platforma nema novčanik. Sve vaše preporuke nalaze se u vašem profilu."
+      "text": "Vaša je poveznica donijela kupnju: {product} u {company}.\n\nObećano vama: {amount}. Postaje dostupno oko {date}, kada istekne prodavačev rok za povrat.\n\nJoš ništa nije isplaćeno: platforma nema novčanik. Sve vaše preporuke nalaze se u vašem računu."
     },
     "support": {
       "resolved": {
         "subject": "Vaš zahtjev za podršku je riješen",
-        "body": "Zatvorili smo vaš zahtjev za podršku kao riješen. Cijela prepiska ostaje u vašem profilu.",
+        "body": "Zatvorili smo vaš zahtjev za podršku kao riješen. Cijela nit ostaje u vašem računu.",
         "bodyWithReason": "Zatvorili smo vaš zahtjev za podršku kao riješen. {reason}"
       },
       "closed": {
         "subject": "Vaš zahtjev za podršku je zatvoren",
-        "body": "Zatvorili smo vaš zahtjev za podršku. Cijela prepiska ostaje u vašem profilu.",
+        "body": "Zatvorili smo vaš zahtjev za podršku. Cijela nit ostaje u vašem računu.",
         "bodyWithReason": "Zatvorili smo vaš zahtjev za podršku. {reason}"
       }
     },
@@ -5197,7 +5197,7 @@
     "employment": {
       "sent": {
         "subject": "Ugovor o radu od {company}",
-        "text": "📄 {company} vam je poslala ugovor za poziciju {position}. Pročitajte ga i potpišite u svom profilu."
+        "text": "📄 {company} vam je poslala ugovor za poziciju {position}. Pročitajte ga i potpišite u svom računu."
       },
       "signed": {
         "subject": "Ugovor potpisan: {position}",
@@ -5229,11 +5229,11 @@
       },
       "ended": {
         "subject": "Zadnji radni dan je prošao: {position}",
-        "text": "Vaš ugovor za {position} je završio i pristup profilu je zatvoren. Vaš profil, ocjena i radna povijest ostaju vam."
+        "text": "Vaš ugovor za poziciju {position} je istekao i pristup mojem računu je zatvoren. Vaš profil, ocjena i povijest rada ostaju s vama"
       },
       "endedCompany": {
         "subject": "Ugovor završen: {position}",
-        "text": "Zadnji radni dan je prošao; pristup profilu za {position} je zatvoren."
+        "text": "Zadnji radni dan je prošao; pristup mojem računu za poziciju {position} je zatvoren"
       }
     },
     "returns": {
@@ -5491,7 +5491,7 @@
     "scanCreate": "Izradite jednu",
     "whereToBuy": {
       "heading": "Gdje kupiti",
-      "empty": "Nitko to još ne prodaje. Ako prodajete, objavite svoju cijenu iz svojeg poslovnog profila",
+      "empty": "Nitko to još ne prodaje. Ako vi prodajete, objavite svoju cijenu iz poslovnog računa",
       "inStock": "Na zalihi",
       "outOfStock": "Trenutačno nije na zalihi",
       "cashback": "povrat novca {percent}%",
@@ -6021,7 +6021,7 @@
       "note": "Što trebate i zašto",
       "send": "Pošaljite",
       "cancel": "Odustanite",
-      "hint": "Prodavač odgovara u vašem profilu. Plaćanje se događa izvan platforme.",
+      "hint": "Prodavatelj odgovara u vašem računu. Plaćanje se obavlja izvan platforme",
       "error": {
         "generic": "Zahtjev nije moguće poslati.",
         "unauth": "Prijavite se prvo.",
@@ -6249,7 +6249,7 @@
     "ask": {
       "note": "Vaše pitanje ide u sandučić prodavača; odgovor će se prikazati u vašim „Porukama trgovinama“",
       "button": "Pitati prodavača",
-      "member": "Ovo je vaša vlastita trgovina — odgovoriti iz profila tvrtke"
+      "member": "Ovo je vaša vlastita trgovina — odgovoriti iz poslovnog računa"
     },
     "referralBadge": "Preporučio {who}"
   },
@@ -6530,7 +6530,7 @@
         "documents": "Dokumenti i potvrde",
         "history": "Broj putovnice, tko ju je izradio i povijest izmjena"
       },
-      "keptHeading": "Ostaje u vašem profilu",
+      "keptHeading": "Ostaje u vašem računu",
       "keptField": {
         "purchasePrice": "Nabavna cijena i marža",
         "suppliers": "Dobavljači, narudžbe nabave i ugovori",
@@ -6620,7 +6620,7 @@
         "loading": "Provjera putovnice…",
         "publishedHint": "Putovnica je objavljena u oblaku Trientes, a vaša ponuda je u izlogu.",
         "viewAsBuyer": "Pogledati kao kupac",
-        "toPassport": "Otvoriti putovnicu u profilu",
+        "toPassport": "Otvoriti putovnicu u odjeljku Moj račun",
         "claimHint": "Naveli ste da je ovo vaš vlastiti proizvod. Potvrdite prava proizvođača i kartica dobiva oznaku brenda",
         "claim": "Potvrditi da je ovo vaš brend"
       },
@@ -6957,7 +6957,7 @@
       "invitePending": "Pozvano: {blocks}. Čeka se odgovor do {date}",
       "dropInvite": "Povucite poziv",
       "inviteHeading": "Pozovite sudionika",
-      "inviteHint": "Unesite korisničko ime osobe koju pozivate. Ona bira koja od njezinih tvrtki pristupa putovnici: sudionik je tvrtka, a njezin vlastiti profil odlučuje koji njezini zaposlenici rade na putovnici. Ako osoba nema vlastitu tvrtku, pozovite je umjesto toga u svoj tim i dodijelite joj ulogu koja otvara samo odjeljak Proizvodi.",
+      "inviteHint": "Unijeti korisničko ime osobe koju pozivate. Ona bira koja od njezinih tvrtki se pridružuje putovnici: sudionik je tvrtka, a njezin vlastiti račun odlučuje koji njezini zaposlenici rade na putovnici. Ako osoba nema vlastitu tvrtku, umjesto toga je pozvati u svoj tim i dodijeliti joj ulogu koja otvara samo odjeljak Products",
       "identifierPlaceholder": "korisničko ime ili e-mail",
       "daysLabel": "Razdoblje pristupa u danima (ostavite prazno za neograničeno)",
       "daysPlaceholder": "na primjer 90",
@@ -8195,7 +8195,7 @@
     "journalLink": "Otvorite dnevnik aktivnosti →",
     "roles": {
       "title": "Uloge",
-      "subtitle": "Uloga je skup dopuštenja po odjeljku profila. Krenite od predloška, zatim označite što vam treba",
+      "subtitle": "Uloga je skup dopuštenja po odjeljku mojeg računa. Krenuti od predloška, zatim označiti što je potrebno.",
       "empty": "Još nema uloga — vaš tim koristi osnovne uloge vlasnik/urednik/pregledavatelj",
       "newTitle": "Nova uloga",
       "editTitle": "Uredi ulogu",
@@ -8245,7 +8245,7 @@
         "forbidden": "Samo vlasnici.",
         "name_invalid": "Dajte ulozi naziv od 2 do 40 znakova.",
         "name_taken": "Uloga s ovim nazivom već postoji.",
-        "permissions_empty": "Označite barem jedno dopuštenje — uloga bez dopuštenja u potpunosti skriva profil.",
+        "permissions_empty": "Označiti barem jedno dopuštenje — uloga bez dopuštenja potpuno skriva moj račun.",
         "too_many": "Previše uloga — najprije izbrišite jednu.",
         "not_found": "Ta uloga više ne postoji."
       }
@@ -8487,7 +8487,7 @@
       "PRODUCT_IMAGE_GENERATED": "Slika proizvoda izrađena pomoću AI",
       "PRODUCT_IMAGE_SAVED": "AI slika spremljena u putovnicu",
       "COMPANY_ACTIVITIES_SET": "Postavljene poslovne aktivnosti",
-      "COMPANY_MODULE_SET": "Modul profila promijenjen",
+      "COMPANY_MODULE_SET": "Modul mojeg računa promijenjen",
       "COMPANY_MODE_SET": "Radni način je promijenjen",
       "CLASS_GROUP_MESSAGE": "Pisali ste u razrednu grupu",
       "CLASS_HOMEWORK_SENT": "Zadaća zadana nakon sata",
@@ -8770,7 +8770,7 @@
     "supplierName": "Naziv",
     "portalCompany": "Poduzeće na Trientesu",
     "portalNone": "Nije na Trientes",
-    "portalHint": "Dobavljač koji je i sam poduzeće na Trientesu dobiva portal: vaša se narudžba otvara u njihovu vlastitom profilu i ondje potvrđuju datum. Za sve ostale narudžba ostaje vaš vlastiti dokument.",
+    "portalHint": "Dobavljač koji je i sam poslovni subjekt na Trientesu dobiva portal: vaša narudžba otvara se u njegovom vlastitom računu i ondje potvrđuju datum. Za sve ostale narudžba ostaje vaš vlastiti dokument.",
     "contactName": "Kontakt osoba",
     "email": "E-mail",
     "phone": "Telefon",
@@ -8985,7 +8985,7 @@
     "threadEmpty": "Još nema poruka.",
     "threadPlaceholder": "Napišite drugoj strani ove narudžbe",
     "threadSend": "Poslati",
-    "threadNoPortal": "Ovaj dobavljač nema profil na platformi, pa ovdje nema tko pročitati poruku — nazovite ga ili mu pošaljite e-poruku.",
+    "threadNoPortal": "Ovaj dobavljač nema račun na platformi, pa ovdje nema nikoga tko bi pročitao poruku — nazvati ga ili mu poslati e-poruku.",
     "threadClosed": "Narudžba je zatvorena: nit je samo za čitanje.",
     "proposeNotePlaceholder": "zašto, ako pomaže",
     "changesHeadingSelf": "Vaš prijedlog po stavkama",
@@ -9077,7 +9077,7 @@
     "mySubtitle": "Jedan razgovor po trgovini: vaša pitanja i njihovi odgovori.",
     "myEmpty": "Još niste pisali nijednoj trgovini.",
     "myCount": "Razgovori: {count}",
-    "backToCabinet": "Profil",
+    "backToCabinet": "Moj račun",
     "errors": {
       "body_required": "Prvo napišite poruku.",
       "body_too_long": "Poruka je predugačka.",
@@ -9085,7 +9085,7 @@
       "unanswered_limit": "Pričekajte odgovor trgovine prije ponovnog pisanja.",
       "blocked": "Trgovina je zatvorila ovaj razgovor.",
       "company_inactive": "Ova trgovina trenutačno ne prima poruke.",
-      "own_company": "Ovo je vaša vlastita trgovina — odgovorite iz njezina profila.",
+      "own_company": "Ovo je vaša vlastita trgovina — odgovoriti iz njezina računa.",
       "reason_too_short": "Napišite razlog u nekoliko riječi ili ostavite prazno.",
       "forbidden": "Nemate dopuštenje za tu radnju.",
       "not_found": "Razgovor više ne postoji.",
@@ -9448,7 +9448,7 @@
     "kicker": "Poziv za projekt",
     "proved": "Potvrdili smo da je poruka došla s {domain}.",
     "what": {
-      "COIN_CARD": "Prihvatite i kartica kovanice postaje vaša: opis, logo, poveznice, tokenomika i ostalo uređuju se u vašem profilu.",
+      "COIN_CARD": "Prihvatite i kartica kovanice postaje vaša: opis, logo, poveznice, tokenomika i ostalo mogu se uređivati u vašem računu.",
       "FINTECH": "Prihvatite i fintech profil postaje vaš da ga održavate ažurnim.",
       "PRODUCT": "Prihvatite i putovnica proizvoda postaje vlasništvo vaše tvrtke: vi odlučujete o izmjenama koje predlažu prodavatelji i postavljate činjenice o brendu — jamstvo, dokumenti, certifikacija."
     },
@@ -9511,14 +9511,14 @@
     "record": "Evidentirati račun",
     "saving": "Evidentiranje…",
     "doneHeading": "Račun br. {number} evidentiran",
-    "doneHint": "Pokažite QR kod kupcu — račun se otvara na njihovu telefonu i mogu ga spremiti u svoj profil",
+    "doneHint": "Pokazati QR kod kupcu — račun se otvara na njegovom telefonu i može ga zadržati u svom računu.",
     "shareTitle": "Vaš račun",
     "shareText": "Račun br. {number}",
     "openReceipt": "Otvoriti račun",
     "newSale": "Nova prodaja",
     "showAgain": "Ponovno prikazati QR",
     "reissueHint": "Ovo je nova poveznica; prethodna više ne radi",
-    "alreadyClaimed": "Kupac je već spremio ovaj račun u svoj profil",
+    "alreadyClaimed": "Kupac je već spremio ovaj račun u svoj račun.",
     "cancel": "Otkazati račun",
     "cancelReason": "Zašto je otkazan?",
     "cancelConfirm": "Otkazati i vratiti robu na policu",
@@ -9570,7 +9570,7 @@
     "passName": "Izdano na (ime kupca na propusnici prije aktivacije)",
     "passHint": "Propusnica se izdaje pri prodaji i aktivacijski kod se odmah šalje e-mailom. Nema e-maila — predati kupcu kod u nastavku.",
     "passCodes": "Aktivacijski kodovi",
-    "passCodesHint": "Prikazano jednom: pohranjuje se samo hash. Kupac aktivira propusnicu u svom profilu.",
+    "passCodesHint": "Prikazano jednom: pohranjuje se samo hash. Kupac aktivira propusnicu u svom računu.",
     "negotiablePrice": "Po dogovoru",
     "lot": "Šarža",
     "lotPick": "Odaberite šaržu",
@@ -9615,18 +9615,18 @@
     "cashbackPending": "Po objavljenoj stopi prodavatelja. Pripisivanje započinje u novčaniku platforme.",
     "outsidePlatform": "Plaćanje se odvija izvan platforme; za prodaju je odgovoran prodavatelj.",
     "cashier": "Blagajnik: {name}",
-    "save": "Spremiti u moj profil",
+    "save": "Spremiti u moj račun",
     "saving": "Spremanje…",
-    "signInToSave": "Prijavite se kako biste spremili ovaj račun u svoj profil.",
+    "signInToSave": "Prijaviti se kako biste zadržali ovaj račun u svom računu.",
     "signIn": "Prijava",
     "openMyReceipts": "Otvoriti moje račune",
-    "alreadyMine": "Ovaj je račun u vašem profilu.",
+    "alreadyMine": "Ovaj je račun u vašem računu.",
     "claimedByOther": "Ovaj je račun već spremio drugi kupac.",
     "error": {
       "unauth": "Prijavite se ponovno.",
       "not_found": "Račun nije pronađen.",
       "already_claimed": "Ovaj je račun već spremio drugi kupac.",
-      "already_yours": "Ovaj je račun već u vašem profilu.",
+      "already_yours": "Ovaj je račun već u vašem računu.",
       "company_not_listed": "Ovaj prodavatelj trenutačno nije na izlogu platforme, pa se račun ne može spremiti.",
       "link_expired": "Poveznica je istekla. Zamolite prodavatelja da ponovno pokaže QR kod."
     },
@@ -9726,7 +9726,7 @@
       "scopeHint": {
         "sales:read": "Računi i sažetak za razdoblje.",
         "events:read": "Prodaje, zalihe i poruke kupaca kao feed.",
-        "catalogue:read": "Vaše putovnice i ponude, JSON ili isti CSV kao u profilu.",
+        "catalogue:read": "Vaše putovnice i ponude, JSON ili isti CSV kao u računu.",
         "offers:write": "Postaviti cijenu, jedinicu, povrat novca i poreznu stopu, pauzirati ili ukloniti svoju ponudu, zatražiti od proizvođača dopuštenje za prodaju.",
         "stock:write": "Čitati stanja svih svojih skladišta i evidentirati ulaz, izlaz robe i korekcije. Ključ nema opseg prodajnog mjesta: radi na razini cijele tvrtke."
       },
@@ -9800,7 +9800,7 @@
     "noPurchase": "nema kupnji",
     "notReachable": "slanja isključena",
     "truncated": "Popis je skraćen — prikazani su samo prvi.",
-    "anonymous": "Računi bez pridruženog kupca: {count}. Te su prodaje za nas anonimne: kupac nije spremio račun u profil.",
+    "anonymous": "Računi bez pridruženog kupca: {count}. Te su prodaje za nas anonimne: kupac nije spremio račun u račun.",
     "privacy": "Vidite samo prijavno ime. E-mail i telefon nisu prikazani: osoba vam ih nije dala.",
     "card": {
       "purchases": "Kupnje",
@@ -9810,7 +9810,7 @@
       "followYes": "da",
       "followNo": "ne",
       "mutedYes": "da, slanja utišana",
-      "promosOff": "slanja e-pošte trgovine su isključena u tom profilu",
+      "promosOff": "trgovina je isključila slanje pošte u tom računu",
       "turnover": "Promet u ovoj trgovini",
       "noTurnover": "Još nema dovršenih kupnji.",
       "cashbackCounted": "cashback obračunat: {amount}",
@@ -9990,18 +9990,18 @@
     "fee": "Platna usluga zadržava {percent}% svakog plaćanja.",
     "payButton": "Plati",
     "step1Title": "Korak 1. Postavite svoju trgovinu",
-    "step1Body": "Trgovinu registrirate sami u Trientes profilu za plaćanja: naziv trgovine, kovanica i adresa na koju želite primati uplate, te novčanik kojim se prijavljujete. Mi nismo dio tog koraka i vaše ključeve nikada ne vidimo.",
+    "step1Body": "Trgovinu registrirate sami u Trientes platnom računu: naziv trgovine, kovanicu i adresu na koju želite primati plaćanje te novčanik kojim se prijavljujete. Mi nismo dio tog koraka i nikada ne vidimo vaše ključeve.",
     "connect": "Povežite plaćanja",
     "step2Title": "Korak 2. Dokažite da je poveznica vaša",
-    "step2Body": "U profilu za plaćanja otvorite «Links» → vašu poveznicu → «Name» i dodajte ovaj kod u naziv poveznice. Profil potpisuje tu izmjenu novčanikom vaše trgovine, tako da to možete učiniti samo vi. Nakon spremanja kod možete ponovno ukloniti iz naziva.",
-    "codeWarning": "Ovaj kod upisujete sami, u svom profilu. Nikome ga nikada nemojte otkriti — osoblje Trientes ga nikada neće tražiti.",
+    "step2Body": "U platnom računu otvoriti «Poveznice» → svoju poveznicu → «Naziv» i dodati ovaj kod u naziv poveznice. Račun potpisuje to uređivanje vašim novčanikom trgovine, tako da to možete učiniti samo vi. Nakon spremanja kod opet možete ukloniti iz naziva.",
+    "codeWarning": "Ovaj kod unosite sami, u vlastitom računu. Nikada ga nikome ne otkrivati — Trientes osoblje ga nikada ne traži.",
     "getCode": "Dohvatite kod",
     "codeExpires": "Vrijedi do {when}",
     "step3Title": "Korak 3. Zalijepite poveznicu za plaćanje",
-    "step3Body": "U profilu za plaćanja otvorite «Links» → «New link» i kopirajte adresu koju dobijete. Zalijepite je ovdje. Sprema se samo id poveznice — gumb Plati se gradi iz njega.",
+    "step3Body": "U platnom računu otvoriti «Poveznice» → «Nova poveznica» i kopirati adresu koju dobijete. Zalijepiti je ovdje. Pohranjuje se samo id poveznice — gumb «Op latiti» gradi se iz njega.",
     "check": "Provjerite poveznicu",
     "confirmLine": "Trgovina: {merchant} ({merchantId}), poveznica: {title}, iznos: {amount}",
-    "confirmWarning": "Naziv trgovine postavlja vlasnik poveznice; Trientes ga ne provjerava. Usporedite ID trgovine s onim u svom profilu.",
+    "confirmWarning": "Naziv trgovine postavlja onaj tko je vlasnik poveznice; Trientes ga ne provjerava. Provjeriti id trgovine prema svom računu.",
     "confirmDelayed": "Ova poveznica pripada drugoj trgovini, pa stupa na snagu {when}. Vaša trenutačna poveznica radi do tada. Obavijestit ćemo vas.",
     "confirmYes": "Da, ovo je moja trgovina",
     "amountFree": "kupac bira iznos",
@@ -10011,8 +10011,8 @@
     "removeConfirm": "Gumb Plati nestat će s vaše kartice. Možete ga ponovno povezati u bilo kojem trenutku.",
     "removeYes": "Da, uklonite",
     "removed": "Poveznica za plaćanje je uklonjena.",
-    "disabledNote": "Usluga plaćanja prijavljuje ovu poveznicu kao isključenu u vašem profilu. Kupci će to vidjeti na stranici za plaćanje.",
-    "hiddenMissing": "Usluga plaćanja više ne prepoznaje ovu poveznicu, pa je gumb Plati skriven. Stvorite novu poveznicu u svom profilu i zalijepite je ovdje.",
+    "disabledNote": "Platna usluga prijavljuje ovu poveznicu kao isključenu u vašem računu. Kupci će to vidjeti na stranici plaćanja.",
+    "hiddenMissing": "Platna usluga više ne poznaje ovu poveznicu, pa je gumb «Op latiti» skriven. Stvoriti novu poveznicu u svom računu i zalijepiti je ovdje.",
     "hiddenMismatch": "Ova poveznica sada prijavljuje drukčiji ID trgovine od onog pridruženog ovdje, stoga je gumb Plati skriven. Obratite nam se prije ponovne uporabe.",
     "pendingTitle": "Promjena na čekanju",
     "pendingBody": "Poveznica trgovine {merchant} ({merchantId}) stupa na snagu {when}.",
@@ -10031,7 +10031,7 @@
       "APPLIED": "Zakazana promjena primijenjena",
       "CANCELLED": "Promjena otkazana",
       "REMOVED": "Poveznica uklonjena",
-      "DISABLED": "Poveznica isključena u profilu",
+      "DISABLED": "Poveznica isključena u računu",
       "HIDDEN": "Gumb Plati skriven"
     },
     "field": {
@@ -10051,12 +10051,12 @@
       "bad_link": "To nije Trientes poveznica za plaćanje. Mora izgledati kao https://trientes.org/exchange/#/l/pl_… ili biti sam pl_… id.",
       "too_many_checks": "Previše provjera u zadnjem satu. Pokušajte kasnije.",
       "link_missing": "Usluga plaćanja ne poznaje ovu poveznicu.",
-      "link_off": "Ova je poveznica isključena u vašem profilu plaćanja. Najprije je tamo uključite.",
+      "link_off": "Ova je poveznica isključena u vašem platnom računu. Najprije je ondje uključiti.",
       "link_later": "Usluga plaćanja nije odgovorila. Pokušajte ponovno kasnije.",
       "stale_login": "Prijava je prestara.",
-      "code_required": "Kôd još nije u nazivu poveznice. Dodajte ga u svom profilu plaćanja («Poveznice» → vaša poveznica → «Naziv») i provjerite ponovno.",
+      "code_required": "Koda još nema u nazivu poveznice. Dodati ga u svom platnom računu («Poveznice» → vaša poveznica → «Naziv») i ponovno provjeriti.",
       "contact_frozen": "Promijenili ste e-poštu ili Telegram svojeg računa u posljednja 24 sata, zato su poveznice za plaćanje zamrznute do tada.",
-      "no_channel": "Da bismo mogli promijeniti postojeću poveznicu, moramo vas moći kontaktirati, a trenutačno ne možemo: povežite Telegram sa svojim računom ili uključite obavijesti e-poštom za svoju verificiranu adresu (Profil → Upozorenja → kanali obavijesti).",
+      "no_channel": "Da bismo promijenili postojeću poveznicu, moramo vas moći kontaktirati, a trenutačno ne možemo: povezati Telegram s računom ili uključiti obavijesti e-poštom za svoju potvrđenu adresu (Moj račun → Upozorenja → kanali obavijesti).",
       "same_link": "Ta je poveznica već na vašoj kartici.",
       "no_pending": "Nema promjene na čekanju.",
       "no_link": "Na ovoj kartici nema poveznice za plaćanje."
@@ -10092,11 +10092,11 @@
       },
       "missing": {
         "subject": "Vaša Trientes poveznica za plaćanje više ne radi",
-        "body": "Usluga plaćanja više ne poznaje poveznicu trgovine {merchant}, pa je gumb Plati skriven na vašoj kartici. Izradite novu poveznicu u svom profilu plaćanja i zalijepite je ovdje: {link}"
+        "body": "Platna usluga više ne poznaje poveznicu trgovine {merchant}, pa je gumb «Op latiti» skriven na vašoj kartici. Stvoriti novu poveznicu u svom platnom računu i zalijepiti je ovdje: {link}"
       },
       "disabled": {
         "subject": "Vaša Trientes poveznica za plaćanje je isključena",
-        "body": "Usluga plaćanja prijavljuje poveznicu trgovine {merchant} kao isključenu u vašem profilu. Uključite je tamo ili je uklonite ovdje: {link}"
+        "body": "Platna usluga prijavljuje poveznicu trgovine {merchant} kao isključenu u vašem računu. Ponovno je ondje uključiti ili je ukloniti ovdje: {link}"
       },
       "mismatch": {
         "subject": "Vaša Trientes poveznica za plaćanje prijavljuje drugu trgovinu",
@@ -10129,7 +10129,7 @@
     "cardBlockHidden": "Poveznica za plaćanje od {merchant} ne radi, zato je gumb Plati skriven na vašoj kartici.",
     "cardBlockManage": "Postavke plaćanja",
     "cardBlockHaveLink": "Već imate trgovinu? Zalijepite svoju poveznicu za plaćanje",
-    "noChannelHint": "Trenutačno vas ne možemo kontaktirati: povežite Telegram ili uključite obavijesti e-poštom za svoju verificiranu adresu (Profil → Upozorenja → kanali obavijesti). Do tada se postojeća platna poveznica ne može promijeniti — odgoda vas upravo štiti od tihe promjene."
+    "noChannelHint": "Trenutačno vas ne možemo kontaktirati: povezati Telegram ili uključiti obavijesti e-poštom za svoju potvrđenu adresu (Moj račun → Upozorenja → kanali obavijesti). Dok se to ne učini, postojeća platna poveznica ne može se mijenjati — tihi ječka promjena upravo ono od čega vas ova odgoda štiti."
   },
   "reauth": {
     "kicker": "Sigurnost",
@@ -10374,7 +10374,7 @@
       "placeholder": "Opišite posao: što nije u redu, gdje i kada vam odgovara.",
       "send": "Pošalji",
       "cancel": "Odustani",
-      "hint": "Stručnjak odgovara u Trientes profilu; vaš broj telefona ostaje privatan.",
+      "hint": "Specijalist odgovara u Trientes moj račun prostoru; Vaš broj telefona ostaje privatan",
       "err": {
         "body_required": "Napišite nekoliko riječi o poslu.",
         "body_too_long": "Poruka je preduga.",
@@ -11056,9 +11056,9 @@
       }
     },
     "myBookings": {
-      "kicker": "Profil",
+      "kicker": "Moj račun",
       "title": "Moji satovi",
-      "back": "Profil",
+      "back": "Moj račun",
       "empty": "Još nemate rezervacija.",
       "past": "Sat je prošao",
       "showTicket": "Prikaži kartu",
@@ -11098,9 +11098,9 @@
         "no_link": "Prodavatelj još nije dao poveznicu za prijenos.",
         "cancelled": "Nastava je otkazana, stoga nema poveznice."
       },
-      "publicHint": "Online predavanje: poveznica na stream pojavljuje se u vašem profilu {min} min prije početka.",
+      "publicHint": "Online nastava: poveznica za prijenos pojavljuje se u Vašem moj račun prostoru {min} min prije početka",
       "publicNoLink": "Online predavanje: prodavatelj još nije dao poveznicu na stream.",
-      "ticketHint": "Poveznica na stream nalazi se u vašem profilu, pod „Moja predavanja“, {min} min prije početka — ne na ovoj ulaznici."
+      "ticketHint": "Poveznica za prijenos nalazi se u Vašem moj račun prostoru, pod „Moje nastave“, {min} min prije početka — ne na ovoj ulaznici"
     },
     "cancelBy": "Besplatno otkazivanje do {at} ({hours} h prije početka)",
     "cancel": {
@@ -11246,7 +11246,7 @@
   "cabinetClasses": {
     "title": "Raspored satova",
     "subtitle": "Za sat, raspored znači dostupnost: termini, mjesta i dodijeljeni instruktor.",
-    "notListed": "Dok kartica trgovine ne bude odobrena, raspored ostaje unutar poslovnog profila: kupci još ne vide ove satove.",
+    "notListed": "Dok kartica trgovine ne bude odobrena, raspored ostaje unutar moj račun prostora: kupci još ne vide ove nastave",
     "onlyMine": "Vidite satove koje ste dodijeljeni voditi.",
     "empty": "Nema zakazanih satova.",
     "online": "Na mreži",
@@ -11384,7 +11384,7 @@
       "clear": "Ukloniti bilješku",
       "cancel": "Odustati",
       "placeholder": "Što bi učitelj trebao znati — ozljeda, razina, preferencija",
-      "privacy": "Polaznik ne vidi ovu bilješku u svom profilu, ali je može zatražiti u izvozu osobnih podataka.",
+      "privacy": "Student ne vidi ovu bilješku u svom moj račun prostoru, ali je može zatražiti u svom izvozu osobnih podataka",
       "by": "Privatna bilješka · zadnji put uredio/la {who}",
       "byUnknown": "Privatna bilješka",
       "err": {
@@ -11630,7 +11630,7 @@
       "hint": "Razdoblje valjanosti počinje u trenutku aktivacije, ne kada je propusnica prodana.",
       "myPasses": "Moje propusnice",
       "error": {
-        "unauth": "Prijavite se prvo — propusnica se pohranjuje u vašem profilu.",
+        "unauth": "Prijavite se najprije — propusnica se pohranjuje u Vašem moj račun prostoru",
         "code_invalid": "To nije Trientes kod. Izgleda kao TRN-XXXX-XXXX.",
         "not_found": "Nema propusnice s tim kodom. Provjerite e‑poruku od prodavatelja.",
         "already_activated": "Ova je propusnica već aktivirana.",
@@ -11700,7 +11700,7 @@
     },
     "cancelledWith": "Prodavatelj je otkazao ovu propusnicu: {reason}",
     "staffOnlyHistory": "Datumi posjeta prikazani su osoblju tvrtke.",
-    "openInCabinet": "Otvoriti u mom profilu",
+    "openInCabinet": "Otvoriti u mom moj račun prostoru",
     "openPassport": "Otvoriti opis propusnice",
     "payOutside": "Plaćanje obavlja prodavatelj, izvan platforme."
   },
@@ -11773,7 +11773,7 @@
         "unauth": "Najprije se prijavite.",
         "forbidden": "Nije dopušteno.",
         "not_found": "Propusnica nije pronađena.",
-        "already_activated": "Propusnica je već aktivirana — nalazi se u profilu nositelja.",
+        "already_activated": "Propusnica je već aktivirana — nalazi se u moj račun prostoru nositelja",
         "cancelled": "Propusnica je poništena.",
         "email_invalid": "Ta adresa e-pošte ne izgleda ispravno."
       }
@@ -11997,7 +11997,7 @@
       "placeholder": "Pozdrav! Je li ovo još dostupno?",
       "send": "Pošaljite",
       "cancel": "Odustanite",
-      "hint": "Razgovor se otvara u vašem profilu; prodavatelj ondje odgovara.",
+      "hint": "Razgovor se otvara u Vašem moj račun prostoru; prodavatelj tamo odgovara",
       "err": {
         "unauth": "Prijavite se ponovno.",
         "not_found": "Ovo uvrštenje više nije dostupno.",
@@ -12194,15 +12194,15 @@
     "accessForever": "Imate pristup bez vremenskog ograničenja — otvorio je {company}.",
     "accessExpired": "Vaš pristup ovom tečaju je istekao.",
     "accessRevoked": "Prodavatelj je zatvorio vaš pristup. Razlog: {reason}",
-    "deviceNote": "Iskorišteni uređaji: {used} od {limit}. Uređaj možete odspojiti u profilu.",
-    "receiptClaim": "Ova potvrda uključuje video tečajeve ({n}). Spremite potvrdu na svoj račun i tečajevi će se otvoriti u vašem profilu.",
-    "receiptMine": "Video tečajevi s ovog računa ({n}) dostupni su u vašem profilu.",
+    "deviceNote": "Korišteni uređaji: {used} od {limit}. Uređaj možete odspojiti u svom moj račun prostoru",
+    "receiptClaim": "Ovaj račun uključuje video tečajeve ({n}). Spremite račun na svoj račun i tečajevi će se otvoriti u Vašem moj račun prostoru",
+    "receiptMine": "Video tečajevi s ovog računa ({n}) otvoreni su u Vašem moj račun prostoru",
     "watchError": {
       "no_video": "Video još nije učitan.",
       "need_access": "Prijavite se računom koji je vlasnik ovog tečaja.",
       "access_expired": "Vaš pristup ovom tečaju je istekao.",
       "access_revoked": "Prodavatelj je zatvorio vaš pristup.",
-      "device_limit": "Dosegli ste ograničenje uređaja. Odspojite uređaj u profilu da biste gledali ovdje.",
+      "device_limit": "Dostigli ste ograničenje broja uređaja. Odspojite jedan uređaj u svom moj račun prostoru kako biste gledali ovdje",
       "not_configured": "Reprodukcija videa još nije postavljena na ovom poslužitelju.",
       "not_found": "Lekcija nije pronađena.",
       "bad_request": "Lekcija nije pronađena.",
@@ -12235,7 +12235,7 @@
   "cabinetCourses": {
     "studio": {
       "heading": "Lekcije tečaja",
-      "intro": "Lekcije su dio putovnice: kupac ih vidi na stranici tečaja i gleda u profilu.",
+      "intro": "Lekcije su dio putovnice: kupac ih vidi na stranici tečaja i gleda ih u svom moj račun prostoru",
       "protection": "Pošteno o zaštiti: poveznica za reprodukciju je potpisana i traje oko šest sati. Nema zaštite od kopiranja — poveznica koja napusti ruke kupca vrijedi dok ne istekne.",
       "notConfigured": "Reprodukcija videa nije postavljena na ovom poslužitelju: zatražite od administratora COURSE_LINK_SECRET.",
       "terms": "Uvjeti pristupa proizlaze iz vaše ponude: dana {days} (0 — bez vremenskog ograničenja), uređaja {limit} (0 — bez ograničenja).",
@@ -12439,7 +12439,7 @@
   "developers": {
     "kicker": "Otvoreni API",
     "title": "Portal za razvojne programere",
-    "subtitle": "Svjetska putovnica proizvoda je strojno čitljiva. Za javne podatke ključ nije potreban; vlastite podatke tvrtke čita se ključem izdanim u njezinu profilu.",
+    "subtitle": "Svjetska proizvodna putovnica čitljiva je strojem. Javni podaci ne trebaju ključ; vlastiti podaci tvrtke čitaju se ključem izdanim u njezinu moj račun prostoru",
     "public": {
       "title": "Javno čitanje — bez ključa",
       "body": "Pretražite i čitajte putovnice: naziv, brend, fotografije, atributi, tablica veličina, dokumenti, jamstvo, ograničenja, blok izvoza, životni ciklus, varijante, prosječna ocjena, potvrde stručnjaka i aktivne ponude s cijenama i lokacijama. Putovnici se može pristupiti putem našeg slug-a, našeg ID-a ili njezina barkoda.",
@@ -12450,7 +12450,7 @@
     },
     "keys": {
       "title": "Vlastiti podaci tvrtke — s ključem",
-      "body": "Vlasnik izdaje ključeve u profilu, u odjeljku Izvješća, i označava što svaki ključ smije čitati:",
+      "body": "Vlasnik izdaje ključeve u moj račun prostoru, u odjeljku Izvješća, i označava što svaki ključ smije čitati",
       "scope": {
         "sales:read": "račune i sažetak za razdoblje",
         "events:read": "kanal događaja tvrtke",
@@ -12460,11 +12460,11 @@
       },
       "limits": "{hour} zahtjeva na sat po ključu. Ključ bez prava dobiva 403 scope_missing — ne prazan popis: prazan odgovor zvučao bi kao «nemate podatke».",
       "journal": "Izvoz asortimana proizvoda upisuje se u dnevnik tvrtke: iznošenje podataka s platforme je zasebna radnja. Česta čitanja se tamo ne upisuju — zatrpala bi rad ljudi; svaki ključ nosi vrijeme kada je zadnji put korišten.",
-      "csv": "Uz format=csv odgovor je bajt-po-bajt ista datoteka koju profil izvozi, pa se «izvesti, ispraviti stupac, uvesti» može obaviti i putem API-ja."
+      "csv": "S format=csv odgovor je bajt po bajt ista datoteka koju moj račun prostor izvozi, tako da se i „izvoz, ispraviti stupac, uvoz“ može zatvoriti kroz API"
     },
     "write": {
       "title": "Pisanje — s ključem",
-      "body": "Dva prava pisanja: offers:write za cijene i stock:write za stanja. Svako pisanje prolazi kroz istu funkciju koju koristi profil, pa vrijede iste provjere: dopuštenje proizvođača za prodaju, filter države, zahtjev za licencom, aktivno povlačenje proizvoda i pravilo da tečaj može prodavati samo vlasnik tečaja.",
+      "body": "Dva prava upisa: offers:write za cijene i stock:write za zalihe. Svaki upis prolazi kroz istu funkciju koju koristi moj račun prostor, pa vrijede ista pravila: dopuštenje proizvođača za prodaju, državni filter, zahtjev za licencom, aktivno opozivanje proizvoda i pravilo da samo vlasnik tečaja smije prodavati tečaj",
       "partial": "Pisanje je parcijalno: ono što ne navedete ne mijenja se. Ponuda nosi još dvadesetak polja — klasu, propusnicu, tečaj, jamstvo i uvjete zemlje — a zamjena cijelog retka tiho bi izbrisala ono o čemu vaš sustav ništa ne zna. Nepoznato polje odbija se po imenu umjesto da se ignorira.",
       "idempotency": "Ponavljanje PUT zahtjeva po svojoj je prirodi bezopasno; ponavljanje ulaza robe nije. Proslijediti external_id — vlastiti ključ za kretanje — i ponavljanje će vratiti isto to kretanje s duplicate: true umjesto da robu stavlja na policu dvaput.",
       "kinds": "Prihvaćena kretanja: RECEIPT, ISSUE i ADJUST (za korekciju je potrebna napomena). Prijenos s prijevoznikom nije prihvaćen i to će reći: potrebna su tri koraka s odgovornom osobom za svaki, a mjesto koje može obaviti samo prvi ostavilo bi robu trajno kod prijevoznika.",
@@ -12473,7 +12473,7 @@
     },
     "hooks": {
       "title": "Odlazne obavijesti",
-      "body": "Tvrtka može registrirati https adresu u profilu (odjeljak Automatizacija) i primati događaje kako se događaju:",
+      "body": "Tvrtka može registrirati https adresu u moj račun prostoru (odjeljak Automatizacija) i primati događaje kako se budu događali",
       "retry": "Potpis je HMAC-SHA256 nad «timestamp.body» s tajnom te adrese; vremenska oznaka je dio potpisa, pa presretnuti zahtjev sutra nije valjan. Pokušaji ponavljanja: 1 min, 5, 30, 2 h, 6 h. 4xx je vaš odgovor i ne ponavlja se; 5xx, 429 i prekinuta veza tretiraju se kao da je linija nedostupna.",
       "audience": "Webhook pripada tvrtki i prima samo događaje putovnica u kojima je uključena: kao skrbnik, kao prodavatelj s ponudom ili kao pozvani suradnik. Događaji putovnice nose popis promijenjenih polja i vašu ulogu u toj putovnici, ne i vrijednosti polja — novo stanje pročitajte putem javnog API-ja. Cijena prodavatelja šalje se samo tom prodavatelju i skrbniku putovnice, nikada konkurentima",
       "noDelivery": "Status isporuke nije među događajima: platforma uopće nema model isporuke, a događaj bez stvarne činjenice bio bi obećanje, a ne događaj"
@@ -12535,7 +12535,7 @@
     "kicker": "Cijena",
     "title": "Zahtjevi za cijenom",
     "subtitle": "Pregovaračke i na zahtjev cijene su ovdje: vaši zahtjevi, ponude prodavatelja i dogovorena cijena.",
-    "back": "Profil",
+    "back": "Moj račun",
     "empty": "Još nema zahtjeva za cijenom.",
     "seller": "Prodavatelj: {name}",
     "qtyShort": "količina: {qty}",
@@ -12875,7 +12875,7 @@
     "education": "Obrazovanje",
     "certificates": "Certifikati",
     "empty": "Ova osoba još nije ništa otvorila na svom profilu",
-    "emptySelf": "Vaš profil je zatvoren: sve je na početku privatno, a vi odlučujete što ćete otvoriti. Otvorite polja u svom profilu"
+    "emptySelf": "Vaš je profil zatvoren: sve je privatno na početku, a vi odlučujete što ćete otvoriti. Otvoriti polja u svom računu."
   },
   "companyOffers": {
     "personTitle": "Ponude od poduzeća",
@@ -13054,7 +13054,7 @@
     },
     "settings": {
       "title": "Obavijesti",
-      "intro": "Gdje vam se javljamo, koliko često i kada ostajemo tihi. Sažetak u vašem profilu uvijek čuva sve — ove postavke samo određuju hoćemo li vas prekidati.",
+      "intro": "Gdje vas kontaktiramo, koliko često i kada trebamo šutjeti. Feed u vašem računu uvijek čuva sve — ove postavke samo određuju hoćemo li vas prekidati.",
       "timezone": "Vaša vremenska zona",
       "timezoneNone": "Nije postavljeno",
       "timezoneGuess": "Upotrijebiti {zone}",
@@ -13413,7 +13413,7 @@
       "forbidden": "Možete pregledavati dnevnik, ali za preuzimanje je potreban pristup za uređivanje izvještaja."
     },
     "elsewhere": {
-      "heading": "Drugdje u vašem profilu",
+      "heading": "Drugdje u vašem računu",
       "reports": "Izvještaji: prihod, porez, trošak i marža za razdoblje",
       "crypto": "Crypto ledger: primljene, konvertirane i povučene kovanice",
       "tax": "Porezni režim i profil države",
@@ -13471,7 +13471,7 @@
       "SERVICES": "Usluge (samozaposleni)"
     },
     "positionLabel": "Pozicija",
-    "roleLabel": "Uloga u profilu nakon potpisivanja",
+    "roleLabel": "Uloga u računu nakon potpisivanja",
     "roleHint": "Vlasnik se ne može dodijeliti putem ugovora: to bi omogućilo ugovoru da dijeli pravo dodjele prava.",
     "teamRoleLabel": "Uloga u timu (neobavezno)",
     "teamRoleNone": "Naslijeđena prava (urednik vidi svaki odjeljak)",
@@ -13560,13 +13560,13 @@
     "submittedAt": "Poslano {date}",
     "requestedLastDay": "Traženi zadnji radni dan: {date}",
     "agreedLastDay": "Dogovoreni zadnji radni dan: {date}",
-    "accessNote": "Pristup profilu automatski se zatvara na zadnji radni dan",
+    "accessNote": "Pristup računu sam se zatvara zadnjeg radnog dana.",
     "noPdf": "Još nema PDF-a: ispisati stranicu ako vam treba kopija",
     "staffCount": "Ugovora na snazi: {count}",
     "error": {
       "kind_invalid": "Odaberite vrstu ugovora",
       "position_required": "Navedite radno mjesto",
-      "role_invalid": "Odaberite ulogu u profilu s popisa",
+      "role_invalid": "Odabrati ulogu u računu s popisa.",
       "rate_required": "Ugovor o radu mora imati stopu",
       "rate_invalid": "Unesite stopu kao broj",
       "currency_invalid": "Odaberite valutu s popisa",
@@ -13595,7 +13595,7 @@
       "not_yours": "Ovo nije vaš ugovor",
       "user_not_found": "Nijedan Trientes račun s tim korisničkim imenom ili e‑poštom",
       "no_termination": "Ništa ne čeka odluku",
-      "not_member_role": "Odaberite ulogu u profilu"
+      "not_member_role": "Odabrati ulogu u računu."
     },
     "cancel": "Odustati",
     "withdrawNotice": "Povući otkazni rok",
@@ -14080,7 +14080,7 @@
     "fee": "Platna usluga zadržava {percent}% svakog plaćanja. Trientes nikada ne drži vaš novac.",
     "wallet": {
       "title": "Korak 0 — vaš novčanik",
-      "hint": "Plaćanja stižu u crypto novčanik kojim upravljate vi. Trientes aplikacija novčanika je u pripremi; zasad koristite bilo koji novčanik koji se može prijaviti u platni profil",
+      "hint": "Plaćanja stižu u crypto novčanik koji vi kontrolirate. Aplikacija Trientes novčanika je u pripremi; zasad upotrijebiti bilo koji novčanik koji se može prijaviti u platni račun.",
       "appStore": "App Store — uskoro",
       "googlePlay": "Google Play — uskoro",
       "soon": "Naša aplikacija novčanika još nije objavljena. Već imate novčanik? Idite izravno na korak 1"
@@ -14093,7 +14093,7 @@
     "stateHidden": "Nije pronađeno",
     "step1": {
       "title": "1. Preuzeti kod",
-      "hint": "Zalijepite ovaj kod u naslov poveznice u profilu plaćanja. Time se dokazuje da je poveznica vaša — nitko vam ne može podmetnuti drugu poveznicu za lijepljenje",
+      "hint": "Zalijepiti ovaj kod u naslov poveznice u platnom računu. On potvrđuje da je poveznica vaša — nitko vam ne može podvaliti drugu poveznicu za lijepljenje.",
       "cta": "Preuzeti kod",
       "again": "Preuzeti novi kod",
       "until": "Vrijedi do {when}"
@@ -14101,7 +14101,7 @@
     "step2": {
       "title": "2. Izraditi poveznicu",
       "hint": "Prijaviti se svojim novčanikom, izraditi trgovinu i poveznicu za plaćanje te unijeti kod u njezin naslov",
-      "cta": "Otvoriti profil plaćanja"
+      "cta": "Otvoriti platni račun"
     },
     "step3": {
       "title": "3. Zalijepiti broj ovdje",
@@ -14114,7 +14114,7 @@
     "savedReplace": "Zamijenjeno. Stara poveznica više ne pripada ovoj stranici",
     "dropped": "Prekinuta veza",
     "drop": "Prekinuti vezu",
-    "dropConfirm": "Poveznica ostaje vaša u profilu plaćanja — mi je samo ovdje zaboravimo. Pritisnite ponovno za potvrdu",
+    "dropConfirm": "Poveznica ostaje vaša u platnom računu — mi je samo ovdje zaboravljamo. Ponovno pritisnuti za potvrdu.",
     "dropYes": "Da, prekinuti vezu",
     "copied": "Kopirano",
     "copyLink": "Kopirati poveznicu",
@@ -14135,7 +14135,7 @@
       "widgetLabel": "Platiti"
     },
     "hiddenNote": "Platna usluga više ne prepoznaje ovu poveznicu. Izradite novu i ponovno je povežite",
-    "disabledNote": "Poveznica je isključena u platnom profilu. Uključite je ondje ili povežite neku drugu",
+    "disabledNote": "Poveznica je isključena u platnom računu. Ponovno je uključiti ondje ili povezati neku drugu.",
     "staleLogin": "Prijavili ste se prije nekog vremena. Potvrdite da ste to vi — ova stranica mijenja kamo vaš novac ide",
     "reauth": "Potvrditi da sam to ja",
     "safetyNote": "Nikada ne držimo vaše ključeve i ne diramo novac. Pamtimo samo broj poveznice kako bi se na vašim stranicama mogla prikazati tipka Pay",
@@ -14148,10 +14148,10 @@
       "bad_link": "Ovo nije Trientes platna poveznica",
       "too_many_checks": "Previše provjera zaredom. Pokušajte ponovno za sat vremena",
       "link_missing": "Platna usluga ne prepoznaje ovu poveznicu",
-      "link_off": "Ova poveznica je isključena u platnom profilu",
+      "link_off": "Ova je poveznica isključena u platnom računu.",
       "link_later": "Platna usluga nije odgovorila. Pokušajte ponovno za nekoliko minuta",
       "stale_login": "Prijavili ste se prije nekog vremena — najprije potvrdite da ste to vi",
-      "code_required": "Stavite kod u naslov poveznice u platnom profilu, zatim provjerite ponovno",
+      "code_required": "Unijeti kod u naslov poveznice u platnom računu, zatim ponovno provjeriti.",
       "same_link": "Ova poveznica je već povezana"
     },
     "notify": {}
