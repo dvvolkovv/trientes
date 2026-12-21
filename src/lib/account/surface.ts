@@ -119,6 +119,11 @@ export const PERSONAL_SURFACE: Record<string, SurfaceEntry> = {
   // Личная бухгалтерия самозанятого (слайс HM): его собственные бумаги и расходы — это
   // ровно то, что он завёл о себе. Документы и расходы подвешены за `SelfEmployedAccount`,
   // а не за `User`, поэтому в реестре стоит сама строка бухгалтерии.
+  // Личный приём платежей (слайс IA): номер ссылки — его собственная настройка, и в
+  // выгрузку он идёт. Одноразовый код в выгрузку **не** идёт: это средство доступа, а
+  // не сведение о человеке (приём `ownerKey` в FU).
+  PersonalPayLink: { included: true },
+  PersonalPayCode: { included: false, why: "secret" },
   SelfEmployedAccount: { included: true },
   SpecialistProfile: { included: true },
   /** Направления услуг (слайс GF): он завёл их о себе сам — выгружаем целиком. */

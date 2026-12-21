@@ -23,6 +23,9 @@ const PLAIN_ON_PURPOSE: Record<string, string> = {
   "src/components/business/invite-links.tsx": "приглашение в команду — внутренняя дверь",
   "src/components/admin/staff-invite-form.tsx": "приглашение сотрудника платформы — наша дверь",
   "src/components/coin-card-manage/invite-links.tsx": "приглашение куратора карточки монеты",
+  // личный кошелёк: фирменный вид — настройка **предприятия** (слайс HD), а короткая
+  // дорога существует без предприятия вовсе (слайс IA)
+  "src/components/cabinet/personal-pay-section.tsx": "личная ссылка человека — фирмы у неё нет",
   // сам рисователь и настройка: вид приходит в них параметром
   "src/components/qr-button.tsx": "сам компонент рисования",
   "src/components/brand-qr/manager.tsx": "экран настройки — предпросмотр своего же вида",

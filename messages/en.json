@@ -2999,7 +2999,8 @@
         "notifications": "Everything in one feed",
         "referrals": "Links you created and what came of them",
         "selfEmployed": "Invoices, receipts, expenses and a report for your consultant",
-        "advisorClients": "Businesses whose books you keep: filing deadlines and closed months"
+        "advisorClients": "Businesses whose books you keep: filing deadlines and closed months",
+        "payments": "Wallet, link, QR and widget — no company needed"
       },
       "ctx": {
         "client": "I'm a customer",
@@ -10110,6 +10111,16 @@
           "email": "The email of your Trientes account was changed. This message goes to the old address on purpose. If this was not you, sign in and change your password at once: payment links are frozen for 24 hours, which is the time you have.",
           "telegram": "The Telegram notifications of your Trientes account were switched off or changed. This message goes to the old channel on purpose. If this was not you, sign in and change your password at once: payment links are frozen for 24 hours, which is the time you have."
         }
+      },
+      "personal": {
+        "install": {
+          "subject": "Your payment link is connected",
+          "body": "A payment link for {merchant} is now connected to your Trientes account. If this was not you, open {url} and disconnect it."
+        },
+        "replace": {
+          "subject": "Your payment link was replaced",
+          "body": "The payment link on your Trientes account was replaced; it now points to {merchant}. If this was not you, open {url} and disconnect it."
+        }
       }
     },
     "cardBlockOffer": "Let buyers pay you in crypto straight from this card. The money goes to your own wallet; Trientes never holds it.",
@@ -14061,5 +14072,86 @@
       "not_for_you": "This gift is addressed to someone else.",
       "own_gift": "This is your own gift — send the link to the person you meant it for."
     }
+  },
+  "personalPay": {
+    "title": "Accept payments",
+    "subtitle": "Your own wallet, your own link. No company, no verification: money goes straight to your wallet, the service keeps 1%.",
+    "wallet": {
+      "title": "Step 0 — your wallet",
+      "hint": "Payments land in a crypto wallet you control. The Trientes wallet app is on the way; for now use any wallet that can sign in to the payment cabinet.",
+      "appStore": "App Store — coming soon",
+      "googlePlay": "Google Play — coming soon",
+      "soon": "Our own wallet app is not published yet. Already have a wallet? Go straight to step 1."
+    },
+    "connectTitle": "Connect your link",
+    "replaceTitle": "Replace the link",
+    "currentTitle": "Your payment link",
+    "stateOn": "Working",
+    "stateOff": "Switched off",
+    "stateHidden": "Not found",
+    "step1": {
+      "title": "1. Get the code",
+      "hint": "Paste this code into the link title in the payment cabinet. It proves the link is yours — nobody can hand you a link to paste instead.",
+      "cta": "Get the code",
+      "again": "Get a new code",
+      "until": "Valid until {when}"
+    },
+    "step2": {
+      "title": "2. Create the link",
+      "hint": "Sign in with your wallet, create a shop and a payment link, and put the code into its title.",
+      "cta": "Open the payment cabinet"
+    },
+    "step3": {
+      "title": "3. Paste the number here",
+      "hint": "The number looks like pl_XXXXXXXXXXX. A full link address works too.",
+      "check": "Check the link"
+    },
+    "confirmInstall": "Connect this link",
+    "confirmReplace": "Replace with this link",
+    "savedInstall": "Connected. Your link, QR code and widget are ready below.",
+    "savedReplace": "Replaced. The old link no longer belongs to this page.",
+    "dropped": "Disconnected.",
+    "drop": "Disconnect",
+    "dropConfirm": "The link stays yours in the payment cabinet — we only forget it here. Press again to confirm.",
+    "dropYes": "Yes, disconnect",
+    "copied": "Copied",
+    "copyLink": "Copy the link",
+    "copyWidget": "Copy the code",
+    "openPayPage": "Open the payment page",
+    "amountFree": "the buyer enters the amount",
+    "field": {
+      "link": "Link",
+      "amount": "Amount",
+      "checked": "Checked"
+    },
+    "share": {
+      "linkTitle": "Payment link",
+      "qrTitle": "QR code",
+      "qrHint": "Print it or show it on screen — the camera opens the payment page.",
+      "widgetTitle": "Widget for your site or till",
+      "widgetHint": "Two lines. The button opens the payment window and tells your till when the payment went through.",
+      "widgetLabel": "Pay"
+    },
+    "hiddenNote": "The payment service does not know this link any more. Create a new one and connect it again.",
+    "disabledNote": "The link is switched off in the payment cabinet. Turn it back on there, or connect another one.",
+    "staleLogin": "You signed in a while ago. Confirm it is you — this page changes where your money goes.",
+    "reauth": "Confirm it is me",
+    "safetyNote": "We never hold your keys and never touch the money. We only remember the link number so your pages can show a Pay button.",
+    "fullServiceNote": "Want a shop card, a point on the navigator map, customers, cashback and bookkeeping? That is the full service — it goes through verification.",
+    "error": {
+      "generic": "We could not save that. Try again.",
+      "unauth": "Sign in again.",
+      "csrf": "The page got stale. Reload it and try again.",
+      "empty": "Paste the link number.",
+      "bad_link": "This is not a Trientes payment link.",
+      "too_many_checks": "Too many checks in a row. Try again in an hour.",
+      "link_missing": "The payment service does not know this link.",
+      "link_off": "This link is switched off in the payment cabinet.",
+      "link_later": "The payment service did not answer. Try again in a few minutes.",
+      "stale_login": "You signed in a while ago — confirm it is you first.",
+      "code_required": "Put the code into the link title in the payment cabinet, then check again.",
+      "same_link": "This link is already connected."
+    },
+    "notify": {}
   }
 }

@@ -148,6 +148,7 @@ export async function collectMyData(userId: string, now: Date): Promise<MyData> 
     selfEmployed,
     selfEmployedDocs,
     selfEmployedExpenses,
+    personalPayLink,
   ] = await Promise.all([
     prisma.user.findUnique({ where: { id: userId } }),
     prisma.account.findMany({ where: { userId }, take }),
@@ -265,6 +266,8 @@ export async function collectMyData(userId: string, now: Date): Promise<MyData> 
       orderBy: { day: "asc" },
       include: { order: { select: { number: true } } },
     }),
+    // Личный приём платежей (слайс IA): номер ссылки и имя магазина — его настройка.
+    prisma.personalPayLink.findUnique({ where: { userId } }),
   ]);
 
   // Реплик второй стороны в нитке человек↔человек мы не выгружаем — её слова её, — но
@@ -475,6 +478,7 @@ export async function collectMyData(userId: string, now: Date): Promise<MyData> 
     selfEmployed: section(selfEmployed ? [selfEmployed] : []),
     selfEmployedDocs: section(selfEmployedDocs),
     selfEmployedExpenses: section(selfEmployedExpenses),
+    personalPayLink: section(personalPayLink ? [personalPayLink] : []),
   };
 
   const skipped: Record<string, string> = {};

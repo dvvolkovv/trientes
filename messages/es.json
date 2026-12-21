@@ -2999,7 +2999,8 @@
         "notifications": "Todo en un solo feed",
         "referrals": "Enlaces que creaste y qué llegó de ellos",
         "selfEmployed": "Facturas, recibos, gastos y un informe para tu asesor",
-        "advisorClients": "Empresas cuya contabilidad llevas: plazos de presentación y meses cerrados"
+        "advisorClients": "Empresas cuya contabilidad llevas: plazos de presentación y meses cerrados",
+        "payments": "Billetera, enlace, QR y widget — no se necesita empresa"
       },
       "ctx": {
         "client": "Soy cliente",
@@ -10110,6 +10111,16 @@
           "email": "Se cambió el correo electrónico de tu cuenta de Trientes. Este mensaje se envía a la dirección anterior a propósito. Si no fuiste tú, inicia sesión y cambia tu contraseña de inmediato: los enlaces de pago quedan congelados durante 24 horas, que es el tiempo del que dispones.",
           "telegram": "Las notificaciones de Telegram de tu cuenta de Trientes se desactivaron o cambiaron. Este mensaje se envía al canal anterior a propósito. Si no fuiste tú, inicia sesión y cambia tu contraseña de inmediato: los enlaces de pago quedan congelados durante 24 horas, que es el tiempo del que dispones."
         }
+      },
+      "personal": {
+        "install": {
+          "subject": "Tu enlace de pago está conectado",
+          "body": "Un enlace de pago para {merchant} ahora está conectado a tu cuenta de Trientes. Si no fuiste tú, abre {url} y desconéctalo."
+        },
+        "replace": {
+          "subject": "Tu enlace de pago fue reemplazado",
+          "body": "El enlace de pago de tu cuenta de Trientes fue reemplazado; ahora apunta a {merchant}. Si no fuiste tú, abre {url} y desconéctalo."
+        }
       }
     },
     "cardBlockOffer": "Permite que los compradores te paguen en cripto directamente desde esta tarjeta. El dinero va a tu propia billetera; Trientes nunca lo retiene",
@@ -14061,5 +14072,86 @@
       "not_for_you": "Este regalo está dirigido a otra persona.",
       "own_gift": "Este es tu propio regalo — envía el enlace a la persona para la que lo pensabas"
     }
+  },
+  "personalPay": {
+    "title": "Aceptar pagos",
+    "subtitle": "Tu propia billetera, tu propio enlace. Sin empresa, sin verificación: el dinero va directo a tu billetera, el servicio se queda con el 1%.",
+    "wallet": {
+      "title": "Paso 0 — tu billetera",
+      "hint": "Los pagos llegan a una billetera cripto que controlas tú. La app de billetera Trientes está en camino; por ahora usa cualquier billetera que pueda iniciar sesión en el gabinete de pagos.",
+      "appStore": "App Store — muy pronto",
+      "googlePlay": "Google Play — muy pronto",
+      "soon": "Nuestra propia app de monedero aún no se ha publicado. ¿Ya tienes un monedero? Ve directamente al paso 1"
+    },
+    "connectTitle": "Conecta tu enlace",
+    "replaceTitle": "Reemplaza el enlace",
+    "currentTitle": "Tu enlace de pago",
+    "stateOn": "En funcionamiento",
+    "stateOff": "Desactivado",
+    "stateHidden": "No encontrado",
+    "step1": {
+      "title": "1. Obtén el código",
+      "hint": "Pega este código en el título del enlace en el gabinete de pagos. Demuestra que el enlace es tuyo: nadie puede pasarte otro enlace para que lo pegues en su lugar",
+      "cta": "Obtener el código",
+      "again": "Obtener un nuevo código",
+      "until": "Válido hasta {when}"
+    },
+    "step2": {
+      "title": "2. Crea el enlace",
+      "hint": "Inicia sesión con tu monedero, crea una tienda y un enlace de pago, y pon el código en su título",
+      "cta": "Abrir el gabinete de pagos"
+    },
+    "step3": {
+      "title": "3. Pega el número aquí",
+      "hint": "El número se ve así: pl_XXXXXXXXXXX. También sirve una dirección de enlace completa",
+      "check": "Comprobar el enlace"
+    },
+    "confirmInstall": "Conectar este enlace",
+    "confirmReplace": "Reemplazar con este enlace",
+    "savedInstall": "Conectado. Tu enlace, código QR y widget están listos más abajo",
+    "savedReplace": "Reemplazado. El enlace antiguo ya no pertenece a esta página",
+    "dropped": "Desconectado",
+    "drop": "Desconectar",
+    "dropConfirm": "El enlace sigue siendo tuyo en el gabinete de pagos: solo lo olvidamos aquí. Pulsa de nuevo para confirmar",
+    "dropYes": "Sí, desconectar",
+    "copied": "Copiado",
+    "copyLink": "Copiar el enlace",
+    "copyWidget": "Copiar el código",
+    "openPayPage": "Abrir la página de pago",
+    "amountFree": "el comprador introduce el importe",
+    "field": {
+      "link": "Enlace",
+      "amount": "Importe",
+      "checked": "Comprobado"
+    },
+    "share": {
+      "linkTitle": "Enlace de pago",
+      "qrTitle": "Código QR",
+      "qrHint": "Imprímelo o muéstralo en pantalla: la cámara abre la página de pago",
+      "widgetTitle": "Widget para tu sitio o terminal",
+      "widgetHint": "Dos líneas. El botón abre la ventana de pago y le indica a tu terminal cuándo se ha completado el pago",
+      "widgetLabel": "Pagar"
+    },
+    "hiddenNote": "El servicio de pagos ya no reconoce este enlace. Crea uno nuevo y conéctalo de nuevo",
+    "disabledNote": "El enlace está desactivado en el panel de pagos. Actívalo allí o conecta otro",
+    "staleLogin": "Iniciaste sesión hace un rato. Confirma que eres tú: esta página cambia a dónde va tu dinero",
+    "reauth": "Confirmar que soy yo",
+    "safetyNote": "Nunca guardamos tus llaves ni tocamos el dinero. Solo recordamos el número del enlace para que tus páginas puedan mostrar un botón de pago",
+    "fullServiceNote": "¿Quieres una tarjeta de tienda, un punto en el mapa del navegador, clientes, cashback y contabilidad? Ese es el servicio completo: pasa por verificación",
+    "error": {
+      "generic": "No hemos podido guardar eso. Inténtalo de nuevo",
+      "unauth": "Inicia sesión de nuevo",
+      "csrf": "La página ha quedado desactualizada. Recárgala e inténtalo de nuevo",
+      "empty": "Pega el número del enlace",
+      "bad_link": "Esto no es un enlace de pago de Trientes",
+      "too_many_checks": "Demasiadas comprobaciones seguidas. Inténtalo de nuevo dentro de una hora",
+      "link_missing": "El servicio de pagos no reconoce este enlace",
+      "link_off": "Este enlace está desactivado en el panel de pagos",
+      "link_later": "El servicio de pagos no respondió. Inténtalo de nuevo en unos minutos",
+      "stale_login": "Iniciaste sesión hace un rato: primero confirma que eres tú",
+      "code_required": "Pon el código en el título del enlace en el panel de pagos y luego vuelve a comprobar",
+      "same_link": "Este enlace ya está conectado"
+    },
+    "notify": {}
   }
 }

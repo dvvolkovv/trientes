@@ -579,6 +579,21 @@ test.beforeAll(async () => {
   });
   channelOrderId = channelOrder.id;
 
+  // Личный приём платежей (слайс IA): у подключённой ссылки на экране появляются QR и
+  // код виджета в <pre> — самое плотное место страницы. Номер придуман: прогон меряет
+  // ширину, а не разговор со службой.
+  await prisma.personalPayLink.create({
+    data: {
+      userId: user.id,
+      linkId: "pl_8f2b19ac4de",
+      merchantId: "m_e2ehscroll",
+      merchantName: "Временный магазин проверки ширины экрана",
+      title: "Оплата",
+      unit: "usd",
+      checkedAt: new Date(),
+    },
+  });
+
   sessionToken = randomBytes(24).toString("hex");
   await prisma.session.create({
     data: { sessionToken, userId: user.id, expires: new Date(Date.now() + 3600_000) },
@@ -1170,6 +1185,10 @@ test("экраны кабинета предприятия не ездят по 
     "/ru/cabinet/appearance",
     "/ru/cabinet/interests",
     "/ru/cabinet/alerts",
+    // Личный приём платежей (слайс IA): блок кошелька, три шага, а у подключённой
+    // ссылки — QR и код виджета в <pre>. Пустой экран мерить бессмысленно (находка CC),
+    // поэтому посев заводит живую строку ссылки.
+    "/ru/cabinet/payments",
     "/ru/cabinet/loyalty",
     "/ru/cabinet/coins",
     "/ru/cabinet/exchanges",

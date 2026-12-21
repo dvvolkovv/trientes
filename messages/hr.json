@@ -2999,7 +2999,8 @@
         "notifications": "Sve u jednom feedu",
         "referrals": "Poveznice koje ste izradili i što je iz njih proizašlo",
         "selfEmployed": "Računi, potvrde, troškovi i izvješće za vašeg savjetnika",
-        "advisorClients": "Poduzeća za koja vodite knjige: rokovi za predaju i zatvoreni mjeseci"
+        "advisorClients": "Poduzeća za koja vodite knjige: rokovi za predaju i zatvoreni mjeseci",
+        "payments": "Novčanik, poveznica, QR i widget — bez potrebe za tvrtkom"
       },
       "ctx": {
         "client": "Ja sam korisnik",
@@ -10110,6 +10111,16 @@
           "email": "E-pošta vašeg Trientes računa je promijenjena. Ova poruka namjerno ide na staru adresu. Ako to niste bili vi, odmah se prijavite i promijenite lozinku: poveznice za plaćanje su zamrznute 24 sata, što je vrijeme koje imate.",
           "telegram": "Telegram obavijesti vašeg Trientes računa su isključene ili promijenjene. Ova poruka namjerno ide na stari kanal. Ako to niste bili vi, odmah se prijavite i promijenite lozinku: poveznice za plaćanje su zamrznute 24 sata, što je vrijeme koje imate."
         }
+      },
+      "personal": {
+        "install": {
+          "subject": "Vaša poveznica za plaćanje je povezana",
+          "body": "Poveznica za plaćanje za {merchant} sada je povezana s vašim Trientes računom. Ako to niste bili vi, otvorite {url} i odspojite je"
+        },
+        "replace": {
+          "subject": "Vaša poveznica za plaćanje je zamijenjena",
+          "body": "Poveznica za plaćanje na vašem Trientes računu je zamijenjena; sada vodi na {merchant}. Ako to niste bili vi, otvorite {url} i odspojite je"
+        }
       }
     },
     "cardBlockOffer": "Neka kupci plate u kriptovaluti izravno s ove kartice. Novac ide u vaš vlastiti novčanik; Trientes ga nikada ne drži.",
@@ -14061,5 +14072,86 @@
       "not_for_you": "Ovaj je dar upućen nekome drugome.",
       "own_gift": "Ovo je vaš vlastiti dar — pošaljite poveznicu osobi kojoj je namijenjen"
     }
+  },
+  "personalPay": {
+    "title": "Prihvaćati plaćanja",
+    "subtitle": "Vlastiti novčanik, vlastita poveznica. Bez tvrtke, bez provjere: novac ide izravno u vaš novčanik, a usluga zadržava 1%",
+    "wallet": {
+      "title": "Korak 0 — vaš novčanik",
+      "hint": "Plaćanja stižu u crypto novčanik kojim upravljate vi. Trientes aplikacija novčanika je u pripremi; zasad koristite bilo koji novčanik koji se može prijaviti u platni profil",
+      "appStore": "App Store — uskoro",
+      "googlePlay": "Google Play — uskoro",
+      "soon": "Naša aplikacija novčanika još nije objavljena. Već imate novčanik? Idite izravno na korak 1"
+    },
+    "connectTitle": "Povezati poveznicu",
+    "replaceTitle": "Zamijeniti poveznicu",
+    "currentTitle": "Vaša poveznica za plaćanje",
+    "stateOn": "Radi",
+    "stateOff": "Isključeno",
+    "stateHidden": "Nije pronađeno",
+    "step1": {
+      "title": "1. Preuzeti kod",
+      "hint": "Zalijepite ovaj kod u naslov poveznice u profilu plaćanja. Time se dokazuje da je poveznica vaša — nitko vam ne može podmetnuti drugu poveznicu za lijepljenje",
+      "cta": "Preuzeti kod",
+      "again": "Preuzeti novi kod",
+      "until": "Vrijedi do {when}"
+    },
+    "step2": {
+      "title": "2. Izraditi poveznicu",
+      "hint": "Prijaviti se svojim novčanikom, izraditi trgovinu i poveznicu za plaćanje te unijeti kod u njezin naslov",
+      "cta": "Otvoriti profil plaćanja"
+    },
+    "step3": {
+      "title": "3. Zalijepiti broj ovdje",
+      "hint": "Broj izgleda ovako: pl_XXXXXXXXXXX. Može i puna adresa poveznice",
+      "check": "Provjeriti poveznicu"
+    },
+    "confirmInstall": "Povezati ovu poveznicu",
+    "confirmReplace": "Zamijeniti ovom poveznicom",
+    "savedInstall": "Povezano. Vaša poveznica, QR kod i widget spremni su u nastavku",
+    "savedReplace": "Zamijenjeno. Stara poveznica više ne pripada ovoj stranici",
+    "dropped": "Prekinuta veza",
+    "drop": "Prekinuti vezu",
+    "dropConfirm": "Poveznica ostaje vaša u profilu plaćanja — mi je samo ovdje zaboravimo. Pritisnite ponovno za potvrdu",
+    "dropYes": "Da, prekinuti vezu",
+    "copied": "Kopirano",
+    "copyLink": "Kopirati poveznicu",
+    "copyWidget": "Kopirati kod",
+    "openPayPage": "Otvoriti stranicu plaćanja",
+    "amountFree": "kupac unosi iznos",
+    "field": {
+      "link": "Poveznica",
+      "amount": "Iznos",
+      "checked": "Provjereno"
+    },
+    "share": {
+      "linkTitle": "Poveznica za plaćanje",
+      "qrTitle": "QR kod",
+      "qrHint": "Ispišite ga ili prikažite na zaslonu — kamera otvara stranicu plaćanja",
+      "widgetTitle": "Widget za vašu stranicu ili blagajnu",
+      "widgetHint": "Dva retka. Gumb otvara prozor plaćanja i javlja vašoj blagajni kada je plaćanje prošlo",
+      "widgetLabel": "Platiti"
+    },
+    "hiddenNote": "Platna usluga više ne prepoznaje ovu poveznicu. Izradite novu i ponovno je povežite",
+    "disabledNote": "Poveznica je isključena u platnom profilu. Uključite je ondje ili povežite neku drugu",
+    "staleLogin": "Prijavili ste se prije nekog vremena. Potvrdite da ste to vi — ova stranica mijenja kamo vaš novac ide",
+    "reauth": "Potvrditi da sam to ja",
+    "safetyNote": "Nikada ne držimo vaše ključeve i ne diramo novac. Pamtimo samo broj poveznice kako bi se na vašim stranicama mogla prikazati tipka Pay",
+    "fullServiceNote": "Želite karticu trgovine, lokaciju u navigatoru, kupce, povrat novca i knjigovodstvo Trientes? To je puna usluga — prolazi kroz provjeru",
+    "error": {
+      "generic": "Nije bilo moguće spremiti. Pokušajte ponovno",
+      "unauth": "Prijavite se ponovno",
+      "csrf": "Stranica je zastarjela. Učitajte je ponovno i pokušajte opet",
+      "empty": "Zalijepite broj poveznice",
+      "bad_link": "Ovo nije Trientes platna poveznica",
+      "too_many_checks": "Previše provjera zaredom. Pokušajte ponovno za sat vremena",
+      "link_missing": "Platna usluga ne prepoznaje ovu poveznicu",
+      "link_off": "Ova poveznica je isključena u platnom profilu",
+      "link_later": "Platna usluga nije odgovorila. Pokušajte ponovno za nekoliko minuta",
+      "stale_login": "Prijavili ste se prije nekog vremena — najprije potvrdite da ste to vi",
+      "code_required": "Stavite kod u naslov poveznice u platnom profilu, zatim provjerite ponovno",
+      "same_link": "Ova poveznica je već povezana"
+    },
+    "notify": {}
   }
 }

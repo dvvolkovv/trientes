@@ -2999,7 +2999,8 @@
         "notifications": "Tout dans un seul fil",
         "referrals": "Les liens que vous avez créés et ce qu'ils ont donné",
         "selfEmployed": "Factures, reçus, dépenses et un rapport pour votre conseiller",
-        "advisorClients": "Entreprises dont vous tenez la comptabilité : échéances de dépôt et mois clôturés"
+        "advisorClients": "Entreprises dont vous tenez la comptabilité : échéances de dépôt et mois clôturés",
+        "payments": "Portefeuille, lien, QR et widget — aucune entreprise requise"
       },
       "ctx": {
         "client": "Je suis client",
@@ -10110,6 +10111,16 @@
           "email": "L’e-mail de votre compte Trientes a été modifié. Ce message est envoyé à l’ancienne adresse volontairement. Si ce n’était pas vous, connectez-vous et changez votre mot de passe immédiatement : les liens de paiement sont gelés pendant 24 heures, c’est le délai dont vous disposez.",
           "telegram": "Les notifications Telegram de votre compte Trientes ont été désactivées ou modifiées. Ce message est envoyé à l’ancien canal volontairement. Si ce n’était pas vous, connectez-vous et changez votre mot de passe immédiatement : les liens de paiement sont gelés pendant 24 heures, c’est le délai dont vous disposez."
         }
+      },
+      "personal": {
+        "install": {
+          "subject": "Votre lien de paiement est connecté",
+          "body": "Un lien de paiement pour {merchant} est maintenant connecté à votre compte Trientes. Si ce n’est pas vous, ouvrez {url} et déconnectez-le"
+        },
+        "replace": {
+          "subject": "Votre lien de paiement a été remplacé",
+          "body": "Le lien de paiement sur votre compte Trientes a été remplacé ; il pointe maintenant vers {merchant}. Si ce n’est pas vous, ouvrez {url} et déconnectez-le"
+        }
       }
     },
     "cardBlockOffer": "Laissez les acheteurs vous payer en crypto directement depuis cette carte. L’argent va sur votre propre portefeuille ; Trientes ne le détient jamais.",
@@ -14061,5 +14072,86 @@
       "not_for_you": "Ce cadeau est destiné à quelqu’un d’autre",
       "own_gift": "Ceci est votre propre cadeau — envoyez le lien à la personne à qui vous le destiniez"
     }
+  },
+  "personalPay": {
+    "title": "Accepter des paiements",
+    "subtitle": "Votre propre portefeuille, votre propre lien. Pas d’entreprise, pas de vérification : l’argent va directement sur votre portefeuille, le service garde 1 %",
+    "wallet": {
+      "title": "Étape 0 — votre portefeuille",
+      "hint": "Les paiements arrivent dans un portefeuille crypto que vous contrôlez. L’app portefeuille Trientes est en préparation ; utilisez pour l’instant tout portefeuille pouvant se connecter au cabinet de paiement.",
+      "appStore": "App Store — bientôt disponible",
+      "googlePlay": "Google Play — bientôt disponible",
+      "soon": "Notre propre application de portefeuille n’est pas encore publiée. Vous avez déjà un portefeuille ? Passez directement à l’étape 1."
+    },
+    "connectTitle": "Connecter votre lien",
+    "replaceTitle": "Remplacer le lien",
+    "currentTitle": "Votre lien de paiement",
+    "stateOn": "Actif",
+    "stateOff": "Désactivé",
+    "stateHidden": "Introuvable",
+    "step1": {
+      "title": "1. Obtenir le code",
+      "hint": "Collez ce code dans le titre du lien dans le cabinet de paiement. Il prouve que le lien vous appartient — personne ne peut vous donner un autre lien à coller à la place.",
+      "cta": "Obtenir le code",
+      "again": "Obtenir un nouveau code",
+      "until": "Valable jusqu’à {when}"
+    },
+    "step2": {
+      "title": "2. Créer le lien",
+      "hint": "Connectez-vous avec votre portefeuille, créez une boutique et un lien de paiement, et mettez le code dans son titre.",
+      "cta": "Ouvrir le cabinet de paiement"
+    },
+    "step3": {
+      "title": "3. Collez le numéro ici",
+      "hint": "Le numéro ressemble à pl_XXXXXXXXXXX. Une adresse de lien complète fonctionne aussi.",
+      "check": "Vérifier le lien"
+    },
+    "confirmInstall": "Connecter ce lien",
+    "confirmReplace": "Remplacer par ce lien",
+    "savedInstall": "Connecté. Votre lien, QR code et widget sont prêts ci-dessous.",
+    "savedReplace": "Remplacé. L’ancien lien n’appartient plus à cette page.",
+    "dropped": "Déconnecté",
+    "drop": "Déconnecter",
+    "dropConfirm": "Le lien reste à vous dans le cabinet de paiement — nous l’oublions seulement ici. Appuyez de nouveau pour confirmer.",
+    "dropYes": "Oui, déconnecter",
+    "copied": "Copié",
+    "copyLink": "Copier le lien",
+    "copyWidget": "Copier le code",
+    "openPayPage": "Ouvrir la page de paiement",
+    "amountFree": "l’acheteur saisit le montant",
+    "field": {
+      "link": "Lien",
+      "amount": "Montant",
+      "checked": "Vérifié"
+    },
+    "share": {
+      "linkTitle": "Lien de paiement",
+      "qrTitle": "Code QR",
+      "qrHint": "Imprimez-le ou montrez-le à l’écran — la caméra ouvre la page de paiement.",
+      "widgetTitle": "Widget pour votre site ou caisse",
+      "widgetHint": "Deux lignes. Le bouton ouvre la fenêtre de paiement et indique à votre caisse quand le paiement est passé.",
+      "widgetLabel": "Payer"
+    },
+    "hiddenNote": "Le service de paiement ne connaît plus ce lien. Créez-en un nouveau et reconnectez-le.",
+    "disabledNote": "Le lien est désactivé dans le cabinet de paiement. Réactivez-le là-bas, ou connectez-en un autre.",
+    "staleLogin": "Vous vous êtes connecté il y a un moment. Confirmez que c’est bien vous — cette page modifie la destination de votre argent.",
+    "reauth": "Confirmer que c’est moi",
+    "safetyNote": "Nous ne détenons jamais vos clés et ne touchons jamais à l’argent. Nous mémorisons seulement le numéro du lien pour que vos pages puissent afficher un bouton Payer.",
+    "fullServiceNote": "Vous voulez une carte de boutique, un point sur la carte du navigateur, des clients, du cashback et de la comptabilité ? C’est le service complet — il passe par une vérification.",
+    "error": {
+      "generic": "Nous n’avons pas pu l’enregistrer. Réessayez.",
+      "unauth": "Reconnectez-vous.",
+      "csrf": "La page est devenue obsolète. Rechargez-la et réessayez.",
+      "empty": "Collez le numéro du lien.",
+      "bad_link": "Ce n’est pas un lien de paiement Trientes.",
+      "too_many_checks": "Trop de vérifications à la suite. Réessayez dans une heure.",
+      "link_missing": "Le service de paiement ne connaît pas ce lien.",
+      "link_off": "Ce lien est désactivé dans le cabinet de paiement.",
+      "link_later": "Le service de paiement n’a pas répondu. Réessayez dans quelques minutes.",
+      "stale_login": "Vous vous êtes connecté il y a un moment — confirmez d’abord que c’est bien vous.",
+      "code_required": "Mettez le code dans le titre du lien dans le cabinet de paiement, puis vérifiez de nouveau.",
+      "same_link": "Ce lien est déjà connecté."
+    },
+    "notify": {}
   }
 }

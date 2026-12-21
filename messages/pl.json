@@ -2999,7 +2999,8 @@
         "notifications": "Wszystko w jednym kanale",
         "referrals": "Linki, które stworzyłeś, i co z nich wynikło",
         "selfEmployed": "Faktury, paragony, wydatki i raport dla Twojego doradcy",
-        "advisorClients": "Firmy, którym prowadzisz księgowość: terminy rozliczeń i zamknięte miesiące"
+        "advisorClients": "Firmy, którym prowadzisz księgowość: terminy rozliczeń i zamknięte miesiące",
+        "payments": "Portfel, link, QR i widget — firma nie jest potrzebna"
       },
       "ctx": {
         "client": "Jestem kupującym",
@@ -10110,6 +10111,16 @@
           "email": "Email Twojego konta Trientes został zmieniony. Ta wiadomość celowo trafia na stary adres. Jeśli to nie Ty, zaloguj się i natychmiast zmień hasło: linki płatnicze są zamrożone na 24 godziny — tyle masz czasu.",
           "telegram": "Powiadomienia Telegram Twojego konta Trientes zostały wyłączone lub zmienione. Ta wiadomość celowo trafia na stary kanał. Jeśli to nie Ty, zaloguj się i natychmiast zmień hasło: linki płatnicze są zamrożone na 24 godziny — tyle masz czasu."
         }
+      },
+      "personal": {
+        "install": {
+          "subject": "Twój link płatniczy jest podłączony",
+          "body": "Link płatniczy dla {merchant} jest teraz podłączony do Twojego konta Trientes. Jeśli to nie Ty, wejdź na {url} i odłącz go."
+        },
+        "replace": {
+          "subject": "Twój link płatniczy został zmieniony",
+          "body": "Link płatniczy na Twoim koncie Trientes został zmieniony; teraz prowadzi do {merchant}. Jeśli to nie Ty, wejdź na {url} i odłącz go."
+        }
       }
     },
     "cardBlockOffer": "Pozwól kupującym płacić Ci w krypto bezpośrednio z tej karty. Pieniądze trafiają do Twojego własnego portfela; Trientes nigdy ich nie przechowuje.",
@@ -14061,5 +14072,86 @@
       "not_for_you": "Ten prezent jest skierowany do kogoś innego.",
       "own_gift": "To jest Twój własny prezent — wyślij link osobie, dla której był przeznaczony"
     }
+  },
+  "personalPay": {
+    "title": "Przyjmuj płatności",
+    "subtitle": "Twój własny portfel, Twój własny link. Bez firmy, bez weryfikacji: pieniądze trafiają prosto do Twojego portfela, serwis zatrzymuje 1%",
+    "wallet": {
+      "title": "Krok 0 — Twój portfel",
+      "hint": "Płatności trafiają do portfela kryptowalutowego, który kontrolujesz. Aplikacja portfela Trientes jest w przygotowaniu; na razie użyj dowolnego portfela, który potrafi zalogować się do panelu płatności.",
+      "appStore": "App Store — wkrótce",
+      "googlePlay": "Google Play — wkrótce",
+      "soon": "Nasza własna aplikacja portfela nie jest jeszcze opublikowana. Masz już portfel? Przejdź od razu do kroku 1."
+    },
+    "connectTitle": "Podłącz swój link",
+    "replaceTitle": "Zmień link",
+    "currentTitle": "Twój link do płatności",
+    "stateOn": "Działa",
+    "stateOff": "Wyłączony",
+    "stateHidden": "Nie znaleziono",
+    "step1": {
+      "title": "1. Pobierz kod",
+      "hint": "Wklej ten kod w tytuł linku w panelu płatności. Potwierdza on, że link jest Twój — nikt nie może podsunąć Ci innego linku do wklejenia.",
+      "cta": "Pobierz kod",
+      "again": "Pobierz nowy kod",
+      "until": "Ważny do {when}"
+    },
+    "step2": {
+      "title": "2. Utwórz link",
+      "hint": "Zaloguj się swoim portfelem, utwórz sklep i link do płatności, a kod wstaw w jego tytuł.",
+      "cta": "Otwórz panel płatności"
+    },
+    "step3": {
+      "title": "3. Wklej tu numer",
+      "hint": "Numer wygląda tak: pl_XXXXXXXXXXX. Może też być pełny adres linku.",
+      "check": "Sprawdź link"
+    },
+    "confirmInstall": "Podłącz ten link",
+    "confirmReplace": "Zastąp tym linkiem",
+    "savedInstall": "Podłączono. Twój link, kod QR i widget są gotowe poniżej.",
+    "savedReplace": "Zmieniono. Stary link nie należy już do tej strony.",
+    "dropped": "Odłączono.",
+    "drop": "Odłącz",
+    "dropConfirm": "Link pozostaje Twój w panelu płatności — tutaj tylko go zapominamy. Naciśnij ponownie, aby potwierdzić.",
+    "dropYes": "Tak, odłącz",
+    "copied": "Skopiowano",
+    "copyLink": "Skopiuj link",
+    "copyWidget": "Skopiuj kod",
+    "openPayPage": "Otwórz stronę płatności",
+    "amountFree": "kupujący wpisuje kwotę",
+    "field": {
+      "link": "Link",
+      "amount": "Kwota",
+      "checked": "Sprawdzone"
+    },
+    "share": {
+      "linkTitle": "Link do płatności",
+      "qrTitle": "Kod QR",
+      "qrHint": "Wydrukuj go albo pokaż na ekranie — aparat otworzy stronę płatności.",
+      "widgetTitle": "Widget na Twoją stronę lub kasę",
+      "widgetHint": "Dwie linijki. Przycisk otwiera okno płatności i informuje Twoją kasę, kiedy płatność przeszła.",
+      "widgetLabel": "Zapłać"
+    },
+    "hiddenNote": "Usługa płatności już nie zna tego linku. Utwórz nowy i połącz go ponownie.",
+    "disabledNote": "Link jest wyłączony w panelu płatności. Włącz go tam z powrotem albo podłącz inny.",
+    "staleLogin": "Byłeś zalogowany już jakiś czas temu. Potwierdź, że to Ty — ta strona zmienia, gdzie trafiają Twoje pieniądze.",
+    "reauth": "Potwierdź, że to ja",
+    "safetyNote": "Nigdy nie przechowujemy Twoich kluczy i nie dotykamy pieniędzy. Zapamiętujemy tylko numer linku, aby Twoje strony mogły pokazać przycisk Zapłać.",
+    "fullServiceNote": "Chcesz kartę sklepu, miejsce na mapie nawigatora, kupujących, cashback i księgowość? To pełna usługa — przechodzi przez weryfikację.",
+    "error": {
+      "generic": "Nie udało nam się tego zapisać. Spróbuj ponownie.",
+      "unauth": "Zaloguj się ponownie.",
+      "csrf": "Strona się zestarzała. Przeładuj ją i spróbuj ponownie.",
+      "empty": "Wklej numer linku.",
+      "bad_link": "To nie jest link do płatności Trientes.",
+      "too_many_checks": "Za dużo sprawdzeń pod rząd. Spróbuj ponownie za godzinę.",
+      "link_missing": "Usługa płatności nie zna tego linku.",
+      "link_off": "Ten link jest wyłączony w panelu płatności.",
+      "link_later": "Usługa płatności nie odpowiedziała. Spróbuj ponownie za kilka minut.",
+      "stale_login": "Byłeś zalogowany już jakiś czas temu — najpierw potwierdź, że to Ty.",
+      "code_required": "Wpisz kod w tytule linku w panelu płatności, potem sprawdź ponownie.",
+      "same_link": "Ten link jest już podłączony."
+    },
+    "notify": {}
   }
 }

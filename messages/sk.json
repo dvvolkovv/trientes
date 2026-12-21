@@ -2999,7 +2999,8 @@
         "notifications": "Všetko v jednom feede",
         "referrals": "Odkazy, ktoré ste vytvorili, a čo z nich vzišlo",
         "selfEmployed": "Faktúry, účtenky, výdavky a report pre vášho konzultanta",
-        "advisorClients": "Firmy, ktorým vediete účtovníctvo: termíny podania a uzavreté mesiace"
+        "advisorClients": "Firmy, ktorým vediete účtovníctvo: termíny podania a uzavreté mesiace",
+        "payments": "Peňaženka, odkaz, QR a widget — bez potreby spoločnosti"
       },
       "ctx": {
         "client": "Som zákazník",
@@ -10110,6 +10111,16 @@
           "email": "E‑mail vášho účtu Trientes bol zmenený. Táto správa úmyselne ide na starú adresu. Ak ste to neboli vy, ihneď sa prihláste a zmeňte si heslo: platobné odkazy sú na 24 hodín zmrazené, čo je čas, ktorý máte.",
           "telegram": "Notifikácie cez Telegram vášho účtu Trientes boli vypnuté alebo zmenené. Táto správa úmyselne ide do starého kanála. Ak ste to neboli vy, ihneď sa prihláste a zmeňte si heslo: platobné odkazy sú na 24 hodín zmrazené, čo je čas, ktorý máte."
         }
+      },
+      "personal": {
+        "install": {
+          "subject": "Platobný odkaz je pripojený",
+          "body": "Platobný odkaz pre {merchant} je teraz pripojený k vášmu účtu Trientes. Ak ste to neboli vy, otvorte {url} a odpojte ho."
+        },
+        "replace": {
+          "subject": "Váš platobný odkaz bol nahradený",
+          "body": "Platobný odkaz vo vašom účte Trientes bol nahradený; teraz smeruje na {merchant}. Ak ste to neboli vy, otvorte {url} a odpojte ho."
+        }
       }
     },
     "cardBlockOffer": "Umožnite kupujúcim zaplatiť vám v kryptomenách priamo z tejto karty. Peniaze idú do vašej vlastnej peňaženky; Trientes ich nikdy nedrží.",
@@ -14061,5 +14072,86 @@
       "not_for_you": "Tento dar je určený niekomu inému.",
       "own_gift": "Toto je váš vlastný darček — pošlite odkaz osobe, ktorej bol určený"
     }
+  },
+  "personalPay": {
+    "title": "Prijímajte platby",
+    "subtitle": "Vaša vlastná peňaženka, váš vlastný odkaz. Bez firmy, bez overenia: peniaze idú priamo do vašej peňaženky, služba si berie 1 %",
+    "wallet": {
+      "title": "Krok 0 — vaša peňaženka",
+      "hint": "Platby prichádzajú do krypto peňaženky, ktorú ovládate vy. Aplikácia peňaženky Trientes je na ceste; zatiaľ použite ľubovoľnú peňaženku, ktorá sa vie prihlásiť do platobného profilu.",
+      "appStore": "App Store — už čoskoro",
+      "googlePlay": "Google Play — už čoskoro",
+      "soon": "Naša vlastná aplikácia peňaženky ešte nie je zverejnená. Už máte peňaženku? Prejdite rovno na krok 1."
+    },
+    "connectTitle": "Pripojte svoj odkaz",
+    "replaceTitle": "Vymeňte odkaz",
+    "currentTitle": "Váš platobný odkaz",
+    "stateOn": "Funguje",
+    "stateOff": "Vypnuté",
+    "stateHidden": "Nenašlo sa",
+    "step1": {
+      "title": "1. Získajte kód",
+      "hint": "Vložte tento kód do názvu odkazu v platobnom profile. Dokazuje, že odkaz je váš — nikto vám nemôže podstrčiť iný odkaz na vloženie.",
+      "cta": "Získať kód",
+      "again": "Získať nový kód",
+      "until": "Platný do {when}"
+    },
+    "step2": {
+      "title": "2. Vytvorte odkaz",
+      "hint": "Prihláste sa cez svoju peňaženku, vytvorte obchod a platobný odkaz a vložte kód do jeho názvu.",
+      "cta": "Otvoriť platobný profil"
+    },
+    "step3": {
+      "title": "3. Vložte sem číslo",
+      "hint": "Číslo vyzerá ako pl_XXXXXXXXXXX. Funguje aj celá adresa odkazu.",
+      "check": "Skontrolovať odkaz"
+    },
+    "confirmInstall": "Pripojiť tento odkaz",
+    "confirmReplace": "Nahradiť týmto odkazom",
+    "savedInstall": "Pripojené. Váš odkaz, QR kód a widget sú pripravené nižšie.",
+    "savedReplace": "Nahradené. Starý odkaz už tejto stránke nepatrí.",
+    "dropped": "Odpojené.",
+    "drop": "Odpojiť",
+    "dropConfirm": "Odkaz zostáva váš v platobnom profile — tu si ho len prestaneme pamätať. Stlačte znova na potvrdenie.",
+    "dropYes": "Áno, odpojiť",
+    "copied": "Skopírované",
+    "copyLink": "Kopírovať odkaz",
+    "copyWidget": "Kopírovať kód",
+    "openPayPage": "Otvoriť platobnú stránku",
+    "amountFree": "kupujúci zadá sumu",
+    "field": {
+      "link": "Odkaz",
+      "amount": "Suma",
+      "checked": "Skontrolované"
+    },
+    "share": {
+      "linkTitle": "Platobný odkaz",
+      "qrTitle": "QR kód",
+      "qrHint": "Vytlačte ho alebo ukážte na obrazovke — kamera otvorí platobnú stránku.",
+      "widgetTitle": "Widget pre váš web alebo pokladňu",
+      "widgetHint": "Dva riadky. Tlačidlo otvorí platobné okno a dá vašej pokladni vedieť, keď platba prebehla.",
+      "widgetLabel": "Zaplatit"
+    },
+    "hiddenNote": "Platobná služba tento odkaz už nepozná. Vytvorte nový a pripojte ho znova.",
+    "disabledNote": "Odkaz je vypnutý v platobnom profile. Zapnite ho tam alebo pripojte iný.",
+    "staleLogin": "Prihlásili ste sa pred dlhším časom. Potvrďte, že ste to vy — táto stránka mení, kam idú vaše peniaze.",
+    "reauth": "Potvrdiť, že som to ja",
+    "safetyNote": "Nikdy nedržíme vaše kľúče a peňazí sa nedotýkame. Pamätáme si len číslo odkazu, aby vaše stránky vedeli zobraziť tlačidlo „Opatť“.",
+    "fullServiceNote": "Chcete kartu obchodu, miesto v navigátore, zákazníkov, cashback a účtovníctvo? To je plná služba — prechádza overením.",
+    "error": {
+      "generic": "Nepodarilo sa nám to uložiť. Skúste znova.",
+      "unauth": "Prihláste sa znova.",
+      "csrf": "Stránka je zastaraná. Obnovte ju a skúste znova.",
+      "empty": "Vložte číslo odkazu.",
+      "bad_link": "Toto nie je platobný odkaz Trientes.",
+      "too_many_checks": "Príliš veľa kontrol za sebou. Skúste znova o hodinu.",
+      "link_missing": "Platobná služba túto linku nepozná",
+      "link_off": "Táto linka je v platobnom profile vypnutá",
+      "link_later": "Platobná služba neodpovedala. Skúste znova o pár minút",
+      "stale_login": "Prihlásili ste sa pred dlhším časom — najprv potvrďte, že ste to vy",
+      "code_required": "Vložte kód do názvu linky v platobnom profile a potom znova skontrolujte",
+      "same_link": "Táto linka je už pripojená"
+    },
+    "notify": {}
   }
 }

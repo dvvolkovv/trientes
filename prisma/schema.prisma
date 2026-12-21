@@ -296,6 +296,8 @@ model User {
   cryptoOperations         CompanyCryptoOperation[] @relation("CryptoOpAuthor")
   countryProfiles          CountryProfile[]         @relation("CountryProfileEditor")
   supportTickets           SupportTicket[]
+  personalPayLink  PersonalPayLink? @relation("PersonalPayLinkOwner")
+  personalPayCodes PersonalPayCode[] @relation("PersonalPayCodeOwner")
   selfEmployed             SelfEmployedAccount?
   accountingCloses         AccountingPeriodClose[]  @relation("AccountingPeriodCloser")
   accountingReopens        AccountingPeriodClose[]  @relation("AccountingPeriodReopener")
@@ -5323,6 +5325,54 @@ model WebhookDelivery {
 /// Остальные поля — то, что служба оплаты сказала о ссылке в момент проверки: они нужны
 /// владельцу, чтобы узнать свой магазин, и суточной проверке, чтобы заметить подмену.
 /// Имя магазина защитой не является (его задаёт владелец ссылки) — защита в `merchantId`.
+/// Личный приём платежей (слайс IA): кошелёк человека, а не предприятия.
+///
+/// Зачем своя строка, а не `CompanyPayLink` с пустым предприятием: короткая дорога
+/// существует **без** предприятия вовсе — ни заявки, ни модерации, ни KYB. Привязка
+/// к `Company` там есть у всех выборок кабинета, фида карты и аналитики, и nullable
+/// предприятие пришлось бы читать в каждой (болезнь BX). Правило одно и простое:
+/// ссылка предприятия живёт у предприятия, личная — у человека.
+model PersonalPayLink {
+  id     String @id @default(cuid())
+  userId String @unique
+  user   User   @relation("PersonalPayLinkOwner", fields: [userId], references: [id], onDelete: Cascade)
+
+  /// `pl_…` — только номер. Адрес кнопки собирается из постоянного шаблона (правило CP).
+  linkId       String
+  merchantId   String
+  merchantName String
+  title        String?
+  unit         String
+  coinSymbol   String?
+  amount       String?
+
+  checkedAt    DateTime
+  /// Служба ответила `accepting: false` — ссылка выключена в её кабинете.
+  disabledAt   DateTime?
+  /// 404 или чужой `merchant_id`: ссылку не показываем вовсе.
+  hiddenAt     DateTime?
+  hiddenReason String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+/// Одноразовый код для названия ссылки — доказательство, что ссылкой управляет тот же
+/// человек (приём CP). Выдаёт наша страница, вписать можно только в кабинете оплаты,
+/// где правка названия подписывается кошельком.
+model PersonalPayCode {
+  id     String @id @default(cuid())
+  userId String
+  user   User   @relation("PersonalPayCodeOwner", fields: [userId], references: [id], onDelete: Cascade)
+
+  code      String
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime @default(now())
+
+  @@index([userId, usedAt])
+}
+
 model CompanyPayLink {
   id        String  @id @default(cuid())
   companyId String  @unique

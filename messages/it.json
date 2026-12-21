@@ -2999,7 +2999,8 @@
         "notifications": "Tutto in un unico feed",
         "referrals": "Link che hai creato e cosa ne è derivato",
         "selfEmployed": "Fatture, scontrini, spese e un report per il tuo consulente",
-        "advisorClients": "Aziende per cui gestisci la contabilità: scadenze fiscali e mesi chiusi"
+        "advisorClients": "Aziende per cui gestisci la contabilità: scadenze fiscali e mesi chiusi",
+        "payments": "Portafoglio, link, QR e widget — nessuna azienda necessaria"
       },
       "ctx": {
         "client": "Sono un acquirente",
@@ -10110,6 +10111,16 @@
           "email": "L’email del tuo account Trientes è stata cambiata. Questo messaggio viene inviato apposta al vecchio indirizzo. Se non sei stato tu, accedi e cambia subito la password: i link di pagamento sono bloccati per 24 ore, questo è il tempo che hai.",
           "telegram": "Le notifiche Telegram del tuo account Trientes sono state disattivate o cambiate. Questo messaggio viene inviato apposta al vecchio canale. Se non sei stato tu, accedi e cambia subito la password: i link di pagamento sono bloccati per 24 ore, questo è il tempo che hai."
         }
+      },
+      "personal": {
+        "install": {
+          "subject": "Il tuo link di pagamento è collegato",
+          "body": "Un link di pagamento per {merchant} è ora collegato al tuo account Trientes. Se non sei stato tu, apri {url} e scollegalo."
+        },
+        "replace": {
+          "subject": "Il tuo link di pagamento è stato sostituito",
+          "body": "Il link di pagamento sul tuo account Trientes è stato sostituito; ora punta a {merchant}. Se non sei stato tu, apri {url} e scollegalo."
+        }
       }
     },
     "cardBlockOffer": "Lascia che gli acquirenti ti paghino in crypto direttamente da questa carta. Il denaro va al tuo portafoglio; Trientes non lo detiene mai.",
@@ -14061,5 +14072,86 @@
       "not_for_you": "Questo regalo è destinato a qualcun altro",
       "own_gift": "Questo è un tuo regalo — invia il link alla persona per cui era destinato"
     }
+  },
+  "personalPay": {
+    "title": "Accetta pagamenti",
+    "subtitle": "Il tuo portafoglio, il tuo link. Niente azienda, niente verifica: il denaro va direttamente al tuo portafoglio, il servizio trattiene l'1%",
+    "wallet": {
+      "title": "Passo 0 — il tuo portafoglio",
+      "hint": "I pagamenti arrivano in un portafoglio crypto che controlli tu. L'app portafoglio di Trientes è in arrivo; per ora usa qualsiasi portafoglio che possa accedere all'area pagamenti.",
+      "appStore": "App Store — in arrivo",
+      "googlePlay": "Google Play — in arrivo",
+      "soon": "La nostra app di portafoglio non è ancora stata pubblicata. Hai già un portafoglio? Vai direttamente al passo 1"
+    },
+    "connectTitle": "Collega il tuo link",
+    "replaceTitle": "Sostituisci il link",
+    "currentTitle": "Il tuo link di pagamento",
+    "stateOn": "Attivo",
+    "stateOff": "Disattivato",
+    "stateHidden": "Non trovato",
+    "step1": {
+      "title": "1. Ottieni il codice",
+      "hint": "Incolla questo codice nel titolo del link nell'area pagamenti. Dimostra che il link è tuo — nessuno può passarti un altro link da incollare al posto suo.",
+      "cta": "Ottieni il codice",
+      "again": "Ottieni un nuovo codice",
+      "until": "Valido fino al {when}"
+    },
+    "step2": {
+      "title": "2. Crea il link",
+      "hint": "Accedi con il tuo portafoglio, crea un negozio e un link di pagamento e inserisci il codice nel suo titolo.",
+      "cta": "Apri l'area pagamenti"
+    },
+    "step3": {
+      "title": "3. Incolla qui il numero",
+      "hint": "Il numero è del tipo pl_XXXXXXXXXXX. Va bene anche l'indirizzo completo del link.",
+      "check": "Controlla il link"
+    },
+    "confirmInstall": "Collega questo link",
+    "confirmReplace": "Sostituisci con questo link",
+    "savedInstall": "Collegato. Il tuo link, QR code e widget sono pronti qui sotto.",
+    "savedReplace": "Sostituito. Il vecchio link non appartiene più a questa pagina.",
+    "dropped": "Scollegato.",
+    "drop": "Scollega",
+    "dropConfirm": "Il link resta tuo nell'area personale dei pagamenti — qui lo dimentichiamo soltanto. Premi di nuovo per confermare.",
+    "dropYes": "Sì, scollega",
+    "copied": "Copiato",
+    "copyLink": "Copia il link",
+    "copyWidget": "Copia il codice",
+    "openPayPage": "Apri la pagina di pagamento",
+    "amountFree": "l'acquirente inserisce l'importo",
+    "field": {
+      "link": "Link",
+      "amount": "Importo",
+      "checked": "Verificato"
+    },
+    "share": {
+      "linkTitle": "Link di pagamento",
+      "qrTitle": "QR code",
+      "qrHint": "Stampalo o mostrale a schermo — la fotocamera apre la pagina di pagamento.",
+      "widgetTitle": "Widget per il tuo sito o la tua cassa",
+      "widgetHint": "Due righe. Il pulsante apre la finestra di pagamento e avvisa la tua cassa quando il pagamento è andato a buon fine.",
+      "widgetLabel": "Paga"
+    },
+    "hiddenNote": "Il servizio di pagamento non conosce più questo link. Crea un nuovo link e collegalo di nuovo.",
+    "disabledNote": "Il link è disattivato nell'area personale dei pagamenti. Riattivalo lì, oppure collegane un altro.",
+    "staleLogin": "Hai effettuato l'accesso un po' di tempo fa. Conferma che sei tu — questa pagina cambia dove vanno i tuoi soldi.",
+    "reauth": "Conferma che sono io",
+    "safetyNote": "Non conserviamo mai le tue chiavi e non tocchiamo mai i soldi. Memorizziamo solo il numero del link così le tue pagine possono mostrare un pulsante Paga.",
+    "fullServiceNote": "Vuoi una scheda negozio, un luogo sulla mappa del navigatore, acquirenti, cashback e contabilità? Questo è il servizio completo — richiede la verifica.",
+    "error": {
+      "generic": "Non siamo riusciti a salvare. Riprova.",
+      "unauth": "Accedi di nuovo.",
+      "csrf": "La pagina è diventata obsoleta. Ricaricala e riprova.",
+      "empty": "Incolla il numero del link.",
+      "bad_link": "Questo non è un link di pagamento Trientes.",
+      "too_many_checks": "Troppi controlli di fila. Riprova tra un'ora.",
+      "link_missing": "Il servizio di pagamento non conosce questo link.",
+      "link_off": "Questo link è disattivato nell'area personale dei pagamenti.",
+      "link_later": "Il servizio di pagamento non ha risposto. Riprova tra qualche minuto.",
+      "stale_login": "Hai effettuato l'accesso un po' di tempo fa — prima conferma che sei tu.",
+      "code_required": "Inserisci il codice nel titolo del link nell'area pagamenti, poi controlla di nuovo",
+      "same_link": "Questo link è già collegato"
+    },
+    "notify": {}
   }
 }

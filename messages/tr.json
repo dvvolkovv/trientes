@@ -2999,7 +2999,8 @@
         "notifications": "Her şey tek akışta",
         "referrals": "Oluşturduğunuz bağlantılar ve bunların sonuçları",
         "selfEmployed": "Serbest çalışanlar için faturalar, makbuzlar, giderler ve danışmanınız için bir rapor",
-        "advisorClients": "Defterlerini tuttuğunuz işletmeler: beyan tarihler ve kapanmış aylar"
+        "advisorClients": "Defterlerini tuttuğunuz işletmeler: beyan tarihler ve kapanmış aylar",
+        "payments": "Cüzdan, bağlantı, QR ve widget — şirkete gerek yok"
       },
       "ctx": {
         "client": "Müşteriyim",
@@ -10110,6 +10111,16 @@
           "email": "Trientes hesabınızın e-postası değiştirildi. Bu mesaj bilerek eski adrese gönderiliyor. Bu siz değilseniz, hemen oturum açıp parolanızı değiştirin: ödeme bağlantıları 24 saatliğine dondurulur, bu da sizin sürenizdir.",
           "telegram": "Trientes hesabınızın Telegram bildirimleri kapatıldı veya değiştirildi. Bu mesaj bilerek eski kanala gönderiliyor. Bu siz değilseniz, hemen oturum açıp parolanızı değiştirin: ödeme bağlantıları 24 saatliğine dondurulur, bu da sizin sürenizdir."
         }
+      },
+      "personal": {
+        "install": {
+          "subject": "Ödeme bağlantınız bağlandı",
+          "body": "{merchant} için bir ödeme bağlantısı artık Trientes hesabınıza bağlı. Bunu siz yapmadıysanız {url} adresini açın ve bağlantıyı kaldırın"
+        },
+        "replace": {
+          "subject": "Ödeme bağlantınız değiştirildi",
+          "body": "Trientes hesabınızdaki ödeme bağlantısı değiştirildi; artık {merchant} adresine yönlendiriyor. Bunu siz yapmadıysanız {url} adresini açın ve bağlantıyı kaldırın"
+        }
       }
     },
     "cardBlockOffer": "Alıcıların bu karttan doğrudan kriptoyla size ödeme yapmasına izin verin. Para kendi cüzdanınıza gider; Trientes asla tutmaz.",
@@ -14061,5 +14072,86 @@
       "not_for_you": "Bu hediye başka birine ait",
       "own_gift": "Bu hediye size ait — bağlantıyı onu vermek istediğiniz kişiye gönderin"
     }
+  },
+  "personalPay": {
+    "title": "Ödeme alın",
+    "subtitle": "Kendi cüzdanınız, kendi bağlantınız. Şirket yok, doğrulama yok: para doğrudan cüzdanınıza gider, servis %1 keser",
+    "wallet": {
+      "title": "Adım 0 — cüzdanın",
+      "hint": "Ödemeler, kontrol ettiğin bir kripto cüzdana düşer. Trientes cüzdan uygulaması yolda; şimdilik ödeme paneline giriş yapabilen herhangi bir cüzdanı kullan.",
+      "appStore": "App Store — yakında",
+      "googlePlay": "Google Play — yakında",
+      "soon": "Kendi cüzdan uygulamamız henüz yayımlanmadı. Zaten bir cüzdanın mı var O zaman doğrudan 1. adıma geç"
+    },
+    "connectTitle": "Bağlantını bağla",
+    "replaceTitle": "Bağlantıyı değiştir",
+    "currentTitle": "Ödeme bağlantın",
+    "stateOn": "Çalışıyor",
+    "stateOff": "Kapatıldı",
+    "stateHidden": "Bulunamadı",
+    "step1": {
+      "title": "1. Kodu al",
+      "hint": "Bu kodu, ödeme panelindeki bağlantı başlığına yapıştır. Bu, bağlantının sana ait olduğunu kanıtlar — kimse sana yerine yapıştırman için sahte bir bağlantı veremez.",
+      "cta": "Kodu al",
+      "again": "Yeni kod al",
+      "until": "{when} tarihine kadar geçerli"
+    },
+    "step2": {
+      "title": "2. Bağlantıyı oluştur",
+      "hint": "Cüzdanınla giriş yap, bir mağaza ve ödeme bağlantısı oluştur, kodu da başlığına koy.",
+      "cta": "Ödeme panelini aç"
+    },
+    "step3": {
+      "title": "3. Numarayı buraya yapıştır",
+      "hint": "Numara pl_XXXXXXXXXXX gibi görünür. Tam bağlantı adresi de işe yarar.",
+      "check": "Bağlantıyı kontrol et"
+    },
+    "confirmInstall": "Bu bağlantıyı bağla",
+    "confirmReplace": "Bu bağlantıyla değiştir",
+    "savedInstall": "Bağlandı. Bağlantın, QR kodun ve bileşenin aşağıda hazır.",
+    "savedReplace": "Değiştirildi. Eski bağlantı artık bu sayfaya ait değil.",
+    "dropped": "Bağlantı kesildi.",
+    "drop": "Bağlantıyı kes",
+    "dropConfirm": "Bağlantı ödeme panelinde senin olarak kalır — biz onu sadece burada unuturuz. Onaylamak için tekrar bas.",
+    "dropYes": "Evet, bağlantıyı kes",
+    "copied": "Kopyalandı",
+    "copyLink": "Bağlantıyı kopyala",
+    "copyWidget": "Kodu kopyala",
+    "openPayPage": "Ödeme sayfasını aç",
+    "amountFree": "tutarı alıcı girer",
+    "field": {
+      "link": "Bağlantı",
+      "amount": "Tutar",
+      "checked": "Kontrol edildi"
+    },
+    "share": {
+      "linkTitle": "Ödeme bağlantısı",
+      "qrTitle": "QR kodu",
+      "qrHint": "Yazdırın veya ekranda gösterin — kamera ödeme sayfasını açar",
+      "widgetTitle": "Siteniz veya kasanız için widget",
+      "widgetHint": "İki satır. Buton, ödeme penceresini açar ve ödemenin gerçekleştiğini kasanıza bildirir",
+      "widgetLabel": "Öde"
+    },
+    "hiddenNote": "Ödeme hizmeti bu linki artık tanımıyor. Yenisini oluşturun ve yeniden bağlayın",
+    "disabledNote": "Link ödeme panelinde kapatılmış. Oradan tekrar açın veya başka bir link bağlayın",
+    "staleLogin": "Oturum açmanızın üzerinden biraz zaman geçti. Siz olduğunuzu onaylayın — bu sayfa paranın nereye gideceğini değiştirir",
+    "reauth": "Ben olduğumu onayla",
+    "safetyNote": "Anahtarlarınızı asla tutmayız ve paraya dokunmayız. Sayfalarınızda Öde butonu görünebilsin diye sadece link numarasını hatırlarız",
+    "fullServiceNote": "Mağaza kartı, navigasyon haritasında nokta, müşteriler, cashback ve muhasebe mi istiyorsunuz? Bunlar tam hizmettir — doğrulamadan geçer",
+    "error": {
+      "generic": "Bunu kaydedemedik. Yeniden deneyin",
+      "unauth": "Tekrar oturum açın",
+      "csrf": "Sayfa eskidi. Yenileyin ve tekrar deneyin",
+      "empty": "Link numarasını yapıştırın",
+      "bad_link": "Bu bir Trientes ödeme linki değil",
+      "too_many_checks": "Art arda çok fazla kontrol yapıldı. Bir saat sonra tekrar deneyin",
+      "link_missing": "Ödeme hizmeti bu linki tanımıyor",
+      "link_off": "Bu link ödeme panelinde kapalı",
+      "link_later": "Ödeme hizmeti yanıt vermedi. Birkaç dakika sonra tekrar deneyin",
+      "stale_login": "Oturum açmanızın üzerinden biraz zaman geçti — önce siz olduğunuzu onaylayın",
+      "code_required": "Kodu ödeme panelinde link başlığına koyun, sonra tekrar kontrol edin",
+      "same_link": "Bu link zaten bağlı"
+    },
+    "notify": {}
   }
 }

@@ -2999,7 +2999,8 @@
         "notifications": "Tudo em um só feed",
         "referrals": "Links que você criou e o que veio deles",
         "selfEmployed": "Faturas, recibos, despesas e um relatório para o seu consultor",
-        "advisorClients": "Empresas cuja contabilidade você faz: prazos de entrega e meses encerrados"
+        "advisorClients": "Empresas cuja contabilidade você faz: prazos de entrega e meses encerrados",
+        "payments": "Carteira, link, QR e widget — sem empresa necessária"
       },
       "ctx": {
         "client": "Sou cliente",
@@ -10110,6 +10111,16 @@
           "email": "O e-mail da sua conta Trientes foi alterado. Esta mensagem vai para o endereço antigo de propósito. Se não foi você, entre e altere sua senha imediatamente: os links de pagamento ficam congelados por 24 horas, que é o tempo que você tem.",
           "telegram": "As notificações do Telegram da sua conta Trientes foram desativadas ou alteradas. Esta mensagem vai para o canal antigo de propósito. Se não foi você, entre e altere sua senha imediatamente: os links de pagamento ficam congelados por 24 horas, que é o tempo que você tem."
         }
+      },
+      "personal": {
+        "install": {
+          "subject": "Seu link de pagamento está conectado",
+          "body": "Um link de pagamento para {merchant} agora está conectado à sua conta Trientes. Se não foi você, acesse {url} e desconecte-o."
+        },
+        "replace": {
+          "subject": "Seu link de pagamento foi substituído",
+          "body": "O link de pagamento na sua conta Trientes foi substituído; agora ele aponta para {merchant}. Se não foi você, acesse {url} e desconecte-o."
+        }
       }
     },
     "cardBlockOffer": "Permita que compradores paguem você em cripto direto deste cartão. O dinheiro vai para sua própria carteira; a Trientes nunca o guarda.",
@@ -14061,5 +14072,86 @@
       "not_for_you": "Este presente foi destinado a outra pessoa.",
       "own_gift": "Este é o seu próprio presente — envie o link para a pessoa para quem você o destinou"
     }
+  },
+  "personalPay": {
+    "title": "Aceitar pagamentos",
+    "subtitle": "Sua própria carteira, seu próprio link. Sem empresa, sem verificação: o dinheiro vai direto para sua carteira, o serviço fica com 1%.",
+    "wallet": {
+      "title": "Passo 0 — sua carteira",
+      "hint": "Os pagamentos caem em uma carteira cripto que você controla. O app de carteira Trientes está a caminho; por enquanto use qualquer carteira que consiga fazer login no gabinete de pagamentos.",
+      "appStore": "App Store — em breve",
+      "googlePlay": "Google Play — em breve",
+      "soon": "Nosso próprio app de carteira ainda não foi publicado. Já tem uma carteira? Vá direto para o passo 1."
+    },
+    "connectTitle": "Conectar seu link",
+    "replaceTitle": "Substituir o link",
+    "currentTitle": "Seu link de pagamento",
+    "stateOn": "Ativo",
+    "stateOff": "Desligado",
+    "stateHidden": "Não encontrado",
+    "step1": {
+      "title": "1. Pegue o código",
+      "hint": "Cole este código no título do link no gabinete de pagamentos. Isso prova que o link é seu — ninguém consegue lhe entregar outro link para colar no lugar.",
+      "cta": "Pegar o código",
+      "again": "Pegar um novo código",
+      "until": "Válido até {when}"
+    },
+    "step2": {
+      "title": "2. Crie o link",
+      "hint": "Entre com sua carteira, crie uma loja e um link de pagamento e coloque o código no título dela",
+      "cta": "Abrir o painel de pagamentos"
+    },
+    "step3": {
+      "title": "3. Cole o número aqui",
+      "hint": "O número é parecido com pl_XXXXXXXXXXX. Um endereço de link completo também funciona",
+      "check": "Verificar o link"
+    },
+    "confirmInstall": "Conectar este link",
+    "confirmReplace": "Substituir por este link",
+    "savedInstall": "Conectado. Seu link, QR code e widget estão prontos abaixo",
+    "savedReplace": "Substituído. O link antigo não pertence mais a esta página",
+    "dropped": "Desconectado",
+    "drop": "Desconectar",
+    "dropConfirm": "O link continua sendo seu no painel de pagamentos — nós só o esquecemos aqui. Aperte de novo para confirmar",
+    "dropYes": "Sim, desconectar",
+    "copied": "Copiado",
+    "copyLink": "Copiar o link",
+    "copyWidget": "Copiar o código",
+    "openPayPage": "Abrir a página de pagamento",
+    "amountFree": "o comprador informa o valor",
+    "field": {
+      "link": "Link",
+      "amount": "Valor",
+      "checked": "Verificado"
+    },
+    "share": {
+      "linkTitle": "Link de pagamento",
+      "qrTitle": "QR code",
+      "qrHint": "Imprima ou mostre na tela — a câmera abre a página de pagamento",
+      "widgetTitle": "Widget para seu site ou caixa",
+      "widgetHint": "Duas linhas. O botão abre a janela de pagamento e avisa seu caixa quando o pagamento foi concluído",
+      "widgetLabel": "Pagar"
+    },
+    "hiddenNote": "O serviço de pagamento não conhece mais este link. Crie um novo e conecte novamente",
+    "disabledNote": "O link está desligado no painel de pagamentos. Ligue-o de novo lá ou conecte outro",
+    "staleLogin": "Você entrou há algum tempo. Confirme que é você — esta página altera para onde o seu dinheiro vai",
+    "reauth": "Confirmar que sou eu",
+    "safetyNote": "Nunca guardamos suas chaves e nunca tocamos no dinheiro. Só lembramos o número do link para que suas páginas possam mostrar um botão Pagar",
+    "fullServiceNote": "Quer um cartão de loja, um ponto no mapa do navegador, clientes, cashback e contabilidade? Esse é o serviço completo — ele passa por verificação",
+    "error": {
+      "generic": "Não foi possível salvar isso. Tente de novo",
+      "unauth": "Entre novamente",
+      "csrf": "A página ficou desatualizada. Recarregue e tente de novo",
+      "empty": "Cole o número do link",
+      "bad_link": "Isto não é um link de pagamento Trientes",
+      "too_many_checks": "Muitas verificações seguidas. Tente de novo em uma hora",
+      "link_missing": "O serviço de pagamento não conhece este link",
+      "link_off": "Este link está desativado no painel de pagamento",
+      "link_later": "O serviço de pagamento não respondeu. Tente novamente em alguns minutos",
+      "stale_login": "Você entrou há algum tempo — confirme primeiro que é você",
+      "code_required": "Coloque o código no título do link no painel de pagamento e depois verifique novamente",
+      "same_link": "Este link já está conectado"
+    },
+    "notify": {}
   }
 }

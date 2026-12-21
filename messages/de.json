@@ -2999,7 +2999,8 @@
         "notifications": "Alles in einem Feed",
         "referrals": "Von dir erstellte Links und was daraus geworden ist",
         "selfEmployed": "Rechnungen, Belege, Ausgaben und ein Bericht für deinen Berater",
-        "advisorClients": "Unternehmen, für die Sie die Buchführung übernehmen: Einreichungsfristen und abgeschlossene Monate"
+        "advisorClients": "Unternehmen, für die Sie die Buchführung übernehmen: Einreichungsfristen und abgeschlossene Monate",
+        "payments": "Wallet, Link, QR und Widget — kein Unternehmen nötig"
       },
       "ctx": {
         "client": "Ich bin Kunde",
@@ -10110,6 +10111,16 @@
           "email": "Die E-Mail Ihres Trientes-Kontos wurde geändert. Diese Nachricht geht absichtlich an die alte Adresse. Wenn das nicht von Ihnen stammt, melden Sie sich an und ändern Sie umgehend Ihr Passwort: Zahlungslinks sind für 24 Stunden eingefroren, was Ihre verfügbare Zeit ist.",
           "telegram": "Die Telegram-Benachrichtigungen Ihres Trientes-Kontos wurden ausgeschaltet oder geändert. Diese Nachricht geht absichtlich an den alten Kanal. Wenn das nicht von Ihnen stammt, melden Sie sich an und ändern Sie umgehend Ihr Passwort: Zahlungslinks sind für 24 Stunden eingefroren, was Ihre verfügbare Zeit ist."
         }
+      },
+      "personal": {
+        "install": {
+          "subject": "Ihr Zahlungslink ist verbunden",
+          "body": "Ein Zahlungslink für {merchant} ist jetzt mit Ihrem Trientes-Konto verbunden. Falls das nicht Sie waren, öffnen Sie {url} und trennen Sie die Verbindung"
+        },
+        "replace": {
+          "subject": "Ihr Zahlungslink wurde ersetzt",
+          "body": "Der Zahlungslink in Ihrem Trientes-Konto wurde ersetzt; er verweist nun auf {merchant}. Falls das nicht Sie waren, öffnen Sie {url} und trennen Sie die Verbindung"
+        }
       }
     },
     "cardBlockOffer": "Lassen Sie Käufer direkt von dieser Karte in Krypto zahlen. Das Geld geht in Ihre eigene Wallet; Trientes verwahrt es niemals.",
@@ -14061,5 +14072,86 @@
       "not_for_you": "Dieses Geschenk ist für jemand anderen bestimmt.",
       "own_gift": "Das ist dein eigenes Geschenk – sende den Link an die Person, für die es gedacht ist"
     }
+  },
+  "personalPay": {
+    "title": "Zahlungen akzeptieren",
+    "subtitle": "Deine eigene Wallet, dein eigener Link. Kein Unternehmen, keine Verifizierung: Geld geht direkt in deine Wallet, der Service behält 1%.",
+    "wallet": {
+      "title": "Schritt 0 — deine Wallet",
+      "hint": "Zahlungen landen in einer Krypto-Wallet, die du kontrollierst. Die Trientes-Wallet-App ist in Vorbereitung; bis dahin nutze jede Wallet, die sich im Zahlungscabinet anmelden kann.",
+      "appStore": "App Store — demnächst",
+      "googlePlay": "Google Play — demnächst",
+      "soon": "Unsere eigene Wallet-App ist noch nicht veröffentlicht. Du hast bereits eine Wallet? Gehe direkt zu Schritt 1."
+    },
+    "connectTitle": "Deinen Link verbinden",
+    "replaceTitle": "Link ersetzen",
+    "currentTitle": "Dein Zahlungslink",
+    "stateOn": "Aktiv",
+    "stateOff": "Deaktiviert",
+    "stateHidden": "Nicht gefunden",
+    "step1": {
+      "title": "1. Code holen",
+      "hint": "Füge diesen Code in den Linktitel im Zahlungscabinet ein. Er beweist, dass der Link dir gehört – niemand kann dir stattdessen einen anderen Link zum Einfügen geben.",
+      "cta": "Code holen",
+      "again": "Neuen Code holen",
+      "until": "Gültig bis {when}"
+    },
+    "step2": {
+      "title": "2. Link erstellen",
+      "hint": "Melde dich mit deiner Wallet an, erstelle einen Shop und einen Zahlungslink und trage den Code in dessen Titel ein.",
+      "cta": "Zahlungscabinet öffnen"
+    },
+    "step3": {
+      "title": "3. Nummer hier einfügen",
+      "hint": "Die Nummer sieht so aus: pl_XXXXXXXXXXX. Eine vollständige Linkadresse funktioniert auch.",
+      "check": "Link prüfen"
+    },
+    "confirmInstall": "Diesen Link verbinden",
+    "confirmReplace": "Durch diesen Link ersetzen",
+    "savedInstall": "Verbunden. Dein Link, QR-Code und Widget sind unten bereit.",
+    "savedReplace": "Ersetzt. Der alte Link gehört nicht mehr zu dieser Seite.",
+    "dropped": "Getrennt.",
+    "drop": "Trennen",
+    "dropConfirm": "Der Link bleibt im Zahlungscabinet weiterhin deiner – wir vergessen ihn nur hier. Zum Bestätigen erneut drücken.",
+    "dropYes": "Ja, trennen",
+    "copied": "Kopiert",
+    "copyLink": "Link kopieren",
+    "copyWidget": "Code kopieren",
+    "openPayPage": "Zahlungsseite öffnen",
+    "amountFree": "der Käufer gibt den Betrag ein",
+    "field": {
+      "link": "Link",
+      "amount": "Betrag",
+      "checked": "Geprüft"
+    },
+    "share": {
+      "linkTitle": "Zahlungslink",
+      "qrTitle": "QR-Code",
+      "qrHint": "Drucke ihn aus oder zeige ihn auf dem Bildschirm – die Kamera öffnet die Zahlungsseite.",
+      "widgetTitle": "Widget für deine Website oder Kasse",
+      "widgetHint": "Zwei Zeilen. Der Button öffnet das Zahlungsfenster und informiert deine Kasse, wenn die Zahlung durch ist.",
+      "widgetLabel": "Bezahlen"
+    },
+    "hiddenNote": "Der Zahlungsdienst kennt diesen Link nicht mehr. Erstelle einen neuen und verbinde ihn erneut.",
+    "disabledNote": "Der Link ist im Zahlungscabinet ausgeschaltet. Schalte ihn dort wieder ein oder verbinde einen anderen.",
+    "staleLogin": "Du hast dich vor einiger Zeit angemeldet. Bestätige, dass du es bist – auf dieser Seite wird geändert, wohin dein Geld geht.",
+    "reauth": "Bestätigen, dass ich es bin",
+    "safetyNote": "Wir verwahren deine Keys nie und berühren das Geld nicht. Wir merken uns nur die Linknummer, damit deine Seiten einen Bezahlen-Button anzeigen können.",
+    "fullServiceNote": "Du möchtest eine Shopkarte, einen Punkt auf der Navigatorkarte, Kunden, Cashback und Buchhaltung? Das ist der Full-Service – er läuft über eine Verifizierung.",
+    "error": {
+      "generic": "Wir konnten das nicht speichern. Versuche es noch einmal.",
+      "unauth": "Melde dich erneut an.",
+      "csrf": "Die Seite ist veraltet. Lade sie neu und versuche es noch einmal.",
+      "empty": "Füge die Linknummer ein.",
+      "bad_link": "Dies ist kein Trientes-Zahlungslink.",
+      "too_many_checks": "Zu viele Prüfungen hintereinander. Versuche es in einer Stunde erneut.",
+      "link_missing": "Der Zahlungsdienst kennt diesen Link nicht.",
+      "link_off": "Dieser Link ist im Zahlungscabinet deaktiviert.",
+      "link_later": "Der Zahlungsdienst hat nicht geantwortet. Versuche es in ein paar Minuten erneut.",
+      "stale_login": "Du hast dich vor einer Weile angemeldet – bestätige zuerst, dass du es bist.",
+      "code_required": "Füge den Code in den Linktitel im Zahlungscabinet ein und prüfe dann erneut.",
+      "same_link": "Dieser Link ist bereits verbunden."
+    },
+    "notify": {}
   }
 }
