@@ -4,11 +4,13 @@ import {
   ADMIN_GROUPS,
   ADMIN_GROUP_ICON,
   ADMIN_TABS,
+  adminGroupLabelKey,
   groupOfTab,
   tabByKey,
   tabsOfGroup,
 } from "@/lib/admin-tabs";
 import { ADMIN_SECTIONS, adminSectionLabelKey } from "@/lib/admin-sections";
+import { ADMIN_TAB_STRIP } from "@/lib/admin-ui";
 import { LINE_ICON_PATHS } from "@/lib/ui/line-icons";
 import { QUEUES } from "@/lib/cases/queues";
 import { requirementFor } from "@/lib/authz/map";
@@ -52,6 +54,23 @@ describe("группы админки", () => {
     for (const group of ADMIN_GROUPS) {
       expect(Object.keys(LINE_ICON_PATHS), group).toContain(ADMIN_GROUP_ICON[group]);
     }
+  });
+
+  it("группа с одним разделом носит его имя, с двумя — своё", () => {
+    // Полосы разделов при одном разделе нет (правило DY), и имя группы прятало
+    // бы то, что за кнопкой: владелец искал «Лояльность», а видел «Деньги и
+    // споры» (22.12.2026).
+    expect(adminGroupLabelKey("money", ["loyalty"])).toBe(adminSectionLabelKey("loyalty"));
+    expect(adminGroupLabelKey("money", ["loyalty", "disputes"])).toBe("groups.money");
+    expect(adminGroupLabelKey("inbox", [])).toBe("groups.inbox");
+  });
+
+  it("полоса кнопок переносится, а не прокручивается вбок", () => {
+    // Живой замер 22.12.2026: пять групп — 886 px в окне 358 px, и кнопка пятой
+    // группы стояла за правым краем целиком. Скрытая кнопка читается как
+    // отсутствующая (BG, BK).
+    expect(ADMIN_TAB_STRIP).toContain("flex-wrap");
+    expect(ADMIN_TAB_STRIP).not.toContain("overflow-x-auto");
   });
 
   it("подпись раздела одна на полосу, палитру и заголовок", () => {

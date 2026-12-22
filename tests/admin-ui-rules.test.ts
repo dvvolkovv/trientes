@@ -28,13 +28,16 @@ describe("правила вида админки", () => {
     expect(ADMIN_TILE).toContain("aspect-square");
   });
 
-  // Просьба владельца 22.11: внутри раздела листать только вниз. Полоса
-  // разделов — единственное место, где прокрутка вбок остаётся.
-  it("фильтры внутри раздела вбок не листаются", () => {
+  // Просьба владельца 22.11: внутри раздела листать только вниз. С 22.12 это
+  // верно и для полосы разделов — она была последним местом с прокруткой вбок,
+  // и живой замер показал цену: пять кнопок групп заняли 886 px в окне 358 px,
+  // пятая стояла за краем целиком, и владелец не нашёл её с iPhone.
+  it("вбок не листается ничего, включая полосу разделов", () => {
     expect(ADMIN_FILTER_GRID).toContain("grid");
     expect(ADMIN_FILTER_GRID).not.toContain("overflow-x");
     expect(ADMIN_FILTER_TILE).not.toContain("overflow-x");
-    expect(ADMIN_TAB_STRIP).toContain("overflow-x-auto");
+    expect(ADMIN_TAB_STRIP).not.toContain("overflow-x");
+    expect(ADMIN_TAB_STRIP).toContain("flex-wrap");
   });
 
   it("плитка фильтра не ниже пальца и не квадратная", () => {

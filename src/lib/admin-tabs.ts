@@ -8,6 +8,7 @@ import type { QueueKey } from "@/lib/cases/queues";
  * монет незачем видеть «Coins». Прямой переход всё равно проверяется на
  * сервере — скрытая ссылка не защита.
  */
+import { adminSectionLabelKey } from "@/lib/admin-sections";
 import type { LineIconName } from "@/lib/ui/line-icons";
 
 /**
@@ -91,6 +92,22 @@ export function groupOfTab(key: string): AdminGroup {
 }
 
 /** Разделы группы в порядке реестра, без скрытых из полосы. */
+/**
+ * Подпись кнопки группы. Группа, в которой человеку доступен ровно один раздел,
+ * носит имя этого раздела.
+ *
+ * Полоса разделов при одном разделе не рисуется вовсе (правило DY), то есть
+ * такая группа и есть кнопка к своему разделу — значит и подписана она должна
+ * быть им. Иначе выходит подпись-ложь (правило AI): «Деньги и споры» обещает
+ * споры, которых в проекте нет ни одной строкой (CK), а лояльность, которая за
+ * этой кнопкой лежит, не называет вовсе — владелец её и не нашёл (22.12.2026).
+ * Появится в группе второй раздел — имя группы вернётся само.
+ */
+export function adminGroupLabelKey(group: AdminGroup, visibleSectionKeys: string[]): string {
+  if (visibleSectionKeys.length === 1) return adminSectionLabelKey(visibleSectionKeys[0]);
+  return `groups.${group}`;
+}
+
 export function tabsOfGroup(group: AdminGroup): AdminTab[] {
   return ADMIN_TABS.filter((t) => t.group === group && t.strip !== false);
 }

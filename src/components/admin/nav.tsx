@@ -12,6 +12,7 @@ import {
   ADMIN_GROUPS,
   ADMIN_GROUP_ICON,
   ADMIN_TABS,
+  adminGroupLabelKey,
   groupOfTab,
   type AdminGroup,
   type AdminTab,
@@ -44,10 +45,18 @@ export async function AdminNav({ locale, active }: { locale: string; active: str
 
   // Пустая группа не рисуется вовсе (правило AA): «Деньги и споры» ждёт очереди
   // споров, а кнопка без единого экрана была бы обманкой.
-  const groups: { group: AdminGroup; href: string }[] = [];
+  const groups: { group: AdminGroup; href: string; labelKey: string }[] = [];
   for (const group of ADMIN_GROUPS) {
     const first = allowed.find((tab) => tab.group === group);
-    if (first) groups.push({ group, href: `/${locale}/admin/${first.path}` });
+    if (!first) continue;
+    const visible = allowed.filter((tab) => tab.group === group && tab.strip !== false);
+    groups.push({
+      group,
+      href: `/${locale}/admin/${first.path}`,
+      // Группа с единственным разделом подписывается его именем: полосы разделов
+      // у неё нет, и имя группы прятало бы то, что за кнопкой лежит.
+      labelKey: adminGroupLabelKey(group, visible.map((tab) => tab.key)),
+    });
   }
 
   // Разделы текущей группы. Скрытые из полосы (страница уведомлений — её место
@@ -57,7 +66,7 @@ export async function AdminNav({ locale, active }: { locale: string; active: str
   return (
     <nav className="mb-6 md:mb-8 -mx-4 md:mx-0">
       <div className={ADMIN_TAB_STRIP}>
-        {groups.map(({ group, href }) => {
+        {groups.map(({ group, href, labelKey }) => {
           const isActive = group === activeGroup;
           const look = adminChoiceLook(null, isActive);
           return (
@@ -69,7 +78,7 @@ export async function AdminNav({ locale, active }: { locale: string; active: str
               className={`${ADMIN_TAB} gap-2 ${look.className}`}
             >
               <LineIcon name={ADMIN_GROUP_ICON[group]} className="h-4 w-4 shrink-0" />
-              {t(`groups.${group}`)}
+              {t(labelKey)}
             </Link>
           );
         })}
