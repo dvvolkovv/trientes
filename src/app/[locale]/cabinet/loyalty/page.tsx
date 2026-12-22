@@ -12,7 +12,7 @@ export default async function CabinetSectionPage({
 }) {
   const { locale } = await params;
   setRequestLocale(locale);
-  await requireCabinetUser(locale, "/cabinet/loyalty");
+  const viewer = await requireCabinetUser(locale, "/cabinet/loyalty");
   const t = await getTranslations();
 
   return (
@@ -22,7 +22,7 @@ export default async function CabinetSectionPage({
       title={t("loyalty.levels.title")}
       backLabel={t("cabinet.hub.back")}
     >
-      <LoyaltySection />
+      <LoyaltySection userId={viewer.id} />
     </CabinetSectionShell>
   );
 }

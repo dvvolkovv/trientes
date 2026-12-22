@@ -349,7 +349,8 @@
       "queues": "Warteschlangen",
       "staff": "Team",
       "rubrics": "Rubriken",
-      "countryProfiles": "Länder"
+      "countryProfiles": "Länder",
+      "loyalty": "Treueprogramm"
     },
     "groups": {
       "inbox": "Posteingang",
@@ -1635,6 +1636,103 @@
         "taxReviewedOn": "Steuerteil geprüft am",
         "taxReviewedNote": "Wer den Steuerteil geprüft hat",
         "reviewHint": "Eigenes Datum: Produktregeln werden von einem Anwalt geprüft, der Steuerteil von einem Steuerberater des Landes."
+      }
+    },
+    "loyalty": {
+      "title": "Treueprogramm",
+      "subtitle": "Stufen, Netzwerkbelege und der Cashback, den Verkäufer versprechen. Die Regeln hier gelten für das gesamte Netzwerk.",
+      "notCredited": "Es wird nichts gutgeschrieben: Es gibt kein Plattform-Wallet und keine Zahlungsteilung im Acquiring. Das Programm verwaltet, was angekündigt wird, nicht das Geld.",
+      "tabs": {
+        "overview": "Übersicht",
+        "receipts": "Belege",
+        "clients": "Kunden"
+      },
+      "program": {
+        "heading": "Programmregeln",
+        "currency": "Programm-Währung",
+        "currencyHint": "Nur Belege in dieser Währung zählen zum Umsatz: Beträge in verschiedenen Währungen werden nicht addiert und nichts wird zu unserem Kurs umgerechnet.",
+        "days": "Umsatzzeitraum, Tage",
+        "daysHint": "Ein rollierendes Fenster. Die Stufe wird aus den Belegen innerhalb dieses Zeitraums neu berechnet.",
+        "save": "Regeln speichern",
+        "saved": "Regeln gespeichert"
+      },
+      "levels": {
+        "heading": "Stufen",
+        "fromCode": "Es sind noch keine Stufen gespeichert – die vier unten kommen aus dem Code. Speichere eine davon, um die Leiter zu übernehmen.",
+        "key": "Schlüssel",
+        "name": "Name",
+        "min": "Ab Umsatz",
+        "bonus": "Plattform-Aufladung, pp",
+        "clients": "Kunden",
+        "add": "Stufe hinzufügen",
+        "edit": "Stufe bearbeiten",
+        "newKey": "Schlüssel (lateinische Buchstaben, Ziffern, Bindestrich)",
+        "titleField": "Name, der den Leuten angezeigt wird",
+        "titleHint": "Leer lassen für die vier nativen Stufen: Ihre Namen kommen aus den Übersetzungen",
+        "save": "Stufe speichern",
+        "remove": "Stufe entfernen",
+        "removeConfirm": "Zum Entfernen erneut drücken",
+        "saved": "Stufe gespeichert",
+        "removed": "Stufe entfernt",
+        "nativeTitleHint": "Native Stufe: Der Name kommt aus den Übersetzungen, außer du legst einen eigenen fest",
+        "close": "Schließen"
+      },
+      "sellers": {
+        "heading": "Anbieter und ihre Sätze",
+        "hint": "Die Sätze werden vom Anbieter in seinem eigenen Konto festgelegt; hier sind sie nur lesbar",
+        "company": "Anbieter",
+        "base": "Auf alles",
+        "categories": "Nach Kategorie",
+        "best": "Bester Satz",
+        "none": "Kein Satz festgelegt",
+        "empty": "Noch kein Anbieter hat Cashback angekündigt"
+      },
+      "summary": {
+        "receipts": "Belege im Netzwerk",
+        "turnover": "Umsatz in {currency}",
+        "cashback": "Angekündigtes Cashback",
+        "clients": "Käufer mit Belegen",
+        "sellers": "Anbieter mit einem Satz",
+        "otherCurrency": "Belege in anderen Währungen",
+        "window": "Letzte {days} T"
+      },
+      "receipts": {
+        "heading": "Netzwerkbelege",
+        "number": "Nr.",
+        "date": "Datum",
+        "seller": "Anbieter",
+        "buyer": "Käufer",
+        "total": "Summe",
+        "cashback": "Cashback",
+        "status": "Status",
+        "notClaimed": "nicht eingelöst",
+        "empty": "Noch keine Belege",
+        "cancelled": "storniert",
+        "completed": "abgeschlossen",
+        "more": "Es werden die letzten {count} Belege angezeigt"
+      },
+      "clients": {
+        "heading": "Kunden",
+        "hint": "Ein Käufer erscheint hier, sobald er einen Beleg einlöst: Der Anbieter kann niemanden von Hand hinzufügen",
+        "client": "Käufer",
+        "level": "Stufe",
+        "turnover": "Umsatz",
+        "receipts": "Belege",
+        "notMeasured": "nicht gemessen",
+        "empty": "Noch hat kein Käufer einen Beleg eingelöst"
+      },
+      "error": {
+        "forbidden": "Dieser Bereich ist für den Plattforminhaber",
+        "currency_invalid": "Wähle eine Währung aus der Liste",
+        "days_invalid": "Gib das Fenster in vollen Tagen ein, von 1 bis 3650",
+        "key_invalid": "Der Schlüssel darf lateinische Buchstaben, Ziffern und Bindestriche enthalten, 2 bis 24 Zeichen",
+        "key_taken": "Ein Level mit diesem Schlüssel existiert bereits",
+        "min_invalid": "Gib die Umsatzschwelle als Zahl ein, 0 oder mehr",
+        "bonus_invalid": "Gib den Bonus in Prozentpunkten ein, von 0 bis 100",
+        "min_taken": "Ein anderes Level beginnt bereits bei diesem Umsatz",
+        "not_found": "Dieses Level existiert nicht mehr",
+        "last_level": "Die Leiter darf nicht leer sein: Mindestens ein Level muss bleiben",
+        "base_required": "Das niedrigste Level muss bei einem Umsatz von null beginnen"
       }
     }
   },
@@ -8160,9 +8258,11 @@
       "yours": "Ihre Stufe: {level}",
       "notMeasured": "Netzwerkumsatz wird noch nicht erfasst",
       "from": "ab {amount}",
-      "bonus": "+{points} Prozentpunkte von der Plattform",
+      "bonus": "+{points} PP von der Plattform",
       "noBonus": "nur Satz des Verkäufers",
-      "note": "Der Plattformbonus wird zusätzlich zum Satz des Verkäufers gewährt und von der Plattform bezahlt. Stufen werden gezählt, sobald Sie über die Plattform-Wallet bezahlen."
+      "note": "Der Plattform-Bonus wird zusätzlich zum Satz des Verkäufers hinzugefügt und von der Plattform gezahlt. Es wird noch nichts gutgeschrieben: Es gibt noch kein Plattform-Wallet",
+      "measured": "Gezählt aus deinen Belegen: {amount} über {days} T · Belege: {receipts}",
+      "otherCurrency": "Belege in anderen Währungen werden nicht gezählt: {count}"
     }
   },
   "cabinetLoyalty": {

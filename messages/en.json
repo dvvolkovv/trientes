@@ -349,7 +349,8 @@
       "queues": "Queues",
       "staff": "Staff",
       "rubrics": "Rubrics",
-      "countryProfiles": "Countries"
+      "countryProfiles": "Countries",
+      "loyalty": "Loyalty"
     },
     "groups": {
       "inbox": "Inbox",
@@ -1635,6 +1636,103 @@
         "taxReviewedOn": "Tax part checked on",
         "taxReviewedNote": "Who checked the tax part",
         "reviewHint": "Its own date: product rules are checked by a lawyer, the tax part by a tax adviser of the country."
+      }
+    },
+    "loyalty": {
+      "title": "Loyalty programme",
+      "subtitle": "Levels, network receipts and the cashback sellers promise. Rules here apply to the whole network.",
+      "notCredited": "Nothing is credited: there is no platform wallet and no payment split in acquiring. The programme manages what is announced, not money.",
+      "tabs": {
+        "overview": "Overview",
+        "receipts": "Receipts",
+        "clients": "Clients"
+      },
+      "program": {
+        "heading": "Programme rules",
+        "currency": "Programme currency",
+        "currencyHint": "Only receipts in this currency count towards turnover: sums in different currencies are not added up and nothing is converted at our rate.",
+        "days": "Turnover window, days",
+        "daysHint": "A rolling window. Level is recalculated from receipts within it.",
+        "save": "Save rules",
+        "saved": "Rules saved"
+      },
+      "levels": {
+        "heading": "Levels",
+        "fromCode": "No levels are stored yet — the four below come from the code. Save any of them to take over the ladder.",
+        "key": "Key",
+        "name": "Name",
+        "min": "From turnover",
+        "bonus": "Platform top-up, pp",
+        "clients": "Clients",
+        "add": "Add level",
+        "edit": "Edit level",
+        "newKey": "Key (latin letters, digits, dash)",
+        "titleField": "Name shown to people",
+        "titleHint": "Leave empty for the four native levels: their names come from the translations.",
+        "save": "Save level",
+        "remove": "Remove level",
+        "removeConfirm": "Press again to remove",
+        "saved": "Level saved",
+        "removed": "Level removed",
+        "nativeTitleHint": "Native level: the name comes from the translations unless you set your own.",
+        "close": "Close"
+      },
+      "sellers": {
+        "heading": "Sellers and their rates",
+        "hint": "Rates are set by the seller in their own cabinet; here they are read-only.",
+        "company": "Seller",
+        "base": "On everything",
+        "categories": "By category",
+        "best": "Best rate",
+        "none": "No rate set",
+        "empty": "No seller has announced cashback yet."
+      },
+      "summary": {
+        "receipts": "Receipts in the network",
+        "turnover": "Turnover in {currency}",
+        "cashback": "Cashback announced",
+        "clients": "Buyers with receipts",
+        "sellers": "Sellers with a rate",
+        "otherCurrency": "Receipts in other currencies",
+        "window": "Last {days} d"
+      },
+      "receipts": {
+        "heading": "Network receipts",
+        "number": "No.",
+        "date": "Date",
+        "seller": "Seller",
+        "buyer": "Buyer",
+        "total": "Total",
+        "cashback": "Cashback",
+        "status": "Status",
+        "notClaimed": "not claimed",
+        "empty": "No receipts yet.",
+        "cancelled": "cancelled",
+        "completed": "completed",
+        "more": "Showing the latest {count} receipts."
+      },
+      "clients": {
+        "heading": "Clients",
+        "hint": "A buyer appears here once they claim a receipt: the seller cannot add someone by hand.",
+        "client": "Buyer",
+        "level": "Level",
+        "turnover": "Turnover",
+        "receipts": "Receipts",
+        "notMeasured": "not measured",
+        "empty": "No buyer has claimed a receipt yet."
+      },
+      "error": {
+        "forbidden": "This section is for the platform owner.",
+        "currency_invalid": "Choose a currency from the list.",
+        "days_invalid": "Enter the window in whole days, from 1 to 3650.",
+        "key_invalid": "The key may contain latin letters, digits and dashes, 2 to 24 characters.",
+        "key_taken": "A level with this key already exists.",
+        "min_invalid": "Enter the turnover threshold as a number, 0 or more.",
+        "bonus_invalid": "Enter the bonus in percentage points, from 0 to 100.",
+        "min_taken": "Another level already starts at this turnover.",
+        "not_found": "This level no longer exists.",
+        "last_level": "The ladder cannot be left empty: at least one level must stay.",
+        "base_required": "The lowest level must start at zero turnover."
       }
     }
   },
@@ -8162,7 +8260,9 @@
       "from": "from {amount}",
       "bonus": "+{points} pp from the platform",
       "noBonus": "seller's rate only",
-      "note": "The platform bonus is added on top of the seller's rate and is paid by the platform. Levels start counting once you pay through the platform wallet."
+      "note": "The platform bonus is added on top of the seller's rate and is paid by the platform. Nothing is credited yet: there is no platform wallet.",
+      "measured": "Counted from your receipts: {amount} over {days} d · receipts: {receipts}",
+      "otherCurrency": "receipts in other currencies are not counted: {count}"
     }
   },
   "cabinetLoyalty": {

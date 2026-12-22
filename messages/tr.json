@@ -349,7 +349,8 @@
       "queues": "Kuyruklar",
       "staff": "Personel",
       "rubrics": "Bölümler",
-      "countryProfiles": "Ülkeler"
+      "countryProfiles": "Ülkeler",
+      "loyalty": "Sadakat"
     },
     "groups": {
       "inbox": "Gelen kutusu",
@@ -1635,6 +1636,103 @@
         "taxReviewedOn": "Vergi kısmı kontrol edildiği tarih",
         "taxReviewedNote": "Vergi kısmını kimin kontrol ettiği",
         "reviewHint": "Kendi tarihi: ürün kuralları bir avukat tarafından, vergi kısmı ise ülkenin bir vergi danışmanı tarafından kontrol edilir"
+      }
+    },
+    "loyalty": {
+      "title": "Sadakat programı",
+      "subtitle": "Seviyeler, ağ fişleri ve satıcıların vaat ettiği cashbackler. Buradaki kurallar tüm ağa uygulanır.",
+      "notCredited": "Hiçbir şey yatırılmaz: platform cüzdanı yoktur ve ödeme alma sürecinde bir ödeme bölüşümü yoktur. Program vaat edileni yönetir, parayı değil.",
+      "tabs": {
+        "overview": "Genel bakış",
+        "receipts": "Fişler",
+        "clients": "Müşteriler"
+      },
+      "program": {
+        "heading": "Program kuralları",
+        "currency": "Program para birimi",
+        "currencyHint": "Yalnızca bu para birimindeki fişler ciroya sayılır: farklı para birimlerindeki tutarlar toplanmaz ve hiçbir şey kurumuza göre çevrilmez.",
+        "days": "Ciro penceresi, gün",
+        "daysHint": "Yuvarlanan bir pencere. Seviye, içindeki fişlerden yeniden hesaplanır.",
+        "save": "Kuralları kaydet",
+        "saved": "Kurallar kaydedildi"
+      },
+      "levels": {
+        "heading": "Seviyeler",
+        "fromCode": "Henüz hiçbir seviye saklanmadı — aşağıdaki dört seviye koddan geliyor. Merdivenin kontrolünü almak için bunlardan herhangi birini kaydedin.",
+        "key": "Anahtar",
+        "name": "Ad",
+        "min": "Cirodan itibaren",
+        "bonus": "Platform bakiye yükleme, puan",
+        "clients": "Müşteriler",
+        "add": "Seviye ekle",
+        "edit": "Seviyeyi düzenle",
+        "newKey": "Anahtar (latin harfler, rakamlar, tire)",
+        "titleField": "Kullanıcılara gösterilen ad",
+        "titleHint": "Dört yerel seviye için boş bırakın: adları çevirilerden gelir",
+        "save": "Seviyeyi kaydet",
+        "remove": "Seviyeyi kaldır",
+        "removeConfirm": "Kaldırmak için tekrar basın",
+        "saved": "Seviye kaydedildi",
+        "removed": "Seviye kaldırıldı",
+        "nativeTitleHint": "Yerel seviye: ad, siz kendi adınızı belirlemedikçe çevirilerden gelir",
+        "close": "Kapat"
+      },
+      "sellers": {
+        "heading": "Satıcılar ve oranları",
+        "hint": "Oranlar satıcı tarafından kendi panelinde ayarlanır; burada yalnızca okunabilir",
+        "company": "Satıcı",
+        "base": "Her şeyde",
+        "categories": "Kategoriye göre",
+        "best": "En iyi oran",
+        "none": "Oran ayarlanmadı",
+        "empty": "Henüz hiçbir satıcı cashback açıklamadı"
+      },
+      "summary": {
+        "receipts": "Ağdaki fişler",
+        "turnover": "{currency} cinsinden ciro",
+        "cashback": "Açıklanan cashback",
+        "clients": "Fişi olan alıcılar",
+        "sellers": "Oranı olan satıcılar",
+        "otherCurrency": "Diğer para birimlerindeki fişler",
+        "window": "Son {days} g"
+      },
+      "receipts": {
+        "heading": "Ağ fişleri",
+        "number": "No",
+        "date": "Tarih",
+        "seller": "Satıcı",
+        "buyer": "Alıcı",
+        "total": "Toplam",
+        "cashback": "Cashback",
+        "status": "Durum",
+        "notClaimed": "talep edilmedi",
+        "empty": "Henüz fiş yok",
+        "cancelled": "iptal edildi",
+        "completed": "tamamlandı",
+        "more": "Son {count} makbuz gösteriliyor."
+      },
+      "clients": {
+        "heading": "Müşteriler",
+        "hint": "Bir alıcı, bir makbuz talep ettiğinde burada görünür: satıcı birini elle ekleyemez.",
+        "client": "Alıcı",
+        "level": "Seviye",
+        "turnover": "Ciro",
+        "receipts": "Makbuzlar",
+        "notMeasured": "ölçülmedi",
+        "empty": "Henüz hiçbir alıcı makbuz talep etmedi."
+      },
+      "error": {
+        "forbidden": "Bu bölüm platform sahibine özeldir.",
+        "currency_invalid": "Listeden bir para birimi seçin.",
+        "days_invalid": "Aralığı tam gün olarak girin, 1 ile 3650 arasında.",
+        "key_invalid": "Anahtar; latin harfleri, rakamlar ve tire içerebilir, 2 ile 24 karakter arasında.",
+        "key_taken": "Bu anahtara sahip bir seviye zaten var.",
+        "min_invalid": "Ciro eşiğini sayı olarak girin, 0 veya daha fazla.",
+        "bonus_invalid": "Bonusu yüzde puanı olarak girin, 0 ile 100 arasında.",
+        "min_taken": "Başka bir seviye bu cirodan başlıyor.",
+        "not_found": "Bu seviye artık yok.",
+        "last_level": "Basamak boş bırakılamaz: en az bir seviye kalmalı.",
+        "base_required": "En düşük seviye sıfır cirodan başlamalı."
       }
     }
   },
@@ -8160,9 +8258,11 @@
       "yours": "Seviyeniz: {level}",
       "notMeasured": "ağ cirosu henüz hesaplanmıyor",
       "from": "{amount} ve üzeri",
-      "bonus": "+{points} yüzde puanı platformdan",
+      "bonus": "Platformdan +{points} pp",
       "noBonus": "yalnızca satıcının oranı",
-      "note": "Platform bonusu, satıcının oranının üzerine eklenir ve platform tarafından ödenir. Seviyeler, platform cüzdanı üzerinden ödeme yaptığınızda sayılmaya başlar."
+      "note": "Platform bonusu, satıcının oranının üzerine eklenir ve platform tarafından ödenir. Henüz hiçbir şey yatırılmadı: platform cüzdanı yok.",
+      "measured": "Fişlerinizden sayılır: {days} günde {amount} · fişler: {receipts}",
+      "otherCurrency": "diğer para birimlerindeki fişler sayılmaz: {count}"
     }
   },
   "cabinetLoyalty": {

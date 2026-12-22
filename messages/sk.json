@@ -349,7 +349,8 @@
       "queues": "Fronty",
       "staff": "Tím",
       "rubrics": "Rubriky",
-      "countryProfiles": "Krajiny"
+      "countryProfiles": "Krajiny",
+      "loyalty": "Vernostný program"
     },
     "groups": {
       "inbox": "Doručená pošta",
@@ -1635,6 +1636,103 @@
         "taxReviewedOn": "Daňová časť skontrolovaná",
         "taxReviewedNote": "Kto kontroloval daňovú časť",
         "reviewHint": "Vlastné dátumy: produktové pravidlá kontroluje právnik, daňovú časť daňový poradca danej krajiny"
+      }
+    },
+    "loyalty": {
+      "title": "Vernostný program",
+      "subtitle": "Úrovne, sieťové bločky a cashback, ktorý predajcovia sľubujú. Pravidlá tu platia pre celú sieť.",
+      "notCredited": "Nič sa nepripisuje: neexistuje peňaženka platformy ani rozdelenie platby v akceptácii platieb. Program riadi to, čo je oznámené, nie peniaze.",
+      "tabs": {
+        "overview": "Prehľad",
+        "receipts": "Bloky",
+        "clients": "Klienti"
+      },
+      "program": {
+        "heading": "Pravidlá programu",
+        "currency": "Mena programu",
+        "currencyHint": "Do obratu sa počítajú iba bloky v tejto mene: súčty v rôznych menách sa nesčítavajú a nič sa neprepočítava naším kurzom.",
+        "days": "Obdobie obratu, dni",
+        "daysHint": "Posúvne obdobie. Úroveň sa prepočítava z blokov v ňom.",
+        "save": "Uložiť pravidlá",
+        "saved": "Pravidlá uložené"
+      },
+      "levels": {
+        "heading": "Úrovne",
+        "fromCode": "Úrovne zatiaľ nie sú uložené — štyri nižšie sú z kódu. Uložením ktorejkoľvek z nich prevezmete správu rebríčka.",
+        "key": "Kľúč",
+        "name": "Názov",
+        "min": "Od obratu",
+        "bonus": "Dobitie na platforme, p. b.",
+        "clients": "Klienti",
+        "add": "Pridať úroveň",
+        "edit": "Upraviť úroveň",
+        "newKey": "Kľúč (latinské písmená, číslice, pomlčka)",
+        "titleField": "Názov zobrazený ľuďom",
+        "titleHint": "Pre štyri natívne úrovne nechajte prázdne: ich názvy sú z prekladov.",
+        "save": "Uložiť úroveň",
+        "remove": "Odstrániť úroveň",
+        "removeConfirm": "Pre odstránenie stlačte znova",
+        "saved": "Úroveň uložená",
+        "removed": "Úroveň odstránená",
+        "nativeTitleHint": "Natívna úroveň: názov je z prekladov, pokiaľ nenastavíte vlastný.",
+        "close": "Zavrieť"
+      },
+      "sellers": {
+        "heading": "Predajcovia a ich sadzby",
+        "hint": "Sadzby nastavuje predajca vo svojom vlastnom účte; tu sú len na čítanie.",
+        "company": "Predajca",
+        "base": "Na všetko",
+        "categories": "Podľa kategórie",
+        "best": "Najlepšia sadzba",
+        "none": "Sadzba nenastavená",
+        "empty": "Žiadny predajca zatiaľ neoznámil cashback."
+      },
+      "summary": {
+        "receipts": "Bloky v sieti",
+        "turnover": "Obrat v {currency}",
+        "cashback": "Oznámený cashback",
+        "clients": "Kupujúci s bločkami",
+        "sellers": "Predávajúci s hodnotením",
+        "otherCurrency": "Bločky v iných menách",
+        "window": "Posledných {days} d"
+      },
+      "receipts": {
+        "heading": "Sieťové bločkové doklady",
+        "number": "Č.",
+        "date": "Dátum",
+        "seller": "Predávajúci",
+        "buyer": "Kupujúci",
+        "total": "Spolu",
+        "cashback": "Cashback",
+        "status": "Stav",
+        "notClaimed": "neuplatnený",
+        "empty": "Zatiaľ žiadne bločky.",
+        "cancelled": "zrušený",
+        "completed": "dokončený",
+        "more": "Zobrazených posledných {count} bločkov."
+      },
+      "clients": {
+        "heading": "Klienti",
+        "hint": "Kupujúci sa tu zobrazí, až keď si uplatní bloček: predávajúci nemôže nikoho pridať ručne.",
+        "client": "Kupujúci",
+        "level": "Úroveň",
+        "turnover": "Obrat",
+        "receipts": "Bločky",
+        "notMeasured": "nemerané",
+        "empty": "Zatiaľ si žiaden kupujúci neuplatnil bloček."
+      },
+      "error": {
+        "forbidden": "Táto sekcia je určená pre vlastníka platformy.",
+        "currency_invalid": "Vyberte menu zo zoznamu.",
+        "days_invalid": "Zadajte obdobie v celých dňoch, od 1 do 3650.",
+        "key_invalid": "Kľúč môže obsahovať latinské písmená, číslice a pomlčky, 2 až 24 znakov.",
+        "key_taken": "Úroveň s týmto kľúčom už existuje.",
+        "min_invalid": "Zadajte hranicu obratu ako číslo, 0 alebo viac.",
+        "bonus_invalid": "Zadajte bonus v percentuálnych bodoch, od 0 do 100.",
+        "min_taken": "Iná úroveň už začína na tomto obrate.",
+        "not_found": "Táto úroveň už neexistuje.",
+        "last_level": "Rebrík nemôže ostať prázdny: musí zostať aspoň jedna úroveň.",
+        "base_required": "Najnižšia úroveň musí začínať na nulovom obrate."
       }
     }
   },
@@ -8160,9 +8258,11 @@
       "yours": "Vaša úroveň: {level}",
       "notMeasured": "obrat siete sa zatiaľ nepočíta",
       "from": "od {amount}",
-      "bonus": "+{points} p. b. od platformy",
+      "bonus": "+{points} bb od platformy",
       "noBonus": "len sadzba predajcu",
-      "note": "Bonus platformy sa pripočíta nad sadzbu predajcu a platí ho platforma. Úrovne sa začnú počítať, keď zaplatíte cez peňaženku platformy."
+      "note": "Bonus platformy sa pripočítava k sadzbe predajcu a vypláca ho platforma. Zatiaľ sa nepripisuje nič: neexistuje peňaženka platformy",
+      "measured": "Vypočítané z vašich blokov: {amount} za {days} d · bločky: {receipts}",
+      "otherCurrency": "bločky v iných menách sa nepočítajú: {count}"
     }
   },
   "cabinetLoyalty": {

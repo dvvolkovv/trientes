@@ -349,7 +349,8 @@
       "queues": "队列",
       "staff": "员工",
       "rubrics": "分类",
-      "countryProfiles": "国家"
+      "countryProfiles": "国家",
+      "loyalty": "忠诚度"
     },
     "groups": {
       "inbox": "收件箱",
@@ -1635,6 +1636,103 @@
         "taxReviewedOn": "税务部分检查日期",
         "taxReviewedNote": "谁检查了税务部分",
         "reviewHint": "独立的日期：商品规则由律师审核，税务部分由该国的税务顾问审核"
+      }
+    },
+    "loyalty": {
+      "title": "忠诚度计划",
+      "subtitle": "等级、网络收据以及卖家承诺的返现。本处规则适用于整个网络。",
+      "notCredited": "没有任何入账：没有平台钱包，收单中也没有支付分账。该计划只管理公示内容，而非资金。",
+      "tabs": {
+        "overview": "概览",
+        "receipts": "收据",
+        "clients": "客户"
+      },
+      "program": {
+        "heading": "计划规则",
+        "currency": "计划币种",
+        "currencyHint": "只有以此币种计价的收据才计入成交额：不同币种的金额不会相加，也不会按我们的汇率进行兑换。",
+        "days": "成交额统计窗口（天）",
+        "daysHint": "滚动时间窗口。等级根据该窗口内的收据重新计算。",
+        "save": "保存规则",
+        "saved": "规则已保存"
+      },
+      "levels": {
+        "heading": "等级",
+        "fromCode": "尚未保存任何等级——下方四个等级来自代码。保存其中任意一个即可接管该等级阶梯。",
+        "key": "键",
+        "name": "名称",
+        "min": "起始成交额",
+        "bonus": "平台充值，百分点",
+        "clients": "客户",
+        "add": "新增等级",
+        "edit": "编辑等级",
+        "newKey": "键（拉丁字母、数字、短横线）",
+        "titleField": "展示给用户的名称",
+        "titleHint": "四个原生等级请留空：它们的名称来自翻译",
+        "save": "保存等级",
+        "remove": "删除等级",
+        "removeConfirm": "再次点击以删除",
+        "saved": "等级已保存",
+        "removed": "等级已删除",
+        "nativeTitleHint": "原生等级：名称来自翻译，除非你自行设置",
+        "close": "关闭"
+      },
+      "sellers": {
+        "heading": "卖家及其返现比例",
+        "hint": "返现比例由卖家在自己的个人中心设置；此处仅为只读",
+        "company": "卖家",
+        "base": "全部商品",
+        "categories": "按类别",
+        "best": "最高比例",
+        "none": "尚未设置比例",
+        "empty": "尚无卖家宣布返现"
+      },
+      "summary": {
+        "receipts": "网络中的小票",
+        "turnover": "{currency}的成交额",
+        "cashback": "已宣布的返现",
+        "clients": "有小票的买家数",
+        "sellers": "设置了返现比例的卖家数",
+        "otherCurrency": "其他货币的小票",
+        "window": "最近 {days} 天"
+      },
+      "receipts": {
+        "heading": "网络小票",
+        "number": "编号",
+        "date": "日期",
+        "seller": "卖家",
+        "buyer": "买家",
+        "total": "合计",
+        "cashback": "返现",
+        "status": "状态",
+        "notClaimed": "未领取",
+        "empty": "尚无小票",
+        "cancelled": "已取消",
+        "completed": "已完成",
+        "more": "正在显示最新的{count}张小票"
+      },
+      "clients": {
+        "heading": "客户",
+        "hint": "买家在认领小票后会出现在这里：卖家不能手动添加任何人",
+        "client": "买家",
+        "level": "等级",
+        "turnover": "成交额",
+        "receipts": "小票",
+        "notMeasured": "未统计",
+        "empty": "尚无买家认领小票"
+      },
+      "error": {
+        "forbidden": "此栏目仅供平台所有者使用",
+        "currency_invalid": "请从列表中选择一种货币",
+        "days_invalid": "请输入时间窗口的天数，必须为 1 到 3650 之间的整数",
+        "key_invalid": "键只能包含拉丁字母、数字和短横线，长度为 2 到 24 个字符",
+        "key_taken": "已存在使用此键的等级",
+        "min_invalid": "请输入成交额门槛，必须是不小于 0 的数字",
+        "bonus_invalid": "请输入奖励百分比，范围为 0 到 100",
+        "min_taken": "另一等级已从该成交额开始",
+        "not_found": "该等级已不存在",
+        "last_level": "等级阶梯不能为空：至少必须保留一个等级",
+        "base_required": "最低等级的起始成交额必须为零"
       }
     }
   },
@@ -8160,9 +8258,11 @@
       "yours": "你的等级：{level}",
       "notMeasured": "网络成交额暂未统计",
       "from": "从 {amount} 起",
-      "bonus": "+{points} 个百分点来自平台",
+      "bonus": "+{points} 平台积分",
       "noBonus": "仅卖家比例",
-      "note": "平台加成叠加在卖家比例之上，由平台支付。通过平台钱包支付后开始计算等级。"
+      "note": "平台奖励会叠加在卖家的奖励比例之上，由平台支付。目前尚未发放：平台钱包尚未开通",
+      "measured": "根据你的小票统计：{days} 天内 {amount} · 小票数量：{receipts}",
+      "otherCurrency": "其他货币的小票不计入：{count}"
     }
   },
   "cabinetLoyalty": {

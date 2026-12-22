@@ -349,7 +349,8 @@
       "queues": "Redovi",
       "staff": "Osoblje",
       "rubrics": "Rubrike",
-      "countryProfiles": "Profili država"
+      "countryProfiles": "Profili država",
+      "loyalty": "Vjernost"
     },
     "groups": {
       "inbox": "Sandučić",
@@ -1635,6 +1636,103 @@
         "taxReviewedOn": "Porezni dio provjeren dana",
         "taxReviewedNote": "Tko je provjerio porezni dio",
         "reviewHint": "Vlastiti datum: pravila proizvoda provjerava pravnik, a porezni dio porezni savjetnik dotične države"
+      }
+    },
+    "loyalty": {
+      "title": "Program vjernosti",
+      "subtitle": "Razine, mrežni računi i povrat novca koji trgovci obećavaju. Pravila ovdje vrijede za cijelu mrežu",
+      "notCredited": "Ništa se ne knjiži: nema novčanika platforme i nema podjele plaćanja u prihvatu kartica. Program upravlja onim što je najavljeno, ne novcem",
+      "tabs": {
+        "overview": "Pregled",
+        "receipts": "Računi",
+        "clients": "Klijenti"
+      },
+      "program": {
+        "heading": "Pravila programa",
+        "currency": "Valuta programa",
+        "currencyHint": "Samo se računi u ovoj valuti računaju u promet: iznosi u različitim valutama se ne zbrajaju i ništa se ne preračunava po našem tečaju",
+        "days": "Razdoblje prometa, dana",
+        "daysHint": "Pomično razdoblje. Razina se ponovno izračunava na temelju računa unutar tog razdoblja",
+        "save": "Spremiti pravila",
+        "saved": "Pravila su spremljena"
+      },
+      "levels": {
+        "heading": "Razine",
+        "fromCode": "Još nema spremljenih razina — četiri dolje dolaze iz koda. Spremiti bilo koju od njih kako biste preuzeli kontrolu nad ljestvicom",
+        "key": "Ključ",
+        "name": "Naziv",
+        "min": "Od prometa",
+        "bonus": "Dopuna na platformi, bb",
+        "clients": "Klijenti",
+        "add": "Dodati razinu",
+        "edit": "Urediti razinu",
+        "newKey": "Ključ (latinica, brojke, crtica)",
+        "titleField": "Naziv prikazan korisnicima",
+        "titleHint": "Ostaviti prazno za četiri izvorne razine: njihovi nazivi dolaze iz prijevoda",
+        "save": "Spremiti razinu",
+        "remove": "Ukloniti razinu",
+        "removeConfirm": "Pritisnuti ponovno za uklanjanje",
+        "saved": "Razina je spremljena",
+        "removed": "Razina je uklonjena",
+        "nativeTitleHint": "Izvorna razina: naziv dolazi iz prijevoda, osim ako ne postavite vlastiti",
+        "close": "Zatvoriti"
+      },
+      "sellers": {
+        "heading": "Prodavatelji i njihove stope",
+        "hint": "Stope postavlja prodavatelj u svom računu; ovdje su samo za čitanje",
+        "company": "Prodavatelj",
+        "base": "Na sve",
+        "categories": "Po kategoriji",
+        "best": "Najbolja stopa",
+        "none": "Nije postavljena stopa",
+        "empty": "Još nijedan prodavatelj nije najavio cashback"
+      },
+      "summary": {
+        "receipts": "Računi u mreži",
+        "turnover": "Promet u {currency}",
+        "cashback": "Najavljen cashback",
+        "clients": "Kupci s računima",
+        "sellers": "Prodavatelji sa stopom",
+        "otherCurrency": "Računi u drugim valutama",
+        "window": "Zadnjih {days} d"
+      },
+      "receipts": {
+        "heading": "Računi u mreži",
+        "number": "Br.",
+        "date": "Datum",
+        "seller": "Prodavatelj",
+        "buyer": "Kupac",
+        "total": "Ukupno",
+        "cashback": "Povrat novca",
+        "status": "Status",
+        "notClaimed": "nije preuzet",
+        "empty": "Još nema računa",
+        "cancelled": "otkazan",
+        "completed": "dovršen",
+        "more": "Prikazuju se zadnjih {count} računa"
+      },
+      "clients": {
+        "heading": "Klijenti",
+        "hint": "Kupac se ovdje pojavljuje tek kada preuzme račun: prodavatelj ga ne može dodati ručno",
+        "client": "Kupac",
+        "level": "Razina",
+        "turnover": "Promet",
+        "receipts": "Računi",
+        "notMeasured": "nije izmjereno",
+        "empty": "Još nijedan kupac nije preuzeo račun"
+      },
+      "error": {
+        "forbidden": "Ovaj je odjeljak namijenjen vlasniku platforme",
+        "currency_invalid": "Odabrati valutu s popisa",
+        "days_invalid": "Unijeti razdoblje u cijelim danima, od 1 do 3650",
+        "key_invalid": "Ključ može sadržavati latinična slova, znamenke i crtice, 2 do 24 znaka",
+        "key_taken": "Razina s tim ključem već postoji",
+        "min_invalid": "Unijeti prag prometa kao broj, 0 ili više",
+        "bonus_invalid": "Unijeti bonus u postotnim bodovima, od 0 do 100",
+        "min_taken": "Druga razina već počinje s tim prometom",
+        "not_found": "Ta razina više ne postoji",
+        "last_level": "Ljestvica ne može ostati prazna: mora ostati barem jedna razina",
+        "base_required": "Najniža razina mora početi od nultog prometa"
       }
     }
   },
@@ -8160,9 +8258,11 @@
       "yours": "Vaša razina: {level}",
       "notMeasured": "promet mreže još nije uračunat",
       "from": "od {amount}",
-      "bonus": "+{points} pp od platforme",
+      "bonus": "+{points} pp s platforme",
       "noBonus": "samo stopa prodavatelja",
-      "note": "Bonus platforme dodaje se povrh stope prodavatelja i isplaćuje ga platforma. Razine se počinju računati kada platite preko novčanika platforme."
+      "note": "Platformin bonus dodaje se povrh stope prodavatelja i plaća ga platforma. Još se ništa ne pripisuje: ne postoji novčanik platforme",
+      "measured": "Broji se iz vaših računa: {amount} tijekom {days} d · računi: {receipts}",
+      "otherCurrency": "računi u drugim valutama se ne broje: {count}"
     }
   },
   "cabinetLoyalty": {

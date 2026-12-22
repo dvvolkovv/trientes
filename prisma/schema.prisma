@@ -302,6 +302,7 @@ model User {
   selfEmployed             SelfEmployedAccount?
   accountingCloses         AccountingPeriodClose[]  @relation("AccountingPeriodCloser")
   accountingReopens        AccountingPeriodClose[]  @relation("AccountingPeriodReopener")
+  loyaltyProgramEdits LoyaltyProgram[] @relation("LoyaltyProgramEditor")
 }
 
 model PushSubscription {
@@ -1057,6 +1058,8 @@ enum AdminAction {
   // каждому покупателю, то есть то же, что выдача прав сотруднику (AS).
   GRANT_COMPANY_EXPERT
   REVOKE_COMPANY_EXPERT
+  SET_LOYALTY_LEVEL
+  SET_LOYALTY_PROGRAM
 }
 
 model AdminAuditLog {
@@ -8921,4 +8924,42 @@ model ClassHomeworkTask {
 
   @@unique([homeworkId, studentUserId])
   @@index([studentUserId, doneAt])
+}
+
+/// Настройка программы лояльности — одна строка на платформу (слайс IE).
+///
+/// Валюта программы нужна затем, что суммы разных валют не складываются (CK, CL, EI), а
+/// уровень требует одного числа: в оборот идут только чеки в ней, остальные названы
+/// числом на экране. Пересчёта по нашему курсу нет (запрет BC, AV).
+model LoyaltyProgram {
+  id           String   @id @default("program")
+  currency     String   @default("EUR")
+  /// Скользящее окно оборота в сутках (ТЗ: «объём покупок за период»).
+  turnoverDays Int      @default(365)
+  updatedAt    DateTime @updatedAt
+  updatedById  String?
+  updatedBy    User?    @relation("LoyaltyProgramEditor", fields: [updatedById], references: [id], onDelete: SetNull)
+}
+
+/// Ступень лестницы уровней. До слайса IE жила в коде; код остался запасом на случай
+/// пустой таблицы (fail-open, приём GS).
+model LoyaltyLevel {
+  id String @id @default(cuid())
+
+  /// Ключ ступени: по нему берутся слова интерфейса у четырёх родных уровней
+  /// (`base`/`silver`/`gold`/`platinum`); у заведённой владельцем ступени слов нет, и
+  /// на экран идёт её собственное название.
+  key   String  @unique
+  /// Название от владельца. Пусто у родных ступеней — там слова из переводов.
+  title String?
+
+  /// Порог оборота в валюте программы.
+  minTurnover Decimal @db.Decimal(18, 2)
+  /// Надбавка платформы к ставке продавца, в процентных пунктах.
+  bonusPercent Decimal @db.Decimal(5, 2)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([minTurnover])
 }

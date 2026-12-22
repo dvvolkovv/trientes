@@ -264,6 +264,8 @@ export const PERSONAL_SURFACE: Record<string, SurfaceEntry> = {
   CoinCard: { included: false, why: "journal" },
   CoinCardRevision: { included: false, why: "journal" },
   CountryProfile: { included: false, why: "journal" },
+  // Кто правил правила программы — журнал решений платформы, а не сведения о человеке.
+  LoyaltyProgram: { included: false, why: "journal" },
   DomainClaim: { included: false, why: "journal" },
   DomainClaimEmail: { included: false, why: "journal" },
   MediaAsset: { included: false, why: "journal" },

@@ -33,6 +33,8 @@ export const ADMIN_SECTIONS = [
   { key: "audit", labelKey: "tabs.audit" },
   { key: "analytics", labelKey: "tabs.analytics" },
   { key: "appearance", labelKey: "appearance.title" },
+  // Программа лояльности (слайс IE): раздел владельца в группе «Деньги».
+  { key: "loyalty", labelKey: "tabs.loyalty" },
   { key: "companies", labelKey: "queues.names.companies" },
   { key: "points", labelKey: "queues.names.points" },
   { key: "kyb", labelKey: "queues.names.kyb" },

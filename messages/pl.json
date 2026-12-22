@@ -349,7 +349,8 @@
       "queues": "Kolejki",
       "staff": "Zespół",
       "rubrics": "Rubryki",
-      "countryProfiles": "Kraje"
+      "countryProfiles": "Kraje",
+      "loyalty": "Lojalność"
     },
     "groups": {
       "inbox": "Skrzynka",
@@ -1635,6 +1636,103 @@
         "taxReviewedOn": "Część podatkowa sprawdzona dnia",
         "taxReviewedNote": "Kto sprawdził część podatkową",
         "reviewHint": "Własna data: zasady produktu sprawdza prawnik, część podatkową doradca podatkowy danego kraju"
+      }
+    },
+    "loyalty": {
+      "title": "Program lojalnościowy",
+      "subtitle": "Poziomy, sieciowe paragony i cashback obiecany przez sprzedawców. Zasady tutaj obowiązują w całej sieci.",
+      "notCredited": "Nic nie jest księgowane: nie ma portfela platformy ani podziału płatności w acquireingu. Program zarządza tym, co jest ogłaszane, a nie pieniędzmi.",
+      "tabs": {
+        "overview": "Przegląd",
+        "receipts": "Paragony",
+        "clients": "Klienci"
+      },
+      "program": {
+        "heading": "Zasady programu",
+        "currency": "Waluta programu",
+        "currencyHint": "Tylko paragony w tej walucie liczą się do obrotu: kwoty w różnych walutach nie są sumowane i nic nie jest przeliczane po naszym kursie.",
+        "days": "Okno obrotu, dni",
+        "daysHint": "Ruchome okno. Poziom jest przeliczany z paragonów w jego obrębie.",
+        "save": "Zapisz zasady",
+        "saved": "Zasady zapisane"
+      },
+      "levels": {
+        "heading": "Poziomy",
+        "fromCode": "Żadne poziomy nie są jeszcze zapisane — poniższe cztery pochodzą z kodu. Zapisz którykolwiek z nich, żeby przejąć drabinkę.",
+        "key": "Klucz",
+        "name": "Nazwa",
+        "min": "Od obrotu",
+        "bonus": "Doładowanie na platformie, pp",
+        "clients": "Klienci",
+        "add": "Dodaj poziom",
+        "edit": "Edytuj poziom",
+        "newKey": "Klucz (litery łacińskie, cyfry, myślnik)",
+        "titleField": "Nazwa pokazywana ludziom",
+        "titleHint": "Zostaw puste dla czterech natywnych poziomów: ich nazwy pochodzą z tłumaczeń.",
+        "save": "Zapisz poziom",
+        "remove": "Usuń poziom",
+        "removeConfirm": "Naciśnij ponownie, aby usunąć",
+        "saved": "Poziom zapisany",
+        "removed": "Poziom usunięty",
+        "nativeTitleHint": "Natywny poziom: nazwa pochodzi z tłumaczeń, chyba że ustawisz własną.",
+        "close": "Zamknij"
+      },
+      "sellers": {
+        "heading": "Sprzedawcy i ich stawki",
+        "hint": "Stawki ustala sprzedawca we własnym panelu; tutaj są tylko do odczytu.",
+        "company": "Sprzedawca",
+        "base": "Na wszystko",
+        "categories": "Według kategorii",
+        "best": "Najlepsza stawka",
+        "none": "Brak ustawionej stawki",
+        "empty": "Żaden sprzedawca nie ogłosił jeszcze cashbacku"
+      },
+      "summary": {
+        "receipts": "Paragony w sieci",
+        "turnover": "Obrót w {currency}",
+        "cashback": "Zapowiedziany cashback",
+        "clients": "Kupujący z paragonami",
+        "sellers": "Sprzedawcy ze stawką",
+        "otherCurrency": "Paragony w innych walutach",
+        "window": "Ostatnie {days} d"
+      },
+      "receipts": {
+        "heading": "Paragony w sieci",
+        "number": "Lp.",
+        "date": "Data",
+        "seller": "Sprzedawca",
+        "buyer": "Kupujący",
+        "total": "Suma",
+        "cashback": "Cashback",
+        "status": "Status",
+        "notClaimed": "nie odebrano",
+        "empty": "Nie ma jeszcze paragonów",
+        "cancelled": "anulowano",
+        "completed": "zakończono",
+        "more": "Pokazano ostatnie {count} paragonów"
+      },
+      "clients": {
+        "heading": "Kupujący",
+        "hint": "Kupujący pojawia się tutaj, gdy odbierze paragon: sprzedawca nie może nikogo dodać ręcznie.",
+        "client": "Kupujący",
+        "level": "Poziom",
+        "turnover": "Obrót",
+        "receipts": "Paragony",
+        "notMeasured": "niemierzony",
+        "empty": "Żaden kupujący nie odebrał jeszcze paragonu"
+      },
+      "error": {
+        "forbidden": "Ta sekcja jest dla właściciela platformy",
+        "currency_invalid": "Wybierz walutę z listy",
+        "days_invalid": "Podaj okno w pełnych dniach, od 1 do 3650",
+        "key_invalid": "Klucz może zawierać łacińskie litery, cyfry i myślniki, od 2 do 24 znaków",
+        "key_taken": "Poziom o tym kluczu już istnieje",
+        "min_invalid": "Podaj próg obrotu jako liczbę, 0 lub więcej",
+        "bonus_invalid": "Podaj bonus w punktach procentowych, od 0 do 100",
+        "min_taken": "Inny poziom już zaczyna się od tego obrotu",
+        "not_found": "Ten poziom już nie istnieje",
+        "last_level": "Drabinka nie może być pusta: co najmniej jeden poziom musi pozostać",
+        "base_required": "Najniższy poziom musi zaczynać się od zera obrotu"
       }
     }
   },
@@ -7207,7 +7305,7 @@
         "country_invalid": "Nieznany kod kraju."
       },
       "channel": {
-        "ONLINE": "Online",
+        "ONLINE": "online",
         "OFFLINE": "Miejsca stacjonarne",
         "EXPORT": "Eksport"
       },
@@ -8162,7 +8260,9 @@
       "from": "od {amount}",
       "bonus": "+{points} pp od platformy",
       "noBonus": "tylko stawka sprzedawcy",
-      "note": "Bonus platformy jest dodawany do stawki sprzedawcy i płacony przez platformę. Poziomy zaczynają się liczyć, gdy zapłacisz przez portfel platformy."
+      "note": "Bonus platformy jest dodawany do stawki sprzedawcy i jest wypłacany przez platformę. Na razie nic nie jest naliczane: nie ma portfela platformy",
+      "measured": "Liczone z Twoich paragonów: {amount} w {days} d · paragony: {receipts}",
+      "otherCurrency": "paragony w innych walutach nie są liczone: {count}"
     }
   },
   "cabinetLoyalty": {
@@ -14163,7 +14263,7 @@
     "why": "Co Ci to daje",
     "how": "Jak tego używać",
     "listen": "Słuchaj",
-    "stop": "Stop",
+    "stop": "Zatrzymaj",
     "try": "Wypróbuj",
     "support": "Napisz do wsparcia",
     "back": "Wstecz",

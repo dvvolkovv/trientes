@@ -349,7 +349,8 @@
       "queues": "Files d'attente",
       "staff": "Équipe",
       "rubrics": "Rubriques",
-      "countryProfiles": "Pays"
+      "countryProfiles": "Pays",
+      "loyalty": "Fidélité"
     },
     "groups": {
       "inbox": "Boîte de réception",
@@ -1635,6 +1636,103 @@
         "taxReviewedOn": "Partie fiscale vérifiée le",
         "taxReviewedNote": "Qui a vérifié la partie fiscale",
         "reviewHint": "Sa propre date : les règles produit sont vérifiées par un juriste, la partie fiscale par un conseiller fiscal du pays"
+      }
+    },
+    "loyalty": {
+      "title": "Programme de fidélité",
+      "subtitle": "Niveaux, tickets du réseau et cashback promis par les vendeurs. Les règles ici s’appliquent à tout le réseau.",
+      "notCredited": "Rien n’est crédité : il n’y a pas de portefeuille sur la plateforme et pas de partage de paiement dans l’acquisition. Le programme gère ce qui est annoncé, pas l’argent.",
+      "tabs": {
+        "overview": "Vue d’ensemble",
+        "receipts": "Tickets",
+        "clients": "Clients"
+      },
+      "program": {
+        "heading": "Règles du programme",
+        "currency": "Devise du programme",
+        "currencyHint": "Seuls les tickets dans cette devise comptent pour le chiffre d’affaires : les montants dans différentes devises ne sont pas additionnés et rien n’est converti à notre taux.",
+        "days": "Fenêtre de chiffre d’affaires, jours",
+        "daysHint": "Fenêtre glissante. Le niveau est recalculé à partir des tickets qu’elle contient.",
+        "save": "Enregistrer les règles",
+        "saved": "Règles enregistrées"
+      },
+      "levels": {
+        "heading": "Niveaux",
+        "fromCode": "Aucun niveau n’est encore stocké — les quatre ci-dessous viennent du code. Enregistrez-en un pour prendre la main sur l’échelle.",
+        "key": "Clé",
+        "name": "Nom",
+        "min": "À partir du chiffre d’affaires",
+        "bonus": "Recharge de la plateforme, pp",
+        "clients": "Clients",
+        "add": "Ajouter un niveau",
+        "edit": "Modifier le niveau",
+        "newKey": "Clé (lettres latines, chiffres, tiret)",
+        "titleField": "Nom affiché aux utilisateurs",
+        "titleHint": "Laissez vide pour les quatre niveaux natifs : leurs noms viennent des traductions.",
+        "save": "Enregistrer le niveau",
+        "remove": "Supprimer le niveau",
+        "removeConfirm": "Appuyez de nouveau pour supprimer",
+        "saved": "Niveau enregistré",
+        "removed": "Niveau supprimé",
+        "nativeTitleHint": "Niveau natif : le nom vient des traductions, sauf si vous définissez le vôtre.",
+        "close": "Fermer"
+      },
+      "sellers": {
+        "heading": "Vendeurs et leurs taux",
+        "hint": "Les taux sont définis par le vendeur dans son propre espace ; ici ils sont en lecture seule.",
+        "company": "Vendeur",
+        "base": "Sur tout",
+        "categories": "Par catégorie",
+        "best": "Meilleur taux",
+        "none": "Aucun taux défini",
+        "empty": "Aucun vendeur n’a encore annoncé de cashback."
+      },
+      "summary": {
+        "receipts": "Tickets dans le réseau",
+        "turnover": "Chiffre d’affaires en {currency}",
+        "cashback": "Cashback annoncé",
+        "clients": "Acheteurs avec tickets",
+        "sellers": "Vendeurs avec un taux",
+        "otherCurrency": "Tickets dans d’autres devises",
+        "window": "{days} derniers j"
+      },
+      "receipts": {
+        "heading": "Tickets réseau",
+        "number": "N°",
+        "date": "Date",
+        "seller": "Vendeur",
+        "buyer": "Acheteur",
+        "total": "Total",
+        "cashback": "Cashback",
+        "status": "Statut",
+        "notClaimed": "non réclamé",
+        "empty": "Aucun ticket pour l’instant.",
+        "cancelled": "annulé",
+        "completed": "terminé",
+        "more": "Affichage des {count} derniers tickets."
+      },
+      "clients": {
+        "heading": "Clients",
+        "hint": "Un acheteur apparaît ici une fois qu’il a réclamé un ticket : le vendeur ne peut pas ajouter quelqu’un à la main.",
+        "client": "Acheteur",
+        "level": "Niveau",
+        "turnover": "Chiffre d’affaires",
+        "receipts": "Reçus",
+        "notMeasured": "non mesuré",
+        "empty": "Aucun acheteur n’a encore revendiqué de reçu"
+      },
+      "error": {
+        "forbidden": "Cette section est réservée au propriétaire de la plateforme",
+        "currency_invalid": "Choisissez une devise dans la liste",
+        "days_invalid": "Saisissez la fenêtre en jours entiers, de 1 à 3650",
+        "key_invalid": "La clé peut contenir des lettres latines, des chiffres et des tirets, de 2 à 24 caractères",
+        "key_taken": "Un niveau avec cette clé existe déjà",
+        "min_invalid": "Saisissez le seuil de chiffre d’affaires comme un nombre, supérieur ou égal à 0",
+        "bonus_invalid": "Saisissez le bonus en points de pourcentage, de 0 à 100",
+        "min_taken": "Un autre niveau commence déjà à ce chiffre d’affaires",
+        "not_found": "Ce niveau n’existe plus",
+        "last_level": "L’échelle ne peut pas être vide : au moins un niveau doit rester",
+        "base_required": "Le niveau le plus bas doit commencer à un chiffre d’affaires nul"
       }
     }
   },
@@ -8162,7 +8260,9 @@
       "from": "à partir de {amount}",
       "bonus": "+{points} pp de la plateforme",
       "noBonus": "taux du vendeur uniquement",
-      "note": "Le bonus de la plateforme s'ajoute au taux du vendeur et est payé par la plateforme. Les niveaux commencent à être pris en compte une fois que vous payez via le portefeuille de la plateforme."
+      "note": "Le bonus de la plateforme s'ajoute au taux du vendeur et est payé par la plateforme. Rien n'est encore versé : il n'y a pas de portefeuille de la plateforme",
+      "measured": "Calculé à partir de vos tickets de caisse : {amount} sur {days} j · reçus : {receipts}",
+      "otherCurrency": "les reçus dans d’autres devises ne sont pas comptés : {count}"
     }
   },
   "cabinetLoyalty": {

@@ -4,7 +4,7 @@ import {
   effectiveCashback,
   parseRate,
 } from "@/lib/loyalty/rates";
-import { LOYALTY_LEVELS, levelFor } from "@/lib/loyalty/levels";
+import { DEFAULT_LEVELS, levelFor } from "@/lib/loyalty/levels";
 
 describe("parseRate", () => {
   it("takes a rate the way the offer form takes one — dot or comma", () => {
@@ -82,37 +82,37 @@ describe("cashbackSummary", () => {
 
 describe("loyalty levels", () => {
   it("is a ladder: thresholds and platform bonuses only grow", () => {
-    for (let i = 1; i < LOYALTY_LEVELS.length; i += 1) {
-      expect(LOYALTY_LEVELS[i].minTurnoverUsd).toBeGreaterThan(LOYALTY_LEVELS[i - 1].minTurnoverUsd);
-      expect(LOYALTY_LEVELS[i].platformBonusPercent).toBeGreaterThan(
-        LOYALTY_LEVELS[i - 1].platformBonusPercent,
+    for (let i = 1; i < DEFAULT_LEVELS.length; i += 1) {
+      expect(DEFAULT_LEVELS[i].minTurnover).toBeGreaterThan(DEFAULT_LEVELS[i - 1].minTurnover);
+      expect(DEFAULT_LEVELS[i].bonusPercent).toBeGreaterThan(
+        DEFAULT_LEVELS[i - 1].bonusPercent,
       );
     }
-    expect(LOYALTY_LEVELS[0].minTurnoverUsd).toBe(0);
-    expect(LOYALTY_LEVELS[0].platformBonusPercent).toBe(0);
+    expect(DEFAULT_LEVELS[0].minTurnover).toBe(0);
+    expect(DEFAULT_LEVELS[0].bonusPercent).toBe(0);
   });
 
   it("tells «not measured» apart from «zero»", () => {
     const unknown = levelFor(null);
     expect(unknown.measured).toBe(false);
-    expect(unknown.level.key).toBe(LOYALTY_LEVELS[0].key);
+    expect(unknown.level.key).toBe(DEFAULT_LEVELS[0].key);
 
     const zero = levelFor(0);
     expect(zero.measured).toBe(true);
-    expect(zero.level.key).toBe(LOYALTY_LEVELS[0].key);
+    expect(zero.level.key).toBe(DEFAULT_LEVELS[0].key);
   });
 
   it("picks the highest reached step and names the next one", () => {
-    const gold = LOYALTY_LEVELS[2];
-    const onTheDot = levelFor(gold.minTurnoverUsd);
+    const gold = DEFAULT_LEVELS[2];
+    const onTheDot = levelFor(gold.minTurnover);
     expect(onTheDot.level.key).toBe(gold.key);
-    expect(onTheDot.next?.key).toBe(LOYALTY_LEVELS[3].key);
+    expect(onTheDot.next?.key).toBe(DEFAULT_LEVELS[3].key);
 
-    const justBelow = levelFor(gold.minTurnoverUsd - 0.01);
-    expect(justBelow.level.key).toBe(LOYALTY_LEVELS[1].key);
+    const justBelow = levelFor(gold.minTurnover - 0.01);
+    expect(justBelow.level.key).toBe(DEFAULT_LEVELS[1].key);
 
-    const top = levelFor(LOYALTY_LEVELS[LOYALTY_LEVELS.length - 1].minTurnoverUsd * 10);
-    expect(top.level.key).toBe(LOYALTY_LEVELS[LOYALTY_LEVELS.length - 1].key);
+    const top = levelFor(DEFAULT_LEVELS[DEFAULT_LEVELS.length - 1].minTurnover * 10);
+    expect(top.level.key).toBe(DEFAULT_LEVELS[DEFAULT_LEVELS.length - 1].key);
     expect(top.next).toBeNull();
   });
 

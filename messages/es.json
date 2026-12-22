@@ -349,7 +349,8 @@
       "queues": "Colas",
       "staff": "Equipo",
       "rubrics": "Rúbricas",
-      "countryProfiles": "Países"
+      "countryProfiles": "Países",
+      "loyalty": "Fidelidad"
     },
     "groups": {
       "inbox": "Bandeja de entrada",
@@ -1635,6 +1636,103 @@
         "taxReviewedOn": "Parte fiscal comprobada el",
         "taxReviewedNote": "Quién comprobó la parte fiscal",
         "reviewHint": "Su propia fecha: las normas del producto las revisa un abogado, la parte fiscal un asesor fiscal del país"
+      }
+    },
+    "loyalty": {
+      "title": "Programa de fidelidad",
+      "subtitle": "Niveles, recibos de la red y el cashback que prometen los vendedores. Las reglas aquí se aplican a toda la red.",
+      "notCredited": "No se abona nada: no hay monedero de plataforma ni reparto de pagos en la adquisición. El programa gestiona lo que se anuncia, no el dinero.",
+      "tabs": {
+        "overview": "Resumen",
+        "receipts": "Recibos",
+        "clients": "Clientes"
+      },
+      "program": {
+        "heading": "Reglas del programa",
+        "currency": "Moneda del programa",
+        "currencyHint": "Solo los recibos en esta moneda cuentan para el volumen de negocio: las sumas en distintas monedas no se acumulan y no se convierte nada a nuestro tipo de cambio.",
+        "days": "Ventana de volumen, días",
+        "daysHint": "Una ventana móvil. El nivel se recalcula a partir de los recibos dentro de ella.",
+        "save": "Guardar reglas",
+        "saved": "Reglas guardadas"
+      },
+      "levels": {
+        "heading": "Niveles",
+        "fromCode": "Aún no se han guardado niveles — los cuatro siguientes vienen del código. Guarda cualquiera de ellos para tomar el control de la escala.",
+        "key": "Clave",
+        "name": "Nombre",
+        "min": "Desde el volumen de negocio",
+        "bonus": "Recarga de la plataforma, pp",
+        "clients": "Clientes",
+        "add": "Añadir nivel",
+        "edit": "Editar nivel",
+        "newKey": "Clave (letras latinas, dígitos, guion)",
+        "titleField": "Nombre mostrado a las personas",
+        "titleHint": "Déjalo vacío para los cuatro niveles nativos: sus nombres vienen de las traducciones.",
+        "save": "Guardar nivel",
+        "remove": "Eliminar nivel",
+        "removeConfirm": "Pulsa de nuevo para eliminar",
+        "saved": "Nivel guardado",
+        "removed": "Nivel eliminado",
+        "nativeTitleHint": "Nivel nativo: el nombre viene de las traducciones a menos que establezcas uno propio.",
+        "close": "Cerrar"
+      },
+      "sellers": {
+        "heading": "Vendedores y sus tasas",
+        "hint": "Las tasas las establece el vendedor en su propio panel; aquí solo son de lectura.",
+        "company": "Vendedor",
+        "base": "En todo",
+        "categories": "Por categoría",
+        "best": "Mejor tasa",
+        "none": "Sin tasa establecida",
+        "empty": "Ningún vendedor ha anunciado cashback aún."
+      },
+      "summary": {
+        "receipts": "Recibos en la red",
+        "turnover": "Volumen de negocio en {currency}",
+        "cashback": "Cashback anunciado",
+        "clients": "Compradores con recibos",
+        "sellers": "Vendedores con una tasa",
+        "otherCurrency": "Recibos en otras monedas",
+        "window": "Últimos {days} d"
+      },
+      "receipts": {
+        "heading": "Recibos de la red",
+        "number": "N.º",
+        "date": "Fecha",
+        "seller": "Vendedor",
+        "buyer": "Comprador",
+        "total": "Total",
+        "cashback": "Reembolso",
+        "status": "Estado",
+        "notClaimed": "no reclamado",
+        "empty": "Aún no hay recibos",
+        "cancelled": "cancelado",
+        "completed": "completado",
+        "more": "Mostrando los últimos {count} recibos"
+      },
+      "clients": {
+        "heading": "Clientes",
+        "hint": "Un comprador aparece aquí una vez que reclama un recibo: el vendedor no puede añadir a alguien a mano",
+        "client": "Comprador",
+        "level": "Nivel",
+        "turnover": "Volumen de negocio",
+        "receipts": "Recibos",
+        "notMeasured": "no medido",
+        "empty": "Ningún comprador ha reclamado un recibo aún"
+      },
+      "error": {
+        "forbidden": "Esta sección es para el propietario de la plataforma",
+        "currency_invalid": "Elige una divisa de la lista",
+        "days_invalid": "Introduce la ventana en días completos, de 1 a 3650",
+        "key_invalid": "La clave puede contener letras latinas, dígitos y guiones, de 2 a 24 caracteres",
+        "key_taken": "Ya existe un nivel con esta clave",
+        "min_invalid": "Introduce el umbral de volumen de negocio como un número, 0 o más",
+        "bonus_invalid": "Introduce la bonificación en puntos porcentuales, de 0 a 100",
+        "min_taken": "Otro nivel ya comienza en este volumen de negocio",
+        "not_found": "Este nivel ya no existe",
+        "last_level": "La escalera no puede quedarse vacía: debe permanecer al menos un nivel",
+        "base_required": "El nivel más bajo debe comenzar en volumen de negocio cero"
       }
     }
   },
@@ -8160,9 +8258,11 @@
       "yours": "Tu nivel: {level}",
       "notMeasured": "el volumen de la red aún no se ha contabilizado",
       "from": "desde {amount}",
-      "bonus": "+{points} pp de la plataforma",
+      "bonus": "+{points} pp desde la plataforma",
       "noBonus": "solo la tarifa del vendedor",
-      "note": "El bono de la plataforma se suma a la tarifa del vendedor y lo paga la plataforma. Los niveles comienzan a contarse una vez que pagues a través del monedero de la plataforma."
+      "note": "La bonificación de la plataforma se añade encima de la tarifa del vendedor y la paga la plataforma. Aún no se acredita nada: no hay monedero de la plataforma",
+      "measured": "Contado desde tus recibos: {amount} en {days} d · recibos: {receipts}",
+      "otherCurrency": "los recibos en otras divisas no se cuentan: {count}"
     }
   },
   "cabinetLoyalty": {

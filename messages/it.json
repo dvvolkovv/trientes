@@ -349,7 +349,8 @@
       "queues": "Code",
       "staff": "Staff",
       "rubrics": "Rubriche",
-      "countryProfiles": "Paesi"
+      "countryProfiles": "Paesi",
+      "loyalty": "Fedeltà"
     },
     "groups": {
       "inbox": "Posta in arrivo",
@@ -1635,6 +1636,103 @@
         "taxReviewedOn": "Parte fiscale verificata il",
         "taxReviewedNote": "Chi ha verificato la parte fiscale",
         "reviewHint": "Una data propria: le regole di prodotto sono verificate da un avvocato, la parte fiscale da un consulente fiscale del paese"
+      }
+    },
+    "loyalty": {
+      "title": "Programma di fedeltà",
+      "subtitle": "Livelli, scontrini di rete e il cashback promesso dai venditori. Le regole qui valgono per l’intera rete.",
+      "notCredited": "Non viene accreditato nulla: non c’è un portafoglio della piattaforma e non c’è ripartizione del pagamento nell’acquiring. Il programma gestisce ciò che viene annunciato, non il denaro.",
+      "tabs": {
+        "overview": "Panoramica",
+        "receipts": "Scontrini",
+        "clients": "Clienti"
+      },
+      "program": {
+        "heading": "Regole del programma",
+        "currency": "Valuta del programma",
+        "currencyHint": "Solo gli scontrini in questa valuta contano per il fatturato: gli importi in valute diverse non vengono sommati e nulla viene convertito al nostro tasso.",
+        "days": "Finestra del fatturato, giorni",
+        "daysHint": "Una finestra mobile. Il livello viene ricalcolato a partire dagli scontrini al suo interno.",
+        "save": "Salva regole",
+        "saved": "Regole salvate"
+      },
+      "levels": {
+        "heading": "Livelli",
+        "fromCode": "Nessun livello è ancora memorizzato — i quattro qui sotto provengono dal codice. Salva uno qualsiasi di essi per prendere il controllo della scala.",
+        "key": "Chiave",
+        "name": "Nome",
+        "min": "Da fatturato",
+        "bonus": "Ricarica sulla piattaforma, pp",
+        "clients": "Clienti",
+        "add": "Aggiungi livello",
+        "edit": "Modifica livello",
+        "newKey": "Chiave (lettere latine, cifre, trattino)",
+        "titleField": "Nome mostrato alle persone",
+        "titleHint": "Lascia vuoto per i quattro livelli nativi: i loro nomi provengono dalle traduzioni.",
+        "save": "Salva livello",
+        "remove": "Rimuovi livello",
+        "removeConfirm": "Premi di nuovo per rimuovere",
+        "saved": "Livello salvato",
+        "removed": "Livello rimosso",
+        "nativeTitleHint": "Livello nativo: il nome proviene dalle traduzioni a meno che tu non ne imposti uno tuo.",
+        "close": "Chiudi"
+      },
+      "sellers": {
+        "heading": "Venditori e loro aliquote",
+        "hint": "Le aliquote sono impostate dal venditore nella propria area personale; qui sono di sola lettura.",
+        "company": "Venditore",
+        "base": "Su tutto",
+        "categories": "Per categoria",
+        "best": "Aliquota migliore",
+        "none": "Nessuna aliquota impostata",
+        "empty": "Nessun venditore ha ancora annunciato cashback."
+      },
+      "summary": {
+        "receipts": "Scontrini nella rete",
+        "turnover": "Volume in {currency}",
+        "cashback": "Cashback annunciato",
+        "clients": "Acquirenti con scontrini",
+        "sellers": "Venditori con una valutazione",
+        "otherCurrency": "Scontrini in altre valute",
+        "window": "Ultimi {days} g"
+      },
+      "receipts": {
+        "heading": "Scontrini della rete",
+        "number": "N.",
+        "date": "Data",
+        "seller": "Venditore",
+        "buyer": "Acquirente",
+        "total": "Totale",
+        "cashback": "Cashback",
+        "status": "Stato",
+        "notClaimed": "non richiesto",
+        "empty": "Ancora nessuno scontrino",
+        "cancelled": "annullato",
+        "completed": "completato",
+        "more": "Mostrati gli ultimi {count} scontrini"
+      },
+      "clients": {
+        "heading": "Clienti",
+        "hint": "Un acquirente appare qui solo dopo aver richiesto uno scontrino: il venditore non può aggiungerlo a mano",
+        "client": "Acquirente",
+        "level": "Livello",
+        "turnover": "Volume",
+        "receipts": "Scontrini",
+        "notMeasured": "non misurato",
+        "empty": "Nessun acquirente ha ancora richiesto uno scontrino"
+      },
+      "error": {
+        "forbidden": "Questa sezione è per il proprietario della piattaforma",
+        "currency_invalid": "Scegli una valuta dall'elenco",
+        "days_invalid": "Inserisci la finestra in giorni interi, da 1 a 3650",
+        "key_invalid": "La chiave può contenere lettere latine, numeri e trattini, da 2 a 24 caratteri",
+        "key_taken": "Esiste già un livello con questa chiave",
+        "min_invalid": "Inserisci la soglia di volume come numero, 0 o superiore",
+        "bonus_invalid": "Inserisci il bonus in punti percentuali, da 0 a 100",
+        "min_taken": "Un altro livello inizia già da questo volume",
+        "not_found": "Questo livello non esiste più",
+        "last_level": "La scala non può essere vuota: deve restare almeno un livello",
+        "base_required": "Il livello più basso deve iniziare da volume zero"
       }
     }
   },
@@ -8162,7 +8260,9 @@
       "from": "da {amount}",
       "bonus": "+{points} pp dalla piattaforma",
       "noBonus": "solo tariffa del venditore",
-      "note": "Il bonus della piattaforma si aggiunge alla tariffa del venditore ed è pagato dalla piattaforma. I livelli iniziano a essere conteggiati quando paghi tramite il portafoglio della piattaforma."
+      "note": "Il bonus della piattaforma si aggiunge alla percentuale del venditore ed è pagato dalla piattaforma. Non viene ancora accreditato nulla: non esiste un portafoglio della piattaforma",
+      "measured": "Calcolato dai tuoi scontrini: {amount} in {days} g · scontrini: {receipts}",
+      "otherCurrency": "gli scontrini in altre valute non sono conteggiati: {count}"
     }
   },
   "cabinetLoyalty": {

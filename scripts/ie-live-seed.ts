@@ -1,50 +1,88 @@
-/** Посев живого прогона слайса IE (справка «ℹ Что это?»). Убирает scripts/ie-live-clean.ts. */
-import { prisma } from "../src/lib/prisma";
-import { randomBytes } from "node:crypto";
+/**
+ * Посев живого прогона слайса IE (админка лояльности).
+ *
+ * Заводит временного владельца платформы со свежим сеансом и вторым фактором, двух
+ * продавцов со ставками кэшбэка, двух покупателей и четыре чека — в валюте программы и
+ * в чужой, живой и отменённый. Уборка — `scripts/ie-live-clean.ts`.
+ */
+import { prisma } from "@/lib/prisma";
+import { randomBytes, randomUUID } from "node:crypto";
 
-async function session(userId: string) {
-  const token = randomBytes(24).toString("hex");
-  await prisma.session.create({
-    data: { sessionToken: token, userId, expires: new Date(Date.now() + 7 * 864e5) },
-  });
-  return token;
-}
+const TAG = "ielive";
 
 async function main() {
   const owner = await prisma.user.create({
-    data: { username: "ielive_owner", name: "IE Владелец", preferredLocale: "ru" },
+    data: { username: `${TAG}_owner`, name: "IE live owner", role: "OWNER", preferredLocale: "ru" },
   });
-  const worker = await prisma.user.create({
-    data: { username: "ielive_worker", name: "IE Сотрудник", preferredLocale: "ru" },
-  });
-
-  // Предприятие с одобренным KYB: только у такого открывается приём платежей
-  // (реестр модулей GS), и только на нём проверяется обязательный показ справки.
-  const company = await prisma.company.create({
+  const token = randomBytes(24).toString("hex");
+  const now = new Date();
+  await prisma.session.create({
     data: {
-      ownerUserId: owner.id,
-      legalName: "IE Help s.r.o.",
-      displayName: "ielive лавка",
-      status: "APPROVED",
-      countryCode: "CZ",
-      city: "Praha",
-      activities: ["goods"],
-      description: "Проверка справки",
-      kybStatus: "APPROVED",
-      members: {
-        create: [
-          { userId: owner.id, role: "OWNER" },
-          { userId: worker.id, role: "EDITOR" },
-        ],
-      },
+      sessionToken: token,
+      userId: owner.id,
+      expires: new Date(now.getTime() + 7 * 86_400_000),
+      createdAt: now,
+      // Второй фактор сотрудника спрашивается калиткой админки (BA): для прогона
+      // ставим штамп показа руками, как делала выгрузка 29.11.
+      mfaAt: now,
     },
   });
 
-  console.log(JSON.stringify({
-    ownerSession: await session(owner.id),
-    workerSession: await session(worker.id),
-    companyId: company.id,
-  }, null, 2));
+  const buyers = await Promise.all([
+    prisma.user.create({ data: { username: `${TAG}_anna`, name: "Анна", preferredLocale: "ru" } }),
+    prisma.user.create({ data: { username: `${TAG}_pavel`, name: "Павел", preferredLocale: "ru" } }),
+  ]);
+
+  const mk = async (name: string, base: number | null) =>
+    prisma.company.create({
+      data: {
+        ownerUserId: owner.id,
+        legalName: `${name} s.r.o.`,
+        displayName: name,
+        country: "AT",
+        city: "Wien",
+        status: "APPROVED",
+        cashbackBasePercent: base,
+      },
+    });
+  const shop = await mk(`${TAG} лавка`, 3);
+  const studio = await mk(`${TAG} студия`, null);
+  await prisma.cashbackRule.create({ data: { companyId: studio.id, category: "services", percent: 7 } });
+
+  const sale = async (
+    companyId: string,
+    number: number,
+    currency: string,
+    total: number,
+    cashback: number,
+    buyerUserId: string | null,
+    cancelled = false,
+  ) =>
+    prisma.sale.create({
+      data: {
+        id: randomUUID(),
+        companyId,
+        number,
+        currency,
+        listTotal: total,
+        total,
+        cashbackTotal: cashback,
+        payment: "CASH",
+        status: cancelled ? "CANCELLED" : "COMPLETED",
+        cancelledAt: cancelled ? new Date() : null,
+        cancelReason: cancelled ? "живой прогон" : null,
+        buyerUserId,
+        buyerClaimedAt: buyerUserId ? new Date() : null,
+      },
+    });
+
+  await sale(shop.id, 1, "EUR", 600, 18, buyers[0].id);
+  await sale(shop.id, 2, "EUR", 120, 3.6, buyers[0].id);
+  await sale(studio.id, 1, "EUR", 40, 2.8, buyers[1].id);
+  await sale(shop.id, 3, "CZK", 2500, 75, buyers[1].id);
+  await sale(shop.id, 4, "EUR", 999, 30, buyers[0].id, true);
+
+  console.log(JSON.stringify({ ownerId: owner.id, token, shop: shop.id, studio: studio.id, buyers: buyers.map((b) => b.id) }, null, 2));
 }
 
 main().finally(() => prisma.$disconnect());

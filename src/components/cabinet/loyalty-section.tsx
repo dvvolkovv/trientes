@@ -1,47 +1,65 @@
 import { getFormatter, getTranslations } from "next-intl/server";
-import { LOYALTY_LEVELS, levelFor } from "@/lib/loyalty/levels";
+import { isNativeLevelKey, levelFor, type LoyaltyTier } from "@/lib/loyalty/levels";
+import { readLoyaltyLevels, readLoyaltyProgram } from "@/lib/loyalty/program";
+import { readClientTurnover } from "@/lib/loyalty/turnover";
 
 /**
  * «Кэшбэк и уровни» в кабинете покупателя: лестница платформы и своё место на ней.
  *
- * Оборот в сети считается с факта оплаты, а факта оплаты у нас нет — поэтому в функцию
- * уходит `null`, и экран говорит «оборот ещё не считается». Ноль сказал бы, что мы
- * посчитали и у человека ничего нет, а это неправда: мы не считали.
+ * С слайса IE лестница приходит из базы (её правит владелец), а оборот считается по
+ * чекам платформы в валюте программы. Нет ни одного такого чека — в функцию уходит
+ * `null`, и экран говорит «оборот ещё не считается»: ноль сказал бы, что мы посчитали и
+ * у человека ничего нет, а это неправда (правило BD).
  */
-export async function LoyaltySection() {
-  const [t, format] = await Promise.all([getTranslations("loyalty.levels"), getFormatter()]);
-  const standing = levelFor(null);
+export async function LoyaltySection({ userId }: { userId: string }) {
+  const [t, format, program, tiers] = await Promise.all([
+    getTranslations("loyalty.levels"),
+    getFormatter(),
+    readLoyaltyProgram(),
+    readLoyaltyLevels(),
+  ]);
+  const turnover = await readClientTurnover(userId, program);
+  const standing = levelFor(turnover.amount, tiers);
 
-  const usd = (v: number) => {
+  const money = (v: number) => {
     try {
-      return format.number(v, { style: "currency", currency: "USD", maximumFractionDigits: 0 });
+      return format.number(v, { style: "currency", currency: program.currency, maximumFractionDigits: 0 });
     } catch {
-      return `$${v}`;
+      return `${v} ${program.currency}`;
     }
   };
+  const name = (tier: LoyaltyTier) =>
+    tier.title?.trim() ? tier.title : isNativeLevelKey(tier.key) ? t(`names.${tier.key}`) : tier.key;
 
   return (
     <section id="loyalty">
       {/* Заголовок печатает оболочка раздела — см. `subscriptions-section`. */}
       <p className="text-sm text-muted mb-4">{t("subtitle")}</p>
 
-      <p className="text-sm mb-4">
-        {t("yours", { level: t(`names.${standing.level.key}`) })}
-        <span className="text-muted"> · {standing.measured ? "" : t("notMeasured")}</span>
+      <p className="text-sm mb-1">{t("yours", { level: name(standing.level) })}</p>
+      <p className="text-xs text-muted mb-4">
+        {standing.measured
+          ? t("measured", {
+              amount: money(turnover.amount ?? 0),
+              days: program.turnoverDays,
+              receipts: turnover.receipts,
+            })
+          : t("notMeasured")}
+        {turnover.otherCurrencyReceipts > 0 ? ` · ${t("otherCurrency", { count: turnover.otherCurrencyReceipts })}` : ""}
       </p>
 
       <ul className="space-y-2">
-        {LOYALTY_LEVELS.map((l) => (
+        {tiers.map((l) => (
           <li
             key={l.key}
             className={`flex items-center gap-3 border rounded-md px-3 py-2.5 ${
               l.key === standing.level.key ? "border-accent" : "border-hairline"
             }`}
           >
-            <span className="font-medium">{t(`names.${l.key}`)}</span>
-            <span className="num text-xs text-muted">{t("from", { amount: usd(l.minTurnoverUsd) })}</span>
+            <span className="font-medium">{name(l)}</span>
+            <span className="num text-xs text-muted">{t("from", { amount: money(l.minTurnover) })}</span>
             <span className="num text-xs text-muted ms-auto">
-              {l.platformBonusPercent > 0 ? t("bonus", { points: l.platformBonusPercent }) : t("noBonus")}
+              {l.bonusPercent > 0 ? t("bonus", { points: l.bonusPercent }) : t("noBonus")}
             </span>
           </li>
         ))}

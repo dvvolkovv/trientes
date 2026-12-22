@@ -349,7 +349,8 @@
       "queues": "대기열",
       "staff": "직원",
       "rubrics": "분류",
-      "countryProfiles": "국가"
+      "countryProfiles": "국가",
+      "loyalty": "로열티"
     },
     "groups": {
       "inbox": "받은 편지함",
@@ -1635,6 +1636,103 @@
         "taxReviewedOn": "세무 부분 검토일",
         "taxReviewedNote": "세무 부분을 누가 검토했는지",
         "reviewHint": "자체 날짜: 제품 규칙은 변호사가 확인하고, 세금 부분은 해당 국가의 세무사가 확인합니다"
+      }
+    },
+    "loyalty": {
+      "title": "로열티 프로그램",
+      "subtitle": "등급, 네트워크 영수증, 판매자가 약속한 캐시백. 여기에 설정된 규칙은 전체 네트워크에 적용됩니다",
+      "notCredited": "플랫폼 지갑과 결제대금 분할이 없어 적립되는 금액은 없습니다. 이 프로그램은 공지 내용을 관리할 뿐, 실제 자금을 관리하지 않습니다",
+      "tabs": {
+        "overview": "개요",
+        "receipts": "영수증",
+        "clients": "고객"
+      },
+      "program": {
+        "heading": "프로그램 규칙",
+        "currency": "프로그램 통화",
+        "currencyHint": "이 통화로 된 영수증만 실적에 반영됩니다. 서로 다른 통화 금액은 합산되지 않으며, 당사 기준으로 환산도 하지 않습니다",
+        "days": "실적 산정 기간(일)",
+        "daysHint": "이동식 기간입니다. 이 기간 안의 영수증을 기준으로 등급을 다시 계산합니다",
+        "save": "규칙 저장",
+        "saved": "규칙이 저장되었습니다"
+      },
+      "levels": {
+        "heading": "등급",
+        "fromCode": "저장된 등급이 아직 없습니다. 아래 네 가지는 코드에서 가져온 값입니다. 이 중 하나라도 저장하면 등급 체계를 직접 관리하게 됩니다",
+        "key": "키",
+        "name": "이름",
+        "min": "적용 최소 실적",
+        "bonus": "플랫폼 충전, 퍼센트포인트",
+        "clients": "고객",
+        "add": "등급 추가",
+        "edit": "등급 편집",
+        "newKey": "키 (라틴 문자, 숫자, 대시)",
+        "titleField": "사용자에게 보이는 이름",
+        "titleHint": "기본 네 개 등급은 비워 두세요. 이름은 번역에서 가져옵니다",
+        "save": "등급 저장",
+        "remove": "등급 삭제",
+        "removeConfirm": "한 번 더 누르면 삭제됩니다",
+        "saved": "등급이 저장되었습니다",
+        "removed": "등급이 삭제되었습니다",
+        "nativeTitleHint": "기본 등급입니다. 별도로 지정하지 않으면 이름은 번역에서 가져옵니다",
+        "close": "닫기"
+      },
+      "sellers": {
+        "heading": "판매자와 캐시백 비율",
+        "hint": "비율은 판매자가 자신의 마이페이지에서 설정하며, 여기서는 읽기 전용입니다",
+        "company": "판매자",
+        "base": "전체",
+        "categories": "카테고리별",
+        "best": "최고 비율",
+        "none": "설정된 비율 없음",
+        "empty": "아직 캐시백을 설정한 판매자가 없습니다"
+      },
+      "summary": {
+        "receipts": "네트워크 내 영수증",
+        "turnover": "{currency} 기준 거래액",
+        "cashback": "발표된 캐시백",
+        "clients": "영수증이 있는 구매자 수",
+        "sellers": "비율을 설정한 판매자 수",
+        "otherCurrency": "다른 통화의 영수증",
+        "window": "최근 {days}일"
+      },
+      "receipts": {
+        "heading": "네트워크 영수증",
+        "number": "번호",
+        "date": "날짜",
+        "seller": "판매자",
+        "buyer": "구매자",
+        "total": "합계",
+        "cashback": "캐시백",
+        "status": "상태",
+        "notClaimed": "미청구",
+        "empty": "아직 영수증이 없습니다",
+        "cancelled": "취소됨",
+        "completed": "완료됨",
+        "more": "최근 {count}개의 영수증을 표시합니다"
+      },
+      "clients": {
+        "heading": "고객",
+        "hint": "구매자가 영수증을 요청하면 여기에 표시됩니다. 판매자는 사람을 직접 추가할 수 없습니다",
+        "client": "구매자",
+        "level": "등급",
+        "turnover": "매출액",
+        "receipts": "영수증",
+        "notMeasured": "측정되지 않음",
+        "empty": "아직 영수증을 요청한 구매자가 없습니다"
+      },
+      "error": {
+        "forbidden": "이 섹션은 플랫폼 소유자 전용입니다",
+        "currency_invalid": "목록에서 통화를 선택하세요",
+        "days_invalid": "1~3650 사이에서 기간을 일 단위의 정수로 입력하세요",
+        "key_invalid": "키에는 라틴 문자, 숫자, 하이픈만 사용할 수 있으며 길이는 2~24자여야 합니다",
+        "key_taken": "이 키를 가진 등급이 이미 존재합니다",
+        "min_invalid": "매출액 기준을 0 이상의 숫자로 입력하세요",
+        "bonus_invalid": "보너스를 0~100 사이의 퍼센트 값으로 입력하세요",
+        "min_taken": "다른 등급이 이미 이 매출액에서 시작합니다",
+        "not_found": "이 등급은 더 이상 존재하지 않습니다",
+        "last_level": "단계를 비워 둘 수 없습니다. 적어도 하나의 등급은 남아 있어야 합니다",
+        "base_required": "가장 낮은 등급은 매출액 0에서 시작해야 합니다"
       }
     }
   },
@@ -8160,9 +8258,11 @@
       "yours": "회원님의 등급: {level}",
       "notMeasured": "네트워크 거래액이 아직 집계되지 않았습니다",
       "from": "{amount}부터",
-      "bonus": "플랫폼 제공 +{points} pp",
+      "bonus": "플랫폼에서 +{points}포인트",
       "noBonus": "판매자 요율만",
-      "note": "플랫폼 보너스는 판매자 요율에 추가로 더해지며, 비용은 플랫폼이 부담합니다. 플랫폼 지갑을 통해 결제할 때부터 등급이 산정됩니다."
+      "note": "플랫폼 보너스는 판매자 비율에 추가로 더해지며 플랫폼에서 지급됩니다. 아직 적립된 것은 없습니다: 플랫폼 지갑이 없습니다",
+      "measured": "영수증 기준 집계: {days}일 동안 {amount} · 영수증 수: {receipts}",
+      "otherCurrency": "다른 통화의 영수증은 계산되지 않습니다: {count}"
     }
   },
   "cabinetLoyalty": {
