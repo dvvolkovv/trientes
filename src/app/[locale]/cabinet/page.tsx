@@ -19,6 +19,7 @@ import {
   type CabinetCounter,
 } from "@/lib/cabinet/personal-nav";
 import { CabinetTile, TILE_GRID } from "@/components/cabinet/cabinet-tile";
+import { helpKeyForPersonalTile } from "@/lib/help/registry";
 import { CabinetHashRedirect } from "@/components/cabinet/hash-redirect";
 import { InstallApp } from "@/components/install-app";
 import {
@@ -50,6 +51,7 @@ export default async function CabinetPage({
   setRequestLocale(locale);
   const user = await requireCabinetUser(locale);
   const t = await getTranslations();
+  const tHelp = await getTranslations("help");
   const colors = await readViewerSectionColors();
   const isStaff = isStaffRole(user.role as ViewerRole);
   const userId = user.id;
@@ -297,6 +299,8 @@ export default async function CabinetPage({
                 href={tile.external ? `/${locale}/${tile.path}` : `/${locale}/cabinet/${tile.path}`}
                 icon={tile.icon}
                 label={t(tile.labelKey)}
+                helpHref={`/${locale}/help/${helpKeyForPersonalTile(tile.key)}`}
+                helpLabel={`${tHelp("title")} ${t(tile.labelKey)}`}
                 value={tile.counter ? counts[tile.counter] : null}
                 hint={tile.hintKey ? t(tile.hintKey) : null}
                 badge={

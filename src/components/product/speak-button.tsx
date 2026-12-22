@@ -13,7 +13,23 @@ import { LineIcon } from "@/components/icons/line-icon";
  * языке, и читать его голосом другого языка — каша. Нет голоса под этот язык — кнопки
  * нет вовсе, а не «нажал и тишина».
  */
-export function SpeakButton({ text, lang, label, stopLabel }: { text: string; lang: string; label: string; stopLabel: string }) {
+export function SpeakButton({
+  text,
+  lang,
+  label,
+  stopLabel,
+  className,
+}: {
+  text: string;
+  lang: string;
+  label: string;
+  stopLabel: string;
+  /**
+   * Вид кнопки задаёт вызывающий, когда рядом стоят другие кнопки экрана: своя
+   * кнопка рядом с `ADMIN_BUTTON` читалась бы как из другой программы (жалоба GC).
+   */
+  className?: string;
+}) {
   const [supported, setSupported] = useState(false);
   const [speaking, setSpeaking] = useState(false);
 
@@ -60,7 +76,10 @@ export function SpeakButton({ text, lang, label, stopLabel }: { text: string; la
       type="button"
       onClick={speak}
       aria-pressed={speaking}
-      className="h-12 px-4 rounded-md border border-hairline text-sm font-medium flex items-center gap-2 hover:border-accent"
+      className={
+        className ??
+        "h-12 px-4 rounded-md border border-hairline text-sm font-medium flex items-center gap-2 hover:border-accent"
+      }
     >
       <LineIcon name={speaking ? "check" : "speak"} />
       {speaking ? stopLabel : label}

@@ -298,6 +298,7 @@ model User {
   supportTickets           SupportTicket[]
   personalPayLink  PersonalPayLink? @relation("PersonalPayLinkOwner")
   personalPayCodes PersonalPayCode[] @relation("PersonalPayCodeOwner")
+  walletPairings   WalletPairing[]  @relation("WalletPairingOwner")
   selfEmployed             SelfEmployedAccount?
   accountingCloses         AccountingPeriodClose[]  @relation("AccountingPeriodCloser")
   accountingReopens        AccountingPeriodClose[]  @relation("AccountingPeriodReopener")
@@ -1466,6 +1467,7 @@ model Company {
   /// Приём платежей Trientes в карточке (слайс CP). Деньги идут прямо на кошелёк
   /// владельца, минуя сайт; у сайта лежит только номер ссылки оплаты.
   payLink        CompanyPayLink?
+  walletPairings WalletPairing[] @relation("WalletPairingCompany")
   shopOrders     ShopOrder[]
   payLinkPending CompanyPayLinkPending?
   payLinkChanges CompanyPayLinkChange[]
@@ -5371,6 +5373,35 @@ model PersonalPayCode {
   createdAt DateTime @default(now())
 
   @@index([userId, usedAt])
+}
+
+/// Сопряжение кошелька по QR (слайс ID).
+///
+/// Код живёт в этой строке, а доказательство владения ссылкой остаётся прежним — наш код в
+/// названии ссылки (`PersonalPayCode`): второго автора у доказательства не заводим. Цель
+/// (`kind`) обязательна: приёмник не должен догадываться, куда подключать (правило BE).
+model WalletPairing {
+  id     String @id @default(cuid())
+  userId String
+  user   User   @relation("WalletPairingOwner", fields: [userId], references: [id], onDelete: Cascade)
+
+  /// PERSONAL — личный приём платежей; COMPANY — приём платежей предприятия.
+  kind      String
+  companyId String?
+  company   Company? @relation("WalletPairingCompany", fields: [companyId], references: [id], onDelete: Cascade)
+
+  /// Восемь знаков без похожих букв. Показывается только владельцу экрана.
+  code      String    @unique
+  createdAt DateTime  @default(now())
+  expiresAt DateTime
+  /// Поставлен — код потрачен: второй раз по нему не подключить.
+  usedAt    DateTime?
+  /// Что подключили и чем это кончилось: строка остаётся следом, её не удаляем.
+  linkId    String?
+  outcome   String?
+
+  @@index([userId, usedAt])
+  @@index([expiresAt])
 }
 
 model CompanyPayLink {

@@ -2670,7 +2670,8 @@
         "sales": "Werbung und Verkauf",
         "salesHint": "Alles oben plus Kasse, Berichte und Krypto-Buchhaltung; die Zahlungsannahme öffnet nach der Unternehmensprüfung.",
         "current": "Jetzt: {mode}"
-      }
+      },
+      "readFirst": "Was ist das? →"
     },
     "launch": {
       "title": "Geschäftsstart",
@@ -14155,5 +14156,511 @@
       "same_link": "Dieser Link ist bereits verbunden."
     },
     "notify": {}
+  },
+  "help": {
+    "title": "Was ist das?",
+    "pageTitle": "Hilfe: {name}",
+    "why": "Was es dir bringt",
+    "how": "So benutzt du es",
+    "listen": "Anhören",
+    "stop": "Stopp",
+    "try": "Ausprobieren",
+    "support": "An den Support schreiben",
+    "back": "Zurück",
+    "noVideo": "Es gibt hier kein Video. Wir erstellen keine Bildschirmaufnahmen: Die Plattform hat keine Video-Tools, und ein Versprechen auf ein Video, das nie kommt, ist schlimmer als gar kein Versprechen. Der Text unten ist die vollständige Anleitung, und du kannst ihn dir vorlesen lassen",
+    "consentTitle": "Bevor du das einschaltest",
+    "consentHint": "Dieser Abschnitt wird von hier aus eingeschaltet, nachdem du gelesen hast, was er tut.",
+    "enable": "Einschalten",
+    "enabled": "Schon eingeschaltet",
+    "enableOwnerOnly": "Nur der Unternehmensinhaber kann das einschalten.",
+    "openSection": "Abschnitt öffnen",
+    "card": {
+      "me-notifications": {
+        "why": "Alles, was dir die Plattform mitteilt, kommt hier in einem Feed an, nach Quelle getaggt, damit ein Auftrag für deine Arbeit nicht verloren geht, während du als Käufer stöberst.",
+        "s1": "Öffne den Feed und lies die neuesten Einträge ganz oben.",
+        "s2": "Filtere nach Quelle, wenn du nur eine Art brauchst.",
+        "s3": "Stell Ruhezeiten und ein tägliches Limit in deinem Profil ein, damit die Kanäle nachts still bleiben."
+      },
+      "me-alerts": {
+        "why": "Meldet dir, wenn eine Coin deinen Preis erreicht oder du in die Nähe eines Orts kommst, der Krypto nimmt, sodass du Charts nicht ständig beobachten musst.",
+        "s1": "Füge eine Warnung hinzu: Wähle eine Coin und den Preis, der für dich zählt.",
+        "s2": "Füge eine Geo-Warnung hinzu, wenn du einen Hinweis in der Nähe akzeptierender Orte möchtest.",
+        "s3": "Lösch eine Warnung, wenn sie ihren Dienst getan hat — sie läuft nicht von selbst ab."
+      },
+      "me-interests": {
+        "why": "Bestimmt, was wir dir entlang einer Route anbieten: Tanken, Essen, Unterkunft, Läden oder Geldautomaten, innerhalb des von dir gewählten Korridorbreiten.",
+        "s1": "Markiere, was du magst und was du niemals sehen willst.",
+        "s2": "Stell die Korridorbreite ein und wie weit im Voraus wir dich warnen sollen.",
+        "s3": "Baue eine Route auf der Karte — die Liste entlang des Weges folgt diesen Markierungen."
+      },
+      "me-find-pro": {
+        "why": "Ein Katalog von Leuten, die Aufträge annehmen: Elektriker, Nachhilfelehrer, Umzugshelfer. Du siehst die Dienstleistung, die Zone und ob sie gerade frei sind.",
+        "s1": "Wähle einen Beruf oder öffne die ganze Liste.",
+        "s2": "Öffne eine Karte, um Preisliste, Zone und Zeitplan zu lesen.",
+        "s3": "Schreib der Person oder ruf sie an die Adresse aus dem Auftragsformular."
+      },
+      "me-specialist": {
+        "why": "Macht dein Konto zu einem professionellen Profil: Dienstleistungen, eine Zone, in die du fährst, ein Zeitplan und eine öffentliche Seite unter deinem Nutzernamen.",
+        "s1": "Schalte das Profil ein und stell deine Zeitzone ein — ohne sie kann der Zeitplan nicht gelesen werden.",
+        "s2": "Füge eine Dienstleistung hinzu: Beruf, Preis, Zone und Arbeitszeiten.",
+        "s3": "Veröffentliche die Dienstleistung — sie erscheint im Katalog und auf der Karte.",
+        "s4": "Pausiere eine Dienstleistung, während du weg bist: Die Karte bleibt, der Pin verschwindet von der Karte."
+      },
+      "me-orders": {
+        "why": "Jeder Serviceauftrag, den du erteilt oder angenommen hast, vom ersten Anruf bis zur unterschriebenen Abnahme — mit Fotos, dem Kostenvoranschlag und der endgültigen Bewertung.",
+        "s1": "Öffne einen Auftrag, um zu sehen, wo er steht und was von dir erwartet wird.",
+        "s2": "Unterschreibe den Kostenvoranschlag oder die Abnahme, wenn die Gegenseite sie geschickt hat.",
+        "s3": "Bewerte die Arbeit, nachdem die Abnahme unterschrieben ist."
+      },
+      "me-offers": {
+        "why": "Unternehmen, die dich anstellen wollen, schreiben hier. Du entscheidest, ob du deinen Lebenslauf öffnest und ob du überhaupt ins Gespräch gehst.",
+        "s1": "Schalte „offen für Angebote“ in deinem beruflichen Profil ein.",
+        "s2": "Lies ein Angebot und nimm es an oder lehne es mit Begründung ab.",
+        "s3": "Schließ die Tür für ein Unternehmen, das immer wieder schreibt — es erreicht dich nicht wieder."
+      },
+      "me-self-employed": {
+        "why": "Einfache Buchführung ohne Firma: Rechnungen und Belege für deine eigene Arbeit, Ausgaben mit Fotos und ein Bericht nach Zeitraum.",
+        "s1": "Schalte den Abschnitt ein und gib die Währung an, in der du arbeitest.",
+        "s2": "Stell eine Rechnung aus einem unterschriebenen Kostenvoranschlag und einen Beleg aus einer unterschriebenen Abnahme aus.",
+        "s3": "Erfasse Ausgaben mit einem Foto des Belegs.",
+        "s4": "Öffne den Bericht, um Einnahmen, Ausgaben und unbezahlte Rechnungen zu sehen."
+      },
+      "me-advisor-clients": {
+        "why": "Unternehmen, die dich als ihren Steuerberater eingeladen haben, mit ihren Abgabeterminen und dem letzten Monat, den du abgeschlossen hast.",
+        "s1": "Warte auf eine Einladung durch einen Unternehmensinhaber — du kannst dich nicht selbst hinzufügen.",
+        "s2": "Öffne einen Mandanten, um dessen Konto zu lesen und einen Monat abzuschließen.",
+        "s3": "Öffne einen Monat mit Begründung wieder, wenn etwas korrigiert werden muss."
+      },
+      "me-dossier": {
+        "why": "Deine Diplome, Lizenzen und Zertifikate an einem geschlossenen Ort, nur Unternehmen gezeigt, die du hereinlässt — und du siehst, wer wann hineingeschaut hat.",
+        "s1": "Füge ein Dokument mit einer Datei oder einem Link zum öffentlichen Register hinzu.",
+        "s2": "Antworte einem Unternehmen, das Zugang anfragt: zu allem, zu einem Teil oder gar nicht.",
+        "s3": "Widerrufe den Zugriff jederzeit — er hört in derselben Sekunde auf zu funktionieren"
+      },
+      "me-referrals": {
+        "why": "Links, die du für Dinge teilst, die dir gefallen haben. Wenn jemand über deinen Link kauft, wird der vom Verkäufer zugesagte Anteil für dich verbucht",
+        "s1": "Öffne eine Produktkarte und drücke „Empfehlen“ — ein Link und ein QR erscheinen",
+        "s2": "Teile den Link; die erste Person, die ihn drückt, wird dir zugeordnet",
+        "s3": "Verfolge den Kauf hier: er wird nach Ablauf der Rückgabefrist des Verkäufers fällig"
+      },
+      "me-payments": {
+        "why": "Nimmt Zahlungen direkt in deine eigene Wallet an, ohne Firma und ohne Beleg: ein Link, ein QR-Code und ein Button für deine Website",
+        "s1": "Melde dich mit deiner Wallet im Zahlungsportal an und lege dort einen Shop an",
+        "s2": "Nimm den Code von dieser Seite und füge ihn in den Titel des Shop-Links ein",
+        "s3": "Füge hier die Linknummer ein — wir fragen den Dienst ab und speichern sie",
+        "s4": "Teile den Link oder den QR; das Geld geht in deine Wallet, nicht über uns"
+      },
+      "me-minis": {
+        "why": "Kleine Anzeigen von einer Person: selbst gebackenes Brot, Gemüse aus dem Garten, ein Ersatzfahrrad. Zwei Wochen lang auf der Karte in deiner Zone, ohne Firma",
+        "s1": "Fotografiere die Sache und lass den Assistenten den Text schreiben",
+        "s2": "Setze die Zone und den Preis, dann veröffentliche",
+        "s3": "Markiere sie als verkauft oder verlängere sie, wenn die zwei Wochen ablaufen"
+      },
+      "me-pro-chats": {
+        "why": "Deine Unterhaltungen mit Spezialisten und privaten Verkäufern, einschließlich jedes Schritts einer Servicebestellung",
+        "s1": "Öffne einen Thread, um die ganze Geschichte zu lesen, Bestellschritte inklusive",
+        "s2": "Hänge ein Foto, ein Dokument oder eine Sprachnachricht an, wenn Worte nicht reichen",
+        "s3": "Schließe einen Thread, den du nicht mehr willst — die Gegenseite kann nicht mehr hineinschreiben"
+      },
+      "me-price-requests": {
+        "why": "Anfragen, die du einem Verkäufer zu einem Sonderpreis geschickt hast, Runde für Runde, bis zur vereinbarten Menge",
+        "s1": "Fordere von einer Produktkarte aus einen Preis an, bei der der Verkäufer es erlaubt",
+        "s2": "Beantworte das Gegenangebot des Verkäufers oder nimm es an",
+        "s3": "Zeige dem Verkäufer den vereinbarten Preis — seine Kasse kann zu diesem Preis verkaufen"
+      },
+      "me-product-invites": {
+        "why": "Einladungen, bei einem Produktpass mitzuhelfen: ein Hersteller oder Verkäufer öffnet einige Blöcke davon für dein Unternehmen",
+        "s1": "Lies, welche Blöcke offen sind und wie lange",
+        "s2": "Nimm mit einem deiner Unternehmen an — sein Name geht in die Pass-Historie ein",
+        "s3": "Verlasse den Pass, wenn die Arbeit erledigt ist"
+      },
+      "me-cases": {
+        "why": "Anträge, die du an die Plattform geschickt hast — ein Unternehmen, ein Punkt auf der Karte, eine Coin-Karte — mit ihren Fristen und dem Thread, in dem wir antworten",
+        "s1": "Öffne einen Case, um seine Stufe zu sehen und was von dir erwartet wird",
+        "s2": "Antworte dem Prüfer im Thread; die Uhr stoppt, während wir auf dich warten",
+        "s3": "Reiche nach einer Ablehnung erneut ein — ein Case öffnet sich mit einer neuen Frist wieder"
+      },
+      "me-companies": {
+        "why": "Unternehmen, die du besitzt oder in denen du arbeitest, jedes mit eigenem Konto, Team und eigenen Bereichen",
+        "s1": "Registriere ein Unternehmen oder nimm eine Einladung zu einem an",
+        "s2": "Öffne ein Unternehmen, um sein Schaufenster, die Waren, die Kasse und die Berichte zu erreichen",
+        "s3": "Verlasse ein Team, zu dem du nicht mehr gehörst — dein eigenes Profil bleibt"
+      },
+      "me-coins": {
+        "why": "Coin-Karten, die du kuratierst: Netzwerkinformationen, Umlaufmenge, Märkte und der Preisindex deiner Coin",
+        "s1": "Beanspruche eine Karte von der Coin-Seite aus oder reiche eine neue ein",
+        "s2": "Fülle die Karte aus — jede Zahl, die wir verifizieren können, lesen wir selbst aus der Chain",
+        "s3": "Beobachte die Abweichungen: wir zeigen deine Angabe neben dem gemessenen Fakt"
+      },
+      "me-exchanges": {
+        "why": "Börsenlistings, die du eingereicht hast, mit ihrem Moderationsstatus",
+        "s1": "Reiche eine Börse von ihrer Seite oder aus dem Katalog ein",
+        "s2": "Antworte dem Prüfer im Fall-Thread, falls etwas fehlt",
+        "s3": "Sieh zu, wie die Karte öffentlich wird, sobald der Antrag genehmigt ist"
+      },
+      "me-support": {
+        "why": "Eine direkte Leitung zur Plattform: ein Thema, deine Worte und ein Fall mit Frist und Antwort",
+        "s1": "Wähle ein Thema – Zahlung, Cashback, Bestellung, Konto, Verifizierung, anderes",
+        "s2": "Schreib oder diktiere das Problem; hänge einen Link zu dem an, was du meinst",
+        "s3": "Lies die Antwort im Thread; wir schließen die Anfrage mit einem Ergebnis"
+      },
+      "me-messages": {
+        "why": "Deine Unterhaltungen mit Shops: ein Thread pro Shop, mit Antworten des Shops aus einer Hand",
+        "s1": "Schreibe einem Shop von seiner Karte aus",
+        "s2": "Markiere, worum es in der Frage geht – zum Beispiel um einen Kurs",
+        "s3": "Lies die Antwort hier; der Shop sieht auf deiner Seite keinen Personennamen"
+      },
+      "me-subscriptions": {
+        "why": "Shops, denen du folgst, und was sie dir schicken dürfen",
+        "s1": "Drücke „Folgen“ auf einer Shop-Karte, um zu starten",
+        "s2": "Stummschalten für Shops, deren Angebote du nicht willst",
+        "s3": "Schalte Angebote komplett mit einem Schalter aus – er ist stärker als jeder Shop"
+      },
+      "me-classes": {
+        "why": "Kurse, für die du dich angemeldet hast, ihre Tickets, der Live-Link und was du mitbringen sollst",
+        "s1": "Melde dich auf einer Kursseite an und wähle, wie du bezahlst",
+        "s2": "Öffne das Ticket an der Tür – das Studio scannt dessen QR",
+        "s3": "Storniere oder verschiebe deine Buchung, solange Stornieren noch kostenlos ist"
+      },
+      "me-passes": {
+        "why": "Pässe, die du gekauft hast: verbleibende Besuche, Gültigkeitsdaten und die Karte, die du an der Tür zeigst",
+        "s1": "Aktiviere den Pass mit dem Code aus dem Kaufbrief",
+        "s2": "Zeige die Karte an der Tür – das Studio zählt einen Besuch",
+        "s3": "Behalte im Blick, was übrig ist: Ein Pass läuft nach Datum oder Besuchen ab"
+      },
+      "me-courses": {
+        "why": "Video-Kurse, auf die du Zugriff hast, Lektion für Lektion, mit den Geräten, von denen du schaust",
+        "s1": "Hänge die Quittung deines Kaufs an, um Zugriff zu bekommen",
+        "s2": "Schau eine Lektion; die erste bezahlte registriert dieses Gerät",
+        "s3": "Trenne ein Gerät, wenn du dein Handy wechselst"
+      },
+      "me-receipts": {
+        "why": "Belege deiner Käufe: was, wo, wie viel Steuer und was der Verkäufer als Cashback versprochen hat",
+        "s1": "Speichere einen Beleg über den QR-Code, den der Verkäufer zeigt, in deinem Konto",
+        "s2": "Öffne einen Beleg, um die Positionen, die Charge und die Garantie zu lesen",
+        "s3": "Fordere aus dem Beleg eine Rückgabe an, solange das Rückgabefenster offen ist"
+      },
+      "me-loyalty": {
+        "why": "Dein Netzwerklevel und was es zum Cashback-Satz des Verkäufers hinzufügt",
+        "s1": "Lies die Leiter: Die Schwellen sind in jedem Shop gleich",
+        "s2": "Sieh dir den Satz des Verkäufers auf der Produktkarte an – dein Level kommt dazu",
+        "s3": "Denk daran, dass noch nichts gutgeschrieben wird: Es gibt noch kein Plattform-Wallet"
+      },
+      "me-admin": {
+        "why": "Der Eingang zur Plattform-Administration für Mitarbeiterkonten",
+        "s1": "Öffne die Warteschlangen und nimm einen Fall",
+        "s2": "Antworte dem Antragsteller im Thread",
+        "s3": "Unterzeichne deinen Teil der Entscheidung – die zweite Unterschrift ist von jemand anderem"
+      },
+      "me-appearance": {
+        "why": "Ermöglicht dir, Konto-Bereiche farblich zu markieren, damit oft genutzte hervorstechen",
+        "s1": "Wähle einen Bereich aus der Palette",
+        "s2": "Wähle die Farbe – Kachelrahmen und Icon folgen ihr",
+        "s3": "Lösche eine Farbe, um den Abschnitt auf das Standarddesign zurückzusetzen"
+      },
+      "co-points": {
+        "why": "Orte, an denen du Kunden empfängst: Geschäfte, Büros, Geldautomaten oder Verkaufsstellen. Ein geprüfter Standort erscheint auf der Kryptokarte",
+        "s1": "Füge einen Standort mit Adresse, Öffnungszeiten und Typ hinzu",
+        "s2": "Warte auf die Moderation – nur freigegebene Standorte kommen auf die Karte",
+        "s3": "Bearbeite die Zeiten frei; das Verschieben eines Standorts schickt ihn zurück in die Moderation"
+      },
+      "co-payments": {
+        "why": "Verbindet deine eigene Wallet, damit Käufer dich von der Shop-Karte, der Produktseite oder einem Widget aus bezahlen können. Das Geld geht in deine Wallet, niemals über uns",
+        "s1": "Mach zuerst die Unternehmensverifizierung – Zahlungen öffnen sich danach",
+        "s2": "Melde dich mit deiner Wallet im Zahlungsportal an und erstelle einen Shop",
+        "s3": "Nimm den Code von dieser Seite und füge ihn in den Titel des Shop-Links ein",
+        "s4": "Füge hier die Linknummer ein – wir fragen den Dienst ab und speichern sie",
+        "s5": "Der Button „Bezahlen“ erscheint von selbst auf deiner Karte"
+      },
+      "co-products": {
+        "why": "Produktpässe: was das Ding ist. Ein Pass pro Ding in der Welt, ausgefüllt von Verkäufern und vom Hersteller bestätigt",
+        "s1": "Erstelle einen Pass oder hänge dein Angebot an einen bereits vorhandenen an",
+        "s2": "Fülle Name, Kategorie und mindestens ein Foto aus – das ist Stufe eins",
+        "s3": "Veröffentliche ihn: Deine Signatur schickt den Pass in die gemeinsame Cloud",
+        "s4": "Füge deinen Preis und Bestand hinzu, damit Käufer finden, wo sie es bekommen"
+      },
+      "co-terms": {
+        "why": "Deine Verkaufsbedingungen als ein Dokument mit Version. Die Version, die ein Käufer akzeptiert hat, bleibt bei seinem Kauf",
+        "s1": "Nimm die Vorlage – sie deckt das gesetzliche Minimum deines Landes ab",
+        "s2": "Schreibe deine eigenen Klauseln: Ausnahmen, Widerruf, Lieferung, Krypto-Zahlung",
+        "s3": "Veröffentliche die Version; Käufer sehen sie von der Shop-Karte und auf jedem Beleg"
+      },
+      "co-pricing": {
+        "why": "Cashback-Sätze, die du versprichst: einer für alles, einer pro Kategorie, einer pro Produkt. Der nächstgelegene Satz zum Produkt gewinnt",
+        "s1": "Setze einen Basissatz für alles, was du verkaufst",
+        "s2": "Überschreibe ihn für eine Kategorie oder ein einzelnes Produkt, wo du es brauchst",
+        "s3": "Lösche ein Feld, um das Versprechen zurückzuziehen – ein leeres Feld ist nicht null"
+      },
+      "co-promos": {
+        "why": "Angebote, die du an Menschen sendest, die dir folgen, und Angebote, die auf deiner Karte und in der Nähe deiner Standorte angezeigt werden",
+        "s1": "Erstelle ein Angebot mit den Daten und dem, was es gibt",
+        "s2": "Sende es an Follower – ein Versand pro Tag und nur einmal pro Angebot",
+        "s3": "Beobachte Zustellungen, Überspringen mit Grund und Klicks"
+      },
+      "co-ads": {
+        "why": "Banner-Material auf deiner Karte und im Navigator: Frames, Text, Promo-Code, Vertonung und eine Aktion",
+        "s1": "Füge Frames hinzu – bis zu acht pro Material in einem Rutsch",
+        "s2": "Schreibe den Text und nimm die Vertonung auf oder lass sie generieren",
+        "s3": "Schicke es in die Moderation: Ein Prüfer sieht genau das, was Käufer sehen werden"
+      },
+      "co-brand-qr": {
+        "why": "Macht jeden QR deines Unternehmens zu deinem eigenen: Farben, deine Marke in der Mitte, eine Beschriftung – und wir prüfen, ob er weiterhin scannt",
+        "s1": "Wähle die Modulfarbe; wir messen den Kontrast zu Weiß",
+        "s2": "Füge deine Marke von der Karte hinzu oder lade ein quadratisches Logo hoch",
+        "s3": "Speichere – eine Einstellung, die sich nicht scannen lässt, wird gar nicht gespeichert"
+      },
+      "co-customers": {
+        "why": "Nachrichten von Käufern: ein Thread pro Käufer, dein Shop antwortet mit einer Stimme",
+        "s1": "Lies einen neuen Thread – die Kachel zeigt ungelesene an",
+        "s2": "Antworte; der Käufer sieht den Shop, nicht den Mitarbeiter",
+        "s3": "Blockiere einen Käufer, der die Tür missbraucht, mit einem Grund, den du intern behältst"
+      },
+      "co-reviews": {
+        "why": "Bewertungen und Fragen zu den Dingen, die du verkaufst, und deine öffentliche Antwort darunter",
+        "s1": "Lies eine Bewertung: Nur ein Käufer mit bestätigtem Kauf kann eine schreiben",
+        "s2": "Beantworte sie einmal – nach deiner Antwort kann der Käufer den Text nicht mehr bearbeiten",
+        "s3": "Melde eine Bewertung an die Plattform, wenn sie gegen die Regeln verstößt; wir blenden sie nicht nur auf dein Wort hin aus"
+      },
+      "co-crm": {
+        "why": "Deine Käufer in Gruppen: Stammkunden, neue, schlafende, Follower ohne Kauf. Gruppen verengen einen Versand, sie erweitern ihn nie",
+        "s1": "Öffne eine Gruppe, um zu sehen, wer darin ist und wie viele angeschrieben werden können",
+        "s2": "Öffne die Karte eines Käufers für seine Einkaufshistorie in deinem Shop",
+        "s3": "Sende ein Angebot an eine Gruppe – nur an Follower, und es verbraucht das Tageskontingent"
+      },
+      "co-sales": {
+        "why": "Die Kasse: Ein Verkauf nimmt die Ware aus dem Regal und erstellt einen Beleg. Das Geld wird außerhalb der Plattform entgegengenommen",
+        "s1": "Wähle das Regal, den Artikel und die Menge; der Preis kommt aus deinem Angebot",
+        "s2": "Gib an, wie der Käufer bezahlt hat – bar, mit Karte, Überweisung oder Krypto",
+        "s3": "Erfasse den Verkauf; der Beleg erhält eine Nummer und der Bestand sinkt",
+        "s4": "Zeige den Beleg-QR, damit der Käufer ihn in seinem Konto behalten kann"
+      },
+      "co-returns": {
+        "why": "Rückgabeanfragen von Käufern, deine Antwort und der Streitfall, wenn du ablehnst",
+        "s1": "Lies die Anfrage: Der Käufer nennt den Grund und kann Fotos anhängen",
+        "s2": "Akzeptiere sie – das storniert den Beleg und bucht die Ware zurück auf Lager",
+        "s3": "Lehne mit einem Grund ab; der Käufer kann dann die Plattform um Eingreifen bitten"
+      },
+      "co-reports": {
+        "why": "Zahlen nach Zeitraum: Belege, Umsatz, Steuer, Rabatte, Cashback, nach Tag, nach Zahlungsmethode, nach Standort und nach Kassierer",
+        "s1": "Wähle einen Zeitraum und lies die Zusammenfassung",
+        "s2": "Exportiere Belege oder Zeilen als Datei für deinen Buchhalter",
+        "s3": "Stelle einen API-Schlüssel aus, wenn dein eigenes System dieselben Zahlen lesen soll"
+      },
+      "co-crypto": {
+        "why": "Coin-Buchhaltung: Adressen, eingehende Zahlungen, Umtauschvorgänge, Auszahlungen und die Kursdifferenz nach deinen eigenen Aufzeichnungen",
+        "s1": "Füge eine Empfangsadresse hinzu – wir prüfen ihr Format für das Netzwerk",
+        "s2": "Erfasse Vorgänge, die die Kasse nicht sieht: Umtauschvorgänge und Auszahlungen",
+        "s3": "Beobachte die Sanktionsprüfung: Ein Treffer markiert die Zeile, blockiert sie aber nicht"
+      },
+      "co-accounting": {
+        "why": "Buchhaltung in erster Linie: Ein Journal von Buchungssätzen in doppelter Buchführung und die dazugehörigen Primärbelege, bereit zur Übergabe",
+        "s1": "Lege die Buchhaltungswährung fest – ohne sie gibt es keine Summen",
+        "s2": "Lies das Journal: Jede Buchung stammt aus einem Beleg, einer Bewegung oder einem Coin-Vorgang",
+        "s3": "Exportiere das Journal als Datei für deinen Buchhalter oder Berater",
+        "s4": "Schließe einen Monat ab, wenn der Berater sagt, dass er fertig ist"
+      },
+      "co-warehouses": {
+        "why": "Lager und Regale, der Bestand darauf und jede Bewegung, die ihn verändert hat",
+        "s1": "Erstelle ein Regal an einem deiner Standorte oder ein Großhandelslager",
+        "s2": "Erfasse eine eingehende Lieferung mit ihrem Einkaufspreis und ihrer Charge",
+        "s3": "Bewege Waren zwischen Lagern; ein benannter Frachtführer macht daraus einen Transit"
+      },
+      "co-classes": {
+        "why": "Der Stundenplan, den du betreibst: Slots, Kapazität, Raum, Trainer, Buchungen und Teilnahme",
+        "s1": "Veröffentliche einen Kurs oder eine Reihe davon mit einer Kapazität",
+        "s2": "Scanne Tickets an der Tür – bezahlte werden sofort markiert",
+        "s3": "Sage einen Kurs mit Grund ab; alle mit Buchung werden benachrichtigt"
+      },
+      "co-passes": {
+        "why": "Pässe, die du ausstellst: Besuche, Gültigkeit und die Karte, die der Inhaber an der Tür vorzeigt",
+        "s1": "Lege in deinem Angebot die Konditionen des Passes fest: Besuche und Tage",
+        "s2": "Stelle einen Pass von Hand aus oder lass ihn beim Kassenvorgang ausgeben",
+        "s3": "Zähle einen Besuch an der Tür oder storniere ihn mit Begründung"
+      },
+      "co-supply": {
+        "why": "Bestellungen an Lieferanten und Nachbestellregeln, die nachts automatisch Entwürfe für dich anlegen",
+        "s1": "Füge einen Lieferanten hinzu oder bestelle über den Pass direkt beim Hersteller",
+        "s2": "Lege eine Nachbestellregel fest: Schwellenwert, Auffüllniveau und Vorlaufzeit",
+        "s3": "Buche die Lieferung Position für Position ein — so wird dein Bestand erhöht"
+      },
+      "co-price-requests": {
+        "why": "Großhandelspreisliste für deine Händler und die Verhandlung, wenn jemand einen Spezialpreis anfragt",
+        "s1": "Stelle die Liste ein: einen Basispreis und Rabatte nach Menge, Land oder Käufer",
+        "s2": "Beantworte eine Anfrage Runde für Runde, bis ihr euch auf eine Zahl einigt",
+        "s3": "Eine vereinbarte Zahl wird zu einer Preiszeile — Bestellungen nutzen sie dann automatisch"
+      },
+      "co-attestations": {
+        "why": "Bestätigungen von Laboren, Zertifizierern und Verbänden zu den Pässen, die du besitzt",
+        "s1": "Bitte eine Fachperson, einen Block deines Passes zu bestätigen",
+        "s2": "Warte auf ihre Signatur — sie trägt eine Berichtsnummer oder einen Registerlink",
+        "s3": "Bearbeite den Block und die Bestätigung wird hinfällig: Die Fachperson hat eine andere Version geprüft"
+      },
+      "co-team": {
+        "why": "Dein Team: wer dazugehört, was jede Person darf und mit welchen Standorten sie arbeitet",
+        "s1": "Lade eine Person per Nutzernamen ein — sie muss annehmen",
+        "s2": "Baue eine Rolle aus Berechtigungen oder nutze eine der Vorlagen",
+        "s3": "Beschränke eine Person auf bestimmte Standorte, wenn sie nur an einem Ort arbeitet"
+      },
+      "co-dossiers": {
+        "why": "Geschlossene Dossiers von Spezialisten, die deinem Unternehmen Einblick geben, und die Zugriffe, die du angefragt hast",
+        "s1": "Bitte eine Fachperson von ihrer öffentlichen Karte aus um Zugriff",
+        "s2": "Lies die Dokumente, die sie freigegeben haben — wir prüfen Zeugnisse nicht selbst",
+        "s3": "Stelle die Person über eine Teameinladung ein, wenn du dich entschieden hast"
+      },
+      "co-specialists": {
+        "why": "Menschen, die für Angebote offen sind, durchsuchbar nach Leistungsbereich, Beschäftigungsart und Stadt",
+        "s1": "Suche nach dem, was du brauchst, und wo du es brauchst",
+        "s2": "Sende ein Angebot mit einer Nachricht — Links sind darin nicht erlaubt",
+        "s3": "Öffne den Chat, wenn sie annehmen, und stelle von dort aus ein"
+      },
+      "co-staff": {
+        "why": "Arbeitsverträge: Einstellung per Vertrag, Kündigungsfrist des Landes und Trennung per schriftlicher Mitteilung",
+        "s1": "Bereite einen Vertrag vor: Rolle, Vergütungssatz und Kündigungsfrist",
+        "s2": "Sende ihn an die Person; ihre Signatur erzeugt die Teamzugehörigkeit",
+        "s3": "Unterschreibe ihn auf Unternehmensseite — beide Unterschriften werden mit Zeitstempel versehen"
+      },
+      "co-timesheet": {
+        "why": "Arbeitszeit und Abgrenzungen pro Monat, berechnet aus bereits erfassten Fakten: Kursen, manuellen Einträgen, Belegen und Leistungsnachweisen",
+        "s1": "Erfasse manuell Zeit für Personen, deren Arbeit keine andere Spur hinterlässt",
+        "s2": "Lies den Monat ab: Tage, Stunden und Abgrenzung je Vertrag",
+        "s3": "Exportiere das Stundenerfassungsblatt für deine Buchhaltung",
+        "s4": "Denk daran, dass Auszahlungen hier nicht gemacht werden — es gibt noch kein Wallet"
+      },
+      "co-tasks": {
+        "why": "Aufgaben im Team: wer was bis wann tun muss und wer es angenommen hat",
+        "s1": "Erstelle eine Aufgabe mit Priorität, Fälligkeitstermin und Zuständigem",
+        "s2": "Die ausführende Person nimmt sie an, arbeitet und liefert sie ab",
+        "s3": "Jemand anderes nimmt die Arbeit ab — nicht die Person, die sie abgegeben hat"
+      },
+      "co-chat": {
+        "why": "Ein einziger Raum für das ganze Team, in dem die Hälfte aller Gespräche stattfindet, die keine Aufgaben sind",
+        "s1": "Schreibe in den Raum – jedes Mitglied liest es, auch Betrachter",
+        "s2": "Erwähne eine Person mit @, um ihr eine Benachrichtigung zu schicken",
+        "s3": "Ziehe deine eigene Nachricht zurück; der Inhaber kann die von allen zurückziehen"
+      },
+      "co-automation": {
+        "why": "Regeln, die auf deinen eigenen Fakten basieren: Wenn im Unternehmen etwas passiert, folgt eine Aktion. Plus ausgehende Benachrichtigungen an deine eigenen Systeme.",
+        "s1": "Lies den Ereignis-Feed, um zu sehen, was das Unternehmen aufzeichnet",
+        "s2": "Baue eine Regel: wähle das Ereignis, die Bedingung und eine Aktion",
+        "s3": "Füge einen signierten Webhook hinzu, wenn ein externes System dieselben Ereignisse erhalten soll"
+      },
+      "co-policies": {
+        "why": "Vorlagen, die Standardwerte für neue Pässe und Angebote sowie die Cashback-Grenzen für deine eigenen Mitarbeiter ausfüllen",
+        "s1": "Erstelle eine Vorlage oder nimm eine der vier fertigen",
+        "s2": "Mache sie zum Standard oder hänge sie an eine Katalogkategorie",
+        "s3": "Setze den Cashback-Bereich fest – deine Mitarbeiter können nicht darüber hinausgehen"
+      },
+      "co-journal": {
+        "why": "Wer was wann geändert hat, jeweils in einer unveränderlichen Zeile. Es ersetzt nicht die Historie eines Passes oder einer Warenbewegung",
+        "s1": "Lies die neuesten Einträge, um zu sehen, was das Team gemacht hat",
+        "s2": "Finde den Autor einer Änderung, mit der du nicht gerechnet hast",
+        "s3": "Denk daran: Einträge werden nie bearbeitet oder gelöscht"
+      },
+      "launch-profile": {
+        "why": "Der erste Schritt: wer du auf dem Schaufenster bist – der Name, den Käufer sehen, die Stadt, die Beschreibung und das Logo",
+        "s1": "Fülle den Schaufenster-Namen und die Stadt aus",
+        "s2": "Füge eine Beschreibung und ein Logo hinzu – die Karte wirkt ohne beides leer",
+        "s3": "Reiche Dokumente zur Verifizierung ein, wenn du Zahlungen annehmen wirst",
+        "s4": "Kritische Felder gehen durch die Moderation; Logo und Öffnungszeiten nicht"
+      },
+      "launch-activities": {
+        "why": "Teilt deinem Konto mit, was du tust, damit es die Abschnitte zeigt, die du brauchst, und den Rest ausblendet",
+        "s1": "Wähle eine oder mehrere Arten von Tätigkeit",
+        "s2": "Speichere – die Abschnitte erscheinen sofort",
+        "s3": "Schalte ein einzelnes Modul von Hand um, wenn die Einschätzung falsch war"
+      },
+      "launch-place": {
+        "why": "Wo Käufer dich finden: ein Punkt auf der Kryptokarte oder nur online",
+        "s1": "Füge einen Punkt mit Adresse und Öffnungszeiten hinzu",
+        "s2": "Warte auf die Moderation – nur freigegebene Punkte erscheinen auf der Karte",
+        "s3": "Überspringe diesen Schritt, wenn du nur online verkaufst"
+      },
+      "launch-items": {
+        "why": "Was du verkaufst: ein Pass für das Ding, dein Preis und wo es verfügbar ist",
+        "s1": "Erstelle den ersten Pass mit dem Assistenten",
+        "s2": "Lege deinen Preis und die Cashback-Rate fest",
+        "s3": "Lege Bestand ins Regal oder veröffentliche einen Kurs im Zeitplan"
+      },
+      "launch-marketing": {
+        "why": "Optional: ein Angebot für Follower und ein Banner auf deiner Karte",
+        "s1": "Erstelle ein Angebot mit Daten",
+        "s2": "Füge Banner-Frames mit Text und Voice-over hinzu",
+        "s3": "Schicke das Banner zur Moderation – das Angebot braucht das nicht"
+      },
+      "launch-payments": {
+        "why": "Schaltet den „Zahlen“-Button frei: deine Wallet, ein Shop im Zahlungsportal und die Verknüpfungsnummer hier",
+        "s1": "Bestehe die Unternehmensverifizierung – Zahlungen werden vorher nicht freigeschaltet",
+        "s2": "Erstelle einen Shop im Zahlungsportal mit deiner Wallet",
+        "s3": "Übernimm den Code von der Zahlungsseite in den Linktitel deines Shops",
+        "s4": "Füge die Linknummer auf der Zahlungsseite ein",
+        "s5": "Teste den Button auf deiner eigenen Karte, so wie ein Käufer ihn sehen würde"
+      },
+      "launch-publish": {
+        "why": "Der letzte Schritt: Deine Karte wird veröffentlicht und deine Punkte erscheinen auf der Karte",
+        "s1": "Stell sicher, dass die Karte einen Namen, eine Stadt, eine Beschreibung und ein Logo hat",
+        "s2": "Warte auf die Entscheidungsfreigabe — sie wird von einer Person getroffen",
+        "s3": "Lies den Grund, falls sie abgelehnt wird, und schick sie erneut ab",
+        "s4": "Sieh zu, wie die Karte im Showcase und auf der Karte live geht"
+      }
+    }
+  },
+  "walletPair": {
+    "title": "Verbinde dein Wallet per QR",
+    "lead": "Öffne die Trientes Wallet auf deinem Handy, scanne diesen Code und bestätige. Das Geld geht dann direkt in dein Wallet.",
+    "start": "Wallet verbinden",
+    "starting": "Wird vorbereitet…",
+    "qrLabel": "Pairing-Code",
+    "aim": "Richte die Kamera deines Wallets auf diesen Code",
+    "orPaste": "Oder füge diesen Link im Wallet ein",
+    "copy": "Link kopieren",
+    "copied": "Kopiert",
+    "step1": "Im Wallet: Shop → Seite verbinden",
+    "step2": "Code scannen oder Link einfügen",
+    "step3": "Der Code {code} kommt in den Namen des Zahlungslinks – damit wird bestätigt, dass der Link dir gehört",
+    "waiting": "Warte auf das Wallet…",
+    "until": "Code gilt bis {time}",
+    "warning": "Zeige diesen Code nur von deinem eigenen Bildschirm. Der Code von jemand anderem leitet deine Zahlungen an diese Person.",
+    "another": "Neuen Code holen",
+    "expired": "Der Code ist abgelaufen. Hol dir einen neuen.",
+    "done": {
+      "title": "Wallet verbunden",
+      "hint": "Der Zahlungsbutton ist jetzt auf deinen Seiten. Die Empfangscoin wird in der Wallet geändert."
+    },
+    "page": {
+      "title": "Wallet verbinden",
+      "forPersonal": "Du verbindest eine Wallet für deine eigenen Zahlungen.",
+      "forCompany": "Du verbindest eine Wallet für {company}.",
+      "codeLabel": "Dein Code",
+      "copyCode": "Code kopieren",
+      "step1": "Öffne das Shop-Dashboard und melde dich mit deiner Wallet an",
+      "step2": "Erstelle einen Zahlungslink und füge diesen Code in seinen Namen ein",
+      "step3": "Füge unten die Nummer des Links ein",
+      "openCabinet": "Shop-Dashboard öffnen",
+      "linkLabel": "Nummer des Zahlungslinks",
+      "connect": "Verbinden",
+      "saving": "Verbinde…",
+      "delayed": "Die Änderung ist geplant: Der vorige Link bleibt einen Tag lang aktiv.",
+      "toPanel": "Zahlungen öffnen"
+    },
+    "error": {
+      "unauth": "Melde dich zuerst an.",
+      "csrf": "Die Seite ist veraltet — lade sie neu und versuche es nochmal.",
+      "stale_login": "Deine Anmeldung ist schon eine Weile her. Bestätige, dass du es bist, und hole dir dann den Code.",
+      "too_many": "Zu viele Codes in einer Stunde. Versuche es später.",
+      "not_found": "Es gibt dieses Unternehmen nicht, oder du bist nicht sein Inhaber.",
+      "suspended": "Das Unternehmen ist gesperrt: Zahlungen können nicht verbunden werden.",
+      "code_unknown": "Dieser Code ist unbekannt. Hole dir einen neuen auf der Zahlungsseite.",
+      "code_used": "Dieser Code wurde bereits verwendet. Hole dir einen neuen.",
+      "code_expired": "Die Zeit für diesen Code ist abgelaufen. Hole dir einen neuen.",
+      "bad_link": "Das ist kein Trientes-Zahlungslink.",
+      "link_missing": "Der Zahlungsdienst kennt diesen Link nicht.",
+      "link_off": "Dieser Link ist im Shop-Dashboard deaktiviert.",
+      "link_later": "Der Zahlungsdienst hat nicht geantwortet. Versuche es in einer Minute erneut.",
+      "code_required": "Der Code ist nicht im Namen des Links. Füge ihn dort ein und versuche es erneut.",
+      "same_link": "Dieser Link ist bereits verbunden.",
+      "no_channel": "Füge zuerst Telegram oder eine bestätigte E-Mail hinzu: Eine Änderung des Zahlungsempfängers muss bemerkt werden.",
+      "contact_frozen": "Dein Kontakt wurde vor weniger als einem Tag geändert — Änderungen warten einen Tag.",
+      "generic": "Das hat nicht geklappt. Versuche es erneut."
+    }
   }
 }

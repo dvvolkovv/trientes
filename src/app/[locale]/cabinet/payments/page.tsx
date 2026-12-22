@@ -3,11 +3,14 @@ import { setRequestLocale, getTranslations } from "next-intl/server";
 import { auth } from "@/auth";
 import { CabinetBackButton } from "@/components/cabinet/back-button";
 import { PersonalPaySection } from "@/components/cabinet/personal-pay-section";
+import { WalletPairPanel } from "@/components/cabinet/wallet-pair-panel";
 import { csrfToken } from "@/lib/csrf";
 import { currentFreshLoginAt } from "@/lib/session-fresh";
 import { loginFresh } from "@/lib/pay-link/rules";
 import { payCabinetHref, payHref } from "@/lib/pay-link/parse";
 import { readPersonalPayState, widgetSnippet } from "@/lib/pay-link/personal";
+import { latestPairing } from "@/lib/pay-link/pairing-store";
+import { pairUrl, pairingState } from "@/lib/pay-link/pairing";
 import { intlLocale } from "@/lib/locales";
 import { readAcquiringTerms } from "@/lib/pay-link/terms-cache";
 import { acquiringFeePercent } from "@/lib/pay-link/terms";
@@ -36,14 +39,22 @@ export default async function PersonalPaymentsPage({
   const userId = (session?.user as { id?: string } | undefined)?.id ?? null;
   if (!userId) redirect(`/${locale}/login?next=${encodeURIComponent(`/${locale}/cabinet/payments`)}`);
 
-  const [state, csrf, freshAt, terms] = await Promise.all([
+  const [state, csrf, freshAt, terms, pairing] = await Promise.all([
     readPersonalPayState(userId),
     csrfToken(),
     currentFreshLoginAt(),
     // Долю службы спрашивает запас в Redis, а не отрисовка (правило BH): страница не
     // место для сетевого запроса, и прогон воркера держит его свежим.
     readAcquiringTerms(),
+    latestPairing(userId, { kind: "personal" }),
   ]);
+
+  // Живой код показывается сразу: человек мог уйти со страницы и вернуться, а код ещё
+  // жив — второй рядом был бы лишним (правило CV).
+  const livePair =
+    pairing && pairingState({ ...pairing, kind: "PERSONAL", userId, companyId: null }, new Date()) === "live"
+      ? { code: pairing.code, url: pairUrl(pairing.code), expiresAt: pairing.expiresAt.toISOString() }
+      : null;
 
   // Число форматирует сервер (урок FO: ICU у Node и браузера расходится), поэтому в
   // переводе стоит обычный плейсхолдер, а не ICU — иначе прогон переводов его не взял бы
@@ -71,6 +82,10 @@ export default async function PersonalPaymentsPage({
           <p className="mt-1 text-[13px] leading-snug text-muted">{feeLine}</p>
         )}
       </header>
+
+      <div className="mb-4">
+        <WalletPairPanel locale={locale} csrf={csrf ?? ""} target={{ kind: "personal" }} initial={livePair} />
+      </div>
 
       <PersonalPaySection
         locale={locale}

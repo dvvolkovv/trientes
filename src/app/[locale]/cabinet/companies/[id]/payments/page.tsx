@@ -5,11 +5,14 @@ import { prisma } from "@/lib/prisma";
 import { getViewerCompanyById, canManageMembers } from "@/lib/business";
 import { CabinetBackButton } from "@/components/cabinet/back-button";
 import { PayLinkSection } from "@/components/business/pay-link-section";
+import { WalletPairPanel } from "@/components/cabinet/wallet-pair-panel";
 import { csrfToken } from "@/lib/csrf";
 import { currentFreshLoginAt } from "@/lib/session-fresh";
 import { contactFreezeUntil, loginFresh } from "@/lib/pay-link/rules";
 import { payCabinetHref, payHref } from "@/lib/pay-link/parse";
 import { readPayLinkState } from "@/lib/pay-link/store";
+import { latestPairing } from "@/lib/pay-link/pairing-store";
+import { pairUrl, pairingState } from "@/lib/pay-link/pairing";
 import { hasAnyChannel, readChannels } from "@/lib/pay-link/channels";
 import { readAcquiringTerms } from "@/lib/pay-link/terms-cache";
 import { acquiringFeePercent } from "@/lib/pay-link/terms";
@@ -41,7 +44,7 @@ export default async function CompanyPaymentsPage({
   if (!company) notFound();
   if (!canManageMembers(role)) notFound();
 
-  const [state, csrf, freshAt, me, channels, terms] = await Promise.all([
+  const [state, csrf, freshAt, me, channels, terms, pairing] = await Promise.all([
     readPayLinkState(company.id),
     csrfToken(),
     currentFreshLoginAt(),
@@ -54,8 +57,15 @@ export default async function CompanyPaymentsPage({
     // Доля службы — её же ответ (слайс IB), из запаса в Redis, а не живым запросом с
     // отрисовки (правило BH).
     readAcquiringTerms(),
+    latestPairing(userId, { kind: "company", companyId: company.id }),
   ]);
   const now = new Date();
+  // Живой код показывается сразу: человек мог уйти со страницы и вернуться (правило CV).
+  const livePair =
+    pairing &&
+    pairingState({ ...pairing, kind: "COMPANY", userId, companyId: company.id }, now) === "live"
+      ? { code: pairing.code, url: pairUrl(pairing.code), expiresAt: pairing.expiresAt.toISOString() }
+      : null;
   const feePercent = acquiringFeePercent(terms?.terms.feePpm ?? null);
   const feeLine =
     feePercent === null
@@ -89,6 +99,15 @@ export default async function CompanyPaymentsPage({
           {t("error.suspended")}
         </p>
       ) : null}
+
+      <div className="mb-4">
+        <WalletPairPanel
+          locale={locale}
+          csrf={csrf ?? ""}
+          target={{ kind: "company", companyId: company.id }}
+          initial={livePair}
+        />
+      </div>
 
       <PayLinkSection
         companyId={company.id}

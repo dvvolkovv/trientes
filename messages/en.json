@@ -2670,7 +2670,8 @@
         "sales": "Advertising and sales",
         "salesHint": "Everything above plus till, reports and crypto accounting; payment acceptance opens after the company check.",
         "current": "Now: {mode}"
-      }
+      },
+      "readFirst": "What is this? →"
     },
     "launch": {
       "title": "Launching the business",
@@ -14155,5 +14156,511 @@
       "same_link": "This link is already connected."
     },
     "notify": {}
+  },
+  "help": {
+    "title": "What is this?",
+    "pageTitle": "Help: {name}",
+    "why": "What it gives you",
+    "how": "How to use it",
+    "listen": "Listen",
+    "stop": "Stop",
+    "try": "Try it",
+    "support": "Write to support",
+    "back": "Back",
+    "noVideo": "There is no video here. We do not generate screen recordings: the platform has no video tooling, and a promise of a video that never comes is worse than no promise. The text below is the whole instruction, and you can have it read aloud.",
+    "consentTitle": "Before you switch this on",
+    "consentHint": "This section is switched on from here, after you have read what it does.",
+    "enable": "Switch on",
+    "enabled": "Already switched on",
+    "enableOwnerOnly": "Only the business owner can switch this on.",
+    "openSection": "Open the section",
+    "card": {
+      "me-notifications": {
+        "why": "Everything the platform tells you arrives here in one feed, tagged by source, so an order for your work is not lost while you browse as a buyer.",
+        "s1": "Open the feed and read the newest entries at the top.",
+        "s2": "Filter by source when you only need one kind.",
+        "s3": "Set quiet hours and a daily limit in your profile so channels stay silent at night."
+      },
+      "me-alerts": {
+        "why": "Tells you when a coin reaches your price or when you come near a place that takes crypto, so you do not have to watch charts.",
+        "s1": "Add an alert: pick a coin and the price that matters.",
+        "s2": "Add a geo alert if you want a nudge near accepting places.",
+        "s3": "Delete an alert when it has done its job — it does not expire by itself."
+      },
+      "me-interests": {
+        "why": "Shapes what we offer along a route: fuel, food, lodging, shops or cash points, inside the corridor width you choose.",
+        "s1": "Mark what you like and what you never want to see.",
+        "s2": "Set the corridor width and how far ahead to warn you.",
+        "s3": "Build a route on the map — the list along the way follows these marks."
+      },
+      "me-find-pro": {
+        "why": "A catalogue of people who take orders: electricians, tutors, movers. You see the service line, the zone and whether they are free right now.",
+        "s1": "Pick a profession or open the whole list.",
+        "s2": "Open a card to read the price list, the zone and the schedule.",
+        "s3": "Write to the person or call them to the address from the order form."
+      },
+      "me-specialist": {
+        "why": "Turns your account into a professional profile: service lines, a zone you travel to, a schedule and a public page under your username.",
+        "s1": "Switch the profile on and set your time zone — without it the schedule cannot be read.",
+        "s2": "Add a service line: profession, price, zone and working hours.",
+        "s3": "Publish the line — it appears in the catalogue and on the map.",
+        "s4": "Pause a line while you are away: the card stays, the pin leaves the map."
+      },
+      "me-orders": {
+        "why": "Every service order you placed or took, from the first call to the signed act — with photos, the estimate and the final rating.",
+        "s1": "Open an order to see where it stands and what is expected of you.",
+        "s2": "Sign the estimate or the act when the other side has sent it.",
+        "s3": "Rate the work after the act is signed."
+      },
+      "me-offers": {
+        "why": "Businesses that want to hire you write here. You decide whether to open your CV and whether to talk at all.",
+        "s1": "Switch on 'open to offers' in your professional profile.",
+        "s2": "Read an offer and accept or decline it with a reason.",
+        "s3": "Close the door for a business that keeps writing — it will not reach you again."
+      },
+      "me-self-employed": {
+        "why": "Simple bookkeeping without a company: invoices and receipts for your own work, expenses with photos, and a report by period.",
+        "s1": "Switch the section on and name the currency you work in.",
+        "s2": "Issue an invoice from a signed estimate, and a receipt from a signed act.",
+        "s3": "Record expenses with a photo of the receipt.",
+        "s4": "Open the report to see income, expenses and unpaid invoices."
+      },
+      "me-advisor-clients": {
+        "why": "Businesses that invited you as their tax advisor, with their reporting deadlines and the last month you closed.",
+        "s1": "Wait for an invitation from a business owner — you cannot add yourself.",
+        "s2": "Open a client to read its ledger and close a month.",
+        "s3": "Reopen a month with a reason if something has to be corrected."
+      },
+      "me-dossier": {
+        "why": "Your diplomas, licences and certificates in one closed place, shown only to businesses you let in — and you see who looked and when.",
+        "s1": "Add a document with a file or a link to the public register.",
+        "s2": "Answer a business that asks for access: all of it, some of it, or no.",
+        "s3": "Revoke access at any time — it stops working in the same second."
+      },
+      "me-referrals": {
+        "why": "Links you share for goods you liked. If someone buys through your link, the seller's promised share is recorded for you.",
+        "s1": "Open a product card and press 'Recommend' — a link and a QR appear.",
+        "s2": "Share the link; the first person who presses it is attached to you.",
+        "s3": "Watch the purchase here: it becomes ready after the seller's return window."
+      },
+      "me-payments": {
+        "why": "Accepts payments straight to your own wallet, without a company and without a check: a link, a QR code and a button for your site.",
+        "s1": "Sign in to the payment cabinet with your wallet and create a shop there.",
+        "s2": "Take the code from this page and put it into the shop link title.",
+        "s3": "Paste the link number here — we ask the service and save it.",
+        "s4": "Share the link or the QR; money goes to your wallet, not through us."
+      },
+      "me-minis": {
+        "why": "Small ads from one person: home baking, garden vegetables, a spare bicycle. Two weeks on the map inside your zone, no company needed.",
+        "s1": "Photograph the thing and let the assistant write the text.",
+        "s2": "Set the zone and the price, then publish.",
+        "s3": "Mark it sold or extend it when the two weeks run out."
+      },
+      "me-pro-chats": {
+        "why": "Your conversations with specialists and private sellers, including every step of a service order.",
+        "s1": "Open a thread to read the whole story, order steps included.",
+        "s2": "Attach a photo, a document or a voice message when words are not enough.",
+        "s3": "Close a thread you no longer want — the other side cannot write into it."
+      },
+      "me-price-requests": {
+        "why": "Requests you sent a seller about a special price, round by round, up to the agreed number.",
+        "s1": "Ask for a price from a product card where the seller allows it.",
+        "s2": "Answer the seller's counter-offer or accept it.",
+        "s3": "Show the agreed price to the seller — their till can sell at it."
+      },
+      "me-product-invites": {
+        "why": "Invitations to help keep a product passport: a manufacturer or a seller opens some blocks of it to your business.",
+        "s1": "Read what blocks are open and for how long.",
+        "s2": "Accept with one of your businesses — its name goes into the passport history.",
+        "s3": "Leave the passport when the work is done."
+      },
+      "me-cases": {
+        "why": "Applications you sent the platform — a business, a point on the map, a coin card — with their deadlines and the thread where we answer.",
+        "s1": "Open a case to see its stage and what is expected of you.",
+        "s2": "Answer the reviewer in the thread; the clock stops while we wait for you.",
+        "s3": "Submit again after a refusal — a case reopens with a fresh deadline."
+      },
+      "me-companies": {
+        "why": "Businesses you own or work in, each with its own cabinet, team and sections.",
+        "s1": "Register a business or accept an invitation to one.",
+        "s2": "Open a business to reach its showcase, goods, till and reports.",
+        "s3": "Leave a team you no longer belong to — your own profile stays."
+      },
+      "me-coins": {
+        "why": "Coin cards you curate: network facts, supply, markets and the price index of your coin.",
+        "s1": "Claim a card from the coin page or submit a new one.",
+        "s2": "Fill the card in — every number we can verify we read from the chain ourselves.",
+        "s3": "Watch the mismatches: we show your claim next to the measured fact."
+      },
+      "me-exchanges": {
+        "why": "Exchange listings you submitted, with their moderation state.",
+        "s1": "Submit an exchange from its page or from the catalogue.",
+        "s2": "Answer the reviewer in the case thread if something is missing.",
+        "s3": "Watch the card go public once the application is approved."
+      },
+      "me-support": {
+        "why": "A direct line to the platform: a topic, your words, and a case with a deadline and a reply.",
+        "s1": "Pick a topic — payment, cashback, order, account, verification, other.",
+        "s2": "Write or dictate the problem; attach a link to what you mean.",
+        "s3": "Read the answer in the thread; we close the request with a result."
+      },
+      "me-messages": {
+        "why": "Your conversations with shops: one thread per shop, with the shop answering in one voice.",
+        "s1": "Write to a shop from its card.",
+        "s2": "Mark what the question is about — a class, for example.",
+        "s3": "Read the answer here; the shop sees no staff name on your side."
+      },
+      "me-subscriptions": {
+        "why": "Shops you follow and what they are allowed to send you.",
+        "s1": "Press 'Follow' on a shop card to start.",
+        "s2": "Mute a shop whose offers you do not want.",
+        "s3": "Switch offers off entirely with one switch — it is stronger than any shop."
+      },
+      "me-classes": {
+        "why": "Classes you signed up for, their tickets, the live link, and what to bring.",
+        "s1": "Sign up from a class page and choose how you pay.",
+        "s2": "Open the ticket at the door — the studio scans its QR.",
+        "s3": "Cancel or move your booking while cancelling is still free."
+      },
+      "me-passes": {
+        "why": "Passes you bought: visits left, the valid dates and the card you show at the door.",
+        "s1": "Activate the pass with the code from the purchase letter.",
+        "s2": "Show the card at the door — the studio counts a visit.",
+        "s3": "Watch what is left: a pass expires by date or by visits."
+      },
+      "me-courses": {
+        "why": "Video courses you have access to, lesson by lesson, with the devices you watch from.",
+        "s1": "Attach the receipt of your purchase to open access.",
+        "s2": "Watch a lesson; the first paid one registers this device.",
+        "s3": "Detach a device when you change your phone."
+      },
+      "me-receipts": {
+        "why": "Receipts of your purchases: what, where, how much tax, and what the seller promised as cashback.",
+        "s1": "Save a receipt to your account from the QR the seller shows.",
+        "s2": "Open a receipt to read the lines, the batch and the warranty.",
+        "s3": "Ask for a return from the receipt while the return window lasts."
+      },
+      "me-loyalty": {
+        "why": "Your network level and what it adds to the seller's cashback rate.",
+        "s1": "Read the ladder: the thresholds are the same in every shop.",
+        "s2": "Watch the seller's rate on the product card — your level adds to it.",
+        "s3": "Remember that nothing is credited yet: there is no platform wallet."
+      },
+      "me-admin": {
+        "why": "The entrance to the platform administration for staff accounts.",
+        "s1": "Open the queues and take a case.",
+        "s2": "Answer the applicant in the thread.",
+        "s3": "Sign your part of the decision — the second signature is someone else's."
+      },
+      "me-appearance": {
+        "why": "Lets you colour cabinet sections so the ones you use often stand out.",
+        "s1": "Pick a section from the palette.",
+        "s2": "Choose its colour — the tile border and icon follow it.",
+        "s3": "Clear a colour to return the section to the default look."
+      },
+      "co-points": {
+        "why": "Places where you accept customers: shops, offices, ATMs or sales points. An approved point appears on the crypto map.",
+        "s1": "Add a point with its address, opening hours and type.",
+        "s2": "Wait for moderation — only approved points go on the map.",
+        "s3": "Edit hours freely; moving a point sends it back to moderation."
+      },
+      "co-payments": {
+        "why": "Connects your own wallet so buyers can pay you from the shop card, the product page or a widget. Money goes to your wallet, never through us.",
+        "s1": "Pass the business verification first — payments open after it.",
+        "s2": "Sign in to the payment cabinet with your wallet and create a shop.",
+        "s3": "Take the code from this page and put it into the shop link title.",
+        "s4": "Paste the link number here — we ask the service and save it.",
+        "s5": "The 'Pay' button appears on your card by itself."
+      },
+      "co-products": {
+        "why": "Product passports: what the thing is. One passport per thing in the world, filled by sellers and confirmed by the manufacturer.",
+        "s1": "Create a passport or attach your offer to one that already exists.",
+        "s2": "Fill in the name, the category and at least one photo — that is level one.",
+        "s3": "Publish it: your signature sends the passport into the shared cloud.",
+        "s4": "Add your price and stock so buyers can find where to get it."
+      },
+      "co-terms": {
+        "why": "Your rules of sale as one document with a version. The version a buyer accepted stays with their purchase.",
+        "s1": "Take the template — it fills the legal minimum of your country.",
+        "s2": "Write your own clauses: exceptions, cancellation, delivery, crypto payment.",
+        "s3": "Publish the version; buyers see it from the shop card and every receipt."
+      },
+      "co-pricing": {
+        "why": "Cashback rates you promise: one for everything, one per category, one per product. The nearest rate to the product wins.",
+        "s1": "Set a base rate for everything you sell.",
+        "s2": "Override it for a category or a single product where you need to.",
+        "s3": "Clear a field to withdraw the promise — an empty field is not zero."
+      },
+      "co-promos": {
+        "why": "Offers you send to the people who follow you, and the offers shown on your card and near your points.",
+        "s1": "Create an offer with the dates and what it gives.",
+        "s2": "Send it to followers — one mailing per day, and only once per offer.",
+        "s3": "Watch deliveries, skips with their reason, and clicks."
+      },
+      "co-ads": {
+        "why": "Banner material on your card and in the navigator: frames, text, a promo code, a voice-over and one action.",
+        "s1": "Add frames — up to eight per material, in one go.",
+        "s2": "Write the text and record or generate the voice-over.",
+        "s3": "Send it to moderation: a reviewer watches exactly what buyers will see."
+      },
+      "co-brand-qr": {
+        "why": "Makes every QR of your business your own: colours, your mark in the middle, a caption — and we check it still scans.",
+        "s1": "Pick the module colour; we measure the contrast against white.",
+        "s2": "Add your mark from the card or upload a square one.",
+        "s3": "Save — a setting that does not scan is not saved at all."
+      },
+      "co-customers": {
+        "why": "Messages from buyers: one thread per buyer, your shop answering in one voice.",
+        "s1": "Read a new thread — the tile shows unread ones.",
+        "s2": "Answer; the buyer sees the shop, not the employee.",
+        "s3": "Block a buyer who abuses the door, with a reason you keep internally."
+      },
+      "co-reviews": {
+        "why": "Reviews and questions about the things you sell, and your public answer under them.",
+        "s1": "Read a review: only a buyer with a confirmed purchase can write one.",
+        "s2": "Answer it once — after your answer the buyer cannot edit the text.",
+        "s3": "Report a review to the platform if it breaks the rules; we do not hide it on your word alone."
+      },
+      "co-crm": {
+        "why": "Your buyers in groups: regulars, new, sleeping, followers without a purchase. Groups narrow a mailing, never widen it.",
+        "s1": "Open a group to see who is in it and how many can be written to.",
+        "s2": "Open a buyer's card for their purchase history in your shop.",
+        "s3": "Send an offer to a group — followers only, and it spends the daily quota."
+      },
+      "co-sales": {
+        "why": "The till: a sale takes the goods off the shelf and issues a receipt. Money is taken outside the platform.",
+        "s1": "Pick the shelf, the item and the quantity; the price comes from your offer.",
+        "s2": "Name how the buyer paid — cash, card, transfer or crypto.",
+        "s3": "Record the sale; the receipt gets a number and the stock goes down.",
+        "s4": "Show the receipt QR so the buyer can keep it in their account."
+      },
+      "co-returns": {
+        "why": "Return requests from buyers, your answer, and the dispute if you refuse.",
+        "s1": "Read the request: the buyer names the reason and may attach photos.",
+        "s2": "Accept it — that cancels the receipt and returns the goods to stock.",
+        "s3": "Refuse with a reason; the buyer may then ask the platform to step in."
+      },
+      "co-reports": {
+        "why": "Numbers by period: receipts, revenue, tax, discounts, cashback, by day, by payment method, by point and by cashier.",
+        "s1": "Pick a period and read the summary.",
+        "s2": "Export receipts or lines as a file for your accountant.",
+        "s3": "Issue an API key if your own system should read the same numbers."
+      },
+      "co-crypto": {
+        "why": "Coin bookkeeping: addresses, incoming payments, conversions, withdrawals and the rate difference by your own records.",
+        "s1": "Add a receiving address — we check its format for the network.",
+        "s2": "Record operations the till does not see: conversions and withdrawals.",
+        "s3": "Watch the sanctions check: a match marks the row, it does not block it."
+      },
+      "co-accounting": {
+        "why": "First-line bookkeeping: a journal of double-entry postings and the primary documents behind them, ready to hand over.",
+        "s1": "Name the accounting currency — without it there are no totals.",
+        "s2": "Read the journal: every posting comes from a receipt, a movement or a coin operation.",
+        "s3": "Export the journal as a file for your accountant or advisor.",
+        "s4": "Close a month when the advisor says it is done."
+      },
+      "co-warehouses": {
+        "why": "Warehouses and shelves, the stock on them, and every movement that changed it.",
+        "s1": "Create a shelf at one of your points, or a wholesale warehouse.",
+        "s2": "Record an incoming delivery with its purchase price and batch.",
+        "s3": "Move goods between warehouses; a named carrier makes it a transit."
+      },
+      "co-classes": {
+        "why": "The schedule you run: slots, capacity, the room, the instructor, bookings and attendance.",
+        "s1": "Publish a class or a series of them with a capacity.",
+        "s2": "Scan tickets at the door — paid ones are marked at once.",
+        "s3": "Cancel a class with a reason; everyone booked is told."
+      },
+      "co-passes": {
+        "why": "Passes you issue: visits, validity and the card the holder shows at the door.",
+        "s1": "Set the pass terms in your offer: visits and days.",
+        "s2": "Issue a pass by hand or let the till issue it on sale.",
+        "s3": "Count a visit at the door, or cancel one with a reason."
+      },
+      "co-supply": {
+        "why": "Orders to suppliers and the reorder rules that draft them for you at night.",
+        "s1": "Add a supplier, or order from the manufacturer through the passport.",
+        "s2": "Set a reorder rule: the threshold, the top-up level and the lead time.",
+        "s3": "Receive the delivery line by line — that is what raises your stock."
+      },
+      "co-price-requests": {
+        "why": "Wholesale price list for your dealers, and the negotiation when someone asks for a special price.",
+        "s1": "Set the list: a base price and discounts by volume, country or buyer.",
+        "s2": "Answer a request round by round until a number is agreed.",
+        "s3": "An agreed number becomes a price row — orders then use it by themselves."
+      },
+      "co-attestations": {
+        "why": "Confirmations by laboratories, certifiers and associations on the passports you own.",
+        "s1": "Ask an expert to confirm a block of your passport.",
+        "s2": "Wait for their signature — it carries a report number or a register link.",
+        "s3": "Edit the block and the confirmation goes stale: the expert checked another version."
+      },
+      "co-team": {
+        "why": "Your team: who is in it, what each may do, and which points they work with.",
+        "s1": "Invite a person by username — they must accept.",
+        "s2": "Build a role out of permissions, or take one of the templates.",
+        "s3": "Narrow a person to certain points when they work at one place only."
+      },
+      "co-dossiers": {
+        "why": "Closed dossiers of specialists who let your business read them, and the access you asked for.",
+        "s1": "Ask a specialist for access from their public card.",
+        "s2": "Read the documents they opened — we do not verify diplomas ourselves.",
+        "s3": "Hire the person through a team invitation when you decide."
+      },
+      "co-specialists": {
+        "why": "People open to offers, searchable by service line, employment type and city.",
+        "s1": "Search by what you need and where.",
+        "s2": "Send an offer with a message — links are not allowed in it.",
+        "s3": "Open the thread when they accept, and hire from there."
+      },
+      "co-staff": {
+        "why": "Employment contracts: hiring by contract, the notice period of the country, and parting by a written notice.",
+        "s1": "Prepare a contract: the role, the pay rate and the notice period.",
+        "s2": "Send it to the person; their signature creates the team membership.",
+        "s3": "Sign it from the business side — both signatures are timestamped."
+      },
+      "co-timesheet": {
+        "why": "Working time and accruals by month, counted from facts you already recorded: classes, manual entries, receipts and acts.",
+        "s1": "Record manual time for people whose work leaves no other trace.",
+        "s2": "Read the month: days, hours and the accrual by each contract.",
+        "s3": "Export the timesheet for your accountant.",
+        "s4": "Remember that payouts are not made here — there is no wallet yet."
+      },
+      "co-tasks": {
+        "why": "Assignments inside the team: who must do what, by when, and who accepted it.",
+        "s1": "Create a task with a priority, a deadline and an assignee.",
+        "s2": "The performer takes it, works and hands it in.",
+        "s3": "Someone else accepts the work — the one who handed it in cannot."
+      },
+      "co-chat": {
+        "why": "A single room for the whole team, where half of the talking that is not an assignment happens.",
+        "s1": "Write to the room — every member reads it, including viewers.",
+        "s2": "Mention a person with @ to send them a notification.",
+        "s3": "Withdraw your own message; the owner may withdraw anyone's."
+      },
+      "co-automation": {
+        "why": "Rules that act on your own facts: when something happens in the business, one action follows. Plus outgoing notifications to your own systems.",
+        "s1": "Read the event feed to see what the business records.",
+        "s2": "Build a rule: pick the event, the condition and one action.",
+        "s3": "Add a signed webhook if an external system should hear the same events."
+      },
+      "co-policies": {
+        "why": "Templates that fill in the defaults for new passports and offers, and the cashback limits for your own staff.",
+        "s1": "Create a template or take one of the ready four.",
+        "s2": "Make it the default, or attach it to a catalogue category.",
+        "s3": "Set the cashback range — your staff cannot go outside it."
+      },
+      "co-journal": {
+        "why": "Who changed what and when, in one unchangeable line each. It does not replace the history of a passport or a stock movement.",
+        "s1": "Read the latest entries to see what the team did.",
+        "s2": "Find the author of a change you did not expect.",
+        "s3": "Remember entries are never edited or deleted."
+      },
+      "launch-profile": {
+        "why": "The first step: who you are on the showcase — the name buyers see, the city, the description and the logo.",
+        "s1": "Fill in the showcase name and the city.",
+        "s2": "Add a description and a logo — the card looks empty without them.",
+        "s3": "Submit documents for verification if you will accept payments.",
+        "s4": "Critical fields go through moderation; the logo and hours do not."
+      },
+      "launch-activities": {
+        "why": "Tells the cabinet what you do, so it shows the sections you need and hides the rest.",
+        "s1": "Pick one or more kinds of activity.",
+        "s2": "Save — the sections appear at once.",
+        "s3": "Switch a single module by hand if the guess was wrong."
+      },
+      "launch-place": {
+        "why": "Where buyers find you: a point on the crypto map, or online only.",
+        "s1": "Add a point with the address and the hours.",
+        "s2": "Wait for moderation — only approved points reach the map.",
+        "s3": "Skip this step if you sell online only."
+      },
+      "launch-items": {
+        "why": "What you sell: a passport for the thing, your price, and where it is available.",
+        "s1": "Create the first passport through the wizard.",
+        "s2": "Set your price and the cashback rate.",
+        "s3": "Put stock on a shelf, or publish a class in the schedule."
+      },
+      "launch-marketing": {
+        "why": "Optional: an offer to followers and a banner on your card.",
+        "s1": "Create an offer with dates.",
+        "s2": "Add banner frames with text and a voice-over.",
+        "s3": "Send the banner to moderation — the offer does not need it."
+      },
+      "launch-payments": {
+        "why": "Turns the 'Pay' button on: your wallet, a shop in the payment cabinet, and the link number here.",
+        "s1": "Pass business verification — payments do not open before it.",
+        "s2": "Create a shop in the payment cabinet with your wallet.",
+        "s3": "Take the code from the payments page into the shop link title.",
+        "s4": "Paste the link number into the payments page.",
+        "s5": "Check the button on your own card as a buyer would see it."
+      },
+      "launch-publish": {
+        "why": "The last step: your card goes public and your points reach the map.",
+        "s1": "Make sure the card has a name, a city, a description and a logo.",
+        "s2": "Wait for the listing decision — it is made by a person.",
+        "s3": "Read the reason if it is refused, and submit again.",
+        "s4": "Watch the card go live on the showcase and on the map."
+      }
+    }
+  },
+  "walletPair": {
+    "title": "Connect your wallet by QR",
+    "lead": "Open the Trientes wallet on your phone, scan this code and confirm. The money then goes straight to your wallet.",
+    "start": "Connect wallet",
+    "starting": "Preparing…",
+    "qrLabel": "Pairing code",
+    "aim": "Point your wallet's camera at this code",
+    "orPaste": "Or paste this link into the wallet",
+    "copy": "Copy link",
+    "copied": "Copied",
+    "step1": "In the wallet: Shop → Connect a site",
+    "step2": "Scan the code or paste the link",
+    "step3": "The code {code} goes into the payment link's name — that is what proves the link is yours",
+    "waiting": "Waiting for the wallet…",
+    "until": "Code works until {time}",
+    "warning": "Show this code only from your own screen. Someone else's code gives them your payments.",
+    "another": "Get a new code",
+    "expired": "The code has expired. Take a new one.",
+    "done": {
+      "title": "Wallet connected",
+      "hint": "The payment button is on your pages now. The receiving coin is changed in the wallet."
+    },
+    "page": {
+      "title": "Connect a wallet",
+      "forPersonal": "You are connecting a wallet for your own payments.",
+      "forCompany": "You are connecting a wallet for {company}.",
+      "codeLabel": "Your code",
+      "copyCode": "Copy the code",
+      "step1": "Open the shop dashboard and sign in with your wallet",
+      "step2": "Create a payment link and put this code into its name",
+      "step3": "Paste the link's number below",
+      "openCabinet": "Open the shop dashboard",
+      "linkLabel": "Payment link number",
+      "connect": "Connect",
+      "saving": "Connecting…",
+      "delayed": "The change is scheduled: the previous link keeps working for a day.",
+      "toPanel": "Open payments"
+    },
+    "error": {
+      "unauth": "Sign in first.",
+      "csrf": "The page is stale — reload it and try again.",
+      "stale_login": "You signed in a while ago. Confirm it is you, then take the code.",
+      "too_many": "Too many codes in an hour. Try later.",
+      "not_found": "No such business, or you are not its owner.",
+      "suspended": "The business is suspended: payments cannot be connected.",
+      "code_unknown": "This code is unknown. Take a new one on the payments page.",
+      "code_used": "This code has already been used. Take a new one.",
+      "code_expired": "The code's time is up. Take a new one.",
+      "bad_link": "That is not a Trientes payment link.",
+      "link_missing": "The payment service does not know this link.",
+      "link_off": "This link is switched off in the shop dashboard.",
+      "link_later": "The payment service did not answer. Try again in a minute.",
+      "code_required": "The code is not in the link's name. Put it there and try again.",
+      "same_link": "This link is already connected.",
+      "no_channel": "Add Telegram or a confirmed email first: a change of the money's receiver has to be noticed.",
+      "contact_frozen": "Your contact changed less than a day ago — changes wait a day.",
+      "generic": "That did not work. Try again."
+    }
   }
 }

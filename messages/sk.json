@@ -2670,7 +2670,8 @@
         "sales": "Reklama a predaj",
         "salesHint": "Všetko vyššie plus pokladňa, reporty a účtovanie krypto; prijímanie platieb sa otvorí po kontrole spoločnosti.",
         "current": "Teraz: {mode}"
-      }
+      },
+      "readFirst": "Čo je toto? →"
     },
     "launch": {
       "title": "Spustenie podnikania",
@@ -14155,5 +14156,511 @@
       "same_link": "Táto linka je už pripojená"
     },
     "notify": {}
+  },
+  "help": {
+    "title": "Čo je to",
+    "pageTitle": "Pomocník: {name}",
+    "why": "Čo vám to prinesie",
+    "how": "Ako to používať",
+    "listen": "Prehrať",
+    "stop": "Zastaviť",
+    "try": "Vyskúšať",
+    "support": "Napísať podpore",
+    "back": "Späť",
+    "noVideo": "Nie je tu žiadne video. Nezaznamenávame obrazovku: platforma nemá video nástroje a sľúbené video, ktoré nikdy nepríde, je horšie ako žiadny sľub. Text nižšie je celý návod a môžete si ho nechať prečítať nahlas",
+    "consentTitle": "Skôr než to zapnete",
+    "consentHint": "Táto sekcia sa zapína odtiaľto, až keď si prečítate, čo robí",
+    "enable": "Zapnúť",
+    "enabled": "Už zapnuté",
+    "enableOwnerOnly": "Zapnúť to môže iba vlastník firmy",
+    "openSection": "Otvoriť sekciu",
+    "card": {
+      "me-notifications": {
+        "why": "Všetko, čo vám platforma oznámi, prichádza sem do jedného feedu, označené podľa zdroja, aby sa objednávka na vašu prácu nestratila, keď prechádzate platformu ako kupujúci",
+        "s1": "Otvorte feed a čítajte najnovšie záznamy navrchu",
+        "s2": "Filtrovaním podľa zdroja si zobrazte len ten typ, ktorý práve potrebujete",
+        "s3": "V profile si nastavte tiché hodiny a denný limit, aby kanály v noci mlčali"
+      },
+      "me-alerts": {
+        "why": "Dá vám vedieť, keď minca dosiahne vašu cenu alebo keď sa priblížite k miestu, ktoré berie krypto, aby ste nemuseli sledovať grafy",
+        "s1": "Pridajte upozornenie: vyberte mincu a cenu, na ktorej vám záleží",
+        "s2": "Pridajte geo upozornenie, ak chcete postrčenie v blízkosti miest, ktoré prijímajú krypto",
+        "s3": "Vymažte upozornenie, keď splní svoju úlohu — samo od seba nevyprší."
+      },
+      "me-interests": {
+        "why": "Určuje, čo vám ponúkneme po trase: palivo, jedlo, ubytovanie, obchody alebo miesta s hotovosťou, v rámci šírky koridoru, ktorú si zvolíte.",
+        "s1": "Označte, čo máte radi a čo už nikdy nechcete vidieť.",
+        "s2": "Nastavte šírku koridoru a to, ako ďaleko dopredu vás máme upozorniť.",
+        "s3": "Postavte trasu na mape — zoznam pozdĺž cesty sa prispôsobí týmto značkám."
+      },
+      "me-find-pro": {
+        "why": "Katalóg ľudí, ktorí prijímajú zákazky: elektrikári, tútori, sťahováci. Vidíte druh služby, zónu a či sú práve voľní.",
+        "s1": "Vyberte profesiu alebo otvorte celý zoznam.",
+        "s2": "Otvorte kartu a prečítajte si cenník, zónu a rozvrh.",
+        "s3": "Napíšte človeku alebo ho zavolajte na adresu z objednávkového formulára."
+      },
+      "me-specialist": {
+        "why": "Zmení váš účet na profesionálny profil: druhy služieb, zónu, kam dochádzate, rozvrh a verejnú stránku pod vaším používateľským menom.",
+        "s1": "Zapnite profil a nastavte svoje časové pásmo — bez neho sa rozvrh nedá čítať.",
+        "s2": "Pridajte druh služby: profesiu, cenu, zónu a pracovné hodiny.",
+        "s3": "Zverejnite riadok — objaví sa v katalógu a na mape.",
+        "s4": "Pozastavte riadok, keď ste preč: karta zostane, pin z mapy zmizne."
+      },
+      "me-orders": {
+        "why": "Každá objednávka služby, ktorú ste zadali alebo prijali, od prvého hovoru po podpísaný akt — s fotkami, rozpočtom a konečným hodnotením.",
+        "s1": "Otvoríte objednávku, aby ste videli, v akom je stave a čo sa od vás čaká.",
+        "s2": "Podpíšte rozpočet alebo akt, keď ho pošle druhá strana.",
+        "s3": "Ohodnoťte prácu po podpísaní aktu."
+      },
+      "me-offers": {
+        "why": "Podniky, ktoré si vás chcú najať, píšu sem. Vy rozhodnete, či sprístupníte svoj životopis a či sa vôbec budete rozprávať.",
+        "s1": "Zapnite „otvorený ponukám“ vo svojom profesionálnom profile.",
+        "s2": "Prečítajte si ponuku a prijmite ju alebo odmietnite s vysvetlením.",
+        "s3": "Zatvorte dvere podniku, ktorý píše stále dokola — viac sa k vám nedostane."
+      },
+      "me-self-employed": {
+        "why": "Jednoduché účtovníctvo bez firmy: faktúry a potvrdenky za vašu vlastnú prácu, výdavky s fotkami a prehľad po obdobiach.",
+        "s1": "Zapnite sekciu a pomenujte menu, v ktorej pracujete.",
+        "s2": "Vystavte faktúru z podpísaného rozpočtu a potvrdenku z podpísaného aktu.",
+        "s3": "Zaznamenajte výdavky s fotkou potvrdenky.",
+        "s4": "Otvorte prehľad, aby ste videli príjmy, výdavky a nezaplatené faktúry."
+      },
+      "me-advisor-clients": {
+        "why": "Podniky, ktoré vás pozvali ako daňového poradcu, s ich termínmi podaní a posledným mesiacom, ktorý ste uzavreli.",
+        "s1": "Počkajte na pozvanie od majiteľa podniku — sami sa pridať nemôžete.",
+        "s2": "Otvoríte klienta, aby ste si prečítali jeho hlavú knihu a uzavreli mesiac.",
+        "s3": "Znovu otvorte mesiac s odôvodnením, ak treba niečo opraviť."
+      },
+      "me-dossier": {
+        "why": "Vaše diplomy, licencie a certifikáty na jednom uzavretom mieste, zobrazené len podnikom, ktoré pustíte dnu — a vidíte, kto a kedy sa pozeral.",
+        "s1": "Pridajte dokument so súborom alebo odkazom na verejný register.",
+        "s2": "Odpovedzte podniku, ktorý žiada prístup: ku všetkému, len k časti, alebo vôbec nie.",
+        "s3": "Kedykoľvek prístup odoberte — prestane fungovať v tej istej sekunde."
+      },
+      "me-referrals": {
+        "why": "Odkazy, ktoré zdieľate na tovary, ktoré sa vám páčili. Ak niekto nakúpi cez váš odkaz, prisľúbený podiel predajcu sa zapíše pre vás.",
+        "s1": "Otvorte produktovú kartu a stlačte „Odporučiť“ — zobrazia sa odkaz a QR.",
+        "s2": "Zdieľajte odkaz; prvý človek, ktorý naň klikne, sa priradí k vám.",
+        "s3": "Sledujte nákup tu: stane sa pripraveným po uplynutí lehoty na vrátenie u predajcu."
+      },
+      "me-payments": {
+        "why": "Prijíma platby priamo do vašej vlastnej peňaženky, bez firmy a bez kontroly: odkaz, QR kód a tlačidlo pre váš web.",
+        "s1": "Prihláste sa do platobného môjho účtu pomocou peňaženky a vytvorte si tam obchod",
+        "s2": "Vezmite kód z tejto stránky a vložte ho do názvu odkazu na obchod",
+        "s3": "Vložte sem číslo odkazu — službu sa opýtame a uložíme ho",
+        "s4": "Zdieľajte odkaz alebo QR; peniaze idú do vašej peňaženky, nejdú cez nás"
+      },
+      "me-minis": {
+        "why": "Malé inzeráty od jednotlivca: domáce pečenie, zelenina zo záhrady, náhradný bicykel. Dva týždne na mape vo vašej zóne, bez potreby firmy",
+        "s1": "Odfoťte vec a nechajte asistenta napísať text",
+        "s2": "Nastavte zónu a cenu, potom zverejnite",
+        "s3": "Označte ako predané alebo predĺžte, keď uplynú dva týždne"
+      },
+      "me-pro-chats": {
+        "why": "Vaše konverzácie so špecialistami a súkromnými predajcami, vrátane každého kroku objednávky služby",
+        "s1": "Otvorte vlákno a prečítajte si celý príbeh, vrátane krokov objednávky",
+        "s2": "Priložte fotografiu, dokument alebo hlasovú správu, keď slová nestačia",
+        "s3": "Zatvorte vlákno, ktoré už nechcete — druhá strana doň nemôže písať"
+      },
+      "me-price-requests": {
+        "why": "Žiadosti, ktoré ste poslali predajcovi o špeciálnu cenu, kolo za kolom, až po dohodnuté číslo",
+        "s1": "Požiadajte o cenu z karty produktu, kde to predajca umožňuje",
+        "s2": "Odpovedzte na protiponuku predajcu alebo ju prijmite",
+        "s3": "Ukážte dohodnutú cenu predajcovi — jeho pokladňa za ňu môže predať"
+      },
+      "me-product-invites": {
+        "why": "Pozvánky, aby ste pomohli udržiavať produktový pas: výrobca alebo predajca otvorí niektoré jeho bloky pre vašu firmu",
+        "s1": "Prečítajte si, ktoré bloky sú otvorené a na ako dlho",
+        "s2": "Prijmite jednou z vašich firiem — jej názov prejde do histórie pasu",
+        "s3": "Opustite pas, keď je práca hotová"
+      },
+      "me-cases": {
+        "why": "Žiadosti, ktoré ste poslali platforme — firma, miesto na mape, karta mince — s ich termínmi a vláknom, kde odpovedáme",
+        "s1": "Otvorte prípad, aby ste videli jeho fázu a čo sa od vás očakáva",
+        "s2": "Odpovedzte hodnotiteľovi vo vlákne; hodiny stoja, kým na vás čakáme",
+        "s3": "Odošlite znova po zamietnutí — prípad sa znovu otvorí s novým termínom"
+      },
+      "me-companies": {
+        "why": "Firmy, ktoré vlastníte alebo v nich pracujete, každá s vlastným mojím účtom, tímom a sekciami",
+        "s1": "Zaregistrujte firmu alebo prijmite pozvanie do nej",
+        "s2": "Otvorte firmu a dostanete sa k jej výkladnej skrini, tovaru, pokladni a reportom",
+        "s3": "Opustite tím, do ktorého už nepatríte — váš vlastný profil zostáva"
+      },
+      "me-coins": {
+        "why": "Karty mincí, ktoré spravujete: fakty o sieti, ponuka, trhy a cenový index vašej mince",
+        "s1": "Prevzatím si nárokujte kartu zo stránky mince alebo odošlite novú",
+        "s2": "Vyplňte kartu — každé číslo, ktoré vieme overiť, čítame z chainu sami",
+        "s3": "Sledujte nezhody: vašu deklaráciu ukážeme vedľa nameranej skutočnosti"
+      },
+      "me-exchanges": {
+        "why": "Zaradenia búrz, ktoré ste odoslali, s ich stavom moderácie",
+        "s1": "Odošlite burzu z jej stránky alebo z katalógu",
+        "s2": "Odpovedzte hodnotiteľovi vo vlákne prípadu, ak niečo chýba",
+        "s3": "Sledujte, ako sa karta stane verejnou po schválení žiadosti"
+      },
+      "me-support": {
+        "why": "Priame spojenie s platformou: téma, vaše slová a prípad s termínom a odpoveďou",
+        "s1": "Vyberte tému — platba, cashback, objednávka, účet, overenie, iné",
+        "s2": "Napíšte alebo nadiktujte problém; priložte odkaz na to, čo máte na mysli",
+        "s3": "Prečítajte si odpoveď vo vlákne; žiadosť uzavrieme s výsledkom"
+      },
+      "me-messages": {
+        "why": "Vaše konverzácie s obchodmi: jedno vlákno na obchod, obchod odpovedá jedným hlasom",
+        "s1": "Napíšte obchodu z jeho karty",
+        "s2": "Označte, čoho sa otázka týka — napríklad kurzu",
+        "s3": "Odpoveď si prečítajte tu; obchod na vašej strane nevidí meno pracovníka"
+      },
+      "me-subscriptions": {
+        "why": "Obchody, ktoré sledujete, a čo vám smú posielať",
+        "s1": "Na karte obchodu stlačte „Sledovať“ a začnite",
+        "s2": "Stlmte obchod, o ktorého ponuky nestojíte",
+        "s3": "Vypnite ponuky úplne jedným prepínačom — je silnejší než ktorýkoľvek obchod"
+      },
+      "me-classes": {
+        "why": "Kurzy, na ktoré ste sa prihlásili, ich vstupenky, živý odkaz a čo si priniesť",
+        "s1": "Prihláste sa z stránky kurzu a zvoľte spôsob platby",
+        "s2": "Pri dverách otvorte vstupenku — štúdio naskenuje jej QR",
+        "s3": "Zrušte alebo presuňte rezerváciu, kým je zrušenie ešte bez poplatku"
+      },
+      "me-passes": {
+        "why": "Permanentky, ktoré ste kúpili: zostávajúce vstupy, platné dátumy a karta, ktorú ukazujete pri dverách",
+        "s1": "Aktivujte permanentku kódom z potvrdzovacieho e-mailu o nákupe",
+        "s2": "Pri dverách ukážte kartu — štúdio odpočíta vstup",
+        "s3": "Sledujte, čo zostáva: permanentka exspiruje podľa dátumu alebo podľa počtu vstupov"
+      },
+      "me-courses": {
+        "why": "Videokurzy, ku ktorým máte prístup, lekciu po lekcii, aj so zariadeniami, z ktorých pozeráte",
+        "s1": "Pripojte doklad o nákupe, aby ste si otvorili prístup",
+        "s2": "Pozrite si lekciu; prvá platená zaregistruje toto zariadenie",
+        "s3": "Odpojte zariadenie, keď meníte telefón"
+      },
+      "me-receipts": {
+        "why": "Bloky z vašich nákupov: čo, kde, koľko dane a aký cashback predajca sľúbil",
+        "s1": "Uložte si blok do účtu z QR kódu, ktorý predajca ukáže",
+        "s2": "Otvorte blok a prečítajte si položky, šaržu a záruku",
+        "s3": "Požiadajte o vrátenie z bloku, kým trvá lehota na vrátenie"
+      },
+      "me-loyalty": {
+        "why": "Vaša úroveň v sieti a o koľko zvyšuje mieru cashbacku predajcu",
+        "s1": "Prečítajte si rebrík: prahy sú v každom obchode rovnaké",
+        "s2": "Sledujte mieru predajcu na karte produktu — vaša úroveň ju zvyšuje",
+        "s3": "Pamätajte, že sa zatiaľ nič nepripisuje: platforma nemá peňaženku"
+      },
+      "me-admin": {
+        "why": "Vstup do administrácie platformy pre personálne účty",
+        "s1": "Otvorte fronty a vezmite si prípad",
+        "s2": "Odpovedzte žiadateľovi vo vlákne",
+        "s3": "Podpíšte svoju časť rozhodnutia — druhý podpis patrí niekomu inému"
+      },
+      "me-appearance": {
+        "why": "Umožní vám farebne odlíšiť sekcie môjho účtu, aby tie, ktoré často používate, viac vynikli",
+        "s1": "Vyberte sekciu z palety",
+        "s2": "Zvoľte jej farbu — rámček dlaždice a ikona sa jej prispôsobia",
+        "s3": "Vymažte farbu, aby ste sekciu vrátili do predvoleného vzhľadu"
+      },
+      "co-points": {
+        "why": "Miesta, kde prijímate zákazníkov: obchody, kancelárie, bankomaty alebo predajné miesta. Schválené miesto sa zobrazí na krypto mape",
+        "s1": "Pridajte miesto s jeho adresou, otváracími hodinami a typom",
+        "s2": "Počkajte na moderovanie — na mapu idú len schválené miesta",
+        "s3": "Hodiny upravujte voľne; presunutie miesta ho pošle späť na moderovanie"
+      },
+      "co-payments": {
+        "why": "Pripája vašu vlastnú peňaženku, aby vám kupujúci mohli zaplatiť z karty obchodu, stránky produktu alebo widgetu. Peniaze idú do vašej peňaženky, nikdy cez nás.",
+        "s1": "Najprv prejdite firemným overením — platby sa otvoria po ňom.",
+        "s2": "Prihláste sa do platobného môjho účtu svojou peňaženkou a vytvorte obchod.",
+        "s3": "Vezmite kód z tejto stránky a vložte ho do názvu odkazu na obchod.",
+        "s4": "Vložte sem číslo odkazu — službu sa opýtame a uložíme ho.",
+        "s5": "Tlačidlo „Oplatíť“ sa na vašej karte zobrazí samo."
+      },
+      "co-products": {
+        "why": "Produktové pasy: čo je to za vec. Jeden pas na jednu vec na svete, vypĺňaný predajcami a potvrdzovaný výrobcom.",
+        "s1": "Vytvorte pas alebo priraďte svoju ponuku k už existujúcemu.",
+        "s2": "Vyplňte názov, kategóriu a aspoň jednu fotku — to je prvá úroveň.",
+        "s3": "Publikujte ho: váš podpis odošle pas do zdieľaného cloudu.",
+        "s4": "Pridajte svoju cenu a sklad, aby kupujúci vedeli nájsť, kde ho získať."
+      },
+      "co-terms": {
+        "why": "Vaše pravidlá predaja ako jeden dokument s verziou. Verzia, ktorú kupujúci prijal, zostáva pri jeho nákupe.",
+        "s1": "Vezmite šablónu — pokrýva právne minimum vašej krajiny.",
+        "s2": "Napíšte vlastné ustanovenia: výnimky, zrušenie, doručenie, platba kryptom.",
+        "s3": "Publikujte verziu; kupujúci ju vidia z karty obchodu aj z každého dokladu."
+      },
+      "co-pricing": {
+        "why": "Sadzby cashbacku, ktoré sľubujete: jedna pre všetko, jedna na kategóriu, jedna na produkt. Vyhráva sadzba najbližšia k produktu.",
+        "s1": "Nastavte základnú sadzbu pre všetko, čo predávate.",
+        "s2": "Prepíšte ju pre kategóriu alebo jednotlivý produkt, kde to potrebujete.",
+        "s3": "Vyčistite pole, aby ste sľub stiahli — prázdne pole nie je nula."
+      },
+      "co-promos": {
+        "why": "Ponuky, ktoré posielate ľuďom, čo vás sledujú, a ponuky zobrazené na vašej karte a pri vašich miestach.",
+        "s1": "Vytvorte ponuku s dátumami a tým, čo prináša.",
+        "s2": "Pošlite ju sledovateľom — jedno rozoslanie denne a len raz na ponuku.",
+        "s3": "Sledujte doručenia, preskočenia s dôvodom a kliknutia."
+      },
+      "co-ads": {
+        "why": "Bannerové materiály na vašej karte a v navigátore: snímky, text, promo kód, voice-over a jedna akcia.",
+        "s1": "Pridajte snímky — až osem na materiál, naraz.",
+        "s2": "Napíšte text a nahrajte alebo vygenerujte voice-over.",
+        "s3": "Pošlite ho na moderáciu: recenzent uvidí presne to, čo kupujúci."
+      },
+      "co-brand-qr": {
+        "why": "Spraví každý QR vášho biznisu vaším: farby, vaša značka v strede, popis — a my overíme, že sa stále dá naskenovať.",
+        "s1": "Vyberte farbu modulov; zmeriame kontrast voči bielej.",
+        "s2": "Pridajte svoju značku z karty alebo nahrajte štvorcovú.",
+        "s3": "Uložte — nastavenie, ktoré sa nedá naskenovať, sa vôbec neuloží."
+      },
+      "co-customers": {
+        "why": "Správy od kupujúcich: jedno vlákno na kupujúceho, váš obchod odpovedá jedným hlasom.",
+        "s1": "Prečítajte si nové vlákno — dlaždica ukazuje neprečítané.",
+        "s2": "Odpovedzte; kupujúci vidí obchod, nie zamestnanca.",
+        "s3": "Zablokujte kupujúceho, ktorý dvere zneužíva, s dôvodom, ktorý si necháte interne."
+      },
+      "co-reviews": {
+        "why": "Recenzie a otázky o veciach, ktoré predávate, a vaša verejná odpoveď pod nimi.",
+        "s1": "Prečítajte si recenziu: napísať ju môže len kupujúci s potvrdeným nákupom.",
+        "s2": "Odpovedzte na ňu raz — po vašej odpovedi kupujúci nemôže text upraviť.",
+        "s3": "Nahláste recenziu platforme, ak porušuje pravidlá; na vaše slovo ju sami od seba neskrývame."
+      },
+      "co-crm": {
+        "why": "Vaši kupujúci v skupinách: stáli, noví, spiaci, sledovatelia bez nákupu. Skupiny zúžia rozoslanie, nikdy ho nerozšíria.",
+        "s1": "Otvorte skupinu, aby ste videli, kto v nej je a koľkým možno napísať.",
+        "s2": "Otvorte kartu kupujúceho a pozrite si jeho nákupnú históriu vo vašom obchode.",
+        "s3": "Pošlite ponuku skupine — iba sledovateľom, pričom sa čerpá denná kvóta."
+      },
+      "co-sales": {
+        "why": "Pokladňa: predaj zloží tovar z police a vystaví účtenku. Peniaze sa prijímajú mimo platformy.",
+        "s1": "Vyberte policu, položku a množstvo; cena sa berie z vašej ponuky.",
+        "s2": "Uveďte, ako kupujúci zaplatil — hotovosť, karta, prevod alebo crypto.",
+        "s3": "Zaevidujte predaj; účtenka dostane číslo a zásoba sa zníži.",
+        "s4": "Ukážte QR účtenky, aby si ju kupujúci mohol uložiť do svojho účtu."
+      },
+      "co-returns": {
+        "why": "Žiadosti o vrátenie od kupujúcich, vaša odpoveď a spor, ak žiadosť odmietnete.",
+        "s1": "Prečítajte si žiadosť: kupujúci uvedie dôvod a môže priložiť fotografie.",
+        "s2": "Prijmite ju — tým sa účtenka zruší a tovar sa vráti na sklad.",
+        "s3": "Odmietnite s dôvodom; kupujúci potom môže požiadať platformu, aby zasiahla."
+      },
+      "co-reports": {
+        "why": "Čísla podľa obdobia: účtenky, tržby, daň, zľavy, cashback, po dňoch, podľa spôsobu platby, miesta a pokladníka.",
+        "s1": "Vyberte obdobie a prečítajte si súhrn.",
+        "s2": "Exportujte účtenky alebo riadky ako súbor pre svojho účtovníka.",
+        "s3": "Vystavte API kľúč, ak má vaše vlastné riešenie čítať tie isté čísla."
+      },
+      "co-crypto": {
+        "why": "Účtovanie mincí: adresy, prichádzajúce platby, konverzie, výbery a kurzový rozdiel podľa vašich záznamov.",
+        "s1": "Pridajte prijímaciu adresu — skontrolujeme jej formát pre sieť.",
+        "s2": "Zaevidujte operácie, ktoré pokladňa nevidí: konverzie a výbery.",
+        "s3": "Sledujte sankčnú kontrolu: zhoda označí riadok, neblokuje ho."
+      },
+      "co-accounting": {
+        "why": "Prvotné účtovníctvo: denník podvojných zápisov a primárne doklady za nimi, pripravené na odovzdanie.",
+        "s1": "Pomenujte účtovnú menu — bez nej nie sú žiadne súčty.",
+        "s2": "Prečítajte si denník: každý zápis vzniká z účtenky, pohybu alebo mincovej operácie.",
+        "s3": "Exportujte denník ako súbor pre svojho účtovníka alebo poradcu.",
+        "s4": "Uzavrite mesiac, keď poradca povie, že je hotový."
+      },
+      "co-warehouses": {
+        "why": "Sklady a police, zásoba na nich a každý pohyb, ktorý ju zmenil.",
+        "s1": "Vytvorte policu na jednom zo svojich miest alebo veľkoobchodný sklad.",
+        "s2": "Zaevidujte prichádzajúcu dodávku s jej nákupnou cenou a šaržou.",
+        "s3": "Presúvajte tovar medzi skladmi; pomenovaný dopravca z toho urobí tranzit."
+      },
+      "co-classes": {
+        "why": "Rozvrh, ktorý vediete: sloty, kapacita, miestnosť, inštruktor, rezervácie a dochádzka.",
+        "s1": "Zverejnite hodinu alebo ich sériu s kapacitou.",
+        "s2": "Skenujte lístky pri dverách — zaplatené sa označia okamžite.",
+        "s3": "Zrušte hodinu s dôvodom; všetkým s rezerváciou príde správa."
+      },
+      "co-passes": {
+        "why": "Permanentky, ktoré vydávate: návštevy, platnosť a karta, ktorú držiteľ ukazuje pri dverách.",
+        "s1": "Nastavte podmienky permanentky vo svojej ponuke: počet návštev a dni.",
+        "s2": "Vydajte permanentku ručne alebo nechajte pokladňu, aby ju vystavila pri predaji.",
+        "s3": "Zapíšte návštevu pri dverách alebo ju s dôvodom zrušte."
+      },
+      "co-supply": {
+        "why": "Objednávky dodávateľom a pravidlá doobjednávania, ktoré vám ich v noci pripravia v návrhu.",
+        "s1": "Pridajte dodávateľa alebo objednávajte od výrobcu cez pas.",
+        "s2": "Nastavte pravidlo doobjednávania: prah, cieľovú zásobu a dodaciu lehotu.",
+        "s3": "Prijímajte dodávky položku po položke — to je to, čo zvyšuje váš sklad"
+      },
+      "co-price-requests": {
+        "why": "Veľkoobchodný cenník pre vašich dealerov a vyjednávanie, keď niekto požiada o špeciálnu cenu",
+        "s1": "Nastavte zoznam: základnú cenu a zľavy podľa objemu, krajiny alebo kupujúceho",
+        "s2": "Odpovedajte na žiadosť kolo za kolom, kým sa nedohodne číslo",
+        "s3": "Dohodnuté číslo sa stane cenovým riadkom — objednávky ho potom používajú samy"
+      },
+      "co-attestations": {
+        "why": "Potvrdenia od laboratórií, certifikačných orgánov a asociácií v pasoch, ktoré vlastníte",
+        "s1": "Požiadajte experta, aby potvrdil blok vášho pasu",
+        "s2": "Počkajte na ich podpis — nesie číslo správy alebo odkaz na register",
+        "s3": "Upravte blok a potvrdenie sa stane neplatným: expert kontroloval inú verziu"
+      },
+      "co-team": {
+        "why": "Váš tím: kto v ňom je, čo každý môže robiť a s ktorými miestami pracuje",
+        "s1": "Pozvite osobu podľa používateľského mena — musí pozvanie prijať",
+        "s2": "Postavte rolu z povolení alebo použite jednu zo šablón",
+        "s3": "Obmedzte osobu na určité miesta, keď pracuje len na jednom mieste"
+      },
+      "co-dossiers": {
+        "why": "Uzavreté spisy špecialistov, ktorí vášmu podniku umožnili ich čítať, a prístupy, o ktoré ste požiadali",
+        "s1": "Požiadajte špecialistu o prístup z jeho verejnej karty",
+        "s2": "Čítajte dokumenty, ktoré otvoril — diplomy sami neoverujeme",
+        "s3": "Keď sa rozhodnete, najmíte osobu cez pozvánku do tímu"
+      },
+      "co-specialists": {
+        "why": "Ľudia otvorení ponukám, vyhľadateľní podľa druhu služby, typu zamestnania a mesta",
+        "s1": "Hľadajte podľa toho, čo potrebujete a kde",
+        "s2": "Pošlite ponuku so správou — odkazy v nej nie sú povolené",
+        "s3": "Otvorte vlákno, keď ju prijmú, a odtiaľ ich najmite"
+      },
+      "co-staff": {
+        "why": "Pracovné zmluvy: prijatie do práce na základe zmluvy, výpovedná lehota krajiny a rozchod písomnou výpoveďou",
+        "s1": "Pripravte zmluvu: rolu, sadzbu odmeny a výpovednú lehotu",
+        "s2": "Pošlite ju osobe; jej podpis vytvorí členstvo v tíme",
+        "s3": "Podpíšte ju zo strany podniku — oba podpisy sú časovo označené"
+      },
+      "co-timesheet": {
+        "why": "Pracovný čas a nároky podľa mesiaca, spočítané z faktov, ktoré ste už zaznamenali: hodín, ručných záznamov, účteniek a aktov",
+        "s1": "Zaznamenajte ručný čas pre ľudí, ktorých práca nezanecháva inú stopu",
+        "s2": "Prečítajte mesiac: dni, hodiny a nárok podľa každej zmluvy",
+        "s3": "Exportujte výkaz pracovného času pre svojho účtovníka",
+        "s4": "Pamätajte, že výplaty sa tu nerobia — peňaženka tu zatiaľ nie je"
+      },
+      "co-tasks": {
+        "why": "Úlohy v rámci tímu: kto čo musí urobiť, dokedy a kto to prijal",
+        "s1": "Vytvorte úlohu s prioritou, termínom a pridelenou osobou",
+        "s2": "Realizátor ju prevezme, pracuje na nej a odovzdá ju",
+        "s3": "Niekto iný prácu prijme — ten, kto ju odovzdal, nemôže"
+      },
+      "co-chat": {
+        "why": "Jedna miestnosť pre celý tím, kde prebieha polovica rozhovorov, ktoré nie sú úlohami",
+        "s1": "Napíšte do miestnosti — každý člen si to prečíta, vrátane divákov",
+        "s2": "Spomeňte osobu pomocou @, aby ste jej poslali upozornenie",
+        "s3": "Stiahnite svoju vlastnú správu; vlastník môže stiahnuť správy kohokoľvek"
+      },
+      "co-automation": {
+        "why": "Pravidlá, ktoré vychádzajú z vašich vlastných údajov: keď sa v podnikaní niečo stane, nasleduje jedna akcia. Plus odchádzajúce notifikácie do vašich vlastných systémov",
+        "s1": "Čítajte kanál udalostí, aby ste videli, čo podnik zaznamenáva",
+        "s2": "Vytvorte pravidlo: vyberte udalosť, podmienku a jednu akciu",
+        "s3": "Pridajte podpísaný webhook, ak má rovnaké udalosti prijímať aj externý systém"
+      },
+      "co-policies": {
+        "why": "Šablóny, ktoré doplnia predvolené nastavenia pre nové pasy a ponuky a limity cashbacku pre vašich vlastných zamestnancov",
+        "s1": "Vytvorte šablónu alebo si vezmite jednu zo štyroch pripravených",
+        "s2": "Nastavte ju ako predvolenú alebo ju priraďte ku kategórii katalógu",
+        "s3": "Nastavte rozpätie cashbacku — vaši zamestnanci z neho nemôžu vybočiť"
+      },
+      "co-journal": {
+        "why": "Kto čo a kedy zmenil, v jednom nemennom riadku na každú zmenu. Nenahrádza históriu pasu alebo pohybu zásob",
+        "s1": "Prečítajte si posledné záznamy a zistite, čo tím urobil",
+        "s2": "Nájdite autora zmeny, ktorú ste nečakali",
+        "s3": "Pamätajte, že záznamy sa nikdy neupravujú ani neodstraňujú"
+      },
+      "launch-profile": {
+        "why": "Prvý krok: kto ste vo výklade — názov, ktorý vidia kupujúci, mesto, popis a logo",
+        "s1": "Vyplňte názov výkladu a mesto",
+        "s2": "Pridajte popis a logo — karta bez nich pôsobí prázdno",
+        "s3": "Odošlite dokumenty na overenie, ak budete prijímať platby",
+        "s4": "Kritické polia prechádzajú moderovaním; logo a otváracie hodiny nie"
+      },
+      "launch-activities": {
+        "why": "Povie môjmu účtu, čomu sa venujete, aby zobrazil sekcie, ktoré potrebujete, a ostatné skryl",
+        "s1": "Vyberte jeden alebo viac druhov činnosti",
+        "s2": "Uložte — sekcie sa zobrazia okamžite",
+        "s3": "Ručne prepnete jednotlivý modul, ak bol odhad nesprávny"
+      },
+      "launch-place": {
+        "why": "Kde vás kupujúci nájdu: miesto na krypto mape alebo iba online",
+        "s1": "Pridajte miesto s adresou a otváracími hodinami",
+        "s2": "Počkajte na moderovanie — iba schválené miesta sa dostanú na mapu",
+        "s3": "Tento krok preskočte, ak predávate iba online"
+      },
+      "launch-items": {
+        "why": "Čo predávate: pas pre vec, vaša cena a kde je dostupná",
+        "s1": "Vytvorte prvý pas pomocou sprievodcu",
+        "s2": "Nastavte svoju cenu a mieru cashbacku",
+        "s3": "Umiestnite zásobu na poličku alebo zverejnite hodinu v rozvrhu"
+      },
+      "launch-marketing": {
+        "why": "Voliteľné: ponuka pre sledujúcich a banner na vašej karte",
+        "s1": "Vytvorte ponuku s dátumami",
+        "s2": "Pridajte rámce banneru s textom a hlasovým komentárom",
+        "s3": "Pošlite banner na moderovanie — ponuka to nepotrebuje"
+      },
+      "launch-payments": {
+        "why": "Zapína tlačidlo „Opłatiť“: vaša peňaženka, obchod v platobnom účte a číslo odkazu tu",
+        "s1": "Prejdite firemným overením — platby sa predtým neotvoria",
+        "s2": "Vytvorte obchod v platobnom účte s vašou peňaženkou",
+        "s3": "Zoberte kód zo stránky platieb do názvu odkazu obchodu",
+        "s4": "Vložte číslo odkazu do stránky platieb",
+        "s5": "Skontrolujte tlačidlo na vlastnej karte tak, ako by ho videl kupujúci"
+      },
+      "launch-publish": {
+        "why": "Posledný krok: vaša karta sa stane verejnou a vaše miesta sa dostanú na mapu",
+        "s1": "Uistite sa, že karta má názov, mesto, popis a logo",
+        "s2": "Počkajte na rozhodnutie o zaradení — robí ho človek",
+        "s3": "Ak je žiadosť zamietnutá, prečítajte si dôvod a odošlite ju znova",
+        "s4": "Sledujte, ako sa karta zobrazí vo vitríne a na mape"
+      }
+    }
+  },
+  "walletPair": {
+    "title": "Pripojte svoju peňaženku pomocou QR",
+    "lead": "Otvorte peňaženku Trientes v telefóne, naskenujte tento kód a potvrďte. Peniaze potom pôjdu priamo do vašej peňaženky.",
+    "start": "Pripojiť peňaženku",
+    "starting": "Pripravuje sa…",
+    "qrLabel": "Párovací kód",
+    "aim": "Namieste kameru peňaženky na tento kód",
+    "orPaste": "Alebo vložte tento odkaz do peňaženky",
+    "copy": "Kopírovať odkaz",
+    "copied": "Skopírované",
+    "step1": "V peňaženke: Obchod → Pripojiť stránku",
+    "step2": "Naskenujte kód alebo vložte odkaz",
+    "step3": "Kód {code} sa zadáva do názvu platobného odkazu — tým sa preukazuje, že odkaz je váš",
+    "waiting": "Čaká sa na peňaženku…",
+    "until": "Kód platí do {time}",
+    "warning": "Ukazujte tento kód iba z vlastnej obrazovky. Cudzí kód priraďuje vaše platby niekomu inému.",
+    "another": "Získať nový kód",
+    "expired": "Kód vypršal. Vezmite si nový.",
+    "done": {
+      "title": "Peňaženka pripojená",
+      "hint": "Tlačidlo „Opalatiť“ je teraz na vašich stránkach. Prijímaná minca sa mení v peňaženke."
+    },
+    "page": {
+      "title": "Pripojiť peňaženku",
+      "forPersonal": "Pripájate peňaženku pre svoje vlastné platby.",
+      "forCompany": "Pripájate peňaženku pre {company}.",
+      "codeLabel": "Váš kód",
+      "copyCode": "Kopírovať kód",
+      "step1": "Otvorte nástenku obchodu a prihláste sa so svojou peňaženkou",
+      "step2": "Vytvorte platobný odkaz a vložte tento kód do jeho názvu",
+      "step3": "Vložte číslo odkazu nižšie",
+      "openCabinet": "Otvoriť nástenku obchodu",
+      "linkLabel": "Číslo platobného odkazu",
+      "connect": "Pripojiť",
+      "saving": "Pripája sa…",
+      "delayed": "Zmena je naplánovaná: predchádzajúci odkaz bude fungovať ešte deň.",
+      "toPanel": "Otvoriť platby"
+    },
+    "error": {
+      "unauth": "Najprv sa prihláste.",
+      "csrf": "Stránka je zastaraná — znovu ju načítajte a skúste to znova.",
+      "stale_login": "Prihlásili ste sa už dávnejšie. Potvrďte, že ste to vy, a potom si vezmite kód.",
+      "too_many": "Príliš veľa kódov za hodinu. Skúste neskôr.",
+      "not_found": "Takýto podnik neexistuje alebo nie ste jeho vlastník.",
+      "suspended": "Podnik je pozastavený: platby nie je možné pripojiť.",
+      "code_unknown": "Tento kód nie je známy. Vezmite si nový na stránke platieb.",
+      "code_used": "Tento kód už bol použitý. Vezmite si nový.",
+      "code_expired": "Tomuto kódu vypršal čas. Vezmite si nový.",
+      "bad_link": "Toto nie je platobný odkaz Trientes.",
+      "link_missing": "Platobná služba tento odkaz nepozná.",
+      "link_off": "Tento odkaz je v nástenke obchodu vypnutý.",
+      "link_later": "Platobná služba neodpovedala. Skúste to o minútu znova.",
+      "code_required": "V názve odkazu nie je kód. Vložte ho tam a skúste to znova.",
+      "same_link": "Tento odkaz je už pripojený.",
+      "no_channel": "Najprv pridajte Telegram alebo potvrdený e-mail: zmenu príjemcu peňazí je potrebné zaznamenať.",
+      "contact_frozen": "Váš kontakt sa zmenil pred menej ako dňom — zmeny čakajú deň.",
+      "generic": "Toto nevyšlo. Skúste to znova."
+    }
   }
 }

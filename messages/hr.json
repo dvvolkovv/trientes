@@ -2670,7 +2670,8 @@
         "sales": "Oglašavanje i prodaja",
         "salesHint": "Sve navedeno plus blagajna, izvještaji i kripto-računovodstvo; prihvat plaćanja otvara se nakon provjere tvrtke.",
         "current": "Sada: {mode}"
-      }
+      },
+      "readFirst": "Što je ovo? →"
     },
     "launch": {
       "title": "Pokretanje poslovanja",
@@ -14155,5 +14156,511 @@
       "same_link": "Ova poveznica je već povezana"
     },
     "notify": {}
+  },
+  "help": {
+    "title": "Što je ovo?",
+    "pageTitle": "Pomoć: {name}",
+    "why": "Što vam donosi",
+    "how": "Kako ga koristiti",
+    "listen": "Preslušati",
+    "stop": "Zaustaviti",
+    "try": "Isprobati",
+    "support": "Pisati podršci",
+    "back": "Natrag",
+    "noVideo": "Ovdje nema videozapisa. Ne generiramo snimke zaslona: platforma nema alate za video, a obećanje videa koji se nikada ne pojavi gore je od izostanka obećanja. Tekst u nastavku je cjelovita uputa, a možete zatražiti i da se pročita naglas",
+    "consentTitle": "Prije nego što ovo uključite",
+    "consentHint": "Ovaj se odjeljak uključuje ovdje, nakon što pročitate što radi.",
+    "enable": "Uključiti",
+    "enabled": "Već uključeno",
+    "enableOwnerOnly": "Samo vlasnik poslovnog računa može ovo uključiti.",
+    "openSection": "Otvoriti odjeljak",
+    "card": {
+      "me-notifications": {
+        "why": "Sve što vam platforma javlja stiže ovdje u jedan feed, označeno izvorom, tako da se narudžba za vaš rad ne izgubi dok pregledavate kao kupac.",
+        "s1": "Otvoriti feed i pročitati najnovije unose na vrhu.",
+        "s2": "Filtrirati po izvoru kada vam treba samo jedna vrsta.",
+        "s3": "Postaviti mirne sate i dnevno ograničenje u profilu kako bi kanali noću šutjeli."
+      },
+      "me-alerts": {
+        "why": "Obavještava vas kada kovanica dosegne vašu cijenu ili kada se približite lokaciji koja prima kripto, tako da ne morate gledati grafikone.",
+        "s1": "Dodati upozorenje: odabrati kovanicu i cijenu koja vam je važna.",
+        "s2": "Dodati geo-upozorenje ako želite poticaj u blizini lokacija koje prihvaćaju kripto.",
+        "s3": "Izbrisati upozorenje kada je obavilo svoj posao — ne istječe samo od sebe."
+      },
+      "me-interests": {
+        "why": "Oblikuje ono što nudimo uz rutu: gorivo, hranu, smještaj, trgovine ili bankomate, unutar širine koridora koji odaberete.",
+        "s1": "Označiti što vam se sviđa i što nikada ne želite vidjeti.",
+        "s2": "Postaviti širinu koridora i koliko unaprijed vas treba upozoriti.",
+        "s3": "Iscrtati rutu na karti — popis uz put prati ove oznake."
+      },
+      "me-find-pro": {
+        "why": "Katalog ljudi koji primaju narudžbe: električari, instruktori, selidbari. Vidite vrstu usluge, zonu i jesu li slobodni upravo sada.",
+        "s1": "Odabrati profesiju ili otvoriti cijeli popis.",
+        "s2": "Otvoriti karticu da biste pročitali cjenik, zonu i raspored.",
+        "s3": "Pisati osobi ili je pozvati na adresu iz obrasca narudžbe."
+      },
+      "me-specialist": {
+        "why": "Pretvara vaš račun u profesionalni profil: vrste usluga, zona u koju dolazite, raspored i javna stranica pod vašim korisničkim imenom.",
+        "s1": "Uključiti profil i postaviti svoju vremensku zonu — bez nje se raspored ne može čitati.",
+        "s2": "Dodati vrstu usluge: profesiju, cijenu, zonu i radno vrijeme.",
+        "s3": "Objaviti uslugu — pojavljuje se u katalogu i na karti.",
+        "s4": "Pauzirati uslugu dok ste odsutni: kartica ostaje, oznaka nestaje s karte."
+      },
+      "me-orders": {
+        "why": "Svaka narudžba usluge koju ste dali ili primili, od prvog poziva do potpisanog akta — s fotografijama, predračunom i konačnom ocjenom.",
+        "s1": "Otvoriti narudžbu da biste vidjeli u kojoj je fazi i što se očekuje od vas.",
+        "s2": "Potpisati predračun ili akt kada ga druga strana pošalje.",
+        "s3": "Ocijeniti rad nakon što je akt potpisan."
+      },
+      "me-offers": {
+        "why": "Poslovni subjekti koji vas žele angažirati pišu ovdje. Vi odlučujete hoćete li otvoriti svoj životopis i hoćete li uopće razgovarati.",
+        "s1": "Uključiti „otvoren za ponude” u svom profesionalnom profilu.",
+        "s2": "Pročitati ponudu i prihvatiti je ili odbiti s obrazloženjem.",
+        "s3": "Zatvoriti vrata poslovnom subjektu koji stalno piše — više vas neće dosegnuti."
+      },
+      "me-self-employed": {
+        "why": "Jednostavno vođenje evidencije bez tvrtke: računi i potvrde za vaš rad, troškovi s fotografijama i izvještaj po razdoblju.",
+        "s1": "Uključiti odjeljak i odrediti valutu u kojoj radite.",
+        "s2": "Izdati račun iz potpisanog predračuna, a potvrdu iz potpisanog akta.",
+        "s3": "Evidentirati troškove s fotografijom potvrde.",
+        "s4": "Otvoriti izvještaj da biste vidjeli prihode, troškove i neplaćene račune."
+      },
+      "me-advisor-clients": {
+        "why": "Tvrtke koje su vas pozvale kao svojeg poreznog savjetnika, s njihovim rokovima za izvještavanje i zadnjim mjesecom koji ste zatvorili",
+        "s1": "Pričekati poziv vlasnika tvrtke — ne možete se dodati sami",
+        "s2": "Otvoriti klijenta kako biste pročitali njegovu glavnu knjigu i zatvorili mjesec",
+        "s3": "Ponovno otvoriti mjesec s obrazloženjem ako nešto treba ispraviti"
+      },
+      "me-dossier": {
+        "why": "Vaše diplome, licence i certifikati na jednom zatvorenom mjestu, vidljivi samo tvrtkama kojima dopustite — i vidite tko je gledao i kada",
+        "s1": "Dodati dokument s datotekom ili poveznicom na javni registar",
+        "s2": "Odgovoriti tvrtki koja traži pristup: svemu, dijelu ili ništa",
+        "s3": "Povući pristup u bilo kojem trenutku — prestaje važiti u isti tren"
+      },
+      "me-referrals": {
+        "why": "Poveznice koje dijelite za robu koja vam se svidjela. Ako netko kupi preko vaše poveznice, za vas se bilježi prodavačev obećani udio",
+        "s1": "Otvoriti karticu proizvoda i pritisnuti „Preporuči” — pojave se poveznica i QR",
+        "s2": "Podijeliti poveznicu; prva osoba koja je pritisne veže se uz vas",
+        "s3": "Pratiti kupnju ovdje: postaje spremna nakon prodavačeva roka za povrat"
+      },
+      "me-payments": {
+        "why": "Prima uplate izravno u vaš vlastiti novčanik, bez tvrtke i bez računa: poveznica, QR kod i gumb za vašu stranicu",
+        "s1": "Prijaviti se u platni moj račun sa svojim novčanikom i tamo izraditi trgovinu",
+        "s2": "Preuzeti kod s ove stranice i staviti ga u naslov poveznice na trgovinu",
+        "s3": "Zalijepiti broj poveznice ovdje — mi pitamo uslugu i spremamo ga",
+        "s4": "Podijeliti poveznicu ili QR; novac ide u vaš novčanik, ne prolazi preko nas"
+      },
+      "me-minis": {
+        "why": "Mali oglasi jedne osobe: domaće pecivo, povrće iz vrta, suvišan bicikl. Dva tjedna na karti unutar vaše zone, bez potrebe za tvrtkom",
+        "s1": "Fotografirati stvar i prepustiti asistentu da napiše tekst",
+        "s2": "Postaviti zonu i cijenu, zatim objaviti",
+        "s3": "Označiti kao prodano ili produžiti kada istekne dva tjedna"
+      },
+      "me-pro-chats": {
+        "why": "Vaši razgovori sa stručnjacima i privatnim prodavačima, uključujući svaki korak narudžbe usluge",
+        "s1": "Otvoriti nit kako biste pročitali cijelu priču, uključujući korake narudžbe",
+        "s2": "Priložiti fotografiju, dokument ili glasovnu poruku kada riječi nisu dovoljne",
+        "s3": "Zatvoriti nit u kojoj više ne želite sudjelovati — druga strana u nju više ne može pisati"
+      },
+      "me-price-requests": {
+        "why": "Zahtjevi koje ste poslali prodavaču za posebnu cijenu, krug po krug, do dogovorenog broja",
+        "s1": "Zatražiti cijenu iz kartice proizvoda gdje je prodavač to omogućio",
+        "s2": "Odgovoriti na prodavačev protupredlog ili ga prihvatiti",
+        "s3": "Pokazati dogovorenu cijenu prodavaču — njegova blagajna može prodati po njoj"
+      },
+      "me-product-invites": {
+        "why": "Pozivnice da pomognete održavati putovnicu proizvoda: proizvođač ili prodavač otvara neke njezine blokove vašem poslovanju",
+        "s1": "Pročitati koji su blokovi otvoreni i na koliko dugo",
+        "s2": "Prihvatiti s jednim od svojih poslovanja — njegovo ime ulazi u povijest putovnice",
+        "s3": "Napustiti putovnicu kada je posao obavljen"
+      },
+      "me-cases": {
+        "why": "Prijave koje ste poslali platformi — tvrtka, lokacija na karti, kartica kovanice — s njihovim rokovima i niti u kojoj vam odgovaramo",
+        "s1": "Otvoriti predmet da biste vidjeli njegovu fazu i što se od vas očekuje",
+        "s2": "Odgovoriti recenzentu u niti; sat staje dok čekamo na vas",
+        "s3": "Predati ponovno nakon odbijanja — predmet se ponovno otvara s novim rokom"
+      },
+      "me-companies": {
+        "why": "Tvrtke koje posjedujete ili u kojima radite, svaka sa svojim vlastitim moj računom, timom i odjeljcima",
+        "s1": "Registrirati tvrtku ili prihvatiti pozivnicu u nju",
+        "s2": "Otvoriti tvrtku kako biste došli do njezine izložbene stranice, robe, blagajne i izvještaja",
+        "s3": "Napustiti tim kojem više ne pripadate — vaš vlastiti profil ostaje"
+      },
+      "me-coins": {
+        "why": "Kartice kovanica koje uređujete: mrežne činjenice, ponuda, tržišta i indeks cijene vaše kovanice",
+        "s1": "Preuzeti karticu sa stranice kovanice ili poslati novu",
+        "s2": "Ispuniti karticu — svaki broj koji možemo provjeriti čitamo sami iz blockchaina",
+        "s3": "Pratiti nepodudarnosti: vaš zahtjev prikazujemo pokraj izmjerene činjenice"
+      },
+      "me-exchanges": {
+        "why": "Uvrštenja na burze koja ste poslali, s njihovim statusom moderiranja",
+        "s1": "Poslati burzu s njezine stranice ili iz kataloga",
+        "s2": "Odgovoriti recenzentu u niti slučaja ako nešto nedostaje",
+        "s3": "Gledati kako kartica postaje javna kada je zahtjev odobren"
+      },
+      "me-support": {
+        "why": "Izravna linija s platformom: tema, vaše riječi i slučaj s rokom i odgovorom",
+        "s1": "Odabrati temu — plaćanje, cashback, narudžba, račun, verifikacija, drugo",
+        "s2": "Napisati ili izgovoriti problem; priložiti poveznicu na ono na što mislite",
+        "s3": "Pročitati odgovor u niti; zahtjev zatvaramo s rezultatom"
+      },
+      "me-messages": {
+        "why": "Vaši razgovori s trgovinama: jedna nit po trgovini, s trgovinom koja odgovara jednim glasom",
+        "s1": "Pisati trgovini s njezine kartice",
+        "s2": "Označiti na što se pitanje odnosi — na primjer, na sat",
+        "s3": "Pročitati odgovor ovdje; trgovina ne vidi ime osoblja s vaše strane"
+      },
+      "me-subscriptions": {
+        "why": "Trgovine koje pratite i što vam smiju slati",
+        "s1": "Pritisnuti „Pratiti” na kartici trgovine za početak",
+        "s2": "Utišati trgovinu čije ponude ne želite",
+        "s3": "Isključiti ponude u potpunosti jednim prekidačem — jači je od bilo koje trgovine"
+      },
+      "me-classes": {
+        "why": "Sati na koje ste se prijavili, njihove ulaznice, poveznica za prijenos uživo i što ponijeti",
+        "s1": "Prijaviti se sa stranice sata i odabrati način plaćanja",
+        "s2": "Otvoriti ulaznicu na ulazu — studio skenira njezin QR",
+        "s3": "Otkazati ili pomaknuti rezervaciju dok je otkazivanje još besplatno"
+      },
+      "me-passes": {
+        "why": "Propusnice koje ste kupili: preostali dolasci, valjani datumi i kartica koju pokazujete na ulazu",
+        "s1": "Aktivirati propusnicu kodom iz pisma o kupnji",
+        "s2": "Pokazati karticu na ulazu — studio broji jedan dolazak",
+        "s3": "Pratiti što je preostalo: propusnica istječe po datumu ili po dolascima"
+      },
+      "me-courses": {
+        "why": "Video tečajevi kojima imate pristup, lekcija po lekcija, s uređajima s kojih gledate",
+        "s1": "Priložiti račun za kupnju kako biste otvorili pristup",
+        "s2": "Gledati lekciju; prva plaćena registrira ovaj uređaj",
+        "s3": "Odspojiti uređaj kada promijenite telefon"
+      },
+      "me-receipts": {
+        "why": "Računi vaših kupnji: što, gdje, koliko poreza i što je prodavač obećao kao cashback",
+        "s1": "Spremiti račun u svoj račun s QR koda koji prodavač prikaže",
+        "s2": "Otvoriti račun kako biste pročitali stavke, partiju i jamstvo",
+        "s3": "Zatražiti povrat s računa dok traje rok za povrat"
+      },
+      "me-loyalty": {
+        "why": "Vaša razina u mreži i što dodaje na stopu cashbacka prodavača",
+        "s1": "Pročitati ljestvicu: pragovi su isti u svakoj trgovini",
+        "s2": "Pratiti stopu prodavača na kartici proizvoda — vaša razina je povećava",
+        "s3": "Imajte na umu da još ništa nije pripisano: nema novčanika platforme"
+      },
+      "me-admin": {
+        "why": "Ulaz u administraciju platforme za osobne račune",
+        "s1": "Otvoriti redove i preuzeti predmet",
+        "s2": "Odgovoriti podnositelju zahtjeva u niti",
+        "s3": "Potpisati svoj dio odluke — drugi potpis pripada nekome drugome"
+      },
+      "me-appearance": {
+        "why": "Omogućuje bojanje odjeljaka mojeg računa tako da oni koje često koristite budu istaknuti",
+        "s1": "Odabrati odjeljak iz palete",
+        "s2": "Odabrati njegovu boju — obrub pločice i ikona slijede je",
+        "s3": "Očistiti boju kako biste odjeljak vratili na zadani izgled"
+      },
+      "co-points": {
+        "why": "Lokacije na kojima primate korisnike: trgovine, uredi, bankomati ili prodajna mjesta. Odobrena lokacija pojavljuje se na kripto karti",
+        "s1": "Dodati lokaciju s njezinom adresom, radnim vremenom i vrstom",
+        "s2": "Pričekati moderaciju — samo odobrene lokacije idu na kartu",
+        "s3": "Slobodno uređivati radno vrijeme; premještanje lokacije šalje je natrag na moderaciju"
+      },
+      "co-payments": {
+        "why": "Povezuje vaš vlastiti novčanik kako bi vas kupci mogli platiti s kartice trgovine, stranice proizvoda ili widgeta. Novac ide u vaš novčanik, nikada preko nas",
+        "s1": "Najprije proći poslovnu verifikaciju — plaćanja se otvaraju nakon toga",
+        "s2": "Prijaviti se u platni moj račun svojim novčanikom i stvoriti trgovinu",
+        "s3": "Uzeti kod s ove stranice i staviti ga u naslov poveznice trgovine",
+        "s4": "Zalijepiti broj poveznice ovdje — mi ćemo pitati servis i spremiti ga",
+        "s5": "Gumb „Pay” pojavljuje se na vašoj kartici sam od sebe"
+      },
+      "co-products": {
+        "why": "Putovnice proizvoda: što je stvar. Jedna putovnica po stvari u svijetu, popunjena od strane prodavatelja i potvrđena od proizvođača",
+        "s1": "Stvoriti putovnicu ili priložiti svoju ponudu postojećoj",
+        "s2": "Popuniti naziv, kategoriju i barem jednu fotografiju — to je prva razina",
+        "s3": "Objaviti je: vaš potpis šalje putovnicu u zajednički oblak",
+        "s4": "Dodati svoju cijenu i zalihu kako bi kupci mogli pronaći gdje je nabaviti"
+      },
+      "co-terms": {
+        "why": "Vaša pravila prodaje kao jedan dokument s verzijom. Verzija koju je kupac prihvatio ostaje uz njegovu kupnju",
+        "s1": "Uzeti predložak — on popunjava zakonski minimum vaše zemlje",
+        "s2": "Napisati vlastite klauzule: iznimke, otkazivanje, dostava, plaćanje kriptom",
+        "s3": "Objaviti verziju; kupci je vide s kartice trgovine i na svakom računu"
+      },
+      "co-pricing": {
+        "why": "Stope povrata novca koje obećavate: jedna za sve, jedna po kategoriji, jedna po proizvodu. Najbliža stopa proizvodu pobjeđuje",
+        "s1": "Postaviti osnovnu stopu za sve što prodajete",
+        "s2": "Nadjačati je za kategoriju ili pojedini proizvod gdje je to potrebno",
+        "s3": "Očistiti polje kako biste povukli obećanje — prazno polje nije nula"
+      },
+      "co-promos": {
+        "why": "Ponude koje šaljete ljudima koji vas prate te ponude prikazane na vašoj kartici i uz vaše lokacije",
+        "s1": "Stvoriti ponudu s datumima i onime što daje",
+        "s2": "Poslati je pratiteljima — jedno slanje dnevno i samo jednom po ponudi",
+        "s3": "Pratiti isporuke, preskakanja s njihovim razlogom i klikove"
+      },
+      "co-ads": {
+        "why": "Baner-materijal na vašoj kartici i u navigatoru: kadrovi, tekst, promo kod, glasovni zapis i jedna radnja",
+        "s1": "Dodati kadrove — do osam po materijalu, odjednom",
+        "s2": "Napisati tekst i snimiti ili generirati glasovni zapis",
+        "s3": "Poslati ga na moderaciju: recenzent gleda točno ono što će kupci vidjeti"
+      },
+      "co-brand-qr": {
+        "why": "Učinite svaki QR vašeg poslovanja vašim: boje, vaša oznaka u sredini, natpis — i provjeravamo da se i dalje može skenirati",
+        "s1": "Odabrati boju modula; mjerimo kontrast u odnosu na bijelu",
+        "s2": "Dodati svoju oznaku s kartice ili učitati kvadratnu",
+        "s3": "Spremiti — postavka koja se ne može skenirati uopće se ne sprema"
+      },
+      "co-customers": {
+        "why": "Poruke od kupaca: jedna nit po kupcu, vaša trgovina odgovara jednim glasom",
+        "s1": "Pročitati novu nit — pločica prikazuje nepročitane",
+        "s2": "Odgovoriti; kupac vidi trgovinu, ne zaposlenika",
+        "s3": "Blokirati kupca koji zloupotrebljava ulaz, s razlogom koji čuvate interno"
+      },
+      "co-reviews": {
+        "why": "Recenzije i pitanja o stvarima koje prodajete i vaš javni odgovor ispod njih",
+        "s1": "Pročitati recenziju: samo kupac s potvrđenom kupnjom može je napisati",
+        "s2": "Odgovoriti jednom — nakon vašeg odgovora kupac ne može uređivati tekst",
+        "s3": "Prijaviti recenziju platformi ako krši pravila; ne skrivamo je samo na vašu riječ"
+      },
+      "co-crm": {
+        "why": "Vaši kupci u grupama: redovni, novi, uspavani, pratitelji bez kupnje. Grupe suzavaju slanje, nikad ga ne šire",
+        "s1": "Otvoriti grupu da se vidi tko je u njoj i koliko ih se može kontaktirati",
+        "s2": "Otvoriti karticu kupca za njegovu povijest kupnji u vašoj trgovini",
+        "s3": "Poslati ponudu grupi — samo pratiteljima, i troši dnevnu kvotu"
+      },
+      "co-sales": {
+        "why": "Blagajna: prodaja skida robu s police i izdaje račun. Novac se prima izvan platforme",
+        "s1": "Odabrati policu, artikl i količinu; cijena dolazi iz vaše ponude",
+        "s2": "Navesti kako je kupac platio — gotovina, kartica, prijenos ili crypto",
+        "s3": "Evidentirati prodaju; račun dobiva broj i zaliha se smanjuje",
+        "s4": "Prikazati QR računa kako bi ga kupac mogao spremiti u svoj račun"
+      },
+      "co-returns": {
+        "why": "Zahtjevi za povrat od kupaca, vaš odgovor i spor ako odbijete",
+        "s1": "Pročitati zahtjev: kupac navodi razlog i može priložiti fotografije",
+        "s2": "Prihvatiti ga — to otkazuje račun i vraća robu na zalihu",
+        "s3": "Odbiti s obrazloženjem; kupac tada može zatražiti da se platforma uključi"
+      },
+      "co-reports": {
+        "why": "Brojevi po razdoblju: računi, prihod, porez, popusti, povrat novca, po danu, po načinu plaćanja, po lokaciji i po blagajniku",
+        "s1": "Odabrati razdoblje i pročitati sažetak",
+        "s2": "Izvesti račune ili stavke kao datoteku za vašeg računovođu",
+        "s3": "Izdati API ključ ako vaš vlastiti sustav treba čitati iste brojeve"
+      },
+      "co-crypto": {
+        "why": "Knjigovodstvo kovanica: adrese, dolazne uplate, konverzije, isplate i tečajna razlika prema vašim zapisima",
+        "s1": "Dodati primateljsku adresu — provjeravamo njezin format za mrežu",
+        "s2": "Evidentirati operacije koje blagajna ne vidi: konverzije i isplate",
+        "s3": "Pratiti provjeru sankcija: podudaranje označava redak, ne blokira ga"
+      },
+      "co-accounting": {
+        "why": "Prvotno knjigovodstvo: dnevnik dvojnog knjiženja i primarni dokumenti iza njega, spremni za predaju",
+        "s1": "Odrediti valutu učetovanja — bez nje nema zbrojeva",
+        "s2": "Pročitati dnevnik: svako knjiženje dolazi iz računa, kretanja ili operacije s kovanicama",
+        "s3": "Izvesti dnevnik kao datoteku za vašeg računovođu ili savjetnika",
+        "s4": "Zatvoriti mjesec kada savjetnik kaže da je završen"
+      },
+      "co-warehouses": {
+        "why": "Skladišta i police, zaliha na njima i svako kretanje koje ju je promijenilo",
+        "s1": "Kreirati policu na jednoj od svojih lokacija ili veleprodajno skladište",
+        "s2": "Evidentirati dolaznu isporuku sa njezinom nabavnom cijenom i partijom",
+        "s3": "Premjestiti robu između skladišta; imenovani prijevoznik čini je tranzitnom"
+      },
+      "co-classes": {
+        "why": "Raspored koji vodite: termini, kapacitet, prostorija, instruktor, rezervacije i prisutnost",
+        "s1": "Objaviti sat ili seriju sati s kapacitetom",
+        "s2": "Skenirati ulaznice na ulazu — plaćene se odmah označavaju",
+        "s3": "Otkazati sat s razlogom; svi koji su rezervirali budu obaviješteni"
+      },
+      "co-passes": {
+        "why": "Propusnice koje izdajete: posjeti, valjanost i kartica koju nositelj pokazuje na ulazu",
+        "s1": "Postaviti uvjete propusnice u ponudi: posjeti i dani",
+        "s2": "Izdati propusnicu ručno ili dopustiti blagajni da je izda pri prodaji",
+        "s3": "Evidentirati posjet na ulazu ili ga stornirati s razlogom"
+      },
+      "co-supply": {
+        "why": "Narudžbe dobavljačima i pravila obnove zaliha koja ih za vas pripremaju preko noći",
+        "s1": "Dodati dobavljača ili naručiti od proizvođača putem putovnice",
+        "s2": "Postaviti pravilo obnove: prag, ciljani nivo zalihe i rok isporuke",
+        "s3": "Zaprimiti isporuku stavku po stavku — to je ono što povećava vašu zalihu"
+      },
+      "co-price-requests": {
+        "why": "Veleprodajni cjenik za vaše distributere i pregovaranje kada netko traži posebnu cijenu",
+        "s1": "Postaviti cjenik: osnovnu cijenu i popuste po volumenu, zemlji ili kupcu",
+        "s2": "Odgovarati na zahtjev krug po krug dok se broj ne usuglasi",
+        "s3": "Dogovoreni broj postaje redak cijene — narudžbe ga zatim same koriste"
+      },
+      "co-attestations": {
+        "why": "Potvrde laboratorija, certifikacijskih tijela i udruga na putovnicama koje posjedujete",
+        "s1": "Zatražiti od stručnjaka da potvrdi blok vaše putovnice",
+        "s2": "Pričekati njihov potpis — nosi broj izvješća ili poveznicu na registar",
+        "s3": "Urediti blok i potvrda zastarijeva: stručnjak je provjerio drugu verziju"
+      },
+      "co-team": {
+        "why": "Vaš tim: tko je u njemu, što tko smije raditi i s kojim lokacijama rade",
+        "s1": "Pozvati osobu putem korisničkog imena — mora prihvatiti",
+        "s2": "Sastaviti ulogu od dopuštenja ili uzeti jedan od predložaka",
+        "s3": "Ograničiti osobu na određene lokacije kada rade samo na jednom mjestu"
+      },
+      "co-dossiers": {
+        "why": "Zatvoreni dosjei stručnjaka koji su vašem poslovanju dopustili čitanje i pristupi koje ste zatražili",
+        "s1": "Zatražiti pristup od stručnjaka s njegove javne kartice",
+        "s2": "Čitati dokumente koje je otvorio — mi sami ne provjeravamo diplome",
+        "s3": "Zaposliti osobu putem pozivnice u tim kada odlučite"
+      },
+      "co-specialists": {
+        "why": "Ljudi otvoreni za ponude, pretraživi po vrsti usluge, tipu zaposlenja i gradu",
+        "s1": "Pretražiti prema onome što vam treba i gdje",
+        "s2": "Poslati ponudu s porukom — poveznice u njoj nisu dopuštene",
+        "s3": "Otvoriti nit kada prihvate i odatle zaposliti"
+      },
+      "co-staff": {
+        "why": "Ugovori o radu: zapošljavanje putem ugovora, otkazni rok zemlje i razlaz pisanim otkazom",
+        "s1": "Pripremiti ugovor: ulogu, stopu plaće i otkazni rok",
+        "s2": "Poslati ga osobi; njezin potpis stvara članstvo u timu",
+        "s3": "Potpisati ga sa strane poslovanja — oba potpisa bilježe se s vremenom"
+      },
+      "co-timesheet": {
+        "why": "Radno vrijeme i obračuni po mjesecu, izračunati iz činjenica koje ste već zabilježili: sati, ručni unosi, računi i akti",
+        "s1": "Zabilježiti ručno vrijeme za ljude čiji rad ne ostavlja drugi trag",
+        "s2": "Pročitati mjesec: dane, sate i obračun po svakom ugovoru",
+        "s3": "Izvesti evidenciju radnog vremena za svojeg računovođu",
+        "s4": "Imajte na umu da se isplate ne obavljaju ovdje — novčanik još ne postoji"
+      },
+      "co-tasks": {
+        "why": "Zadaci unutar tima: tko što mora učiniti, do kada i tko je zadatak prihvatio",
+        "s1": "Stvoriti zadatak s prioritetom, rokom i odgovornom osobom",
+        "s2": "Izvršitelj preuzima zadatak, radi na njemu i predaje ga",
+        "s3": "Netko drugi prihvaća obavljeni posao — osoba koja ga je predala to ne može"
+      },
+      "co-chat": {
+        "why": "Jedna soba za cijeli tim, gdje se odvija pola razgovora koji nisu zadaci",
+        "s1": "Pisati u sobu — svaki član to čita, uključujući promatrače",
+        "s2": "Spomenuti osobu s @ kako bi joj se poslala obavijest",
+        "s3": "Povući vlastitu poruku; vlasnik može povući bilo čiju"
+      },
+      "co-automation": {
+        "why": "Pravila koja djeluju na vaše vlastite činjenice: kada se nešto dogodi u poslovanju, slijedi jedna radnja. Plus odlazne obavijesti vašim vlastitim sustavima",
+        "s1": "Čitati tijek događaja da biste vidjeli što sustav bilježi o poslovanju",
+        "s2": "Sastaviti pravilo: odabrati događaj, uvjet i jednu radnju",
+        "s3": "Dodati potpisani webhook ako vanjski sustav treba primati iste događaje"
+      },
+      "co-policies": {
+        "why": "Predlošci koji popunjavaju zadane postavke za nove putovnice i ponude te limite povrata novca za vaše osoblje",
+        "s1": "Stvoriti predložak ili uzeti jedan od četiri gotova",
+        "s2": "Postaviti ga kao zadani ili ga povezati s kategorijom kataloga",
+        "s3": "Postaviti raspon povrata novca — vaše osoblje ne može izaći izvan njega"
+      },
+      "co-journal": {
+        "why": "Tko je što i kada promijenio, u jednom nepromjenjivom retku po promjeni. Ne zamjenjuje povijest putovnice ili kretanja zaliha",
+        "s1": "Pročitati najnovije unose da biste vidjeli što je tim radio",
+        "s2": "Pronaći autora promjene koju niste očekivali",
+        "s3": "Imajte na umu da se unosi nikada ne uređuju niti brišu"
+      },
+      "launch-profile": {
+        "why": "Prvi korak: tko ste na izlogu — ime koje kupci vide, grad, opis i logo",
+        "s1": "Popuniti ime za izlog i grad",
+        "s2": "Dodati opis i logo — kartica izgleda prazno bez njih",
+        "s3": "Poslati dokumente na provjeru ako ćete primati plaćanja",
+        "s4": "Kritična polja prolaze moderiranje; logo i radno vrijeme ne"
+      },
+      "launch-activities": {
+        "why": "Govori mojem računu čime se bavite, pa prikazuje odjeljke koji su vam potrebni i skriva ostale",
+        "s1": "Odabrati jednu ili više vrsta aktivnosti",
+        "s2": "Spremiti — odjeljci se pojavljuju odmah",
+        "s3": "Ručno uključiti pojedini modul ako je pretpostavka bila pogrešna"
+      },
+      "launch-place": {
+        "why": "Gdje vas kupci nalaze: lokacija na kripto karti ili samo online",
+        "s1": "Dodati lokaciju s adresom i radnim vremenom",
+        "s2": "Pričekati moderiranje — samo odobrene lokacije dolaze na kartu",
+        "s3": "Preskočiti ovaj korak ako prodajete samo online"
+      },
+      "launch-items": {
+        "why": "Što prodajete: putovnica za stvar, vaša cijena i gdje je dostupna",
+        "s1": "Stvoriti prvu putovnicu kroz čarobnjak",
+        "s2": "Postaviti svoju cijenu i stopu povrata novca",
+        "s3": "Staviti zalihu na policu ili objaviti termin u rasporedu"
+      },
+      "launch-marketing": {
+        "why": "Po želji: ponuda za pratitelje i banner na vašoj kartici",
+        "s1": "Kreirati ponudu s datumima",
+        "s2": "Dodati kadrove bannera s tekstom i glasovnom naracijom",
+        "s3": "Poslati banner na moderiranje — ponuda to ne treba"
+      },
+      "launch-payments": {
+        "why": "Uključuje gumb „Pay”: vaš novčanik, trgovinu u platnom računu i broj poveznice ovdje",
+        "s1": "Proći poslovnu verifikaciju — plaćanja se ne otvaraju prije toga",
+        "s2": "Kreirati trgovinu u platnom računu s vašim novčanikom",
+        "s3": "Uzeti kod sa stranice plaćanja u naslov poveznice trgovine",
+        "s4": "Zalijepiti broj poveznice na stranicu plaćanja",
+        "s5": "Provjeriti gumb na vlastitoj kartici kao što bi ga vidio kupac"
+      },
+      "launch-publish": {
+        "why": "Zadnji korak: vaša kartica postaje javna i vaše lokacije dolaze na kartu",
+        "s1": "Provjeriti da kartica ima naziv, grad, opis i logo",
+        "s2": "Pričekati odluku o uvrštenju — donosi je osoba",
+        "s3": "Pročitati razlog ako je odbijena i poslati ponovo",
+        "s4": "Pratiti kako kartica izlazi na izlog i na kartu"
+      }
+    }
+  },
+  "walletPair": {
+    "title": "Povežite svoj novčanik putem QR koda",
+    "lead": "Otvorite Trientes novčanik na telefonu, skenirajte ovaj kod i potvrdite. Novac će zatim ići izravno u vaš novčanik.",
+    "start": "Povezati novčanik",
+    "starting": "Priprema…",
+    "qrLabel": "Kod za uparivanje",
+    "aim": "Usmjerite kameru novčanika prema ovom kodu",
+    "orPaste": "Ili zalijepite ovu poveznicu u novčanik",
+    "copy": "Kopirati poveznicu",
+    "copied": "Kopirano",
+    "step1": "U novčaniku: Trgovina → Povezati stranicu",
+    "step2": "Skenirati kod ili zalijepiti poveznicu",
+    "step3": "Kod {code} ide u naziv poveznice za plaćanje — time se dokazuje da je poveznica vaša",
+    "waiting": "Čeka se novčanik…",
+    "until": "Kod vrijedi do {time}",
+    "warning": "Prikazati ovaj kod samo sa svojeg zaslona. Tuđi kod toj osobi daje vaše uplate.",
+    "another": "Dobiti novi kod",
+    "expired": "Kod je istekao. Uzmite novi.",
+    "done": {
+      "title": "Novčanik povezan",
+      "hint": "Gumb za plaćanje sada je na vašim stranicama. Kovanica za primanje mijenja se u novčaniku."
+    },
+    "page": {
+      "title": "Povezati novčanik",
+      "forPersonal": "Povezujete novčanik za vlastite uplate.",
+      "forCompany": "Povezujete novčanik za {company}.",
+      "codeLabel": "Vaš kod",
+      "copyCode": "Kopirati kod",
+      "step1": "Otvoriti nadzornu ploču trgovine i prijaviti se novčanikom",
+      "step2": "Stvoriti poveznicu za plaćanje i staviti ovaj kod u njezin naziv",
+      "step3": "Zalijepiti broj poveznice ispod",
+      "openCabinet": "Otvoriti nadzornu ploču trgovine",
+      "linkLabel": "Broj poveznice za plaćanje",
+      "connect": "Povezati",
+      "saving": "Povezivanje…",
+      "delayed": "Promjena je zakazana: prethodna poveznica radi još jedan dan.",
+      "toPanel": "Otvoriti uplate"
+    },
+    "error": {
+      "unauth": "Najprije se prijaviti.",
+      "csrf": "Stranica je zastarjela — učitati je ponovno i pokušati opet.",
+      "stale_login": "Prijava je bila prije nekog vremena. Potvrditi da ste to vi, zatim uzeti kod.",
+      "too_many": "Previše kodova u jednom satu. Pokušati kasnije.",
+      "not_found": "Nema takvog poslovnog subjekta ili vi niste njegov vlasnik.",
+      "suspended": "Poslovni subjekt je suspendiran: uplate se ne mogu povezati.",
+      "code_unknown": "Ovaj kod nije poznat. Uzmite novi na stranici uplata.",
+      "code_used": "Ovaj kod je već iskorišten. Uzmite novi.",
+      "code_expired": "Kodu je istekao rok. Uzmite novi.",
+      "bad_link": "To nije Trientes poveznica za plaćanje.",
+      "link_missing": "Servis za plaćanje ne poznaje ovu poveznicu.",
+      "link_off": "Ova poveznica je isključena u nadzornoj ploči trgovine.",
+      "link_later": "Servis za plaćanje nije odgovorio. Pokušati ponovno za minutu.",
+      "code_required": "Koda nema u nazivu poveznice. Staviti ga ondje i pokušati ponovno.",
+      "same_link": "Ova poveznica je već povezana.",
+      "no_channel": "Najprije dodati Telegram ili potvrđenu e‑poštu: promjenu primatelja novca treba primijetiti.",
+      "contact_frozen": "Vaš je kontakt promijenjen prije manje od jednog dana — promjene čekaju jedan dan.",
+      "generic": "To nije uspjelo. Pokušati ponovno."
+    }
   }
 }

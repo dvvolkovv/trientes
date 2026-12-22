@@ -20,6 +20,12 @@ import {
 } from "@/lib/modules/registry";
 import { companyMode, LAUNCH_MODES, type LaunchMode } from "@/lib/modules/mode";
 import { setCompanyActivities, setCompanyModule, setCompanyMode } from "@/app/actions/company-modules";
+import Link from "next/link";
+import {
+  CONSENT_MODULES,
+  helpKeyForConsentModule,
+  type ConsentModule,
+} from "@/lib/help/registry";
 
 /**
  * Выбор видов деятельности и ручное управление модулями (слайс GS).
@@ -29,6 +35,7 @@ import { setCompanyActivities, setCompanyModule, setCompanyMode } from "@/app/ac
  * и человек видел бы на экране не то, что запишется.
  */
 export function ModulesForm({
+  locale,
   companyId,
   activities,
   overrides,
@@ -36,6 +43,7 @@ export function ModulesForm({
   kybApproved,
   tilesPerModule,
 }: {
+  locale: string;
   companyId: string;
   activities: BusinessActivity[];
   overrides: ModuleKey[];
@@ -181,14 +189,26 @@ export function ModulesForm({
                       </p>
                     ) : null}
                   </div>
-                  <button
-                    type="button"
-                    disabled={pending}
-                    onClick={() => switchModule(key, !on)}
-                    className={`${ADMIN_BUTTON_SECONDARY} ${on ? "" : "opacity-70"}`}
-                  >
-                    {on ? t("on") : t("off")}
-                  </button>
+                  {!on && CONSENT_MODULES.includes(key as ConsentModule) ? (
+                    // Модуль с согласием включается не отсюда, а со страницы справки:
+                    // ТЗ требует «справка показывается сама перед включением». Выключение
+                    // осталось здесь — согласие нужно на включение, а не на отказ.
+                    <Link
+                      href={`/${locale}/help/${helpKeyForConsentModule(key as ConsentModule)}?company=${companyId}`}
+                      className={ADMIN_BUTTON_SECONDARY}
+                    >
+                      {t("readFirst")}
+                    </Link>
+                  ) : (
+                    <button
+                      type="button"
+                      disabled={pending}
+                      onClick={() => switchModule(key, !on)}
+                      className={`${ADMIN_BUTTON_SECONDARY} ${on ? "" : "opacity-70"}`}
+                    >
+                      {on ? t("on") : t("off")}
+                    </button>
+                  )}
                 </div>
               </li>
             );

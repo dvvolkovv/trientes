@@ -124,6 +124,10 @@ export const PERSONAL_SURFACE: Record<string, SurfaceEntry> = {
   // не сведение о человеке (приём `ownerKey` в FU).
   PersonalPayLink: { included: true },
   PersonalPayCode: { included: false, why: "secret" },
+  // Сопряжение кошелька по QR (слайс ID): строка живёт десять минут и несёт код, которым
+  // подключают получателя денег. Это средство доступа, а не сведение о человеке, — в
+  // выгрузку не идёт (тот же разбор, что у кода выше и у `ownerKey` в FU).
+  WalletPairing: { included: false, why: "secret" },
   SelfEmployedAccount: { included: true },
   SpecialistProfile: { included: true },
   /** Направления услуг (слайс GF): он завёл их о себе сам — выгружаем целиком. */

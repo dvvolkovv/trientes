@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { HelpLink } from "@/components/help/help-link";
 
 /**
  * Вид списка шагов-указателей: лестница настройки товара (BM) и полоса запуска предприятия
@@ -19,6 +20,12 @@ export type StepRow = {
   hint?: string | null;
   /** Куда ведёт шаг. Пусто — никуда: он ждёт платформу или уже пройден. */
   href?: string | null;
+  /**
+   * Адрес справки «ℹ Что это?» (слайс IE). Значок стоит **рядом** со строкой шага:
+   * строка целиком ссылка, и ссылка внутри ссылки невалидна.
+   */
+  helpHref?: string | null;
+  helpLabel?: string;
 };
 
 const TONES: Record<StepTone, string> = {
@@ -61,17 +68,20 @@ export function StepList({
             </div>
           );
           return (
-            <li key={row.key}>
+            <li key={row.key} className="relative">
               {row.href ? (
                 <Link
                   href={row.href}
-                  className="block rounded-[14px] border border-hairline p-3 transition-colors hover:border-accent/60"
+                  className="block rounded-[14px] border border-hairline p-3 pe-12 transition-colors hover:border-accent/60"
                 >
                   {body}
                 </Link>
               ) : (
-                <div className="rounded-[14px] border border-hairline p-3">{body}</div>
+                <div className="rounded-[14px] border border-hairline p-3 pe-12">{body}</div>
               )}
+              {row.helpHref ? (
+                <HelpLink href={row.helpHref} label={row.helpLabel ?? "?"} className="end-1 top-1/2 -translate-y-1/2" />
+              ) : null}
             </li>
           );
         })}

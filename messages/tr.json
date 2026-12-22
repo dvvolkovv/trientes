@@ -2670,7 +2670,8 @@
         "sales": "Reklam ve satış",
         "salesHint": "Yukarıdakilerin hepsi artı yazar kasa, raporlar ve kripto muhasebesi; ödeme kabulü şirket kontrolünden sonra açılır.",
         "current": "Şimdi: {mode}"
-      }
+      },
+      "readFirst": "Bu nedir? →"
     },
     "launch": {
       "title": "İşletmenin başlatılması",
@@ -14155,5 +14156,511 @@
       "same_link": "Bu link zaten bağlı"
     },
     "notify": {}
+  },
+  "help": {
+    "title": "Bu nedir?",
+    "pageTitle": "Yardım: {name}",
+    "why": "Sana ne sağlar",
+    "how": "Nasıl kullanılır",
+    "listen": "Dinle",
+    "stop": "Durdur",
+    "try": "Dene",
+    "support": "Desteğe yaz",
+    "back": "Geri",
+    "noVideo": "Burada video yok. Ekran kaydı üretmiyoruz: platformda video araçları yok ve hiç gelmeyecek bir videonun sözü verilip tutulmaması, hiç söz vermemekten daha kötüdür. Aşağıdaki metin talimatın tamamıdır ve yüksek sesle okutabilirsiniz",
+    "consentTitle": "Bunu açmadan önce",
+    "consentHint": "Bu bölüm ne yaptığını okuduktan sonra buradan açılır",
+    "enable": "Aç",
+    "enabled": "Zaten açık",
+    "enableOwnerOnly": "Bunu yalnızca işletme sahibi açabilir",
+    "openSection": "Bölümü aç",
+    "card": {
+      "me-notifications": {
+        "why": "Platformun size söylediği her şey, kaynağı etiketlenmiş olarak tek bir akışta buraya gelir; böylece alıcı olarak gezerken size verilen bir iş siparişi kaybolmaz",
+        "s1": "Akışı aç ve en üstteki en yeni girdileri oku",
+        "s2": "Yalnızca tek bir tür gerektiğinde kaynağa göre filtrele",
+        "s3": "Gece kanallar sessiz kalsın diye profilinde sessiz saatleri ve günlük sınırı ayarla"
+      },
+      "me-alerts": {
+        "why": "Bir coin fiyatına ulaştığında ya da kripto kabul eden bir yere yaklaştığında haber verir; böylece grafikleri izlemen gerekmez",
+        "s1": "Bir uyarı ekle: coini ve önemli olan fiyatı seç",
+        "s2": "Kabul eden yerlere yakın olduğunda bir dürtme istersen coğrafi uyarı ekle",
+        "s3": "İşini bitirdiğinde uyarıyı sil — kendiliğinden sona ermez"
+      },
+      "me-interests": {
+        "why": "Seçtiğin koridor genişliği içinde, rota boyunca ne sunduğumuzu şekillendirir: yakıt, yemek, konaklama, mağazalar ya da nakit noktaları",
+        "s1": "Neleri sevdiğini ve asla görmek istemediklerini işaretle",
+        "s2": "Koridor genişliğini ve ne kadar önceden uyarılmak istediğini ayarla",
+        "s3": "Haritada bir rota oluştur — yol boyunca liste bu işaretleri takip eder"
+      },
+      "me-find-pro": {
+        "why": "Sipariş alan kişilerin kataloğu: elektrikçiler, eğitmenler, taşıyıcılar. Hizmet alanını, bölgesini ve şu anda müsait olup olmadıklarını görürsün",
+        "s1": "Bir meslek seç ya da tüm listeyi aç",
+        "s2": "Fiyat listesini, bölgeyi ve çalışma saatlerini okumak için bir kart aç",
+        "s3": "Kişiye yaz ya da sipariş formundaki adrese çağır"
+      },
+      "me-specialist": {
+        "why": "Hesabını profesyonel profile çevirir: hizmet alanları, gittiğin bir bölge, bir çalışma takvimi ve kullanıcı adınla herkese açık bir sayfa",
+        "s1": "Profili aç ve saat dilimini ayarla — olmadan takvim okunamaz",
+        "s2": "Bir hizmet alanı ekle: meslek, fiyat, bölge ve çalışma saatleri",
+        "s3": "Satırı yayımla — katalogda ve haritada görünür",
+        "s4": "Uzaktayken bir satırı duraklat: kart kalır, iğne haritadan gider"
+      },
+      "me-orders": {
+        "why": "Verdiğin veya aldığın her hizmet siparişi, ilk aramadan imzalı tutanağa kadar — fotoğraflarla, keşif bedeliyle ve son puanla",
+        "s1": "Nerede durduğunu ve senden ne beklendiğini görmek için bir siparişi aç",
+        "s2": "Karşı taraf gönderdiğinde keşif bedelini veya tutanağı imzala",
+        "s3": "Tutanağın imzalanmasından sonra işi puanla"
+      },
+      "me-offers": {
+        "why": "Seni işe almak isteyen işletmeler buraya yazar. Özgeçmişini açıp açmamaya ve hiç konuşup konuşmamaya sen karar verirsin",
+        "s1": "Profesyonel profilinde 'tekliflere açığım'ı aç",
+        "s2": "Bir teklifi oku ve bir gerekçeyle kabul et ya da reddet",
+        "s3": "Sürekli yazan bir işletmeye kapıyı kapat — sana bir daha ulaşamaz"
+      },
+      "me-self-employed": {
+        "why": "Şirket kurmadan basit muhasebe: kendi işin için faturalar ve makbuzlar, fotoğraflı giderler ve döneme göre rapor",
+        "s1": "Bölümü açın ve çalıştığınız para birimini adlandırın",
+        "s2": "İmzalı bir ön tekliften fatura, imzalı bir iş bitirme belgesinden makbuz kesin",
+        "s3": "Giderleri, fişin fotoğrafıyla kaydedin",
+        "s4": "Gelir, gider ve ödenmemiş faturaları görmek için raporu açın"
+      },
+      "me-advisor-clients": {
+        "why": "Sizi vergi danışmanı olarak davet etmiş işletmeler; bunların beyan son tarihleri ve sizin kapattığınız son ay",
+        "s1": "Bir işletme sahibinden davet bekleyin — kendinizi ekleyemezsiniz",
+        "s2": "Defterini okumak ve bir ayı kapatmak için bir müşteriyi açın",
+        "s3": "Düzeltilmesi gereken bir şey varsa, gerekçe yazarak ayı yeniden açın"
+      },
+      "me-dossier": {
+        "why": "Diplomalarınız, lisanslarınız ve sertifikalarınız tek kapalı bir yerde; sadece içeri almayı seçtiğiniz işletmelere gösterilir — ve kim ne zaman baktı, siz görürsünüz",
+        "s1": "Bir dosyayla veya kamu siciline bağlantıyla bir belge ekleyin",
+        "s2": "Erişim isteyen bir işletmeye yanıt verin: tamamına, bir kısmına veya hayır",
+        "s3": "Erişimi istediğiniz an geri alın — aynı saniyede çalışması durur"
+      },
+      "me-referrals": {
+        "why": "Beğendiğiniz ürünler için paylaştığınız bağlantılar. Biri bağlantınız üzerinden satın alırsa, satıcının vaat ettiği pay sizin için kaydedilir",
+        "s1": "Bir ürün kartını açın ve 'Öner' düğmesine basın — bir bağlantı ve QR görünür",
+        "s2": "Bağlantıyı paylaşın; ona ilk tıklayan kişi size bağlanır",
+        "s3": "Satın almayı buradan izleyin: satıcının iade süresi bitince hazır hale gelir"
+      },
+      "me-payments": {
+        "why": "Şirket ve yazar kasa olmadan, doğrudan kendi cüzdanınıza ödeme alır: bağlantı, QR kod ve siteniz için bir düğme",
+        "s1": "Cüzdanınızla ödeme paneline girin ve orada bir mağaza oluşturun",
+        "s2": "Bu sayfadaki kodu alın ve mağaza bağlantısı başlığına koyun",
+        "s3": "Bağlantı numarasını buraya yapıştırın — hizmete biz sorar ve kaydederiz",
+        "s4": "Bağlantıyı veya QR’yi paylaşın; para bizim üzerimizden geçmeden cüzdanınıza gider"
+      },
+      "me-minis": {
+        "why": "Tek kişiden küçük ilanlar: ev yapımı hamur işleri, bahçe sebzeleri, yedek bisiklet. Bölgenizin içindeki haritada iki hafta boyunca, şirket gerekmeden",
+        "s1": "Ürünü fotoğraflayın ve metni asistana yazdırın",
+        "s2": "Bölgeyi ve fiyatı ayarlayın, sonra yayınlayın",
+        "s3": "İki hafta dolduğunda satıldı olarak işaretleyin veya süresini uzatın"
+      },
+      "me-pro-chats": {
+        "why": "Uzmanlar ve özel satıcılarla konuşmalarınız, bir hizmet siparişinin her adımı dahil",
+        "s1": "Hizmet adımları dahil tüm geçmişi okumak için bir konuyu açın",
+        "s2": "Sözlerin yetmediği yerde bir fotoğraf, belge veya sesli mesaj ekleyin",
+        "s3": "Artık istemediğiniz bir konuyu kapatın — karşı taraf oraya yazamaz"
+      },
+      "me-price-requests": {
+        "why": "Satıcıya özel fiyat için gönderdiğiniz talepler; tur tur, anlaşılan adede kadar",
+        "s1": "Satıcının izin verdiği bir ürün kartından fiyat isteyin",
+        "s2": "Satıcının karşı teklifine yanıt verin veya onu kabul edin",
+        "s3": "Anlaşılan fiyatı satıcıya gösterin — kasaları bu fiyattan satış yapabilir"
+      },
+      "me-product-invites": {
+        "why": "Bir ürün pasaportunu tutmaya yardım davetleri: bir üretici veya satıcı bunun bazı bloklarını işletmenize açar",
+        "s1": "Hangi blokların ne kadar süreyle açık olduğunu okuyun",
+        "s2": "Davetiyeyi işletmelerinizden biriyle kabul edin — adı pasaport geçmişine girer",
+        "s3": "İş bittiğinde pasaportu bırakın"
+      },
+      "me-cases": {
+        "why": "Platforma gönderdiğiniz başvurular — bir işletme, haritada bir nokta, bir coin kartı — bunların son tarihleri ve size cevap verdiğimiz konu dizisiyle",
+        "s1": "Aşamasını ve sizden ne beklendiğini görmek için bir başvuruyu açın",
+        "s2": "Konuda değerlendirene yanıt verin; biz sizden cevap beklerken süre işlemez",
+        "s3": "Bir redden sonra tekrar gönderin — bir vaka yeni bir son tarih ile yeniden açılır"
+      },
+      "me-companies": {
+        "why": "Sahibi olduğunuz veya çalıştığınız işletmeler, her birinin kendi paneli, ekibi ve bölümleriyle",
+        "s1": "Bir işletme kaydedin veya birine daveti kabul edin",
+        "s2": "Vitrinine, ürünlerine, kasasına ve raporlarına ulaşmak için bir işletmeyi açın",
+        "s3": "Artık ait olmadığınız bir ekipten ayrılın — kendi profiliniz kalır"
+      },
+      "me-coins": {
+        "why": "Küratörlüğünü yaptığınız coin kartları: ağ bilgileri, arz, piyasalar ve coininizin fiyat endeksi",
+        "s1": "Coin sayfasından bir kart talep edin veya yeni bir tane gönderin",
+        "s2": "Kartı doldurun — doğrulayabildiğimiz her sayıyı zincirden kendimiz okuruz",
+        "s3": "Uyumsuzluklara dikkat edin: iddianızı ölçülmüş bilginin yanında gösteririz"
+      },
+      "me-exchanges": {
+        "why": "Gönderdiğiniz borsa listeleri ve bunların moderasyon durumu",
+        "s1": "Bir borsayı kendi sayfasından veya katalogdan gönderin",
+        "s2": "Bir şey eksikse vaka dizisinde inceleyene cevap verin",
+        "s3": "Başvuru onaylandığında kartın nasıl herkese açıldığını izleyin"
+      },
+      "me-support": {
+        "why": "Platforma doğrudan hat: bir konu, sözleriniz ve son tarih ile yanıtı olan bir vaka",
+        "s1": "Bir konu seçin — ödeme, cashback, sipariş, hesap, doğrulama, diğer",
+        "s2": "Sorunu yazın veya sesle anlatın; neyi kastettiğinize dair bir bağlantı ekleyin",
+        "s3": "Yanıtı dizide okuyun; isteği bir sonuçla kapatırız"
+      },
+      "me-messages": {
+        "why": "Mağazalarla sohbetleriniz: mağaza başına bir dizi, mağaza tek bir sesle yanıt verir",
+        "s1": "Bir mağazaya kendi kartından yazın",
+        "s2": "Sorunun neyle ilgili olduğunu işaretleyin — örneğin bir sınıf",
+        "s3": "Yanıtı burada okuyun; mağaza sizin tarafınızda hiçbir personel adı görmez"
+      },
+      "me-subscriptions": {
+        "why": "Takip ettiğiniz mağazalar ve size ne gönderebilecekleri",
+        "s1": "Başlamak için bir mağaza kartında 'Takip et'e basın",
+        "s2": "Tekliflerini istemediğiniz bir mağazayı susturun",
+        "s3": "Teklifleri tek bir düğmeyle tamamen kapatın — bu, herhangi bir mağazadan daha güçlüdür"
+      },
+      "me-classes": {
+        "why": "Kaydolduğunuz sınıflar, biletleri, canlı yayın bağlantısı ve yanınızda getirmeniz gerekenler",
+        "s1": "Bir sınıf sayfasından kaydolun ve nasıl ödeme yapacağınızı seçin",
+        "s2": "Kapıda bileti açın — stüdyo QR’ını tarar",
+        "s3": "İptal hâlâ ücretsizken rezervasyonunuzu iptal edin veya erteleyin"
+      },
+      "me-passes": {
+        "why": "Satın aldığınız abonmanlar: kalan ziyaretler, geçerli tarihler ve kapıda gösterdiğiniz kart",
+        "s1": "Abonmanı, satın alma mektubundaki kodla etkinleştirin",
+        "s2": "Kapıda kartı gösterin — stüdyo bir ziyareti sayar",
+        "s3": "Neler kaldığını izleyin: bir abonman tarihle veya ziyaretlerle sona erer"
+      },
+      "me-courses": {
+        "why": "Erişiminiz olan video kurslar: ders ders ve izlediğiniz cihazlarla birlikte",
+        "s1": "Erişim açmak için satın alma fişinizi ekleyin",
+        "s2": "Bir ders izleyin; ilk ücretli olan bu cihazı kaydeder",
+        "s3": "Telefonunuzu değiştirdiğinizde bir cihazın bağlantısını kaldırın"
+      },
+      "me-receipts": {
+        "why": "Satın alımlarınızın fişleri: ne, nerede, ne kadar vergi ve satıcının cashback olarak ne vadettiği",
+        "s1": "Satıcının gösterdiği QR’dan bir fişi hesabınıza kaydedin",
+        "s2": "Satırları, partiyi ve garantiyi okumak için bir fişi açın",
+        "s3": "İade süresi bitmeden fişten iade isteyin"
+      },
+      "me-loyalty": {
+        "why": "Ağ seviyeniz ve satıcının cashback oranına ne eklediği",
+        "s1": "Basamakları okuyun: eşikler her dükkânda aynıdır",
+        "s2": "Ürün kartında satıcının oranına bakın — seviyeniz ona eklenir",
+        "s3": "Henüz hiçbir şeyin yatırılmadığını unutmayın: platform cüzdanı yok"
+      },
+      "me-admin": {
+        "why": "Personel hesapları için platform yönetimine giriş",
+        "s1": "Kuyrukları açın ve bir vaka alın",
+        "s2": "Başvuru sahibine ileti dizisinde cevap verin",
+        "s3": "Kararın size ait kısmını imzalayın — ikinci imza başkasının"
+      },
+      "me-appearance": {
+        "why": "Sık kullandığınız bölümler öne çıksın diye panel bölümlerini renklendirmenizi sağlar",
+        "s1": "Paletten bir bölüm seçin",
+        "s2": "Rengini seçin — karo kenarlığı ve simge onu takip eder",
+        "s3": "Bir bölümü varsayılan görünüme döndürmek için rengini temizleyin"
+      },
+      "co-points": {
+        "why": "Müşteri kabul ettiğiniz yerler: dükkânlar, ofisler, ATM’ler veya satış noktaları. Onaylanan bir nokta kripto haritasında görünür",
+        "s1": "Adresini, çalışma saatlerini ve türünü yazarak bir nokta ekleyin",
+        "s2": "Moderatör onayını bekleyin — yalnızca onaylı noktalar haritada görünür",
+        "s3": "Saatleri dilediğiniz gibi düzenleyin; bir noktayı taşımak onu tekrar moderasyona gönderir"
+      },
+      "co-payments": {
+        "why": "Kendi cüzdanınızı bağlayarak alıcıların dükkân kartından, ürün sayfasından veya bir widget’tan size ödeme yapmasını sağlar. Para sizin cüzdanınıza gider, asla bizim üzerimizden geçmez",
+        "s1": "Önce işletme doğrulamasını geçin — ödemeler bundan sonra açılır",
+        "s2": "Cüzdanınızla ödeme paneline giriş yapın ve bir dükkân oluşturun",
+        "s3": "Bu sayfadaki kodu alın ve dükkân bağlantısı başlığına koyun",
+        "s4": "Bağlantı numarasını buraya yapıştırın — hizmete sorup kaydediyoruz",
+        "s5": "'Öde' düğmesi kartınızda kendiliğinden görünür"
+      },
+      "co-products": {
+        "why": "Ürün pasaportları: şeyin ne olduğu. Dünyadaki her şey için bir pasaport, satıcılarca doldurulur ve üretici tarafından onaylanır",
+        "s1": "Bir pasaport oluşturun veya teklifinizi zaten var olana ekleyin",
+        "s2": "Adı, kategoriyi ve en az bir fotoğrafı doldurun — bu birinci seviye",
+        "s3": "Yayınlayın: imzanız pasaportu paylaşılan buluta gönderir",
+        "s4": "Alıcıların nereden alacağını bulabilmesi için fiyatınızı ve stoğunuzu ekleyin"
+      },
+      "co-terms": {
+        "why": "Satış kurallarınızın sürümlü tek bir belge hâli. Bir alıcının kabul ettiği sürüm, onun satın alımıyla birlikte kalır",
+        "s1": "Şablonu alın — ülkenizin yasal asgari gerekliliklerini doldurur",
+        "s2": "Kendi maddelerinizi yazın: istisnalar, iptal, teslimat, kripto ödemesi",
+        "s3": "Sürümü yayınlayın; alıcılar onu dükkân kartından ve her fişten görür"
+      },
+      "co-pricing": {
+        "why": "Verdiğiniz cashback oranları: her şey için tek, kategori başına bir, ürün başına bir. Ürüne en yakın oran kazanır",
+        "s1": "Sattığınız her şey için bir taban oran belirleyin",
+        "s2": "Gereken yerde bir kategori veya tek bir ürün için bunu geçersiz kılın",
+        "s3": "Taahhüdü kaldırmak için bir alanı temizleyin — boş alan sıfır değildir"
+      },
+      "co-promos": {
+        "why": "Sizi takip eden kişilere gönderdiğiniz teklifler ve kartınızda ile noktalarınızın yakınında gösterilen teklifler",
+        "s1": "Tarihler ve ne sunduğu ile bir teklif oluşturun",
+        "s2": "Onu takipçilerinize gönderin — günde bir toplu gönderim ve her teklif için yalnızca bir kez",
+        "s3": "Teslimatları, nedenleriyle birlikte atlananları ve tıklamaları izleyin"
+      },
+      "co-ads": {
+        "why": "Kartınızda ve gezginde banner materyali: kareler, metin, promosyon kodu, seslendirme ve tek bir eylem",
+        "s1": "Kareler ekleyin — her materyal için sekize kadar, tek seferde",
+        "s2": "Metni yazın ve seslendirmeyi kaydedin veya üretin",
+        "s3": "Kontrole gönderin: incelenecek olan, alıcıların tam olarak göreceği şeydir"
+      },
+      "co-brand-qr": {
+        "why": "İşletmenizin her QR kodunu size ait yapar: renkler, ortada işaretiniz, bir başlık — ve hâlâ okunabildiğini kontrol ederiz",
+        "s1": "Modül rengini seçin; beyaza karşı kontrastı ölçüyoruz",
+        "s2": "Karttan işaretinizi ekleyin veya kare bir tane yükleyin",
+        "s3": "Kaydedin — okunamayan bir ayar hiç kaydedilmez"
+      },
+      "co-customers": {
+        "why": "Alıcılardan mesajlar: alıcı başına tek bir sohbet, mağazanız tek bir sesle yanıt verir",
+        "s1": "Yeni bir sohbeti okuyun — kutucuk okunmamış olanları gösterir",
+        "s2": "Yanıtlayın; alıcı çalışanı değil mağazayı görür",
+        "s3": "Kapıyı suistimal eden bir alıcıyı, yalnızca sizin göreceğiniz bir gerekçeyle engelleyin"
+      },
+      "co-reviews": {
+        "why": "Sattıklarınız hakkında yorumlar ve sorular, ve onların altında herkese açık yanıtınız",
+        "s1": "Bir yorumu okuyun: yalnızca onaylı bir satın alması olan bir alıcı yazabilir",
+        "s2": "Bir kez yanıtlayın — yanıtınızdan sonra alıcı metni düzenleyemez",
+        "s3": "Yorumu kuralları çiğniyorsa platforma şikâyet edin; yalnızca sözünüze dayanarak gizlemiyoruz"
+      },
+      "co-crm": {
+        "why": "Alıcılarınız gruplar hâlinde: müdavimler, yeni, uyuyanlar, satın alma yapmamış takipçiler. Gruplar bir gönderimi daraltır, asla genişletmez",
+        "s1": "İçindekileri ve kaç kişiye yazılabildiğini görmek için bir grubu açın",
+        "s2": "Mağazanızdaki satın alma geçmişi için bir alıcının kartını açın",
+        "s3": "Bir gruba teklif gönderin — yalnızca takipçilere, ve günlük kotayı tüketir"
+      },
+      "co-sales": {
+        "why": "Kasa: bir satış ürünü raftan düşürür ve fiş keser. Para platformun dışında alınır",
+        "s1": "Rafı, ürünü ve miktarı seçin; fiyat teklifinizden gelir",
+        "s2": "Alıcının nasıl ödediğini yazın — nakit, kart, havale veya kripto",
+        "s3": "Satışı kaydedin; fiş bir numara alır ve stok düşer",
+        "s4": "Alıcının fişi hesabında saklayabilmesi için fişin QR kodunu gösterin"
+      },
+      "co-returns": {
+        "why": "Alıcılardan iade talepleri, yanıtınız ve reddederseniz ortaya çıkacak uyuşmazlık",
+        "s1": "Talebi okuyun: alıcı gerekçeyi yazar ve fotoğraf ekleyebilir",
+        "s2": "Kabul edin — bu fişi iptal eder ve malları stoğa iade eder",
+        "s3": "Gerekçeyle reddedin; ardından alıcı platformdan devreye girmesini isteyebilir"
+      },
+      "co-reports": {
+        "why": "Döneme göre rakamlar: fişler, ciro, vergi, indirimler, cashback; güne, ödeme yöntemine, noktaya ve kasiyere göre",
+        "s1": "Bir dönem seçin ve özeti okuyun",
+        "s2": "Muhasebeciniz için fişleri veya satırları bir dosya olarak dışa aktarın",
+        "s3": "Kendi sisteminizin aynı rakamları okuması gerekiyorsa bir API anahtarı çıkarın"
+      },
+      "co-crypto": {
+        "why": "Coin muhasebesi: adresler, gelen ödemeler, dönüşümler, çekimler ve kendi kayıtlarınıza göre kur farkı",
+        "s1": "Bir alım adresi ekleyin — ağ için biçimini kontrol ediyoruz",
+        "s2": "Kasanın görmediği işlemleri kaydedin: dönüşümler ve çekimler",
+        "s3": "Yaptırım kontrolünü izleyin: eşleşme satırı işaretler, engellemez"
+      },
+      "co-accounting": {
+        "why": "İlk hat muhasebesi: çift taraflı kayıt günlüğü ve arkalarındaki birincil belgeler, devretmeye hazır",
+        "s1": "Muhasebe para birimini adlandırın — olmadan toplamlar yoktur",
+        "s2": "Günlüğü okuyun: her kayıt bir fişten, bir hareketten veya bir coin işleminden gelir",
+        "s3": "Yevmiyeyi muhasebeciniz veya danışmanınız için bir dosya olarak dışa aktarın.",
+        "s4": "Danışman bittiğini söylediğinde ayı kapatın."
+      },
+      "co-warehouses": {
+        "why": "Depolar ve raflar, üzerlerindeki stok ve bunu değiştiren her hareket.",
+        "s1": "Noktalarınızdan birinde bir raf ya da bir toptan depo oluşturun.",
+        "s2": "Gelen teslimatı alış fiyatı ve parti bilgisiyle kaydedin.",
+        "s3": "Malları depolar arasında taşıyın; adlandırılmış bir taşıyıcı bunu transit yapar."
+      },
+      "co-classes": {
+        "why": "Yürüttüğünüz program: zaman dilimleri, kapasite, oda, eğitmen, rezervasyonlar ve katılım.",
+        "s1": "Kapasitesi olan bir ders veya bir ders serisi yayınlayın.",
+        "s2": "Kapıda biletleri tarayın — ödenmiş olanlar anında işaretlenir.",
+        "s3": "Bir dersi bir sebeple iptal edin; rezervasyonu olan herkes bilgilendirilir."
+      },
+      "co-passes": {
+        "why": "Verdiğiniz giriş hakları: ziyaretler, geçerlilik ve kişinin kapıda gösterdiği kart.",
+        "s1": "Teklifinizde giriş hakkı koşullarını belirleyin: ziyaretler ve günler.",
+        "s2": "Bir giriş hakkını elle düzenleyin veya satışta kasanın vermesine izin verin.",
+        "s3": "Kapıda bir ziyareti sayın veya bir sebep belirterek iptal edin."
+      },
+      "co-supply": {
+        "why": "Tedarikçilere verilen siparişler ve geceleri onlar için taslak oluşturan yeniden sipariş kuralları.",
+        "s1": "Bir tedarikçi ekleyin veya pasaport üzerinden üreticiden sipariş verin.",
+        "s2": "Bir yeniden sipariş kuralı belirleyin: eşik, tamamlama seviyesi ve tedarik süresi.",
+        "s3": "Teslimatı satır satır teslim alın — stoğunuzu artıran budur."
+      },
+      "co-price-requests": {
+        "why": "Bayileriniz için toptan fiyat listesi ve biri özel fiyat istediğinde müzakere.",
+        "s1": "Listeyi belirleyin: temel fiyat ve hacme, ülkeye veya alıcıya göre indirimler.",
+        "s2": "Bir rakam üzerinde anlaşılana kadar isteğe tur tur cevap verin.",
+        "s3": "Üzerinde anlaşılan rakam bir fiyat satırı olur — siparişler sonra bunu kendiliğinden kullanır."
+      },
+      "co-attestations": {
+        "why": "Sahibi olduğunuz pasaportlar üzerinde laboratuvarların, belgelendiricilerin ve birliklerin onayları.",
+        "s1": "Pasaportunuzun bir bloğunu onaylaması için bir uzmandan isteyin.",
+        "s2": "İmzalarını bekleyin — bir rapor numarası veya bir sicil bağlantısı taşır.",
+        "s3": "Bloğu düzenleyin ve onay geçersiz hale gelir: uzman başka bir sürümü kontrol etti."
+      },
+      "co-team": {
+        "why": "Ekibiniz: kimler var, her biri ne yapabilir ve hangi noktalarla çalışırlar.",
+        "s1": "Bir kişiyi kullanıcı adıyla davet edin — kabul etmesi gerekir.",
+        "s2": "İzinlerden bir rol oluşturun veya şablonlardan birini alın.",
+        "s3": "Sadece tek bir yerde çalışıyorsa bir kişiyi belirli noktalara daraltın."
+      },
+      "co-dossiers": {
+        "why": "İşletmenizin okumasına izin veren uzmanların kapalı dosyaları ve istediğiniz erişim.",
+        "s1": "Uzmanın herkese açık kartından erişim isteyin.",
+        "s2": "Açtıkları belgeleri okuyun — diplomaları kendimiz doğrulamayız.",
+        "s3": "Karar verdiğinizde kişiyi bir ekip davetiyle işe alın."
+      },
+      "co-specialists": {
+        "why": "Tekliflere açık kişiler; hizmet alanı, istihdam türü ve şehre göre aranabilir.",
+        "s1": "İhtiyacınıza ve nereye göre arayın.",
+        "s2": "Bir mesajla birlikte bir teklif gönderin — içinde bağlantılara izin verilmez.",
+        "s3": "Kabul ettiklerinde konuyu açın ve oradan işe alın."
+      },
+      "co-staff": {
+        "why": "İstihdam sözleşmeleri: sözleşmeyle işe alma, ülkenin ihbar süresi ve yazılı bildirimle ayrılma.",
+        "s1": "Bir sözleşme hazırlayın: rol, ücret oranı ve ihbar süresi.",
+        "s2": "Bunu kişiye gönderin; onun imzası ekip üyeliğini oluşturur",
+        "s3": "İşletme tarafında imzalayın — iki imza da zaman damgalıdır"
+      },
+      "co-timesheet": {
+        "why": "Zaten kaydettiğiniz verilerden sayılan, ay bazında çalışma süresi ve tahakkuklar: dersler, manuel girişler, makbuzlar ve fiiller",
+        "s1": "Başka hiçbir iz bırakmayan işler için kişilere manuel süre kaydedin",
+        "s2": "Ayı okuyun: günler, saatler ve her sözleşme için tahakkuk",
+        "s3": "Muhasebeciniz için puantajı dışa aktarın",
+        "s4": "Ödemelerin burada yapılmadığını unutmayın — henüz cüzdan yok"
+      },
+      "co-tasks": {
+        "why": "Ekip içi görevlendirmeler: kim neyi, ne zamana kadar yapmalı ve kimin kabul ettiği",
+        "s1": "Öncelik, son tarih ve sorumlu kişiyle bir görev oluşturun",
+        "s2": "Görevi yapan kişi alır, üzerinde çalışır ve teslim eder",
+        "s3": "Bir başkası işi kabul eder — teslim eden kişi edemez"
+      },
+      "co-chat": {
+        "why": "Tüm ekip için tek bir oda; görevlendirme olmayan konuşmaların yarısı burada olur",
+        "s1": "Odaya yazın — izleyiciler dahil her üye okur",
+        "s2": "Bir kişiden @ ile bahsederek ona bildirim gönderin",
+        "s3": "Kendi mesajınızı geri çekin; sahibi herkesinkini geri çekebilir"
+      },
+      "co-automation": {
+        "why": "Kendi olgularınıza göre hareket eden kurallar: işletmede bir şey olduğunda, ardından bir eylem gelir. Artı kendi sistemlerinize giden dış bildirimler",
+        "s1": "İşletmenin ne kaydettiğini görmek için olay akışını okuyun",
+        "s2": "Bir kural kurun: olayı, koşulu ve tek bir eylemi seçin",
+        "s3": "Dış bir sistemin aynı olayları duyması gerekiyorsa imzalı bir webhook ekleyin"
+      },
+      "co-policies": {
+        "why": "Yeni pasaportlar ve tekliflere varsayılanları dolduran ve kendi personeliniz için cashback limitlerini belirleyen şablonlar",
+        "s1": "Bir şablon oluşturun veya hazır dört taneden birini alın",
+        "s2": "Onu varsayılan yapın veya bir katalog kategorisine bağlayın",
+        "s3": "Cashback aralığını belirleyin — personeliniz bunun dışına çıkamaz"
+      },
+      "co-journal": {
+        "why": "Kim neyi, ne zaman değiştirdi — her biri tek, değiştirilemez bir satırda. Bir pasaportun veya stok hareketinin geçmişinin yerini almaz",
+        "s1": "Ekip ne yaptı görmek için son girdileri okuyun",
+        "s2": "Beklemediğiniz bir değişikliğin yazarını bulun",
+        "s3": "Kayıtların asla düzenlenmediğini veya silinmediğini unutmayın"
+      },
+      "launch-profile": {
+        "why": "İlk adım: vitrinde kim olduğunuz — alıcıların gördüğü ad, şehir, açıklama ve logo",
+        "s1": "Vitrin adını ve şehri doldurun",
+        "s2": "Bir açıklama ve logo ekleyin — bunlar olmadan kart boş görünür",
+        "s3": "Ödemeleri kabul edecekseniz doğrulama için belgeleri gönderin",
+        "s4": "Kritik alanlar moderasyondan geçer; logo ve çalışma saatleri geçmez"
+      },
+      "launch-activities": {
+        "why": "Panelin ne yaptığınızı bilmesini sağlar; böylece ihtiyacınız olan bölümleri gösterir, diğerlerini gizler",
+        "s1": "Bir veya daha fazla faaliyet türü seçin",
+        "s2": "Kaydedin — bölümler hemen görünür",
+        "s3": "Tahmin yanlışsa tek bir modülü elle açıp kapatın"
+      },
+      "launch-place": {
+        "why": "Alıcıların sizi bulduğu yer: kripto haritada bir nokta ya da sadece çevrim içi",
+        "s1": "Adres ve çalışma saatleriyle bir nokta ekleyin",
+        "s2": "Moderasyonu bekleyin — yalnızca onaylı noktalar haritaya düşer",
+        "s3": "Yalnızca çevrim içi satış yapıyorsanız bu adımı atlayın"
+      },
+      "launch-items": {
+        "why": "Ne sattığınız: şey için bir pasaport, fiyatınız ve nerede erişilebilir olduğu",
+        "s1": "Sihirbazla ilk pasaportu oluşturun",
+        "s2": "Fiyatınızı ve cashback oranını ayarlayın",
+        "s3": "Stoğu bir rafa koyun veya takvimde bir ders yayınlayın"
+      },
+      "launch-marketing": {
+        "why": "İsteğe bağlı: takipçilere bir teklif ve kartınızda bir banner",
+        "s1": "Tarihlerle bir teklif oluşturun",
+        "s2": "Metin ve seslendirme ile banner kareleri ekleyin",
+        "s3": "Banner’ı moderasyona gönderin — teklifin buna ihtiyacı yok"
+      },
+      "launch-payments": {
+        "why": "'Öde' düğmesini açar: cüzdanınız, ödeme panelinde bir mağaza ve buradaki bağlantı numarası",
+        "s1": "İşletme doğrulamasını geçin — ondan önce ödemeler açılmaz",
+        "s2": "Cüzdanınızla ödeme panelinde bir mağaza oluşturun",
+        "s3": "Ödemeler sayfasından kodu mağaza bağlantı başlığına alın",
+        "s4": "Bağlantı numarasını ödemeler sayfasına yapıştırın",
+        "s5": "Düğmeyi kendi kartınızda bir alıcı görüyormuş gibi kontrol edin"
+      },
+      "launch-publish": {
+        "why": "Son adım: kartınız yayına açılır ve puanlarınız haritaya ulaşır",
+        "s1": "Kartın bir adı, bir şehri, bir açıklaması ve bir logosu olduğundan emin olun",
+        "s2": "Listeleme kararını bekleyin — bunu bir kişi verir",
+        "s3": "Reddedilirse nedeni okuyun ve tekrar gönderin",
+        "s4": "Kartın vitrine ve haritaya canlı çıkışını izleyin"
+      }
+    }
+  },
+  "walletPair": {
+    "title": "Cüzdanınızı QR ile bağlayın",
+    "lead": "Telefonunuzda Trientes cüzdanını açın, bu kodu taratıp onaylayın. Para doğrudan cüzdanınıza gider.",
+    "start": "Cüzdanı bağla",
+    "starting": "Hazırlanıyor…",
+    "qrLabel": "Eşleştirme kodu",
+    "aim": "Cüzdanınızın kamerasını bu koda doğrultun",
+    "orPaste": "Ya da bu bağlantıyı cüzdana yapıştırın",
+    "copy": "Bağlantıyı kopyala",
+    "copied": "Kopyalandı",
+    "step1": "Cüzdanda: Mağaza → Siteyi bağla",
+    "step2": "Kodu tara veya bağlantıyı yapıştır",
+    "step3": "Kod {code}, ödeme bağlantısının adına yazılır — bağlantının size ait olduğunu bu kanıtlar",
+    "waiting": "Cüzdan bekleniyor…",
+    "until": "Kod şu zamana kadar çalışır: {time}",
+    "warning": "Bu kodu yalnızca kendi ekranınızdan gösterin. Başkasının kodu, ödemelerinizi ona verir.",
+    "another": "Yeni bir kod al",
+    "expired": "Kodun süresi doldu. Yenisini alın.",
+    "done": {
+      "title": "Cüzdan bağlandı",
+      "hint": "Ödeme butonu artık sayfalarınızda. Alınan coin cüzdandan değiştirilir."
+    },
+    "page": {
+      "title": "Cüzdan bağla",
+      "forPersonal": "Kendi ödemeleriniz için bir cüzdan bağlıyorsunuz.",
+      "forCompany": "{company} için bir cüzdan bağlıyorsunuz.",
+      "codeLabel": "Kodunuz",
+      "copyCode": "Kodu kopyala",
+      "step1": "Mağaza panelini açın ve cüzdanınızla oturum açın",
+      "step2": "Bir ödeme bağlantısı oluşturun ve bu kodu adına yazın",
+      "step3": "Bağlantının numarasını aşağıya yapıştırın",
+      "openCabinet": "Mağaza panelini aç",
+      "linkLabel": "Ödeme bağlantısı numarası",
+      "connect": "Bağla",
+      "saving": "Bağlanıyor…",
+      "delayed": "Değişiklik planlandı: önceki bağlantı bir gün daha çalışmaya devam eder.",
+      "toPanel": "Ödemeleri aç"
+    },
+    "error": {
+      "unauth": "Önce oturum açın.",
+      "csrf": "Sayfa eski — yenileyin ve tekrar deneyin.",
+      "stale_login": "Bir süre önce oturum açtınız. Sizin olduğunuzu doğrulayın, sonra kodu alın.",
+      "too_many": "Bir saatte çok fazla kod. Daha sonra deneyin.",
+      "not_found": "Böyle bir işletme yok veya sahibi siz değilsiniz.",
+      "suspended": "İşletme askıya alındı: ödemeler bağlanamaz.",
+      "code_unknown": "Bu kod bilinmiyor. Ödemeler sayfasından yenisini alın.",
+      "code_used": "Bu kod zaten kullanılmış. Yenisini alın.",
+      "code_expired": "Kodun süresi dolmuş. Yenisini alın.",
+      "bad_link": "Bu bir Trientes ödeme bağlantısı değil.",
+      "link_missing": "Ödeme servisi bu bağlantıyı tanımıyor.",
+      "link_off": "Bu bağlantı mağaza panelinde kapatılmış.",
+      "link_later": "Ödeme servisi cevap vermedi. Bir dakika sonra tekrar deneyin.",
+      "code_required": "Kod, bağlantının adında değil. Oraya yazın ve tekrar deneyin.",
+      "same_link": "Bu bağlantı zaten bağlı",
+      "no_channel": "Önce Telegram veya doğrulanmış bir e‑posta ekleyin: paranın alıcısındaki değişiklik fark edilmelidir",
+      "contact_frozen": "Kişiniz bir günden daha kısa süre önce değişti — değişiklikler bir gün bekler",
+      "generic": "Bu işe yaramadı Deneyin tekrar"
+    }
   }
 }

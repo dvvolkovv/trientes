@@ -45,6 +45,7 @@ export default async function CompanyModulesPage({
         <p className="mt-2 text-sm text-muted-foreground">{t("subtitle")}</p>
       </div>
       <ModulesForm
+        locale={locale}
         companyId={company.id}
         activities={view.activities}
         overrides={view.modules}

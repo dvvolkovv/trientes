@@ -8,6 +8,7 @@ import { launchSteps, launchProgress, type LaunchStep } from "@/lib/modules/laun
 import { ADMIN_COLUMN, ADMIN_BUTTON_SECONDARY } from "@/lib/admin-ui";
 import { CabinetBackButton } from "@/components/cabinet/back-button";
 import { StepList, type StepRow } from "@/components/cabinet/step-list";
+import { helpKeyForLaunchStep } from "@/lib/help/registry";
 import { NOT_DELETED } from "@/lib/soft-delete";
 import type { Locale } from "@/lib/locales";
 
@@ -30,6 +31,7 @@ export default async function CompanyLaunchPage({
   const { locale, id } = await params;
   setRequestLocale(locale);
   const t = await getTranslations("business.launch");
+  const tHelp = await getTranslations("help");
   const { userId, company, role } = await getViewerCompanyById(id);
   if (!userId) redirect(`/${locale}/login`);
   if (!company) notFound();
@@ -91,6 +93,8 @@ export default async function CompanyLaunchPage({
 
   const rows: StepRow[] = steps.map((step, i) => ({
     key: step.key,
+    helpHref: `/${locale}/help/${helpKeyForLaunchStep(step.key)}?company=${company.id}`,
+    helpLabel: `${tHelp("title")} ${t(`step.${step.key}`)}`,
     mark: step.state === "done" ? "✓" : step.state === "todo" ? String(i + 1) : "–",
     tone: step.state === "done" ? "done" : step.state === "todo" ? "todo" : "muted",
     title: t(`step.${step.key}`),

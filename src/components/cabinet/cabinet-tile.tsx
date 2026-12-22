@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ADMIN_TILE } from "@/lib/admin-ui";
 import { LineIcon, type LineIconName } from "@/components/icons/line-icon";
+import { HelpLink } from "@/components/help/help-link";
 
 /** Подпись: не длиннее двух строк и ровно две строки высотой. */
 const TILE_LABEL = "mt-1 line-clamp-2 min-h-[2.5em] text-[13px] font-semibold leading-tight";
@@ -37,6 +38,8 @@ export function CabinetTile({
   hint,
   badge,
   colorHex,
+  helpHref,
+  helpLabel,
 }: {
   /**
    * Куда ведёт плитка. `null` — не ведёт никуда: модуль включён, а его зависимость не
@@ -57,6 +60,42 @@ export function CabinetTile({
   /** Жёлтая метка в углу: «2 на модерации», «1 просрочена». */
   badge?: string | null;
   colorHex?: string | null;
+  /**
+   * Адрес справки «ℹ Что это?» (слайс IE). Значок рисуется **рядом** с плиткой, а не
+   * внутри: плитка целиком `<Link>`, и ссылка внутри ссылки невалидна.
+   */
+  helpHref?: string | null;
+  helpLabel?: string;
+}) {
+  if (!helpHref) return <TileBody {...{ href, icon, label, value, hint, badge, colorHex }} />;
+  return (
+    <div className="relative">
+      <TileBody {...{ href, icon, label, value, hint, badge, colorHex, withHelp: true }} />
+      <HelpLink href={helpHref} label={helpLabel ?? "?"} />
+    </div>
+  );
+}
+
+/** Сама плитка. Вынесена, чтобы значок справки стоял рядом с ней, а не внутри ссылки. */
+function TileBody({
+  href,
+  icon,
+  label,
+  value,
+  hint,
+  badge,
+  colorHex,
+  withHelp,
+}: {
+  href: string | null;
+  icon: LineIconName;
+  label: string;
+  value?: number | null;
+  hint?: string | null;
+  badge?: string | null;
+  colorHex?: string | null;
+  /** Рядом стоит значок справки — метке в углу надо подвинуться. */
+  withHelp?: true;
 }) {
   if (href === null) {
     return (
@@ -83,7 +122,9 @@ export function CabinetTile({
       className={`${ADMIN_TILE} @container transition-colors hover:border-accent/60`}
     >
       {badge ? (
-        <span className="absolute end-3 top-3 max-w-[80%] truncate rounded-full bg-accent px-2 py-0.5 text-[10.5px] font-bold text-accent-foreground">
+        <span
+          className={`absolute top-3 max-w-[70%] truncate rounded-full bg-accent px-2 py-0.5 text-[10.5px] font-bold text-accent-foreground ${withHelp ? "end-11" : "end-3"}`}
+        >
           {badge}
         </span>
       ) : null}

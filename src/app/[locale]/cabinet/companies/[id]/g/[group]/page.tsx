@@ -6,6 +6,7 @@ import { draftDiffers, draftFromCompany, readSnapshot } from "@/lib/terms/read";
 import { getViewerCompanyById, canManageMembers, canSeeSection } from "@/lib/business";
 import type { TeamPermissions } from "@/lib/company-team/permissions";
 import { CabinetTile, TILE_GRID } from "@/components/cabinet/cabinet-tile";
+import { helpKeyForCompanyTile } from "@/lib/help/registry";
 import { ADMIN_COLUMN } from "@/lib/admin-ui";
 import { LineIcon } from "@/components/icons/line-icon";
 import { groupByKey, visibleTiles, GROUP_ICONS, tileBlocker, type CompanyTileDef } from "@/lib/cabinet/company-nav";
@@ -40,6 +41,7 @@ export default async function CompanyGroupPage({
   if (!group) notFound();
   const t = await getTranslations("business");
   const tModules = await getTranslations("business.modules");
+  const tHelp = await getTranslations("help");
   const { userId, company, role, permissions } = await getViewerCompanyById(id);
   if (!userId) redirect(`/${locale}/login`);
   if (!company) notFound();
@@ -85,6 +87,8 @@ export default async function CompanyGroupPage({
               href={blockedHint ? null : `${base}/${tile.path}`}
               icon={tile.icon}
               label={t(`tiles.${tile.key}`)}
+              helpHref={`/${locale}/help/${helpKeyForCompanyTile(tile.key)}?company=${company.id}`}
+              helpLabel={`${tHelp("title")} ${t(`tiles.${tile.key}`)}`}
               value={blockedHint ? null : (counts[tile.key]?.value ?? null)}
               hint={
                 blockedHint

@@ -2670,7 +2670,8 @@
         "sales": "Anúncio e vendas",
         "salesHint": "Tudo acima mais caixa, relatórios e contabilidade em cripto; a aceitação de pagamentos abre após a checagem da empresa.",
         "current": "Agora: {mode}"
-      }
+      },
+      "readFirst": "O que é isso? →"
     },
     "launch": {
       "title": "Lançando o negócio",
@@ -14155,5 +14156,511 @@
       "same_link": "Este link já está conectado"
     },
     "notify": {}
+  },
+  "help": {
+    "title": "O que é isto?",
+    "pageTitle": "Ajuda: {name}",
+    "why": "O que isso oferece",
+    "how": "Como usar",
+    "listen": "Ouvir",
+    "stop": "Parar",
+    "try": "Experimentar",
+    "support": "Escrever para o suporte",
+    "back": "Voltar",
+    "noVideo": "Não há vídeo aqui. Não geramos gravações de tela: a plataforma não tem ferramentas de vídeo, e prometer um vídeo que nunca vem é pior do que não prometer. O texto abaixo é toda a instrução, e você pode ouvi-la em voz alta",
+    "consentTitle": "Antes de ativar isto",
+    "consentHint": "Esta seção é ativada daqui, depois que você ler o que ela faz.",
+    "enable": "Ativar",
+    "enabled": "Já ativado",
+    "enableOwnerOnly": "Somente o dono da empresa pode ativar isto.",
+    "openSection": "Abrir a seção",
+    "card": {
+      "me-notifications": {
+        "why": "Tudo o que a plataforma avisa chega aqui em um só feed, marcado por origem, para que um pedido pelo seu trabalho não se perca enquanto você navega como comprador.",
+        "s1": "Abra o feed e leia as últimas entradas no topo.",
+        "s2": "Filtre por origem quando você só precisar de um tipo.",
+        "s3": "Defina horários de silêncio e um limite diário no seu perfil para que os canais fiquem em silêncio à noite."
+      },
+      "me-alerts": {
+        "why": "Avisa quando uma moeda chega ao seu preço ou quando você se aproxima de um lugar que aceita cripto, para você não ter que ficar olhando gráficos.",
+        "s1": "Adicione um alerta: escolha uma moeda e o preço que importa.",
+        "s2": "Adicione um alerta geográfico se quiser um lembrete perto de lugares que aceitam",
+        "s3": "Apague um alerta quando ele tiver cumprido seu papel — ele não expira sozinho"
+      },
+      "me-interests": {
+        "why": "Define o que oferecemos ao longo de uma rota: combustível, comida, hospedagem, lojas ou caixas eletrônicos, dentro da largura de corredor que você escolher",
+        "s1": "Marque o que você gosta e o que nunca quer ver",
+        "s2": "Defina a largura do corredor e a que distância à frente avisar você",
+        "s3": "Monte uma rota no mapa — a lista ao longo do caminho segue essas marcações"
+      },
+      "me-find-pro": {
+        "why": "Um catálogo de pessoas que aceitam pedidos: eletricistas, professores particulares, mudanças. Você vê a área de serviço, a zona e se elas estão livres agora",
+        "s1": "Escolha uma profissão ou abra a lista inteira",
+        "s2": "Abra um cartão para ler a tabela de preços, a zona e o horário",
+        "s3": "Escreva para a pessoa ou chame-a para o endereço do formulário de pedido"
+      },
+      "me-specialist": {
+        "why": "Transforma sua conta em um perfil profissional: áreas de serviço, uma zona para onde você se desloca, um horário e uma página pública com seu nome de usuário",
+        "s1": "Ligue o perfil e defina seu fuso horário — sem isso o horário não pode ser lido",
+        "s2": "Adicione uma área de serviço: profissão, preço, zona e horário de trabalho",
+        "s3": "Publique a área — ela aparece no catálogo e no mapa",
+        "s4": "Pause uma área enquanto estiver ausente: o cartão fica, o pino sai do mapa"
+      },
+      "me-orders": {
+        "why": "Todo pedido de serviço que você fez ou atendeu, da primeira ligação ao ato assinado — com fotos, o orçamento e a avaliação final",
+        "s1": "Abra um pedido para ver em que ponto ele está e o que esperam de você",
+        "s2": "Assine o orçamento ou o ato quando o outro lado o enviar",
+        "s3": "Avalie o trabalho depois que o ato for assinado"
+      },
+      "me-offers": {
+        "why": "Empresas que querem contratar você escrevem aqui. Você decide se abre seu currículo e se quer conversar",
+        "s1": "Ligue a opção 'aberto a propostas' no seu perfil profissional",
+        "s2": "Leia uma proposta e aceite ou recuse com um motivo",
+        "s3": "Feche a porta para uma empresa que continua escrevendo — ela não chegará mais até você"
+      },
+      "me-self-employed": {
+        "why": "Contabilidade simples sem empresa: notas fiscais e recibos do seu próprio trabalho, despesas com fotos e um relatório por período",
+        "s1": "Ligue a seção e informe a moeda em que você trabalha",
+        "s2": "Emita uma nota fiscal a partir de um orçamento assinado e um recibo a partir de um ato assinado",
+        "s3": "Registre despesas com a foto do comprovante",
+        "s4": "Abra o relatório para ver receitas, despesas e notas fiscais não pagas"
+      },
+      "me-advisor-clients": {
+        "why": "Empresas que o convidaram como seu consultor fiscal, com seus prazos de entrega de declarações e o último mês que você encerrou",
+        "s1": "Aguarde um convite de um dono de empresa — você não pode se adicionar",
+        "s2": "Abra um cliente para ler seu razão e encerrar um mês",
+        "s3": "Reabra um mês com um motivo se algo precisar ser corrigido"
+      },
+      "me-dossier": {
+        "why": "Seus diplomas, licenças e certificados em um único lugar fechado, mostrados apenas às empresas que você permitir — e você vê quem olhou e quando",
+        "s1": "Adicione um documento com um arquivo ou um link para o registro público",
+        "s2": "Responda a uma empresa que pede acesso: tudo, parte ou não",
+        "s3": "Revogue o acesso a qualquer momento — ele para de funcionar no mesmo segundo"
+      },
+      "me-referrals": {
+        "why": "Links que você compartilha de produtos de que gostou. Se alguém comprar pelo seu link, a parte prometida pelo vendedor fica registrada para você",
+        "s1": "Abra o cartão de um produto e pressione 'Recomendar' — aparecem um link e um QR",
+        "s2": "Compartilhe o link; a primeira pessoa que clicar nele fica vinculada a você",
+        "s3": "Acompanhe a compra aqui: ela fica pronta depois do prazo de devolução do vendedor"
+      },
+      "me-payments": {
+        "why": "Aceita pagamentos direto na sua própria carteira, sem empresa e sem nota: um link, um QR code e um botão para o seu site",
+        "s1": "Entre no painel de pagamentos com a sua carteira e crie uma loja lá",
+        "s2": "Pegue o código desta página e coloque no título do link da loja",
+        "s3": "Cole o número do link aqui — nós consultamos o serviço e salvamos",
+        "s4": "Compartilhe o link ou o QR; o dinheiro vai para a sua carteira, não passa por nós"
+      },
+      "me-minis": {
+        "why": "Anúncios pequenos de uma pessoa só: bolo caseiro, legumes da horta, uma bicicleta sobrando. Duas semanas no mapa dentro da sua zona, sem precisar de empresa",
+        "s1": "Fotografe o item e deixe o assistente escrever o texto",
+        "s2": "Defina a zona e o preço, depois publique",
+        "s3": "Marque como vendido ou prorrogue quando as duas semanas acabarem"
+      },
+      "me-pro-chats": {
+        "why": "Suas conversas com especialistas e vendedores particulares, incluindo cada etapa de um pedido de serviço",
+        "s1": "Abra um tópico para ler a história inteira, etapas do pedido incluídas",
+        "s2": "Anexe uma foto, um documento ou uma mensagem de voz quando as palavras não bastarem",
+        "s3": "Feche um tópico que você não quiser mais — o outro lado não pode mais escrever nele"
+      },
+      "me-price-requests": {
+        "why": "Pedidos que você enviou a um vendedor sobre um preço especial, rodada a rodada, até o número combinado",
+        "s1": "Peça um preço a partir do card do produto onde o vendedor permitir",
+        "s2": "Responda à contraproposta do vendedor ou aceite ela",
+        "s3": "Mostre o preço combinado ao vendedor — o caixa dele pode vender por esse valor"
+      },
+      "me-product-invites": {
+        "why": "Convites para ajudar a manter um passaporte de produto: um fabricante ou um vendedor abre alguns blocos dele para a sua empresa",
+        "s1": "Leia quais blocos estão abertos e por quanto tempo",
+        "s2": "Aceite com uma das suas empresas — o nome dela entra no histórico do passaporte",
+        "s3": "Saia do passaporte quando o trabalho terminar"
+      },
+      "me-cases": {
+        "why": "Solicitações que você enviou para a plataforma — uma empresa, um ponto no mapa, um card de moeda — com seus prazos e o tópico onde respondemos",
+        "s1": "Abra um caso para ver em que etapa ele está e o que é esperado de você",
+        "s2": "Responda ao revisor no tópico; o relógio para enquanto esperamos por você",
+        "s3": "Envie de novo depois de uma recusa — o caso reabre com um novo prazo"
+      },
+      "me-companies": {
+        "why": "Empresas em que você é dono ou trabalha, cada uma com seu próprio painel, equipe e seções",
+        "s1": "Cadastre uma empresa ou aceite um convite para uma",
+        "s2": "Abra uma empresa para acessar sua vitrine, produtos, caixa e relatórios",
+        "s3": "Saia de uma equipe à qual você não pertence mais — seu próprio perfil fica"
+      },
+      "me-coins": {
+        "why": "Cards de moedas que você gerencia: dados da rede, oferta, mercados e o índice de preço da sua moeda",
+        "s1": "Reivindique um card a partir da página da moeda ou envie um novo",
+        "s2": "Preencha o card — todo número que pudermos verificar nós lemos direto da chain",
+        "s3": "Observe as divergências: mostramos a sua declaração ao lado do fato medido"
+      },
+      "me-exchanges": {
+        "why": "Listagens em exchanges que você enviou, com o estado de moderação",
+        "s1": "Envie uma exchange a partir da página dela ou do catálogo",
+        "s2": "Responda ao revisor no tópico do caso se algo estiver faltando",
+        "s3": "Veja o card ir ao ar assim que a solicitação for aprovada"
+      },
+      "me-support": {
+        "why": "Uma linha direta com a plataforma: um assunto, suas palavras e um caso com prazo e resposta",
+        "s1": "Escolha um assunto — pagamento, cashback, pedido, conta, verificação, outro",
+        "s2": "Escreva ou dite o problema; anexe um link para o que você quer dizer",
+        "s3": "Leia a resposta no tópico; nós encerramos a solicitação com um resultado"
+      },
+      "me-messages": {
+        "why": "Suas conversas com lojas: um tópico por loja, com a loja respondendo em uma só voz",
+        "s1": "Escreva para uma loja a partir do cartão dela",
+        "s2": "Marque sobre o que é a pergunta — uma aula, por exemplo",
+        "s3": "Leia a resposta aqui; a loja não vê o nome de nenhum membro da equipe do seu lado"
+      },
+      "me-subscriptions": {
+        "why": "Lojas que você segue e o que elas têm permissão para lhe enviar",
+        "s1": "Clique em ‘Seguir’ no cartão de uma loja para começar",
+        "s2": "Silencie uma loja cujas ofertas você não quer",
+        "s3": "Desative ofertas por completo com um único controle — ele é mais forte que qualquer loja"
+      },
+      "me-classes": {
+        "why": "Aulas em que você se inscreveu, seus ingressos, o link da transmissão ao vivo e o que levar",
+        "s1": "Inscreva-se a partir da página de uma aula e escolha como pagar",
+        "s2": "Abra o ingresso na porta — o estúdio escaneia o QR dele",
+        "s3": "Cancele ou mova sua reserva enquanto o cancelamento ainda é gratuito"
+      },
+      "me-passes": {
+        "why": "Passes que você comprou: visitas restantes, datas de validade e o cartão que você mostra na porta",
+        "s1": "Ative o passe com o código da carta de compra",
+        "s2": "Mostre o cartão na porta — o estúdio conta uma visita",
+        "s3": "Acompanhe o que resta: um passe expira por data ou por visitas"
+      },
+      "me-courses": {
+        "why": "Cursos em vídeo aos quais você tem acesso, aula por aula, com os dispositivos de onde você assiste",
+        "s1": "Anexe o comprovante da sua compra para abrir o acesso",
+        "s2": "Assista a uma aula; a primeira paga registra este dispositivo",
+        "s3": "Desvincule um dispositivo quando você trocar de celular"
+      },
+      "me-receipts": {
+        "why": "Notas fiscais de suas compras: o quê, onde, quanto de imposto e o que o vendedor prometeu como cashback",
+        "s1": "Salve uma nota fiscal na sua conta a partir do QR que o vendedor mostra",
+        "s2": "Abra uma nota fiscal para ler os itens, o lote e a garantia",
+        "s3": "Peça uma devolução a partir da nota fiscal enquanto o prazo de devolução durar"
+      },
+      "me-loyalty": {
+        "why": "Seu nível de rede e o que ele acrescenta à taxa de cashback do vendedor",
+        "s1": "Leia a escala: os limites são os mesmos em todas as lojas",
+        "s2": "Veja a taxa do vendedor no cartão do produto — seu nível se soma a ela",
+        "s3": "Lembre-se de que nada é creditado ainda: não existe carteira da plataforma"
+      },
+      "me-admin": {
+        "why": "A entrada para a administração da plataforma para contas de equipe",
+        "s1": "Abra as filas e assuma um caso",
+        "s2": "Responda ao solicitante no tópico",
+        "s3": "Assine a sua parte da decisão — a segunda assinatura é de outra pessoa"
+      },
+      "me-appearance": {
+        "why": "Permite colorir seções do painel para que as que você usa com frequência se destaquem",
+        "s1": "Escolha uma seção na paleta",
+        "s2": "Escolha a cor dela — a borda do bloco e o ícone seguem essa cor",
+        "s3": "Limpe uma cor para devolver a seção à aparência padrão"
+      },
+      "co-points": {
+        "why": "Lugares onde você atende clientes: lojas, escritórios, caixas eletrônicos ou pontos de venda. Um ponto aprovado aparece no mapa cripto",
+        "s1": "Adicione um ponto com endereço, horário de funcionamento e tipo",
+        "s2": "Espere pela moderação — só pontos aprovados entram no mapa",
+        "s3": "Edite os horários livremente; mover um ponto o envia de volta para moderação"
+      },
+      "co-payments": {
+        "why": "Conecta sua própria carteira para que os compradores possam pagar a você pelo cartão da loja, pela página do produto ou por um widget. O dinheiro vai para a sua carteira, nunca passa por nós",
+        "s1": "Passe primeiro pela verificação da empresa — os pagamentos abrem depois disso",
+        "s2": "Acesse o painel de pagamentos com sua carteira e crie uma loja",
+        "s3": "Pegue o código desta página e coloque-o no título do link da loja",
+        "s4": "Cole o número do link aqui — nós consultamos o serviço e o salvamos",
+        "s5": "O botão 'Pagar' aparece no seu cartão automaticamente"
+      },
+      "co-products": {
+        "why": "Passaportes de produtos: o que é o item. Um passaporte por item no mundo, preenchido por vendedores e confirmado pelo fabricante",
+        "s1": "Crie um passaporte ou vincule sua oferta a um que já exista",
+        "s2": "Preencha o nome, a categoria e pelo menos uma foto — isso é o nível um",
+        "s3": "Publique: sua assinatura envia o passaporte para a nuvem compartilhada",
+        "s4": "Adicione seu preço e estoque para que compradores encontrem onde obtê-lo"
+      },
+      "co-terms": {
+        "why": "Suas regras de venda como um documento único com uma versão. A versão que o comprador aceitou fica ligada à compra dele",
+        "s1": "Use o modelo — ele cobre o mínimo legal do seu país",
+        "s2": "Escreva suas próprias cláusulas: exceções, cancelamento, entrega, pagamento em cripto",
+        "s3": "Publique a versão; os compradores a veem a partir do cartão da loja e em cada recibo"
+      },
+      "co-pricing": {
+        "why": "Taxas de cashback que você promete: uma para tudo, uma por categoria, uma por produto. A taxa mais próxima do produto vence",
+        "s1": "Defina uma taxa base para tudo o que você vende",
+        "s2": "Substitua a taxa para uma categoria ou um único produto quando precisar",
+        "s3": "Limpe um campo para retirar a promessa — um campo vazio não é zero"
+      },
+      "co-promos": {
+        "why": "Ofertas que você envia para as pessoas que seguem você, e as ofertas exibidas no seu cartão e perto dos seus pontos",
+        "s1": "Crie uma oferta com as datas e o que ela oferece",
+        "s2": "Envie para os seguidores — um disparo por dia, e apenas uma vez por oferta",
+        "s3": "Acompanhe entregas, pulos com o respectivo motivo e cliques"
+      },
+      "co-ads": {
+        "why": "Material em banner no seu cartão e no navegador: quadros, texto, um código promocional, uma locução e uma ação",
+        "s1": "Adicione quadros — até oito por material, de uma só vez",
+        "s2": "Escreva o texto e grave ou gere a locução",
+        "s3": "Envie para moderação: um revisor assiste exatamente ao que os compradores verão"
+      },
+      "co-brand-qr": {
+        "why": "Transforma cada QR da sua empresa em algo seu: cores, sua marca no meio, uma legenda — e nós verificamos se ainda é possível escanear",
+        "s1": "Escolha a cor dos módulos; medimos o contraste em relação ao branco",
+        "s2": "Adicione sua marca a partir do cartão ou envie uma em formato quadrado",
+        "s3": "Salve — uma configuração que não escaneia não é salva"
+      },
+      "co-customers": {
+        "why": "Mensagens de compradores: um tópico por comprador, sua loja respondendo com uma só voz",
+        "s1": "Leia um novo tópico — o bloco mostra os não lidos",
+        "s2": "Responda; o comprador vê a loja, não o funcionário",
+        "s3": "Bloqueie um comprador que abusa da porta, com um motivo que você mantém internamente"
+      },
+      "co-reviews": {
+        "why": "Avaliações e perguntas sobre os itens que você vende, e sua resposta pública embaixo delas",
+        "s1": "Leia uma avaliação: somente um comprador com compra confirmada pode escrever uma",
+        "s2": "Responda uma vez — depois da sua resposta o comprador não pode mais editar o texto",
+        "s3": "Denuncie uma avaliação para a plataforma se ela quebrar as regras; nós não a ocultamos só com base na sua palavra"
+      },
+      "co-crm": {
+        "why": "Seus compradores em grupos: recorrentes, novos, inativos, seguidores sem compra. Os grupos reduzem um envio, nunca o ampliam.",
+        "s1": "Abra um grupo para ver quem está nele e para quantos é possível escrever.",
+        "s2": "Abra o cartão do comprador para ver o histórico de compras na sua loja.",
+        "s3": "Envie uma oferta para um grupo — apenas seguidores, e isso consome a cota diária."
+      },
+      "co-sales": {
+        "why": "O caixa: uma venda tira os produtos da prateleira e emite um recibo. O dinheiro é recebido fora da plataforma.",
+        "s1": "Escolha a prateleira, o item e a quantidade; o preço vem da sua oferta.",
+        "s2": "Indique como o comprador pagou — dinheiro, cartão, transferência ou cripto.",
+        "s3": "Registre a venda; o recibo recebe um número e o estoque diminui.",
+        "s4": "Mostre o QR do recibo para o comprador poder guardá-lo na conta dele."
+      },
+      "co-returns": {
+        "why": "Pedidos de devolução dos compradores, sua resposta e a disputa se você recusar.",
+        "s1": "Leia o pedido: o comprador indica o motivo e pode anexar fotos.",
+        "s2": "Aceite — isso cancela o recibo e devolve os produtos ao estoque.",
+        "s3": "Recuse com um motivo; o comprador pode então pedir que a plataforma intervenha."
+      },
+      "co-reports": {
+        "why": "Números por período: recibos, receita, imposto, descontos, cashback, por dia, por método de pagamento, por ponto e por caixa.",
+        "s1": "Escolha um período e leia o resumo.",
+        "s2": "Exporte recibos ou linhas como um arquivo para o seu contador.",
+        "s3": "Emita uma chave de API se o seu próprio sistema precisar ler os mesmos números."
+      },
+      "co-crypto": {
+        "why": "Contabilidade de moedas: endereços, pagamentos recebidos, conversões, saques e a diferença de taxa pelos seus próprios registros.",
+        "s1": "Adicione um endereço de recebimento — verificamos o formato para a rede.",
+        "s2": "Registre operações que o caixa não vê: conversões e saques.",
+        "s3": "Acompanhe a verificação de sanções: uma correspondência marca a linha, não a bloqueia."
+      },
+      "co-accounting": {
+        "why": "Contabilidade de primeira linha: um diário de lançamentos de partidas dobradas e os documentos primários por trás deles, pronto para entregar.",
+        "s1": "Defina a moeda de contabilidade — sem ela não há totais.",
+        "s2": "Leia o diário: cada lançamento vem de um recibo, de uma movimentação ou de uma operação com moedas.",
+        "s3": "Exporte o diário como um arquivo para o seu contador ou assessor.",
+        "s4": "Feche um mês quando o assessor disser que está concluído."
+      },
+      "co-warehouses": {
+        "why": "Armazéns e prateleiras, o estoque neles e cada movimentação que o alterou.",
+        "s1": "Crie uma prateleira em um dos seus pontos ou um armazém de atacado.",
+        "s2": "Registre uma entrega de entrada com seu preço de compra e lote.",
+        "s3": "Movimente produtos entre armazéns; um transportador nomeado transforma isso em trânsito."
+      },
+      "co-classes": {
+        "why": "A agenda que você opera: horários, capacidade, a sala, o instrutor, reservas e presença.",
+        "s1": "Publique uma aula ou uma série delas com uma capacidade.",
+        "s2": "Escaneie ingressos na porta — os pagos são marcados na hora.",
+        "s3": "Cancele uma aula com um motivo; todos os reservados são avisados."
+      },
+      "co-passes": {
+        "why": "Passes que você emite: visitas, validade e o cartão que o portador mostra na porta.",
+        "s1": "Defina as condições do passe na sua oferta: visitas e dias.",
+        "s2": "Emita um passe manualmente ou deixe o caixa emitir na venda.",
+        "s3": "Conte uma visita na porta ou cancele uma com um motivo."
+      },
+      "co-supply": {
+        "why": "Pedidos para fornecedores e as regras de reposição que os rascunham para você à noite.",
+        "s1": "Adicione um fornecedor ou faça o pedido ao fabricante pelo passaporte.",
+        "s2": "Defina uma regra de reposição: o limite, o nível de reabastecimento e o prazo de entrega.",
+        "s3": "Receba a entrega linha por linha — é isso que aumenta o seu estoque."
+      },
+      "co-price-requests": {
+        "why": "Lista de preços de atacado para seus distribuidores e a negociação quando alguém pede um preço especial.",
+        "s1": "Defina a lista: um preço base e descontos por volume, país ou comprador.",
+        "s2": "Responda a um pedido rodada a rodada até que um valor seja acordado.",
+        "s3": "Um valor acordado vira uma linha de preço — os pedidos então a usam automaticamente."
+      },
+      "co-attestations": {
+        "why": "Confirmações por laboratórios, certificadoras e associações nos passaportes que você possui.",
+        "s1": "Peça a um especialista para confirmar um bloco do seu passaporte.",
+        "s2": "Espere pela assinatura deles — ela traz um número de laudo ou um link de registro.",
+        "s3": "Edite o bloco e a confirmação fica obsoleta: o especialista conferiu outra versão."
+      },
+      "co-team": {
+        "why": "Sua equipe: quem faz parte dela, o que cada um pode fazer e com quais pontos trabalham.",
+        "s1": "Convide uma pessoa pelo nome de usuário — ela precisa aceitar.",
+        "s2": "Monte um papel a partir de permissões, ou use um dos modelos.",
+        "s3": "Restrinja a pessoa a certos pontos quando ela trabalha em um único lugar."
+      },
+      "co-dossiers": {
+        "why": "Dossiês fechados de especialistas que permitiram que sua empresa os lesse, e o acesso que você solicitou.",
+        "s1": "Peça acesso a um especialista a partir do cartão público dele.",
+        "s2": "Leia os documentos que ele abriu — nós não verificamos diplomas por conta própria.",
+        "s3": "Contrate a pessoa por meio de um convite para a equipe quando você decidir."
+      },
+      "co-specialists": {
+        "why": "Pessoas abertas a propostas, pesquisáveis por linha de serviço, tipo de vínculo e cidade.",
+        "s1": "Pesquise pelo que você precisa e onde.",
+        "s2": "Envie uma proposta com uma mensagem — links não são permitidos nela.",
+        "s3": "Abra a conversa quando eles aceitarem e contrate a partir dali."
+      },
+      "co-staff": {
+        "why": "Contratos de trabalho: contratação por contrato, o prazo de aviso do país e desligamento por aviso escrito.",
+        "s1": "Prepare um contrato: o papel, a remuneração e o prazo de aviso.",
+        "s2": "Envie para a pessoa; a assinatura dela cria a participação na equipe.",
+        "s3": "Assine do lado da empresa — ambas as assinaturas recebem carimbo de data e hora."
+      },
+      "co-timesheet": {
+        "why": "Jornada de trabalho e provisões por mês, contadas a partir de fatos que você já registrou: aulas, lançamentos manuais, recibos e atos.",
+        "s1": "Registre manualmente o tempo para pessoas cujo trabalho não deixa outro rastro.",
+        "s2": "Leia o mês: dias, horas e a provisão por cada contrato.",
+        "s3": "Exporte o espelho de ponto para o seu contador.",
+        "s4": "Lembre-se de que pagamentos não são feitos aqui — ainda não há carteira."
+      },
+      "co-tasks": {
+        "why": "Tarefas dentro da equipe: quem deve fazer o quê, até quando e quem aceitou.",
+        "s1": "Crie uma tarefa com prioridade, prazo e responsável.",
+        "s2": "O executor a assume, trabalha e entrega.",
+        "s3": "Outra pessoa aceita o trabalho — quem entregou não pode."
+      },
+      "co-chat": {
+        "why": "Uma sala única para toda a equipe, onde acontece metade da conversa que não é tarefa.",
+        "s1": "Escreva na sala — todo membro lê, incluindo visualizadores.",
+        "s2": "Mencione uma pessoa com @ para enviar uma notificação para ela.",
+        "s3": "Retire a sua própria mensagem; o proprietário pode retirar a de qualquer pessoa."
+      },
+      "co-automation": {
+        "why": "Regras que agem sobre seus próprios fatos: quando algo acontece no negócio, uma ação se segue. Além de notificações de saída para seus próprios sistemas",
+        "s1": "Leia o feed de eventos para ver o que o negócio registra",
+        "s2": "Monte uma regra: escolha o evento, a condição e uma ação",
+        "s3": "Adicione um webhook assinado se um sistema externo também precisar receber esses eventos"
+      },
+      "co-policies": {
+        "why": "Modelos que preenchem os padrões para novos passaportes e ofertas, e os limites de cashback para a sua própria equipe",
+        "s1": "Crie um modelo ou use um dos quatro prontos",
+        "s2": "Defina como padrão ou vincule a uma categoria de catálogo",
+        "s3": "Defina a faixa de cashback — sua equipe não poderá sair dela"
+      },
+      "co-journal": {
+        "why": "Quem mudou o quê e quando, em uma linha imutável cada. Não substitui o histórico de um passaporte ou de um movimento de estoque",
+        "s1": "Leia as últimas entradas para ver o que a equipe fez",
+        "s2": "Encontre o autor de uma alteração que você não esperava",
+        "s3": "Lembre que as entradas nunca são editadas ou apagadas"
+      },
+      "launch-profile": {
+        "why": "O primeiro passo: quem você é na vitrine — o nome que os compradores veem, a cidade, a descrição e o logo",
+        "s1": "Preencha o nome da vitrine e a cidade",
+        "s2": "Adicione uma descrição e um logo — o cartão parece vazio sem eles",
+        "s3": "Envie documentos para verificação se você vai aceitar pagamentos",
+        "s4": "Campos críticos passam por moderação; o logo e o horário não"
+      },
+      "launch-activities": {
+        "why": "Informa ao painel o que você faz, para mostrar as seções de que você precisa e esconder o resto",
+        "s1": "Escolha um ou mais tipos de atividade",
+        "s2": "Salve — as seções aparecem na hora",
+        "s3": "Alterne um único módulo manualmente se o palpite estiver errado"
+      },
+      "launch-place": {
+        "why": "Onde os compradores encontram você: um ponto no mapa cripto, ou apenas online",
+        "s1": "Adicione um ponto com o endereço e o horário",
+        "s2": "Aguarde a moderação — só pontos aprovados chegam ao mapa",
+        "s3": "Pule esta etapa se você vender apenas online"
+      },
+      "launch-items": {
+        "why": "O que você vende: um passaporte para o item, seu preço e onde ele está disponível",
+        "s1": "Crie o primeiro passaporte pelo assistente",
+        "s2": "Defina seu preço e a taxa de cashback",
+        "s3": "Coloque estoque em uma prateleira ou publique uma aula na agenda"
+      },
+      "launch-marketing": {
+        "why": "Opcional: uma oferta para seguidores e um banner no seu cartão",
+        "s1": "Crie uma oferta com datas",
+        "s2": "Adicione quadros de banner com texto e narração",
+        "s3": "Envie o banner para moderação — a oferta não precisa disso"
+      },
+      "launch-payments": {
+        "why": "Liga o botão ‘Pagar’: sua carteira, uma loja no painel de pagamentos e o número do link aqui",
+        "s1": "Passe pela verificação da empresa — os pagamentos não abrem antes disso",
+        "s2": "Crie uma loja no painel de pagamentos com a sua carteira",
+        "s3": "Leve o código da página de pagamentos para o título do link da loja",
+        "s4": "Cole o número do link na página de pagamentos",
+        "s5": "Verifique o botão no seu próprio cartão como um comprador veria"
+      },
+      "launch-publish": {
+        "why": "A última etapa: seu cartão se torna público e seus pontos chegam ao mapa",
+        "s1": "Certifique-se de que o cartão tenha um nome, uma cidade, uma descrição e um logo",
+        "s2": "Aguarde a decisão sobre a listagem — ela é tomada por uma pessoa",
+        "s3": "Leia o motivo se for recusado e envie novamente",
+        "s4": "Veja o card entrar no ar na vitrine e no mapa"
+      }
+    }
+  },
+  "walletPair": {
+    "title": "Conecte sua carteira por QR",
+    "lead": "Abra a carteira Trientes no seu celular, escaneie este código e confirme. O dinheiro vai direto para a sua carteira.",
+    "start": "Conectar carteira",
+    "starting": "Preparando…",
+    "qrLabel": "Código de pareamento",
+    "aim": "Aponte a câmera da carteira para este código",
+    "orPaste": "Ou cole este link na carteira",
+    "copy": "Copiar link",
+    "copied": "Copiado",
+    "step1": "Na carteira: Loja → Conectar um site",
+    "step2": "Escaneie o código ou cole o link",
+    "step3": "O código {code} vai no nome do link de pagamento — é isso que prova que o link é seu",
+    "waiting": "Aguardando a carteira…",
+    "until": "O código funciona até {time}",
+    "warning": "Mostre este código apenas a partir da sua própria tela. O código de outra pessoa envia os pagamentos para ela.",
+    "another": "Gerar um novo código",
+    "expired": "O código expirou. Gere outro.",
+    "done": {
+      "title": "Carteira conectada",
+      "hint": "O botão de pagamento agora está nas suas páginas. A moeda de recebimento é alterada na carteira."
+    },
+    "page": {
+      "title": "Conectar uma carteira",
+      "forPersonal": "Você está conectando uma carteira para seus próprios recebimentos",
+      "forCompany": "Você está conectando uma carteira para {company}",
+      "codeLabel": "Seu código",
+      "copyCode": "Copiar o código",
+      "step1": "Abra o painel da loja e entre com a sua carteira",
+      "step2": "Crie um link de pagamento e coloque este código no nome dele",
+      "step3": "Cole abaixo o número do link",
+      "openCabinet": "Abrir painel da loja",
+      "linkLabel": "Número do link de pagamento",
+      "connect": "Conectar",
+      "saving": "Conectando…",
+      "delayed": "A alteração foi agendada: o link anterior continua funcionando por um dia.",
+      "toPanel": "Abrir pagamentos"
+    },
+    "error": {
+      "unauth": "Entre primeiro.",
+      "csrf": "A página está desatualizada — recarregue e tente de novo.",
+      "stale_login": "Você entrou faz um tempo. Confirme que é você e depois pegue o código.",
+      "too_many": "Códigos demais em uma hora. Tente mais tarde.",
+      "not_found": "Esse negócio não existe ou você não é o dono.",
+      "suspended": "O negócio está suspenso: não é possível conectar pagamentos.",
+      "code_unknown": "Esse código é desconhecido. Pegue um novo na página de pagamentos.",
+      "code_used": "Esse código já foi usado. Pegue um novo.",
+      "code_expired": "O tempo deste código acabou. Pegue um novo.",
+      "bad_link": "Esse não é um link de pagamento Trientes.",
+      "link_missing": "O serviço de pagamento não conhece esse link.",
+      "link_off": "Esse link está desativado no painel da loja.",
+      "link_later": "O serviço de pagamento não respondeu. Tente de novo em um minuto.",
+      "code_required": "O código não está no nome do link. Coloque-o lá e tente de novo.",
+      "same_link": "Esse link já está conectado.",
+      "no_channel": "Adicione primeiro o Telegram ou um email confirmado: é preciso avisar sobre mudança no recebedor do dinheiro.",
+      "contact_frozen": "Seu contato foi alterado há menos de um dia — mudanças esperam um dia.",
+      "generic": "Não funcionou. Tente de novo."
+    }
   }
 }
