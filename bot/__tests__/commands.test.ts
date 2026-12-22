@@ -13,6 +13,9 @@ function makeDeps(over: Partial<CommandDeps> = {}): CommandDeps {
       isActive: vi.fn().mockReturnValue(false),
       cancel: vi.fn(),
     },
+    queue: {
+      clear: vi.fn().mockReturnValue(0),
+    },
     reply: vi.fn().mockResolvedValue(undefined),
     ...over,
   };
@@ -45,6 +48,34 @@ describe("handleCommand", () => {
     await handleCommand("/cancel", 1, deps);
     expect(deps.runner.cancel).not.toHaveBeenCalled();
     expect(deps.reply).toHaveBeenCalledWith(expect.stringMatching(/нечего/i));
+  });
+
+  it("/cancel also drops the queued messages and says how many", async () => {
+    const deps = makeDeps();
+    (deps.runner.isActive as ReturnType<typeof vi.fn>).mockReturnValue(true);
+    (deps.queue.clear as ReturnType<typeof vi.fn>).mockReturnValue(3);
+    await handleCommand("/cancel", 1, deps);
+    expect(deps.queue.clear).toHaveBeenCalledWith(1);
+    expect(deps.runner.cancel).toHaveBeenCalledWith(1);
+    const msg = (deps.reply as ReturnType<typeof vi.fn>).mock.calls[0][0];
+    expect(msg).toMatch(/отмен/i);
+    expect(msg).toMatch(/сбросил очередь: 3/);
+  });
+
+  it("/cancel during a run with an empty queue says the queue was empty", async () => {
+    const deps = makeDeps();
+    (deps.runner.isActive as ReturnType<typeof vi.fn>).mockReturnValue(true);
+    await handleCommand("/cancel", 1, deps);
+    expect(deps.queue.clear).toHaveBeenCalledWith(1);
+    expect(deps.reply).toHaveBeenCalledWith(expect.stringMatching(/очередь была пуста/));
+  });
+
+  it("/cancel between runs drops the queue even with no live process", async () => {
+    const deps = makeDeps();
+    (deps.queue.clear as ReturnType<typeof vi.fn>).mockReturnValue(2);
+    await handleCommand("/cancel", 1, deps);
+    expect(deps.runner.cancel).not.toHaveBeenCalled();
+    expect(deps.reply).toHaveBeenCalledWith(expect.stringMatching(/сбросил очередь: 2/));
   });
 
   it("/verbose toggles flag and reports new state", async () => {

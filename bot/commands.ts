@@ -11,6 +11,9 @@ export interface CommandDeps {
     isActive: (userId: number) => boolean;
     cancel: (userId: number) => void;
   };
+  queue: {
+    clear: (userId: number) => number;
+  };
   reply: (text: string) => Promise<void>;
 }
 
@@ -28,14 +31,24 @@ export async function handleCommand(
       await deps.session.reset(userId);
       await deps.reply("новая сессия — следующее сообщение начнёт с чистого листа");
       return;
-    case "/cancel":
+    case "/cancel": {
+      // Messages queued during the run are dropped too — they belong to the
+      // task being stopped. Between two runs there is no process, only a queue.
+      const dropped = deps.queue.clear(userId);
+      const droppedLine =
+        dropped > 0
+          ? `сбросил очередь: ${dropped} сообщ. — дальше они не пойдут`
+          : "очередь была пуста";
       if (deps.runner.isActive(userId)) {
         deps.runner.cancel(userId);
-        await deps.reply("отменяю текущую задачу…");
+        await deps.reply(`отменяю текущую задачу…\n${droppedLine}`);
+      } else if (dropped > 0) {
+        await deps.reply(`активного захода нет; ${droppedLine}`);
       } else {
         await deps.reply("нечего отменять — активной задачи нет");
       }
       return;
+    }
     case "/verbose": {
       const current = await deps.session.getVerbose(userId);
       await deps.session.setVerbose(userId, !current);

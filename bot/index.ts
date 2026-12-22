@@ -22,6 +22,7 @@ import { downloadTelegramVoice, transcribeBuffer } from "./voice";
 import { saveTelegramFile } from "./incoming";
 import { createWebhookApp } from "./webhook";
 import { parseAttachments } from "./attachments";
+import { FollowUpQueue } from "./followUps";
 
 const config = loadConfig();
 const logger = createLogger(join(config.claudeCwd, "bot/logs"));
@@ -32,6 +33,7 @@ const runner = new ClaudeRunner({
   cwd: config.claudeCwd,
   timeoutMs: config.claudeTimeoutMs,
 });
+const followUps = new FollowUpQueue();
 const bot = new Bot(config.telegramBotToken);
 
 async function unauthorizedDrop(ctx: Context, snippet: string): Promise<void> {
@@ -52,6 +54,7 @@ bot.on("message:text", async (ctx) => {
       await handleCommand(text, userId, {
         session,
         runner,
+        queue: followUps,
         reply: (t) => ctx.reply(t).then(() => {}),
       });
     } else {
@@ -162,15 +165,24 @@ bot.on("message:document", async (ctx) => {
   );
 });
 
+// Text, voice and files all come here. During a run the prompt is queued and
+// goes to the same session as one follow-up when the run ends (followUps.ts).
 async function processPrompt(
   ctx: Context,
   userId: number,
   prompt: string,
 ): Promise<void> {
-  if (runner.isActive(userId)) {
-    await ctx.reply("текущая задача ещё идёт, /cancel или подожди");
-    return;
-  }
+  await followUps.submit(userId, prompt, {
+    reply: (t) => ctx.reply(t),
+    run: (p) => runPrompt(ctx, userId, p),
+  });
+}
+
+async function runPrompt(
+  ctx: Context,
+  userId: number,
+  prompt: string,
+): Promise<{ canceled: boolean }> {
   const placeholder = await ctx.reply("🤔 думаю...");
   const status = new StatusUpdater(bot, ctx.chat!.id, placeholder.message_id);
   const verbose = await session.getVerbose(userId);
@@ -279,6 +291,7 @@ async function processPrompt(
       claudeExitCode: result.exitCode,
       durationMs: Date.now() - startedAt,
     });
+    return { canceled: result.canceled };
   } catch (err) {
     await ctx.reply(
       "бот упал: " +
@@ -292,6 +305,7 @@ async function processPrompt(
       claudeExitCode: -1,
       durationMs: Date.now() - startedAt,
     });
+    return { canceled: false };
   }
 }
 
