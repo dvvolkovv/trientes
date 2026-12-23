@@ -176,3 +176,37 @@ describe("messages: английский текст в чужом файле", (
     });
   }
 });
+
+/**
+ * Прогон переводов **срезает финальные точки**: живой замер 23.12.2026 нашёл 11 160 строк по
+ * четырнадцати языкам, где английская фраза кончается точкой, а перевод — ничем. На экране
+ * это читается обрывом (подвал, описания для поисковика, подсказки форм).
+ *
+ * Болезнь системная, поэтому её держит граница, а не память: без неё точки уедут снова с
+ * первым же прогоном (та же причина, по которой список локалей охраняется типом — AU).
+ */
+const CLOSERS = "»\"'’”』）)]】、";
+const ENDERS = ".。！？!?…：:";
+
+function endsSentence(text: string): boolean {
+  let s = text.trimEnd();
+  while (s && CLOSERS.includes(s[s.length - 1])) s = s.slice(0, -1).trimEnd();
+  return s.length > 0 && ENDERS.includes(s[s.length - 1]);
+}
+
+describe("messages: перевод не теряет конец фразы", () => {
+  const en = new Map(load("en"));
+  for (const locale of SUPPORTED_LOCALES.filter((l) => l !== DEFAULT_LOCALE)) {
+    it(locale, () => {
+      const lost: string[] = [];
+      for (const [key, t] of load(locale)) {
+        const value = en.get(key);
+        // Короткие строки — подписи кнопок и заголовки: точка им не нужна.
+        if (!value || value.length < 25 || !value.trimEnd().endsWith(".")) continue;
+        if (!t.trim()) continue;
+        if (!endsSentence(t)) lost.push(key);
+      }
+      expect(lost.slice(0, 12), `фразы без конца: ${lost.length}`).toEqual([]);
+    });
+  }
+});

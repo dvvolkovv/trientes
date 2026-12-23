@@ -322,6 +322,31 @@ async function markOwnDexClosed(args: {
 }
 
 /**
+ * Обмен отказался назвать цену: строка остаётся с прежним числом, но без подтверждения.
+ *
+ * Цену держим намеренно — в отличие от `coin_closed`, здесь обмен монету не снимал, и
+ * «котировки сейчас нет» вчерашнее число не отменяет; а вот подтверждением оно больше не
+ * является, иначе карточка показывала бы «ПОДТВЕРЖДЕНО» под числом, которого никто не
+ * подтверждал одиннадцать часов (живой случай 23.12.2026, `Trientes DEX BTC/USDT`).
+ */
+async function markOwnDexUnquoted(args: {
+  prisma: PrismaLike;
+  cardId: string;
+  now: Date;
+}): Promise<void> {
+  const { prisma, cardId, now } = args;
+  const existing = await prisma.coinCardMarket.findFirst({
+    where: { cardId, kind: "DEX", exchangeName: OWN_DEX_NAME },
+    select: { id: true },
+  });
+  if (!existing) return;
+  await prisma.coinCardMarket.update({
+    where: { id: existing.id },
+    data: { confirmedAt: null, checkedAt: now, checkError: "quote_refused" },
+  });
+}
+
+/**
  * Прогон по карточкам: у кого символ есть в реестре обмена — у того появляется
  * (или обновляется) строка рынка. Сбой чтения не стирает прежнюю цену, но и не
  * продлевает ей жизнь: индекс сам перестанет её брать через `OWN_DEX_MAX_AGE_MS`.
@@ -383,6 +408,16 @@ export async function syncOwnDexMarkets(args: {
         stats.closed++;
         stats.errors[res.error] = (stats.errors[res.error] ?? 0) + 1;
         await markOwnDexClosed({ prisma, cardId: card.id, now, code: res.error });
+        continue;
+      }
+      // Обмен ответил «котировать не буду»: пара на месте, но цены сейчас нет.
+      // От `coin_closed` это отличается смыслом — монету не сняли, — поэтому цена
+      // и объём остаются, а подтверждение уходит: его не было. Штамп проверки
+      // ставим, иначе ночной отчёт вечно видит «ветхую строку» там, где ответ
+      // получен (та же болезнь, что мерила табло временем записи снимка — BO).
+      if (res.error === "quote_refused") {
+        stats.errors[res.error] = (stats.errors[res.error] ?? 0) + 1;
+        await markOwnDexUnquoted({ prisma, cardId: card.id, now });
         continue;
       }
       // Нет пары — это не сбой карточки, а норма: таких карточек большинство.

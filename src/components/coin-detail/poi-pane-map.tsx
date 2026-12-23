@@ -20,6 +20,7 @@ import type { CompassMode } from "@/lib/compass-mode";
 import { footerActions } from "@/lib/poi-sheet-actions";
 import { SWIPE_EDGE_PX } from "@/lib/poi-pager";
 import { TILE_PAD_CLASS, TILE_SHELL } from "@/lib/poi-tile";
+import { LineIcon } from "@/components/icons/line-icon";
 
 const TRAVEL_MODES: RouteMode[] = ["walk", "car", "transit"];
 
@@ -267,7 +268,7 @@ export function PoiPaneMap({
                 : "border-hairline text-muted hover:text-foreground")
             }
           >
-            <span aria-hidden>{voiceOn ? "🔊" : "🔇"}</span>
+            <LineIcon name={voiceOn ? "speak" : "mute"} className="h-[16px] w-[16px]" />
             {voiceOn ? t("voiceOn") : t("voiceOff")}
           </button>
         )}

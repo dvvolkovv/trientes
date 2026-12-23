@@ -73,7 +73,10 @@ const GLOSSARY: Record<string, string> = {
     // акт (DE), дело (AN), запись на занятие (DI; «бронирование» занято типом
     // позиции BOOKING).
     "call-out (service order) → вызов, never «звонок»",
-    "quote (cost estimate) → смета, never «котировка»",
+    "quote (cost estimate for a service order) → смета, never «котировка»",
+    // У биржевой цены тот же английский корень и другой смысл: «смета по паре»
+    // читается как документ заказа услуги (живой случай 23.12.2026).
+    "quote (a market price for a pair) → котировка или цена, never «смета»",
     "acceptance act → акт сдачи-приёмки",
     "compliance case → дело, never «кейс»",
     // Слайс HC: документ правил продажи предприятия. ТЗ зовёт его «Правила

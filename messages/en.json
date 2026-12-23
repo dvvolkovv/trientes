@@ -3710,7 +3710,8 @@
         "exchange_unreachable": "the exchange was unreachable, we will retry",
         "exchange_error": "the exchange returned something unreadable, we will retry",
         "coin_closed": "deposits and payouts closed here",
-        "asset_closed": "trading closed here"
+        "asset_closed": "trading closed here",
+        "quote_refused": "Our exchange could not quote this pair just now — the price below is the last one it confirmed."
       },
       "otc": "OTC",
       "otcHint": "Over-the-counter: the funds are exchanged directly with the provider, outside the order book.",

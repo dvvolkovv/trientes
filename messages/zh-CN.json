@@ -55,13 +55,13 @@
       "description": "实时价格、交易所、金融科技名录，以及提供{count}种语言的实地加密导航。",
       "pageDescription": "Trientes — 实时加密货币价格、交易所、金融科技目录以及实地导航器。",
       "coinTitle": "{name} ({symbol}) 价格、图表和市场数据",
-      "coinDescription": "在 Trientes 实时查看 {name} ({symbol}) 价格、市值、24 小时成交量、供应量、交易所和链上统计数据",
+      "coinDescription": "在 Trientes 实时查看 {name} ({symbol}) 价格、市值、24 小时成交量、供应量、交易所和链上统计数据。",
       "exchangeTitle": "{name} — 交易所信息、成交量与信任评分",
-      "exchangeDescription": "Trientes 上的 {name} — 信任评分、24 小时成交量、交易对和已上线币种",
+      "exchangeDescription": "Trientes 上的 {name} — 信任评分、24 小时成交量、交易对和已上线币种。",
       "companyTitle": "{name} — 友好加密业务",
-      "companyDescription": "{name} 接受加密货币支付 已在 Trientes 通过验证的资料",
+      "companyDescription": "{name} 接受加密货币支付 已在 Trientes 通过验证的资料。",
       "fintechTitle": "{name} — 金融科技资料",
-      "fintechDescription": "Trientes 上的 {name} — 提供的服务、支持的货币及可用地区"
+      "fintechDescription": "Trientes 上的 {name} — 提供的服务、支持的货币及可用地区。"
     },
     "products": "产品",
     "colors": {
@@ -110,23 +110,23 @@
     },
     "install": {
       "title": "在手机上安装 Trientes",
-      "hint": "本网站可像应用一样使用：主屏图标、全屏，无需应用商店",
+      "hint": "本网站可像应用一样使用：主屏图标、全屏，无需应用商店。",
       "button": "安装 Trientes",
-      "ios": "在 iPhone 上：在 Safari 中点按“共享”，然后选择“添加到主屏幕”",
+      "ios": "在 iPhone 上：在 Safari 中点按“共享”，然后选择“添加到主屏幕”。",
       "busy": "正在安装…",
-      "done": "Trientes 已安装 — 请从主屏幕打开"
+      "done": "Trientes 已安装 — 请从主屏幕打开。"
     },
     "coins": "币种",
     "footer": {
-      "focus": "专注追踪顶级 Layer-1 加密货币",
+      "focus": "专注追踪顶级 Layer-1 加密货币。",
       "sibling": "trientes.com 的姊妹站点",
       "account": "账户",
       "data": "数据",
-      "dataNote": "价格来自 CoinGecko + Binance WS。每 10 分钟刷新一次，前 20 名通过 SSE 实时更新"
+      "dataNote": "价格来自 CoinGecko + Binance WS。每 10 分钟刷新一次，前 20 名通过 SSE 实时更新。"
     },
     "notFound": {
       "title": "页面未找到",
-      "text": "您正在访问的页面不存在，或已不再公开",
+      "text": "您正在访问的页面不存在，或已不再公开。",
       "home": "返回首页"
     }
   },
@@ -169,7 +169,7 @@
     "rank": "#",
     "name": "名称",
     "price": "价格",
-    "priceStale": "最近一次已知价格 — 已经有一段时间没人确认了 代币页面会显示上次被确认的时间",
+    "priceStale": "最近一次已知价格 — 已经有一段时间没人确认了 代币页面会显示上次被确认的时间。",
     "change1h": "1小时 %",
     "change24h": "24小时 %",
     "change7d": "7天 %",
@@ -884,7 +884,7 @@
         },
         "notePlaceholder": "原因？“有问题”或“不适用”时必填",
         "checkedBy": "{name}",
-        "hint": "“有问题”不会阻止审批——它只是拒绝的理由。真正会阻止的是未回答的必答检查",
+        "hint": "“有问题”不会阻止审批——它只是拒绝的理由。真正会阻止的是未回答的必答检查。",
         "errors": {
           "note_required": "请填写原因——至少 3 个字符",
           "unknown_check": "该检查项不属于此类申请",
@@ -895,7 +895,7 @@
       "docs": {
         "title": "文档",
         "summary": "已判定 {judged}/{total}",
-        "empty": "尚无文档。它们会从 KYB 表单和申请人的附件出现在这里——案件本身不上传任何内容",
+        "empty": "尚无文档。它们会从 KYB 表单和申请人的附件出现在这里——案件本身不上传任何内容。",
         "verdict": {
           "PENDING": "未判定",
           "ACCEPTED": "已接受",
@@ -998,7 +998,7 @@
           "approve": "确认退货",
           "reject": "维持卖家的拒绝决定"
         },
-        "reasonBoth": "无论结果如何都必须填写原因：双方都会看到"
+        "reasonBoth": "无论结果如何都必须填写原因：双方都会看到。"
       },
       "reports": {
         "title": "举报",
@@ -1028,9 +1028,9 @@
         "title": "素材",
         "publishSummary": "首次发布",
         "revisionSummary": "请求的更改: {count}",
-        "publishHint": "这正是买家将看到和听到的内容",
-        "revisionHint": "该项目已上线。下方是卖家请求的版本；在您批准前，当前版本将继续留在轮播中",
-        "noChanges": "待处理版本与线上版本一致",
+        "publishHint": "这正是买家将看到和听到的内容。",
+        "revisionHint": "该项目已上线。下方是卖家请求的版本；在您批准前，当前版本将继续留在轮播中。",
+        "noChanges": "待处理版本与线上版本一致。",
         "field": {
           "kind": "类型",
           "title": "标题",
@@ -1112,13 +1112,13 @@
         "title": "该素材",
         "summary": "{basis} — 文件已被隐藏",
         "hiddenNow": "该文件已隐藏，且不再对外提供",
-        "hiddenHint": "对象中的引用已被移除，文件已移出公共根目录。若驳回主张，两者都会恢复；若支持，则保持现状",
+        "hiddenHint": "对象中的引用已被移除，文件已移出公共根目录。若驳回主张，两者都会恢复；若支持，则保持现状。",
         "material": "被主张的素材",
         "openFile": "打开文件",
-        "noFile": "收到主张时磁盘上已无该文件 — 其引用可能先前已被手动移除",
+        "noFile": "收到主张时磁盘上已无该文件 — 其引用可能先前已被手动移除。",
         "uploaderUnknown": "未知 — 该文件早于同意登记簿",
         "noConsent": "无同意记录",
-        "noRefs": "没有任何对象引用该文件 — 仅文件本身被隐藏",
+        "noRefs": "没有任何对象引用该文件 — 仅文件本身被隐藏。",
         "field": {
           "path": "地址",
           "basis": "主张为",
@@ -1156,7 +1156,7 @@
         "body": "用户所写内容",
         "sent": "已发送",
         "hint": "对方会阅读你在上方对话中的回复；关闭请求时，还会向他们按其个人中心语言发送一条通知。",
-        "singleSignOff": "一个支持请求只需一个签名：关闭它不会公开任何内容"
+        "singleSignOff": "一个支持请求只需一个签名：关闭它不会公开任何内容。"
       },
       "dispute": {
         "title": "退货争议",
@@ -1165,7 +1165,7 @@
         "sellerAnswer": "卖家回复",
         "silent": "沉默 — 未及时回复",
         "noPhotos": "未附加照片",
-        "hint": "批准将确认退货并取消卖家的收据；拒绝则维持拒绝决定。Trientes 不转移资金：退款将按照原支付路径退回",
+        "hint": "批准将确认退货并取消卖家的收据；拒绝则维持拒绝决定。Trientes 不转移资金：退款将按照原支付路径退回。",
         "consumerBody": "{country} 的消费者保护机构",
         "state": {
           "waiting": "等待卖家回复",
@@ -1564,25 +1564,25 @@
         "reviewed_invalid": "请选择有效日期。",
         "not_owner": "只有平台所有者可以编辑国家档案。",
         "unauth": "请重新登录。",
-        "rate_invalid": "请输入小于 100 的数字作为税率，最多一位小数",
-        "rate_duplicate": "有两行使用了相同税率——保留一行即可",
+        "rate_invalid": "请输入小于 100 的数字作为税率，最多一位小数。",
+        "rate_duplicate": "有两行使用了相同税率——保留一行即可。",
         "activity_invalid": "未知的活动类型",
-        "regime_invalid": "从列表中选择一种制度",
-        "currency_invalid": "货币是三个字母的代码，例如 EUR",
-        "limit_invalid": "请输入整数形式的阈值",
-        "bookkeeping_invalid": "未知类型的簿记方式",
+        "regime_invalid": "从列表中选择一种制度。",
+        "currency_invalid": "货币是三个字母的代码，例如 EUR。",
+        "limit_invalid": "请输入整数形式的阈值。",
+        "bookkeeping_invalid": "未知类型的簿记方式。",
         "filing_invalid": "未知的申报周期",
         "receipt_field_invalid": "未知的发票字段",
-        "tax_reviewed_invalid": "请检查税务审核的日期"
+        "tax_reviewed_invalid": "请检查税务审核的日期。"
       },
       "tax": {
         "title": "该国家的税务概况",
-        "subtitle": "由平台与该国的税务顾问共同填写。卖家将其作为指引并自行确认：我们只进行计算并打印卖方申报的内容——我们不适用税法",
+        "subtitle": "由平台与该国的税务顾问共同填写。卖家将其作为指引并自行确认：我们只进行计算并打印卖方申报的内容——我们不适用税法。",
         "rates": "增值税税率及其适用的活动",
         "ratePercent": "税率，百分比",
         "addRate": "添加税率",
         "removeRate": "移除",
-        "generalHint": "未选择活动——这将作为该国家的一般税率；如果有针对活动的税率，将优先生效",
+        "generalHint": "未选择活动——这将作为该国家的一般税率；如果有针对活动的税率，将优先生效。",
         "activity": {
           "goods": "商品",
           "services": "服务",
@@ -1595,20 +1595,20 @@
         "regimeNone": "未设置",
         "regimeVat": "增值税纳税人",
         "regimeNotVat": "非增值税纳税人（小型企业）",
-        "regimeHint": "收据只区分两种税制：打印增值税或不打印。免征增值税的小型企业属于第二种，并叠加以下门槛",
+        "regimeHint": "收据只区分两种税制：打印增值税或不打印。免征增值税的小型企业属于第二种，并叠加以下门槛。",
         "currency": "门槛的货币",
-        "currencyHint": "一个没有货币单位的 55 000 门槛不是一个有效数字",
+        "currencyHint": "一个没有货币单位的 55 000 门槛不是一个有效数字。",
         "smallBusinessLimit": "小型企业门槛",
         "smallBusinessNote": "关于小型企业税制的说明",
         "ossLimit": "OSS 门槛",
         "cashRegisterLimit": "收银机门槛",
-        "cashRegisterHint": "从何种营业额起，该国要求使用经认证的收银机。我们只展示这一点：Trientes 的收据并未签名",
+        "cashRegisterHint": "从何种营业额起，该国要求使用经认证的收银机。我们只展示这一点：Trientes 的收据并未签名。",
         "bookkeeping": "记账方式",
         "bookkeepingKind": {
           "SIMPLE": "收入和支出",
           "DOUBLE": "复式记账并含年度决算"
         },
-        "bookkeepingHint": "供卖家和会计模块参考；目前不会据此进行任何计算",
+        "bookkeepingHint": "供卖家和会计模块参考；目前不会据此进行任何计算。",
         "bookkeepingLimit": "采用复式记账的门槛",
         "vatFiling": "增值税申报",
         "filing": {
@@ -1632,10 +1632,10 @@
           "buyerOnRequest": "应要求提供买方信息",
           "signature": "由认证收银设备签名"
         },
-        "receiptHint": "给卖家的列表：说明该国对收据的要求。它不会改变收据本身——我们不会承诺数据中不存在的内容",
+        "receiptHint": "给卖家的列表：说明该国对收据的要求。它不会改变收据本身——我们不会承诺数据中不存在的内容。",
         "taxReviewedOn": "税务部分检查日期",
         "taxReviewedNote": "谁检查了税务部分",
-        "reviewHint": "独立的日期：商品规则由律师审核，税务部分由该国的税务顾问审核"
+        "reviewHint": "独立的日期：商品规则由律师审核，税务部分由该国的税务顾问审核。"
       }
     },
     "loyalty": {
@@ -1668,24 +1668,24 @@
         "edit": "编辑等级",
         "newKey": "键（拉丁字母、数字、短横线）",
         "titleField": "展示给用户的名称",
-        "titleHint": "四个原生等级请留空：它们的名称来自翻译",
+        "titleHint": "四个原生等级请留空：它们的名称来自翻译。",
         "save": "保存等级",
         "remove": "删除等级",
         "removeConfirm": "再次点击以删除",
         "saved": "等级已保存",
         "removed": "等级已删除",
-        "nativeTitleHint": "原生等级：名称来自翻译，除非你自行设置",
+        "nativeTitleHint": "原生等级：名称来自翻译，除非你自行设置。",
         "close": "关闭"
       },
       "sellers": {
         "heading": "卖家及其返现比例",
-        "hint": "返现比例由卖家在自己的个人中心设置；此处仅为只读",
+        "hint": "返现比例由卖家在自己的个人中心设置；此处仅为只读。",
         "company": "卖家",
         "base": "全部商品",
         "categories": "按类别",
         "best": "最高比例",
         "none": "尚未设置比例",
-        "empty": "尚无卖家宣布返现"
+        "empty": "尚无卖家宣布返现。"
       },
       "summary": {
         "receipts": "网络中的小票",
@@ -1709,30 +1709,30 @@
         "empty": "尚无小票",
         "cancelled": "已取消",
         "completed": "已完成",
-        "more": "正在显示最新的{count}张小票"
+        "more": "正在显示最新的{count}张小票。"
       },
       "clients": {
         "heading": "客户",
-        "hint": "买家在认领小票后会出现在这里：卖家不能手动添加任何人",
+        "hint": "买家在认领小票后会出现在这里：卖家不能手动添加任何人。",
         "client": "买家",
         "level": "等级",
         "turnover": "成交额",
         "receipts": "小票",
         "notMeasured": "未统计",
-        "empty": "尚无买家认领小票"
+        "empty": "尚无买家认领小票。"
       },
       "error": {
-        "forbidden": "此栏目仅供平台所有者使用",
-        "currency_invalid": "请从列表中选择一种货币",
-        "days_invalid": "请输入时间窗口的天数，必须为 1 到 3650 之间的整数",
-        "key_invalid": "键只能包含拉丁字母、数字和短横线，长度为 2 到 24 个字符",
-        "key_taken": "已存在使用此键的等级",
-        "min_invalid": "请输入成交额门槛，必须是不小于 0 的数字",
-        "bonus_invalid": "请输入奖励百分比，范围为 0 到 100",
-        "min_taken": "另一等级已从该成交额开始",
-        "not_found": "该等级已不存在",
-        "last_level": "等级阶梯不能为空：至少必须保留一个等级",
-        "base_required": "最低等级的起始成交额必须为零"
+        "forbidden": "此栏目仅供平台所有者使用。",
+        "currency_invalid": "请从列表中选择一种货币。",
+        "days_invalid": "请输入时间窗口的天数，必须为 1 到 3650 之间的整数。",
+        "key_invalid": "键只能包含拉丁字母、数字和短横线，长度为 2 到 24 个字符。",
+        "key_taken": "已存在使用此键的等级。",
+        "min_invalid": "请输入成交额门槛，必须是不小于 0 的数字。",
+        "bonus_invalid": "请输入奖励百分比，范围为 0 到 100。",
+        "min_taken": "另一等级已从该成交额开始。",
+        "not_found": "该等级已不存在。",
+        "last_level": "等级阶梯不能为空：至少必须保留一个等级。",
+        "base_required": "最低等级的起始成交额必须为零。"
       }
     }
   },
@@ -1882,7 +1882,7 @@
     "transfers": "换乘: {count} 次",
     "transitDirect": "直达",
     "noTransit": "此处暂无公共交通路线",
-    "dataNote": "地点数据来自 OpenStreetMap 贡献者（crypto-payment 标签）；路线规划由 OSRM（步行/驾车）和 Transitous（公共交通）提供；地理编码由 Nominatim 提供。覆盖范围由社区众包，且偏向 Bitcoin/Lightning",
+    "dataNote": "地点数据来自 OpenStreetMap 贡献者（crypto-payment 标签）；路线规划由 OSRM（步行/驾车）和 Transitous（公共交通）提供；地理编码由 Nominatim 提供。覆盖范围由社区众包，且偏向 Bitcoin/Lightning。",
     "watchVideo": "加入自选",
     "streetview": "周边",
     "streetviewTitle": "该地点周边",
@@ -1985,7 +1985,7 @@
     "handoffApple": "用 Apple 地图导航",
     "handoffGoogle": "用 Google 地图导航",
     "handoffWeb": "在 Google 地图中打开",
-    "handoffHint": "将目的地交给你手机自带的导航应用—就是在 CarPlay 和 Android Auto 上显示的那个",
+    "handoffHint": "将目的地交给你手机自带的导航应用—就是在 CarPlay 和 Android Auto 上显示的那个。",
     "rerouting": "正在重新规划路线…",
     "zoomOut": "缩小",
     "zoomIn2": "放大",
@@ -2181,7 +2181,7 @@
     "members": {
       "title": "团队",
       "subtitleOwner": "通过用户名或邮箱邀请队友并指派角色。",
-      "subtitleViewer": "你在该公司中的角色：{role}",
+      "subtitleViewer": "你在该公司中的角色：{role}。",
       "identifierPlaceholder": "用户名或邮箱",
       "invite": "添加",
       "inviting": "添加中…",
@@ -2656,7 +2656,7 @@
         "NOT_VAT": "收据会注明不收取税款"
       },
       "numberOn": "在收据中显示税号",
-      "numberMissing": "尚无税号 — 请在公司详情中添加，增值税收据必须注明纳税人",
+      "numberMissing": "尚无税号 — 请在公司详情中添加，增值税收据必须注明纳税人。",
       "ratesHint": "你所在国家的常见税率：{rates}（已于 {date} 检查）",
       "ratesHintNoDate": "你所在国家的常见税率：{rates}（尚无检查日期）",
       "disclaimer": "你自行选择税制和税率；平台仅进行计算，不提供税务建议。",
@@ -2664,7 +2664,7 @@
       "profile": {
         "title": "来自国家概况的指引",
         "regime": "为你所在国家建议的税制：{regime}",
-        "needsReview": "你的税制与为该国推荐的税制不同——需要你的会计进行核查。我们不会自行做任何更改",
+        "needsReview": "你的税制与为该国推荐的税制不同——需要你的会计进行核查。我们不会自行做任何更改。",
         "activity": {
           "goods": "货物",
           "services": "服务",
@@ -2691,8 +2691,8 @@
           "ANNUAL": "每年",
           "NONE": "不需要"
         },
-        "reviewedOn": "本资料的税务部分已于 {date} 核查",
-        "notReviewed": "本资料的税务部分尚未由税务顾问核查——仅供草案参考"
+        "reviewedOn": "本资料的税务部分已于 {date} 核查。",
+        "notReviewed": "本资料的税务部分尚未由税务顾问核查——仅供草案参考。"
       }
     },
     "attention": {
@@ -2720,9 +2720,9 @@
       "subtitle": "选择公司从事的业务。个人中心随后只会显示你需要的部分 — 瑜伽馆不会看到仓库，商店不会看到课程表。",
       "unset": "尚未选择业务活动，因此所有模块都会显示。请选择活动，个人中心将只保留你需要的内容。",
       "activitiesTitle": "公司从事的业务",
-      "activitiesHint": "可以同时选择多个：带商店的咖啡馆会同时看到菜单和仓库",
+      "activitiesHint": "可以同时选择多个：带商店的咖啡馆会同时看到菜单和仓库。",
       "modulesTitle": "模块",
-      "modulesHint": "业务活动会自动开启对应模块。所有者也可以手动开启或关闭任何模块",
+      "modulesHint": "业务活动会自动开启对应模块。所有者也可以手动开启或关闭任何模块。",
       "on": "开",
       "off": "关",
       "auto": "按业务活动",
@@ -2751,34 +2751,34 @@
         "hr": "员工与工作时间"
       },
       "error": {
-        "activity_invalid": "我们无法识别所选活动之一 请重新加载页面后重试",
-        "module_invalid": "我们不认识此模块",
-        "core_locked": "核心模块无法关闭",
-        "forbidden": "只有所有者可以更改活动与模块",
+        "activity_invalid": "我们无法识别所选活动之一 请重新加载页面后重试。",
+        "module_invalid": "我们不认识此模块。",
+        "core_locked": "核心模块无法关闭。",
+        "forbidden": "只有所有者可以更改活动与模块。",
         "unauth": "请重新登录",
         "not_found": "未找到公司",
-        "mode_invalid": "我们不知道这种工作模式"
+        "mode_invalid": "我们不知道这种工作模式。"
       },
-      "offCount": "已关闭的部分：{count} 打开以启用收银、报表或支付",
+      "offCount": "已关闭的部分：{count} 打开以启用收银、报表或支付。",
       "mode": {
         "heading": "工作模式",
         "hint": "仅广告模式意味着没有收银、没有报表、也不接受支付 — 个人中心只保留橱窗和地图。你可以随时切换。",
         "ads": "仅广告",
-        "adsHint": "卡片、地图上的点位、带价格的商品和服务、促销信息",
+        "adsHint": "卡片、地图上的点位、带价格的商品和服务、促销信息。",
         "sales": "广告和销售",
-        "salesHint": "包含上面所有功能，加上收银、报表和加密记账；公司审核通过后开启收款功能",
+        "salesHint": "包含上面所有功能，加上收银、报表和加密记账；公司审核通过后开启收款功能。",
         "current": "当前：{mode}"
       },
       "readFirst": "这是什么？ →"
     },
     "launch": {
       "title": "启动业务",
-      "subtitle": "七个步骤，只包含你公司需要的部分。这里没有单独的表单：每个步骤都会带你进入相应页面，在那里工作已经完成",
+      "subtitle": "七个步骤，只包含你公司需要的部分。这里没有单独的表单：每个步骤都会带你进入相应页面，在那里工作已经完成。",
       "heading": "启动",
       "progress": "{done} / {total}",
       "open": "继续启动流程",
       "openHint": "剩余步骤：{count}",
-      "note": "这些步骤是指引，而不是门槛：任何页面始终开放，顺序由你决定。进度条只统计你公司需要的步骤",
+      "note": "这些步骤是指引，而不是门槛：任何页面始终开放，顺序由你决定。进度条只统计你公司需要的步骤。",
       "optional": "可选",
       "missing": "仍需完成：{list}",
       "step": {
@@ -2791,29 +2791,29 @@
         "publish": "发布"
       },
       "todoHint": {
-        "profile": "法定名称、国家和城市——版主会在决定是否上架时查看这些信息",
+        "profile": "法定名称、国家和城市——版主会在决定是否上架时查看这些信息。",
         "activities": "选择公司从事的业务：个人中心将只保留你需要的部分。",
-        "place": "填写描述和 logo，添加顾客前往的地点",
-        "items": "创建第一个带价格的“通行证”——展示柜会展示它",
-        "marketing": "一个促销活动、卡片上的横幅或返现比例",
-        "payments": "连接支付链接，这样卡片上就会出现“支付”按钮",
-        "publish": "卡片准备好后提交申请"
+        "place": "填写描述和 logo，添加顾客前往的地点。",
+        "items": "创建第一个带价格的“通行证”——展示柜会展示它。",
+        "marketing": "一个促销活动、卡片上的横幅或返现比例。",
+        "payments": "连接支付链接，这样卡片上就会出现“支付”按钮。",
+        "publish": "卡片准备好后提交申请。"
       },
       "doneHint": {
         "profile": "详细信息已就绪",
         "activities": "业务活动已选择，个人中心已根据其进行调整。",
-        "place": "卡片已填写，位置点已在地图上",
-        "items": "已有可售内容并且可用",
-        "marketing": "营销已启动",
-        "payments": "支付已在接受中",
-        "publish": "公司已在展示柜中"
+        "place": "卡片已填写，位置点已在地图上。",
+        "items": "已有可售内容并且可用。",
+        "marketing": "营销已启动。",
+        "payments": "支付已在接受中。",
+        "publish": "公司已在展示柜中。"
       },
       "waiting": {
-        "publish": "申请已交由版主处理——你无需再做任何事"
+        "publish": "申请已交由版主处理——你无需再做任何事。"
       },
       "blocked": {
-        "kyb": "在公司审核（KYB）通过后开放",
-        "suspended": "公司已被监管从展示柜下架——原因在卡片上"
+        "kyb": "在公司审核（KYB）通过后开放。",
+        "suspended": "公司已被监管从展示柜下架——原因在卡片上。"
       },
       "need": {
         "displayName": "展示名称",
@@ -2829,10 +2829,10 @@
       },
       "kyb": {
         "heading": "公司审核（KYB）",
-        "none": "尚未提交。它是接受支付所必需的，但展示柜和收银台不需要",
-        "waiting": "文件已交由版主处理——你无需再做任何事",
-        "approved": "已通过。可以开始接受支付",
-        "rejected": "审核未通过。请修正下方所列内容后再次提交",
+        "none": "尚未提交。它是接受支付所必需的，但展示柜和收银台不需要。",
+        "waiting": "文件已交由版主处理——你无需再做任何事。",
+        "approved": "已通过。可以开始接受支付。",
+        "rejected": "审核未通过。请修正下方所列内容后再次提交。",
         "cta": "提交文件"
       }
     },
@@ -2997,9 +2997,9 @@
         "unauth": "请重新登录。",
         "not_member": "你不在此团队中。",
         "last_owner": "你是唯一的所有者—请先移交公司。",
-        "contract_live": "你在此处有在职合同 — 请提交辞职申请，而不是直接离开"
+        "contract_live": "你在此处有在职合同 — 请提交辞职申请，而不是直接离开。"
       },
-      "leaveBlockedByContract": "你在此处以合同形式受雇：离职需按通知期提交辞呈",
+      "leaveBlockedByContract": "你在此处以合同形式受雇：离职需按通知期提交辞呈。",
       "myContract": "我的合同",
       "contractState": "合同编号 {number} · {state}",
       "openContract": "打开合同"
@@ -3053,7 +3053,7 @@
     },
     "admin": {
       "title": "管理面板",
-      "subtitle": "你拥有站点管理员权限。下方是审核队列和站点数据",
+      "subtitle": "你拥有站点管理员权限。下方是审核队列和站点数据。",
       "open": "打开管理面板"
     },
     "cases": {
@@ -3127,7 +3127,7 @@
       "passwordNone": "您通过 Google、GitHub 或 Telegram 登录。设置密码可作为第二种登录方式。",
       "mfa": {
         "title": "双重验证",
-        "note": "在密码基础上再通过验证器应用获取验证码。启用后，每次打开个人中心时都会要求输入验证码",
+        "note": "在密码基础上再通过验证器应用获取验证码。启用后，每次打开个人中心时都会要求输入验证码。",
         "staffNote": "员工账号必须保持第二重验证开启：每次登录管理区域都需要输入该验证码。",
         "on": "自 {date} 起已开启。",
         "off": "尚未设置。",
@@ -3184,8 +3184,8 @@
     },
     "person": {
       "title": "关于我和简历",
-      "intro": "这是你的公开信息。一切默认是私密的——由你决定向谁公开什么。你的登录名和头像始终可见：这是别人邀请你的方式",
-      "noLinks": "此文本中不允许包含链接：该页面是公开的，所以其中的链接会被视为广告，而不是关于你的故事",
+      "intro": "这是你的公开信息。一切默认是私密的——由你决定向谁公开什么。你的登录名和头像始终可见：这是别人邀请你的方式。",
+      "noLinks": "此文本中不允许包含链接：该页面是公开的，所以其中的链接会被视为广告，而不是关于你的故事。",
       "save": "保存",
       "saving": "正在保存…",
       "saved": "已保存",
@@ -3226,30 +3226,30 @@
         "remove": "删除条目"
       },
       "errors": {
-        "unauth": "请先登录以编辑你的个人资料",
-        "verify_first": "请先输入你的二步验证码",
-        "bad_input": "表单无法读取，请重试",
-        "bio_too_long": "“个人简介”太长：最多 2000 个字符",
-        "bio_has_link": "请从“个人简介”中移除链接：该文本将公开显示，不允许包含链接",
-        "city_too_long": "城市名称太长",
-        "country_invalid": "请使用两个字母的国家代码，例如 CZ",
-        "language_invalid": "有一种语言代码无法识别。请使用 ru、cs、en 之类的代码",
-        "languages_too_many": "最多填写十二种语言",
-        "social_invalid": "社交链接必须是完整的 https 地址",
-        "socials_too_many": "最多填写八个社交链接",
-        "skill_too_long": "有一项技能的内容太长",
+        "unauth": "请先登录以编辑你的个人资料。",
+        "verify_first": "请先输入你的二步验证码。",
+        "bad_input": "表单无法读取，请重试。",
+        "bio_too_long": "“个人简介”太长：最多 2000 个字符。",
+        "bio_has_link": "请从“个人简介”中移除链接：该文本将公开显示，不允许包含链接。",
+        "city_too_long": "城市名称太长。",
+        "country_invalid": "请使用两个字母的国家代码，例如 CZ。",
+        "language_invalid": "有一种语言代码无法识别。请使用 ru、cs、en 之类的代码。",
+        "languages_too_many": "最多填写十二种语言。",
+        "social_invalid": "社交链接必须是完整的 https 地址。",
+        "socials_too_many": "最多填写八个社交链接。",
+        "skill_too_long": "有一项技能的内容太长。",
         "skills_too_many": "最多填写三十项技能",
-        "experience_invalid": "请填写每条工作经历的标题，并且不要包含链接",
-        "experience_too_many": "最多填写二十条工作经历",
-        "education_invalid": "请填写每条教育经历的标题，并且不要包含链接",
-        "education_too_many": "最多填写十条教育经历",
-        "certificates_invalid": "请填写每个证书的标题，并且不要包含链接",
-        "certificates_too_many": "最多二十个证书",
-        "portfolio_invalid": "作品集链接必须是完整的 https 地址",
-        "visibility_invalid": "我们无法读取可见性设置",
-        "level_invalid": "未知的可见性级别"
+        "experience_invalid": "请填写每条工作经历的标题，并且不要包含链接。",
+        "experience_too_many": "最多填写二十条工作经历。",
+        "education_invalid": "请填写每条教育经历的标题，并且不要包含链接。",
+        "education_too_many": "最多填写十条教育经历。",
+        "certificates_invalid": "请填写每个证书的标题，并且不要包含链接。",
+        "certificates_too_many": "最多二十个证书。",
+        "portfolio_invalid": "作品集链接必须是完整的 https 地址。",
+        "visibility_invalid": "我们无法读取可见性设置。",
+        "level_invalid": "未知的可见性级别。"
       },
-      "levelsHint": "“公司”是指与你合作的公司——也就是你作为团队成员所在的公司",
+      "levelsHint": "“公司”是指与你合作的公司——也就是你作为团队成员所在的公司。",
       "changedList": "已更改：{fields}"
     }
   },
@@ -3339,7 +3339,7 @@
       "subject": "重置你的 Trientes 密码",
       "greeting": "你好，{username}！",
       "body": "有人请求为你的 Trientes 账户设置新密码。打开下面的链接进行设置。该链接仅可使用一次，并在一小时后失效。",
-      "ignore": "如果不是你本人，请忽略此邮件—你当前的密码仍然有效"
+      "ignore": "如果不是你本人，请忽略此邮件—你当前的密码仍然有效。"
     }
   },
   "invite": {
@@ -3710,7 +3710,8 @@
         "exchange_unreachable": "交易所暂时无法访问，稍后重试",
         "exchange_error": "交易所返回了无法解析的数据，稍后重试",
         "coin_closed": "此处已关闭充值与提现",
-        "asset_closed": "此处已关闭交易"
+        "asset_closed": "此处已关闭交易",
+        "quote_refused": "我们的交易服务当前无法为该交易对报价——下方价格为最近一次确认的价格."
       },
       "otc": "场外交易",
       "otcHint": "场外交易：资金直接与提供方交换，脱离订单簿。",
@@ -3731,9 +3732,9 @@
       "total": "全部时间（自 {date} 起）：{amount} {symbol}（{count, plural, other {# 笔}}），其中 Trientes 桥转账：{ours} {symbol}（{oursCount}）",
       "totalPartial": "自 {date} 起：{amount} {symbol}（{count, plural, other {# 笔}}），其中 Trientes 桥转账：{ours} {symbol}（{oursCount}）",
       "last30": "最近 30 天：{amount} {symbol}（{count, plural, other {# 笔}}），其中 Trientes 桥转账：{ours} {symbol}（{oursCount}）",
-      "bigDays": "大额日期反映的是个体参与者在其自身账户之间转移资金",
-      "note": "一次跨桥转账包含两笔 Taler 转账：用户向订单地址的转账，以及跨桥服务向资金池账户的归集转账。第二笔记作 Trientes，因此网络总量会大于跨桥转账总和",
-      "noDay": "该服务尚未运行满 24 小时，因此还没有日度数据",
+      "bigDays": "大额日期反映的是个体参与者在其自身账户之间转移资金。",
+      "note": "一次跨桥转账包含两笔 Taler 转账：用户向订单地址的转账，以及跨桥服务向资金池账户的归集转账。第二笔记作 Trientes，因此网络总量会大于跨桥转账总和。",
+      "noDay": "该服务尚未运行满 24 小时，因此还没有日度数据。",
       "chartTitle": "Taler 网络转账，{symbol}",
       "byDay": "按天",
       "byHour": "按小时",
@@ -3743,14 +3744,14 @@
       "windowDays": "自 {date} 起",
       "windowHours": "显示最近 72 小时",
       "asOf": "数据时间：{at}",
-      "backfill": "数据自 {date} 起；历史记录仍在加载中"
+      "backfill": "数据自 {date} 起；历史记录仍在加载中。"
     },
     "dexVolume": {
       "title": "我们交易所24小时成交量",
       "pairs": "有成交的交易对：{traded}/{total}",
       "clientTrades": "客户端交易，汇总此币的所有交易对",
       "rowNote": "上方的 Trientes DEX 行包含相同的总额——其中显示的交易对是我们价格的来源。",
-      "rowNoteTransfers": "上方的 Trientes DEX 行将此总额与该代币在其网络之间的转账合并统计",
+      "rowNoteTransfers": "上方的 Trientes DEX 行将此总额与该代币在其网络之间的转账合并统计。",
       "none": "过去24小时内无交易",
       "via": "通过{coin}",
       "quiet": "过去24小时无交易的交易对：{count}",
@@ -4806,7 +4807,7 @@
       }
     },
     "companyInvite": {
-      "text": "{company} 邀请你加入他们在 Trientes 的团队。打开你的个人中心以接受或拒绝",
+      "text": "{company} 邀请你加入他们在 Trientes 的团队。打开你的个人中心以接受或拒绝。",
       "subject": "来自{company}的团队邀请"
     },
     "serviceOrder": {
@@ -4814,11 +4815,11 @@
       "body": "您的服务订单有更新：{what}."
     },
     "dossierRequest": {
-      "text": "{company} 请求访问你在 Trientes 上的资料档案。打开你的个人中心，以允许全部文档、仅选择部分文档，或拒绝",
+      "text": "{company} 请求访问你在 Trientes 上的资料档案。打开你的个人中心，以允许全部文档、仅选择部分文档，或拒绝。",
       "subject": "来自 {company} 的档案访问请求"
     },
     "dossierGranted": {
-      "text": "一位专员在 Trientes 上向你开放了他们的资料档案。打开你的企业中心阅读",
+      "text": "一位专员在 Trientes 上向你开放了他们的资料档案。打开你的企业中心阅读。",
       "subject": "已授予档案访问权限"
     },
     "dossierDenied": {
@@ -4912,7 +4913,7 @@
         "subject": "提醒：{name} 于 {when}",
         "body": "{company} ·「{name}」\n{when}\n{place}",
         "link": "直播链接：{url}",
-        "linkSoon": "直播链接会在开始前 {min} 分钟出现在你的个人中心"
+        "linkSoon": "直播链接会在开始前 {min} 分钟出现在你的个人中心。"
       },
       "cancelledBatch": {
         "subject": "课程已取消：{name}",
@@ -4920,7 +4921,7 @@
       },
       "waitlistOffer": {
         "subject": "有空位了：{name}",
-        "body": "“{name}”（{company}）有名额空出，时间：{when}。\n\n该名额为你保留至 {until}。请在你的个人中心中领取，否则将转给队列中的下一位"
+        "body": "“{name}”（{company}）有名额空出，时间：{when}。\n\n该名额为你保留至 {until}。请在你的个人中心中领取，否则将转给队列中的下一位。"
       },
       "waitlistCancelled": {
         "subject": "课程已取消：{name}",
@@ -4928,7 +4929,7 @@
       },
       "contactsAsked": {
         "subject": "{company} 请求获取你的联系方式",
-        "body": "工作室 {company} 想查看你的电话和邮箱，以便就课程联系你。由你决定：在个人中心“我的课程”中开放，或者仅在 Trientes 内收发消息"
+        "body": "工作室 {company} 想查看你的电话和邮箱，以便就课程联系你。由你决定：在个人中心“我的课程”中开放，或者仅在 Trientes 内收发消息。"
       },
       "remindManual": {
         "subject": "提醒：{name}",
@@ -4936,19 +4937,19 @@
       },
       "thanks": {
         "subject": "感谢你的参与：{name}",
-        "body": "{company} 感谢你在 {when} 参与课程「{name}」。\n\n如果方便，请为课程和老师打个分——这能帮助其他人做出选择"
+        "body": "{company} 感谢你在 {when} 参与课程「{name}」。\n\n如果方便，请为课程和老师打个分——这能帮助其他人做出选择。"
       },
       "praise": {
         "subject": "老师表扬：{name}",
         "mark": "老师表扬：",
-        "markPlain": "老师表扬了你在本课堂中的表现",
+        "markPlain": "老师表扬了你在本课堂中的表现。",
         "body": "{company} · “{name}”\n\n你在本课中的作业得到了老师的表扬。"
       }
     },
     "passes": {
       "issued": {
         "subject": "您在{company}的通行证",
-        "body": "来自 {company} 的通行证：{name}（{terms}）。\n\n激活码：{code}\n\n在你的 Trientes 个人中心中激活——有效期从那一刻开始。该代码有效至 {until}"
+        "body": "来自 {company} 的通行证：{name}（{terms}）。\n\n激活码：{code}\n\n在你的 Trientes 个人中心中激活——有效期从那一刻开始。该代码有效至 {until}。"
       },
       "visit": {
         "subject": "您的通行证记录了一次到访",
@@ -4987,7 +4988,7 @@
     "recall": {
       "recall_seller_withdraw": {
         "subject": "召回：停止销售{name}",
-        "body": "生产商已召回 {name}。批次：{batches}。原因：{reason}。给买家的说明：{instruction}\n\n你的价格已下架。如果你的货架上没有任何被召回的批次，请在个人中心中打开该商品并确认已检查——你的价格将恢复"
+        "body": "生产商已召回 {name}。批次：{batches}。原因：{reason}。给买家的说明：{instruction}\n\n你的价格已下架。如果你的货架上没有任何被召回的批次，请在个人中心中打开该商品并确认已检查——你的价格将恢复。"
       },
       "recall_seller_block": {
         "subject": "召回：{name}的销售已被阻止",
@@ -5027,7 +5028,7 @@
     "productMember": {
       "invited": {
         "subject": "你被邀请加入护照\"{product}\"",
-        "text": "{steward} 邀请你协助填写“{product}”的产品护照。提供的模块：{blocks}。打开你的个人中心以接受，并选择由你的哪家公司参与"
+        "text": "{steward} 邀请你协助填写“{product}”的产品护照。提供的模块：{blocks}。打开你的个人中心以接受，并选择由你的哪家公司参与。"
       },
       "joined": {
         "subject": "\"{product}\"中有新参与者",
@@ -5099,7 +5100,7 @@
     "priceRequest": {
       "opened": {
         "subject": "有买家询价：{product}",
-        "body": "有买家询问 {product} 的价格。请在你的个人中心回复"
+        "body": "有买家询问 {product} 的价格。请在你的个人中心回复。"
       },
       "round_seller": {
         "subject": "卖家已回复价格：{product}",
@@ -5131,7 +5132,7 @@
     "companyOffer": {
       "offer": {
         "subject": "{company} 有一个给你的报价",
-        "body": "{company} 在 Trientes 上给你发来了消息。打开你的个人中心以接受、拒绝或回复"
+        "body": "{company} 在 Trientes 上给你发来了消息。打开你的个人中心以接受、拒绝或回复。"
       },
       "reply": {
         "subject": "{company} 已回复",
@@ -5148,17 +5149,17 @@
     },
     "referral": {
       "subject": "你的推荐带来了购买",
-      "text": "你的链接带来了一个购买：{company} 的 {product}。\n\n承诺给你的金额：{amount}。在卖家的退货期结束、约在 {date} 左右后即可到账。\n\n目前还不会支付：平台没有钱包。你所有的推荐记录都在你的个人中心"
+      "text": "你的链接带来了一个购买：{company} 的 {product}。\n\n承诺给你的金额：{amount}。在卖家的退货期结束、约在 {date} 左右后即可到账。\n\n目前还不会支付：平台没有钱包。你所有的推荐记录都在你的个人中心。"
     },
     "support": {
       "resolved": {
         "subject": "您的客服请求已解决",
-        "body": "我们已将你的客服请求标记为已解决并关闭。完整对话保存在你的个人中心",
+        "body": "我们已将你的客服请求标记为已解决并关闭。完整对话保存在你的个人中心。",
         "bodyWithReason": "我们已将您的客服请求标记为已解决并关闭。{reason}"
       },
       "closed": {
         "subject": "您的客服请求已关闭",
-        "body": "我们已关闭你的客服请求。完整对话保存在你的个人中心",
+        "body": "我们已关闭你的客服请求。完整对话保存在你的个人中心。",
         "bodyWithReason": "我们已关闭您的客服请求。{reason}"
       }
     },
@@ -5166,7 +5167,7 @@
       "point": {
         "approved": {
           "subject": "网点已通过审核：{name}",
-          "text": "✅ 您的网点“{name}”已通过审核，现在在导航器上可见"
+          "text": "✅ 您的网点“{name}”已通过审核，现在在导航器上可见。"
         },
         "rejected": {
           "subject": "网点未通过审核：{name}",
@@ -5176,7 +5177,7 @@
       "company": {
         "approved": {
           "subject": "公司已通过审核：{name}",
-          "text": "✅ 您的公司“{name}”已在 Trientes 上通过审核"
+          "text": "✅ 您的公司“{name}”已在 Trientes 上通过审核。"
         },
         "rejected": {
           "subject": "公司未通过审核：{name}",
@@ -5186,7 +5187,7 @@
       "companyRevision": {
         "approved": {
           "subject": "公司变更已通过审核：{name}",
-          "text": "✅ 您的公司卡片“{name}”的更改已通过审核"
+          "text": "✅ 您的公司卡片“{name}”的更改已通过审核。"
         },
         "rejected": {
           "subject": "公司变更未被接受：{name}",
@@ -5196,7 +5197,7 @@
       "exchange": {
         "approved": {
           "subject": "交易所已通过审核：{name}",
-          "text": "✅ 您的交易所“{name}”已在 Trientes 上通过审核"
+          "text": "✅ 您的交易所“{name}”已在 Trientes 上通过审核。"
         },
         "rejected": {
           "subject": "交易所未通过审核：{name}",
@@ -5206,7 +5207,7 @@
       "fintech": {
         "approved": {
           "subject": "服务已批准：{name}",
-          "text": "✅ 您的服务“{name}”已在 Trientes 上通过审核"
+          "text": "✅ 您的服务“{name}”已在 Trientes 上通过审核。"
         },
         "rejected": {
           "subject": "服务未获批准：{name}",
@@ -5216,7 +5217,7 @@
       "kyb": {
         "approved": {
           "subject": "认证已通过：{name}",
-          "text": "🔒 “{name}” 的验证已通过 你的公司现在会显示已验证标记"
+          "text": "🔒 “{name}” 的验证已通过 你的公司现在会显示已验证标记。"
         },
         "rejected": {
           "subject": "认证未获通过：{name}",
@@ -5226,17 +5227,17 @@
       "coinRequest": {
         "approved": {
           "subject": "代币申请已批准：{symbol}",
-          "text": "✅ 您的代币申请“{name} ({symbol})”已通过审核 该代币将在大约半小时内出现在网站上"
+          "text": "✅ 您的代币申请“{name} ({symbol})”已通过审核 该代币将在大约半小时内出现在网站上。"
         },
         "rejected": {
           "subject": "代币申请未获批准：{symbol}",
-          "text": "❌ 您的代币申请“{name} ({symbol})”未获通过\n原因：{reason}\n您可以提交一条更正数据后的新申请"
+          "text": "❌ 您的代币申请“{name} ({symbol})”未获通过\n原因：{reason}\n您可以提交一条更正数据后的新申请。"
         }
       },
       "ad": {
         "approved": {
           "subject": "横幅条目已批准：{name}",
-          "text": "✅ 您的横幅条目“{name}”已通过审核并已上线"
+          "text": "✅ 您的横幅条目“{name}”已通过审核并已上线。"
         },
         "rejected": {
           "subject": "横幅条目未被接受：{name}",
@@ -5246,7 +5247,7 @@
       "coinCard": {
         "changeApplied": {
           "subject": "{name} 已更新",
-          "text": "✅ 您对“{name}”的修改已上线"
+          "text": "✅ 您对“{name}”的修改已上线。"
         },
         "changeRejected": {
           "subject": "{name}：修改未被接受",
@@ -5254,49 +5255,49 @@
         },
         "changeClosed": {
           "subject": "{name}：修改已关闭",
-          "text": "❌ 您对“{name}”的修改未能收集到所需签名，已被关闭"
+          "text": "❌ 您对“{name}”的修改未能收集到所需签名，已被关闭。"
         },
         "signaturesCollected": {
           "subject": "{name}：签名已收集完成",
-          "text": "✅ 您对“{name}”的修改已收集到足够的签名"
+          "text": "✅ 您对“{name}”的修改已收集到足够的签名。"
         },
         "signatureNeeded": {
           "subject": "{name}：需要您的签名",
-          "text": "✍️ 针对“{name}”的一项修改正在等待您的签名"
+          "text": "✍️ 针对“{name}”的一项修改正在等待您的签名。"
         },
         "ownerTransferred": {
           "subject": "{name}：所有权已转移",
-          "text": "🪙 您现在是“{name}”卡片的所有者"
+          "text": "🪙 您现在是“{name}”卡片的所有者。"
         },
         "claimConfirmed": {
           "subject": "{name}：所有权已确认",
-          "text": "🪙 “{name}”卡片的所有权已确认——该卡片现在属于您"
+          "text": "🪙 “{name}”卡片的所有权已确认——该卡片现在属于您。"
         },
         "claimEditor": {
           "subject": "{name}：所有权已转交给项目方",
-          "text": "🪙 项目方已证明对“{name}”卡片的所有权 您的角色现在为编辑者"
+          "text": "🪙 项目方已证明对“{name}”卡片的所有权 您的角色现在为编辑者。"
         },
         "memberAdded": {
           "subject": "已加入 {name}",
-          "text": "🪙 您已被添加到“{name}”代币卡片中，角色为 {role}"
+          "text": "🪙 您已被添加到“{name}”代币卡片中，角色为 {role}。"
         }
       }
     },
     "teamInvite": {
       "accepted": {
         "subject": "团队邀请已接受",
-        "text": "🤝 对 “{company}” 的团队邀请：{who} 已接受"
+        "text": "🤝 对 “{company}” 的团队邀请：{who} 已接受。"
       },
       "declined": {
         "subject": "团队邀请已拒绝",
-        "text": "🤝 对 “{company}” 的团队邀请：{who} 已拒绝"
+        "text": "🤝 对 “{company}” 的团队邀请：{who} 已拒绝。"
       },
       "someone": "某人"
     },
     "employment": {
       "sent": {
         "subject": "来自 {company} 的雇佣合同",
-        "text": "📄 {company} 向你发送了 {position} 职位的合同。请在你的个人中心阅读并签署"
+        "text": "📄 {company} 向你发送了 {position} 职位的合同。请在你的个人中心阅读并签署。"
       },
       "signed": {
         "subject": "合同已签署：{position}",
@@ -5316,7 +5317,7 @@
       },
       "notice": {
         "subject": "来自 {company} 的解雇通知",
-        "text": "{company} 向你发送了一份解雇通知 最后工作日：{lastDay}"
+        "text": "{company} 向你发送了一份解雇通知 最后工作日：{lastDay}。"
       },
       "accepted": {
         "subject": "辞职已接受：{position}",
@@ -5328,67 +5329,67 @@
       },
       "ended": {
         "subject": "最后工作日已过：{position}",
-        "text": "你与 {position} 职位相关的合同已结束，对个人中心的访问已关闭。但你的个人资料、评分和工作记录仍属于你"
+        "text": "你与 {position} 职位相关的合同已结束，对个人中心的访问已关闭。但你的个人资料、评分和工作记录仍属于你。"
       },
       "endedCompany": {
         "subject": "合同已结束：{position}",
-        "text": "最后一个工作日已结束；{position} 的个人中心访问已关闭"
+        "text": "最后一个工作日已结束；{position} 的个人中心访问已关闭。"
       }
     },
     "returns": {
       "requested": {
         "subject": "一位买家请求退还收据 #{number}",
-        "text": "收到收据 #{number} 的退货请求。请在三个工作日内答复——买家也能看到倒计时"
+        "text": "收到收据 #{number} 的退货请求。请在三个工作日内答复——买家也能看到倒计时。"
       },
       "disputed": {
         "subject": "关于收据 #{number} 的争议已被发起",
-        "text": "买家就收据 #{number} 发起了争议。从现在起由 Trientes 作出决定，而不是卖家"
+        "text": "买家就收据 #{number} 发起了争议。从现在起由 Trientes 作出决定，而不是卖家。"
       },
       "answer": {
         "ACCEPTED": {
           "subject": "卖家已接受你的退货",
-          "text": "收据 #{number} 已取消。款项由卖家在平台之外退还给你"
+          "text": "收据 #{number} 已取消。款项由卖家在平台之外退还给你。"
         },
         "EXCHANGE": {
           "subject": "卖家提出换货",
-          "text": "卖家已回复你关于收据 #{number} 的请求，并提出换货"
+          "text": "卖家已回复你关于收据 #{number} 的请求，并提出换货。"
         },
         "REPAIR": {
           "subject": "卖家提出维修",
-          "text": "卖家已回复你关于收据 #{number} 的请求，并提出维修"
+          "text": "卖家已回复你关于收据 #{number} 的请求，并提出维修。"
         },
         "PARTIAL": {
           "subject": "卖家提出部分退款",
-          "text": "卖家已回复你关于收据 #{number} 的请求，并提出部分退款"
+          "text": "卖家已回复你关于收据 #{number} 的请求，并提出部分退款。"
         },
         "REJECTED": {
           "subject": "卖家拒绝了你的退货",
-          "text": "卖家拒绝了你关于收据 #{number} 的请求。如果你不同意，可以发起争议"
+          "text": "卖家拒绝了你关于收据 #{number} 的请求。如果你不同意，可以发起争议。"
         }
       },
       "dispute": {
         "returned": {
           "subject": "Trientes 确认了你的退货",
-          "text": "收据 #{number} 已取消。款项由卖家在平台之外退还给你"
+          "text": "收据 #{number} 已取消。款项由卖家在平台之外退还给你。"
         },
         "kept": {
           "subject": "Trientes 维持了卖家的拒绝决定",
-          "text": "我们已审核关于收据 #{number} 的争议，并维持卖家的拒绝决定。原因见收据页面"
+          "text": "我们已审核关于收据 #{number} 的争议，并维持卖家的拒绝决定。原因见收据页面。"
         }
       }
     },
     "gift": {
       "offered": {
         "subject": "来自 {giver} 的礼物",
-        "text": "{giver} 在 Trientes 送给你「{title}」。打开链接以接受"
+        "text": "{giver} 在 Trientes 送给你「{title}」。打开链接以接受。"
       },
       "offeredAnon": {
         "subject": "你有一份礼物待领取",
-        "text": "你在 Trientes 上收到了「{title}」 礼物。打开链接以接受"
+        "text": "你在 Trientes 上收到了「{title}」 礼物。打开链接以接受。"
       },
       "accepted": {
         "subject": "你的礼物已被接受",
-        "text": "「{title}」现在属于 {who}"
+        "text": "「{title}」现在属于 {who}。"
       }
     }
   },
@@ -5590,7 +5591,7 @@
     "scanCreate": "创建一个",
     "whereToBuy": {
       "heading": "在哪里买",
-      "empty": "目前还没有人出售此商品。如果你在卖，请在你的企业中心发布价格",
+      "empty": "目前还没有人出售此商品。如果你在卖，请在你的企业中心发布价格。",
       "inStock": "有货",
       "outOfStock": "当前无货",
       "cashback": "返现 {percent}%",
@@ -5827,10 +5828,10 @@
       },
       "photos": "照片",
       "video": "视频",
-      "manualHint": "手册为 PDF 文件—请用下方按钮打开",
+      "manualHint": "手册为 PDF 文件—请用下方按钮打开。",
       "voiceSynth": "由 Trientes 合成配音，护照语言：{lang}",
       "voiceOwn": "作者录制",
-      "termsDevice": "卖家条款由你的设备朗读：价格每日变动，因此我们不保留其录音",
+      "termsDevice": "卖家条款由你的设备朗读：价格每日变动，因此我们不保留其录音。",
       "termsSeller": "由{name}销售",
       "termsPrice": "价格 {price} / {unit}",
       "termsCashback": "返现 {percent}%",
@@ -6120,7 +6121,7 @@
       "note": "您需要什么及原因",
       "send": "发送",
       "cancel": "取消",
-      "hint": "卖家的回复会出现在你的个人中心。付款在平台外完成",
+      "hint": "卖家的回复会出现在你的个人中心。付款在平台外完成。",
       "error": {
         "generic": "无法发送请求。",
         "unauth": "请先登录。",
@@ -6303,9 +6304,9 @@
       "pickCountry": "或者选择一个国家：",
       "city": "城市（用于课程和货架）：",
       "wholeCountry": "整个国家",
-      "note": "我们展示同意在所选国家销售的卖家商品。你的选择会被记住",
+      "note": "我们展示同意在所选国家销售的卖家商品。你的选择会被记住。",
       "locating": "正在获取你的位置…",
-      "denied": "你的浏览器没有共享位置信息。请在下方选择一个国家",
+      "denied": "你的浏览器没有共享位置信息。请在下方选择一个国家。",
       "change": "更改"
     },
     "steps": {
@@ -6328,7 +6329,7 @@
       "title": "已保存的搜索",
       "remove": "移除"
     },
-    "metaDescription": "来自已验证卖家的商品和服务：查找你所在国家/地区正在出售的内容",
+    "metaDescription": "来自已验证卖家的商品和服务：查找你所在国家/地区正在出售的内容。",
     "boxes": {
       "overview": "概览",
       "schedule": "预约课程",
@@ -6346,9 +6347,9 @@
       "placeCount": "地点数：{count}"
     },
     "ask": {
-      "note": "你的问题会发送到卖家的收件箱；回复会出现在你的「店铺消息」中",
+      "note": "你的问题会发送到卖家的收件箱；回复会出现在你的「店铺消息」中。",
       "button": "询问卖家",
-      "member": "这是你自己的商店——请从企业中心回复"
+      "member": "这是你自己的商店——请从企业中心回复。"
     },
     "referralBadge": "由 {who} 推荐"
   },
@@ -6483,12 +6484,12 @@
       "consent_required": "勾选同意框以发布。",
       "incomplete": "部分必填字段仍为空。",
       "ai_blocked": "AI 检查显示此内容不可发布—请查看上方备注.",
-      "variant_follows_parent": "变体与其型号一起发布",
+      "variant_follows_parent": "变体与其型号一起发布。",
       "blocks_forbidden": "你是此处护照的参与者，但这些区块对你未开放：{blocks}。",
       "not_steward": "只有该护照的所有者可以邀请参与者。",
       "restricted_banned": "已标记为禁发分组：此护照无法发布。",
       "upload_rights_required": "上传前请勾选权利声明。",
-      "hs_code_invalid": "HS 编码为六位数字—请检查",
+      "hs_code_invalid": "HS 编码为六位数字—请检查。",
       "origin_invalid": "请从列表中选择原产国。",
       "cert_invalid": "请检查证书字段：名为“other”的标记需要填写名称，日期必须为日期格式，且登记册链接必须以 https:// 开头。",
       "socials_invalid": "请检查品牌链接：地址必须以 https:// 开头，且不超过 500 个字符。",
@@ -6513,7 +6514,7 @@
     },
     "offerHeading": "你的报价",
     "stockHeading": "你的库存",
-    "stockEmpty": "此商品不在你的任何仓库中",
+    "stockEmpty": "此商品不在你的任何仓库中。",
     "inTransit": "{qty} 在途",
     "toWarehouses": "仓库",
     "effectiveFrom": {
@@ -6685,11 +6686,11 @@
         "finish": "预览并发布"
       },
       "blocked": {
-        "own": "从两个答案中选一个——后面的内容都由此决定",
-        "kind": "选择你要添加的内容",
+        "own": "从两个答案中选一个——后面的内容都由此决定。",
+        "kind": "选择你要添加的内容。",
         "category": "选择一个目录分组",
-        "direction": "选择一个方向——这将决定我们接下来要问什么",
-        "photos": "至少添加一张照片：没有封面卡片无法发布",
+        "direction": "选择一个方向——这将决定我们接下来要问什么。",
+        "photos": "至少添加一张照片：没有封面卡片无法发布。",
         "name": "请先输入名称——没有名称的产品护照无法保存.",
         "passport": "请先保存基础信息：此步骤会写入产品护照."
       },
@@ -6697,36 +6698,36 @@
         "hint": "Trientes 云中可能已存在产品护照——此时只需添加你自己的报价，而不是再创建一个产品护照.",
         "placeholder": "名称、品牌或条码",
         "search": "搜索",
-        "nothing": "未找到。可在下方创建新护照",
+        "nothing": "未找到。可在下方创建新护照。",
         "sellThis": "我卖这个",
         "alreadyMine": "你已在出售",
-        "createHint": "还没有这样的护照？创建一个新的——由你来填写",
+        "createHint": "还没有这样的护照？创建一个新的——由你来填写。",
         "createNew": "创建新护照",
         "askAccess": "请求权限",
         "dealersOnly": "仅限授权经销商"
       },
       "category": {
-        "hint": "类别决定接下来要填写的特性",
-        "directionHint": "方向决定我们接下来要问什么：级别、时长、需要携带什么",
-        "autoGroup": "目录分组会自动填写——我们不会让你重复选择",
-        "noDirections": "这里不显示课程方向：它们只适用于课程和通行证",
+        "hint": "类别决定接下来要填写的特性。",
+        "directionHint": "方向决定我们接下来要问什么：级别、时长、需要携带什么。",
+        "autoGroup": "目录分组会自动填写——我们不会让你重复选择。",
+        "noDirections": "这里不显示课程方向：它们只适用于课程和通行证。",
         "title": "目录组"
       },
       "offer": {
-        "hint": "价格、单位和返现仅属于你；护照仍是共享的"
+        "hint": "价格、单位和返现仅属于你；护照仍是共享的。"
       },
       "finish": {
         "loading": "正在检查护照…",
-        "publishedHint": "护照已发布到 Trientes 云端，你的报价已在橱窗展示",
+        "publishedHint": "护照已发布到 Trientes 云端，你的报价已在橱窗展示。",
         "viewAsBuyer": "以买家视角查看",
         "toPassport": "在个人中心中打开该护照",
-        "claimHint": "你已表明这是你自己的产品。确认制作者权利后，这张卡片会获得品牌标识",
+        "claimHint": "你已表明这是你自己的产品。确认制作者权利后，这张卡片会获得品牌标识。",
         "claim": "确认这是你的品牌"
       },
       "preview": {
         "heading": "买家看到的样子",
         "namePlaceholder": "尚无名称",
-        "note": "目录中的卡片。通过下方链接可打开完整页面",
+        "note": "目录中的卡片。通过下方链接可打开完整页面。",
         "openPage": "打开护照页面",
         "show": "预览",
         "hide": "隐藏预览"
@@ -6759,55 +6760,55 @@
         "publish": "发布"
       },
       "own": {
-        "hint": "其他一切都由此决定：谁为商品卡负责，以及你会填写什么",
+        "hint": "其他一切都由此决定：谁为商品卡负责，以及你会填写什么。",
         "mine": "自营",
-        "mineAbout": "我们自己生产，或是我们的品牌，或由我们提供服务",
+        "mineAbout": "我们自己生产，或是我们的品牌，或由我们提供服务。",
         "mineNext": "我们从零开始做护照",
         "resale": "转售他人的",
-        "resaleAbout": "其他制作者的产品。它的护照很可能已经存在 —— 这时你只需补充你的价格和库存情况",
+        "resaleAbout": "其他制作者的产品。它的护照很可能已经存在 —— 这时你只需补充你的价格和库存情况。",
         "resaleNext": "我们会先在云端搜索",
-        "note": "买家会看到这个答案：自有产品可以带有“已验证制作者”标记，他人产品则显示你是卖家"
+        "note": "买家会看到这个答案：自有产品可以带有“已验证制作者”标记，他人产品则显示你是卖家。"
       },
       "kind": {
-        "hint": "展示该业务线通常具备的内容 —— {business}",
+        "hint": "展示该业务线通常具备的内容 —— {business}。",
         "more": "其他内容 —— 还有 {count} 个",
-        "note": "这只决定一件事：如何衡量可用性 —— 货架、排期或无记录 —— 以及买家会看到哪个按钮"
+        "note": "这只决定一件事：如何衡量可用性 —— 货架、排期或无记录 —— 以及买家会看到哪个按钮。"
       },
       "photos": {
-        "hint": "第一张照片会成为封面。直接用手机拍 —— 可以一次选择多张"
+        "hint": "第一张照片会成为封面。直接用手机拍 —— 可以一次选择多张。"
       },
       "name": {
-        "hint": "买家首先看到的内容。完成这一步后，护照就已经可以发布"
+        "hint": "买家首先看到的内容。完成这一步后，护照就已经可以发布。"
       },
       "desc": {
-        "hint": "用你自己的话来写。你可以语音输入 —— 文本会落在输入框里，然后再编辑"
+        "hint": "用你自己的话来写。你可以语音输入 —— 文本会落在输入框里，然后再编辑。"
       },
       "attrs": {
-        "hint": "我们只会询问你所选方向或分组实际具备的属性"
+        "hint": "我们只会询问你所选方向或分组实际具备的属性。"
       },
       "voice": {
-        "hint": "买家可以收听描述 —— 在车里或路上都能听。此步骤为可选",
+        "hint": "买家可以收听描述 —— 在车里或路上都能听。此步骤为可选。",
         "loading": "正在整理章节…",
-        "nothing": "还没有可朗读的内容：请先添加描述"
+        "nothing": "还没有可朗读的内容：请先添加描述。"
       },
       "check": {
-        "hint": "这是买家看到的商品卡样式。检查会解读含义：找出矛盾和夸大承诺"
+        "hint": "这是买家看到的商品卡样式。检查会解读含义：找出矛盾和夸大承诺。"
       },
       "skipStep": {
         "photos": "跳过 —— 我稍后再拍",
         "voice": "跳过 —— 我稍后再配音"
       },
       "place": {
-        "piecesHint": "先把首批库存放上货架 —— 商品就会显示为有货，买家也能看到去哪儿购买",
+        "piecesHint": "先把首批库存放上货架 —— 商品就会显示为有货，买家也能看到去哪儿购买。",
         "current": "你货架上的现货：{qty}",
-        "slotsHint": "课程类产品的可用性就是它的排期：每场按席位数来计算",
+        "slotsHint": "课程类产品的可用性就是它的排期：每场按席位数来计算。",
         "slotCount": "排期中的场次：{count}",
         "toSchedule": "打开排期"
       }
     },
     "audio": {
       "heading": "音频版",
-      "hint": "各章节按护照语言（{lang}）逐一配音：我们按次付费，因此编辑一章并不会重新录制其他章节。卖家条款不录制—价格每日变化，改由买家的设备朗读",
+      "hint": "各章节按护照语言（{lang}）逐一配音：我们按次付费，因此编辑一章并不会重新录制其他章节。卖家条款不录制—价格每日变化，改由买家的设备朗读。",
       "empty": "请先填写描述——目前还没有可朗读的内容。",
       "voice": "声音",
       "style": "风格",
@@ -6863,7 +6864,7 @@
       "cached": "自上次检查以来没有变化，因此未发出新请求.",
       "needDraft": "请先保存名称 — 检查会读取已保存的护照.",
       "stale": "结果已过期",
-      "blockedNoWords": "审核服务表示此文本或照片不能发布",
+      "blockedNoWords": "审核服务表示此文本或照片不能发布。",
       "counts": "必须修复：{block} · 需要人工：{review} · 次要：{note}",
       "field": {
         "general": "护照整体"
@@ -6876,14 +6877,14 @@
       },
       "none": {
         "clean": "无备注.",
-        "unchecked": "未进行检查 — 服务未响应。仍允许发布，审核员会查看"
+        "unchecked": "未进行检查 — 服务未响应。仍允许发布，审核员会查看。"
       },
       "photoUnreadable": "服务无法读取其中一张照片——仅检查了文本。"
     },
     "variants": {
       "heading": "变体",
       "hint": "变体是在相同型号下的不同尺寸、颜色或容量。它有自己的条码、照片、库存和价格，而描述和文档来自该型号。",
-      "empty": "尚无变体——此护照为单一品项",
+      "empty": "尚无变体——此护照为单一品项。",
       "addHeading": "添加变体",
       "add": "添加变体",
       "save": "保存变体",
@@ -7056,7 +7057,7 @@
       "invitePending": "已邀请：{blocks}。等待回复至{date}",
       "dropInvite": "撤回邀请",
       "inviteHeading": "邀请参与者",
-      "inviteHint": "输入你要邀请的那个人的用户名。他会选择自己名下的哪家公司加入这个护照：参与方是公司，由该公司的企业中心决定哪些员工参与这个护照的工作。如果对方没有自己的公司，请改为把他邀请到你的团队中，并给他分配一个只开放“产品”板块的角色",
+      "inviteHint": "输入你要邀请的那个人的用户名。他会选择自己名下的哪家公司加入这个护照：参与方是公司，由该公司的企业中心决定哪些员工参与这个护照的工作。如果对方没有自己的公司，请改为把他邀请到你的团队中，并给他分配一个只开放“产品”板块的角色。",
       "identifierPlaceholder": "用户名或邮箱",
       "daysLabel": "访问时长（天）（留空则不限）",
       "daysPlaceholder": "例如 90",
@@ -7184,15 +7185,15 @@
       "mode": {
         "OPEN": {
           "label": "开放",
-          "hint": "任何已列出的卖家可立即添加报价；你会收到通知"
+          "hint": "任何已列出的卖家可立即添加报价；你会收到通知。"
         },
         "ON_REQUEST": {
           "label": "需申请",
-          "hint": "卖家需先发起请求；你可在下方队列中批准或拒绝"
+          "hint": "卖家需先发起请求；你可在下方队列中批准或拒绝。"
         },
         "AUTHORIZED": {
           "label": "仅限授权经销商",
-          "hint": "仅你经销商名单中的卖家可添加报价；其他人将被自动拒绝"
+          "hint": "仅你经销商名单中的卖家可添加报价；其他人将被自动拒绝。"
         }
       },
       "applyToNew": "今后我新建的通行证也使用此模式",
@@ -7622,7 +7623,7 @@
       "hint": "包装用的二维码：一个用于护照，一个用于每个批次——买家扫码后可查看其批次是否被召回。",
       "open": "打开标签"
     },
-    "sizeChartHint": "适用于服装和鞋子：请写明你的尺码如何对应 US、EU、UK、JP 和 CN 尺码。买家会在你填写时看到这张表——我们不会把一个品牌的尺码换算成另一个品牌的",
+    "sizeChartHint": "适用于服装和鞋子：请写明你的尺码如何对应 US、EU、UK、JP 和 CN 尺码。买家会在你填写时看到这张表——我们不会把一个品牌的尺码换算成另一个品牌的。",
     "sizeMeasurePlaceholder": "胸围、脚长…",
     "sizeLabel": "标签上的尺码",
     "sizeMeasureCm": "测量值，厘米",
@@ -7786,8 +7787,8 @@
       "createPhoto": "✨ 使用 AI 创建图片",
       "titleEdit": "使用 AI 更改照片",
       "titleCreate": "使用 AI 创建图片",
-      "introEdit": "用你自己的话描述要修改的内容，例如去除背景或把商品放到桌子上。原始照片在你保存结果前不会被修改",
-      "introCreate": "描述你需要的图片。会同时发送护照名称和描述，以便生成的图片与该商品匹配",
+      "introEdit": "用你自己的话描述要修改的内容，例如去除背景或把商品放到桌子上。原始照片在你保存结果前不会被修改。",
+      "introCreate": "描述你需要的图片。会同时发送护照名称和描述，以便生成的图片与该商品匹配。",
       "task": "要做什么",
       "taskPlaceholderEdit": "去除背景，把玻璃罐放在木桌上",
       "taskPlaceholderCreate": "一只装苹果果酱的玻璃罐放在木桌上，白天自然光",
@@ -7801,9 +7802,9 @@
       "addPhoto": "添加为新照片",
       "replacePhoto": "替换此照片",
       "doAnyway": "仍然继续",
-      "changesProduct": "此编辑会更改商品本身，而不仅仅是场景。图片必须展示买家实际收到的商品",
+      "changesProduct": "此编辑会更改商品本身，而不仅仅是场景。图片必须展示买家实际收到的商品。",
       "refused": "模型拒绝了此任务。",
-      "aiMarkNote": "保存的图片会在公开卡片上标记为“AI”。该标记由我们添加，且无法移除",
+      "aiMarkNote": "保存的图片会在公开卡片上标记为“AI”。该标记由我们添加，且无法移除。",
       "verdict": {
         "INTACT": "商品看起来相同 — 只改变了场景。",
         "CHANGED": "注意：商品本身与原始照片看起来不同。",
@@ -7834,7 +7835,7 @@
         "forbidden": "你无法编辑此证件。",
         "not_found": "未找到。",
         "gone": "草稿已不存在 — 草稿仅保留一天。",
-        "bad_type": "该文件不是我们接受的图片"
+        "bad_type": "该文件不是我们接受的图片。"
       }
     },
     "photosPick": "选择照片",
@@ -7873,12 +7874,12 @@
     "cashback": "返现，%",
     "cashbackNote": "返现比例是您对买家的承诺。通过平台钱包的支付上线后开始计提。",
     "referral": "推荐佣金比例，％",
-    "referralNote": "这是你承诺给带来买家的那个人的奖励——不是买家的返现。留空则没有推荐计划：卡片上不会出现「推荐」按钮。现在不会支付任何东西：平台没有钱包",
+    "referralNote": "这是你承诺给带来买家的那个人的奖励——不是买家的返现。留空则没有推荐计划：卡片上不会出现「推荐」按钮。现在不会支付任何东西：平台没有钱包。",
     "tax": "税率，%",
     "taxNote": "上面的价格已包含此税；收据会单独列出。税率由你自行选择——我们不提供税务建议。",
     "taxHint": "你所在国家的常见税率，已于 {date} 核对",
     "taxHintNoDate": "您所在国家/地区的通常税率（尚无检查日期）",
-    "taxNeedsReview": "该税率不在您所在国家的税率列表中——需要由您的会计进行核查。我们不会自行做任何更改",
+    "taxNeedsReview": "该税率不在您所在国家的税率列表中——需要由您的会计进行核查。我们不会自行做任何更改。",
     "taxNotRegistered": "你被标记为未注册增值税，因此收据将不显示税额。可在公司卡片中更改。",
     "taxRegimeUnset": "未设置税制，因此收据将不显示税额。请在公司卡片中设置。",
     "onlineUrl": "您网店中该商品的链接",
@@ -7956,9 +7957,9 @@
       "cashback_out_of_range": "您的业务政策规定了不同的返现范围——在更改费率前请检查该政策。",
       "stock_visibility_invalid": "请选择三种库存选项之一。",
       "stock_low_invalid": "将“仅剩少量”的阈值填写为数字，或留空。",
-      "referral_invalid": "推荐比例必须在 0.1 到 50 之间",
-      "return_below_minimum": "退货期限短于该国家法律规定的最短期限，无法保存",
-      "warranty_below_minimum": "质保期限短于该国家法律规定的最短期限，无法保存"
+      "referral_invalid": "推荐比例必须在 0.1 到 50 之间。",
+      "return_below_minimum": "退货期限短于该国家法律规定的最短期限，无法保存。",
+      "warranty_below_minimum": "质保期限短于该国家法律规定的最短期限，无法保存。"
     },
     "unitsForKind": "适用于此类型",
     "unitsAll": "所有单位",
@@ -8033,7 +8034,7 @@
     },
     "shareSales": {
       "label": "允许通行证所有者查看我对此商品的销量",
-      "hint": "默认关闭。你的收入归你所有：制造商始终只能看到与买家相同的内容——你的价格、国家/地区、上架城市和评分——只有在勾选此框时，他们才会看到你的销量"
+      "hint": "默认关闭。你的收入归你所有：制造商始终只能看到与买家相同的内容——你的价格、国家/地区、上架城市和评分——只有在勾选此框时，他们才会看到你的销量。"
     },
     "mode": {
       "heading": "定价模式",
@@ -8100,7 +8101,7 @@
     },
     "lots": {
       "label": "跟踪该产品的批次",
-      "hint": "开启：入库时标注批次代码和保质期，收银从选定批次销售。过期批次不售卖，且不计入可用库存"
+      "hint": "开启：入库时标注批次代码和保质期，收银从选定批次销售。过期批次不售卖，且不计入可用库存。"
     }
   },
   "warehouses": {
@@ -8227,7 +8228,7 @@
     "lotHere": "此处有 {qty}",
     "lotArchived": "已归档",
     "lotsHeading": "批次",
-    "lotsNote": "过期库存不售卖，且不计入可用库存—请通过出库或更正进行报废。入库按代码标注批次：新代码代表新批次",
+    "lotsNote": "过期库存不售卖，且不计入可用库存—请通过出库或更正进行报废。入库按代码标注批次：新代码代表新批次。",
     "lotPick": "选择批次",
     "lotNeededHint": "此产品按批次跟踪 — 请选择此次移动所属的批次。",
     "lotRecalled": "被制造商召回",
@@ -8260,7 +8261,7 @@
       "from": "从 {amount} 起",
       "bonus": "+{points} 平台积分",
       "noBonus": "仅卖家比例",
-      "note": "平台奖励会叠加在卖家的奖励比例之上，由平台支付。目前尚未发放：平台钱包尚未开通",
+      "note": "平台奖励会叠加在卖家的奖励比例之上，由平台支付。目前尚未发放：平台钱包尚未开通。",
       "measured": "根据你的小票统计：{days} 天内 {amount} · 小票数量：{receipts}",
       "otherCurrency": "其他货币的小票不计入：{count}"
     }
@@ -8296,7 +8297,7 @@
     "journalLink": "打开活动日志 →",
     "roles": {
       "title": "角色",
-      "subtitle": "角色是针对个人中心各板块的一组权限。先从模板开始，再勾选你需要的权限",
+      "subtitle": "角色是针对个人中心各板块的一组权限。先从模板开始，再勾选你需要的权限。",
       "empty": "尚无自定义角色—你的团队正在使用基础的所有者/编辑者/查看者角色。",
       "newTitle": "新建角色",
       "editTitle": "编辑角色",
@@ -8346,7 +8347,7 @@
         "forbidden": "仅限所有者。",
         "name_invalid": "角色名称需为 2 到 40 个字符。",
         "name_taken": "已存在同名角色。",
-        "permissions_empty": "请至少勾选一项权限——没有任何权限的角色会把整个个人中心都隐藏起来",
+        "permissions_empty": "请至少勾选一项权限——没有任何权限的角色会把整个个人中心都隐藏起来。",
         "too_many": "角色过多——请先删除一个。",
         "not_found": "该角色已不存在。"
       }
@@ -8625,8 +8626,8 @@
     "cancelReason": "取消原因",
     "actionsHeading": "操作",
     "threadHeading": "讨论",
-    "threadEmpty": "此任务尚无消息",
-    "waitingAcceptance": "你已提交此任务，需由他人验收",
+    "threadEmpty": "此任务尚无消息。",
+    "waitingAcceptance": "你已提交此任务，需由他人验收。",
     "filters": {
       "all": "全部",
       "mine": "我的",
@@ -8728,7 +8729,7 @@
       "title": "订阅",
       "subtitle": "你关注的店铺可以给你发消息。由你决定接受谁的消息，或完全不收。",
       "allSwitch": "允许我关注的店铺向我发送消息",
-      "empty": "你尚未关注任何店铺",
+      "empty": "你尚未关注任何店铺。",
       "receiving": "接收消息",
       "muted": "消息已静音",
       "notLive": "当前不在展示台",
@@ -8871,7 +8872,7 @@
     "supplierName": "名称",
     "portalCompany": "Trientes 上的企业",
     "portalNone": "不在 Trientes 上",
-    "portalHint": "在 Trientes 上注册为企业的供应商会拥有一个门户：你的订单会在他们自己的企业中心中打开，他们会在那里确认日期。对其他供应商，你的订单则只保留为你自己的文档",
+    "portalHint": "在 Trientes 上注册为企业的供应商会拥有一个门户：你的订单会在他们自己的企业中心中打开，他们会在那里确认日期。对其他供应商，你的订单则只保留为你自己的文档。",
     "contactName": "联系人",
     "email": "邮箱",
     "phone": "电话",
@@ -8998,14 +8999,14 @@
       "self_producer": "你是此护照的生产商——企业不能向自己下单。",
       "producer_unavailable": "该生产商当前未上架，因此无人可接收此订单。",
       "supplier_failed": "无法将该生产商添加为供应商。请重试。",
-      "cost_invalid": "此订单行中的进价不是可用的数字",
-      "cost_currency_required": "订单没有为进价指定货币",
-      "cost_currency_invalid": "订单货币不在进价货币列表中",
+      "cost_invalid": "此订单行中的进价不是可用的数字。",
+      "cost_currency_required": "订单没有为进价指定货币。",
+      "cost_currency_invalid": "订单货币不在进价货币列表中。",
       "code_required": "请输入批次编码",
-      "code_too_long": "批次编码过长",
-      "code_has_link": "请从批次编码中移除链接",
-      "code_taken": "另一种商品已使用此批次编码",
-      "produced_after_expiry": "生产日期晚于到期日期"
+      "code_too_long": "批次编码过长。",
+      "code_has_link": "请从批次编码中移除链接。",
+      "code_taken": "另一种商品已使用此批次编码。",
+      "produced_after_expiry": "生产日期晚于到期日期。"
     },
     "selfDrivenHint": "该供应商在 Trientes 上没有门户，因此订单状态由你自行维护：记下他们提供的日期，并在发货时进行标记。",
     "ruleBelow": "低于阈值",
@@ -9039,8 +9040,8 @@
     "limitIntro": "超过此金额的请求会发送给你审批，而不是发给供应商。批准后即发送订单。",
     "limitAmount": "限额",
     "limitCurrency": "货币",
-    "limitHint": "留空将移除上限；这不是零。没有价格的请求，或使用其他货币的请求，始终需要你批准——我们不会比较无法比较的东西",
-    "seasonalityNote": "建议基于你的自有数据计算：计划中的促销和上月的销售趋势。未计入季节性——那需要多年的销售数据，而此处的收据只有几周历史",
+    "limitHint": "留空将移除上限；这不是零。没有价格的请求，或使用其他货币的请求，始终需要你批准——我们不会比较无法比较的东西。",
+    "seasonalityNote": "建议基于你的自有数据计算：计划中的促销和上月的销售趋势。未计入季节性——那需要多年的销售数据，而此处的收据只有几周历史。",
     "draftReason": {
       "below_point": "在手{qty}——已到达或低于订货点",
       "lead_time": "按此速度{qty}将在{days}天内用完——按交付期将低于订货点",
@@ -9086,7 +9087,7 @@
     "threadEmpty": "尚无消息。",
     "threadPlaceholder": "给此订单的对方写消息",
     "threadSend": "发送",
-    "threadNoPortal": "该供应商在平台上没有企业中心，因此这里没人能看到消息——请通过电话或电子邮件联系他们",
+    "threadNoPortal": "该供应商在平台上没有企业中心，因此这里没人能看到消息——请通过电话或电子邮件联系他们。",
     "threadClosed": "订单已关闭：讨论串仅可读。",
     "proposeNotePlaceholder": "如有帮助，可说明原因",
     "changesHeadingSelf": "您对各行的提议",
@@ -9186,7 +9187,7 @@
       "unanswered_limit": "请等待店铺回复后再发送新消息。",
       "blocked": "店铺已关闭此对话。",
       "company_inactive": "该店铺目前暂不接收消息。",
-      "own_company": "这是你自己的商店——请从其企业中心回复",
+      "own_company": "这是你自己的商店——请从其企业中心回复。",
       "reason_too_short": "请简要说明原因，或留空。",
       "forbidden": "您无权执行此操作。",
       "not_found": "该对话已不存在。",
@@ -9341,7 +9342,7 @@
       "voice_upstream": "语音服务未响应。请重试。",
       "voice_timeout": "语音服务耗时过长。请重试。",
       "voice_empty": "暂无可朗读的内容。",
-      "point_or_place_required": "选择你的一个地点，或在下方添加该素材的专属地址",
+      "point_or_place_required": "选择你的一个地点，或在下方添加该素材的专属地址。",
       "on_review": "该项目前由审核员处理—编辑前请先撤回。",
       "not_submittable": "此项目前无法提交审核。",
       "not_withdrawable": "没有可撤回的内容。",
@@ -9357,16 +9358,16 @@
     "eventEndHint": "单日活动请留空。",
     "placeTitle": "所在位置",
     "placeAdd": "添加位置",
-    "placeHint": "针对你要投放广告的对象——如办公室、场地、房产。它不是加密货币受理点：地图的搜索和筛选并不认识它。从已发布的素材打开时，地图会定位到那里，并在图钉上显示你的标志",
+    "placeHint": "针对你要投放广告的对象——如办公室、场地、房产。它不是加密货币受理点：地图的搜索和筛选并不认识它。从已发布的素材打开时，地图会定位到那里，并在图钉上显示你的标志。",
     "placeRemove": "移除位置",
     "placeName": "地点名称",
     "placeAddress": "地址",
     "placeFind": "在地图上查找",
     "placeNoPin": "尚未放置定位点—请点按地图",
-    "placeNotFound": "我们找不到该地址——请检查拼写，或在地图上点按以自行放置图钉",
+    "placeNotFound": "我们找不到该地址——请检查拼写，或在地图上点按以自行放置图钉。",
     "placeSearching": "正在查找该地址…",
-    "placePinned": "已放置图钉——请在地图上查看，如有偏差可拖动调整",
-    "placePinnedPickOther": "已根据首个匹配放置图钉——如果不正确，请在下面选择其他位置",
+    "placePinned": "已放置图钉——请在地图上查看，如有偏差可拖动调整。",
+    "placePinnedPickOther": "已根据首个匹配放置图钉——如果不正确，请在下面选择其他位置。",
     "placeMapHint": "点按地图放置定位点；拖动以调整。",
     "placeAccepts": "该地点接受",
     "placeCoinSearch": "搜索币种",
@@ -9391,7 +9392,7 @@
     "voiceHint": "我们用真人声音朗读文本并保留文件。你的录音优先于我们的；两者都没有时，将由浏览器朗读文本。",
     "pointTargetPlace": "该素材的专属位置",
     "pointTargetPlaceEmpty": "尚无地址 — 点按添加",
-    "placeTypeHint": "输入地址，我们会在你输入时查找，或点按地图以放置图钉",
+    "placeTypeHint": "输入地址，我们会在你输入时查找，或点按地图以放置图钉。",
     "missingHint": "仍需：{list}",
     "missing": {
       "media": "一张照片或一段视频",
@@ -9407,7 +9408,7 @@
     "preview": "预览页面",
     "slideNo": "第 {n} 张，共 {total} 张",
     "docsTitle": "此项目的文件",
-    "docsSubtitle": "许可证、执照、声明 — 支撑横幅内容的文件。它们显示在此项目的页面上，而不是公司展示页",
+    "docsSubtitle": "许可证、执照、声明 — 支撑横幅内容的文件。它们显示在此项目的页面上，而不是公司展示页。",
     "moderationHint": "每个项目都由审核员放行。提交审核，通过后它会出现在轮播中。",
     "frozenOnReview": "此项目正由审核员处理。审核期间无法编辑 — 如需更改，请先撤回。",
     "proposalHint": "此项目已上线。您的更改将提交给审核员，获批前，当前版本将继续在轮播中显示。",
@@ -9435,30 +9436,30 @@
   },
   "cabinetBrandQr": {
     "title": "品牌二维码",
-    "subtitle": "自定义你的颜色、中央标记以及二维码下方的文字说明。每一项设置在保存前都会由系统扫描：无法被读取的二维码不会被保存",
+    "subtitle": "自定义你的颜色、中央标记以及二维码下方的文字说明。每一项设置在保存前都会由系统扫描：无法被读取的二维码不会被保存。",
     "preview": "预览",
-    "previewHint": "与你的客户在门票、通行证和小票上看到的二维码相同。此处的链接指向你的公开页面",
+    "previewHint": "与你的客户在门票、通行证和小票上看到的二维码相同。此处的链接指向你的公开页面。",
     "download": "下载贴纸（SVG）",
     "color": "模块颜色",
-    "contrast": "与白色的对比度：{value}:1，需要至少 {min}:1 — 扫描器是在昏暗环境中判断，而不是在日光下",
+    "contrast": "与白色的对比度：{value}:1，需要至少 {min}:1 — 扫描器是在昏暗环境中判断，而不是在日光下。",
     "corner": "角落方块颜色",
     "cornerPlaceholder": "与模块相同",
     "cornerClear": "清除",
-    "cornerHint": "只改颜色：圆角更难被读取，所以形状保持为标准样式",
+    "cornerHint": "只改颜色：圆角更难被读取，所以形状保持为标准样式。",
     "logo": "中间的标记",
     "logoChoice": {
       "none": "无标记",
       "company": "卡片徽标",
       "own": "自有标记"
     },
-    "logoHint": "正方形标记的可读性最好。代码依然能正常工作，因为使用标记时会把纠错等级提高到 H 级",
+    "logoHint": "正方形标记的可读性最好。代码依然能正常工作，因为使用标记时会把纠错等级提高到 H 级。",
     "logoUpload": "上传你自己的标识",
     "logoSize": "标记大小",
     "logoSizeChoice": {
       "small": "小 · {percent}%",
       "medium": "中 · {percent}%"
     },
-    "logoSizeHint": "是测量出来的，不是估计的：在覆盖面积 16% 时，每个符号都能被读取，在 20% 时有些不能读取 — 所以不会提供更大的标记",
+    "logoSizeHint": "是测量出来的，不是估计的：在覆盖面积 16% 时，每个符号都能被读取，在 20% 时有些不能读取 — 所以不会提供更大的标记。",
     "caption": "代码下方的标题",
     "captionPlaceholder": "使用 Trientes 扫码",
     "save": "保存",
@@ -9466,24 +9467,24 @@
     "saved": "已保存",
     "clear": "移除品牌样式",
     "cleared": "已移除 — 代码又恢复为普通样式",
-    "readOnly": "你可以查看品牌样式的代码，但要修改需联系市场营销部门",
+    "readOnly": "你可以查看品牌样式的代码，但要修改需联系市场营销部门。",
     "error": {
-      "color_invalid": "按 #rrggbb 的格式填写颜色",
-      "color_too_light": "这个颜色太浅 — 扫描器会分不清模块和背景。请用更深的颜色",
-      "corner_invalid": "按 #rrggbb 的格式填写角落颜色",
-      "corner_too_light": "角落颜色太浅 — 角落是扫描器最先寻找的部分",
-      "logo_size_invalid": "从列表中选择标记大小",
-      "logo_not_ours": "上传你自己的标记或选择卡片徽标",
-      "caption_too_long": "标题太长，放不下一行在代码下方",
-      "unreadable": "按当前设置代码无法读取 — 解码器在票券链接上失败。请用更小的标记或更深的颜色",
+      "color_invalid": "按 #rrggbb 的格式填写颜色。",
+      "color_too_light": "这个颜色太浅 — 扫描器会分不清模块和背景。请用更深的颜色。",
+      "corner_invalid": "按 #rrggbb 的格式填写角落颜色。",
+      "corner_too_light": "角落颜色太浅 — 角落是扫描器最先寻找的部分。",
+      "logo_size_invalid": "从列表中选择标记大小。",
+      "logo_not_ours": "上传你自己的标记或选择卡片徽标。",
+      "caption_too_long": "标题太长，放不下一行在代码下方。",
+      "unreadable": "按当前设置代码无法读取 — 解码器在票券链接上失败。请用更小的标记或更深的颜色。",
       "unauth": "请先登录",
-      "forbidden": "修改品牌样式的代码需联系市场营销部门",
+      "forbidden": "修改品牌样式的代码需联系市场营销部门。",
       "not_found": "未找到公司",
-      "upload": "标记未能上传",
+      "upload": "标记未能上传。",
       "bad_type": "仅支持 PNG、JPEG 或 WebP",
       "too_large": "文件太大",
       "no_file": "请选择文件",
-      "bad_form": "表单没有传达到我们这边",
+      "bad_form": "表单没有传达到我们这边。",
       "company_required": "公司未命名"
     }
   },
@@ -9498,7 +9499,7 @@
     "preview": {
       "draft": "草稿 — 购物者暂不可见",
       "archived": "已归档 — 对购物者不可见",
-      "hint": "此页面与购物者所见完全一致。发布前请收听配音并通读",
+      "hint": "此页面与购物者所见完全一致。发布前请收听配音并通读。",
       "backToStudio": "返回工作室",
       "onReview": "在审核员处 — 购物者暂不可见",
       "rejected": "未通过 — 对购物者不可见",
@@ -9549,7 +9550,7 @@
     "kicker": "项目邀请",
     "proved": "我们确认这封邮件来自 {domain}.",
     "what": {
-      "COIN_CARD": "接受后，这张代币卡将归你管理：简介、标志、链接、代币经济等内容都可以在你的个人中心中编辑",
+      "COIN_CARD": "接受后，这张代币卡将归你管理：简介、标志、链接、代币经济等内容都可以在你的个人中心中编辑。",
       "FINTECH": "接受后，该金融科技资料将归你维护更新。",
       "PRODUCT": "接受后，产品护照将归属于你的公司：你决定卖家提出的修改，并设置品牌事实——保修、文件、认证."
     },
@@ -9612,14 +9613,14 @@
     "record": "记录收据",
     "saving": "记录中…",
     "doneHeading": "收据编号 {number} 已记录",
-    "doneHint": "把二维码出示给顾客——收据会在他们的手机上打开，并可保存在他们的个人中心",
+    "doneHint": "把二维码出示给顾客——收据会在他们的手机上打开，并可保存在他们的个人中心。",
     "shareTitle": "你的收据",
     "shareText": "收据编号 {number}",
     "openReceipt": "打开收据",
     "newSale": "新销售",
     "showAgain": "再次显示二维码",
     "reissueHint": "这是一个新链接；之前的已失效。",
-    "alreadyClaimed": "顾客已经将这张收据保存到他们的个人中心",
+    "alreadyClaimed": "顾客已经将这张收据保存到他们的个人中心。",
     "cancel": "取消收据",
     "cancelReason": "为什么取消？",
     "cancelConfirm": "取消并将商品退回货架",
@@ -9661,7 +9662,7 @@
       "unauth": "请重新登录。",
       "warehouse_unknown": "该货架不可用。",
       "lot_recalled": "该批次已被制造商召回，无法销售。请选择其他批次。",
-      "period_closed": "该收据所属的月份已被会计关闭——请先重新开启该月份，再作废此收据"
+      "period_closed": "该收据所属的月份已被会计关闭——请先重新开启该月份，再作废此收据。"
     },
     "openCustomer": "客户卡片",
     "payAddress": "收款地址",
@@ -9669,7 +9670,7 @@
     "passHeading": "通行证购买者",
     "passEmail": "购买者的邮箱",
     "passName": "发放给（激活前通行证上的买家姓名）",
-    "passHint": "通行证随销售一并发放，激活码会立刻通过电子邮件发送。未收邮件——将下面的代码提供给买家",
+    "passHint": "通行证随销售一并发放，激活码会立刻通过电子邮件发送。未收邮件——将下面的代码提供给买家。",
     "passCodes": "激活码",
     "passCodesHint": "只显示一次：系统只保存哈希值。买家在自己的个人中心中激活通行证。",
     "negotiablePrice": "可议价",
@@ -9839,7 +9840,7 @@
   },
   "cabinetDashboard": {
     "title": "每日摘要",
-    "subtitle": "工作日的数据。每个磁贴会打开可细分该数字的部分",
+    "subtitle": "工作日的数据。每个磁贴会打开可细分该数字的部分。",
     "tile": {
       "sales": "今日销售",
       "stock": "缺货",
@@ -10039,7 +10040,7 @@
       "hint": "这是“我的规则为何未触发”的答案：你店铺记录的事实，按最新优先排列。保留30天。",
       "empty": "尚无事件发生。",
       "fromRule": "来自规则",
-      "passportHint": "护照事件会发送给与该物品相关的每家公司：管理者、有报价的卖家以及受邀协作者。通知包含变更字段的列表，而非其取值——请通过开放 API 读取最新状态"
+      "passportHint": "护照事件会发送给与该物品相关的每家公司：管理者、有报价的卖家以及受邀协作者。通知包含变更字段的列表，而非其取值——请通过开放 API 读取最新状态。"
     },
     "hooks": {
       "heading": "出站事件",
@@ -10217,11 +10218,11 @@
       "personal": {
         "install": {
           "subject": "您的收款链接已连接",
-          "body": "商户 {merchant} 的收款链接现已连接到您的 Trientes 账户。如果这不是您本人的操作，请打开 {url} 并断开连接"
+          "body": "商户 {merchant} 的收款链接现已连接到您的 Trientes 账户。如果这不是您本人的操作，请打开 {url} 并断开连接。"
         },
         "replace": {
           "subject": "您的收款链接已被替换",
-          "body": "您 Trientes 账户上的收款链接已被替换；它现在指向 {merchant}。如果这不是您本人的操作，请打开 {url} 并断开连接"
+          "body": "您 Trientes 账户上的收款链接已被替换；它现在指向 {merchant}。如果这不是您本人的操作，请打开 {url} 并断开连接。"
         }
       }
     },
@@ -10385,7 +10386,7 @@
       "tx_invalid": "该交易哈希看起来不对。",
       "daily_limit": "今天的条目过多。其余可等到明天。",
       "not_found": "该条目已不存在。",
-      "period_closed": "该月份已被会计结账——请先重新打开该月份"
+      "period_closed": "该月份已被会计结账——请先重新打开该月份。"
     }
   },
   "companyScreens": {
@@ -10406,7 +10407,7 @@
   },
   "specialist": {
     "metaTitle": "{name} — Trientes 上的专业人士",
-    "metaDescription": "{name} 接受附近的工作",
+    "metaDescription": "{name} 接受附近的工作。",
     "notFoundTitle": "未找到专业人士",
     "noSkills": "未设置工种",
     "since": "自 {date} 起加入 Trientes",
@@ -10512,7 +10513,7 @@
       "actingUnset": "尚未设置"
     },
     "servicesHeading": "服务项目",
-    "servicesNote": "每一项都有自己的价格、形式、领域、时间安排，以及各自的«available now»开关",
+    "servicesNote": "每一项都有自己的价格、形式、领域、时间安排，以及各自的«available now»开关。",
     "servicesEmpty": "尚未发布任何服务项目。"
   },
   "cabinetSpecialist": {
@@ -10595,7 +10596,7 @@
     },
     "services": {
       "heading": "服务项目",
-      "hint": "一条业务线是你做的一件事：吉他课、电工、清洁等。每条都有自己的价格、形式、服务范围、日程安排和“当前可接单”开关",
+      "hint": "一条业务线是你做的一件事：吉他课、电工、清洁等。每条都有自己的价格、形式、服务范围、日程安排和“当前可接单”开关。",
       "profileOff": "你的专家档案已关闭，因此所有项目都不可见——可在上方打开。",
       "add": "添加服务项目",
       "limit": "最多 {max} 个项目。",
@@ -10612,26 +10613,26 @@
     "service": {
       "newTitle": "新服务项目",
       "editTitle": "服务项目",
-      "intro": "一行写一件你做的事。分部分填写；发布时会要求你补全剩下的内容",
+      "intro": "一行写一件你做的事。分部分填写；发布时会要求你补全剩下的内容。",
       "skillHeading": "工种",
-      "skillHint": "一行写一个工种：电工和家教要写成两行，不是一行",
+      "skillHint": "一行写一个工种：电工和家教要写成两行，不是一行。",
       "aboutHeading": "文字",
       "title": "标题",
       "titlePlaceholder": "零基础吉他课",
       "about": "说明",
-      "aboutPlaceholder": "你具体做什么，你能带来什么，怎么开展",
+      "aboutPlaceholder": "你具体做什么，你能带来什么，怎么开展。",
       "price": "价格",
       "pricePlaceholder": "每节课 25 欧元起",
-      "priceHint": "自由填写的一行，而不是数字：具体金额与你的客户协商决定",
+      "priceHint": "自由填写的一行，而不是数字：具体金额与你的客户协商决定。",
       "formatHeading": "形式",
-      "formatHint": "至少选一种：没有的话，没人知道工作是怎么进行的",
-      "hoursHint": "时间安排属于这一行：周末教吉他，工作日晚上做电工",
+      "formatHint": "至少选一种：没有的话，没人知道工作是怎么进行的。",
+      "hoursHint": "时间安排属于这一行：周末教吉他，工作日晚上做电工。",
       "actingHeading": "以此身份工作",
-      "actingHint": "只有当公司为你打开了“可代表公司接单”时，它才会出现在这里",
-      "actingNoCompanies": "还没有任何公司授权你代表其工作，所以目前只有「个体」可选",
+      "actingHint": "只有当公司为你打开了“可代表公司接单”时，它才会出现在这里。",
+      "actingNoCompanies": "还没有任何公司授权你代表其工作，所以目前只有「个体」可选。",
       "save": "保存为草稿",
       "saveAndPublish": "保存并发布",
-      "alreadyPublished": "这一行已发布：你保存时，修改会立即生效",
+      "alreadyPublished": "这一行已发布：你保存时，修改会立即生效。",
       "savedDraft": "已保存。"
     }
   },
@@ -10709,19 +10710,19 @@
   "proDirectory": {
     "metaTitle": "专业人士",
     "title": "寻找专业人士",
-    "subtitle": "会上门服务的师傅服务行：选工种，打开其中一行，给他们写消息。带缺陷报告和验收单的正式订单以后会有——现在只是沟通",
+    "subtitle": "会上门服务的师傅服务行：选工种，打开其中一行，给他们写消息。带缺陷报告和验收单的正式订单以后会有——现在只是沟通。",
     "openMap": "在地图上显示",
     "becomePro": "我是师傅 — 开启我的个人资料",
     "skillsHeading": "工种",
     "all": "全部工种",
     "emptyAll": "还没有任何服务行",
     "emptySkill": "这个工种还没有服务行",
-    "emptyHint": "添加你自己的服务行，你的图钉就会出现在邻居的地图上",
+    "emptyHint": "添加你自己的服务行，你的图钉就会出现在邻居的地图上。",
     "showAll": "显示所有人",
     "truncated": "已显示前 {shown} 名，共 {total} 名。",
     "notesHeading": "此列表如何运作",
-    "orderNote": "排序：先是现在可接单的，然后按这行最近更新时间的新到旧",
-    "whereNote": "谁在哪里工作体现在地图上：一行对应的是上门服务范围，而不是具体地址",
+    "orderNote": "排序：先是现在可接单的，然后按这行最近更新时间的新到旧。",
+    "whereNote": "谁在哪里工作体现在地图上：一行对应的是上门服务范围，而不是具体地址。",
     "orderSoonNote": "目前尚无评分 — 评分将在签署验收凭证后给出。",
     "mapFilter": "在地图上：仅显示 {skill}",
     "mapFilterClear": "显示所有人"
@@ -11100,13 +11101,13 @@
         "slot_started": "本课程已开始",
         "slot_cancelled": "本课程已取消",
         "too_many": "你已有 20 个即将到来的预订",
-        "pass_not_found": "该通行证不属于你，或属于另一家公司",
-        "not_activated": "该通行证尚未激活",
+        "pass_not_found": "该通行证不属于你，或属于另一家公司。",
+        "not_activated": "该通行证尚未激活。",
         "expired": "该通行证已过期",
-        "used_up": "通行证已无可用次数",
+        "used_up": "通行证已无可用次数。",
         "cancelled": "该通行证已被取消",
-        "too_soon": "几分钟前已计入一次到访",
-        "wrong_product": "该通行证适用于其他课程",
+        "too_soon": "几分钟前已计入一次到访。",
+        "wrong_product": "该通行证适用于其他课程。",
         "not_active": "该通行证未处于有效状态",
         "pay_method_unavailable": "该工作室不接受此支付方式"
       },
@@ -11114,7 +11115,7 @@
       "shareName": "向开课者显示我的姓名（而不是我的@用户名）",
       "payOnline": "预订并支付 {price}",
       "payCash": "预订，现场付款",
-      "cashOnlyHint": "该工作室暂不支持在线支付 — 您需到店现场付款"
+      "cashOnlyHint": "该工作室暂不支持在线支付 — 您需到店现场付款。"
     },
     "ticket": {
       "title": "课程票",
@@ -11147,7 +11148,7 @@
       "attendedDone": "到场 ✓",
       "noShow": "未到场",
       "noShowDone": "未到场 ✓",
-      "tooEarly": "签到在课程开始前一小时开放",
+      "tooEarly": "签到在课程开始前一小时开放。",
       "error": {
         "unauth": "请先登录",
         "forbidden": "你不负责此课程",
@@ -11171,7 +11172,7 @@
         "unauth": "请先登录",
         "forbidden": "不可用",
         "not_found": "未找到预订",
-        "too_late": "课程已开始—无法释放名额",
+        "too_late": "课程已开始—无法释放名额。",
         "cancelled": "此预订已取消",
         "not_booked": "此预订未生效。",
         "slot_started": "该课程已开始。",
@@ -11187,7 +11188,7 @@
       "rescheduleHint": "请选择同一报价下的另一堂课。您的票据保持不变，通行证的次数不会重复扣减。每个预订可移动一次。",
       "wasMoved": "已从其他课程移来——每个预订可移动一次。",
       "rescheduleTooLate": "现在已无法改期此预订：免费取消期限已过。你仍可取消，或按原时间到店。",
-      "payFailed": "付款未成功——您的名额已保留，请重试付款"
+      "payFailed": "付款未成功——您的名额已保留，请重试付款。"
     },
     "seatsAny": "名额不限",
     "live": {
@@ -11299,7 +11300,7 @@
     "pay": {
       "heading": "支付",
       "state": {
-        "awaiting_cash": "到店付款：{amount}。您的名额已保留",
+        "awaiting_cash": "到店付款：{amount}。您的名额已保留。",
         "awaiting_online": "等待您的付款：{amount}",
         "paid_cash": "现金支付 · {amount}",
         "paid_online": "在线支付 · {amount}",
@@ -11323,17 +11324,17 @@
       }
     },
     "shareContacts": {
-      "on": "{company} 可以看到你的电话和邮箱",
-      "off": "{company} 看不到你的电话和邮箱——只能在 Trientes 里发消息",
-      "asked": "{company} 请求获取你的电话和邮箱",
+      "on": "{company} 可以看到你的电话和邮箱。",
+      "off": "{company} 看不到你的电话和邮箱——只能在 Trientes 里发消息。",
+      "asked": "{company} 请求获取你的电话和邮箱。",
       "show": "提供给工作室",
       "hide": "收回联系方式",
-      "noContacts": "请先在个人资料中添加电话或邮箱",
+      "noContacts": "请先在个人资料中添加电话或邮箱。",
       "noContactsLink": "打开个人资料",
       "err": {
         "unauth": "请重新登录",
-        "not_found": "我们找不到这个工作室",
-        "no_contacts": "你的个人资料中还没有电话或邮箱"
+        "not_found": "我们找不到这个工作室。",
+        "no_contacts": "你的个人资料中还没有电话或邮箱。"
       }
     },
     "praise": {
@@ -11386,10 +11387,10 @@
       "capacity": "名额",
       "repeat": "重复于",
       "weeks": "提前周数（最多 {max}）",
-      "singleHint": "未选择星期几 — 仅在以上日期安排一节课",
+      "singleHint": "未选择星期几 — 仅在以上日期安排一节课。",
       "instructor": "讲师",
       "noInstructor": "未分配",
-      "instructorHint": "仅限团队成员。买家会在该人士拥有专家档案且商店已授权其代表商店时看到其姓名",
+      "instructorHint": "仅限团队成员。买家会在该人士拥有专家档案且商店已授权其代表商店时看到其姓名。",
       "note": "给买家的备注",
       "submit": "添加到日程",
       "saving": "正在保存…",
@@ -11421,7 +11422,7 @@
     },
     "cancelSlot": {
       "heading": "取消此课程",
-      "hint": "该课程将以已取消状态保留在日程中，所有预订将被释放，所有已预订的人都会收到取消原因",
+      "hint": "该课程将以已取消状态保留在日程中，所有预订将被释放，所有已预订的人都会收到取消原因。",
       "open": "取消课程",
       "reason": "给已预订者的理由",
       "submit": "取消并通知",
@@ -11498,13 +11499,13 @@
     },
     "praise": {
       "heading": "表扬",
-      "on": "你在这节课上表扬了这位学生",
+      "on": "你在这节课上表扬了这位学生。",
       "chip": "有表扬",
       "set": "表扬这位学生",
       "clear": "撤销表扬",
       "placeholder": "给 TA 的一句简短话——今天有什么做得很好",
-      "needsAttendance": "先标记他们已到课后才能表扬：表扬的是他们在课上的表现",
-      "privacy": "只有学生和你的工作室可以看到这些内容 没有星级，也没有对个人的公开评分"
+      "needsAttendance": "先标记他们已到课后才能表扬：表扬的是他们在课上的表现。",
+      "privacy": "只有学生和你的工作室可以看到这些内容 没有星级，也没有对个人的公开评分。"
     },
     "writeStudent": {
       "open": "给学生发消息",
@@ -11558,26 +11559,26 @@
         "contactsOpen": "联系方式已打开",
         "contactsAsked": "请求已发送"
       },
-      "groupHint": "一条消息会分别发送到每个人自己的对话中。每个班每天一次",
+      "groupHint": "一条消息会分别发送到每个人自己的对话中。每个班每天一次。",
       "sendGroup": "给全班写信",
       "sendSelected": "给所选的人写信（{count}）",
-      "groupBlocked": "你今天已经给这个班写过信了——下一次可以在明天发送",
+      "groupBlocked": "你今天已经给这个班写过信了——下一次可以在明天发送。",
       "groupPlaceholder": "例如：我们改到周四，同一时间",
       "send": "发送",
       "cancel": "取消",
       "write": "在 Trientes 里写信",
-      "writeClosed": "只有指定老师可以写信，上课结束后 30 天内有效",
+      "writeClosed": "只有指定老师可以写信，上课结束后 30 天内有效。",
       "doneSent": "已发送：{count} · 已跳过：{skipped}",
       "doneMarked": "已标记：{count} · 已跳过：{skipped}",
       "doneMarkedOne": "出勤已保存",
       "doneReminded": "已提醒：{count} · 已跳过：{skipped}",
       "doneRemindedOne": "提醒已发送",
       "doneCash": "现金已收",
-      "doneAsked": "我们已向他们索要联系方式",
+      "doneAsked": "我们已向他们索要联系方式。",
       "bulkAttended": "标记已出勤",
       "bulkRemind": "提醒",
-      "bulkMarkBlocked": "课程尚未开始——现在标记出勤为时过早",
-      "bulkRemindBlocked": "你选择的所有人今天都已经被提醒过了——下一次提醒可以在明天发送",
+      "bulkMarkBlocked": "课程尚未开始——现在标记出勤为时过早。",
+      "bulkRemindBlocked": "你选择的所有人今天都已经被提醒过了——下一次提醒可以在明天发送。",
       "personTitle": "学员",
       "close": "关闭",
       "factVisits": "次和你上课",
@@ -11586,36 +11587,36 @@
       "factPassSmall": "由次卡覆盖",
       "factPaySmall": "支付",
       "contactsTitle": "联系方式",
-      "contactsShared": "他们已向你的工作室开放了这些联系方式 如果他们收回，这里的联系方式会立刻消失",
-      "contactsNone": "他们还没有开放电话或邮箱 请在 Trientes 中写信——系统会通过他们开启的渠道送达",
-      "contactsAsked": "你已向他们索要电话和邮箱——正在等待回复 你可以在明天再请求一次",
-      "contactsAskedAgain": "你已请求过电话和邮箱，但仍然没有回应——你可以再次发起请求",
-      "contactsNothing": "他们的个人资料里还没有电话或邮箱",
+      "contactsShared": "他们已向你的工作室开放了这些联系方式 如果他们收回，这里的联系方式会立刻消失。",
+      "contactsNone": "他们还没有开放电话或邮箱 请在 Trientes 中写信——系统会通过他们开启的渠道送达。",
+      "contactsAsked": "你已向他们索要电话和邮箱——正在等待回复 你可以在明天再请求一次。",
+      "contactsAskedAgain": "你已请求过电话和邮箱，但仍然没有回应——你可以再次发起请求。",
+      "contactsNothing": "他们的个人资料里还没有电话或邮箱。",
       "askContacts": "索要联系方式",
       "call": "电话",
       "mail": "邮箱",
       "lessonTitle": "本节课",
       "remind": "提醒上课",
-      "remindedToday": "今天已经发出过提醒——下一次可以在明天发送",
+      "remindedToday": "今天已经发出过提醒——下一次可以在明天发送。",
       "lastVisitTitle": "上次到这儿",
       "err": {
         "unauth": "请重新登录",
-        "forbidden": "你不负责这节课",
-        "not_found": "我们没找到这条预约",
-        "empty": "请先至少选择一位学员",
-        "too_many": "一次选择的人太多了",
-        "too_soon": "你今天已经给这个群组发过消息了",
-        "already_shared": "他们已经向你开放过联系方式了",
-        "no_contacts": "他们的个人资料里没有电话或邮箱",
-        "status_invalid": "我们不明白这个标记的含义",
-        "not_attended": "请先标记出勤——表扬针对的是该学员参加的那节课",
+        "forbidden": "你不负责这节课。",
+        "not_found": "我们没找到这条预约。",
+        "empty": "请先至少选择一位学员。",
+        "too_many": "一次选择的人太多了。",
+        "too_soon": "你今天已经给这个群组发过消息了。",
+        "already_shared": "他们已经向你开放过联系方式了。",
+        "no_contacts": "他们的个人资料里没有电话或邮箱。",
+        "status_invalid": "我们不明白这个标记的含义。",
+        "not_attended": "请先标记出勤——表扬针对的是该学员参加的那节课。",
         "note_too_long": "这句话太长了",
         "body_required": "请先写好消息内容",
         "body_too_long": "这条消息太长了",
-        "daily_limit": "你今天已经发了很多消息——请明天再试",
-        "unanswered_limit": "请等待回复后再发送新消息",
-        "blocked": "此人已关闭与你的对话",
-        "profile_off": "此对话已关闭",
+        "daily_limit": "你今天已经发了很多消息——请明天再试。",
+        "unanswered_limit": "请等待回复后再发送新消息。",
+        "blocked": "此人已关闭与你的对话。",
+        "profile_off": "此对话已关闭。",
         "self_thread": "那是你自己",
         "unknown": "我们没能保存这条信息"
       }
@@ -11657,17 +11658,17 @@
     },
     "homework": {
       "heading": "本课的作业",
-      "hint": "每个人会在各自的对话中收到一份作业。本班每天最多布置三份作业",
+      "hint": "每个人会在各自的对话中收到一份作业。本班每天最多布置三份作业。",
       "give": "布置作业",
       "giveSelected": "为所选对象布置作业 ({count})",
       "toCount": "接收人：{count}",
       "placeholder": "例如：每天练习呼吸十分钟，然后做两个站立体式",
-      "linkHint": "视频或材料的链接。我们不接受视频文件——请改为提供链接",
+      "linkHint": "视频或材料的链接。我们不接受视频文件——请改为提供链接。",
       "addPhoto": "添加照片",
       "photosPicked": "照片：{count}",
       "send": "发送作业",
       "cancel": "取消",
-      "quotaSpent": "你今天已经为本班布置了三次作业——下一次要等到明天",
+      "quotaSpent": "你今天已经为本班布置了三次作业——下一次要等到明天。",
       "doneSent": "已发送：{count} · 已跳过：{skipped}",
       "toGroup": "布置给整个小组",
       "toOne": "布置给一名学生",
@@ -11675,31 +11676,31 @@
       "chipDone": "已完成",
       "chipWaiting": "待完成",
       "chipUndelivered": "未提交",
-      "undeliveredHint": "由学生结束的对话不会提交作业——请通过其他方式告知他们",
+      "undeliveredHint": "由学生结束的对话不会提交作业——请通过其他方式告知他们。",
       "photos": "照片：{count}",
       "fromTeacher": "老师布置的作业",
       "fromTeacherGroup": "布置给全班的作业",
       "markDone": "标记为已完成",
       "undo": "改为未完成",
-      "doneByStudent": "已被学生标记为完成",
+      "doneByStudent": "已被学生标记为完成。",
       "notDoneYet": "尚未标记为完成",
       "pointer": "作业：{count} · 标记完成：{done}",
       "open": "打开对话",
       "err": {
         "unauth": "请重新登录",
-        "forbidden": "你不是本班的负责人",
-        "not_found": "我们找不到这个班级",
-        "empty": "请先至少选择一个人",
-        "too_many": "一次选择的照片太多了",
-        "too_many_today": "你今天已经为本班布置了三次作业——下一次要等到明天",
-        "body_required": "请先写出作业内容",
-        "body_too_long": "这份作业内容太长了",
-        "link_invalid": "这个链接看起来不像 https 地址",
-        "link_in_body": "请从正文中删除链接——有单独的链接字段",
+        "forbidden": "你不是本班的负责人。",
+        "not_found": "我们找不到这个班级。",
+        "empty": "请先至少选择一个人。",
+        "too_many": "一次选择的照片太多了。",
+        "too_many_today": "你今天已经为本班布置了三次作业——下一次要等到明天。",
+        "body_required": "请先写出作业内容。",
+        "body_too_long": "这份作业内容太长了。",
+        "link_invalid": "这个链接看起来不像 https 地址。",
+        "link_in_body": "请从正文中删除链接——有单独的链接字段。",
         "too_large": "这张照片太大了",
-        "bad_type": "只支持 PNG、JPEG 或 WebP 照片。视频请以链接形式添加",
-        "bad_form": "我们无法识别这个表单",
-        "failed": "我们没能发送这份作业"
+        "bad_type": "只支持 PNG、JPEG 或 WebP 照片。视频请以链接形式添加。",
+        "bad_form": "我们无法识别这个表单。",
+        "failed": "我们没能发送这份作业。"
       }
     }
   },
@@ -11724,15 +11725,15 @@
     },
     "activate": {
       "title": "激活通行证",
-      "subtitle": "输入卖家邮件中的激活码",
+      "subtitle": "输入卖家邮件中的激活码。",
       "label": "激活码",
       "submit": "激活",
       "sending": "正在激活…",
-      "hint": "有效期自你激活时开始，而非售出时",
+      "hint": "有效期自你激活时开始，而非售出时。",
       "myPasses": "我的通行证",
       "error": {
         "unauth": "请先登录——通行证会保存在你的个人中心中。",
-        "code_invalid": "这不是 Trientes 代码。格式类似 TRN-XXXX-XXXX",
+        "code_invalid": "这不是 Trientes 代码。格式类似 TRN-XXXX-XXXX。",
         "not_found": "没有与此代码匹配的通行证。请检查卖家发送的邮件。",
         "already_activated": "此通行证已被激活。",
         "cancelled": "卖家已取消此通行证。",
@@ -11841,23 +11842,23 @@
       "count": "数量",
       "submit": "发放",
       "sending": "正在发放…",
-      "noOffers": "请先添加一个通行证：选择“Pass”类型的护照并设置你的价格",
+      "noOffers": "请先添加一个通行证：选择“Pass”类型的护照并设置你的价格。",
       "codesTitle": "激活码",
-      "codesOnce": "这些激活码只显示一次——系统只会保存其哈希值",
+      "codesOnce": "这些激活码只显示一次——系统只会保存其哈希值。",
       "emailSent": "已发送到 {email}",
-      "emailNotSent": "邮件未发出——请自行将激活码提供给买家",
+      "emailNotSent": "邮件未发出——请自行将激活码提供给买家。",
       "error": {
         "unauth": "请先登录",
-        "forbidden": "你不能为此公司发放通行证",
+        "forbidden": "你不能为此公司发放通行证。",
         "not_found": "未找到",
-        "offer_not_found": "此护照没有有效的报价",
-        "not_a_pass": "此仓位不是通行证",
-        "visits_invalid": "访问次数：填入整数，或留空表示不限",
-        "valid_days_invalid": "有效期：填入天数的整数，或留空",
-        "email_invalid": "这个邮箱地址看起来不正确",
+        "offer_not_found": "此护照没有有效的报价。",
+        "not_a_pass": "此仓位不是通行证。",
+        "visits_invalid": "访问次数：填入整数，或留空表示不限。",
+        "valid_days_invalid": "有效期：填入天数的整数，或留空。",
+        "email_invalid": "这个邮箱地址看起来不正确。",
         "count_invalid": "数量：1 到 20",
         "name_too_long": "名称过长",
-        "daily_limit": "已达到每日通行证发放上限"
+        "daily_limit": "已达到每日通行证发放上限。"
       },
       "daysValue": "{count} 天",
       "visitsValue": "{count} 次访问"
@@ -11867,16 +11868,16 @@
       "email": "邮箱",
       "submit": "发放新激活码",
       "sending": "正在发送…",
-      "replaced": "先前的激活码已失效",
+      "replaced": "先前的激活码已失效。",
       "emailSent": "已发送到 {email}",
-      "emailNotSent": "邮件未发出——请自行将激活码提供给买家",
+      "emailNotSent": "邮件未发出——请自行将激活码提供给买家。",
       "error": {
         "unauth": "请先登录",
         "forbidden": "不允许",
         "not_found": "未找到通行证",
         "already_activated": "该通行证已激活——它保存在持有人的个人中心中。",
         "cancelled": "该通行证已被取消",
-        "email_invalid": "这个邮箱地址看起来不正确"
+        "email_invalid": "这个邮箱地址看起来不正确。"
       }
     },
     "cancel": {
@@ -12303,7 +12304,7 @@
       "need_access": "使用拥有此课程的账户登录.",
       "access_expired": "你对本课程的访问已结束.",
       "access_revoked": "卖家已关闭你的访问.",
-      "device_limit": "您已达到设备数量上限。请在个人中心解绑一个设备后再在此观看",
+      "device_limit": "您已达到设备数量上限。请在个人中心解绑一个设备后再在此观看。",
       "not_configured": "此服务器尚未设置视频播放.",
       "not_found": "未找到课时.",
       "bad_request": "未找到课时.",
@@ -12336,7 +12337,7 @@
   "cabinetCourses": {
     "studio": {
       "heading": "课程课时",
-      "intro": "课程是护照的一部分：购买者会在课程页面看到课程，并在个人中心中观看",
+      "intro": "课程是护照的一部分：购买者会在课程页面看到课程，并在个人中心中观看。",
       "protection": "坦诚其强弱：播放链接已签名，约可持续六小时。没有复制保护—一旦链接离开买家之手，在过期前依然有效。",
       "notConfigured": "此服务器未设置视频播放：请向管理员索取 COURSE_LINK_SECRET。",
       "terms": "访问条件来自你的要约：天数 {days}（0—无时间限制），设备 {limit}（0—无限制）。",
@@ -12540,7 +12541,7 @@
   "developers": {
     "kicker": "开放 API",
     "title": "开发者门户",
-    "subtitle": "全球产品护照可被机器读取。公共数据无需密钥；公司的自有数据需使用在其个人中心签发的密钥读取",
+    "subtitle": "全球产品护照可被机器读取。公共数据无需密钥；公司的自有数据需使用在其个人中心签发的密钥读取。",
     "public": {
       "title": "公开读取 — 无需密钥",
       "body": "搜索并读取护照：名称、品牌、照片、属性、尺码表、文档、保修、限制、出口封锁、生命周期、变体、平均评分、专家确认以及含价格与地点的实时报价。护照可通过我们的 slug、我们的 id 或其条形码进行寻址。",
@@ -12561,13 +12562,13 @@
       },
       "limits": "每把密钥每小时 {hour} 次请求。无相应权限的密钥会得到 403 scope_missing — 不是空列表：空响应会被理解为«你没有数据».",
       "journal": "导出产品目录会记录到公司日志：将数据带出平台是单独的操作。频繁读取不会记录在那里 — 否则会淹没人的工作；每把密钥都带有其上次使用时间。",
-      "csv": "使用 format=csv 时，返回内容在字节级上与个人中心导出的文件完全一致，因此“导出、修一列、再导入”同样可以通过 API 完成"
+      "csv": "使用 format=csv 时，返回内容在字节级上与个人中心导出的文件完全一致，因此“导出、修一列、再导入”同样可以通过 API 完成。"
     },
     "write": {
       "title": "写入 — 使用密钥",
-      "body": "两种写入权限：offers:write 用于价格，stock:write 用于库存。每一次写入都通过与个人中心完全相同的函数，因此适用相同的保护规则：制造商的销售许可、国家筛选、许可证要求、产品召回中的禁售，以及只有课程所有者可以销售该课程的规则",
+      "body": "两种写入权限：offers:write 用于价格，stock:write 用于库存。每一次写入都通过与个人中心完全相同的函数，因此适用相同的保护规则：制造商的销售许可、国家筛选、许可证要求、产品召回中的禁售，以及只有课程所有者可以销售该课程的规则。",
       "partial": "写入是部分的：你未指明的内容不会改变。一个 offer 包含另外二十四个字段——class、pass、course、warranty 和 country terms——用整行替换会悄然抹掉你系统并不知晓的内容。未知字段会按其名称被拒绝，而不是被忽略。",
-      "idempotency": "重复执行 PUT 本身是无害的；但重复执行入库操作则不是。传入 external_id —— 属于你自己的该移动的键 —— 之后的重复请求会返回完全相同的移动记录，并将 duplicate: true 设为 true，而不会把商品再次上架",
+      "idempotency": "重复执行 PUT 本身是无害的；但重复执行入库操作则不是。传入 external_id —— 属于你自己的该移动的键 —— 之后的重复请求会返回完全相同的移动记录，并将 duplicate: true 设为 true，而不会把商品再次上架。",
       "kinds": "接受的移动：RECEIPT、ISSUE 和 ADJUST（更正需要备注）。与承运商的 transfer 不被接受并会明确说明：它需要三步，每一步都有负责人，而一个只能执行第一步的门会让货物永远留在承运商那里。",
       "limits": "与个人相同的上限：每家公司每天 500 条移动，用同一个计数器统计。密钥也绕不过个人绕不过的限制。",
       "passport": "护照本身不通过 API 写入：将其发布到云端的同意由个人签署，对已发布的数据块的编辑需经审批。也不会向区块链签名任何内容——该项目从未发送过交易。"
@@ -12587,7 +12588,7 @@
     },
     "absent": {
       "title": "不提供的内容 — 直说",
-      "write": "通过 API 写入：要约、价格和库存仍只能在后台更改。平台内的库存数量只有一个作者，收据编号也是如此；对同一条记录的第二个入口必须经过完全相同的函数——这正是我们接下来要构建的",
+      "write": "通过 API 写入：要约、价格和库存仍只能在后台更改。平台内的库存数量只有一个作者，收据编号也是如此；对同一条记录的第二个入口必须经过完全相同的函数——这正是我们接下来要构建的。",
       "sandbox": "沙盒与 SDK：沙盒是带自有数据库的第二套环境，而不是一个页面；承诺提供我们并未运行的沙盒，反而不如如实说明。",
       "dpp": "欧盟数字产品护照格式：ESPR 授权法案尚未发布，因此任何以该«格式»导出的内容都只能是我们自创的。",
       "chain": "从区块链读取登记簿：该项目尚未发送过任何交易，将 API 动作在链上签名需待其先行。",
@@ -12975,8 +12976,8 @@
     "experience": "工作经验",
     "education": "教育",
     "certificates": "证书",
-    "empty": "此人尚未在其个人资料中公开任何内容",
-    "emptySelf": "您的个人资料目前是关闭的：一切默认私密，由您决定公开什么。在个人中心中开放字段"
+    "empty": "此人尚未在其个人资料中公开任何内容。",
+    "emptySelf": "您的个人资料目前是关闭的：一切默认私密，由您决定公开什么。在个人中心中开放字段。"
   },
   "companyOffers": {
     "personTitle": "来自企业的邀约",
@@ -12985,7 +12986,7 @@
     "companyTitle": "人才与邀约",
     "companySubtitle": "搜索愿意接受邀约的人，与他们联系并雇用他们。只有主动允许被联系的人才会出现在这里。",
     "companySent": "你发出的邀约",
-    "companyNone": "你还没有联系任何人",
+    "companyNone": "你还没有联系任何人。",
     "companyProfile": "企业档案",
     "blockedMark": "你关闭了这扇门",
     "blockedMarkCompany": "该专家关闭了这扇门",
@@ -13019,12 +13020,12 @@
         "full": "全职"
       },
       "services": "你可提供的服务线",
-      "servicesHint": "如果不选择，您所有的业务线都对外开放接收报价",
+      "servicesHint": "如果不选择，您所有的业务线都对外开放接收报价。",
       "countries": "您感兴趣的国家",
-      "countriesHint": "如果不选择，则默认所有国家都算在内",
+      "countriesHint": "如果不选择，则默认所有国家都算在内。",
       "countrySearch": "国家名称或代码",
       "cities": "您感兴趣的城市",
-      "citiesHint": "如果不选择，则默认所有城市都算在内。城市名称由您自行填写——我们不会按名称进行匹配",
+      "citiesHint": "如果不选择，则默认所有城市都算在内。城市名称由您自行填写——我们不会按名称进行匹配。",
       "cityPlaceholder": "维也纳",
       "cityAdd": "添加城市",
       "save": "保存",
@@ -13038,14 +13039,14 @@
       "city": "城市",
       "any": "不限",
       "submit": "搜索",
-      "hint": "这里只列出开启了“接受企业报价”的人。评分不是筛选条件：新专家还没有评分，用评分筛选会把他们全部排除掉",
+      "hint": "这里只列出开启了“接受企业报价”的人。评分不是筛选条件：新专家还没有评分，用评分筛选会把他们全部排除掉。",
       "results": "找到",
-      "none": "没有匹配的人。请放宽搜索条件",
-      "truncated": "匹配人数超过 {max} 人——请缩小搜索范围",
+      "none": "没有匹配的人。请放宽搜索条件。",
+      "truncated": "匹配人数超过 {max} 人——请缩小搜索范围。",
       "openProfile": "个人资料",
       "openServices": "服务线路",
       "openOffer": "打开对话",
-      "viewOnly": "您可以查看，但发消息需要招聘权限和已登记的企业",
+      "viewOnly": "您可以查看，但发消息需要招聘权限和已登记的企业。",
       "openDeclined": "你之前的报价被拒绝了 — 打开那段对话"
     },
     "send": {
@@ -13063,10 +13064,10 @@
       "sidePerson": "专家",
       "replyLabel": "你的消息",
       "send": "发送",
-      "noLinks": "请不要放链接：这条消息是通过我们发送的，其中的链接由我们负责",
-      "closedDeclined": "该报价已被拒绝——此对话已关闭",
-      "closedBlocked": "您关上了这扇门：该企业不能再给您写信",
-      "closedBlockedCompany": "该专家关闭了这扇门：你不能再给他写消息"
+      "noLinks": "请不要放链接：这条消息是通过我们发送的，其中的链接由我们负责。",
+      "closedDeclined": "该报价已被拒绝——此对话已关闭。",
+      "closedBlocked": "您关上了这扇门：该企业不能再给您写信。",
+      "closedBlockedCompany": "该专家关闭了这扇门：你不能再给他写消息。"
     },
     "decide": {
       "heading": "你的回答",
@@ -13123,18 +13124,18 @@
       "daily_limit": "今天的邀约次数已用完——新的邀约会在明天发出。",
       "empty": "请写一条消息。",
       "too_long": "这条消息太长。",
-      "has_link": "请从消息中移除链接",
-      "bad_chars": "消息中包含无法接受的字符",
-      "city_invalid": "请检查城市：一行简短文字，无链接",
-      "country_invalid": "请从列表中选择一个国家",
-      "too_many_areas": "国家或城市数量过多",
-      "kind_required": "请选择至少一种你愿意接受的工作类型"
+      "has_link": "请从消息中移除链接。",
+      "bad_chars": "消息中包含无法接受的字符。",
+      "city_invalid": "请检查城市：一行简短文字，无链接。",
+      "country_invalid": "请从列表中选择一个国家。",
+      "too_many_areas": "国家或城市数量过多。",
+      "kind_required": "请选择至少一种你愿意接受的工作类型。"
     }
   },
   "notifications": {
     "title": "通知",
-    "intro": "平台告诉你的所有内容——购买、工作、公司、申请——都在一个带来源标记的信息流中",
-    "empty": "暂时还没有。与你的购买、工作和公司相关的通知会显示在这里",
+    "intro": "平台告诉你的所有内容——购买、工作、公司、申请——都在一个带来源标记的信息流中。",
+    "empty": "暂时还没有。与你的购买、工作和公司相关的通知会显示在这里。",
     "filterAll": "全部",
     "settingsLink": "渠道、每日上限和安静时段 →",
     "source": {
@@ -13150,33 +13151,33 @@
       "platform": "平台"
     },
     "held": {
-      "quiet_hours": "未发送到你的渠道：安静时段",
-      "daily_limit": "未发送到你的渠道：已达到每日上限"
+      "quiet_hours": "未发送到你的渠道：安静时段。",
+      "daily_limit": "未发送到你的渠道：已达到每日上限。"
     },
     "settings": {
       "title": "通知",
-      "intro": "我们如何联系您、联系频率，以及何时保持安静。个人中心中的信息流始终保留所有内容——这些设置只决定我们是否打扰您",
+      "intro": "我们如何联系您、联系频率，以及何时保持安静。个人中心中的信息流始终保留所有内容——这些设置只决定我们是否打扰您。",
       "timezone": "你的时区",
       "timezoneNone": "未设置",
       "timezoneGuess": "使用 {zone}",
-      "timezoneHint": "安静时段需要时区：没有时区，「22:00」就不对应任何人的特定晚上",
+      "timezoneHint": "安静时段需要时区：没有时区，「22:00」就不对应任何人的特定晚上。",
       "quietFrom": "安静开始于",
       "quietTo": "安静结束于",
-      "quietHint": "在这段时间里我们不会通过 Telegram、邮箱或推送联系你。跨越午夜的时间段算作夜间：22:00–07:00 是一个时间段",
+      "quietHint": "在这段时间里我们不会通过 Telegram、邮箱或推送联系你。跨越午夜的时间段算作夜间：22:00–07:00 是一个时间段。",
       "dailyLimit": "每天打扰次数",
       "dailyLimitNone": "不限",
-      "dailyLimitHint": "超过这个数量，当天的通知仅保留在信息流中",
-      "urgentNote": "安全和资金相关的信息始终会送达你：隐去「你的支付失败了」要比夜间一次提示更糟糕",
+      "dailyLimitHint": "超过这个数量，当天的通知仅保留在信息流中。",
+      "urgentNote": "安全和资金相关的信息始终会送达你：隐去「你的支付失败了」要比夜间一次提示更糟糕。",
       "save": "保存",
       "saved": "已保存",
       "error": {
         "unauth": "登录后才能修改这些设置",
-        "timezone_invalid": "我们不认识这个时区——请从列表中选择一个",
+        "timezone_invalid": "我们不认识这个时区——请从列表中选择一个。",
         "clock_invalid": "请按 HH:MM 格式输入时间",
-        "clock_pair": "请同时设置安静时段的开始和结束时间，或者都不设置",
-        "clock_same": "时段的开始和结束时间相同——这不算是一个时段",
-        "timezone_required": "请先选择你的时区：没有时区，安静时段就没有意义",
-        "limit_invalid": "请选择 1 到 5 之间的数字，或者选择「无限制」"
+        "clock_pair": "请同时设置安静时段的开始和结束时间，或者都不设置。",
+        "clock_same": "时段的开始和结束时间相同——这不算是一个时段。",
+        "timezone_required": "请先选择你的时区：没有时区，安静时段就没有意义。",
+        "limit_invalid": "请选择 1 到 5 之间的数字，或者选择「无限制」。"
       }
     }
   },
@@ -13188,17 +13189,17 @@
     "copied": "已复制",
     "shareText": "看看 {product}",
     "qrLabel": "推荐链接的二维码",
-    "linkNote": "该链接有效期为 24 小时，只对一个人有效：第一个领取的人。如果 TA 从该卖家购买此商品，你的承诺会被记一次。想再次推荐，请创建新链接",
+    "linkNote": "该链接有效期为 24 小时，只对一个人有效：第一个领取的人。如果 TA 从该卖家购买此商品，你的承诺会被记一次。想再次推荐，请创建新链接。",
     "error": {
-      "unauth": "请先登录：链接必须属于某个人",
-      "not_found": "我们不认识这个链接",
-      "no_program": "此卖家未对推荐作出任何承诺——可以改为转发商品卡片",
-      "too_many": "你今天创建的链接太多了。请明天再试",
-      "own_company": "这是你自己的店铺：推荐自己的商品算灌水，不算推荐",
+      "unauth": "请先登录：链接必须属于某个人。",
+      "not_found": "我们不认识这个链接。",
+      "no_program": "此卖家未对推荐作出任何承诺——可以改为转发商品卡片。",
+      "too_many": "你今天创建的链接太多了。请明天再试。",
+      "own_company": "这是你自己的店铺：推荐自己的商品算灌水，不算推荐。",
       "link_expired": "此链接已过期",
-      "already_taken": "此链接已被他人领取",
-      "self_referral": "这是你自己的链接：你不能把商品推荐给自己",
-      "already_bound": "你已经有该商品的有效推荐了——以第一个为准",
+      "already_taken": "此链接已被他人领取。",
+      "self_referral": "这是你自己的链接：你不能把商品推荐给自己。",
+      "already_bound": "你已经有该商品的有效推荐了——以第一个为准。",
       "failed": "操作未能完成"
     },
     "landing": {
@@ -13212,29 +13213,29 @@
       "claim": "领取并打开此商品",
       "claiming": "正在领取…",
       "openProduct": "打开此商品",
-      "note": "如果你从该卖家购买此商品，你的购买金额中有 {percent, number}% 承诺给向你推荐它的人。不会从你这里扣除任何费用，也还不会有任何付款：平台没有钱包",
+      "note": "如果你从该卖家购买此商品，你的购买金额中有 {percent, number}% 承诺给向你推荐它的人。不会从你这里扣除任何费用，也还不会有任何付款：平台没有钱包。",
       "state": {
         "active": "此链接当前有效",
-        "claimed": "此链接已被领取",
-        "hold": "此链接已记上一笔购买",
-        "ready": "此链接已记上一笔购买",
-        "cancelled": "此链接对应的购买已被取消",
-        "expired": "此链接已过期：有效期为 24 小时"
+        "claimed": "此链接已被领取。",
+        "hold": "此链接已记上一笔购买。",
+        "ready": "此链接已记上一笔购买。",
+        "cancelled": "此链接对应的购买已被取消。",
+        "expired": "此链接已过期：有效期为 24 小时。"
       },
-      "yours": "此链接已被你认领——你从该卖家处的购买将计入向你推荐此链接的人名下"
+      "yours": "此链接已被你认领——你从该卖家处的购买将计入向你推荐此链接的人名下。"
     },
     "mine": {
       "title": "我的推荐",
-      "intro": "你创建的每个链接，以及它们的结果。一个链接有效期为 24 小时，并记一笔购买。当卖家的退货期结束时，承诺将变为就绪——如果卖家未注明退货期，则在购买后 {days} 天变为就绪",
-      "empty": "你还没有推荐任何商品。「推荐」按钮在商品卡片上，卖家承诺返佣的地方",
+      "intro": "你创建的每个链接，以及它们的结果。一个链接有效期为 24 小时，并记一笔购买。当卖家的退货期结束时，承诺将变为就绪——如果卖家未注明退货期，则在购买后 {days} 天变为就绪。",
+      "empty": "你还没有推荐任何商品。「推荐」按钮在商品卡片上，卖家承诺返佣的地方。",
       "seller": "由 {company} 销售",
       "reward": "承诺给你：{amount}",
       "rewardPercent": "承诺给你：购买金额的 {percent, number}%",
       "expires": "有效至 {at}",
       "hold": "预计于 {at} 就绪",
-      "cancelled": "该购买已被取消，因此承诺失效",
+      "cancelled": "该购买已被取消，因此承诺失效。",
       "claimedBy": "由 {who} 领取",
-      "note": "目前不会有任何付款：平台没有钱包，我们会明说这一点，而不是承诺给你钱",
+      "note": "目前不会有任何付款：平台没有钱包，我们会明说这一点，而不是承诺给你钱。",
       "state": {
         "active": "等待有人领取",
         "claimed": "已被领取，等待购买发生",
@@ -13248,7 +13249,7 @@
   "voiceInput": {
     "open": "语音输入消息",
     "close": "关闭",
-    "intro": "录制你的消息，将语音转成文本。AI 编辑只会修正识别结果、标点和语气词——在你插入文本并自己按下发送之前，不会发送任何内容",
+    "intro": "录制你的消息，将语音转成文本。AI 编辑只会修正识别结果、标点和语气词——在你插入文本并自己按下发送之前，不会发送任何内容。",
     "record": "开始录音",
     "listening": "正在聆听… {seconds} 秒",
     "stop": "停止",
@@ -13262,22 +13263,22 @@
     "hideCompare": "隐藏识别结果",
     "wasLabel": "之前：",
     "insert": "插入到消息中",
-    "inserted": "文本已在消息输入框中——你可以继续编辑，然后按发送",
+    "inserted": "文本已在消息输入框中——你可以继续编辑，然后按发送。",
     "always": "发送前总是先用 AI 编辑",
-    "promise": "AI 不会添加自己的含义：它只会修正识别结果、标点和重复内容。录音仅用于识别，不会被存储。如果要发送语音本身，请使用语音消息按钮",
+    "promise": "AI 不会添加自己的含义：它只会修正识别结果、标点和重复内容。录音仅用于识别，不会被存储。如果要发送语音本身，请使用语音消息按钮。",
     "err": {
-      "no_mic": "麦克风不可用——请在浏览器设置中允许使用麦克风",
-      "unauth": "登录后才能使用语音输入",
-      "empty": "没有识别到内容——请重新录制，并靠近麦克风一些",
-      "too_large": "录音文件太大",
-      "too_long": "文本太长，无法进行 AI 编辑",
-      "bad_type": "当前浏览器生成的音频格式无法读取",
-      "daily_limit": "你今天的语音输入次数已用完——明天将重新可用",
-      "not_configured": "当前无法使用 AI 编辑——你可以直接插入识别结果",
-      "upstream": "当前无法使用 AI 编辑——你可以直接插入识别结果",
-      "timeout": "服务响应超时——请重试，或直接插入识别结果",
-      "unreadable": "AI 编辑效果不理想——请直接插入识别结果或重新录制",
-      "failed": "出现问题——请重试"
+      "no_mic": "麦克风不可用——请在浏览器设置中允许使用麦克风。",
+      "unauth": "登录后才能使用语音输入。",
+      "empty": "没有识别到内容——请重新录制，并靠近麦克风一些。",
+      "too_large": "录音文件太大。",
+      "too_long": "文本太长，无法进行 AI 编辑。",
+      "bad_type": "当前浏览器生成的音频格式无法读取。",
+      "daily_limit": "你今天的语音输入次数已用完——明天将重新可用。",
+      "not_configured": "当前无法使用 AI 编辑——你可以直接插入识别结果。",
+      "upstream": "当前无法使用 AI 编辑——你可以直接插入识别结果。",
+      "timeout": "服务响应超时——请重试，或直接插入识别结果。",
+      "unreadable": "AI 编辑效果不理想——请直接插入识别结果或重新录制。",
+      "failed": "出现问题——请重试。"
     }
   },
   "support": {
@@ -13292,16 +13293,16 @@
   },
   "cabinetSupport": {
     "title": "客服支持",
-    "subtitle": "给我们写消息：我们会在该对话中回复，并通过通知提醒你",
+    "subtitle": "给我们写消息：我们会在该对话中回复，并通过通知提醒你。",
     "newTitle": "新请求",
     "topicLabel": "主题",
     "companyLabel": "涉及的企业（可选）",
     "bodyLabel": "发生了什么",
-    "bodyPlaceholder": "请用自己的话描述一下。附上订单或护照的链接会更有帮助",
+    "bodyPlaceholder": "请用自己的话描述一下。附上订单或护照的链接会更有帮助。",
     "send": "发送请求",
-    "sent": "请求已发送。回复会显示在该对话中",
+    "sent": "请求已发送。回复会显示在该对话中。",
     "listTitle": "你的请求",
-    "empty": "你还没有给我们写过消息",
+    "empty": "你还没有给我们写过消息。",
     "open": "打开会话",
     "state": {
       "open": "处理中",
@@ -13311,14 +13312,14 @@
     },
     "reason": "原因：{reason}",
     "quota": "今日剩余请求：{left}/{max}",
-    "hint": "客服可以看到你的用户名和你发送的文本。请求创建后，你可以在该对话中附加文件",
+    "hint": "客服可以看到你的用户名和你发送的文本。请求创建后，你可以在该对话中附加文件。",
     "error": {
-      "topic_invalid": "请从列表中选择一个主题",
-      "body_too_short": "请简单描述发生了什么——至少 {min} 个字符",
-      "body_too_long": "内容过长：请控制在 {max} 个字符以内",
-      "daily_limit": "今日已发送请求：{max} 下一个可在明天发送",
-      "open_limit": "当前未处理请求：{max} 我们会在接受新请求前先回复这些",
-      "failed": "请求发送失败。请重试"
+      "topic_invalid": "请从列表中选择一个主题。",
+      "body_too_short": "请简单描述发生了什么——至少 {min} 个字符。",
+      "body_too_long": "内容过长：请控制在 {max} 个字符以内。",
+      "daily_limit": "今日已发送请求：{max} 下一个可在明天发送。",
+      "open_limit": "当前未处理请求：{max} 我们会在接受新请求前先回复这些。",
+      "failed": "请求发送失败。请重试。"
     }
   },
   "cabinetTerms": {
@@ -13364,30 +13365,30 @@
     "itemHint": {
       "exceptions": "不可退货的情况：定制商品、易腐物品、固定日期的服务等。",
       "classCancel": "课程最晚可在何时取消，以及那时会发生什么。",
-      "delivery": "谁来配送、需要多长时间、谁承担退货运费",
-      "cryptoRefund": "如何退还以加密货币支付的款项",
-      "custom": "你的条款，用你自己的表述"
+      "delivery": "谁来配送、需要多长时间、谁承担退货运费。",
+      "cryptoRefund": "如何退还以加密货币支付的款项。",
+      "custom": "你的条款，用你自己的表述。"
     },
     "history": {
       "heading": "已发布的版本"
     },
     "error": {
-      "return_days_invalid": "请将退货期限填写为天数的整数（1–3650），或留空",
-      "return_policy_long": "文本太长 — 请缩短",
-      "items_invalid": "我们无法读取这些条款 — 请重新加载页面",
-      "item_key_invalid": "其中一条条款属于未知类型 — 请重新加载页面",
-      "item_text_required": "请输入条款内容或将其删除",
-      "item_text_long": "有一条条款太长 — 请缩短",
+      "return_days_invalid": "请将退货期限填写为天数的整数（1–3650），或留空。",
+      "return_policy_long": "文本太长 — 请缩短。",
+      "items_invalid": "我们无法读取这些条款 — 请重新加载页面。",
+      "item_key_invalid": "其中一条条款属于未知类型 — 请重新加载页面。",
+      "item_text_required": "请输入条款内容或将其删除。",
+      "item_text_long": "有一条条款太长 — 请缩短。",
       "item_title_required": "请为你自定义的条款命名",
-      "item_title_long": "条款名称太长",
-      "item_duplicate": "该条款已存在 — 每种类型只能有一条",
+      "item_title_long": "条款名称太长。",
+      "item_duplicate": "该条款已存在 — 每种类型只能有一条。",
       "items_too_many": "条款数量过多",
-      "terms_empty": "目前还没有可发布的内容：请添加退货期限或至少一条条款",
-      "return_below_minimum": "{country} 的法律要求至少 {minimum} 天 — 我们不能保存更少",
-      "warranty_below_minimum": "{country} 的法律要求至少 {minimum} 个月保修期 — 我们不能保存更少",
-      "forbidden": "你无权访问该公司卡片",
+      "terms_empty": "目前还没有可发布的内容：请添加退货期限或至少一条条款。",
+      "return_below_minimum": "{country} 的法律要求至少 {minimum} 天 — 我们不能保存更少。",
+      "warranty_below_minimum": "{country} 的法律要求至少 {minimum} 个月保修期 — 我们不能保存更少。",
+      "forbidden": "你无权访问该公司卡片。",
       "unauth": "请重新登录",
-      "not_found": "该公司已不存在 — 请重新加载页面",
+      "not_found": "该公司已不存在 — 请重新加载页面。",
       "failed": "无法保存"
     }
   },
@@ -13396,11 +13397,11 @@
     "meta": "版本 {version} · 发布于 {date}",
     "language": "原文语言：{language}",
     "legal": "销售方：{name}",
-    "note": "从法律上讲，以原文语言撰写的文本为准。你的购买受你付款时有效版本的约束 — 其编号在你的收据上",
+    "note": "从法律上讲，以原文语言撰写的文本为准。你的购买受你付款时有效版本的约束 — 其编号在你的收据上。",
     "returns": {
       "heading": "退货",
       "days": "退货期限：{days} 天",
-      "none": "卖家未声明退货期限；适用其所在国家的法律"
+      "none": "卖家未声明退货期限；适用其所在国家的法律。"
     },
     "item": {
       "exceptions": "例外情况",
@@ -13483,24 +13484,24 @@
       "line": "{debit} ← {credit}"
     },
     "gap": {
-      "otherCurrency": "其他货币的单据：{count}。它们不计入合计——成交汇率我们从未掌握",
-      "costUnknown": "购入价格完全或部分未知的凭证：{count}。这些凭证均未做存货核销",
-      "fiatUnknown": "未注明法币金额的币操作：{count}。它们完全没有分录",
-      "transfers": "自有仓库之间的调拨：{count}。它们是单据，但不会改变会计记录",
-      "cashback": "返现不做分录：没有钱包、没有计提——这只是对买家的承诺，数额体现在报表中"
+      "otherCurrency": "其他货币的单据：{count}。它们不计入合计——成交汇率我们从未掌握。",
+      "costUnknown": "购入价格完全或部分未知的凭证：{count}。这些凭证均未做存货核销。",
+      "fiatUnknown": "未注明法币金额的币操作：{count}。它们完全没有分录。",
+      "transfers": "自有仓库之间的调拨：{count}。它们是单据，但不会改变会计记录。",
+      "cashback": "返现不做分录：没有钱包、没有计提——这只是对买家的承诺，数额体现在报表中。"
     },
     "gapDoc": {
-      "cost_unknown": "未注明进货价，或以其他货币注明——不核销库存",
-      "fiat_unknown": "卖家未注明法币金额，因此没有分录",
-      "transfer_no_effect": "双方都是库存：会计记录不变",
-      "cogs_via_sale": "已通过小票中的销售成本核销",
-      "cancelled": "已取消：对应的逆向流水承载分录",
-      "cost_unknown_lines": "有些分录行没有已知的购入价格——这些分录行均未做存货核销"
+      "cost_unknown": "未注明进货价，或以其他货币注明——不核销库存。",
+      "fiat_unknown": "卖家未注明法币金额，因此没有分录。",
+      "transfer_no_effect": "双方都是库存：会计记录不变。",
+      "cogs_via_sale": "已通过小票中的销售成本核销。",
+      "cancelled": "已取消：对应的逆向流水承载分录。",
+      "cost_unknown_lines": "有些分录行没有已知的购入价格——这些分录行均未做存货核销。"
     },
     "docs": {
       "heading": "源单据",
-      "hint": "这里的一切都是已在别处记录的事实：收银小票、库存移动、币账本流水。手工单据暂未纳入",
-      "empty": "此期间没有单据"
+      "hint": "这里的一切都是已在别处记录的事实：收银小票、库存移动、币账本流水。手工单据暂未纳入。",
+      "empty": "此期间没有单据。"
     },
     "link": {
       "sale": "小票 {number}",
@@ -13509,9 +13510,9 @@
     },
     "export": {
       "heading": "导出给会计",
-      "hint": "每条分录一行，包含单据、商品和交易哈希。CSV，UTF-8 带 BOM",
+      "hint": "每条分录一行，包含单据、商品和交易哈希。CSV，UTF-8 带 BOM。",
       "journal": "下载分录日记账",
-      "forbidden": "你可以查看日记账，但下载需要报表编辑权限"
+      "forbidden": "你可以查看日记账，但下载需要报表编辑权限。"
     },
     "elsewhere": {
       "heading": "个人中心中的其他位置",
@@ -13519,20 +13520,20 @@
       "crypto": "加密分类账：收到、兑换和提取的币",
       "tax": "税制和国家档案",
       "warehouses": "仓库：库存、批次和购买价格",
-      "note": "这里没有手工记账分录：手工记账分录会成为该金额的第二个记账方，我们会将其与一份国家会计科目表一起添加"
+      "note": "这里没有手工记账分录：手工记账分录会成为该金额的第二个记账方，我们会将其与一份国家会计科目表一起添加。"
     },
     "period": {
       "heading": "结账期间",
-      "hint": "结账某个月不会冻结数字本身——而是阻止这些数字背后的事实再发生变化：已结账月份中的收据将无法再被取消，且不能在该月内新增或删除任何加密资产分录。如需修改，请先重新打开该月份",
+      "hint": "结账某个月不会冻结数字本身——而是阻止这些数字背后的事实再发生变化：已结账月份中的收据将无法再被取消，且不能在该月内新增或删除任何加密资产分录。如需修改，请先重新打开该月份。",
       "monthLabel": "要结账的月份",
       "monthNone": "选择一个月份",
-      "currentHint": "当前月份（{month}）无法结账：仍有新记录进入中",
+      "currentHint": "当前月份（{month}）无法结账：仍有新记录进入中。",
       "noteLabel": "备注（可选）",
       "notePlaceholder": "结账所依据的内容",
       "close": "结账该月份",
       "closed": "{month} 已结账",
-      "readonly": "只有拥有税务设置权限的人才能结账期间",
-      "empty": "还没有任何月份被结账",
+      "readonly": "只有拥有税务设置权限的人才能结账期间。",
+      "empty": "还没有任何月份被结账。",
       "state": {
         "closed": "已结账",
         "reopened": "已重新打开"
@@ -13545,27 +13546,27 @@
       "reopenReasonLabel": "你为什么要重新打开它",
       "reopenConfirm": "以此原因确认",
       "reopenCancel": "保持结账状态",
-      "guardNote": "在已结账的月份内，收银台不能取消收据，加密资产总账也不能被编辑——每个相关操作都会以文字说明",
+      "guardNote": "在已结账的月份内，收银台不能取消收据，加密资产总账也不能被编辑——每个相关操作都会以文字说明。",
       "error": {
-        "month_invalid": "请从列表中选择一个月份",
-        "month_not_over": "该月份尚未结束——请等到结束后再操作",
-        "currency_required": "请先指定记账币种：没有记账币种就无法记录合计",
-        "already_closed": "该月份已结账",
-        "not_found": "找不到对应的已结账月份",
-        "forbidden": "你无权访问此业务的税务设置",
+        "month_invalid": "请从列表中选择一个月份。",
+        "month_not_over": "该月份尚未结束——请等到结束后再操作。",
+        "currency_required": "请先指定记账币种：没有记账币种就无法记录合计。",
+        "already_closed": "该月份已结账。",
+        "not_found": "找不到对应的已结账月份。",
+        "forbidden": "你无权访问此业务的税务设置。",
         "unauth": "请重新登录",
-        "reason_required": "请用几句话说明你为什么要重新打开该月份"
+        "reason_required": "请用几句话说明你为什么要重新打开该月份。"
       }
     }
   },
   "employment": {
     "title": "员工与合约",
-    "subtitle": "通过合同雇佣：条款、双重签署、带通知期的离职。工时表和工资单稍后提供",
+    "subtitle": "通过合同雇佣：条款、双重签署、带通知期的离职。工时表和工资单稍后提供。",
     "backToCompany": "公司",
-    "empty": "尚无合同。请为已经拥有 Trientes 账户的人创建合同",
+    "empty": "尚无合同。请为已经拥有 Trientes 账户的人创建合同。",
     "newContract": "新建合同",
     "personLabel": "该人员的用户名或邮箱",
-    "personHint": "该人员必须已经拥有 Trientes 账户 — 如无，请先邀请对方",
+    "personHint": "该人员必须已经拥有 Trientes 账户 — 如无，请先邀请对方。",
     "kindLabel": "合同类型",
     "kind": {
       "EMPLOYMENT": "雇佣",
@@ -13573,11 +13574,11 @@
     },
     "positionLabel": "职位",
     "roleLabel": "签署后在个人中心中的角色",
-    "roleHint": "所有者角色不能通过合同授予：否则合同可以转授授予权限的权利",
+    "roleHint": "所有者角色不能通过合同授予：否则合同可以转授授予权限的权利。",
     "teamRoleLabel": "团队角色（可选）",
     "teamRoleNone": "传统权限（编辑可查看所有板块）",
     "rateLabel": "费率",
-    "rateHint": "雇佣合同必须填写。服务合同的价格体现在订单预估中",
+    "rateHint": "雇佣合同必须填写。服务合同的价格体现在订单预估中。",
     "currencyLabel": "币种",
     "rateUnitLabel": "计费周期",
     "rateUnit": {
@@ -13592,11 +13593,11 @@
     "startLabel": "开始日期",
     "probationLabel": "试用期至（可选）",
     "noticeLabel": "通知期，天数",
-    "noticeHint": "如果我们知晓公司所在国的法定最短通知期，则不得低于该标准",
+    "noticeHint": "如果我们知晓公司所在国的法定最短通知期，则不得低于该标准。",
     "noticeMinimum": "国家最低标准：{days} 天",
-    "noticeNoMinimum": "我们未记录该国家的通知期——请咨询律师",
+    "noticeNoMinimum": "我们未记录该国家的通知期——请咨询律师。",
     "termsLabel": "终止条款及其他措辞",
-    "termsHint": "由公司自行撰写：Trientes 不起草雇佣合同。法律上以原文语言的文本为准",
+    "termsHint": "由公司自行撰写：Trientes 不起草雇佣合同。法律上以原文语言的文本为准。",
     "save": "保存草稿",
     "send": "发送给该人员",
     "sign": "代表公司签署",
@@ -13643,7 +13644,7 @@
     "commentLabel": "备注",
     "commentHint": "写下来或口述。当原因为“其他”时必填。",
     "lastDayLabel": "最后工作日",
-    "lastDayHint": "从今天起按通知期计算。可以选择更晚的日期，但不能更早",
+    "lastDayHint": "从今天起按通知期计算。可以选择更晚的日期，但不能更早。",
     "submit": "提交",
     "withdrawResignation": "撤回离职申请",
     "accept": "接受",
@@ -13661,13 +13662,13 @@
     "submittedAt": "已于{date}提交",
     "requestedLastDay": "申请的最后工作日：{date}",
     "agreedLastDay": "协定的最后工作日：{date}",
-    "accessNote": "对个人中心的访问会在最后一个工作日自动关闭",
+    "accessNote": "对个人中心的访问会在最后一个工作日自动关闭。",
     "noPdf": "尚无 PDF：如需副本，请打印此页面。",
     "staffCount": "生效中的合同：{count}",
     "error": {
       "kind_invalid": "请选择合同类型。",
       "position_required": "请填写职位名称。",
-      "role_invalid": "请从列表中选择一个个人中心角色",
+      "role_invalid": "请从列表中选择一个个人中心角色。",
       "rate_required": "雇佣合同需要填写薪资标准。",
       "rate_invalid": "请以数字形式输入薪资标准。",
       "currency_invalid": "请从列表中选择一种货币。",
@@ -13677,7 +13678,7 @@
       "start_invalid": "请输入开始日期。",
       "probation_invalid": "试用期必须在开始日期之后结束，且不超过 12 个月。",
       "notice_invalid": "通知期：1 至 180 天的整数。",
-      "notice_below_minimum": "该国家规定的最短通知期不少于 {minimum} 天",
+      "notice_below_minimum": "该国家规定的最短通知期不少于 {minimum} 天。",
       "terms_too_long": "措辞过长。",
       "reason_invalid": "请选择原因。",
       "comment_required": "选择“其他”时必须填写说明。",
@@ -13691,11 +13692,11 @@
       "not_sent": "该合同当前未在等待签署。",
       "not_active": "该合同尚未生效。",
       "already_live": "与此人已有一份在执行的合同。",
-      "self": "你不能与自己签订合约",
-      "not_submitted": "当前没有待决事项",
-      "not_yours": "这不是你的合约",
-      "user_not_found": "没有使用此用户名或邮箱的 Trientes 账户",
-      "no_termination": "当前没有待决事项",
+      "self": "你不能与自己签订合约。",
+      "not_submitted": "当前没有待决事项。",
+      "not_yours": "这不是你的合约。",
+      "user_not_found": "没有使用此用户名或邮箱的 Trientes 账户。",
+      "no_termination": "当前没有待决事项。",
       "not_member_role": "请选择一个个人中心角色"
     },
     "cancel": "取消",
@@ -13706,20 +13707,20 @@
       "days": "工作日：{count}",
       "hours": "工时：{hours} 小时 {minutes} 分钟",
       "accrual": "计提：{value}",
-      "note": "从课程、任务、已签署的工作单、收据以及公司为你记录的工时中统计得出。任务、工作单和收据本身不包含时长，因此它们增加的是天数而不是小时。工资表和工资单暂未提供",
+      "note": "从课程、任务、已签署的工作单、收据以及公司为你记录的工时中统计得出。任务、工作单和收据本身不包含时长，因此它们增加的是天数而不是小时。工资表和工资单暂未提供。",
       "prevMonth": "← 上一个月",
       "nextMonth": "下一个月 →"
     }
   },
   "cabinetTimesheet": {
     "title": "工时表与计提",
-    "subtitle": "按月统计工作天数、工时和计提。工时表基于已记录的数据——课程、任务、已签署的工作单和收据——加上你手动记录的小时计算",
+    "subtitle": "按月统计工作天数、工时和计提。工时表基于已记录的数据——课程、任务、已签署的工作单和收据——加上你手动记录的小时计算。",
     "prevMonth": "← 上一个月",
     "nextMonth": "下一个月 →",
     "exportCsv": "下载 CSV",
     "timezoneNote": "按 {tz} 计算天数。",
     "timezoneMixed": "你的数据点位于不同的时区，因此工时表使用 UTC。",
-    "payrollNote": "此处不含薪资发放：尚未提供支付钱包和工资单，而且以加密货币支付薪酬的方案必须先由律师和税务顾问审核",
+    "payrollNote": "此处不含薪资发放：尚未提供支付钱包和工资单，而且以加密货币支付薪酬的方案必须先由律师和税务顾问审核。",
     "empty": "本月没有生效的合同，因此没有可统计的内容。合同在「员工和合同」中管理。",
     "unnamed": "未填写名称",
     "contractNo": "合同编号 {no}",
@@ -13735,9 +13736,9 @@
       "partial_month": "合同在本月只生效了部分时间——这里月薪不会按天拆分",
       "null": "未统计计提"
     },
-    "partialMonth": "本月合同生效天数：{days}",
-    "noDuration": "未填写时长的记录：{count}。任务、已签署的工作单和收据只说明做了什么，而不是花了多久——我们不会为它们虚构小时数",
-    "truncated": "这里的记录多于一次读取的数量——这里显示的数字是下限",
+    "partialMonth": "本月合同生效天数：{days}。",
+    "noDuration": "未填写时长的记录：{count}。任务、已签署的工作单和收据只说明做了什么，而不是花了多久——我们不会为它们虚构小时数。",
+    "truncated": "这里的记录多于一次读取的数量——这里显示的数字是下限。",
     "facts": {
       "heading": "计入内容：{count}"
     },
@@ -13750,7 +13751,7 @@
     },
     "entry": {
       "heading": "记录工作时间",
-      "hint": "每天只填一个数字：“1.5”表示一小时半，“90”表示九十分钟",
+      "hint": "每天只填一个数字：“1.5”表示一小时半，“90”表示九十分钟。",
       "day": "日期",
       "duration": "小时或分钟",
       "durationPlaceholder": "1.5 或 90",
@@ -13773,7 +13774,7 @@
       "note_too_long": "备注过长。",
       "no_contract": "此人与公司没有签订合同——工时表是从合同开始计算的。"
     },
-    "salaryNote": "月薪与记录数量无关：按合同约定按月支付"
+    "salaryNote": "月薪与记录数量无关：按合同约定按月支付。"
   },
   "selfEmployed": {
     "title": "我的会计",
@@ -13827,7 +13828,7 @@
       "coinAmount": "币种金额",
       "coinRate": "每枚币的价格",
       "txHash": "交易哈希",
-      "payHint": "支付信息是你本人的陈述：平台未见证此笔支付",
+      "payHint": "支付信息是你本人的陈述：平台未见证此笔支付。",
       "note": "文件备注",
       "confirm": "开具",
       "cancelForm": "关闭表单"
@@ -13871,11 +13872,11 @@
       "note": "用途说明",
       "noOrder": "未关联到订单",
       "photo": "收据照片",
-      "photoHint": "照片为私密内容：只有你可以查看。PNG、JPEG 或 WebP，最大 8 MB",
+      "photoHint": "照片为私密内容：只有你可以查看。PNG、JPEG 或 WebP，最大 8 MB。",
       "save": "保存支出",
       "saved": "支出已保存",
       "needAmount": "请输入金额",
-      "empty": "尚未记录任何支出",
+      "empty": "尚未记录任何支出。",
       "remove": "删除",
       "removeConfirm": "再点一次以删除",
       "openPhoto": "打开照片",
@@ -13923,15 +13924,15 @@
       "order_unknown": "该订单不属于你。",
       "company_order": "该订单属于一家公司：其单据由公司收银台开具。",
       "no_quote": "报价尚未签署，因此没有可开具的发票。",
-      "no_act": "完工证明还未签署",
-      "already_issued": "此文件已为该订单开具",
-      "reason_required": "请简单说明取消原因",
-      "daily_limit": "今日报销次数已用完——请明天再试",
-      "too_large": "照片太大：最大 8 MB",
+      "no_act": "完工证明还未签署。",
+      "already_issued": "此文件已为该订单开具。",
+      "reason_required": "请简单说明取消原因。",
+      "daily_limit": "今日报销次数已用完——请明天再试。",
+      "too_large": "照片太大：最大 8 MB。",
       "bad_type": "仅支持 PNG、JPEG 或 WebP",
-      "bad_form": "我们无法读取该表单",
+      "bad_form": "我们无法读取该表单。",
       "save_failed": "我们无法保存该内容",
-      "not_active": "请先开启你的记账功能",
+      "not_active": "请先开启你的记账功能。",
       "not_found": "我们没能找到对应内容",
       "unauth": "请先登录以继续"
     }
@@ -13940,11 +13941,11 @@
     "title": "退回此商品",
     "open": "退货或报告问题",
     "windowUntil": "你可以在 {date} 之前申请退货",
-    "commentPlaceholder": "发生了什么事？你可以用语音输入代替打字",
+    "commentPlaceholder": "发生了什么事？你可以用语音输入代替打字。",
     "addPhoto": "添加照片",
     "uploading": "正在上传…",
     "photoCount": "已附加照片：{count}",
-    "moneyNote": "卖家在平台外退款——现金以现金退回，刷卡按原支付方式退回。Trientes 不经手资金",
+    "moneyNote": "卖家在平台外退款——现金以现金退回，刷卡按原支付方式退回。Trientes 不经手资金。",
     "readTerms": "阅读卖家的本次购买销售规则",
     "send": "发送请求",
     "sending": "正在发送…",
@@ -13955,7 +13956,7 @@
     "sellerSaid": "卖家的答复：",
     "platformSaid": "Trientes 的决定：",
     "openDispute": "发起争议",
-    "disputeWaiting": "Trientes 正在处理此争议。你会在这里看到结果",
+    "disputeWaiting": "Trientes 正在处理此争议。你会在这里看到结果。",
     "consumerBody": "根据该国法律你可以联系的机构：",
     "writeToStore": "联系商店",
     "reason": {
@@ -13976,51 +13977,51 @@
       "dispute_kept": "Trientes 维持了卖家的拒绝"
     },
     "blocked": {
-      "not_buyer": "此收据未关联到你的账号",
-      "sale_cancelled": "此收据已被取消",
-      "already_requested": "你已经为这笔购买提交过请求",
-      "no_window": "卖家未为这笔购买设定退货期限",
-      "window_closed": "这笔购买的退货期限已过",
-      "not_found": "我们无法匹配到这笔购买"
+      "not_buyer": "此收据未关联到你的账号。",
+      "sale_cancelled": "此收据已被取消。",
+      "already_requested": "你已经为这笔购买提交过请求。",
+      "no_window": "卖家未为这笔购买设定退货期限。",
+      "window_closed": "这笔购买的退货期限已过。",
+      "not_found": "我们无法匹配到这笔购买。"
     },
     "error": {
-      "unauth": "登录后才能发送请求",
-      "not_found": "我们无法匹配到这笔购买",
-      "not_buyer": "此收据未关联到你的账号",
-      "sale_cancelled": "此收据已被取消",
-      "already_requested": "你已经为这笔购买提交过请求",
-      "no_window": "卖家未为这笔购买设定退货期限",
-      "window_closed": "这笔购买的退货期限已过",
+      "unauth": "登录后才能发送请求。",
+      "not_found": "我们无法匹配到这笔购买。",
+      "not_buyer": "此收据未关联到你的账号。",
+      "sale_cancelled": "此收据已被取消。",
+      "already_requested": "你已经为这笔购买提交过请求。",
+      "no_window": "卖家未为这笔购买设定退货期限。",
+      "window_closed": "这笔购买的退货期限已过。",
       "reason_invalid": "请选择一个原因",
       "comment_too_long": "评论太长",
       "too_many_photos": "照片太多",
-      "nothing_to_dispute": "目前没有可申诉的内容：卖家仍有时间进行回复",
-      "already_disputed": "争议已开启",
-      "closed": "该申请已处理完毕",
+      "nothing_to_dispute": "目前没有可申诉的内容：卖家仍有时间进行回复。",
+      "already_disputed": "争议已开启。",
+      "closed": "该申请已处理完毕。",
       "too_large": "照片文件太大",
       "bad_type": "只支持 PNG、JPEG 或 WebP",
       "too_many": "一次上传的文件太多",
       "no_file": "请选择一张照片",
-      "forbidden": "此小票未与您的账户关联",
-      "failed": "无法保存，请重试"
+      "forbidden": "此小票未与您的账户关联。",
+      "failed": "无法保存，请重试。"
     },
     "uploadFailed": "照片未添加：{reason}",
     "respondByOverdue": "卖家应在 {date} 前回复，但未作答"
   },
   "cabinetReturns": {
     "title": "退货",
-    "subtitle": "买家申请退回你的小票。接受退货会取消小票：商品会回到货架上，且分录会被冲销",
+    "subtitle": "买家申请退回你的小票。接受退货会取消小票：商品会回到货架上，且分录会被冲销。",
     "empty": "还没有退货请求",
     "row": "小票 #{number}",
     "respondBy": "请在 {date} 前答复",
     "answerTitle": "你的答复",
     "answerSend": "发送答复",
     "sending": "正在发送…",
-    "notePlaceholder": "你打算如何处理，或为何拒绝？你也可以用语音输入代替打字",
-    "acceptNote": "接受退货会取消小票并将货物退回原批次。退款需由你在平台外自行处理",
+    "notePlaceholder": "你打算如何处理，或为何拒绝？你也可以用语音输入代替打字。",
+    "acceptNote": "接受退货会取消小票并将货物退回原批次。退款需由你在平台外自行处理。",
     "yourAnswer": "你的答复：",
     "platformSaid": "Trientes 的决定：",
-    "moneyNote": "Trientes 不代为划转资金：退款需按原支付路径进行。现金退款用收银员的备注说明",
+    "moneyNote": "Trientes 不代为划转资金：退款需按原支付路径进行。现金退款用收银员的备注说明。",
     "field": {
       "reason": "原因",
       "buyer": "买家",
@@ -14046,14 +14047,14 @@
       "dispute_kept": "Trientes 维持了你的拒绝"
     },
     "noAnswer": {
-      "accepted": "你已接受此退货——小票已作废",
-      "offered": "你已经回复过此请求",
-      "rejected": "你已经拒绝过此请求",
-      "dispute": "买家已发起争议：从现在起由 Trientes 裁决，而不是卖家",
-      "dispute_returned": "Trientes 已确认退货",
-      "dispute_kept": "Trientes 维持了你的拒绝",
-      "waiting": "你需要拥有收银权限才能回复",
-      "overdue": "你需要拥有收银权限才能回复"
+      "accepted": "你已接受此退货——小票已作废。",
+      "offered": "你已经回复过此请求。",
+      "rejected": "你已经拒绝过此请求。",
+      "dispute": "买家已发起争议：从现在起由 Trientes 裁决，而不是卖家。",
+      "dispute_returned": "Trientes 已确认退货。",
+      "dispute_kept": "Trientes 维持了你的拒绝。",
+      "waiting": "你需要拥有收银权限才能回复。",
+      "overdue": "你需要拥有收银权限才能回复。"
     },
     "decision": {
       "ACCEPTED": "接受退货",
@@ -14064,20 +14065,20 @@
     },
     "blocked": {
       "pickDecision": "请在上方选择一个回复",
-      "noteRequired": "写几句话：买家会看到这些内容"
+      "noteRequired": "写几句话：买家会看到这些内容。"
     },
     "error": {
       "unauth": "请登录",
-      "forbidden": "你需要拥有收银权限才能回复",
+      "forbidden": "你需要拥有收银权限才能回复。",
       "not_found": "未找到该请求",
-      "already_answered": "该请求已被回复",
-      "in_dispute": "买家已发起争议：从现在起由 Trientes 裁决",
+      "already_answered": "该请求已被回复。",
+      "in_dispute": "买家已发起争议：从现在起由 Trientes 裁决。",
       "decision_invalid": "请选择一个回复",
-      "note_required": "写几句话：买家会看到这些内容",
-      "already_cancelled": "该小票已作废",
-      "reason_required": "写几句话：买家会看到这些内容",
-      "failed": "无法保存 请重试",
-      "period_closed": "该收据所在月份已被会计结账——在受理退货前请先重新打开该月份"
+      "note_required": "写几句话：买家会看到这些内容。",
+      "already_cancelled": "该小票已作废。",
+      "reason_required": "写几句话：买家会看到这些内容。",
+      "failed": "无法保存 请重试。",
+      "period_closed": "该收据所在月份已被会计结账——在受理退货前请先重新打开该月份。"
     },
     "truncated": "已显示的最新请求数量：{count}."
   },
@@ -14172,7 +14173,7 @@
       "cancelled": "赠送者已收回这份礼物。",
       "expired": "这份礼物已过期。",
       "not_for_you": "这份礼物是送给别人的。",
-      "own_gift": "这是你的礼物链接——请把链接发给你想要赠送的人"
+      "own_gift": "这是你的礼物链接——请把链接发给你想要赠送的人。"
     }
   },
   "personalPay": {
@@ -14181,10 +14182,10 @@
     "fee": "支付服务会从每笔付款中收取 {percent}% 的费用。Trientes 从不保管你的资金。",
     "wallet": {
       "title": "步骤 0 — 你的钱包",
-      "hint": "款项会进入您控制的加密钱包。Trientes 钱包应用正在开发中；目前请使用任何可以登录支付中心的钱包",
+      "hint": "款项会进入您控制的加密钱包。Trientes 钱包应用正在开发中；目前请使用任何可以登录支付中心的钱包。",
       "appStore": "App Store — 敬请期待",
       "googlePlay": "Google Play — 敬请期待",
-      "soon": "我们的自有钱包应用尚未发布。已经有钱包了吗？直接前往步骤 1"
+      "soon": "我们的自有钱包应用尚未发布。已经有钱包了吗？直接前往步骤 1。"
     },
     "connectTitle": "连接你的链接",
     "replaceTitle": "替换链接",
@@ -14194,28 +14195,28 @@
     "stateHidden": "未找到",
     "step1": {
       "title": "1. 获取代码",
-      "hint": "将此代码粘贴到支付中心中链接的标题里。它证明链接属于您——没人能把别的链接交给您来粘贴",
+      "hint": "将此代码粘贴到支付中心中链接的标题里。它证明链接属于您——没人能把别的链接交给您来粘贴。",
       "cta": "获取代码",
       "again": "获取新代码",
       "until": "有效期至 {when}"
     },
     "step2": {
       "title": "2. 创建链接",
-      "hint": "使用你的钱包登录，创建一个商店和收款链接，并把代码放入其标题中",
+      "hint": "使用你的钱包登录，创建一个商店和收款链接，并把代码放入其标题中。",
       "cta": "打开支付中心"
     },
     "step3": {
       "title": "3. 把编号粘贴到这里",
-      "hint": "编号类似于 pl_XXXXXXXXXXX。完整的链接地址也同样有效",
+      "hint": "编号类似于 pl_XXXXXXXXXXX。完整的链接地址也同样有效。",
       "check": "检查链接"
     },
     "confirmInstall": "连接此链接",
     "confirmReplace": "用此链接替换",
-    "savedInstall": "已连接。你的链接、二维码和小组件已在下方就绪",
-    "savedReplace": "已替换。旧链接不再属于此页面",
+    "savedInstall": "已连接。你的链接、二维码和小组件已在下方就绪。",
+    "savedReplace": "已替换。旧链接不再属于此页面。",
     "dropped": "已断开连接",
     "drop": "断开连接",
-    "dropConfirm": "该链接在支付中心中仍然归您所有——我们只是在这里忘记它。再次按下以确认",
+    "dropConfirm": "该链接在支付中心中仍然归您所有——我们只是在这里忘记它。再次按下以确认。",
     "dropYes": "是，断开连接",
     "copied": "已复制",
     "copyLink": "复制链接",
@@ -14230,30 +14231,30 @@
     "share": {
       "linkTitle": "付款链接",
       "qrTitle": "二维码",
-      "qrHint": "打印出来或在屏幕上展示——相机扫码会打开付款页面",
+      "qrHint": "打印出来或在屏幕上展示——相机扫码会打开付款页面。",
       "widgetTitle": "用于你网站或收银台的小组件",
-      "widgetHint": "两行文字。按钮会打开付款窗口，并在付款完成后通知你的收银台",
+      "widgetHint": "两行文字。按钮会打开付款窗口，并在付款完成后通知你的收银台。",
       "widgetLabel": "付款"
     },
-    "hiddenNote": "支付服务已不再识别此链接。请创建一个新的并重新连接",
-    "disabledNote": "该链接已在支付中心中被关闭。请在那里重新开启，或连接另一个链接",
-    "staleLogin": "你登录已经有一段时间了。请确认是你本人——这个页面会改变你的收款去向",
+    "hiddenNote": "支付服务已不再识别此链接。请创建一个新的并重新连接。",
+    "disabledNote": "该链接已在支付中心中被关闭。请在那里重新开启，或连接另一个链接。",
+    "staleLogin": "你登录已经有一段时间了。请确认是你本人——这个页面会改变你的收款去向。",
     "reauth": "确认是我本人",
-    "safetyNote": "我们从不保管你的密钥，也不会触碰资金。我们只记住链接编号，好让你的页面能显示“付款”按钮",
-    "fullServiceNote": "想要店铺卡片、导航地图上的点位、客户、返现和记账服务？那就是完整服务——需要通过审核",
+    "safetyNote": "我们从不保管你的密钥，也不会触碰资金。我们只记住链接编号，好让你的页面能显示“付款”按钮。",
+    "fullServiceNote": "想要店铺卡片、导航地图上的点位、客户、返现和记账服务？那就是完整服务——需要通过审核。",
     "error": {
-      "generic": "我们没能保存该内容。请重试",
+      "generic": "我们没能保存该内容。请重试。",
       "unauth": "请重新登录",
-      "csrf": "页面已过期。请刷新后重试",
+      "csrf": "页面已过期。请刷新后重试。",
       "empty": "请粘贴链接编号",
-      "bad_link": "这不是 Trientes 付款链接",
-      "too_many_checks": "检查过于频繁。请一小时后再试",
-      "link_missing": "支付服务不认识此链接",
-      "link_off": "该链接已在支付中心中被关闭",
-      "link_later": "支付服务暂未响应。请几分钟后再试",
-      "stale_login": "你登录已经有一段时间了——请先确认是你本人",
-      "code_required": "请先将代码放入支付中心中链接的标题里，然后再检查",
-      "same_link": "此链接已被连接"
+      "bad_link": "这不是 Trientes 付款链接。",
+      "too_many_checks": "检查过于频繁。请一小时后再试。",
+      "link_missing": "支付服务不认识此链接。",
+      "link_off": "该链接已在支付中心中被关闭。",
+      "link_later": "支付服务暂未响应。请几分钟后再试。",
+      "stale_login": "你登录已经有一段时间了——请先确认是你本人。",
+      "code_required": "请先将代码放入支付中心中链接的标题里，然后再检查。",
+      "same_link": "此链接已被连接。"
     },
     "notify": {}
   },
@@ -14267,446 +14268,446 @@
     "try": "试一试",
     "support": "写信给客服",
     "back": "返回",
-    "noVideo": "这里没有视频。我们不生成屏幕录制：平台没有视频工具，而承诺一个永远不会出现的视频比不作任何承诺更糟。下面的文字就是完整说明，你可以让它被朗读出来",
+    "noVideo": "这里没有视频。我们不生成屏幕录制：平台没有视频工具，而承诺一个永远不会出现的视频比不作任何承诺更糟。下面的文字就是完整说明，你可以让它被朗读出来。",
     "consentTitle": "在你打开之前",
-    "consentHint": "阅读完它的作用后，你可以在这里把这一部分打开",
+    "consentHint": "阅读完它的作用后，你可以在这里把这一部分打开。",
     "enable": "打开",
     "enabled": "已打开",
-    "enableOwnerOnly": "只有企业所有者可以打开此功能",
+    "enableOwnerOnly": "只有企业所有者可以打开此功能。",
     "openSection": "打开该部分",
     "card": {
       "me-notifications": {
-        "why": "平台给你的所有通知都会集中到这里，并按来源打标签，这样你在作为买家浏览时也不会错过别人对你工作发出的订单",
-        "s1": "打开通知流，从顶部开始阅读最新的记录",
-        "s2": "只需要某一类时，可按来源筛选",
-        "s3": "在个人资料里设置安静时间和每日上限，让渠道在夜间保持静音"
+        "why": "平台给你的所有通知都会集中到这里，并按来源打标签，这样你在作为买家浏览时也不会错过别人对你工作发出的订单。",
+        "s1": "打开通知流，从顶部开始阅读最新的记录。",
+        "s2": "只需要某一类时，可按来源筛选。",
+        "s3": "在个人资料里设置安静时间和每日上限，让渠道在夜间保持静音。"
       },
       "me-alerts": {
-        "why": "在币价达到你的目标价或你接近支持加密支付的地点时提醒你，让你不必时刻盯着行情图",
-        "s1": "添加提醒：选择币种和你关心的价格",
-        "s2": "如果希望在接近支持地点时获得提示，就添加地理提醒",
-        "s3": "提醒完成任务后请删除——它不会自动失效"
+        "why": "在币价达到你的目标价或你接近支持加密支付的地点时提醒你，让你不必时刻盯着行情图。",
+        "s1": "添加提醒：选择币种和你关心的价格。",
+        "s2": "如果希望在接近支持地点时获得提示，就添加地理提醒。",
+        "s3": "提醒完成任务后请删除——它不会自动失效。"
       },
       "me-interests": {
-        "why": "根据你设定的走廊宽度，规划沿途我们向你推荐的内容：加油、餐饮、住宿、商店或现金点",
-        "s1": "标记你喜欢的和你不想看到的内容",
-        "s2": "设置走廊宽度以及提前多远开始提醒你",
-        "s3": "在地图上建立路线——沿途列表会遵循这些标记"
+        "why": "根据你设定的走廊宽度，规划沿途我们向你推荐的内容：加油、餐饮、住宿、商店或现金点。",
+        "s1": "标记你喜欢的和你不想看到的内容。",
+        "s2": "设置走廊宽度以及提前多远开始提醒你。",
+        "s3": "在地图上建立路线——沿途列表会遵循这些标记。"
       },
       "me-find-pro": {
-        "why": "接单人的目录：电工、家教、搬运工等。你可以看到服务类别、服务区域以及他们此刻是否空闲",
-        "s1": "选择一个职业，或打开完整列表",
-        "s2": "打开名片查看价目表、服务区域和工作时间",
-        "s3": "通过订单表中的地址给对方发消息或把他们叫到现场"
+        "why": "接单人的目录：电工、家教、搬运工等。你可以看到服务类别、服务区域以及他们此刻是否空闲。",
+        "s1": "选择一个职业，或打开完整列表。",
+        "s2": "打开名片查看价目表、服务区域和工作时间。",
+        "s3": "通过订单表中的地址给对方发消息或把他们叫到现场。"
       },
       "me-specialist": {
-        "why": "将你的账户变成专业档案：服务类别、可出行的区域、工作时间表，以及基于你的用户名生成的公开页面",
-        "s1": "打开专业档案并设置你的时区——没有时区就无法正确读取时间表",
-        "s2": "添加一条服务线：职业、价格、区域和工作时间",
-        "s3": "发布这条服务线——它会出现在目录和地图上",
-        "s4": "外出时可暂停某条服务线：名片保留，地图上的标记会消失"
+        "why": "将你的账户变成专业档案：服务类别、可出行的区域、工作时间表，以及基于你的用户名生成的公开页面。",
+        "s1": "打开专业档案并设置你的时区——没有时区就无法正确读取时间表。",
+        "s2": "添加一条服务线：职业、价格、区域和工作时间。",
+        "s3": "发布这条服务线——它会出现在目录和地图上。",
+        "s4": "外出时可暂停某条服务线：名片保留，地图上的标记会消失。"
       },
       "me-orders": {
-        "why": "你发出或接下的每一单服务，从第一次联系到签署完成确认——包含照片、报价和最终评分",
-        "s1": "打开某个订单，查看当前进度以及你需要做什么",
-        "s2": "在对方发送报价单或完成确认后进行签署",
-        "s3": "在签署验收单后为工作打分"
+        "why": "你发出或接下的每一单服务，从第一次联系到签署完成确认——包含照片、报价和最终评分。",
+        "s1": "打开某个订单，查看当前进度以及你需要做什么。",
+        "s2": "在对方发送报价单或完成确认后进行签署。",
+        "s3": "在签署验收单后为工作打分。"
       },
       "me-offers": {
-        "why": "想要雇用你的企业会在这里给你写信。你决定是否公开简历，以及是否要沟通",
-        "s1": "在你的职业资料中打开“接受邀约”开关",
-        "s2": "阅读邀约，并带理由地接受或拒绝",
-        "s3": "对反复来骚扰的企业关上大门——它今后再也联系不到你"
+        "why": "想要雇用你的企业会在这里给你写信。你决定是否公开简历，以及是否要沟通。",
+        "s1": "在你的职业资料中打开“接受邀约”开关。",
+        "s2": "阅读邀约，并带理由地接受或拒绝。",
+        "s3": "对反复来骚扰的企业关上大门——它今后再也联系不到你。"
       },
       "me-self-employed": {
-        "why": "无需公司即可做的简单记账：为自己的工作开具发票和收据，附照片登记支出，并按期间生成报表",
-        "s1": "开启这个板块并设置你工作的结算货币",
-        "s2": "根据已签署的预算单开具发票，并根据已签署的验收单开具收据",
-        "s3": "附上小票照片登记一笔支出",
-        "s4": "打开报表查看收入、支出和未支付的发票"
+        "why": "无需公司即可做的简单记账：为自己的工作开具发票和收据，附照片登记支出，并按期间生成报表。",
+        "s1": "开启这个板块并设置你工作的结算货币。",
+        "s2": "根据已签署的预算单开具发票，并根据已签署的验收单开具收据。",
+        "s3": "附上小票照片登记一笔支出。",
+        "s4": "打开报表查看收入、支出和未支付的发票。"
       },
       "me-advisor-clients": {
-        "why": "那些邀请你做税务顾问的企业，以及它们的报税截止日期和你最后结账的月份",
-        "s1": "等待企业主向你发出邀请——你无法自行添加自己",
-        "s2": "打开一个客户查看其账本并结清一个月份",
-        "s3": "如需更正，可以带理由重新打开某个月份"
+        "why": "那些邀请你做税务顾问的企业，以及它们的报税截止日期和你最后结账的月份。",
+        "s1": "等待企业主向你发出邀请——你无法自行添加自己。",
+        "s2": "打开一个客户查看其账本并结清一个月份。",
+        "s3": "如需更正，可以带理由重新打开某个月份。"
       },
       "me-dossier": {
-        "why": "你的文凭、执照和证书集中在一个封闭空间里，只对你放行的企业可见——并且你能看到是谁在何时查阅过",
-        "s1": "添加一份文件，可上传文件或提供公共登记处的链接",
-        "s2": "回复向你申请访问的企业：全部开放、部分开放或不开放",
-        "s3": "随时撤销访问权限——同一秒内立即失效"
+        "why": "你的文凭、执照和证书集中在一个封闭空间里，只对你放行的企业可见——并且你能看到是谁在何时查阅过。",
+        "s1": "添加一份文件，可上传文件或提供公共登记处的链接。",
+        "s2": "回复向你申请访问的企业：全部开放、部分开放或不开放。",
+        "s3": "随时撤销访问权限——同一秒内立即失效。"
       },
       "me-referrals": {
-        "why": "你分享的、自己喜欢的商品链接。有人通过你的链接购买时，卖家承诺给你的那部分会为你记账",
-        "s1": "打开商品卡片并点击“推荐”——会生成链接和二维码",
-        "s2": "分享该链接；第一个点击它的人会与你关联",
-        "s3": "在这里跟踪这笔购买：在卖家的退货期结束后才会变为已到手"
+        "why": "你分享的、自己喜欢的商品链接。有人通过你的链接购买时，卖家承诺给你的那部分会为你记账。",
+        "s1": "打开商品卡片并点击“推荐”——会生成链接和二维码。",
+        "s2": "分享该链接；第一个点击它的人会与你关联。",
+        "s3": "在这里跟踪这笔购买：在卖家的退货期结束后才会变为已到手。"
       },
       "me-payments": {
-        "why": "直接收款到你自己的钱包，无需公司也无须小票：一条链接、一个二维码和你网站上的一个按钮",
-        "s1": "用你的钱包登录支付中心并在其中创建一个店铺",
-        "s2": "从此页面获取代码并放入店铺链接标题中",
-        "s3": "把链接编号粘贴到这里——我们会向服务方查询并保存它",
-        "s4": "分享链接或二维码；资金直接进入你的钱包，不经过我们"
+        "why": "直接收款到你自己的钱包，无需公司也无须小票：一条链接、一个二维码和你网站上的一个按钮。",
+        "s1": "用你的钱包登录支付中心并在其中创建一个店铺。",
+        "s2": "从此页面获取代码并放入店铺链接标题中。",
+        "s3": "把链接编号粘贴到这里——我们会向服务方查询并保存它。",
+        "s4": "分享链接或二维码；资金直接进入你的钱包，不经过我们。"
       },
       "me-minis": {
-        "why": "个人发布的小广告：自制烘焙、菜园蔬菜、多余的自行车。在你设定的区域地图上展示两周，无需公司",
-        "s1": "给物品拍照并交给助手来撰写文字",
-        "s2": "设置区域和价格，然后发布",
-        "s3": "两周到期后标记为已售出或续期"
+        "why": "个人发布的小广告：自制烘焙、菜园蔬菜、多余的自行车。在你设定的区域地图上展示两周，无需公司。",
+        "s1": "给物品拍照并交给助手来撰写文字。",
+        "s2": "设置区域和价格，然后发布。",
+        "s3": "两周到期后标记为已售出或续期。"
       },
       "me-pro-chats": {
-        "why": "你与专业人士和个人卖家的对话，包括服务订单的每一步",
-        "s1": "打开一个对话即可查看完整记录，包括订单步骤",
-        "s2": "在只靠文字不够时附上照片、文件或语音消息",
-        "s3": "关闭不想继续的对话——对方将无法再在其中发消息"
+        "why": "你与专业人士和个人卖家的对话，包括服务订单的每一步。",
+        "s1": "打开一个对话即可查看完整记录，包括订单步骤。",
+        "s2": "在只靠文字不够时附上照片、文件或语音消息。",
+        "s3": "关闭不想继续的对话——对方将无法再在其中发消息。"
       },
       "me-price-requests": {
-        "why": "你发给卖家的特价请求，按轮记录，一直到约定数量",
-        "s1": "在卖家允许议价的商品卡片中发起询价",
-        "s2": "回复卖家的还价或直接接受",
-        "s3": "把约定好的价格展示给卖家——他们的收银台可以按此价格出售"
+        "why": "你发给卖家的特价请求，按轮记录，一直到约定数量。",
+        "s1": "在卖家允许议价的商品卡片中发起询价。",
+        "s2": "回复卖家的还价或直接接受。",
+        "s3": "把约定好的价格展示给卖家——他们的收银台可以按此价格出售。"
       },
       "me-product-invites": {
-        "why": "邀请你协助维护产品说明书：制造商或卖家会向你的企业开放其中一些模块",
-        "s1": "查看有哪些区块开放以及开放时长",
-        "s2": "用你的某个企业接受邀请——该企业名称将记录进通行证历史",
-        "s3": "工作完成后退出该通行证"
+        "why": "邀请你协助维护产品说明书：制造商或卖家会向你的企业开放其中一些模块。",
+        "s1": "查看有哪些区块开放以及开放时长。",
+        "s2": "用你的某个企业接受邀请——该企业名称将记录进通行证历史。",
+        "s3": "工作完成后退出该通行证。"
       },
       "me-cases": {
-        "why": "你提交给平台的申请——一个企业、地图上的一个点、一个币种卡片——附带它们的截止时间和我们回复的线程",
-        "s1": "打开一个工单以查看当前所处阶段以及你需要做什么",
-        "s2": "在线程中回复审核员；在我们等待你期间计时会暂停",
-        "s3": "被拒后重新提交——工单会以新的截止时间重新打开"
+        "why": "你提交给平台的申请——一个企业、地图上的一个点、一个币种卡片——附带它们的截止时间和我们回复的线程。",
+        "s1": "打开一个工单以查看当前所处阶段以及你需要做什么。",
+        "s2": "在线程中回复审核员；在我们等待你期间计时会暂停。",
+        "s3": "被拒后重新提交——工单会以新的截止时间重新打开。"
       },
       "me-companies": {
-        "why": "你拥有或就职的企业，每个都有自己的个人中心、团队和分区",
-        "s1": "注册一家企业或接受加入企业的邀请",
-        "s2": "打开一个企业以进入它的展示页、商品、收银台和报表",
-        "s3": "离开不再属于的团队——你自己的个人资料会保留"
+        "why": "你拥有或就职的企业，每个都有自己的个人中心、团队和分区。",
+        "s1": "注册一家企业或接受加入企业的邀请。",
+        "s2": "打开一个企业以进入它的展示页、商品、收银台和报表。",
+        "s3": "离开不再属于的团队——你自己的个人资料会保留。"
       },
       "me-coins": {
-        "why": "你负责维护的币种卡片：网络信息、供应量、市场以及该币种的价格指数",
-        "s1": "在币种页面认领卡片或提交一个新卡片",
-        "s2": "完善卡片——每一个可验证的数字我们都会自己从链上读取",
-        "s3": "关注不匹配之处：我们会把你的声明与测得事实并排展示"
+        "why": "你负责维护的币种卡片：网络信息、供应量、市场以及该币种的价格指数。",
+        "s1": "在币种页面认领卡片或提交一个新卡片。",
+        "s2": "完善卡片——每一个可验证的数字我们都会自己从链上读取。",
+        "s3": "关注不匹配之处：我们会把你的声明与测得事实并排展示。"
       },
       "me-exchanges": {
-        "why": "你提交的交易所上币信息及其审核状态",
-        "s1": "在交易所页面或目录中提交一个交易所",
-        "s2": "如果有缺失内容，在工单线程中回复审核员",
-        "s3": "在申请通过后，看该卡片如何对外公开"
+        "why": "你提交的交易所上币信息及其审核状态。",
+        "s1": "在交易所页面或目录中提交一个交易所。",
+        "s2": "如果有缺失内容，在工单线程中回复审核员。",
+        "s3": "在申请通过后，看该卡片如何对外公开。"
       },
       "me-support": {
-        "why": "与你和平台的直接沟通：一个主题、你的描述，以及带有截止时间和回复的工单",
-        "s1": "选择一个主题——支付、返现、订单、账户、认证、其他",
-        "s2": "写下或口述问题；附上相关链接",
-        "s3": "在线程中查看回复；我们会带着处理结果关闭该请求"
+        "why": "与你和平台的直接沟通：一个主题、你的描述，以及带有截止时间和回复的工单。",
+        "s1": "选择一个主题——支付、返现、订单、账户、认证、其他。",
+        "s2": "写下或口述问题；附上相关链接。",
+        "s3": "在线程中查看回复；我们会带着处理结果关闭该请求。"
       },
       "me-messages": {
-        "why": "你与商家的对话：每个商家一个线程，由商家以统一身份回复",
-        "s1": "从商家卡片给商家发消息",
-        "s2": "标记问题的主题——例如某个课程",
-        "s3": "在这里查看回复；商家看不到你这边任何员工姓名"
+        "why": "你与商家的对话：每个商家一个线程，由商家以统一身份回复。",
+        "s1": "从商家卡片给商家发消息。",
+        "s2": "标记问题的主题——例如某个课程。",
+        "s3": "在这里查看回复；商家看不到你这边任何员工姓名。"
       },
       "me-subscriptions": {
-        "why": "你关注的商家以及他们被允许向你发送的内容",
-        "s1": "在商家卡片上点击“关注”开始",
-        "s2": "对不想接收报价的商家静音",
-        "s3": "用一个总开关完全关闭所有报价——它优先于任何单个商家"
+        "why": "你关注的商家以及他们被允许向你发送的内容。",
+        "s1": "在商家卡片上点击“关注”开始。",
+        "s2": "对不想接收报价的商家静音。",
+        "s3": "用一个总开关完全关闭所有报价——它优先于任何单个商家。"
       },
       "me-classes": {
-        "why": "你报名的课程、它们的票券、直播链接以及需要携带的物品",
-        "s1": "在课程页面报名并选择你的支付方式",
-        "s2": "到门口出示票券——工作室会扫描其二维码",
-        "s3": "在仍可免费取消时取消或改期你的预订"
+        "why": "你报名的课程、它们的票券、直播链接以及需要携带的物品。",
+        "s1": "在课程页面报名并选择你的支付方式。",
+        "s2": "到门口出示票券——工作室会扫描其二维码。",
+        "s3": "在仍可免费取消时取消或改期你的预订。"
       },
       "me-passes": {
-        "why": "你购买的通票：剩余次数、有效日期以及在门口出示的卡片",
-        "s1": "用购买邮件中的代码激活通票",
-        "s2": "在门口出示卡片——工作室会扣除一次到访",
-        "s3": "查看剩余情况：通票会按日期或次数到期"
+        "why": "你购买的通票：剩余次数、有效日期以及在门口出示的卡片。",
+        "s1": "用购买邮件中的代码激活通票。",
+        "s2": "在门口出示卡片——工作室会扣除一次到访。",
+        "s3": "查看剩余情况：通票会按日期或次数到期。"
       },
       "me-courses": {
-        "why": "你可访问的视频课程，逐课列出，并记录你观看所用的设备",
-        "s1": "附加你的购买收据以开通访问",
-        "s2": "观看课程；首次付费课程会注册此设备",
-        "s3": "更换手机时解绑设备"
+        "why": "你可访问的视频课程，逐课列出，并记录你观看所用的设备。",
+        "s1": "附加你的购买收据以开通访问。",
+        "s2": "观看课程；首次付费课程会注册此设备。",
+        "s3": "更换手机时解绑设备。"
       },
       "me-receipts": {
-        "why": "你的购买收据：买了什么、在哪里买的、交了多少税，以及卖家承诺返还多少现金",
-        "s1": "从卖家出示的二维码把收据保存到你的账户",
-        "s2": "打开收据查看明细、批次和质保",
-        "s3": "在退货期限内通过收据发起退货申请"
+        "why": "你的购买收据：买了什么、在哪里买的、交了多少税，以及卖家承诺返还多少现金。",
+        "s1": "从卖家出示的二维码把收据保存到你的账户。",
+        "s2": "打开收据查看明细、批次和质保。",
+        "s3": "在退货期限内通过收据发起退货申请。"
       },
       "me-loyalty": {
-        "why": "你的网络等级，以及它为卖家的返现比例额外增加了多少",
-        "s1": "查看等级阶梯：所有商店的门槛都相同",
-        "s2": "在商品卡片上查看卖家的比例——你的等级会在此基础上增加",
-        "s3": "记住目前还不会发放任何返现：平台还没有钱包"
+        "why": "你的网络等级，以及它为卖家的返现比例额外增加了多少。",
+        "s1": "查看等级阶梯：所有商店的门槛都相同。",
+        "s2": "在商品卡片上查看卖家的比例——你的等级会在此基础上增加。",
+        "s3": "记住目前还不会发放任何返现：平台还没有钱包。"
       },
       "me-admin": {
-        "why": "平台管理入口，供员工账号使用",
-        "s1": "打开队列并接手一个工单",
-        "s2": "在对应的线程中回复申请人",
-        "s3": "签署你负责的部分决定——第二个签名由他人完成"
+        "why": "平台管理入口，供员工账号使用。",
+        "s1": "打开队列并接手一个工单。",
+        "s2": "在对应的线程中回复申请人。",
+        "s3": "签署你负责的部分决定——第二个签名由他人完成。"
       },
       "me-appearance": {
-        "why": "允许你给个人中心的各个板块上色，让常用板块更加醒目",
-        "s1": "从调色板中选一个板块",
-        "s2": "选择它的颜色——瓷砖边框和图标会随之改变",
-        "s3": "清除颜色以让该板块恢复默认外观"
+        "why": "允许你给个人中心的各个板块上色，让常用板块更加醒目。",
+        "s1": "从调色板中选一个板块。",
+        "s2": "选择它的颜色——瓷砖边框和图标会随之改变。",
+        "s3": "清除颜色以让该板块恢复默认外观。"
       },
       "co-points": {
-        "why": "你接待客户的场所：门店、办公室、自助终端或销售点。审核通过的点会显示在加密货币地图上",
-        "s1": "添加一个点并填写地址、营业时间和类型",
-        "s2": "等待审核——只有通过审核的点才会出现在地图上",
-        "s3": "可自由修改营业时间；移动位置会将该点重新送审"
+        "why": "你接待客户的场所：门店、办公室、自助终端或销售点。审核通过的点会显示在加密货币地图上。",
+        "s1": "添加一个点并填写地址、营业时间和类型。",
+        "s2": "等待审核——只有通过审核的点才会出现在地图上。",
+        "s3": "可自由修改营业时间；移动位置会将该点重新送审。"
       },
       "co-payments": {
-        "why": "连接你的自有钱包，让买家可以从店铺卡片、商品页面或小组件向你付款。资金直接进入你的钱包，从不经过我们",
-        "s1": "先完成企业认证——只有通过后才能开通支付",
-        "s2": "用你的钱包登录支付中心并创建店铺",
-        "s3": "从此页面获取代码并把它放进店铺链接标题中",
-        "s4": "在此粘贴链接编号——我们会向服务方请求并保存",
-        "s5": "“支付”按钮会自动出现在你的卡片上"
+        "why": "连接你的自有钱包，让买家可以从店铺卡片、商品页面或小组件向你付款。资金直接进入你的钱包，从不经过我们。",
+        "s1": "先完成企业认证——只有通过后才能开通支付。",
+        "s2": "用你的钱包登录支付中心并创建店铺。",
+        "s3": "从此页面获取代码并把它放进店铺链接标题中。",
+        "s4": "在此粘贴链接编号——我们会向服务方请求并保存。",
+        "s5": "“支付”按钮会自动出现在你的卡片上。"
       },
       "co-products": {
-        "why": "商品护照：说明这个东西是什么。全世界每件实物对应一个护照，由卖家填写并由生产商确认",
-        "s1": "创建一个护照，或将你的报价附加到已存在的护照上",
-        "s2": "填写名称、类别以及至少一张照片——这就是一级信息",
-        "s3": "发布护照：你的签名会把它发送到共享云端",
-        "s4": "添加你的价格和库存，让买家知道到哪里可以购买"
+        "why": "商品护照：说明这个东西是什么。全世界每件实物对应一个护照，由卖家填写并由生产商确认。",
+        "s1": "创建一个护照，或将你的报价附加到已存在的护照上。",
+        "s2": "填写名称、类别以及至少一张照片——这就是一级信息。",
+        "s3": "发布护照：你的签名会把它发送到共享云端。",
+        "s4": "添加你的价格和库存，让买家知道到哪里可以购买。"
       },
       "co-terms": {
-        "why": "你的销售规则，作为带有版本号的单一文档。买家同意的版本会和其购买记录一起保存",
-        "s1": "使用模板——它会填充你所在国家的法律最低要求",
-        "s2": "编写你自己的条款：例外情况、取消规则、配送方式、加密货币支付等",
-        "s3": "发布该版本；买家可以从店铺卡片和每一张收据中查看"
+        "why": "你的销售规则，作为带有版本号的单一文档。买家同意的版本会和其购买记录一起保存。",
+        "s1": "使用模板——它会填充你所在国家的法律最低要求。",
+        "s2": "编写你自己的条款：例外情况、取消规则、配送方式、加密货币支付等。",
+        "s3": "发布该版本；买家可以从店铺卡片和每一张收据中查看。"
       },
       "co-pricing": {
-        "why": "你承诺的返现比例：全部统一、按类别或按商品分别设置。距离该商品最近的比例生效",
-        "s1": "为你销售的所有商品设置一个基础返现比例",
-        "s2": "在需要的类别或单个商品上为其单独设定价格",
-        "s3": "清空字段以撤回该承诺——空字段并不代表零"
+        "why": "你承诺的返现比例：全部统一、按类别或按商品分别设置。距离该商品最近的比例生效。",
+        "s1": "为你销售的所有商品设置一个基础返现比例。",
+        "s2": "在需要的类别或单个商品上为其单独设定价格。",
+        "s3": "清空字段以撤回该承诺——空字段并不代表零。"
       },
       "co-promos": {
-        "why": "你发给关注者的优惠，以及显示在你的卡片上和你的网点附近的优惠",
-        "s1": "创建一个优惠，设定日期和它能提供的内容",
-        "s2": "发送给关注者——每天一次群发，每个优惠只群发一次",
-        "s3": "查看送达情况、跳过及其原因，以及点击情况"
+        "why": "你发给关注者的优惠，以及显示在你的卡片上和你的网点附近的优惠。",
+        "s1": "创建一个优惠，设定日期和它能提供的内容。",
+        "s2": "发送给关注者——每天一次群发，每个优惠只群发一次。",
+        "s3": "查看送达情况、跳过及其原因，以及点击情况。"
       },
       "co-ads": {
-        "why": "展示在你的卡片和导航器中的横幅素材：画面、文本、优惠码、配音和一个动作",
-        "s1": "添加画面——每份素材一次最多八帧",
-        "s2": "撰写文本并录制或生成配音",
-        "s3": "送审：审核员会看到与买家完全相同的内容"
+        "why": "展示在你的卡片和导航器中的横幅素材：画面、文本、优惠码、配音和一个动作。",
+        "s1": "添加画面——每份素材一次最多八帧。",
+        "s2": "撰写文本并录制或生成配音。",
+        "s3": "送审：审核员会看到与买家完全相同的内容。"
       },
       "co-brand-qr": {
-        "why": "让你业务的每个二维码都成为你的专属：颜色、中间的标记、说明文字——并由我们检查仍可扫码",
-        "s1": "选择模块颜色；我们会根据白色测量对比度",
-        "s2": "从卡片中添加你的标记，或上传一个方形标记",
-        "s3": "保存——无法扫码的设置根本不会被保存"
+        "why": "让你业务的每个二维码都成为你的专属：颜色、中间的标记、说明文字——并由我们检查仍可扫码。",
+        "s1": "选择模块颜色；我们会根据白色测量对比度。",
+        "s2": "从卡片中添加你的标记，或上传一个方形标记。",
+        "s3": "保存——无法扫码的设置根本不会被保存。"
       },
       "co-customers": {
-        "why": "来自买家的消息：每个买家一条会话，你的店铺以统一口径作答",
-        "s1": "阅读新会话——卡片会显示未读会话",
-        "s2": "回复；买家看到的是店铺，而不是员工个人",
-        "s3": "拉黑滥用这一入口的买家，并保留一条仅内部可见的原因说明"
+        "why": "来自买家的消息：每个买家一条会话，你的店铺以统一口径作答。",
+        "s1": "阅读新会话——卡片会显示未读会话。",
+        "s2": "回复；买家看到的是店铺，而不是员工个人。",
+        "s3": "拉黑滥用这一入口的买家，并保留一条仅内部可见的原因说明。"
       },
       "co-reviews": {
-        "why": "关于你所售商品的评价和提问，以及你在其下方的公开回复",
-        "s1": "阅读评价：只有购买已确认的买家才能撰写评价",
-        "s2": "回复一次——在你回复后，买家将不能再修改评价内容",
-        "s3": "若评价违规，可向平台举报；我们不会仅凭你的说法就将其隐藏"
+        "why": "关于你所售商品的评价和提问，以及你在其下方的公开回复。",
+        "s1": "阅读评价：只有购买已确认的买家才能撰写评价。",
+        "s2": "回复一次——在你回复后，买家将不能再修改评价内容。",
+        "s3": "若评价违规，可向平台举报；我们不会仅凭你的说法就将其隐藏。"
       },
       "co-crm": {
-        "why": "把买家分成各组：常客、新客、沉睡用户、未购买的关注者。分组只会缩小群发范围，绝不会扩大",
-        "s1": "打开一个分组查看成员，以及可以发消息的人数",
-        "s2": "打开买家卡片，查看其在你店铺的购买历史",
-        "s3": "向一个分组发送优惠——仅面向关注者，并会消耗当日额度"
+        "why": "把买家分成各组：常客、新客、沉睡用户、未购买的关注者。分组只会缩小群发范围，绝不会扩大。",
+        "s1": "打开一个分组查看成员，以及可以发消息的人数。",
+        "s2": "打开买家卡片，查看其在你店铺的购买历史。",
+        "s3": "向一个分组发送优惠——仅面向关注者，并会消耗当日额度。"
       },
       "co-sales": {
-        "why": "收银台：一笔销售会将商品从货架上减掉并开具小票。收款在平台外完成",
-        "s1": "选择货架、商品和数量；价格来自你的优惠",
-        "s2": "注明买家支付方式——现金、银行卡、转账或加密货币",
-        "s3": "记录这笔销售；小票会获得编号，库存随之减少",
-        "s4": "出示小票二维码，让买家可以在其账户中保存"
+        "why": "收银台：一笔销售会将商品从货架上减掉并开具小票。收款在平台外完成。",
+        "s1": "选择货架、商品和数量；价格来自你的优惠。",
+        "s2": "注明买家支付方式——现金、银行卡、转账或加密货币。",
+        "s3": "记录这笔销售；小票会获得编号，库存随之减少。",
+        "s4": "出示小票二维码，让买家可以在其账户中保存。"
       },
       "co-returns": {
-        "why": "来自买家的退货请求、你的回复，以及你拒绝后的争议处理",
-        "s1": "阅读请求：买家会说明原因，并可附上照片",
-        "s2": "接受请求——这会作废小票，并将商品退回库存",
-        "s3": "带理由地拒绝；之后买家可以请求平台介入"
+        "why": "来自买家的退货请求、你的回复，以及你拒绝后的争议处理。",
+        "s1": "阅读请求：买家会说明原因，并可附上照片。",
+        "s2": "接受请求——这会作废小票，并将商品退回库存。",
+        "s3": "带理由地拒绝；之后买家可以请求平台介入。"
       },
       "co-reports": {
-        "why": "按周期统计的数据：小票、营收、税费、折扣、返现，按日、按支付方式、按网点和按收银员",
-        "s1": "选择一个周期并查看汇总",
-        "s2": "导出小票或明细行为文件供会计使用",
-        "s3": "如果你自有系统也要读取这些数据，可签发一个 API 密钥"
+        "why": "按周期统计的数据：小票、营收、税费、折扣、返现，按日、按支付方式、按网点和按收银员。",
+        "s1": "选择一个周期并查看汇总。",
+        "s2": "导出小票或明细行为文件供会计使用。",
+        "s3": "如果你自有系统也要读取这些数据，可签发一个 API 密钥。"
       },
       "co-crypto": {
-        "why": "币种记账：地址、入账、兑换、提现，以及按你自己的记录计算的汇率差",
-        "s1": "添加收款地址——我们会按网络检查其格式",
-        "s2": "记录收银台看不到的操作：兑换和提币",
-        "s3": "查看制裁核查结果：命中会标记该行，但不会拦截"
+        "why": "币种记账：地址、入账、兑换、提现，以及按你自己的记录计算的汇率差。",
+        "s1": "添加收款地址——我们会按网络检查其格式。",
+        "s2": "记录收银台看不到的操作：兑换和提币。",
+        "s3": "查看制裁核查结果：命中会标记该行，但不会拦截。"
       },
       "co-accounting": {
-        "why": "前线簿记：复式记账分录流水以及其背后的原始凭证，随时可交接",
-        "s1": "指定记账货币——没有它就无法汇总",
-        "s2": "阅读日记账：每一条分录都来自小票、库存变动或币种操作",
-        "s3": "将日记账导出为文件给你的会计或顾问",
-        "s4": "在顾问说可以时关闭该月"
+        "why": "前线簿记：复式记账分录流水以及其背后的原始凭证，随时可交接。",
+        "s1": "指定记账货币——没有它就无法汇总。",
+        "s2": "阅读日记账：每一条分录都来自小票、库存变动或币种操作。",
+        "s3": "将日记账导出为文件给你的会计或顾问。",
+        "s4": "在顾问说可以时关闭该月。"
       },
       "co-warehouses": {
-        "why": "仓库与货架，其上的库存，以及改变库存的每一次流转",
-        "s1": "在你的营业点创建货架，或创建一个批发仓库",
-        "s2": "登记一批入库，并记录其采购价和批次",
-        "s3": "在仓库间调拨货物；指定承运人则将其记作在途"
+        "why": "仓库与货架，其上的库存，以及改变库存的每一次流转。",
+        "s1": "在你的营业点创建货架，或创建一个批发仓库。",
+        "s2": "登记一批入库，并记录其采购价和批次。",
+        "s3": "在仓库间调拨货物；指定承运人则将其记作在途。"
       },
       "co-classes": {
-        "why": "你运营的课程表：场次、容量、教室、教练、预订和出勤",
-        "s1": "发布一节或一系列课程并设置容量",
-        "s2": "在门口扫码验票——已付款的会立即被标记",
-        "s3": "取消一节课并注明原因；所有已预订的人都会收到通知"
+        "why": "你运营的课程表：场次、容量、教室、教练、预订和出勤。",
+        "s1": "发布一节或一系列课程并设置容量。",
+        "s2": "在门口扫码验票——已付款的会立即被标记。",
+        "s3": "取消一节课并注明原因；所有已预订的人都会收到通知。"
       },
       "co-passes": {
-        "why": "你发出的通行证：可用次数、有效期，以及持有人在门口出示的卡",
-        "s1": "在你的报价中设定通行证条款：次数和天数",
-        "s2": "手工签发通行证，或在收银售出时由收银台自动签发",
-        "s3": "在门口计一次到访，或带原因地撤销一次到访"
+        "why": "你发出的通行证：可用次数、有效期，以及持有人在门口出示的卡。",
+        "s1": "在你的报价中设定通行证条款：次数和天数。",
+        "s2": "手工签发通行证，或在收银售出时由收银台自动签发。",
+        "s3": "在门口计一次到访，或带原因地撤销一次到访。"
       },
       "co-supply": {
-        "why": "向供应商下的订单，以及夜间为你起草这些订单的补货规则",
-        "s1": "添加供应商，或通过护照向生产商下单",
-        "s2": "设定补货规则：阈值、补足上限以及提前期",
-        "s3": "逐行验收入库——这一步才会增加你的库存"
+        "why": "向供应商下的订单，以及夜间为你起草这些订单的补货规则。",
+        "s1": "添加供应商，或通过护照向生产商下单。",
+        "s2": "设定补货规则：阈值、补足上限以及提前期。",
+        "s3": "逐行验收入库——这一步才会增加你的库存。"
       },
       "co-price-requests": {
-        "why": "面向经销商的批发价目表，以及有人申请特价时的议价流程",
-        "s1": "设置价目表：基准价，以及按数量、国家或买家划分的折扣",
-        "s2": "一轮一轮回复报价请求，直到数量达成一致",
-        "s3": "达成一致的数量会变成一条价格行——之后订单会自动使用它"
+        "why": "面向经销商的批发价目表，以及有人申请特价时的议价流程。",
+        "s1": "设置价目表：基准价，以及按数量、国家或买家划分的折扣。",
+        "s2": "一轮一轮回复报价请求，直到数量达成一致。",
+        "s3": "达成一致的数量会变成一条价格行——之后订单会自动使用它。"
       },
       "co-attestations": {
-        "why": "你名下护照上由实验室、认证机构和行业协会出具的确认",
-        "s1": "请一位专家确认你护照中的一个区块",
-        "s2": "等待他们的签名——其中会带有报告编号或登记链接",
-        "s3": "编辑该区块后确认将失效：专家核查的是另一版本"
+        "why": "你名下护照上由实验室、认证机构和行业协会出具的确认。",
+        "s1": "请一位专家确认你护照中的一个区块。",
+        "s2": "等待他们的签名——其中会带有报告编号或登记链接。",
+        "s3": "编辑该区块后确认将失效：专家核查的是另一版本。"
       },
       "co-team": {
-        "why": "你的团队：谁在其中、各自的权限，以及他们关联的营业点",
-        "s1": "通过用户名邀请一位成员——对方必须接受",
-        "s2": "用权限拼出一个角色，或直接使用模板之一",
-        "s3": "把某人限定在特定营业点，当他们只在一个地方工作时"
+        "why": "你的团队：谁在其中、各自的权限，以及他们关联的营业点。",
+        "s1": "通过用户名邀请一位成员——对方必须接受。",
+        "s2": "用权限拼出一个角色，或直接使用模板之一。",
+        "s3": "把某人限定在特定营业点，当他们只在一个地方工作时。"
       },
       "co-dossiers": {
-        "why": "已封存的专家档案，他们允许你的业务查阅，以及你申请到的访问权限",
-        "s1": "从专家的公开名片中申请访问权限",
-        "s2": "阅读他们开放的文档——我们本身不核验文凭",
-        "s3": "当你决定后，通过团队邀请来雇用该人"
+        "why": "已封存的专家档案，他们允许你的业务查阅，以及你申请到的访问权限。",
+        "s1": "从专家的公开名片中申请访问权限。",
+        "s2": "阅读他们开放的文档——我们本身不核验文凭。",
+        "s3": "当你决定后，通过团队邀请来雇用该人。"
       },
       "co-specialists": {
-        "why": "对外开放报价的人，可按服务线、雇佣类型和城市搜索",
-        "s1": "按你的需求和所在地点搜索",
-        "s2": "发送带消息的报价——消息中不允许包含链接",
-        "s3": "对方接受后打开该对话，并在其中完成雇佣"
+        "why": "对外开放报价的人，可按服务线、雇佣类型和城市搜索。",
+        "s1": "按你的需求和所在地点搜索。",
+        "s2": "发送带消息的报价——消息中不允许包含链接。",
+        "s3": "对方接受后打开该对话，并在其中完成雇佣。"
       },
       "co-staff": {
-        "why": "雇佣合同：通过合同雇佣，沿用所在国家的通知期，并以书面通知结束合作",
-        "s1": "准备合同：角色、薪酬标准和通知期",
-        "s2": "发送给对方；对方签署后即创建团队成员关系",
-        "s3": "由企业方签署——两份签名都会被时间戳记录"
+        "why": "雇佣合同：通过合同雇佣，沿用所在国家的通知期，并以书面通知结束合作。",
+        "s1": "准备合同：角色、薪酬标准和通知期。",
+        "s2": "发送给对方；对方签署后即创建团队成员关系。",
+        "s3": "由企业方签署——两份签名都会被时间戳记录。"
       },
       "co-timesheet": {
-        "why": "按月统计工作时间和应计费用，基于你已经记录的事实：课程、手工录入、收据和凭证",
-        "s1": "为那些工作不留其他痕迹的人手动记录时间",
-        "s2": "查看当月情况：天数、工时以及每份合同对应的应计金额",
-        "s3": "导出工时报表给你的会计",
-        "s4": "请注意，这里不进行付款——还没有钱包功能"
+        "why": "按月统计工作时间和应计费用，基于你已经记录的事实：课程、手工录入、收据和凭证。",
+        "s1": "为那些工作不留其他痕迹的人手动记录时间。",
+        "s2": "查看当月情况：天数、工时以及每份合同对应的应计金额。",
+        "s3": "导出工时报表给你的会计。",
+        "s4": "请注意，这里不进行付款——还没有钱包功能。"
       },
       "co-tasks": {
-        "why": "团队内部的任务分派：谁需要在何时完成什么，以及谁已接受",
-        "s1": "创建任务并设置优先级、截止日期和负责人",
-        "s2": "执行人领取任务，完成工作并提交",
-        "s3": "由其他人验收工作——提交人本人不能验收"
+        "why": "团队内部的任务分派：谁需要在何时完成什么，以及谁已接受。",
+        "s1": "创建任务并设置优先级、截止日期和负责人。",
+        "s2": "执行人领取任务，完成工作并提交。",
+        "s3": "由其他人验收工作——提交人本人不能验收。"
       },
       "co-chat": {
-        "why": "整个团队共用的单一聊天室，用于承载一半非任务类的沟通",
-        "s1": "在房间里发消息——所有成员都会看到，包括仅浏览者",
-        "s2": "用 @ 提及某个人，以向其发送通知",
-        "s3": "撤回你自己的消息；所有者可以撤回任何人的消息"
+        "why": "整个团队共用的单一聊天室，用于承载一半非任务类的沟通。",
+        "s1": "在房间里发消息——所有成员都会看到，包括仅浏览者。",
+        "s2": "用 @ 提及某个人，以向其发送通知。",
+        "s3": "撤回你自己的消息；所有者可以撤回任何人的消息。"
       },
       "co-automation": {
-        "why": "基于您自身数据运行的规则：当业务中发生某件事时，就会自动触发相应操作。同时还会向您的自有系统发送外部通知",
-        "s1": "阅读事件流，了解业务记录了什么",
-        "s2": "构建规则：选择事件、条件和一个动作",
-        "s3": "如果需要外部系统接收相同事件，则添加一个已签名的 webhook"
+        "why": "基于您自身数据运行的规则：当业务中发生某件事时，就会自动触发相应操作。同时还会向您的自有系统发送外部通知。",
+        "s1": "阅读事件流，了解业务记录了什么。",
+        "s2": "构建规则：选择事件、条件和一个动作。",
+        "s3": "如果需要外部系统接收相同事件，则添加一个已签名的 webhook。"
       },
       "co-policies": {
-        "why": "用于新护照和报价的默认值模板，以及你自己员工的返现限额",
-        "s1": "创建一个模板，或使用现成的四个之一",
-        "s2": "将其设为默认，或绑定到某个目录类别",
-        "s3": "设置返现区间——你的员工不能超出该范围"
+        "why": "用于新护照和报价的默认值模板，以及你自己员工的返现限额。",
+        "s1": "创建一个模板，或使用现成的四个之一。",
+        "s2": "将其设为默认，或绑定到某个目录类别。",
+        "s3": "设置返现区间——你的员工不能超出该范围。"
       },
       "co-journal": {
-        "why": "谁在何时改了什么，每条记录都是一行且不可更改。这并不替代护照或库存变动的历史记录",
-        "s1": "查看最新记录，了解团队做了什么",
-        "s2": "找到一个你未预料到的变更的作者",
-        "s3": "请记住，记录永不被编辑或删除"
+        "why": "谁在何时改了什么，每条记录都是一行且不可更改。这并不替代护照或库存变动的历史记录。",
+        "s1": "查看最新记录，了解团队做了什么。",
+        "s2": "找到一个你未预料到的变更的作者。",
+        "s3": "请记住，记录永不被编辑或删除。"
       },
       "launch-profile": {
-        "why": "第一步：你在橱窗上的身份——买家看到的名称、城市、简介和标志",
-        "s1": "填写橱窗名称和城市",
-        "s2": "添加简介和标志——没有它们卡片会显得很空",
-        "s3": "如果你将接收付款，请提交资料进行验证",
-        "s4": "关键字段需要审核；标志和营业时间则不需要"
+        "why": "第一步：你在橱窗上的身份——买家看到的名称、城市、简介和标志。",
+        "s1": "填写橱窗名称和城市。",
+        "s2": "添加简介和标志——没有它们卡片会显得很空。",
+        "s3": "如果你将接收付款，请提交资料进行验证。",
+        "s4": "关键字段需要审核；标志和营业时间则不需要。"
       },
       "launch-activities": {
-        "why": "告诉个人中心你做什么，从而展示你需要的版块并隐藏其他部分",
-        "s1": "选择一个或多个活动类型",
-        "s2": "保存 — 各个板块会同时出现",
-        "s3": "如果系统判断有误，可以手动切换单个模块"
+        "why": "告诉个人中心你做什么，从而展示你需要的版块并隐藏其他部分。",
+        "s1": "选择一个或多个活动类型。",
+        "s2": "保存 — 各个板块会同时出现。",
+        "s3": "如果系统判断有误，可以手动切换单个模块。"
       },
       "launch-place": {
-        "why": "买家找到你的地方：加密地图上的一个点，或仅限线上",
-        "s1": "添加一个带地址和营业时间的点位",
-        "s2": "等待审核通过 — 只有通过的点位才会显示在地图上",
-        "s3": "如果你只做线上销售，可以跳过这一步"
+        "why": "买家找到你的地方：加密地图上的一个点，或仅限线上。",
+        "s1": "添加一个带地址和营业时间的点位。",
+        "s2": "等待审核通过 — 只有通过的点位才会显示在地图上。",
+        "s3": "如果你只做线上销售，可以跳过这一步。"
       },
       "launch-items": {
-        "why": "你卖什么：为商品创建通行证、你的定价，以及它可用的渠道",
-        "s1": "通过向导创建第一个通行证",
-        "s2": "设置你的价格和返现比例",
-        "s3": "把库存放到货架上，或者在日程中发布一门课程"
+        "why": "你卖什么：为商品创建通行证、你的定价，以及它可用的渠道。",
+        "s1": "通过向导创建第一个通行证。",
+        "s2": "设置你的价格和返现比例。",
+        "s3": "把库存放到货架上，或者在日程中发布一门课程。"
       },
       "launch-marketing": {
-        "why": "可选：向关注者发布一个优惠，以及在你的卡片上显示一个横幅",
-        "s1": "创建一个带起止日期的优惠",
-        "s2": "添加带文字和语音解说的横幅帧",
-        "s3": "把横幅提交审核 — 优惠本身不需要审核"
+        "why": "可选：向关注者发布一个优惠，以及在你的卡片上显示一个横幅。",
+        "s1": "创建一个带起止日期的优惠。",
+        "s2": "添加带文字和语音解说的横幅帧。",
+        "s3": "把横幅提交审核 — 优惠本身不需要审核。"
       },
       "launch-payments": {
-        "why": "打开“支付”按钮：你的钱包、支付中心里的店铺，以及这里的链接编号",
-        "s1": "完成企业认证 — 未认证前无法开通收款",
-        "s2": "用你的钱包在支付中心创建一个店铺",
-        "s3": "把支付页面里的代码填入店铺链接标题中",
-        "s4": "把链接编号粘贴到支付页面",
-        "s5": "以买家的视角，在你自己的卡片上检查该按钮"
+        "why": "打开“支付”按钮：你的钱包、支付中心里的店铺，以及这里的链接编号。",
+        "s1": "完成企业认证 — 未认证前无法开通收款。",
+        "s2": "用你的钱包在支付中心创建一个店铺。",
+        "s3": "把支付页面里的代码填入店铺链接标题中。",
+        "s4": "把链接编号粘贴到支付页面。",
+        "s5": "以买家的视角，在你自己的卡片上检查该按钮。"
       },
       "launch-publish": {
-        "why": "最后一步：你的卡片将公开，你的点位将显示在地图上",
-        "s1": "确保卡片已有名称、城市、描述和标志",
-        "s2": "等待上架决定 — 由人工审核作出",
-        "s3": "如果被拒绝，阅读原因后重新提交",
-        "s4": "在展示区和地图上观看卡片上线"
+        "why": "最后一步：你的卡片将公开，你的点位将显示在地图上。",
+        "s1": "确保卡片已有名称、城市、描述和标志。",
+        "s2": "等待上架决定 — 由人工审核作出。",
+        "s3": "如果被拒绝，阅读原因后重新提交。",
+        "s4": "在展示区和地图上观看卡片上线。"
       }
     }
   },
   "walletPair": {
     "title": "通过二维码连接您的钱包",
-    "lead": "在手机上打开 Trientes 钱包，扫描此二维码并确认。资金会直接进入你的钱包",
+    "lead": "在手机上打开 Trientes 钱包，扫描此二维码并确认。资金会直接进入你的钱包。",
     "start": "连接钱包",
     "starting": "准备中…",
     "qrLabel": "配对码",
@@ -14719,17 +14720,17 @@
     "step3": "代码 {code} 填在支付链接的名称中——这证明该链接属于你",
     "waiting": "正在等待钱包…",
     "until": "代码有效期至 {time}",
-    "warning": "只在你自己的屏幕上展示此代码。别人的代码会让对方收到你的款项",
+    "warning": "只在你自己的屏幕上展示此代码。别人的代码会让对方收到你的款项。",
     "another": "获取新代码",
-    "expired": "代码已过期。请重新获取",
+    "expired": "代码已过期。请重新获取。",
     "done": {
       "title": "钱包已连接",
-      "hint": "支付按钮现在已在你的页面上。收款币种在钱包中更改"
+      "hint": "支付按钮现在已在你的页面上。收款币种在钱包中更改。"
     },
     "page": {
       "title": "连接钱包",
-      "forPersonal": "你正在连接一个钱包用于你自己的收款",
-      "forCompany": "你正在为 {company} 连接钱包",
+      "forPersonal": "你正在连接一个钱包用于你自己的收款。",
+      "forCompany": "你正在为 {company} 连接钱包。",
       "codeLabel": "你的代码",
       "copyCode": "复制代码",
       "step1": "打开商店控制台，并用你的钱包登录",
@@ -14739,28 +14740,28 @@
       "linkLabel": "支付链接编号",
       "connect": "连接",
       "saving": "正在连接…",
-      "delayed": "变更已安排：之前的链接会继续工作一天",
+      "delayed": "变更已安排：之前的链接会继续工作一天。",
       "toPanel": "打开支付"
     },
     "error": {
       "unauth": "请先登录",
-      "csrf": "页面已过期——请重新加载后重试",
-      "stale_login": "你登录已经有一段时间了。请先确认是你本人，然后再获取代码",
-      "too_many": "一小时内代码请求过多。请稍后重试",
-      "not_found": "不存在这样的企业，或你不是其所有者",
-      "suspended": "该企业已被暂停：无法连接支付",
-      "code_unknown": "未知代码。请在支付页面重新获取一个新代码",
-      "code_used": "此代码已被使用。请重新获取一个新代码",
-      "code_expired": "验证码已过期。请获取新的验证码",
-      "bad_link": "这不是 Trientes 的支付链接",
-      "link_missing": "支付服务中不存在此链接",
-      "link_off": "此链接在商店后台已被关闭",
-      "link_later": "支付服务未响应。请一分钟后重试",
-      "code_required": "链接名称中没有验证码。请将验证码写入名称后再试",
-      "same_link": "此链接已被绑定",
-      "no_channel": "请先添加 Telegram 或已验证邮箱：收款人变更必须被通知",
-      "contact_frozen": "你的联系方式在一天内刚刚更改，新的更改需等待一天",
-      "generic": "操作未成功。请再试一次",
+      "csrf": "页面已过期——请重新加载后重试。",
+      "stale_login": "你登录已经有一段时间了。请先确认是你本人，然后再获取代码。",
+      "too_many": "一小时内代码请求过多。请稍后重试。",
+      "not_found": "不存在这样的企业，或你不是其所有者。",
+      "suspended": "该企业已被暂停：无法连接支付。",
+      "code_unknown": "未知代码。请在支付页面重新获取一个新代码。",
+      "code_used": "此代码已被使用。请重新获取一个新代码。",
+      "code_expired": "验证码已过期。请获取新的验证码。",
+      "bad_link": "这不是 Trientes 的支付链接。",
+      "link_missing": "支付服务中不存在此链接。",
+      "link_off": "此链接在商店后台已被关闭。",
+      "link_later": "支付服务未响应。请一分钟后重试。",
+      "code_required": "链接名称中没有验证码。请将验证码写入名称后再试。",
+      "same_link": "此链接已被绑定。",
+      "no_channel": "请先添加 Telegram 或已验证邮箱：收款人变更必须被通知。",
+      "contact_frozen": "你的联系方式在一天内刚刚更改，新的更改需等待一天。",
+      "generic": "操作未成功。请再试一次。",
       "no_proposal": "钱包尚未发送链接。请在下方粘贴链接编号，或在钱包中重新扫描二维码。"
     },
     "proposal": {

@@ -17,6 +17,7 @@
  */
 
 import { compassLabelKeys, isStraight, type CompassMode } from "@/lib/compass-mode";
+import { LineIcon } from "@/components/icons/line-icon";
 
 const BTN =
   "flex h-11 min-w-[44px] items-center justify-center gap-1.5 rounded-xl border border-hairline " +
@@ -93,9 +94,7 @@ export function MapControls({
         title={t("myLocation")}
         className={BTN}
       >
-        <span aria-hidden className="text-[15px] leading-none">
-          📍
-        </span>
+        <LineIcon name="locate" className="h-[17px] w-[17px]" />
       </button>
     </div>
   );

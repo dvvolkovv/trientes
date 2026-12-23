@@ -53,7 +53,7 @@
     "meta": {
       "title": "Trientes — das Ledger digitaler Münzen",
       "description": "Live-Preise, Börsen, Fintech-Verzeichnis und ein praxisnaher Krypto-Navigator in {count} Sprachen.",
-      "pageDescription": "Trientes — Live-Kryptopreise, Börsen, ein Fintech-Verzeichnis und ein Navigator vor Ort",
+      "pageDescription": "Trientes — Live-Kryptopreise, Börsen, ein Fintech-Verzeichnis und ein Navigator vor Ort.",
       "coinTitle": "{name} ({symbol}) Kurs, Chart & Marktdaten",
       "coinDescription": "Live {name} ({symbol}) Kurs, Marktkapitalisierung, 24h-Volumen, Umlaufmenge, Börsen und On-Chain-Daten auf Trientes.",
       "exchangeTitle": "{name} — Börseninfo, Volumen, Trust Score",
@@ -90,7 +90,7 @@
     "qr": {
       "show": "QR-Code",
       "label": "QR-Code des Einladungslinks",
-      "hint": "Lass sie ihre Handykamera auf diesen Code richten — er öffnet die Einladung",
+      "hint": "Lass sie ihre Handykamera auf diesen Code richten — er öffnet die Einladung.",
       "close": "Schließen"
     },
     "specialists": "Spezialisten",
@@ -118,11 +118,11 @@
     },
     "coins": "Coins",
     "footer": {
-      "focus": "Fokussiert auf das Tracking der Top-Layer-1-Kryptowährungen",
+      "focus": "Fokussiert auf das Tracking der Top-Layer-1-Kryptowährungen.",
       "sibling": "Ein Schwesterprojekt von trientes.com",
       "account": "Konto",
       "data": "Daten",
-      "dataNote": "Preise über CoinGecko + Binance WS. Aktualisiert alle 10 Min., Live-Ticks für die Top 20 über SSE"
+      "dataNote": "Preise über CoinGecko + Binance WS. Aktualisiert alle 10 Min., Live-Ticks für die Top 20 über SSE."
     },
     "notFound": {
       "title": "Seite nicht gefunden",
@@ -169,7 +169,7 @@
     "rank": "#",
     "name": "Name",
     "price": "Preis",
-    "priceStale": "Zuletzt bekannter Preis — er wurde seit einiger Zeit nicht mehr bestätigt. Die Coin-Seite zeigt, wann er zuletzt bestätigt wurde",
+    "priceStale": "Zuletzt bekannter Preis — er wurde seit einiger Zeit nicht mehr bestätigt. Die Coin-Seite zeigt, wann er zuletzt bestätigt wurde.",
     "change1h": "1 Std. %",
     "change24h": "24 Std. %",
     "change7d": "7 T. %",
@@ -884,7 +884,7 @@
         },
         "notePlaceholder": "Warum? Erforderlich bei «Problem» oder «nicht zutreffend»",
         "checkedBy": "{name}",
-        "hint": "Ein «Problem» blockiert die Genehmigung nicht — es ist ein Ablehnungsgrund. Blockierend ist eine unbeantwortete Pflichtprüfung",
+        "hint": "Ein «Problem» blockiert die Genehmigung nicht — es ist ein Ablehnungsgrund. Blockierend ist eine unbeantwortete Pflichtprüfung.",
         "errors": {
           "note_required": "Schreibe eine Begründung — mindestens 3 Zeichen",
           "unknown_check": "Diese Prüfung gehört nicht zu diesem Antragstyp",
@@ -1155,8 +1155,8 @@
         "locale": "Kontosprache",
         "body": "Was die Person geschrieben hat",
         "sent": "Gesendet",
-        "hint": "Die Person liest deine Antworten im obigen Thread; das Schließen der Anfrage sendet ihr außerdem eine Benachrichtigung in ihrer Kontosprache",
-        "singleSignOff": "Eine Support-Anfrage braucht eine Unterschrift: Ihr Schließen veröffentlicht nichts"
+        "hint": "Die Person liest deine Antworten im obigen Thread; das Schließen der Anfrage sendet ihr außerdem eine Benachrichtigung in ihrer Kontosprache.",
+        "singleSignOff": "Eine Support-Anfrage braucht eine Unterschrift: Ihr Schließen veröffentlicht nichts."
       },
       "dispute": {
         "title": "Rückgabe-Streitfall",
@@ -1165,7 +1165,7 @@
         "sellerAnswer": "Antwort des Verkäufers",
         "silent": "stillschweigend — nicht rechtzeitig geantwortet",
         "noPhotos": "Keine Fotos angehängt",
-        "hint": "Mit der Zustimmung bestätigen Sie die Rückgabe und heben den Beleg des Verkäufers auf; mit der Ablehnung bleibt die Weigerung in Kraft. Trientes bewegt kein Geld: Die Rückerstattung erfolgt auf demselben Weg wie die Zahlung",
+        "hint": "Mit der Zustimmung bestätigen Sie die Rückgabe und heben den Beleg des Verkäufers auf; mit der Ablehnung bleibt die Weigerung in Kraft. Trientes bewegt kein Geld: Die Rückerstattung erfolgt auf demselben Weg wie die Zahlung.",
         "consumerBody": "Verbraucherschutz in {country}",
         "state": {
           "waiting": "wartet auf den Verkäufer",
@@ -1577,7 +1577,7 @@
       },
       "tax": {
         "title": "Steuerprofil des Landes",
-        "subtitle": "Ausgefüllt von der Plattform zusammen mit einem Steuerberater dieses Landes. Verkäufer sehen dies als Orientierungshilfe und bestätigen es selbst: Wir machen die Rechenarbeit und drucken, was der Verkäufer erklärt – wir wenden das Steuerrecht nicht an",
+        "subtitle": "Ausgefüllt von der Plattform zusammen mit einem Steuerberater dieses Landes. Verkäufer sehen dies als Orientierungshilfe und bestätigen es selbst: Wir machen die Rechenarbeit und drucken, was der Verkäufer erklärt – wir wenden das Steuerrecht nicht an.",
         "rates": "Mehrwertsteuersätze und die Tätigkeiten, für die sie gelten",
         "ratePercent": "Satz, Prozent",
         "addRate": "Satz hinzufügen",
@@ -1595,7 +1595,7 @@
         "regimeNone": "Nicht festgelegt",
         "regimeVat": "Umsatzsteuerpflichtig",
         "regimeNotVat": "Kein Mehrwertsteuerzahler (Kleinunternehmen)",
-        "regimeHint": "Eine Quittung kennt nur zwei Regime: Mehrwertsteuer drucken oder nicht. Ein von der Mehrwertsteuer befreites Kleinunternehmen ist das zweite plus die Schwelle unten",
+        "regimeHint": "Eine Quittung kennt nur zwei Regime: Mehrwertsteuer drucken oder nicht. Ein von der Mehrwertsteuer befreites Kleinunternehmen ist das zweite plus die Schwelle unten.",
         "currency": "Währung der Schwellenwerte",
         "currencyHint": "Ein Schwellenwert von 55 000 ohne Währung ist keine Zahl.",
         "smallBusinessLimit": "Schwelle für Kleinunternehmen",
@@ -1668,24 +1668,24 @@
         "edit": "Stufe bearbeiten",
         "newKey": "Schlüssel (lateinische Buchstaben, Ziffern, Bindestrich)",
         "titleField": "Name, der den Leuten angezeigt wird",
-        "titleHint": "Leer lassen für die vier nativen Stufen: Ihre Namen kommen aus den Übersetzungen",
+        "titleHint": "Leer lassen für die vier nativen Stufen: Ihre Namen kommen aus den Übersetzungen.",
         "save": "Stufe speichern",
         "remove": "Stufe entfernen",
         "removeConfirm": "Zum Entfernen erneut drücken",
         "saved": "Stufe gespeichert",
         "removed": "Stufe entfernt",
-        "nativeTitleHint": "Native Stufe: Der Name kommt aus den Übersetzungen, außer du legst einen eigenen fest",
+        "nativeTitleHint": "Native Stufe: Der Name kommt aus den Übersetzungen, außer du legst einen eigenen fest.",
         "close": "Schließen"
       },
       "sellers": {
         "heading": "Anbieter und ihre Sätze",
-        "hint": "Die Sätze werden vom Anbieter in seinem eigenen Konto festgelegt; hier sind sie nur lesbar",
+        "hint": "Die Sätze werden vom Anbieter in seinem eigenen Konto festgelegt; hier sind sie nur lesbar.",
         "company": "Anbieter",
         "base": "Auf alles",
         "categories": "Nach Kategorie",
         "best": "Bester Satz",
         "none": "Kein Satz festgelegt",
-        "empty": "Noch kein Anbieter hat Cashback angekündigt"
+        "empty": "Noch kein Anbieter hat Cashback angekündigt."
       },
       "summary": {
         "receipts": "Belege im Netzwerk",
@@ -1709,30 +1709,30 @@
         "empty": "Noch keine Belege",
         "cancelled": "storniert",
         "completed": "abgeschlossen",
-        "more": "Es werden die letzten {count} Belege angezeigt"
+        "more": "Es werden die letzten {count} Belege angezeigt."
       },
       "clients": {
         "heading": "Kunden",
-        "hint": "Ein Käufer erscheint hier, sobald er einen Beleg einlöst: Der Anbieter kann niemanden von Hand hinzufügen",
+        "hint": "Ein Käufer erscheint hier, sobald er einen Beleg einlöst: Der Anbieter kann niemanden von Hand hinzufügen.",
         "client": "Käufer",
         "level": "Stufe",
         "turnover": "Umsatz",
         "receipts": "Belege",
         "notMeasured": "nicht gemessen",
-        "empty": "Noch hat kein Käufer einen Beleg eingelöst"
+        "empty": "Noch hat kein Käufer einen Beleg eingelöst."
       },
       "error": {
-        "forbidden": "Dieser Bereich ist für den Plattforminhaber",
-        "currency_invalid": "Wähle eine Währung aus der Liste",
-        "days_invalid": "Gib das Fenster in vollen Tagen ein, von 1 bis 3650",
-        "key_invalid": "Der Schlüssel darf lateinische Buchstaben, Ziffern und Bindestriche enthalten, 2 bis 24 Zeichen",
-        "key_taken": "Ein Level mit diesem Schlüssel existiert bereits",
-        "min_invalid": "Gib die Umsatzschwelle als Zahl ein, 0 oder mehr",
-        "bonus_invalid": "Gib den Bonus in Prozentpunkten ein, von 0 bis 100",
-        "min_taken": "Ein anderes Level beginnt bereits bei diesem Umsatz",
-        "not_found": "Dieses Level existiert nicht mehr",
-        "last_level": "Die Leiter darf nicht leer sein: Mindestens ein Level muss bleiben",
-        "base_required": "Das niedrigste Level muss bei einem Umsatz von null beginnen"
+        "forbidden": "Dieser Bereich ist für den Plattforminhaber.",
+        "currency_invalid": "Wähle eine Währung aus der Liste.",
+        "days_invalid": "Gib das Fenster in vollen Tagen ein, von 1 bis 3650.",
+        "key_invalid": "Der Schlüssel darf lateinische Buchstaben, Ziffern und Bindestriche enthalten, 2 bis 24 Zeichen.",
+        "key_taken": "Ein Level mit diesem Schlüssel existiert bereits.",
+        "min_invalid": "Gib die Umsatzschwelle als Zahl ein, 0 oder mehr.",
+        "bonus_invalid": "Gib den Bonus in Prozentpunkten ein, von 0 bis 100.",
+        "min_taken": "Ein anderes Level beginnt bereits bei diesem Umsatz.",
+        "not_found": "Dieses Level existiert nicht mehr.",
+        "last_level": "Die Leiter darf nicht leer sein: Mindestens ein Level muss bleiben.",
+        "base_required": "Das niedrigste Level muss bei einem Umsatz von null beginnen."
       }
     }
   },
@@ -1882,7 +1882,7 @@
     "transfers": "Umstiege: {count}",
     "transitDirect": "Direkt",
     "noTransit": "Keine ÖPNV-Route hier",
-    "dataNote": "Orte von OpenStreetMap-Mitwirkenden (Krypto-Zahlungs-Tags); Routing durch OSRM (zu Fuß/Auto) und Transitous (öffentlicher Nahverkehr); Geokodierung durch Nominatim. Die Abdeckung ist gemeinschaftsbasiert und verzerrt zugunsten von Bitcoin/Lightning",
+    "dataNote": "Orte von OpenStreetMap-Mitwirkenden (Krypto-Zahlungs-Tags); Routing durch OSRM (zu Fuß/Auto) und Transitous (öffentlicher Nahverkehr); Geokodierung durch Nominatim. Die Abdeckung ist gemeinschaftsbasiert und verzerrt zugunsten von Bitcoin/Lightning.",
     "watchVideo": "Beobachten",
     "streetview": "Umgebung",
     "streetviewTitle": "Rund um diesen Punkt",
@@ -2052,10 +2052,10 @@
       "offset": "{distance} abseits der Straße",
       "cashback": "{percent}% Cashback",
       "cashbackUpTo": "bis zu {percent}% Cashback",
-      "more": "{count} weitere entlang der Strecke — Interessen oder Korridor eingrenzen",
+      "more": "{count} weitere entlang der Strecke — Interessen oder Korridor eingrenzen.",
       "truncated": "Zu viele Orte entlang dieser Route; die Liste ist nicht vollständig.",
       "guestHint": "Melde dich an, um auszuwählen, nach welchen Orten gesucht werden soll.",
-      "prefsHint": "Interessen und der Korridor liegen in deinem Konto",
+      "prefsHint": "Interessen und der Korridor liegen in deinem Konto.",
       "cryptoOnly": "Dies sind Orte, die Krypto akzeptieren — nicht jeder Stopp auf der Strecke.",
       "markHint": "Ein markierter Ort ist eine Erinnerung, kein Umweg: Die Route bleibt wie sie ist, und die Stimme informiert dich, bevor du ihn erreichst.",
       "open": "Auf Karte anzeigen",
@@ -2155,8 +2155,8 @@
       "timezone_invalid": "Unbekannte Zeitzone.",
       "category_invalid": "Unbekannte Geschäftsart.",
       "return_days_invalid": "Die Rückgabefrist muss eine ganze Anzahl von Tagen sein, 0 bis 365.",
-      "industry_invalid": "Wähle eine Branche aus der Liste",
-      "industry_custom_has_link": "Entferne den Link aus deinem eigenen Tag — für Links auf unseren Seiten sind wir verantwortlich",
+      "industry_invalid": "Wähle eine Branche aus der Liste.",
+      "industry_custom_has_link": "Entferne den Link aus deinem eigenen Tag — für Links auf unseren Seiten sind wir verantwortlich.",
       "registration_number_invalid": "Registrierungsnummer prüfen: 2 bis 40 Zeichen, keine Links.",
       "tax_number_invalid": "Steuernummer prüfen: 2 bis 40 Zeichen, keine Links."
     },
@@ -2232,7 +2232,7 @@
       "subtitleHiring": "Sie können Einladungslinks ausstellen und widerrufen. Das Team selbst wird vom Inhaber verwaltet.",
       "specialistProfile": "Spezialistenprofil",
       "actsForCompany": "Kann Aufträge im Namen des Unternehmens annehmen",
-      "actsForCompanyHint": "Ihre öffentliche Expertenkarte zeigt, dass sie im Auftrag Ihres Unternehmens arbeiten. Nur Sie können dies aktivieren",
+      "actsForCompanyHint": "Ihre öffentliche Expertenkarte zeigt, dass sie im Auftrag Ihres Unternehmens arbeiten. Nur Sie können dies aktivieren.",
       "actsForCompanyOn": "Nimmt Aufträge im Namen des Unternehmens an",
       "pending": {
         "title": "Einladungen, die auf eine Antwort warten",
@@ -2282,7 +2282,7 @@
       "uploadHint": "PDF / PNG / JPG — bis 8 MB",
       "startCta": "Unternehmen verifizieren",
       "manageCta": "Verifizierungsdokumente",
-      "whatIsIt": "Prüfung der juristischen Person anhand deiner Registrierungsunterlagen. Nach Bestehen tragen deine öffentliche Seite und die Suchergebnisse ein ✓"
+      "whatIsIt": "Prüfung der juristischen Person anhand deiner Registrierungsunterlagen. Nach Bestehen tragen deine öffentliche Seite und die Suchergebnisse ein ✓."
     },
     "viewPublic": "Öffentliche Seite öffnen",
     "photos": "Foto-Galerie",
@@ -2664,7 +2664,7 @@
       "profile": {
         "title": "Leitfaden aus dem Länderprofil",
         "regime": "Vorgeschlagenes System für Ihr Land: {regime}",
-        "needsReview": "Ihr Regime weicht von dem für dieses Land vorgeschlagenen ab — es muss von Ihrem Steuerberater überprüft werden. Wir ändern selbst nichts",
+        "needsReview": "Ihr Regime weicht von dem für dieses Land vorgeschlagenen ab — es muss von Ihrem Steuerberater überprüft werden. Wir ändern selbst nichts.",
         "activity": {
           "goods": "Waren",
           "services": "Dienstleistungen",
@@ -2691,8 +2691,8 @@
           "ANNUAL": "jährlich",
           "NONE": "nicht erforderlich"
         },
-        "reviewedOn": "Steuerteil des Profils geprüft am {date}",
-        "notReviewed": "Der Steuerteil dieses Profils wurde noch nicht von einem Steuerberater geprüft — behandle ihn als Entwurf"
+        "reviewedOn": "Steuerteil des Profils geprüft am {date}.",
+        "notReviewed": "Der Steuerteil dieses Profils wurde noch nicht von einem Steuerberater geprüft — behandle ihn als Entwurf."
       }
     },
     "attention": {
@@ -2757,9 +2757,9 @@
         "forbidden": "Nur der Inhaber kann Aktivitäten und Module ändern.",
         "unauth": "Melden Sie sich erneut an.",
         "not_found": "Unternehmen nicht gefunden.",
-        "mode_invalid": "Diesen Arbeitsmodus kennen wir nicht"
+        "mode_invalid": "Diesen Arbeitsmodus kennen wir nicht."
       },
-      "offCount": "Sektionen deaktiviert: {count}. Öffnen, um Kasse, Berichte oder Zahlungen zu aktivieren",
+      "offCount": "Sektionen deaktiviert: {count}. Öffnen, um Kasse, Berichte oder Zahlungen zu aktivieren.",
       "mode": {
         "heading": "Arbeitsmodus",
         "hint": "Nur Werbung bedeutet keine Kasse, keine Berichte und keine Zahlungsannahme — das Konto behält nur die Ausstellung und die Karte. Du kannst das jederzeit ändern.",
@@ -2809,11 +2809,11 @@
         "publish": "Das Unternehmen ist im Schaufenster."
       },
       "waiting": {
-        "publish": "Die Bewerbung liegt bei einer Moderation – von dir ist nichts weiter nötig"
+        "publish": "Die Bewerbung liegt bei einer Moderation – von dir ist nichts weiter nötig."
       },
       "blocked": {
-        "kyb": "Öffnet nach Genehmigung der Firmenprüfung (KYB)",
-        "suspended": "Das Unternehmen wurde von der Aufsicht aus dem Showcase entfernt – der Grund steht auf der Karte"
+        "kyb": "Öffnet nach Genehmigung der Firmenprüfung (KYB).",
+        "suspended": "Das Unternehmen wurde von der Aufsicht aus dem Showcase entfernt – der Grund steht auf der Karte."
       },
       "need": {
         "displayName": "Anzeigename",
@@ -2829,10 +2829,10 @@
       },
       "kyb": {
         "heading": "Firmenprüfung (KYB)",
-        "none": "Nicht eingereicht. Wird für die Zahlungsannahme benötigt, aber nicht für den Showcase oder die Kasse",
-        "waiting": "Die Dokumente liegen bei einer Moderation – von dir ist nichts weiter nötig",
-        "approved": "Genehmigt. Zahlungsannahme ist freigeschaltet",
-        "rejected": "Die Prüfung wurde nicht akzeptiert. Behebe, was unten genannt ist, und reiche erneut ein",
+        "none": "Nicht eingereicht. Wird für die Zahlungsannahme benötigt, aber nicht für den Showcase oder die Kasse.",
+        "waiting": "Die Dokumente liegen bei einer Moderation – von dir ist nichts weiter nötig.",
+        "approved": "Genehmigt. Zahlungsannahme ist freigeschaltet.",
+        "rejected": "Die Prüfung wurde nicht akzeptiert. Behebe, was unten genannt ist, und reiche erneut ein.",
         "cta": "Dokumente einreichen"
       }
     },
@@ -2997,9 +2997,9 @@
         "unauth": "Melde dich erneut an.",
         "not_member": "Du bist nicht in diesem Team.",
         "last_owner": "Du bist der einzige Inhaber — übergib das Unternehmen zuerst.",
-        "contract_live": "Sie arbeiten hier auf Vertragsbasis – reichen Sie eine Kündigung ein, statt einfach zu gehen"
+        "contract_live": "Sie arbeiten hier auf Vertragsbasis – reichen Sie eine Kündigung ein, statt einfach zu gehen."
       },
-      "leaveBlockedByContract": "Sie arbeiten hier auf Vertragsbasis: Ein Austritt erfordert eine Kündigung mit Kündigungsfrist",
+      "leaveBlockedByContract": "Sie arbeiten hier auf Vertragsbasis: Ein Austritt erfordert eine Kündigung mit Kündigungsfrist.",
       "myContract": "Mein Vertrag",
       "contractState": "Vertrag Nr. {number} · {state}",
       "openContract": "Vertrag öffnen"
@@ -3249,7 +3249,7 @@
         "visibility_invalid": "Wir konnten die Sichtbarkeitseinstellungen nicht lesen.",
         "level_invalid": "Unbekanntes Sichtbarkeitsniveau."
       },
-      "levelsHint": "„Unternehmen“ meint die Unternehmen, mit denen du zusammenarbeitest – die, bei denen du Teammitglied bist",
+      "levelsHint": "„Unternehmen“ meint die Unternehmen, mit denen du zusammenarbeitest – die, bei denen du Teammitglied bist.",
       "changedList": "Geändert: {fields}"
     }
   },
@@ -3710,7 +3710,8 @@
         "exchange_unreachable": "die Börse war nicht erreichbar, wir versuchen es erneut",
         "exchange_error": "die Börse antwortete unverständlich, wir versuchen es erneut",
         "coin_closed": "Einzahlungen und Auszahlungen hier geschlossen",
-        "asset_closed": "Handel hier geschlossen"
+        "asset_closed": "Handel hier geschlossen",
+        "quote_refused": "Unsere Börse konnte dieses Paar gerade nicht quotieren — der Preis unten ist der letzte, der bestätigt wurde."
       },
       "otc": "OTC",
       "otcHint": "Over-the-counter: Die Gelder werden direkt mit dem Anbieter ausgetauscht, außerhalb des Orderbuchs.",
@@ -4753,7 +4754,7 @@
       },
       "autodraft": {
         "subject": "Bestand wird knapp",
-        "body": "{company}: Der Bestand ist unter den Schwellenwert gefallen, daher wartet ein Entwurf einer Einkaufsbestellung auf Sie. Es wurde nichts gesendet — prüfen Sie sie und senden Sie sie selbst"
+        "body": "{company}: Der Bestand ist unter den Schwellenwert gefallen, daher wartet ein Entwurf einer Einkaufsbestellung auf Sie. Es wurde nichts gesendet — prüfen Sie sie und senden Sie sie selbst."
       },
       "approval": {
         "subject": "Eine Bestellung benötigt Ihre Genehmigung",
@@ -4932,17 +4933,17 @@
       },
       "remindManual": {
         "subject": "Erinnerung: {name}",
-        "body": "{company} erinnert dich an {name} am {when}"
+        "body": "{company} erinnert dich an {name} am {when}."
       },
       "thanks": {
         "subject": "Danke für Ihren Besuch: {name}",
-        "body": "{company} bedankt sich bei Ihnen für den Kurs „{name}“ am {when}.\n\nWenn Sie eine Minute Zeit haben, bewerten Sie bitte den Kurs und den Lehrer – das hilft anderen bei der Auswahl"
+        "body": "{company} bedankt sich bei Ihnen für den Kurs „{name}“ am {when}.\n\nWenn Sie eine Minute Zeit haben, bewerten Sie bitte den Kurs und den Lehrer – das hilft anderen bei der Auswahl."
       },
       "praise": {
         "subject": "Lob von der Lehrkraft: {name}",
         "mark": "Lob von der Lehrkraft:",
         "markPlain": "Deine Arbeit in diesem Kurs wurde von der Lehrkraft gelobt.",
-        "body": "{company} · „{name}“\n\nDeine Arbeit in diesem Kurs wurde von der Lehrkraft gelobt"
+        "body": "{company} · „{name}“\n\nDeine Arbeit in diesem Kurs wurde von der Lehrkraft gelobt."
       }
     },
     "passes": {
@@ -5007,7 +5008,7 @@
       },
       "recall_seller_untouched": {
         "subject": "Rückrufhinweis: {name}",
-        "body": "Der Hersteller hat Chargen von {name} zurückgerufen. Chargen: {batches}. Grund: {reason}. Anweisung für Käufer: {instruction}\n\nKeine Ihrer Chargen ist betroffen, daher bleibt Ihr Preis am Regal. Bitte prüfen Sie die Codes auf der Verpackung selbst — wir sehen unsere Unterlagen, Sie sehen die Schachteln"
+        "body": "Der Hersteller hat Chargen von {name} zurückgerufen. Chargen: {batches}. Grund: {reason}. Anweisung für Käufer: {instruction}\n\nKeine Ihrer Chargen ist betroffen, daher bleibt Ihr Preis am Regal. Bitte prüfen Sie die Codes auf der Verpackung selbst — wir sehen unsere Unterlagen, Sie sehen die Schachteln."
       },
       "buyer_lot": {
         "subject": "Rückrufhinweis: Ihr {name}",
@@ -5121,7 +5122,7 @@
     "productNote": {
       "mentioned": {
         "subject": "Du wurdest im Arbeitsbereich von «{product}» erwähnt",
-        "body": "Eine Notiz zu einem Block des Passes «{product}» erwähnt dich"
+        "body": "Eine Notiz zu einem Block des Passes «{product}» erwähnt dich."
       }
     },
     "accountDeleted": {
@@ -5135,15 +5136,15 @@
       },
       "reply": {
         "subject": "{company} hat geantwortet",
-        "body": "Neue Antwort in deinem Gespräch mit {company}"
+        "body": "Neue Antwort in deinem Gespräch mit {company}."
       },
       "cvAsked": {
         "subject": "{company} bittet um deinen Lebenslauf",
-        "body": "{company} möchte deinen Lebenslauf sehen. Du entscheidest, was du freigibst"
+        "body": "{company} möchte deinen Lebenslauf sehen. Du entscheidest, was du freigibst."
       },
       "personReplied": {
         "subject": "Eine Fachkraft hat {company} geantwortet",
-        "body": "Es gibt eine neue Antwort in einem Gespräch mit einer Fachkraft"
+        "body": "Es gibt eine neue Antwort in einem Gespräch mit einer Fachkraft."
       }
     },
     "referral": {
@@ -5216,7 +5217,7 @@
       "kyb": {
         "approved": {
           "subject": "Verifizierung genehmigt: {name}",
-          "text": "🔒 Verifizierung von „{name}“ wurde genehmigt. Ihr Unternehmen zeigt nun ein verifiziertes Abzeichen"
+          "text": "🔒 Verifizierung von „{name}“ wurde genehmigt. Ihr Unternehmen zeigt nun ein verifiziertes Abzeichen."
         },
         "rejected": {
           "subject": "Verifizierung nicht genehmigt: {name}",
@@ -5285,7 +5286,7 @@
     "teamInvite": {
       "accepted": {
         "subject": "Teameinladung angenommen",
-        "text": "🤝 Teameinladung an „{company}“: akzeptiert von {who}"
+        "text": "🤝 Teameinladung an „{company}“: akzeptiert von {who}."
       },
       "declined": {
         "subject": "Teameinladung abgelehnt",
@@ -5316,7 +5317,7 @@
       },
       "notice": {
         "subject": "Kündigungsschreiben von {company}",
-        "text": "{company} hat dir eine Kündigung geschickt. Letzter Arbeitstag: {lastDay}"
+        "text": "{company} hat dir eine Kündigung geschickt. Letzter Arbeitstag: {lastDay}."
       },
       "accepted": {
         "subject": "Kündigung akzeptiert: {position}",
@@ -5338,49 +5339,49 @@
     "returns": {
       "requested": {
         "subject": "Ein Käufer bittet um Rückgabe des Belegs Nr. {number}",
-        "text": "Für Beleg Nr. {number} ist eine Rückgabeanfrage eingegangen. Antworte innerhalb von drei Werktagen – der Käufer sieht den Countdown ebenfalls"
+        "text": "Für Beleg Nr. {number} ist eine Rückgabeanfrage eingegangen. Antworte innerhalb von drei Werktagen – der Käufer sieht den Countdown ebenfalls."
       },
       "disputed": {
         "subject": "Ein Streitfall wurde zu Beleg Nr. {number} eröffnet",
-        "text": "Der Käufer hat einen Streitfall zu Beleg Nr. {number} eröffnet. Ab hier entscheidet Trientes, nicht der Verkäufer"
+        "text": "Der Käufer hat einen Streitfall zu Beleg Nr. {number} eröffnet. Ab hier entscheidet Trientes, nicht der Verkäufer."
       },
       "answer": {
         "ACCEPTED": {
           "subject": "Der Verkäufer hat deine Rückgabe akzeptiert",
-          "text": "Beleg Nr. {number} ist storniert. Das Geld kommt vom Verkäufer außerhalb der Plattform zurück"
+          "text": "Beleg Nr. {number} ist storniert. Das Geld kommt vom Verkäufer außerhalb der Plattform zurück."
         },
         "EXCHANGE": {
           "subject": "Der Verkäufer bietet einen Umtausch an",
-          "text": "Der Verkäufer hat auf deine Anfrage zu Beleg Nr. {number} geantwortet und bietet einen Umtausch an"
+          "text": "Der Verkäufer hat auf deine Anfrage zu Beleg Nr. {number} geantwortet und bietet einen Umtausch an."
         },
         "REPAIR": {
           "subject": "Der Verkäufer bietet eine Reparatur an",
-          "text": "Der Verkäufer hat auf deine Anfrage zu Beleg Nr. {number} geantwortet und bietet eine Reparatur an"
+          "text": "Der Verkäufer hat auf deine Anfrage zu Beleg Nr. {number} geantwortet und bietet eine Reparatur an."
         },
         "PARTIAL": {
           "subject": "Der Verkäufer bietet eine teilweise Rückerstattung an",
-          "text": "Der Verkäufer hat auf deine Anfrage zu Beleg Nr. {number} geantwortet und bietet eine teilweise Rückerstattung an"
+          "text": "Der Verkäufer hat auf deine Anfrage zu Beleg Nr. {number} geantwortet und bietet eine teilweise Rückerstattung an."
         },
         "REJECTED": {
           "subject": "Der Verkäufer hat deine Rückgabe abgelehnt",
-          "text": "Der Verkäufer hat deine Anfrage zu Beleg Nr. {number} abgelehnt. Wenn du nicht einverstanden bist, kannst du einen Streitfall eröffnen"
+          "text": "Der Verkäufer hat deine Anfrage zu Beleg Nr. {number} abgelehnt. Wenn du nicht einverstanden bist, kannst du einen Streitfall eröffnen."
         }
       },
       "dispute": {
         "returned": {
           "subject": "Trientes hat deine Rückgabe bestätigt",
-          "text": "Beleg Nr. {number} ist storniert. Das Geld kommt vom Verkäufer außerhalb der Plattform zurück"
+          "text": "Beleg Nr. {number} ist storniert. Das Geld kommt vom Verkäufer außerhalb der Plattform zurück."
         },
         "kept": {
           "subject": "Trientes hat die Ablehnung des Verkäufers bestätigt",
-          "text": "Wir haben den Streitfall zu Beleg Nr. {number} geprüft und die Ablehnung des Verkäufers bestätigt. Der Grund steht auf der Belegseite"
+          "text": "Wir haben den Streitfall zu Beleg Nr. {number} geprüft und die Ablehnung des Verkäufers bestätigt. Der Grund steht auf der Belegseite."
         }
       }
     },
     "gift": {
       "offered": {
         "subject": "Ein Geschenk für dich von {giver}",
-        "text": "{giver} schenkt dir «{title}» auf Trientes. Öffne den Link, um es anzunehmen"
+        "text": "{giver} schenkt dir «{title}» auf Trientes. Öffne den Link, um es anzunehmen."
       },
       "offeredAnon": {
         "subject": "Für dich wartet ein Geschenk",
@@ -5394,7 +5395,7 @@
   },
   "captcha": {
     "title": "Setze das Zeichen zusammen",
-    "hint": "Ziehe das orangefarbene Teil an die richtige Stelle — das Zeichen muss zusammenpassen",
+    "hint": "Ziehe das orangefarbene Teil an die richtige Stelle — das Zeichen muss zusammenpassen.",
     "idle": "Ein Teil ist fehl am Platz",
     "ok": "Das Zeichen ist vollständig",
     "bad": "Nicht ganz — versuche es noch einmal",
@@ -5649,12 +5650,12 @@
       "PASS": "Pass oder Paket"
     },
     "kindAbout": {
-      "GOODS": "In Stückzahl, Gewicht oder Volumen gezählt; wird im Regal aufbewahrt",
-      "DIGITAL": "Eine Lizenz, ein Code oder ein Download; nichts zum Lagern",
-      "SERVICE": "Arbeit durch eine Fachkraft, vor Ort oder bei Ihnen",
-      "CLASS": "Plätze in einem festgelegten Termin: eine Unterrichtsstunde, ein Training, ein Workshop",
-      "BOOKING": "Eine Ressource für ein Zeitintervall: ein Tisch, ein Raum, ein Ladegerät",
-      "PASS": "Eine Anzahl von Besuchen oder ein Zeitraum: zehn Kurse, ein Monat"
+      "GOODS": "In Stückzahl, Gewicht oder Volumen gezählt; wird im Regal aufbewahrt.",
+      "DIGITAL": "Eine Lizenz, ein Code oder ein Download; nichts zum Lagern.",
+      "SERVICE": "Arbeit durch eine Fachkraft, vor Ort oder bei Ihnen.",
+      "CLASS": "Plätze in einem festgelegten Termin: eine Unterrichtsstunde, ein Training, ein Workshop.",
+      "BOOKING": "Eine Ressource für ein Zeitintervall: ein Tisch, ein Raum, ein Ladegerät.",
+      "PASS": "Eine Anzahl von Besuchen oder ein Zeitraum: zehn Kurse, ein Monat."
     },
     "allKinds": "Alle Arten",
     "level": {
@@ -6348,7 +6349,7 @@
     "ask": {
       "note": "Ihre Frage geht in das Postfach des Verkäufers; die Antwort landet in Ihren «Nachrichten an Shops».",
       "button": "Verkäufer fragen",
-      "member": "Das ist dein eigener Store – antworte über dein Unternehmenskonto"
+      "member": "Das ist dein eigener Store – antworte über dein Unternehmenskonto."
     },
     "referralBadge": "Empfohlen von {who}"
   },
@@ -6690,34 +6691,34 @@
         "category": "Wähle eine Kataloggruppe.",
         "direction": "Wähle eine Ausrichtung — sie bestimmt, was wir als Nächstes fragen.",
         "photos": "Füge mindestens ein Foto hinzu: Ohne Titelbild kann die Karte nicht veröffentlicht werden.",
-        "name": "Gib zuerst einen Namen ein — ein Pass ohne Namen kann nicht gespeichert werden",
-        "passport": "Speichere zuerst die Grundlagen: Dieser Schritt schreibt in den Pass"
+        "name": "Gib zuerst einen Namen ein — ein Pass ohne Namen kann nicht gespeichert werden.",
+        "passport": "Speichere zuerst die Grundlagen: Dieser Schritt schreibt in den Pass."
       },
       "find": {
-        "hint": "Es könnte bereits ein Pass in der Trientes-Cloud existieren — dann fügst du nur dein eigenes Angebot hinzu statt eines zweiten Passes",
+        "hint": "Es könnte bereits ein Pass in der Trientes-Cloud existieren — dann fügst du nur dein eigenes Angebot hinzu statt eines zweiten Passes.",
         "placeholder": "Name, Marke oder Barcode",
         "search": "Suchen",
-        "nothing": "Nichts gefunden. Erstelle unten einen neuen Pass",
+        "nothing": "Nichts gefunden. Erstelle unten einen neuen Pass.",
         "sellThis": "Das verkaufe ich",
         "alreadyMine": "Du verkaufst es bereits",
-        "createHint": "Diesen Pass gibt es noch nicht? Erstelle einen neuen — er gehört dir zum Ausfüllen",
+        "createHint": "Diesen Pass gibt es noch nicht? Erstelle einen neuen — er gehört dir zum Ausfüllen.",
         "createNew": "Neuen Pass erstellen",
         "askAccess": "Berechtigung anfragen",
         "dealersOnly": "Nur autorisierte Händler"
       },
       "category": {
-        "hint": "Die Kategorie bestimmt, welche Merkmale als Nächstes abgefragt werden",
+        "hint": "Die Kategorie bestimmt, welche Merkmale als Nächstes abgefragt werden.",
         "directionHint": "Die Ausrichtung bestimmt, was wir als Nächstes fragen: Niveau, Dauer, was mitzubringen ist.",
         "autoGroup": "Die Kataloggruppe füllt sich von selbst aus — wir fragen sie nicht doppelt ab.",
         "noDirections": "Kursausrichtungen werden hier nicht angezeigt: Sie gibt es nur für Kurse und Pässe.",
         "title": "Kataloggruppe"
       },
       "offer": {
-        "hint": "Preis, Einheit und Cashback gehören nur dir: Der Pass bleibt geteilt"
+        "hint": "Preis, Einheit und Cashback gehören nur dir: Der Pass bleibt geteilt."
       },
       "finish": {
         "loading": "Pass wird geprüft…",
-        "publishedHint": "Der Pass ist in der Trientes-Cloud veröffentlicht und dein Angebot steht im Schaufenster",
+        "publishedHint": "Der Pass ist in der Trientes-Cloud veröffentlicht und dein Angebot steht im Schaufenster.",
         "viewAsBuyer": "Als Käufer ansehen",
         "toPassport": "Passport im Konto öffnen",
         "claimHint": "Du hast angegeben, dass dies dein eigenes Produkt ist. Bestätige die Herstellerrechte, dann erhält die Karte ein Markenzeichen.",
@@ -6726,22 +6727,22 @@
       "preview": {
         "heading": "So sieht es der Käufer",
         "namePlaceholder": "Noch kein Name",
-        "note": "Die Karte im Katalog. Die ganze Seite öffnet sich über den Link unten",
+        "note": "Die Karte im Katalog. Die ganze Seite öffnet sich über den Link unten.",
         "openPage": "Pass-Seite öffnen",
         "show": "Vorschau",
         "hide": "Vorschau ausblenden"
       },
       "saveNext": "Speichern und weiter",
       "formats": {
-        "hint": "Eine Klasse, bis zu drei Formate. Wähle, was du tatsächlich anbietest — es werden nur die für diese Richtung erlaubten Formate angezeigt",
+        "hint": "Eine Klasse, bis zu drei Formate. Wähle, was du tatsächlich anbietest — es werden nur die für diese Richtung erlaubten Formate angezeigt.",
         "save": "Diese Formate erstellen",
-        "pickOne": "Wähle mindestens ein Format",
+        "pickOne": "Wähle mindestens ein Format.",
         "ready": "Erstellt",
-        "tabsHint": "Jedes Format hat eigenen Preis, Cashback und Zeitplan — öffne es, um sie auszufüllen",
+        "tabsHint": "Jedes Format hat eigenen Preis, Cashback und Zeitplan — öffne es, um sie auszufüllen.",
         "toTab": "Öffne «{name}»: Preis und Zeitplan"
       },
       "policy": {
-        "hint": "Eine Richtlinienvorlage füllt die Einstellungen dieses Passes und Ihres Angebots vorab aus: Verkäuferzugriff, Länder, Preismodus, Cashback, Garantie und Rückgaben. Sie ändern nur, was Sie benötigen",
+        "hint": "Eine Richtlinienvorlage füllt die Einstellungen dieses Passes und Ihres Angebots vorab aus: Verkäuferzugriff, Länder, Preismodus, Cashback, Garantie und Rückgaben. Sie ändern nur, was Sie benötigen.",
         "auto": "Wie in Ihrer Geschäftsrichtlinie",
         "autoNamed": "Derzeit in Kraft: {name}",
         "autoNone": "Sie haben keine Standardrichtlinie — nichts wird vorab ausgefüllt",
@@ -6771,36 +6772,36 @@
       "kind": {
         "hint": "Wir zeigen, was dein Geschäftsbereich üblicherweise hat — {business}.",
         "more": "Etwas anderes — {count} weitere",
-        "note": "Das entscheidet nur eines: wie die Verfügbarkeit gemessen wird — Regal, Zeitplan oder nichts — und welche Schaltfläche der Käufer bekommt"
+        "note": "Das entscheidet nur eines: wie die Verfügbarkeit gemessen wird — Regal, Zeitplan oder nichts — und welche Schaltfläche der Käufer bekommt."
       },
       "photos": {
-        "hint": "Die erste Aufnahme wird zum Titelbild. Fotografiere direkt mit deinem Handy — du kannst mehrere auf einmal auswählen"
+        "hint": "Die erste Aufnahme wird zum Titelbild. Fotografiere direkt mit deinem Handy — du kannst mehrere auf einmal auswählen."
       },
       "name": {
-        "hint": "Was der Käufer zuerst liest. Nach diesem Schritt kann der Pass bereits veröffentlicht werden"
+        "hint": "Was der Käufer zuerst liest. Nach diesem Schritt kann der Pass bereits veröffentlicht werden."
       },
       "desc": {
-        "hint": "Mit deinen eigenen Worten. Du kannst diktieren — der Text landet im Feld und du bearbeitest ihn"
+        "hint": "Mit deinen eigenen Worten. Du kannst diktieren — der Text landet im Feld und du bearbeitest ihn."
       },
       "attrs": {
-        "hint": "Wir fragen nur nach dem, was die Richtung oder Gruppe, die du gewählt hast, tatsächlich hat"
+        "hint": "Wir fragen nur nach dem, was die Richtung oder Gruppe, die du gewählt hast, tatsächlich hat."
       },
       "voice": {
-        "hint": "Der Käufer kann sich die Beschreibung anhören — im Auto oder unterwegs. Dieser Schritt ist optional",
+        "hint": "Der Käufer kann sich die Beschreibung anhören — im Auto oder unterwegs. Dieser Schritt ist optional.",
         "loading": "Kapitel werden gesammelt…",
-        "nothing": "Noch nichts zum Vertonen: Füge eine Beschreibung hinzu"
+        "nothing": "Noch nichts zum Vertonen: Füge eine Beschreibung hinzu."
       },
       "check": {
-        "hint": "So sieht der Käufer die Karte. Die Prüfung liest den Sinn: Widersprüche und übertriebene Versprechen"
+        "hint": "So sieht der Käufer die Karte. Die Prüfung liest den Sinn: Widersprüche und übertriebene Versprechen."
       },
       "skipStep": {
         "photos": "Überspringen — ich fotografiere es später",
         "voice": "Überspringen — ich vertone es später"
       },
       "place": {
-        "piecesHint": "Lege den ersten Bestand ins Regal — der Artikel wird dann als verfügbar angezeigt und der Käufer sieht, wohin er gehen soll",
+        "piecesHint": "Lege den ersten Bestand ins Regal — der Artikel wird dann als verfügbar angezeigt und der Käufer sieht, wohin er gehen soll.",
         "current": "Jetzt auf deinen Regalen: {qty}",
-        "slotsHint": "Die Verfügbarkeit einer Klasse ist ihr Zeitplan: Plätze werden pro Termin gezählt",
+        "slotsHint": "Die Verfügbarkeit einer Klasse ist ihr Zeitplan: Plätze werden pro Termin gezählt.",
         "slotCount": "Termine im Zeitplan: {count}",
         "toSchedule": "Zeitplan öffnen"
       }
@@ -6919,12 +6920,12 @@
         "gtin_taken": "Dieser Barcode gehört bereits zu einem anderen Pass.",
         "gtin_taken_draft": "Dieser Barcode ist bereits einem Pass zugeordnet, der noch ein Entwurf ist.",
         "daily_limit": "Tageslimit neuer Pässe erreicht — fahren Sie morgen fort.",
-        "format_invalid": "Wähle ein Format aus der Liste",
-        "format_not_allowed": "Diese Richtung erlaubt dieses Format nicht",
-        "formats_required": "Wähle mindestens ein Format",
-        "formats_single": "Diese Richtung erlaubt nur ein einzelnes Format, daher gibt es nichts zum Wechseln"
+        "format_invalid": "Wähle ein Format aus der Liste.",
+        "format_not_allowed": "Diese Richtung erlaubt dieses Format nicht.",
+        "formats_required": "Wähle mindestens ein Format.",
+        "formats_single": "Diese Richtung erlaubt nur ein einzelnes Format, daher gibt es nichts zum Wechseln."
       },
-      "formatAxisHint": "«Format» ist eine reservierte Achse: Kurse im Studio und online bleiben Dienstleistungen, ein Videokurs wird zum digitalen Produkt"
+      "formatAxisHint": "«Format» ist eine reservierte Achse: Kurse im Studio und online bleiben Dienstleistungen, ein Videokurs wird zum digitalen Produkt."
     },
     "importLink": "Massen-Upload",
     "lifecycle": {
@@ -7056,7 +7057,7 @@
       "invitePending": "Eingeladen: {blocks}. Warten auf eine Antwort bis {date}",
       "dropInvite": "Einladung zurückziehen",
       "inviteHeading": "Teilnehmer einladen",
-      "inviteHint": "Gib den Benutzernamen der Person ein, die du einlädst. Sie wählt, welche ihrer Firmen dem Passport beitritt: Der Teilnehmer ist eine Firma und ihr eigenes Konto entscheidet, welche Mitarbeitenden am Passport arbeiten. Wenn die Person keine eigene Firma hat, lade sie stattdessen in dein Team ein und gib ihr eine Rolle, die nur den Bereich Produkte öffnet",
+      "inviteHint": "Gib den Benutzernamen der Person ein, die du einlädst. Sie wählt, welche ihrer Firmen dem Passport beitritt: Der Teilnehmer ist eine Firma und ihr eigenes Konto entscheidet, welche Mitarbeitenden am Passport arbeiten. Wenn die Person keine eigene Firma hat, lade sie stattdessen in dein Team ein und gib ihr eine Rolle, die nur den Bereich Produkte öffnet.",
       "identifierPlaceholder": "Benutzername oder E‑Mail",
       "daysLabel": "Zugriffszeitraum in Tagen (leer lassen für keine Begrenzung)",
       "daysPlaceholder": "zum Beispiel 90",
@@ -7622,7 +7623,7 @@
       "hint": "QR-Codes für das Paket: einer für den Pass, einer pro Charge — ein Käufer, der das Paket scannt, sieht, ob seine Charge zurückgerufen wurde.",
       "open": "Etiketten öffnen"
     },
-    "sizeChartHint": "Für Kleidung und Schuhe: Schreiben Sie, wie Ihre Größen US, EU, UK, JP und CN entsprechen. Käufer sehen diese Tabelle, während Sie sie ausfüllen – wir übersetzen die Größen einer Marke nicht in die einer anderen",
+    "sizeChartHint": "Für Kleidung und Schuhe: Schreiben Sie, wie Ihre Größen US, EU, UK, JP und CN entsprechen. Käufer sehen diese Tabelle, während Sie sie ausfüllen – wir übersetzen die Größen einer Marke nicht in die einer anderen.",
     "sizeMeasurePlaceholder": "Brust, Fußlänge…",
     "sizeLabel": "Auf dem Etikett",
     "sizeMeasureCm": "Maß, cm",
@@ -7709,7 +7710,7 @@
       "addStep": "Schritt hinzufügen",
       "removeStep": "Schritt entfernen",
       "moveUp": "Nach oben",
-      "chainFull": "Das ist das Limit: {max} Schritte"
+      "chainFull": "Das ist das Limit: {max} Schritte."
     },
     "workspace": {
       "title": "Passport-Arbeitsbereich",
@@ -7779,7 +7780,7 @@
     "referral": {
       "heading": "Referral-Rate",
       "percent": "Rate für den Empfehlenden, %",
-      "note": "Ihre Standardeinstellung für jeden Verkäufer dieses Artikels: Ein Verkäufer kann seinen eigenen Satz festlegen, und der nähere gewinnt. Leer bedeutet keinerlei Zusage. Es wird noch nichts ausgezahlt: Die Plattform hat kein Wallet"
+      "note": "Ihre Standardeinstellung für jeden Verkäufer dieses Artikels: Ein Verkäufer kann seinen eigenen Satz festlegen, und der nähere gewinnt. Leer bedeutet keinerlei Zusage. Es wird noch nichts ausgezahlt: Die Plattform hat kein Wallet."
     },
     "image": {
       "editPhoto": "✨ Foto {n} mit KI ändern",
@@ -7801,9 +7802,9 @@
       "addPhoto": "Als neues Foto hinzufügen",
       "replacePhoto": "Dieses Foto ersetzen",
       "doAnyway": "Trotzdem machen",
-      "changesProduct": "Diese Bearbeitung ändert den Artikel selbst, nicht nur die Szene. Das Bild muss zeigen, was der Käufer tatsächlich erhält",
+      "changesProduct": "Diese Bearbeitung ändert den Artikel selbst, nicht nur die Szene. Das Bild muss zeigen, was der Käufer tatsächlich erhält.",
       "refused": "Das Modell hat diese Aufgabe abgelehnt.",
-      "aiMarkNote": "Ein gespeichertes Bild wird auf der öffentlichen Karte mit „KI“ markiert. Wir vergeben diese Markierung, und sie kann nicht entfernt werden",
+      "aiMarkNote": "Ein gespeichertes Bild wird auf der öffentlichen Karte mit „KI“ markiert. Wir vergeben diese Markierung, und sie kann nicht entfernt werden.",
       "verdict": {
         "INTACT": "Der Artikel sieht gleich aus — nur die Szene hat sich geändert.",
         "CHANGED": "Achtung: Der Artikel selbst sieht anders aus als auf dem Originalfoto.",
@@ -7833,8 +7834,8 @@
         "not_waiting": "Dieser Auftrag wartet nicht auf eine Bestätigung.",
         "forbidden": "Du kannst diesen Pass nicht bearbeiten.",
         "not_found": "Nicht gefunden.",
-        "gone": "Der Entwurf ist weg — Entwürfe werden einen Tag lang gespeichert",
-        "bad_type": "Die Datei ist kein von uns akzeptiertes Bild"
+        "gone": "Der Entwurf ist weg — Entwürfe werden einen Tag lang gespeichert.",
+        "bad_type": "Die Datei ist kein von uns akzeptiertes Bild."
       }
     },
     "photosPick": "Fotos auswählen",
@@ -7873,7 +7874,7 @@
     "cashback": "Cashback, %",
     "cashbackNote": "Der Cashback-Satz ist Ihr Versprechen an den Käufer. Die Gutschrift beginnt, sobald Zahlungen über die Plattform-Wallet live sind.",
     "referral": "Referral-Satz, %",
-    "referralNote": "Was Sie der Person versprechen, die einen Käufer bringt – nicht der Cashback des Käufers. Lassen Sie es leer, gibt es kein Referral-Programm: Die Schaltfläche «Empfehlen» erscheint nicht auf der Karte. Es wird noch nichts ausgezahlt: Die Plattform hat kein Wallet",
+    "referralNote": "Was Sie der Person versprechen, die einen Käufer bringt – nicht der Cashback des Käufers. Lassen Sie es leer, gibt es kein Referral-Programm: Die Schaltfläche «Empfehlen» erscheint nicht auf der Karte. Es wird noch nichts ausgezahlt: Die Plattform hat kein Wallet.",
     "tax": "Steuersatz, %",
     "taxNote": "Der obige Preis enthält diese Steuer; der Beleg weist sie getrennt aus. Den Steuersatz wählen Sie selbst — wir erteilen keine Steuerberatung.",
     "taxHint": "Übliche Sätze in Ihrem Land, geprüft {date}",
@@ -7952,13 +7953,13 @@
       "reply_hours_invalid": "Die Antwortzeit gilt nur für verhandelbare Modi und muss zwischen 1 und 720 Stunden liegen.",
       "from_qty_invalid": "Der Mischmodus benötigt die Menge, ab der der Preis verhandelbar wird.",
       "from_qty_unexpected": "Diese Menge gehört nur zum Mischmodus.",
-      "cashback_forbidden": "Ihre Unternehmensrichtlinie erlaubt kein Cashback für Angebote",
-      "cashback_out_of_range": "Ihre Unternehmensrichtlinie erlaubt eine andere Cashback-Spanne — prüfen Sie die Richtlinie, bevor Sie den Satz ändern",
+      "cashback_forbidden": "Ihre Unternehmensrichtlinie erlaubt kein Cashback für Angebote.",
+      "cashback_out_of_range": "Ihre Unternehmensrichtlinie erlaubt eine andere Cashback-Spanne — prüfen Sie die Richtlinie, bevor Sie den Satz ändern.",
       "stock_visibility_invalid": "Wählen Sie eine der drei Bestandsoptionen.",
       "stock_low_invalid": "Geben Sie den Schwellenwert «nur noch wenige übrig» als Zahl ein oder lassen Sie ihn leer.",
-      "referral_invalid": "Der Referral-Satz muss zwischen 0,1 und 50 Prozent liegen",
-      "return_below_minimum": "Das Rückgabefenster ist kürzer als das gesetzliche Minimum des Landes — wir können es nicht speichern",
-      "warranty_below_minimum": "Die Garantie ist kürzer als das gesetzliche Minimum des Landes — wir können sie nicht speichern"
+      "referral_invalid": "Der Referral-Satz muss zwischen 0,1 und 50 Prozent liegen.",
+      "return_below_minimum": "Das Rückgabefenster ist kürzer als das gesetzliche Minimum des Landes — wir können es nicht speichern.",
+      "warranty_below_minimum": "Die Garantie ist kürzer als das gesetzliche Minimum des Landes — wir können sie nicht speichern."
     },
     "unitsForKind": "Passt zu diesem Typ",
     "unitsAll": "Alle Einheiten",
@@ -7995,18 +7996,18 @@
     },
     "countries": {
       "label": "Länder, in denen Sie verkaufen",
-      "hint": "Die Genehmigung des Herstellers erfolgt pro Land. Lassen Sie es leer, lesen wir es als Ihr eigenes Land",
+      "hint": "Die Genehmigung des Herstellers erfolgt pro Land. Lassen Sie es leer, lesen wir es als Ihr eigenes Land.",
       "search": "Land finden",
-      "inherited": "Länder sind nicht gesetzt, daher lesen wir sie als Ihr Unternehmensland",
+      "inherited": "Länder sind nicht gesetzt, daher lesen wir sie als Ihr Unternehmensland.",
       "verdict": {
-        "embargo": "{country}: Verkauf durch die Plattform blockiert — das Land steht unter umfassendem Embargo",
-        "banned": "{country}: Der Hersteller erlaubt dort keinen Verkauf",
-        "needs_review": "{country}: Der Hersteller prüft jede Anfrage für dieses Land — fragen Sie nach einer Genehmigung",
-        "not_approved": "{country}: Noch nicht genehmigt — der Hersteller entscheidet, wer wo verkauft"
+        "embargo": "{country}: Verkauf durch die Plattform blockiert — das Land steht unter umfassendem Embargo.",
+        "banned": "{country}: Der Hersteller erlaubt dort keinen Verkauf.",
+        "needs_review": "{country}: Der Hersteller prüft jede Anfrage für dieses Land — fragen Sie nach einer Genehmigung.",
+        "not_approved": "{country}: Noch nicht genehmigt — der Hersteller entscheidet, wer wo verkauft."
       },
       "hold": {
-        "no_allowed_country": "Ihr Angebot ist ausgesetzt: Keines Ihrer Länder ist für diesen Pass zulässig. Fügen Sie ein zulässiges Land hinzu oder fragen Sie den Hersteller",
-        "seller_country_embargo": "Ihr Angebot ist ausgesetzt: Ihr Unternehmensland steht unter einem umfassenden Embargo"
+        "no_allowed_country": "Ihr Angebot ist ausgesetzt: Keines Ihrer Länder ist für diesen Pass zulässig. Fügen Sie ein zulässiges Land hinzu oder fragen Sie den Hersteller.",
+        "seller_country_embargo": "Ihr Angebot ist ausgesetzt: Ihr Unternehmensland steht unter einem umfassenden Embargo."
       }
     },
     "channels": {
@@ -8014,7 +8015,7 @@
       "ONLINE": "Online",
       "OFFLINE": "Physische Standorte",
       "EXPORT": "Exportieren",
-      "hint": "Physische Standorte gleichen wir mit Ihren freigegebenen Standorten ab; Online und Export bleiben Ihre eigene Angabe"
+      "hint": "Physische Standorte gleichen wir mit Ihren freigegebenen Standorten ab; Online und Export bleiben Ihre eigene Angabe."
     },
     "licenseHold": {
       "text": "Ihr Preis ist verborgen: Dieser Pass hat eine eingeschränkte Gruppe, und Ihr Unternehmen hat keine veröffentlichte Lizenz.",
@@ -8209,11 +8210,11 @@
       "unauth": "Zuerst anmelden.",
       "warehouse_not_empty": "In diesem Lager befinden sich noch Waren. Bewegen Sie sie zuerst heraus, sonst würde der Bestand stillschweigend verschwinden.",
       "warehouse_unknown": "Wählen Sie Ihre eigenen, nicht archivierten Lager.",
-      "cost_invalid": "Gib den Einkaufspreis als Zahl pro Einheit ein",
-      "cost_currency_required": "Wähle die Währung des Einkaufspreises",
-      "cost_currency_invalid": "Diese Währung steht nicht in der Liste",
-      "cost_only_receipt": "Nur ein Wareneingang nennt den Einkaufspreis: eine Entnahme bucht ab, was bereits im Regal liegt",
-      "cost_needs_lot": "Der Einkaufspreis gehört zu einer Charge – gib den Chargencode an"
+      "cost_invalid": "Gib den Einkaufspreis als Zahl pro Einheit ein.",
+      "cost_currency_required": "Wähle die Währung des Einkaufspreises.",
+      "cost_currency_invalid": "Diese Währung steht nicht in der Liste.",
+      "cost_only_receipt": "Nur ein Wareneingang nennt den Einkaufspreis: eine Entnahme bucht ab, was bereits im Regal liegt.",
+      "cost_needs_lot": "Der Einkaufspreis gehört zu einer Charge – gib den Chargencode an."
     },
     "lot": "Charge",
     "lotAny": "Keine Charge",
@@ -8229,15 +8230,15 @@
     "lotsHeading": "Chargen",
     "lotsNote": "Abgelaufener Bestand wird nicht verkauft und nicht als Verfügbarkeit gezählt — buchen Sie ihn per Ausgabe oder Korrektur aus. Eingehender Bestand kennzeichnet seine Charge per Code: Ein neuer Code startet eine neue Charge.",
     "lotPick": "Charge auswählen",
-    "lotNeededHint": "Dieses Produkt wird nach Chargen verfolgt — wähle, auf welche Charge sich die Bewegung bezieht",
+    "lotNeededHint": "Dieses Produkt wird nach Chargen verfolgt — wähle, auf welche Charge sich die Bewegung bezieht.",
     "lotRecalled": "vom Hersteller zurückgerufen",
     "unitCost": "Einkaufspreis pro Einheit",
     "unitCostPlaceholder": "z. B. 0,8333",
     "costCurrency": "Einkaufswährung",
-    "unitCostNote": "Der Einkaufspreis gehört zur Charge, gib daher oben den Chargencode an. Ein späterer Wareneingang mit einem Preis überschreibt ihn – es gilt der Preis der letzten Lieferung mit diesem Code. Die Marge wird nur dort angezeigt, wo die Einkaufswährung mit der Verkaufswährung übereinstimmt",
+    "unitCostNote": "Der Einkaufspreis gehört zur Charge, gib daher oben den Chargencode an. Ein späterer Wareneingang mit einem Preis überschreibt ihn – es gilt der Preis der letzten Lieferung mit diesem Code. Die Marge wird nur dort angezeigt, wo die Einkaufswährung mit der Verkaufswährung übereinstimmt.",
     "stockValue": "Bestand zum Einstandspreis: {amount}",
     "stockValueUnknown": "kein Einkaufspreis: {qty}",
-    "stockValueNone": "Keine Charge hier hat einen Einkaufspreis, daher wird für diese Verkäufe keine Marge berechnet",
+    "stockValueNone": "Keine Charge hier hat einen Einkaufspreis, daher wird für diese Verkäufe keine Marge berechnet.",
     "lotCost": "Einkauf {amount}/Einheit"
   },
   "loyalty": {
@@ -8260,7 +8261,7 @@
       "from": "ab {amount}",
       "bonus": "+{points} PP von der Plattform",
       "noBonus": "nur Satz des Verkäufers",
-      "note": "Der Plattform-Bonus wird zusätzlich zum Satz des Verkäufers hinzugefügt und von der Plattform gezahlt. Es wird noch nichts gutgeschrieben: Es gibt noch kein Plattform-Wallet",
+      "note": "Der Plattform-Bonus wird zusätzlich zum Satz des Verkäufers hinzugefügt und von der Plattform gezahlt. Es wird noch nichts gutgeschrieben: Es gibt noch kein Plattform-Wallet.",
       "measured": "Gezählt aus deinen Belegen: {amount} über {days} T · Belege: {receipts}",
       "otherCurrency": "Belege in anderen Währungen werden nicht gezählt: {count}"
     }
@@ -8998,14 +8999,14 @@
       "self_producer": "Sie sind der Hersteller dieses Passes — ein Unternehmen kann nicht bei sich selbst bestellen.",
       "producer_unavailable": "Der Hersteller ist derzeit nicht gelistet, daher kann niemand die Bestellung entgegennehmen.",
       "supplier_failed": "Der Hersteller konnte nicht als Lieferant hinzugefügt werden. Versuchen Sie es erneut.",
-      "cost_invalid": "Der Einkaufspreis in dieser Bestellposition ist keine Zahl, die wir verwenden können",
-      "cost_currency_required": "Die Bestellung hat keine Währung für den Einkaufspreis",
-      "cost_currency_invalid": "Die Bestellwährung steht nicht in der Liste der Einkaufswährungen",
+      "cost_invalid": "Der Einkaufspreis in dieser Bestellposition ist keine Zahl, die wir verwenden können.",
+      "cost_currency_required": "Die Bestellung hat keine Währung für den Einkaufspreis.",
+      "cost_currency_invalid": "Die Bestellwährung steht nicht in der Liste der Einkaufswährungen.",
       "code_required": "Gib den Chargencode ein",
-      "code_too_long": "Der Chargencode ist zu lang",
-      "code_has_link": "Entferne den Link aus dem Chargencode",
-      "code_taken": "Eine Charge mit diesem Code existiert bereits für ein anderes Produkt",
-      "produced_after_expiry": "Das Produktionsdatum liegt nach dem Verfallsdatum"
+      "code_too_long": "Der Chargencode ist zu lang.",
+      "code_has_link": "Entferne den Link aus dem Chargencode.",
+      "code_taken": "Eine Charge mit diesem Code existiert bereits für ein anderes Produkt.",
+      "produced_after_expiry": "Das Produktionsdatum liegt nach dem Verfallsdatum."
     },
     "selfDrivenHint": "Dieser Lieferant hat kein Portal auf Trientes, daher pflegen Sie die Auftragsstatus selbst: Notieren Sie das von ihm genannte Datum und markieren Sie den Versand, sobald er erfolgt.",
     "ruleBelow": "unter dem Schwellenwert",
@@ -9097,7 +9098,7 @@
   },
   "cabinetInterests": {
     "title": "Interessen und Routen",
-    "subtitle": "Wonach entlang einer Route gesucht werden soll und wie früh die Stimme dich warnen soll",
+    "subtitle": "Wonach entlang einer Route gesucht werden soll und wie früh die Stimme dich warnen soll.",
     "axis": {
       "fuel": "Tanken und Laden",
       "food": "Essen und Cafés",
@@ -9661,7 +9662,7 @@
       "unauth": "Bitte melde dich erneut an.",
       "warehouse_unknown": "Dieses Regal ist nicht verfügbar.",
       "lot_recalled": "Diese Charge wurde vom Hersteller zurückgerufen und darf nicht verkauft werden. Wähle eine andere Charge.",
-      "period_closed": "Der Monat dieser Quittung ist vom Buchhalter geschlossen – öffnen Sie den Monat wieder, um sie zu stornieren"
+      "period_closed": "Der Monat dieser Quittung ist vom Buchhalter geschlossen – öffnen Sie den Monat wieder, um sie zu stornieren."
     },
     "openCustomer": "Kundenkarte",
     "payAddress": "Empfangsadresse",
@@ -9827,7 +9828,7 @@
       "scopeHint": {
         "sales:read": "Belege und die Zusammenfassung für einen Zeitraum.",
         "events:read": "Verkäufe, Bestand und Kundenmeldungen als Feed.",
-        "catalogue:read": "Deine Pässe und Angebote, JSON oder dieselbe CSV wie im Konto",
+        "catalogue:read": "Deine Pässe und Angebote, JSON oder dieselbe CSV wie im Konto.",
         "offers:write": "Legen Sie Preis, Einheit, Cashback und Steuersatz fest, pausieren oder entfernen Sie Ihr Angebot, bitten Sie einen Hersteller um die Verkaufserlaubnis.",
         "stock:write": "Lesen Sie die Bestände all Ihrer Lager und buchen Sie Wareneingänge, Warenausgänge und Korrekturen. Ein Schlüssel hat keinen Point-of-Sale‑Geltungsbereich: Er gilt für das gesamte Unternehmen."
       },
@@ -9835,7 +9836,7 @@
     },
     "costCoverage": "Kosten bekannt für {costed} von {lines} Positionen",
     "costMismatch": "Einkaufswährung weicht bei {lines} Positionen ab, daher werden sie weggelassen",
-    "costNone": "Keine Position hat einen Einkaufspreis, daher wird keine Marge berechnet. Gib ihn ein, wenn du Bestand einer Charge zuführst"
+    "costNone": "Keine Position hat einen Einkaufspreis, daher wird keine Marge berechnet. Gib ihn ein, wenn du Bestand einer Charge zuführst."
   },
   "cabinetDashboard": {
     "title": "Tagesübersicht",
@@ -9901,7 +9902,7 @@
     "noPurchase": "keine Käufe",
     "notReachable": "Mailings aus",
     "truncated": "Die Liste ist abgeschnitten — es werden nur die ersten Personen angezeigt.",
-    "anonymous": "Belege ohne zugeordneten Käufer: {count}. Diese Verkäufe sind für uns anonym: Der Käufer hat den Beleg nicht in einem Konto gespeichert",
+    "anonymous": "Belege ohne zugeordneten Käufer: {count}. Diese Verkäufe sind für uns anonym: Der Käufer hat den Beleg nicht in einem Konto gespeichert.",
     "privacy": "Sie sehen nur den Anmeldenamen. E-Mail und Telefon werden nicht angezeigt: Die Person hat sie Ihnen nicht gegeben.",
     "card": {
       "purchases": "Käufe",
@@ -10039,7 +10040,7 @@
       "hint": "Dies ist die Antwort auf „Warum hat meine Regel nicht ausgelöst“: die Fakten, die Ihr Shop aufgezeichnet hat, neueste zuerst. Aufbewahrt für 30 Tage.",
       "empty": "Es ist noch nichts passiert.",
       "fromRule": "aus einer Regel",
-      "passportHint": "Pass-Ereignisse erreichen jedes an diesem Artikel beteiligte Unternehmen: den Verwalter, die Verkäufer mit einem Angebot und die eingeladenen Mitwirkenden. Die Benachrichtigung enthält die Liste der geänderten Felder, nicht deren Werte — lesen Sie den neuen Zustand über die Open API"
+      "passportHint": "Pass-Ereignisse erreichen jedes an diesem Artikel beteiligte Unternehmen: den Verwalter, die Verkäufer mit einem Angebot und die eingeladenen Mitwirkenden. Die Benachrichtigung enthält die Liste der geänderten Felder, nicht deren Werte — lesen Sie den neuen Zustand über die Open API."
     },
     "hooks": {
       "heading": "Ausgehende Ereignisse",
@@ -10091,18 +10092,18 @@
     "fee": "Der Zahlungsdienst behält {percent}% jeder Zahlung ein.",
     "payButton": "Bezahlen",
     "step1Title": "Schritt 1. Richten Sie Ihren Shop ein",
-    "step1Body": "Du registrierst den Shop selbst im Trientes-Zahlungsportal: Shopname, die Coin und die Adresse, auf die du bezahlt werden willst, und die Wallet, mit der du dich anmeldest. Wir sind an diesem Schritt nicht beteiligt und sehen deine Keys nie",
+    "step1Body": "Du registrierst den Shop selbst im Trientes-Zahlungsportal: Shopname, die Coin und die Adresse, auf die du bezahlt werden willst, und die Wallet, mit der du dich anmeldest. Wir sind an diesem Schritt nicht beteiligt und sehen deine Keys nie.",
     "connect": "Zahlungen verbinden",
     "step2Title": "Schritt 2. Bestätigen Sie, dass der Link Ihnen gehört",
-    "step2Body": "Öffne im Zahlungsportal «Links» → deinen Link → «Name» und füge diesen Code zum Linknamen hinzu. Das Portal signiert diese Änderung mit der Wallet deines Shops, sodass nur du sie durchführen kannst. Nach dem Speichern kannst du den Code wieder aus dem Namen entfernen",
-    "codeWarning": "Du tippst diesen Code selbst in deinem eigenen Konto. Gib ihn niemals jemandem weiter – Trientes-Mitarbeiter werden nie danach fragen",
+    "step2Body": "Öffne im Zahlungsportal «Links» → deinen Link → «Name» und füge diesen Code zum Linknamen hinzu. Das Portal signiert diese Änderung mit der Wallet deines Shops, sodass nur du sie durchführen kannst. Nach dem Speichern kannst du den Code wieder aus dem Namen entfernen.",
+    "codeWarning": "Du tippst diesen Code selbst in deinem eigenen Konto. Gib ihn niemals jemandem weiter – Trientes-Mitarbeiter werden nie danach fragen.",
     "getCode": "Code anfordern",
     "codeExpires": "Gültig bis {when}",
     "step3Title": "Schritt 3. Fügen Sie den Zahlungslink ein",
-    "step3Body": "Öffne im Zahlungsportal «Links» → «Neuer Link» und kopiere die Adresse, die du dort bekommst. Füge sie hier ein. Es wird nur die Link-ID gespeichert – der Pay-Button wird daraus gebaut",
+    "step3Body": "Öffne im Zahlungsportal «Links» → «Neuer Link» und kopiere die Adresse, die du dort bekommst. Füge sie hier ein. Es wird nur die Link-ID gespeichert – der Pay-Button wird daraus gebaut.",
     "check": "Link prüfen",
     "confirmLine": "Shop: {merchant} ({merchantId}), Link: {title}, Betrag: {amount}",
-    "confirmWarning": "Der Shopname wird von demjenigen festgelegt, dem der Link gehört; Trientes prüft ihn nicht. Vergleiche die Shop-ID mit deinem Konto",
+    "confirmWarning": "Der Shopname wird von demjenigen festgelegt, dem der Link gehört; Trientes prüft ihn nicht. Vergleiche die Shop-ID mit deinem Konto.",
     "confirmDelayed": "Dieser Link gehört zu einem anderen Shop und wird daher erst ab {when} wirksam. Ihr aktueller Link funktioniert bis dahin weiter, und wir benachrichtigen Sie.",
     "confirmYes": "Ja, das ist mein Shop",
     "amountFree": "der Käufer wählt den Betrag",
@@ -10112,8 +10113,8 @@
     "removeConfirm": "Der Bezahlen-Button verschwindet von Ihrer Karte. Sie können ihn jederzeit wieder verbinden.",
     "removeYes": "Ja, entfernen",
     "removed": "Der Zahlungslink wurde entfernt.",
-    "disabledNote": "Der Zahlungsdienst meldet diesen Link als in deinem Konto ausgeschaltet. Käufer sehen das auf der Zahlungsseite",
-    "hiddenMissing": "Der Zahlungsdienst kennt diesen Link nicht mehr, daher wird der Pay-Button verborgen. Erstelle einen neuen Link in deinem Konto und füge ihn hier ein",
+    "disabledNote": "Der Zahlungsdienst meldet diesen Link als in deinem Konto ausgeschaltet. Käufer sehen das auf der Zahlungsseite.",
+    "hiddenMissing": "Der Zahlungsdienst kennt diesen Link nicht mehr, daher wird der Pay-Button verborgen. Erstelle einen neuen Link in deinem Konto und füge ihn hier ein.",
     "hiddenMismatch": "Dieser Link meldet jetzt eine andere Shop-ID als die hier hinterlegte, daher ist der Bezahlen-Button ausgeblendet. Bitte kontaktieren Sie uns, bevor Sie ihn erneut verwenden.",
     "pendingTitle": "Eine Änderung steht aus",
     "pendingBody": "Ein Link des Shops {merchant} ({merchantId}) wird ab {when} wirksam.",
@@ -10152,12 +10153,12 @@
       "bad_link": "Das ist kein Trientes-Zahlungslink. Er muss wie https://trientes.org/exchange/#/l/pl_… aussehen oder die pl_…-ID selbst sein.",
       "too_many_checks": "Zu viele Prüfungen in der letzten Stunde. Versuchen Sie es später erneut.",
       "link_missing": "Der Zahlungsdienst kennt diesen Link nicht.",
-      "link_off": "Dieser Link ist in deinem Zahlungsportal ausgeschaltet. Schalte ihn dort zuerst ein",
+      "link_off": "Dieser Link ist in deinem Zahlungsportal ausgeschaltet. Schalte ihn dort zuerst ein.",
       "link_later": "Der Zahlungsdienst hat nicht geantwortet. Bitte versuchen Sie es später erneut.",
       "stale_login": "Ihre Anmeldung ist zu lange her.",
-      "code_required": "Der Code steht noch nicht im Linknamen. Füge ihn in deinem Zahlungsportal hinzu («Links» → dein Link → «Name») und prüfe dann erneut",
+      "code_required": "Der Code steht noch nicht im Linknamen. Füge ihn in deinem Zahlungsportal hinzu («Links» → dein Link → «Name») und prüfe dann erneut.",
       "contact_frozen": "Sie haben in den letzten 24 Stunden die E-Mail oder Telegram Ihres Kontos geändert, daher sind Zahlungslinks bis dahin eingefroren.",
-      "no_channel": "Um einen bestehenden Link zu ändern, müssen wir dich erreichen können, und im Moment können wir das nicht: Verknüpfe Telegram mit deinem Konto oder schalte E-Mail-Benachrichtigungen für deine verifizierte Adresse ein (Konto → Alerts → Benachrichtigungskanäle)",
+      "no_channel": "Um einen bestehenden Link zu ändern, müssen wir dich erreichen können, und im Moment können wir das nicht: Verknüpfe Telegram mit deinem Konto oder schalte E-Mail-Benachrichtigungen für deine verifizierte Adresse ein (Konto → Alerts → Benachrichtigungskanäle).",
       "same_link": "Dieser Link ist bereits auf Ihrer Karte.",
       "no_pending": "Es gibt keine ausstehende Änderung.",
       "no_link": "Auf dieser Karte gibt es keinen Zahlungslink."
@@ -10217,11 +10218,11 @@
       "personal": {
         "install": {
           "subject": "Ihr Zahlungslink ist verbunden",
-          "body": "Ein Zahlungslink für {merchant} ist jetzt mit Ihrem Trientes-Konto verbunden. Falls das nicht Sie waren, öffnen Sie {url} und trennen Sie die Verbindung"
+          "body": "Ein Zahlungslink für {merchant} ist jetzt mit Ihrem Trientes-Konto verbunden. Falls das nicht Sie waren, öffnen Sie {url} und trennen Sie die Verbindung."
         },
         "replace": {
           "subject": "Ihr Zahlungslink wurde ersetzt",
-          "body": "Der Zahlungslink in Ihrem Trientes-Konto wurde ersetzt; er verweist nun auf {merchant}. Falls das nicht Sie waren, öffnen Sie {url} und trennen Sie die Verbindung"
+          "body": "Der Zahlungslink in Ihrem Trientes-Konto wurde ersetzt; er verweist nun auf {merchant}. Falls das nicht Sie waren, öffnen Sie {url} und trennen Sie die Verbindung."
         }
       }
     },
@@ -10230,7 +10231,7 @@
     "cardBlockHidden": "Der Zahlungslink von {merchant} funktioniert nicht, daher ist der Pay-Button auf Ihrer Karte ausgeblendet.",
     "cardBlockManage": "Zahlungseinstellungen",
     "cardBlockHaveLink": "Sie haben bereits einen Shop? Fügen Sie Ihren Zahlungslink ein",
-    "noChannelHint": "Wir können dich im Moment nicht erreichen: Verknüpfe Telegram oder schalte E-Mail-Benachrichtigungen für deine verifizierte Adresse ein (Konto → Alerts → Benachrichtigungskanäle). Bis dahin kann ein bestehender Zahlungslink nicht geändert werden – genau vor einer stillen Änderung schützt dich diese Verzögerung"
+    "noChannelHint": "Wir können dich im Moment nicht erreichen: Verknüpfe Telegram oder schalte E-Mail-Benachrichtigungen für deine verifizierte Adresse ein (Konto → Alerts → Benachrichtigungskanäle). Bis dahin kann ein bestehender Zahlungslink nicht geändert werden – genau vor einer stillen Änderung schützt dich diese Verzögerung."
   },
   "reauth": {
     "kicker": "Sicherheit",
@@ -10305,7 +10306,7 @@
       "checked": "Format geprüft: {family}",
       "unchecked": "Format nicht geprüft: Wir wissen nicht, zu welchem Netzwerk dieser Ticker gehört.",
       "received": "erhalten {amount} {coin}",
-      "unknownNote": "Adressen außerhalb dieser Liste, die Coins erhalten haben: {count}. Es lohnt sich, sich zu fragen, wem sie gehören"
+      "unknownNote": "Adressen außerhalb dieser Liste, die Coins erhalten haben: {count}. Es lohnt sich, sich zu fragen, wem sie gehören."
     },
     "ops": {
       "heading": "Ihre Einträge",
@@ -10385,7 +10386,7 @@
       "tx_invalid": "Dieser Transaktions-Hash sieht nicht wie einer aus.",
       "daily_limit": "Heute zu viele Einträge. Der Rest kann bis morgen warten.",
       "not_found": "Dieser Eintrag ist weg.",
-      "period_closed": "Dieser Monat ist vom Buchhalter geschlossen – öffnen Sie zuerst den Monat wieder"
+      "period_closed": "Dieser Monat ist vom Buchhalter geschlossen – öffnen Sie zuerst den Monat wieder."
     }
   },
   "companyScreens": {
@@ -10475,7 +10476,7 @@
       "placeholder": "Beschreiben Sie den Auftrag: was ist kaputt, wo, und wann es Ihnen passt.",
       "send": "Senden",
       "cancel": "Abbrechen",
-      "hint": "Der Spezialist antwortet im Trientes-Konto; deine Telefonnummer bleibt privat",
+      "hint": "Der Spezialist antwortet im Trientes-Konto; deine Telefonnummer bleibt privat.",
       "err": {
         "body_required": "Schreiben Sie ein paar Worte zum Auftrag.",
         "body_too_long": "Die Nachricht ist zu lang.",
@@ -10512,7 +10513,7 @@
       "actingUnset": "Noch nicht gesetzt"
     },
     "servicesHeading": "Dienstleistungszeilen",
-    "servicesNote": "Jede Zeile hat ihren eigenen Preis, ihr eigenes Format, Gebiet, ihren eigenen Zeitplan und ihren eigenen «Jetzt verfügbar»-Schalter",
+    "servicesNote": "Jede Zeile hat ihren eigenen Preis, ihr eigenes Format, Gebiet, ihren eigenen Zeitplan und ihren eigenen «Jetzt verfügbar»-Schalter.",
     "servicesEmpty": "Noch keine Dienstleistungszeilen veröffentlicht."
   },
   "cabinetSpecialist": {
@@ -10595,7 +10596,7 @@
     },
     "services": {
       "heading": "Dienstleistungszeilen",
-      "hint": "Eine Zeile ist eine Sache, die du tust: Gitarrenunterricht, Elektrik, Reinigung. Jede hat ihren eigenen Preis, ihr eigenes Format, Gebiet, ihren eigenen Zeitplan und einen «Jetzt verfügbar»-Schalter",
+      "hint": "Eine Zeile ist eine Sache, die du tust: Gitarrenunterricht, Elektrik, Reinigung. Jede hat ihren eigenen Preis, ihr eigenes Format, Gebiet, ihren eigenen Zeitplan und einen «Jetzt verfügbar»-Schalter.",
       "profileOff": "Dein Spezialistenprofil ist ausgeschaltet, daher sind keine Zeilen sichtbar — schalte es oben ein.",
       "add": "Dienstleistungszeile hinzufügen",
       "limit": "Bis zu {max} Zeilen.",
@@ -10627,7 +10628,7 @@
       "formatHint": "Mindestens eines: Ohne das kann niemand erkennen, wie die Arbeit abläuft.",
       "hoursHint": "Der Zeitplan gehört zu diesem Angebot: Gitarre am Wochenende, Elektrik an Wochentagsabenden.",
       "actingHeading": "Tätig als",
-      "actingHint": "Ein Unternehmen erscheint hier nur, wenn es für dich «Darf Bestellungen im Namen des Unternehmens annehmen» eingeschaltet hat",
+      "actingHint": "Ein Unternehmen erscheint hier nur, wenn es für dich «Darf Bestellungen im Namen des Unternehmens annehmen» eingeschaltet hat.",
       "actingNoCompanies": "Noch kein Unternehmen hat dir erlaubt, in seinem Namen zu arbeiten, daher ist nur «selbstständig» verfügbar.",
       "save": "Als Entwurf speichern",
       "saveAndPublish": "Speichern und veröffentlichen",
@@ -11114,7 +11115,7 @@
       "shareName": "Meinen Namen der Kursleitung anzeigen (statt meines @username)",
       "payOnline": "Buchen und zahlen {price}",
       "payCash": "Buchen, an der Tür zahlen",
-      "cashOnlyHint": "Dieses Studio nimmt noch keine Online-Zahlung an — du zahlst an der Tür"
+      "cashOnlyHint": "Dieses Studio nimmt noch keine Online-Zahlung an — du zahlst an der Tür."
     },
     "ticket": {
       "title": "Kurs-Ticket",
@@ -11171,7 +11172,7 @@
         "unauth": "Zuerst anmelden",
         "forbidden": "Nicht verfügbar",
         "not_found": "Buchung nicht gefunden",
-        "too_late": "Der Kurs hat bereits begonnen — der Platz kann nicht freigegeben werden",
+        "too_late": "Der Kurs hat bereits begonnen — der Platz kann nicht freigegeben werden.",
         "cancelled": "Diese Buchung wurde storniert",
         "not_booked": "Diese Buchung ist nicht aktiv.",
         "slot_started": "Der Kurs hat bereits begonnen.",
@@ -11187,7 +11188,7 @@
       "rescheduleHint": "Wählen Sie einen anderen Kurs desselben Angebots. Ihr Ticket bleibt dasselbe, und ein Pass-Besuch wird nicht doppelt abgezogen. Einmaliges Verschieben pro Buchung.",
       "wasMoved": "Aus einem anderen Kurs verschoben — eine Buchung kann einmal verschoben werden.",
       "rescheduleTooLate": "Zu spät, um diese Buchung zu verschieben: Die kostenlose Stornierungsfrist ist abgelaufen. Sie können weiterhin stornieren oder wie gebucht erscheinen.",
-      "payFailed": "Die Zahlung ist nicht durchgegangen – dein Platz ist reserviert, versuche erneut zu zahlen"
+      "payFailed": "Die Zahlung ist nicht durchgegangen – dein Platz ist reserviert, versuche erneut zu zahlen."
     },
     "seatsAny": "Plätze sind nicht begrenzt",
     "live": {
@@ -11199,9 +11200,9 @@
         "no_link": "Der Verkäufer hat noch keinen Stream-Link angegeben.",
         "cancelled": "Der Kurs wurde abgesagt, daher gibt es keinen Link."
       },
-      "publicHint": "Onlinekurs: Der Stream-Link erscheint {min} Min vor Beginn in deinem Konto",
+      "publicHint": "Onlinekurs: Der Stream-Link erscheint {min} Min vor Beginn in deinem Konto.",
       "publicNoLink": "Online-Kurs: Der Verkäufer hat noch keinen Stream-Link angegeben.",
-      "ticketHint": "Der Stream-Link ist {min} Min vor Beginn in deinem Konto unter „Meine Kurse“ – nicht auf diesem Ticket"
+      "ticketHint": "Der Stream-Link ist {min} Min vor Beginn in deinem Konto unter „Meine Kurse“ – nicht auf diesem Ticket."
     },
     "cancelBy": "Kostenlose Stornierung bis {at} ({hours} Std. vor Beginn)",
     "cancel": {
@@ -11299,7 +11300,7 @@
     "pay": {
       "heading": "Zahlung",
       "state": {
-        "awaiting_cash": "An der Tür zahlen: {amount}. Dein Platz ist reserviert",
+        "awaiting_cash": "An der Tür zahlen: {amount}. Dein Platz ist reserviert.",
         "awaiting_online": "Warte auf deine Zahlung: {amount}",
         "paid_cash": "Bar bezahlt · {amount}",
         "paid_online": "Online bezahlt · {amount}",
@@ -11337,7 +11338,7 @@
       }
     },
     "praise": {
-      "got": "Ihre Arbeit in diesem Kurs wurde vom Lehrer gelobt"
+      "got": "Ihre Arbeit in diesem Kurs wurde vom Lehrer gelobt."
     },
     "homework": {
       "pointer": "Aufgaben: {count} · als erledigt markiert: {done}",
@@ -11347,7 +11348,7 @@
   "cabinetClasses": {
     "title": "Kursplan",
     "subtitle": "Für einen Kurs ist der Plan seine Verfügbarkeit: Zeitfenster, Plätze und die zugewiesene Lehrkraft.",
-    "notListed": "Solange die Shopkarte nicht freigegeben ist, bleibt der Stundenplan im Konto: Käufer sehen diese Kurse noch nicht",
+    "notListed": "Solange die Shopkarte nicht freigegeben ist, bleibt der Stundenplan im Konto: Käufer sehen diese Kurse noch nicht.",
     "onlyMine": "Sie sehen die Kurse, die Ihnen zur Durchführung zugewiesen sind.",
     "empty": "Keine Kurse geplant.",
     "online": "Online",
@@ -11386,7 +11387,7 @@
       "capacity": "Plätze",
       "repeat": "Wiederholen am",
       "weeks": "Wochen im Voraus (bis {max})",
-      "singleHint": "Kein Wochentag gewählt — ein Kurs am obigen Datum",
+      "singleHint": "Kein Wochentag gewählt — ein Kurs am obigen Datum.",
       "instructor": "Lehrkraft",
       "noInstructor": "Nicht zugewiesen",
       "instructorHint": "Nur ein Teammitglied. Käufer sehen den Namen, sobald die Person ein Spezialistenprofil hat und der Shop ihr erlaubt hat, für ihn aufzutreten.",
@@ -11485,7 +11486,7 @@
       "clear": "Notiz entfernen",
       "cancel": "Abbrechen",
       "placeholder": "Was die Lehrkraft wissen sollte — eine Verletzung, ein Level, eine Präferenz",
-      "privacy": "Der Schüler sieht diese Notiz in seinem Konto nicht, kann sie aber in seinem Export der personenbezogenen Daten anfordern",
+      "privacy": "Der Schüler sieht diese Notiz in seinem Konto nicht, kann sie aber in seinem Export der personenbezogenen Daten anfordern.",
       "by": "Private Notiz · zuletzt bearbeitet von {who}",
       "byUnknown": "Private Notiz",
       "err": {
@@ -11573,11 +11574,11 @@
       "doneReminded": "Erinnert: {count} · übersprungen: {skipped}",
       "doneRemindedOne": "Erinnerung gesendet",
       "doneCash": "Bargeld entgegengenommen",
-      "doneAsked": "Wir haben sie nach ihren Kontaktdaten gefragt",
+      "doneAsked": "Wir haben sie nach ihren Kontaktdaten gefragt.",
       "bulkAttended": "Als anwesend markieren",
       "bulkRemind": "Erinnern",
-      "bulkMarkBlocked": "Der Kurs hat noch nicht begonnen – es ist zu früh, um die Anwesenheit zu markieren",
-      "bulkRemindBlocked": "Alle ausgewählten Personen wurden heute bereits erinnert – die nächste Erinnerung ist morgen möglich",
+      "bulkMarkBlocked": "Der Kurs hat noch nicht begonnen – es ist zu früh, um die Anwesenheit zu markieren.",
+      "bulkRemindBlocked": "Alle ausgewählten Personen wurden heute bereits erinnert – die nächste Erinnerung ist morgen möglich.",
       "personTitle": "Schüler",
       "close": "Schließen",
       "factVisits": "Kurse mit dir",
@@ -11589,7 +11590,7 @@
       "contactsShared": "Sie haben diese für dein Studio freigegeben. Wenn sie es zurücknehmen, verschwinden die Kontakte hier sofort.",
       "contactsNone": "Sie haben weder Telefon noch E-Mail freigegeben. Schreib in Trientes — sie erhalten es über den Kanal, den sie eingeschaltet haben.",
       "contactsAsked": "Du hast nach ihrer Telefonnummer und E-Mail gefragt – wartest auf ihre Antwort. Du kannst morgen erneut fragen.",
-      "contactsAskedAgain": "Sie haben erneut nach Telefonnummer und E-Mail gefragt und es gibt immer noch keine Antwort — Sie können noch einmal nachfragen",
+      "contactsAskedAgain": "Sie haben erneut nach Telefonnummer und E-Mail gefragt und es gibt immer noch keine Antwort — Sie können noch einmal nachfragen.",
       "contactsNothing": "In ihrem Profil gibt es noch keine Telefonnummer oder E-Mail.",
       "askContacts": "Nach Kontakten fragen",
       "call": "Anrufen",
@@ -11608,14 +11609,14 @@
         "already_shared": "Sie haben ihre Kontakte bereits für dich freigegeben.",
         "no_contacts": "In ihrem Profil gibt es keine Telefonnummer oder E-Mail.",
         "status_invalid": "Wir haben diese Markierung nicht verstanden.",
-        "not_attended": "Markiere zuerst die Anwesenheit – Lob bezieht sich auf den Kurs, an dem die Person teilgenommen hat",
+        "not_attended": "Markiere zuerst die Anwesenheit – Lob bezieht sich auf den Kurs, an dem die Person teilgenommen hat.",
         "note_too_long": "Dieser Satz ist zu lang.",
         "body_required": "Schreibe zuerst die Nachricht.",
         "body_too_long": "Die Nachricht ist zu lang.",
         "daily_limit": "Du hast heute schon viel geschrieben — versuche es morgen noch einmal.",
-        "unanswered_limit": "Warte auf eine Antwort, bevor du erneut schreibst",
-        "blocked": "Diese Person hat das Gespräch geschlossen",
-        "profile_off": "Dieses Gespräch ist geschlossen",
+        "unanswered_limit": "Warte auf eine Antwort, bevor du erneut schreibst.",
+        "blocked": "Diese Person hat das Gespräch geschlossen.",
+        "profile_off": "Dieses Gespräch ist geschlossen.",
         "self_thread": "Das bist du",
         "unknown": "Wir konnten das nicht speichern"
       }
@@ -11675,13 +11676,13 @@
       "chipDone": "erledigt",
       "chipWaiting": "wartet",
       "chipUndelivered": "nicht abgegeben",
-      "undeliveredHint": "Ein vom Schüler geschlossenes Gespräch nimmt die Hausaufgabe nicht an – teile sie ihnen auf einem anderen Weg mit",
+      "undeliveredHint": "Ein vom Schüler geschlossenes Gespräch nimmt die Hausaufgabe nicht an – teile sie ihnen auf einem anderen Weg mit.",
       "photos": "Fotos: {count}",
       "fromTeacher": "Hausaufgaben von der Lehrkraft",
       "fromTeacherGroup": "Hausaufgaben für die Gruppe",
       "markDone": "Als erledigt markieren",
       "undo": "Doch nicht erledigt",
-      "doneByStudent": "Vom Schüler als erledigt markiert",
+      "doneByStudent": "Vom Schüler als erledigt markiert.",
       "notDoneYet": "Noch nicht als erledigt markiert.",
       "pointer": "Aufgaben: {count} · als erledigt markiert: {done}",
       "open": "Chat öffnen",
@@ -11699,7 +11700,7 @@
         "too_large": "Dieses Foto ist zu groß.",
         "bad_type": "Nur PNG-, JPEG- oder WebP-Fotos. Video kommt als Link hinein.",
         "bad_form": "Dieses Formular konnten wir nicht verstehen.",
-        "failed": "Wir konnten die Hausaufgabe nicht senden"
+        "failed": "Wir konnten die Hausaufgabe nicht senden."
       }
     }
   },
@@ -11731,7 +11732,7 @@
       "hint": "Die Gültigkeitsdauer beginnt mit der Aktivierung, nicht mit dem Verkauf des Passes.",
       "myPasses": "Meine Pässe",
       "error": {
-        "unauth": "Melde dich zuerst an – der Pass wird in deinem Konto gespeichert",
+        "unauth": "Melde dich zuerst an – der Pass wird in deinem Konto gespeichert.",
         "code_invalid": "Das ist kein Trientes-Code. Er sieht so aus: TRN-XXXX-XXXX.",
         "not_found": "Kein Pass mit diesem Code. Prüfe den Brief des Verkäufers.",
         "already_activated": "Dieser Pass wurde bereits aktiviert.",
@@ -11874,7 +11875,7 @@
         "unauth": "Melden Sie sich zuerst an.",
         "forbidden": "Nicht erlaubt.",
         "not_found": "Pass nicht gefunden.",
-        "already_activated": "Der Pass ist bereits aktiviert – er befindet sich im Konto des Inhabers",
+        "already_activated": "Der Pass ist bereits aktiviert – er befindet sich im Konto des Inhabers.",
         "cancelled": "Der Pass wurde storniert.",
         "email_invalid": "Diese E-Mail-Adresse sieht nicht richtig aus."
       }
@@ -12098,7 +12099,7 @@
       "placeholder": "Hallo! Ist das noch verfügbar?",
       "send": "Senden",
       "cancel": "Abbrechen",
-      "hint": "Das Gespräch öffnet sich in deinem Konto; der Verkäufer antwortet dort",
+      "hint": "Das Gespräch öffnet sich in deinem Konto; der Verkäufer antwortet dort.",
       "err": {
         "unauth": "Bitte melden Sie sich erneut an.",
         "not_found": "Dieses Listing ist nicht mehr verfügbar.",
@@ -12295,15 +12296,15 @@
     "accessForever": "Du hast unbegrenzten Zugriff — freigeschaltet von {company}.",
     "accessExpired": "Dein Zugriff auf diesen Kurs ist abgelaufen.",
     "accessRevoked": "Der Verkäufer hat dir den Zugriff entzogen. Grund: {reason}",
-    "deviceNote": "Verwendete Geräte: {used} von {limit}. Du kannst ein Gerät in deinem Konto trennen",
-    "receiptClaim": "Dieser Beleg enthält Videokurse ({n}). Speichere den Beleg in deinem Konto und die Kurse öffnen sich dort",
-    "receiptMine": "Videokurse aus diesem Beleg ({n}) sind in deinem Konto geöffnet",
+    "deviceNote": "Verwendete Geräte: {used} von {limit}. Du kannst ein Gerät in deinem Konto trennen.",
+    "receiptClaim": "Dieser Beleg enthält Videokurse ({n}). Speichere den Beleg in deinem Konto und die Kurse öffnen sich dort.",
+    "receiptMine": "Videokurse aus diesem Beleg ({n}) sind in deinem Konto geöffnet.",
     "watchError": {
       "no_video": "Video noch nicht hochgeladen.",
       "need_access": "Melde dich mit dem Konto an, dem dieser Kurs gehört.",
       "access_expired": "Dein Zugriff auf diesen Kurs ist abgelaufen.",
       "access_revoked": "Der Verkäufer hat dir den Zugriff entzogen.",
-      "device_limit": "Du hast das Geräte-Limit erreicht. Trenne ein Gerät in deinem Konto, um hier zu schauen",
+      "device_limit": "Du hast das Geräte-Limit erreicht. Trenne ein Gerät in deinem Konto, um hier zu schauen.",
       "not_configured": "Die Videowiedergabe ist auf diesem Server noch nicht eingerichtet.",
       "not_found": "Lektion nicht gefunden.",
       "bad_request": "Lektion nicht gefunden.",
@@ -12336,7 +12337,7 @@
   "cabinetCourses": {
     "studio": {
       "heading": "Kurslektionen",
-      "intro": "Lektionen sind Teil des Passes: Der Käufer sieht sie auf der Kursseite und schaut sie im Konto",
+      "intro": "Lektionen sind Teil des Passes: Der Käufer sieht sie auf der Kursseite und schaut sie im Konto.",
       "protection": "Ehrlich zur Stärke: Der Wiedergabelink ist signiert und gilt etwa sechs Stunden. Es gibt keinen Kopierschutz — ein Link, der die Hände des Käufers verlässt, funktioniert bis er abläuft.",
       "notConfigured": "Videowiedergabe ist auf diesem Server nicht eingerichtet: Bitten Sie den Administrator um COURSE_LINK_SECRET.",
       "terms": "Zugangsbedingungen stammen aus Ihrem Angebot: Tage {days} (0 — keine Zeitbegrenzung), Geräte {limit} (0 — kein Limit).",
@@ -12540,7 +12541,7 @@
   "developers": {
     "kicker": "Offene API",
     "title": "Entwicklerportal",
-    "subtitle": "Der weltweite Produktpass ist maschinenlesbar. Öffentliche Daten brauchen keinen Schlüssel; eigene Firmendaten werden mit einem Schlüssel gelesen, der in ihrem Konto ausgestellt wird",
+    "subtitle": "Der weltweite Produktpass ist maschinenlesbar. Öffentliche Daten brauchen keinen Schlüssel; eigene Firmendaten werden mit einem Schlüssel gelesen, der in ihrem Konto ausgestellt wird.",
     "public": {
       "title": "Öffentliches Lesen — kein Schlüssel",
       "body": "Suche und lies Pässe: Name, Marke, Fotos, Attribute, Größentabelle, Dokumente, Garantie, Einschränkungen, Exportblock, Lebenszyklus, Varianten, durchschnittliche Bewertung, Expertenbestätigungen und Live-Angebote mit Preisen und Orten. Ein Pass kann über unseren slug, unsere id oder über seinen Barcode adressiert werden.",
@@ -12561,11 +12562,11 @@
       },
       "limits": "{hour} Anfragen pro Stunde und Schlüssel. Ein Schlüssel ohne Recht erhält 403 scope_missing — nicht eine leere Liste: Eine leere Antwort würde wie «Sie haben keine Daten» wirken.",
       "journal": "Der Export des Produktsortiments wird im Unternehmensjournal protokolliert: Daten aus der Plattform herauszutragen ist eine gesonderte Aktion. Häufige Lesezugriffe werden dort nicht protokolliert — sie würden die Arbeit von Menschen begraben; jeder Schlüssel trägt die Zeit, zu der er zuletzt verwendet wurde.",
-      "csv": "Mit format=csv ist die Antwort Byte für Byte dieselbe Datei, die das Konto exportiert, sodass sich „exportieren, Spalte korrigieren, importieren“ auch über die API schließen lässt"
+      "csv": "Mit format=csv ist die Antwort Byte für Byte dieselbe Datei, die das Konto exportiert, sodass sich „exportieren, Spalte korrigieren, importieren“ auch über die API schließen lässt."
     },
     "write": {
       "title": "Schreiben — mit einem Schlüssel",
-      "body": "Zwei Schreibrechte: offers:write für Preise und stock:write für Bestände. Jeder Schreibzugriff läuft über genau dieselbe Funktion wie im Konto, daher gelten dieselben Schutzmechanismen: die Verkaufserlaubnis des Herstellers, der Länderfilter, die Lizenzpflicht, ein aktiver Produktrückruf und die Regel, dass nur der Kursinhaber einen Kurs verkaufen darf",
+      "body": "Zwei Schreibrechte: offers:write für Preise und stock:write für Bestände. Jeder Schreibzugriff läuft über genau dieselbe Funktion wie im Konto, daher gelten dieselben Schutzmechanismen: die Verkaufserlaubnis des Herstellers, der Länderfilter, die Lizenzpflicht, ein aktiver Produktrückruf und die Regel, dass nur der Kursinhaber einen Kurs verkaufen darf.",
       "partial": "Ein Schreibvorgang ist partiell: Was du nicht nennst, ändert sich nicht. Ein Angebot trägt zwei Dutzend weitere Felder — Klasse, Pass, Kurs, Garantie- und Länderbedingungen — und das Ersetzen der ganzen Zeile würde stillschweigend löschen, was dein System nicht kennt. Ein unbekanntes Feld wird namentlich abgewiesen statt ignoriert.",
       "idempotency": "Das Wiederholen eines PUT ist seiner Natur nach unbedenklich; das Wiederholen eines Wareneingangs ist es nicht. Übergeben Sie external_id – Ihren eigenen Schlüssel für die Bewegung – und ein erneuter Aufruf liefert exakt dieselbe Bewegung mit duplicate: true zurück, statt die Ware doppelt ins Regal zu legen.",
       "kinds": "Zulässige Bewegungen: RECEIPT, ISSUE und ADJUST (eine Korrektur benötigt eine Notiz). Eine Übergabe mit Frachtführer wird nicht akzeptiert und sagt das auch: Sie erfordert drei Schritte mit je einer verantwortlichen Person, und eine Tür, die nur den ersten kann, ließe die Ware beim Frachtführer für immer.",
@@ -12587,7 +12588,7 @@
     },
     "absent": {
       "title": "Was es hier nicht gibt — ganz offen",
-      "write": "Ausfüllen des Passes selbst, seiner Varianten und Formate; Anlegen von Lagern, Punkten und Unternehmen; Belege und Rückerstattungen; Überweisungen in Transit; Kaufanfragen und Lieferstatus. Preise, Angebote und Lagerbestand sind beschreibbar – siehe oben",
+      "write": "Ausfüllen des Passes selbst, seiner Varianten und Formate; Anlegen von Lagern, Punkten und Unternehmen; Belege und Rückerstattungen; Überweisungen in Transit; Kaufanfragen und Lieferstatus. Preise, Angebote und Lagerbestand sind beschreibbar – siehe oben.",
       "sandbox": "Eine Sandbox und ein SDK: Eine Sandbox ist eine zweite Umgebung mit eigener Datenbank, keine Seite, und eine zu versprechen, die wir nicht betreiben, wäre schlechter, als das hier zu sagen.",
       "dpp": "Das Format des EU Digital Product Passport: Die delegierten Rechtsakte der ESPR sind nicht veröffentlicht, daher wäre jeder Export in diesem «Format» unsere eigene Erfindung.",
       "chain": "Das Register aus einer Blockchain lesen: Das Projekt hat noch keine einzige Transaktion gesendet, und das Signieren von API-Aktionen in einer Chain wartet darauf.",
@@ -12975,8 +12976,8 @@
     "experience": "Erfahrung",
     "education": "Ausbildung",
     "certificates": "Zertifikate",
-    "empty": "Diese Person hat noch nichts in ihrem Profil freigegeben",
-    "emptySelf": "Dein Profil ist geschlossen: Alles startet privat, und du entscheidest, was du öffnest. Öffne Felder in deinem Konto"
+    "empty": "Diese Person hat noch nichts in ihrem Profil freigegeben.",
+    "emptySelf": "Dein Profil ist geschlossen: Alles startet privat, und du entscheidest, was du öffnest. Öffne Felder in deinem Konto."
   },
   "companyOffers": {
     "personTitle": "Angebote von Unternehmen",
@@ -12985,7 +12986,7 @@
     "companyTitle": "Spezialisten und Angebote",
     "companySubtitle": "Suche Personen, die für Angebote offen sind, schreibe ihnen und stelle sie ein. Hier erscheinen nur diejenigen, die es selbst erlaubt haben.",
     "companySent": "Deine Angebote",
-    "companyNone": "Du hast noch niemandem geschrieben",
+    "companyNone": "Du hast noch niemandem geschrieben.",
     "companyProfile": "Unternehmensprofil",
     "blockedMark": "du hast diese Tür geschlossen",
     "blockedMarkCompany": "Der Spezialist hat diese Tür geschlossen",
@@ -13063,14 +13064,14 @@
       "sidePerson": "Spezialist",
       "replyLabel": "Ihre Nachricht",
       "send": "Senden",
-      "noLinks": "Bitte keine Links: Diese Nachricht kommt von uns, also liegen Links darin in unserer Verantwortung",
-      "closedDeclined": "Das Angebot wurde abgelehnt — dieses Gespräch ist beendet",
-      "closedBlocked": "Sie haben diese Tür geschlossen: Das Unternehmen kann Ihnen nicht schreiben",
-      "closedBlockedCompany": "Der Spezialist hat diese Tür geschlossen: Sie können ihm nicht schreiben"
+      "noLinks": "Bitte keine Links: Diese Nachricht kommt von uns, also liegen Links darin in unserer Verantwortung.",
+      "closedDeclined": "Das Angebot wurde abgelehnt — dieses Gespräch ist beendet.",
+      "closedBlocked": "Sie haben diese Tür geschlossen: Das Unternehmen kann Ihnen nicht schreiben.",
+      "closedBlockedCompany": "Der Spezialist hat diese Tür geschlossen: Sie können ihm nicht schreiben."
     },
     "decide": {
       "heading": "Ihre Antwort",
-      "hint": "Durch Annehmen beginnt ein Arbeitsgespräch. Sie werden dadurch nicht Mitglied des Teams: Zum Beitreten ist eine separate Einladung nötig, die Sie selbst annehmen",
+      "hint": "Durch Annehmen beginnt ein Arbeitsgespräch. Sie werden dadurch nicht Mitglied des Teams: Zum Beitreten ist eine separate Einladung nötig, die Sie selbst annehmen.",
       "accept": "Annehmen",
       "decline": "Ablehnen",
       "reasonLabel": "Sagen Sie kurz warum — das Unternehmen liest es",
@@ -13078,27 +13079,27 @@
     },
     "cv": {
       "heading": "Ihr Lebenslauf",
-      "closed": "Das Unternehmen sieht Ihren Lebenslauf nicht",
+      "closed": "Das Unternehmen sieht Ihren Lebenslauf nicht.",
       "open": {
-        "FULL": "Das Unternehmen sieht Ihren vollständigen Lebenslauf",
-        "NO_CONTACTS": "Das Unternehmen sieht Ihren Lebenslauf ohne Kontaktdaten"
+        "FULL": "Das Unternehmen sieht Ihren vollständigen Lebenslauf.",
+        "NO_CONTACTS": "Das Unternehmen sieht Ihren Lebenslauf ohne Kontaktdaten."
       },
       "sendFull": "Vollständigen Lebenslauf senden",
       "sendNoContacts": "Lebenslauf ohne Kontaktdaten senden",
       "revoke": "Zugriff widerrufen",
-      "docsHint": "Diplome und Genehmigungen werden hier nicht gesendet: Sie liegen in Ihrem Dossier, und ein Unternehmen fordert sie separat an"
+      "docsHint": "Diplome und Genehmigungen werden hier nicht gesendet: Sie liegen in Ihrem Dossier, und ein Unternehmen fordert sie separat an."
     },
     "cvCard": {
       "heading": "Lebenslauf",
-      "none": "Der Spezialist hat keinen Lebenslauf gesendet",
+      "none": "Der Spezialist hat keinen Lebenslauf gesendet.",
       "scope": {
-        "FULL": "Vom Spezialisten gesendet: vollständiger Lebenslauf",
-        "NO_CONTACTS": "Vom Spezialisten gesendet: Lebenslauf ohne Kontaktdaten"
+        "FULL": "Vom Spezialisten gesendet: vollständiger Lebenslauf.",
+        "NO_CONTACTS": "Vom Spezialisten gesendet: Lebenslauf ohne Kontaktdaten."
       }
     },
     "hire": {
       "heading": "Einstellen",
-      "hint": "Die Einladung geht über den Benutzernamen und die Person nimmt sie selbst an — dieselbe Tür wie in „Team“"
+      "hint": "Die Einladung geht über den Benutzernamen und die Person nimmt sie selbst an — dieselbe Tür wie in „Team“."
     },
     "guard": {
       "heading": "Spamschutz",
@@ -13107,14 +13108,14 @@
       "report": "An Trientes melden",
       "reportLabel": "Sagen Sie kurz, was nicht stimmt",
       "reportConfirm": "Meldung senden",
-      "hint": "Das Schließen der Tür stoppt dieses Unternehmen dauerhaft, bis Sie sie wieder öffnen. Wir lesen Meldungen, sperren ein Unternehmen aber nicht aufgrund eines einzigen Wortes — das ist eine menschliche Entscheidung"
+      "hint": "Das Schließen der Tür stoppt dieses Unternehmen dauerhaft, bis Sie sie wieder öffnen. Wir lesen Meldungen, sperren ein Unternehmen aber nicht aufgrund eines einzigen Wortes — das ist eine menschliche Entscheidung."
     },
     "err": {
       "unauth": "Melden Sie sich zuerst an",
-      "not_found": "Wir können dieses Angebot nicht finden",
-      "forbidden": "Dazu ist das Einstellrecht im Unternehmen erforderlich",
-      "company_unavailable": "Das Unternehmen ist nicht gelistet oder steht unter Aufsicht und kann daher keine Spezialisten anschreiben",
-      "kind_invalid": "Wählen Sie, was Sie anbieten",
+      "not_found": "Wir können dieses Angebot nicht finden.",
+      "forbidden": "Dazu ist das Einstellrecht im Unternehmen erforderlich.",
+      "company_unavailable": "Das Unternehmen ist nicht gelistet oder steht unter Aufsicht und kann daher keine Spezialisten anschreiben.",
+      "kind_invalid": "Wählen Sie, was Sie anbieten.",
       "reason_required": "Sag kurz warum – mindestens drei Zeichen.",
       "too_many_messages": "Dieses Gespräch ist voll. Führe es woanders fort.",
       "not_open": "Diese Person nimmt keine Angebote von Unternehmen an.",
@@ -13155,7 +13156,7 @@
     },
     "settings": {
       "title": "Benachrichtigungen",
-      "intro": "Wo wir dich erreichen, wie oft und wann wir ruhig bleiben. Der Feed in deinem Konto behält immer alles – diese Einstellungen entscheiden nur, ob wir dich unterbrechen",
+      "intro": "Wo wir dich erreichen, wie oft und wann wir ruhig bleiben. Der Feed in deinem Konto behält immer alles – diese Einstellungen entscheiden nur, ob wir dich unterbrechen.",
       "timezone": "Deine Zeitzone",
       "timezoneNone": "Nicht festgelegt",
       "timezoneGuess": "{zone} verwenden",
@@ -13165,18 +13166,18 @@
       "quietHint": "In diesem Zeitraum schreiben wir nicht an Telegram, E-Mail oder Push. Ein Zeitraum über Mitternacht gehört zur Nacht: 22:00–07:00 ist ein Zeitraum.",
       "dailyLimit": "Unterbrechungen pro Tag",
       "dailyLimitNone": "Kein Limit",
-      "dailyLimitHint": "Darüber hinaus erscheinen die Benachrichtigungen des Tages nur im Feed",
-      "urgentNote": "Sicherheit und Geld erreichen dich immer: «Zahlung fehlgeschlagen» zu verstecken ist schlimmer als ein nächtlicher Ping",
+      "dailyLimitHint": "Darüber hinaus erscheinen die Benachrichtigungen des Tages nur im Feed.",
+      "urgentNote": "Sicherheit und Geld erreichen dich immer: «Zahlung fehlgeschlagen» zu verstecken ist schlimmer als ein nächtlicher Ping.",
       "save": "Speichern",
       "saved": "Gespeichert",
       "error": {
         "unauth": "Melde dich an, um das zu ändern",
-        "timezone_invalid": "Diese Zeitzone kennen wir nicht – wähle eine aus der Liste",
+        "timezone_invalid": "Diese Zeitzone kennen wir nicht – wähle eine aus der Liste.",
         "clock_invalid": "Gib die Uhrzeit als HH:MM ein",
-        "clock_pair": "Lege beide Enden des Ruhezeitfensters fest – oder keins",
-        "clock_same": "Start und Ende des Fensters sind identisch – das ist kein Fenster",
-        "timezone_required": "Wähle zuerst deine Zeitzone – ohne sie bedeuten Ruhezeiten nichts",
-        "limit_invalid": "Wähle eine Zahl zwischen 1 und 5 oder «kein Limit»"
+        "clock_pair": "Lege beide Enden des Ruhezeitfensters fest – oder keins.",
+        "clock_same": "Start und Ende des Fensters sind identisch – das ist kein Fenster.",
+        "timezone_required": "Wähle zuerst deine Zeitzone – ohne sie bedeuten Ruhezeiten nichts.",
+        "limit_invalid": "Wähle eine Zahl zwischen 1 und 5 oder «kein Limit»."
       }
     }
   },
@@ -13198,7 +13199,7 @@
       "link_expired": "Dieser Link ist abgelaufen.",
       "already_taken": "Dieser Link wurde bereits von jemand anderem eingelöst.",
       "self_referral": "Das ist dein eigener Link: Du kannst dir keinen Artikel selbst empfehlen.",
-      "already_bound": "Du hast bereits eine aktive Empfehlung für diesen Artikel — die erste zählt",
+      "already_bound": "Du hast bereits eine aktive Empfehlung für diesen Artikel — die erste zählt.",
       "failed": "Konnte nicht ausgeführt werden"
     },
     "landing": {
@@ -13212,29 +13213,29 @@
       "claim": "Beanspruchen und Artikel öffnen",
       "claiming": "Wird beansprucht…",
       "openProduct": "Artikel öffnen",
-      "note": "Wenn du diesen Artikel bei diesem Verkäufer kaufst, werden {percent, number}% deines Einkaufs der Person versprochen, die ihn empfohlen hat. Dir wird nichts abgezogen, und es wird noch nichts ausgezahlt: Die Plattform hat keine Wallet",
+      "note": "Wenn du diesen Artikel bei diesem Verkäufer kaufst, werden {percent, number}% deines Einkaufs der Person versprochen, die ihn empfohlen hat. Dir wird nichts abgezogen, und es wird noch nichts ausgezahlt: Die Plattform hat keine Wallet.",
       "state": {
         "active": "Dieser Link ist aktiv",
-        "claimed": "Dieser Link ist bereits beansprucht",
-        "hold": "Ein Kauf wird für diesen Link bereits gezählt",
-        "ready": "Ein Kauf wird für diesen Link bereits gezählt",
-        "cancelled": "Der Kauf hinter diesem Link wurde storniert",
-        "expired": "Dieser Link ist abgelaufen: Er ist 24 Stunden gültig"
+        "claimed": "Dieser Link ist bereits beansprucht.",
+        "hold": "Ein Kauf wird für diesen Link bereits gezählt.",
+        "ready": "Ein Kauf wird für diesen Link bereits gezählt.",
+        "cancelled": "Der Kauf hinter diesem Link wurde storniert.",
+        "expired": "Dieser Link ist abgelaufen: Er ist 24 Stunden gültig."
       },
-      "yours": "Dieser Link ist dir zugeordnet – dein Kauf bei diesem Verkäufer wird der Person angerechnet, die ihn empfohlen hat"
+      "yours": "Dieser Link ist dir zugeordnet – dein Kauf bei diesem Verkäufer wird der Person angerechnet, die ihn empfohlen hat."
     },
     "mine": {
       "title": "Meine Empfehlungen",
-      "intro": "Jeder Link, den du erstellt hast, und was daraus wurde. Ein Link ist 24 Stunden gültig und zählt einen Kauf. Ein Versprechen wird fällig, wenn das Rückgaberecht des Verkäufers endet — oder {days} Tage nach dem Kauf, falls der Verkäufer kein Zeitfenster genannt hat",
-      "empty": "Du hast noch nichts empfohlen. Der Button «Empfehlen» ist auf der Artikelseite, wenn der Verkäufer einen Satz verspricht",
+      "intro": "Jeder Link, den du erstellt hast, und was daraus wurde. Ein Link ist 24 Stunden gültig und zählt einen Kauf. Ein Versprechen wird fällig, wenn das Rückgaberecht des Verkäufers endet — oder {days} Tage nach dem Kauf, falls der Verkäufer kein Zeitfenster genannt hat.",
+      "empty": "Du hast noch nichts empfohlen. Der Button «Empfehlen» ist auf der Artikelseite, wenn der Verkäufer einen Satz verspricht.",
       "seller": "Verkauft von {company}",
       "reward": "dir versprochen: {amount}",
       "rewardPercent": "dir versprochen: {percent, number}% des Einkaufs",
       "expires": "Gültig bis {at}",
       "hold": "Voraussichtlich fällig um {at}",
-      "cancelled": "Der Kauf wurde storniert, daher ist das Versprechen hinfällig",
+      "cancelled": "Der Kauf wurde storniert, daher ist das Versprechen hinfällig.",
       "claimedBy": "Beansprucht von {who}",
-      "note": "Es wird noch nichts ausgezahlt: Die Plattform hat keine Wallet, und wir sagen das, statt Geld zu versprechen",
+      "note": "Es wird noch nichts ausgezahlt: Die Plattform hat keine Wallet, und wir sagen das, statt Geld zu versprechen.",
       "state": {
         "active": "Wartet darauf, dass es jemand beansprucht",
         "claimed": "Beansprucht, wartet auf den Kauf",
@@ -13275,9 +13276,9 @@
       "daily_limit": "Du hast das heutige Kontingent für Spracheingabe verbraucht – morgen ist es wieder verfügbar.",
       "not_configured": "KI-Bearbeitung ist gerade nicht verfügbar – du kannst den erkannten Text unverändert einfügen.",
       "upstream": "KI-Bearbeitung ist gerade nicht verfügbar – du kannst den erkannten Text unverändert einfügen.",
-      "timeout": "Der Dienst hat nicht rechtzeitig geantwortet – versuche es erneut oder füge den erkannten Text unverändert ein",
-      "unreadable": "Die KI-Bearbeitung ist nicht gelungen – füge den erkannten Text unverändert ein oder nimm erneut auf",
-      "failed": "Etwas ist schiefgelaufen – versuche es erneut"
+      "timeout": "Der Dienst hat nicht rechtzeitig geantwortet – versuche es erneut oder füge den erkannten Text unverändert ein.",
+      "unreadable": "Die KI-Bearbeitung ist nicht gelungen – füge den erkannten Text unverändert ein oder nimm erneut auf.",
+      "failed": "Etwas ist schiefgelaufen – versuche es erneut."
     }
   },
   "support": {
@@ -13292,14 +13293,14 @@
   },
   "cabinetSupport": {
     "title": "Support",
-    "subtitle": "Schreibe uns: Wir antworten im Thread, und die Antwort kommt als Benachrichtigung",
+    "subtitle": "Schreibe uns: Wir antworten im Thread, und die Antwort kommt als Benachrichtigung.",
     "newTitle": "Neue Anfrage",
     "topicLabel": "Thema",
     "companyLabel": "Zu welchem Unternehmen (optional)",
     "bodyLabel": "Was ist passiert",
     "bodyPlaceholder": "Beschreiben Sie es mit eigenen Worten. Ein Link zur Bestellung oder zum Ausweis hilft.",
     "send": "Anfrage senden",
-    "sent": "Anfrage gesendet. Die Antwort erscheint in diesem Thread",
+    "sent": "Anfrage gesendet. Die Antwort erscheint in diesem Thread.",
     "listTitle": "Ihre Anfragen",
     "empty": "Sie haben uns noch nicht geschrieben.",
     "open": "Thread öffnen",
@@ -13311,7 +13312,7 @@
     },
     "reason": "Grund: {reason}",
     "quota": "Heute verbleibende Anfragen: {left} von {max}",
-    "hint": "Der Support sieht deinen Benutzernamen und den Text, den du sendest. Dateien können im Thread angehängt werden, sobald die Anfrage geöffnet ist",
+    "hint": "Der Support sieht deinen Benutzernamen und den Text, den du sendest. Dateien können im Thread angehängt werden, sobald die Anfrage geöffnet ist.",
     "error": {
       "topic_invalid": "Wählen Sie ein Thema aus der Liste.",
       "body_too_short": "Schreiben Sie ein paar Worte darüber, was passiert ist – mindestens {min} Zeichen.",
@@ -13400,7 +13401,7 @@
     "returns": {
       "heading": "Rückgaben",
       "days": "Rückgabefrist: {days} Tage",
-      "none": "Der Verkäufer gibt keine Rückgabefrist an; es gilt das Recht seines Landes"
+      "none": "Der Verkäufer gibt keine Rückgabefrist an; es gilt das Recht seines Landes."
     },
     "item": {
       "exceptions": "Ausnahmen",
@@ -13411,7 +13412,7 @@
   },
   "cabinetAccounting": {
     "title": "Buchhaltung",
-    "subtitle": "Belege und das Buchungsjournal für den Zeitraum. Buchungen werden aus bereits erfassten Vorgängen abgeleitet – Kassenbons, Warenbewegungen und das Krypto-Hauptbuch – sodass keine Zahl einen zweiten Urheber hat",
+    "subtitle": "Belege und das Buchungsjournal für den Zeitraum. Buchungen werden aus bereits erfassten Vorgängen abgeleitet – Kassenbons, Warenbewegungen und das Krypto-Hauptbuch – sodass keine Zahl einen zweiten Urheber hat.",
     "range": {
       "today": "Heute",
       "week": "7 Tage",
@@ -13436,14 +13437,14 @@
       "readonlyNone": "Die Buchhaltungswährung ist noch nicht festgelegt. Nur jemand mit Bearbeitungszugriff auf Berichte kann sie festlegen.",
       "error": {
         "unauth": "Bitte melden Sie sich erneut an.",
-        "forbidden": "Sie haben keinen Bearbeitungszugriff auf Berichte in diesem Unternehmen",
-        "currency_invalid": "Wählen Sie eine Währung aus der Liste"
+        "forbidden": "Sie haben keinen Bearbeitungszugriff auf Berichte in diesem Unternehmen.",
+        "currency_invalid": "Wählen Sie eine Währung aus der Liste."
       }
     },
     "totals": {
       "heading": "Summen nach Konto",
-      "noCurrency": "Summen erscheinen, sobald die Buchungswährung festgelegt ist: Beträge in verschiedenen Währungen können nicht addiert werden",
-      "empty": "Keine Buchungen in diesem Zeitraum",
+      "noCurrency": "Summen erscheinen, sobald die Buchungswährung festgelegt ist: Beträge in verschiedenen Währungen können nicht addiert werden.",
+      "empty": "Keine Buchungen in diesem Zeitraum.",
       "debit": "Soll {value}",
       "credit": "Haben {value}"
     },
@@ -13483,24 +13484,24 @@
       "line": "{debit} ← {credit}"
     },
     "gap": {
-      "otherCurrency": "Belege in einer anderen Währung: {count}. Sie gehen nicht in die Summen ein – der Geschäftskurs war für uns nicht sichtbar",
-      "costUnknown": "Belege, bei denen der Einkaufspreis ganz oder teilweise unbekannt ist: {count}. Für diese wird kein Lagerabgang gebucht",
-      "fiatUnknown": "Coin-Vorgänge ohne angegebenen Geldbetrag: {count}. Sie haben überhaupt keine Buchung",
-      "transfers": "Umbuchungen zwischen Ihren eigenen Lagern: {count}. Es sind Belege, aber an der Buchhaltung ändert sich nichts",
-      "cashback": "Cashback wird nicht gebucht: Es gibt kein Wallet und keine Abgrenzung – es ist ein Versprechen an den Käufer, und die Zahl erscheint in den Berichten"
+      "otherCurrency": "Belege in einer anderen Währung: {count}. Sie gehen nicht in die Summen ein – der Geschäftskurs war für uns nicht sichtbar.",
+      "costUnknown": "Belege, bei denen der Einkaufspreis ganz oder teilweise unbekannt ist: {count}. Für diese wird kein Lagerabgang gebucht.",
+      "fiatUnknown": "Coin-Vorgänge ohne angegebenen Geldbetrag: {count}. Sie haben überhaupt keine Buchung.",
+      "transfers": "Umbuchungen zwischen Ihren eigenen Lagern: {count}. Es sind Belege, aber an der Buchhaltung ändert sich nichts.",
+      "cashback": "Cashback wird nicht gebucht: Es gibt kein Wallet und keine Abgrenzung – es ist ein Versprechen an den Käufer, und die Zahl erscheint in den Berichten."
     },
     "gapDoc": {
-      "cost_unknown": "Einstandspreis nicht angegeben oder in einer anderen Währung angegeben – Bestand wird nicht ausgebucht",
-      "fiat_unknown": "Der Verkäufer hat den Geldbetrag nicht angegeben, daher gibt es keine Buchung",
-      "transfer_no_effect": "Beide Seiten sind Bestand: die Buchhaltung ändert sich nicht",
-      "cogs_via_sale": "Bereits über die Wareneinsatzkosten auf dem Beleg ausgebucht",
-      "cancelled": "Storniert: die entsprechende Gegenbewegung enthält die Buchung",
-      "cost_unknown_lines": "Einige Positionen haben keinen bekannten Einkaufspreis — für diese wird kein Lagerabgang gebucht"
+      "cost_unknown": "Einstandspreis nicht angegeben oder in einer anderen Währung angegeben – Bestand wird nicht ausgebucht.",
+      "fiat_unknown": "Der Verkäufer hat den Geldbetrag nicht angegeben, daher gibt es keine Buchung.",
+      "transfer_no_effect": "Beide Seiten sind Bestand: die Buchhaltung ändert sich nicht.",
+      "cogs_via_sale": "Bereits über die Wareneinsatzkosten auf dem Beleg ausgebucht.",
+      "cancelled": "Storniert: die entsprechende Gegenbewegung enthält die Buchung.",
+      "cost_unknown_lines": "Einige Positionen haben keinen bekannten Einkaufspreis — für diese wird kein Lagerabgang gebucht."
     },
     "docs": {
       "heading": "Belegquellen",
-      "hint": "Alles hier ist ein Fakt, der bereits an anderer Stelle erfasst wurde: ein Kassenbon, eine Warenbewegung, eine Zeile im Krypto‑Ledger. Manuelle Belege sind hier noch nicht",
-      "empty": "Keine Belege in diesem Zeitraum"
+      "hint": "Alles hier ist ein Fakt, der bereits an anderer Stelle erfasst wurde: ein Kassenbon, eine Warenbewegung, eine Zeile im Krypto‑Ledger. Manuelle Belege sind hier noch nicht.",
+      "empty": "Keine Belege in diesem Zeitraum."
     },
     "link": {
       "sale": "Beleg {number}",
@@ -13509,9 +13510,9 @@
     },
     "export": {
       "heading": "Export für Ihren Buchhalter",
-      "hint": "Eine Zeile pro Buchung, mit Beleg, Produkt und Transaktions‑Hash. CSV, UTF‑8 mit BOM",
+      "hint": "Eine Zeile pro Buchung, mit Beleg, Produkt und Transaktions‑Hash. CSV, UTF‑8 mit BOM.",
       "journal": "Buchungsjournal herunterladen",
-      "forbidden": "Sie können das Journal ansehen, aber zum Herunterladen ist Bearbeitungszugriff auf Berichte nötig"
+      "forbidden": "Sie können das Journal ansehen, aber zum Herunterladen ist Bearbeitungszugriff auf Berichte nötig."
     },
     "elsewhere": {
       "heading": "Anderswo in deinem Konto",
@@ -13519,7 +13520,7 @@
       "crypto": "Krypto‑Ledger: erhaltene, umgetauschte und abgehobene Coins",
       "tax": "Steuerregime und Länderprofil",
       "warehouses": "Lager: Bestand, Chargen und Einkaufspreise",
-      "note": "Hier gibt es keine handschriftlichen Buchungen: Eine handschriftliche Buchung wäre ein zweiter Autor desselben Betrags, und wir fügen sie zusammen mit einem nationalen Kontenplan hinzu"
+      "note": "Hier gibt es keine handschriftlichen Buchungen: Eine handschriftliche Buchung wäre ein zweiter Autor desselben Betrags, und wir fügen sie zusammen mit einem nationalen Kontenplan hinzu."
     },
     "period": {
       "heading": "Abschluss eines Zeitraums",
@@ -13547,7 +13548,7 @@
       "reopenCancel": "Geschlossen lassen",
       "guardNote": "In geschlossenen Monaten kann die Kasse keine Belege stornieren und das Krypto-Hauptbuch kann nicht bearbeitet werden — jede Aktion sagt dies in Worten.",
       "error": {
-        "month_invalid": "Wählen Sie einen Monat aus der Liste",
+        "month_invalid": "Wählen Sie einen Monat aus der Liste.",
         "month_not_over": "Dieser Monat ist noch nicht vorbei — warten Sie, bis er zu Ende ist.",
         "currency_required": "Benennen Sie zuerst die Buchungswährung: Ohne sie gibt es keine Summen zum Festhalten.",
         "already_closed": "Dieser Monat ist bereits geschlossen.",
@@ -13596,7 +13597,7 @@
     "noticeMinimum": "Landesminimum: {days} Tage",
     "noticeNoMinimum": "Wir führen die Kündigungsfrist für dieses Land nicht — fragen Sie eine/n Jurist/in.",
     "termsLabel": "Kündigungsbedingungen und weitere Formulierungen",
-    "termsHint": "Vom Unternehmen verfasst: Trientes erstellt keine Arbeitsverträge. Rechtlich gilt der Text in der Originalsprache",
+    "termsHint": "Vom Unternehmen verfasst: Trientes erstellt keine Arbeitsverträge. Rechtlich gilt der Text in der Originalsprache.",
     "save": "Entwurf speichern",
     "send": "An die Person senden",
     "sign": "Für das Unternehmen unterschreiben",
@@ -13620,8 +13621,8 @@
     "signedCompany": "Für das Unternehmen unterschrieben: {date} ({who})",
     "notSignedCompany": "Für das Unternehmen noch nicht unterschrieben",
     "notSignedPerson": "Von der Person noch nicht unterschrieben",
-    "signatureNote": "Eine Unterschrift hier ist ein Klick mit Zeitstempel und Seite. Es gibt keine Wallet-Signatur und kein PDF: Druck diese Seite aus, wenn du eine Papierkopie brauchst",
-    "onlyOwnerSigns": "Nur die/der Unternehmensinhaber:in unterschreibt für das Unternehmen",
+    "signatureNote": "Eine Unterschrift hier ist ein Klick mit Zeitstempel und Seite. Es gibt keine Wallet-Signatur und kein PDF: Druck diese Seite aus, wenn du eine Papierkopie brauchst.",
+    "onlyOwnerSigns": "Nur die/der Unternehmensinhaber:in unterschreibt für das Unternehmen.",
     "conditions": "Bedingungen",
     "lastDay": "Letzter Arbeitstag: {date}",
     "resign": "Kündigung einreichen",
@@ -13661,13 +13662,13 @@
     "submittedAt": "Eingereicht am {date}",
     "requestedLastDay": "Gewünschter letzter Arbeitstag: {date}",
     "agreedLastDay": "Vereinbarter letzter Arbeitstag: {date}",
-    "accessNote": "Der Zugriff auf das Konto endet automatisch am letzten Arbeitstag",
+    "accessNote": "Der Zugriff auf das Konto endet automatisch am letzten Arbeitstag.",
     "noPdf": "Noch kein PDF: Drucken Sie die Seite, wenn Sie eine Kopie brauchen.",
     "staffCount": "Laufende Verträge: {count}",
     "error": {
       "kind_invalid": "Wählen Sie die Vertragsart.",
       "position_required": "Geben Sie die Position an.",
-      "role_invalid": "Wähle eine Konto-Rolle aus der Liste",
+      "role_invalid": "Wähle eine Konto-Rolle aus der Liste.",
       "rate_required": "Ein Arbeitsvertrag benötigt einen Satz.",
       "rate_invalid": "Geben Sie den Satz als Zahl ein.",
       "currency_invalid": "Wählen Sie eine Währung aus der Liste.",
@@ -13677,7 +13678,7 @@
       "start_invalid": "Geben Sie das Startdatum ein.",
       "probation_invalid": "Die Probezeit muss nach dem Startdatum enden und innerhalb von 12 Monaten liegen.",
       "notice_invalid": "Kündigungsfrist: eine ganze Anzahl von Tagen zwischen 1 und 180.",
-      "notice_below_minimum": "Das Land erlaubt eine Kündigungsfrist von mindestens {minimum} Tagen",
+      "notice_below_minimum": "Das Land erlaubt eine Kündigungsfrist von mindestens {minimum} Tagen.",
       "terms_too_long": "Die Formulierung ist zu lang.",
       "reason_invalid": "Wähle einen Grund.",
       "comment_required": "Für den Grund „Sonstiges“ ist ein Kommentar erforderlich.",
@@ -13706,20 +13707,20 @@
       "days": "Arbeitstage: {count}",
       "hours": "Stunden: {hours} h {minutes} min",
       "accrual": "Abgrenzung: {value}",
-      "note": "Gezählt aus Unterrichtsstunden, Aufgaben, unterzeichneten Leistungsnachweisen, Belegen und den Stunden, die das Unternehmen für dich erfasst hat. Eine Aufgabe, ein Leistungsnachweis und ein Beleg haben keine Dauer, daher fügen sie Tage hinzu, keine Stunden. Lohnabrechnung und Gehaltsabrechnungen sind hier noch nicht enthalten",
+      "note": "Gezählt aus Unterrichtsstunden, Aufgaben, unterzeichneten Leistungsnachweisen, Belegen und den Stunden, die das Unternehmen für dich erfasst hat. Eine Aufgabe, ein Leistungsnachweis und ein Beleg haben keine Dauer, daher fügen sie Tage hinzu, keine Stunden. Lohnabrechnung und Gehaltsabrechnungen sind hier noch nicht enthalten.",
       "prevMonth": "← Früherer Monat",
       "nextMonth": "Späterer Monat →"
     }
   },
   "cabinetTimesheet": {
     "title": "Stundennachweis und Abgrenzungen",
-    "subtitle": "Arbeitstage, Stunden und Auf accruals nach Monaten. Der Stundenzettel wird aus bereits erfassten Einträgen berechnet – Unterrichtsstunden, Aufgaben, unterzeichneten Leistungsnachweisen und Belegen – plus Stunden, die du von Hand erfasst",
+    "subtitle": "Arbeitstage, Stunden und Auf accruals nach Monaten. Der Stundenzettel wird aus bereits erfassten Einträgen berechnet – Unterrichtsstunden, Aufgaben, unterzeichneten Leistungsnachweisen und Belegen – plus Stunden, die du von Hand erfasst.",
     "prevMonth": "← Früherer Monat",
     "nextMonth": "Späterer Monat →",
     "exportCsv": "CSV herunterladen",
     "timezoneNote": "Tage werden in {tz} gezählt.",
     "timezoneMixed": "Ihre Punkte liegen in unterschiedlichen Zeitzonen, daher verwendet das Arbeitszeitblatt UTC.",
-    "payrollNote": "Die Lohnabrechnung ist hier nicht enthalten: Es gibt noch kein Auszahlungskonto und keine Gehaltsabrechnung, und das Modell, das Gehalt in Krypto zu zahlen, muss zuerst von einem Anwalt und einem Steuerberater geprüft werden",
+    "payrollNote": "Die Lohnabrechnung ist hier nicht enthalten: Es gibt noch kein Auszahlungskonto und keine Gehaltsabrechnung, und das Modell, das Gehalt in Krypto zu zahlen, muss zuerst von einem Anwalt und einem Steuerberater geprüft werden.",
     "empty": "Diesen Monat war kein Vertrag in Kraft, daher gibt es nichts zu zählen. Verträge finden Sie unter «Personal und Verträge».",
     "unnamed": "Name nicht angegeben",
     "contractNo": "Vertrag Nr. {no}",
@@ -13736,7 +13737,7 @@
       "null": "Abrechnung wird nicht berechnet"
     },
     "partialMonth": "Tage, an denen der Vertrag in diesem Monat in Kraft war: {days}.",
-    "noDuration": "Einträge ohne Dauer: {count}. Eine Aufgabe, ein unterzeichneter Leistungsnachweis und ein Beleg sagen, was getan wurde, nicht wie lange es dauerte – wir erfinden dafür keine Stunden",
+    "noDuration": "Einträge ohne Dauer: {count}. Eine Aufgabe, ein unterzeichneter Leistungsnachweis und ein Beleg sagen, was getan wurde, nicht wie lange es dauerte – wir erfinden dafür keine Stunden.",
     "truncated": "Es gibt mehr Einträge, als wir auf einmal einlesen — die hier gezeigten Zahlen sind eine Untergrenze.",
     "facts": {
       "heading": "Gezählt wird: {count}"
@@ -13750,7 +13751,7 @@
     },
     "entry": {
       "heading": "Arbeitszeit erfassen",
-      "hint": "Eine Zahl pro Tag: „1,5“ bedeutet eineinhalb Stunden, „90“ bedeutet neunzig Minuten",
+      "hint": "Eine Zahl pro Tag: „1,5“ bedeutet eineinhalb Stunden, „90“ bedeutet neunzig Minuten.",
       "day": "Tag",
       "duration": "Stunden oder Minuten",
       "durationPlaceholder": "1.5 oder 90",
@@ -13768,12 +13769,12 @@
       "module_off": "Das Modul «Personal und Arbeitszeit» ist für dieses Unternehmen deaktiviert.",
       "module_blocked": "Für dieses Modul muss die Buchhaltung aktiviert sein.",
       "day_invalid": "Bitte wählen Sie einen Tag.",
-      "day_out_of_month": "Dieser Tag liegt außerhalb des von dir betrachteten Monats",
-      "minutes_invalid": "Gib die Zeit als Zahl an: «1.5» für eineinhalb Stunden oder «90» für Minuten, bis zu 24 Stunden pro Tag",
+      "day_out_of_month": "Dieser Tag liegt außerhalb des von dir betrachteten Monats.",
+      "minutes_invalid": "Gib die Zeit als Zahl an: «1.5» für eineinhalb Stunden oder «90» für Minuten, bis zu 24 Stunden pro Tag.",
       "note_too_long": "Die Notiz ist zu lang",
-      "no_contract": "Diese Person hat keinen Vertrag mit dem Unternehmen – ein Stundenzettel wird aus einem Vertrag abgeleitet"
+      "no_contract": "Diese Person hat keinen Vertrag mit dem Unternehmen – ein Stundenzettel wird aus einem Vertrag abgeleitet."
     },
-    "salaryNote": "Ein Monatsgehalt hängt nicht von der Anzahl der Einträge ab: Es wird für den Monat gezahlt, wie im Vertrag festgelegt"
+    "salaryNote": "Ein Monatsgehalt hängt nicht von der Anzahl der Einträge ab: Es wird für den Monat gezahlt, wie im Vertrag festgelegt."
   },
   "selfEmployed": {
     "title": "Meine Buchhaltung",
@@ -13875,7 +13876,7 @@
       "save": "Ausgabe speichern",
       "saved": "Ausgabe gespeichert",
       "needAmount": "Gib den Betrag ein",
-      "empty": "Noch keine Ausgaben erfasst",
+      "empty": "Noch keine Ausgaben erfasst.",
       "remove": "Entfernen",
       "removeConfirm": "Zum Entfernen erneut tippen",
       "openPhoto": "Foto öffnen",
@@ -13907,31 +13908,31 @@
       "tax_number_invalid": "Prüfe die Steuernummer: keine Links und mindestens zwei Zeichen.",
       "regime_invalid": "Wähle einen Steuerstatus.",
       "tax_percent_invalid": "Gib den Steuersatz als Zahl unter 100 ein, zum Beispiel 20.",
-      "payout_pair": "Eine Wallet braucht sowohl eine Coin als auch eine Adresse – oder keines von beidem",
-      "payout_address_invalid": "Diese Adresse besteht die Formatprüfung für diese Coin nicht",
+      "payout_pair": "Eine Wallet braucht sowohl eine Coin als auch eine Adresse – oder keines von beidem.",
+      "payout_address_invalid": "Diese Adresse besteht die Formatprüfung für diese Coin nicht.",
       "kind_invalid": "Unbekannte Dokumentart",
-      "pay_method_required": "Geben Sie an, wie das Geld eingegangen ist: Ein Beleg ohne diese Angabe sagt nichts aus",
+      "pay_method_required": "Geben Sie an, wie das Geld eingegangen ist: Ein Beleg ohne diese Angabe sagt nichts aus.",
       "pay_method_invalid": "Unbekannte Zahlungsmethode",
       "pay_coin_required": "Nennen Sie die Coin",
-      "pay_amount_invalid": "Geben Sie den Betrag in Coin ein",
+      "pay_amount_invalid": "Geben Sie den Betrag in Coin ein.",
       "pay_rate_invalid": "Prüfen Sie den Kurs",
-      "pay_hash_invalid": "Prüfen Sie den Transaktionshash",
-      "pay_on_invoice": "Eine Rechnung wird vor der Zahlung ausgestellt – Zahlungsdaten gehören auf den Beleg",
-      "day_invalid": "Wählen Sie einen Tag, der nicht in der Zukunft liegt",
+      "pay_hash_invalid": "Prüfen Sie den Transaktionshash.",
+      "pay_on_invoice": "Eine Rechnung wird vor der Zahlung ausgestellt – Zahlungsdaten gehören auf den Beleg.",
+      "day_invalid": "Wählen Sie einen Tag, der nicht in der Zukunft liegt.",
       "category_invalid": "Wählen Sie eine Kategorie",
       "amount_invalid": "Geben Sie den Betrag ein",
       "order_unknown": "Diese Order gehört nicht Ihnen",
-      "company_order": "Diese Order gehört zu einem Unternehmen: Die Unterlagen dafür werden aus der Unternehmenskasse ausgestellt",
-      "no_quote": "Das Angebot ist noch nicht unterschrieben, daher gibt es nichts zu berechnen",
-      "no_act": "Der Leistungsnachweis ist noch nicht unterschrieben",
-      "already_issued": "Dieses Dokument ist für diese Order bereits ausgestellt",
-      "reason_required": "Geben Sie kurz an, warum sie storniert wird",
-      "daily_limit": "Die heutigen Aufwandseinträge sind aufgebraucht – versuchen Sie es morgen erneut",
-      "too_large": "Das Foto ist zu groß: bis zu 8 MB",
+      "company_order": "Diese Order gehört zu einem Unternehmen: Die Unterlagen dafür werden aus der Unternehmenskasse ausgestellt.",
+      "no_quote": "Das Angebot ist noch nicht unterschrieben, daher gibt es nichts zu berechnen.",
+      "no_act": "Der Leistungsnachweis ist noch nicht unterschrieben.",
+      "already_issued": "Dieses Dokument ist für diese Order bereits ausgestellt.",
+      "reason_required": "Geben Sie kurz an, warum sie storniert wird.",
+      "daily_limit": "Die heutigen Aufwandseinträge sind aufgebraucht – versuchen Sie es morgen erneut.",
+      "too_large": "Das Foto ist zu groß: bis zu 8 MB.",
       "bad_type": "Nur PNG, JPEG oder WebP",
-      "bad_form": "Wir konnten das Formular nicht lesen",
+      "bad_form": "Wir konnten das Formular nicht lesen.",
       "save_failed": "Wir konnten das nicht speichern",
-      "not_active": "Schalten Sie zuerst Ihre Buchführung ein",
+      "not_active": "Schalten Sie zuerst Ihre Buchführung ein.",
       "not_found": "Wir konnten das nicht finden",
       "unauth": "Melden Sie sich an, um fortzufahren"
     }
@@ -13940,11 +13941,11 @@
     "title": "Diese Bestellung zurückgeben",
     "open": "Rückgabe oder Problem melden",
     "windowUntil": "Sie können bis {date} eine Rückgabe beantragen",
-    "commentPlaceholder": "Was ist passiert? Sie können diktieren, statt zu tippen",
+    "commentPlaceholder": "Was ist passiert? Sie können diktieren, statt zu tippen.",
     "addPhoto": "Foto hinzufügen",
     "uploading": "Wird hochgeladen…",
     "photoCount": "Angehängte Fotos: {count}",
-    "moneyNote": "Der Verkäufer erstattet das Geld außerhalb der Plattform – Barzahlungen bar, Kartenzahlungen auf demselben Weg, wie sie getätigt wurden. Trientes bewegt kein Geld",
+    "moneyNote": "Der Verkäufer erstattet das Geld außerhalb der Plattform – Barzahlungen bar, Kartenzahlungen auf demselben Weg, wie sie getätigt wurden. Trientes bewegt kein Geld.",
     "readTerms": "Lesen Sie die Verkaufsbedingungen des Verkäufers für diesen Einkauf",
     "send": "Anfrage senden",
     "sending": "Wird gesendet…",
@@ -13955,7 +13956,7 @@
     "sellerSaid": "Der Verkäufer hat geantwortet:",
     "platformSaid": "Trientes hat entschieden:",
     "openDispute": "Einen Streitfall eröffnen",
-    "disputeWaiting": "Trientes prüft diesen Streitfall. Sie erhalten die Antwort hier",
+    "disputeWaiting": "Trientes prüft diesen Streitfall. Sie erhalten die Antwort hier.",
     "consumerBody": "Wohin Sie sich nach dem Recht dieses Landes wenden können:",
     "writeToStore": "An den Shop schreiben",
     "reason": {
@@ -14016,11 +14017,11 @@
     "answerTitle": "Deine Antwort",
     "answerSend": "Antwort senden",
     "sending": "Wird gesendet…",
-    "notePlaceholder": "Was bieten Sie an oder warum lehnen Sie ab? Sie können diktieren statt zu tippen",
-    "acceptNote": "Mit der Annahme heben Sie den Beleg auf und die Ware geht zurück in dasselbe Los. Das Geld erstatten Sie selbst, außerhalb der Plattform",
+    "notePlaceholder": "Was bieten Sie an oder warum lehnen Sie ab? Sie können diktieren statt zu tippen.",
+    "acceptNote": "Mit der Annahme heben Sie den Beleg auf und die Ware geht zurück in dasselbe Los. Das Geld erstatten Sie selbst, außerhalb der Plattform.",
     "yourAnswer": "Ihre Antwort:",
     "platformSaid": "Trientes hat entschieden:",
-    "moneyNote": "Trientes bewegt kein Geld: Rückerstattungen gehen denselben Weg wie die Zahlung. Bargeld in bar, mit Vermerk des Kassierers",
+    "moneyNote": "Trientes bewegt kein Geld: Rückerstattungen gehen denselben Weg wie die Zahlung. Bargeld in bar, mit Vermerk des Kassierers.",
     "field": {
       "reason": "Grund",
       "buyer": "Käufer",
@@ -14046,14 +14047,14 @@
       "dispute_kept": "Trientes hat deine Ablehnung bestätigt"
     },
     "noAnswer": {
-      "accepted": "Sie haben diese Rückgabe angenommen — der Beleg ist aufgehoben",
-      "offered": "Sie haben auf diese Anfrage bereits geantwortet",
-      "rejected": "Sie haben diese Anfrage bereits abgelehnt",
-      "dispute": "Der Käufer hat einen Streitfall eröffnet: Von hier an entscheidet Trientes, nicht der Verkäufer",
-      "dispute_returned": "Trientes hat die Rückgabe bestätigt",
+      "accepted": "Sie haben diese Rückgabe angenommen — der Beleg ist aufgehoben.",
+      "offered": "Sie haben auf diese Anfrage bereits geantwortet.",
+      "rejected": "Sie haben diese Anfrage bereits abgelehnt.",
+      "dispute": "Der Käufer hat einen Streitfall eröffnet: Von hier an entscheidet Trientes, nicht der Verkäufer.",
+      "dispute_returned": "Trientes hat die Rückgabe bestätigt.",
       "dispute_kept": "Trientes hat deine Ablehnung bestätigt.",
-      "waiting": "Sie benötigen das Kassenrecht zum Antworten",
-      "overdue": "Sie benötigen das Kassenrecht zum Antworten"
+      "waiting": "Sie benötigen das Kassenrecht zum Antworten.",
+      "overdue": "Sie benötigen das Kassenrecht zum Antworten."
     },
     "decision": {
       "ACCEPTED": "Rückgabe annehmen",
@@ -14064,19 +14065,19 @@
     },
     "blocked": {
       "pickDecision": "Wählen Sie oben eine Antwort",
-      "noteRequired": "Schreiben Sie ein paar Worte: Der Käufer liest sie"
+      "noteRequired": "Schreiben Sie ein paar Worte: Der Käufer liest sie."
     },
     "error": {
       "unauth": "Melden Sie sich an",
-      "forbidden": "Sie benötigen das Kassenrecht zum Antworten",
+      "forbidden": "Sie benötigen das Kassenrecht zum Antworten.",
       "not_found": "Anfrage nicht gefunden",
-      "already_answered": "Diese Anfrage wurde bereits beantwortet",
-      "in_dispute": "Der Käufer hat einen Streitfall eröffnet: Ab jetzt entscheidet Trientes",
+      "already_answered": "Diese Anfrage wurde bereits beantwortet.",
+      "in_dispute": "Der Käufer hat einen Streitfall eröffnet: Ab jetzt entscheidet Trientes.",
       "decision_invalid": "Wähle eine Antwort",
-      "note_required": "Schreibe ein paar Worte: Der Käufer liest sie",
-      "already_cancelled": "Dieser Beleg wurde bereits storniert",
-      "reason_required": "Schreibe ein paar Worte: Der Käufer liest sie",
-      "failed": "Konnte nicht gespeichert werden. Versuche es erneut",
+      "note_required": "Schreibe ein paar Worte: Der Käufer liest sie.",
+      "already_cancelled": "Dieser Beleg wurde bereits storniert.",
+      "reason_required": "Schreibe ein paar Worte: Der Käufer liest sie.",
+      "failed": "Konnte nicht gespeichert werden. Versuche es erneut.",
       "period_closed": "Der Monat dieser Quittung ist vom Buchhalter geschlossen — öffnen Sie den Monat wieder, bevor Sie die Rückgabe annehmen."
     },
     "truncated": "Neueste Anfragen angezeigt: {count}."
@@ -14172,7 +14173,7 @@
       "cancelled": "Der Schenkende hat dieses Geschenk zurückgenommen.",
       "expired": "Dieses Geschenk ist abgelaufen.",
       "not_for_you": "Dieses Geschenk ist für jemand anderen bestimmt.",
-      "own_gift": "Das ist dein eigenes Geschenk – sende den Link an die Person, für die es gedacht ist"
+      "own_gift": "Das ist dein eigenes Geschenk – sende den Link an die Person, für die es gedacht ist."
     }
   },
   "personalPay": {
@@ -14181,7 +14182,7 @@
     "fee": "Der Zahlungsdienst behält {percent}% jeder Zahlung ein. Trientes verwahrt dein Geld niemals.",
     "wallet": {
       "title": "Schritt 0 — deine Wallet",
-      "hint": "Zahlungen landen in einer Krypto-Wallet, die du kontrollierst. Die Trientes Wallet-App ist in Arbeit; bis dahin nutze jede Wallet, die sich im Zahlungsportal anmelden kann",
+      "hint": "Zahlungen landen in einer Krypto-Wallet, die du kontrollierst. Die Trientes Wallet-App ist in Arbeit; bis dahin nutze jede Wallet, die sich im Zahlungsportal anmelden kann.",
       "appStore": "App Store — demnächst",
       "googlePlay": "Google Play — demnächst",
       "soon": "Unsere eigene Wallet-App ist noch nicht veröffentlicht. Du hast bereits eine Wallet? Gehe direkt zu Schritt 1."
@@ -14194,7 +14195,7 @@
     "stateHidden": "Nicht gefunden",
     "step1": {
       "title": "1. Code holen",
-      "hint": "Füge diesen Code im Zahlungsportal in den Linktitel ein. Er beweist, dass der Link dir gehört – niemand kann dir stattdessen einen anderen Link zum Einfügen geben",
+      "hint": "Füge diesen Code im Zahlungsportal in den Linktitel ein. Er beweist, dass der Link dir gehört – niemand kann dir stattdessen einen anderen Link zum Einfügen geben.",
       "cta": "Code holen",
       "again": "Neuen Code holen",
       "until": "Gültig bis {when}"
@@ -14215,7 +14216,7 @@
     "savedReplace": "Ersetzt. Der alte Link gehört nicht mehr zu dieser Seite.",
     "dropped": "Getrennt.",
     "drop": "Trennen",
-    "dropConfirm": "Der Link bleibt im Zahlungsportal weiter deiner – wir vergessen ihn nur hier. Drücke noch einmal zur Bestätigung",
+    "dropConfirm": "Der Link bleibt im Zahlungsportal weiter deiner – wir vergessen ihn nur hier. Drücke noch einmal zur Bestätigung.",
     "dropYes": "Ja, trennen",
     "copied": "Kopiert",
     "copyLink": "Link kopieren",
@@ -14236,7 +14237,7 @@
       "widgetLabel": "Bezahlen"
     },
     "hiddenNote": "Der Zahlungsdienst kennt diesen Link nicht mehr. Erstelle einen neuen und verbinde ihn erneut.",
-    "disabledNote": "Der Link ist im Zahlungsportal deaktiviert. Schalte ihn dort wieder ein oder verbinde einen anderen",
+    "disabledNote": "Der Link ist im Zahlungsportal deaktiviert. Schalte ihn dort wieder ein oder verbinde einen anderen.",
     "staleLogin": "Du hast dich vor einiger Zeit angemeldet. Bestätige, dass du es bist – auf dieser Seite wird geändert, wohin dein Geld geht.",
     "reauth": "Bestätigen, dass ich es bin",
     "safetyNote": "Wir verwahren deine Keys nie und berühren das Geld nicht. Wir merken uns nur die Linknummer, damit deine Seiten einen Bezahlen-Button anzeigen können.",
@@ -14249,10 +14250,10 @@
       "bad_link": "Dies ist kein Trientes-Zahlungslink.",
       "too_many_checks": "Zu viele Prüfungen hintereinander. Versuche es in einer Stunde erneut.",
       "link_missing": "Der Zahlungsdienst kennt diesen Link nicht.",
-      "link_off": "Dieser Link ist im Zahlungsportal deaktiviert",
+      "link_off": "Dieser Link ist im Zahlungsportal deaktiviert.",
       "link_later": "Der Zahlungsdienst hat nicht geantwortet. Versuche es in ein paar Minuten erneut.",
       "stale_login": "Du hast dich vor einer Weile angemeldet – bestätige zuerst, dass du es bist.",
-      "code_required": "Füge den Code im Zahlungsportal in den Linktitel ein und prüfe dann erneut",
+      "code_required": "Füge den Code im Zahlungsportal in den Linktitel ein und prüfe dann erneut.",
       "same_link": "Dieser Link ist bereits verbunden."
     },
     "notify": {}
@@ -14267,7 +14268,7 @@
     "try": "Ausprobieren",
     "support": "An den Support schreiben",
     "back": "Zurück",
-    "noVideo": "Es gibt hier kein Video. Wir erstellen keine Bildschirmaufnahmen: Die Plattform hat keine Video-Tools, und ein Versprechen auf ein Video, das nie kommt, ist schlimmer als gar kein Versprechen. Der Text unten ist die vollständige Anleitung, und du kannst ihn dir vorlesen lassen",
+    "noVideo": "Es gibt hier kein Video. Wir erstellen keine Bildschirmaufnahmen: Die Plattform hat keine Video-Tools, und ein Versprechen auf ein Video, das nie kommt, ist schlimmer als gar kein Versprechen. Der Text unten ist die vollständige Anleitung, und du kannst ihn dir vorlesen lassen.",
     "consentTitle": "Bevor du das einschaltest",
     "consentHint": "Dieser Abschnitt wird von hier aus eingeschaltet, nachdem du gelesen hast, was er tut.",
     "enable": "Einschalten",
@@ -14335,372 +14336,372 @@
         "why": "Deine Diplome, Lizenzen und Zertifikate an einem geschlossenen Ort, nur Unternehmen gezeigt, die du hereinlässt — und du siehst, wer wann hineingeschaut hat.",
         "s1": "Füge ein Dokument mit einer Datei oder einem Link zum öffentlichen Register hinzu.",
         "s2": "Antworte einem Unternehmen, das Zugang anfragt: zu allem, zu einem Teil oder gar nicht.",
-        "s3": "Widerrufe den Zugriff jederzeit — er hört in derselben Sekunde auf zu funktionieren"
+        "s3": "Widerrufe den Zugriff jederzeit — er hört in derselben Sekunde auf zu funktionieren."
       },
       "me-referrals": {
-        "why": "Links, die du für Dinge teilst, die dir gefallen haben. Wenn jemand über deinen Link kauft, wird der vom Verkäufer zugesagte Anteil für dich verbucht",
-        "s1": "Öffne eine Produktkarte und drücke „Empfehlen“ — ein Link und ein QR erscheinen",
-        "s2": "Teile den Link; die erste Person, die ihn drückt, wird dir zugeordnet",
-        "s3": "Verfolge den Kauf hier: er wird nach Ablauf der Rückgabefrist des Verkäufers fällig"
+        "why": "Links, die du für Dinge teilst, die dir gefallen haben. Wenn jemand über deinen Link kauft, wird der vom Verkäufer zugesagte Anteil für dich verbucht.",
+        "s1": "Öffne eine Produktkarte und drücke „Empfehlen“ — ein Link und ein QR erscheinen.",
+        "s2": "Teile den Link; die erste Person, die ihn drückt, wird dir zugeordnet.",
+        "s3": "Verfolge den Kauf hier: er wird nach Ablauf der Rückgabefrist des Verkäufers fällig."
       },
       "me-payments": {
-        "why": "Nimmt Zahlungen direkt in deine eigene Wallet an, ohne Firma und ohne Beleg: ein Link, ein QR-Code und ein Button für deine Website",
-        "s1": "Melde dich mit deiner Wallet im Zahlungsportal an und lege dort einen Shop an",
-        "s2": "Nimm den Code von dieser Seite und füge ihn in den Titel des Shop-Links ein",
-        "s3": "Füge hier die Linknummer ein — wir fragen den Dienst ab und speichern sie",
-        "s4": "Teile den Link oder den QR; das Geld geht in deine Wallet, nicht über uns"
+        "why": "Nimmt Zahlungen direkt in deine eigene Wallet an, ohne Firma und ohne Beleg: ein Link, ein QR-Code und ein Button für deine Website.",
+        "s1": "Melde dich mit deiner Wallet im Zahlungsportal an und lege dort einen Shop an.",
+        "s2": "Nimm den Code von dieser Seite und füge ihn in den Titel des Shop-Links ein.",
+        "s3": "Füge hier die Linknummer ein — wir fragen den Dienst ab und speichern sie.",
+        "s4": "Teile den Link oder den QR; das Geld geht in deine Wallet, nicht über uns."
       },
       "me-minis": {
-        "why": "Kleine Anzeigen von einer Person: selbst gebackenes Brot, Gemüse aus dem Garten, ein Ersatzfahrrad. Zwei Wochen lang auf der Karte in deiner Zone, ohne Firma",
-        "s1": "Fotografiere die Sache und lass den Assistenten den Text schreiben",
-        "s2": "Setze die Zone und den Preis, dann veröffentliche",
-        "s3": "Markiere sie als verkauft oder verlängere sie, wenn die zwei Wochen ablaufen"
+        "why": "Kleine Anzeigen von einer Person: selbst gebackenes Brot, Gemüse aus dem Garten, ein Ersatzfahrrad. Zwei Wochen lang auf der Karte in deiner Zone, ohne Firma.",
+        "s1": "Fotografiere die Sache und lass den Assistenten den Text schreiben.",
+        "s2": "Setze die Zone und den Preis, dann veröffentliche.",
+        "s3": "Markiere sie als verkauft oder verlängere sie, wenn die zwei Wochen ablaufen."
       },
       "me-pro-chats": {
-        "why": "Deine Unterhaltungen mit Spezialisten und privaten Verkäufern, einschließlich jedes Schritts einer Servicebestellung",
-        "s1": "Öffne einen Thread, um die ganze Geschichte zu lesen, Bestellschritte inklusive",
-        "s2": "Hänge ein Foto, ein Dokument oder eine Sprachnachricht an, wenn Worte nicht reichen",
-        "s3": "Schließe einen Thread, den du nicht mehr willst — die Gegenseite kann nicht mehr hineinschreiben"
+        "why": "Deine Unterhaltungen mit Spezialisten und privaten Verkäufern, einschließlich jedes Schritts einer Servicebestellung.",
+        "s1": "Öffne einen Thread, um die ganze Geschichte zu lesen, Bestellschritte inklusive.",
+        "s2": "Hänge ein Foto, ein Dokument oder eine Sprachnachricht an, wenn Worte nicht reichen.",
+        "s3": "Schließe einen Thread, den du nicht mehr willst — die Gegenseite kann nicht mehr hineinschreiben."
       },
       "me-price-requests": {
-        "why": "Anfragen, die du einem Verkäufer zu einem Sonderpreis geschickt hast, Runde für Runde, bis zur vereinbarten Menge",
-        "s1": "Fordere von einer Produktkarte aus einen Preis an, bei der der Verkäufer es erlaubt",
-        "s2": "Beantworte das Gegenangebot des Verkäufers oder nimm es an",
-        "s3": "Zeige dem Verkäufer den vereinbarten Preis — seine Kasse kann zu diesem Preis verkaufen"
+        "why": "Anfragen, die du einem Verkäufer zu einem Sonderpreis geschickt hast, Runde für Runde, bis zur vereinbarten Menge.",
+        "s1": "Fordere von einer Produktkarte aus einen Preis an, bei der der Verkäufer es erlaubt.",
+        "s2": "Beantworte das Gegenangebot des Verkäufers oder nimm es an.",
+        "s3": "Zeige dem Verkäufer den vereinbarten Preis — seine Kasse kann zu diesem Preis verkaufen."
       },
       "me-product-invites": {
-        "why": "Einladungen, bei einem Produktpass mitzuhelfen: ein Hersteller oder Verkäufer öffnet einige Blöcke davon für dein Unternehmen",
-        "s1": "Lies, welche Blöcke offen sind und wie lange",
-        "s2": "Nimm mit einem deiner Unternehmen an — sein Name geht in die Pass-Historie ein",
-        "s3": "Verlasse den Pass, wenn die Arbeit erledigt ist"
+        "why": "Einladungen, bei einem Produktpass mitzuhelfen: ein Hersteller oder Verkäufer öffnet einige Blöcke davon für dein Unternehmen.",
+        "s1": "Lies, welche Blöcke offen sind und wie lange.",
+        "s2": "Nimm mit einem deiner Unternehmen an — sein Name geht in die Pass-Historie ein.",
+        "s3": "Verlasse den Pass, wenn die Arbeit erledigt ist."
       },
       "me-cases": {
-        "why": "Anträge, die du an die Plattform geschickt hast — ein Unternehmen, ein Punkt auf der Karte, eine Coin-Karte — mit ihren Fristen und dem Thread, in dem wir antworten",
-        "s1": "Öffne einen Case, um seine Stufe zu sehen und was von dir erwartet wird",
-        "s2": "Antworte dem Prüfer im Thread; die Uhr stoppt, während wir auf dich warten",
-        "s3": "Reiche nach einer Ablehnung erneut ein — ein Case öffnet sich mit einer neuen Frist wieder"
+        "why": "Anträge, die du an die Plattform geschickt hast — ein Unternehmen, ein Punkt auf der Karte, eine Coin-Karte — mit ihren Fristen und dem Thread, in dem wir antworten.",
+        "s1": "Öffne einen Case, um seine Stufe zu sehen und was von dir erwartet wird.",
+        "s2": "Antworte dem Prüfer im Thread; die Uhr stoppt, während wir auf dich warten.",
+        "s3": "Reiche nach einer Ablehnung erneut ein — ein Case öffnet sich mit einer neuen Frist wieder."
       },
       "me-companies": {
-        "why": "Unternehmen, die du besitzt oder in denen du arbeitest, jedes mit eigenem Konto, Team und eigenen Bereichen",
-        "s1": "Registriere ein Unternehmen oder nimm eine Einladung zu einem an",
-        "s2": "Öffne ein Unternehmen, um sein Schaufenster, die Waren, die Kasse und die Berichte zu erreichen",
-        "s3": "Verlasse ein Team, zu dem du nicht mehr gehörst — dein eigenes Profil bleibt"
+        "why": "Unternehmen, die du besitzt oder in denen du arbeitest, jedes mit eigenem Konto, Team und eigenen Bereichen.",
+        "s1": "Registriere ein Unternehmen oder nimm eine Einladung zu einem an.",
+        "s2": "Öffne ein Unternehmen, um sein Schaufenster, die Waren, die Kasse und die Berichte zu erreichen.",
+        "s3": "Verlasse ein Team, zu dem du nicht mehr gehörst — dein eigenes Profil bleibt."
       },
       "me-coins": {
-        "why": "Coin-Karten, die du kuratierst: Netzwerkinformationen, Umlaufmenge, Märkte und der Preisindex deiner Coin",
-        "s1": "Beanspruche eine Karte von der Coin-Seite aus oder reiche eine neue ein",
-        "s2": "Fülle die Karte aus — jede Zahl, die wir verifizieren können, lesen wir selbst aus der Chain",
-        "s3": "Beobachte die Abweichungen: wir zeigen deine Angabe neben dem gemessenen Fakt"
+        "why": "Coin-Karten, die du kuratierst: Netzwerkinformationen, Umlaufmenge, Märkte und der Preisindex deiner Coin.",
+        "s1": "Beanspruche eine Karte von der Coin-Seite aus oder reiche eine neue ein.",
+        "s2": "Fülle die Karte aus — jede Zahl, die wir verifizieren können, lesen wir selbst aus der Chain.",
+        "s3": "Beobachte die Abweichungen: wir zeigen deine Angabe neben dem gemessenen Fakt."
       },
       "me-exchanges": {
-        "why": "Börsenlistings, die du eingereicht hast, mit ihrem Moderationsstatus",
-        "s1": "Reiche eine Börse von ihrer Seite oder aus dem Katalog ein",
-        "s2": "Antworte dem Prüfer im Fall-Thread, falls etwas fehlt",
-        "s3": "Sieh zu, wie die Karte öffentlich wird, sobald der Antrag genehmigt ist"
+        "why": "Börsenlistings, die du eingereicht hast, mit ihrem Moderationsstatus.",
+        "s1": "Reiche eine Börse von ihrer Seite oder aus dem Katalog ein.",
+        "s2": "Antworte dem Prüfer im Fall-Thread, falls etwas fehlt.",
+        "s3": "Sieh zu, wie die Karte öffentlich wird, sobald der Antrag genehmigt ist."
       },
       "me-support": {
-        "why": "Eine direkte Leitung zur Plattform: ein Thema, deine Worte und ein Fall mit Frist und Antwort",
-        "s1": "Wähle ein Thema – Zahlung, Cashback, Bestellung, Konto, Verifizierung, anderes",
-        "s2": "Schreib oder diktiere das Problem; hänge einen Link zu dem an, was du meinst",
-        "s3": "Lies die Antwort im Thread; wir schließen die Anfrage mit einem Ergebnis"
+        "why": "Eine direkte Leitung zur Plattform: ein Thema, deine Worte und ein Fall mit Frist und Antwort.",
+        "s1": "Wähle ein Thema – Zahlung, Cashback, Bestellung, Konto, Verifizierung, anderes.",
+        "s2": "Schreib oder diktiere das Problem; hänge einen Link zu dem an, was du meinst.",
+        "s3": "Lies die Antwort im Thread; wir schließen die Anfrage mit einem Ergebnis."
       },
       "me-messages": {
-        "why": "Deine Unterhaltungen mit Shops: ein Thread pro Shop, mit Antworten des Shops aus einer Hand",
-        "s1": "Schreibe einem Shop von seiner Karte aus",
-        "s2": "Markiere, worum es in der Frage geht – zum Beispiel um einen Kurs",
-        "s3": "Lies die Antwort hier; der Shop sieht auf deiner Seite keinen Personennamen"
+        "why": "Deine Unterhaltungen mit Shops: ein Thread pro Shop, mit Antworten des Shops aus einer Hand.",
+        "s1": "Schreibe einem Shop von seiner Karte aus.",
+        "s2": "Markiere, worum es in der Frage geht – zum Beispiel um einen Kurs.",
+        "s3": "Lies die Antwort hier; der Shop sieht auf deiner Seite keinen Personennamen."
       },
       "me-subscriptions": {
-        "why": "Shops, denen du folgst, und was sie dir schicken dürfen",
-        "s1": "Drücke „Folgen“ auf einer Shop-Karte, um zu starten",
-        "s2": "Stummschalten für Shops, deren Angebote du nicht willst",
-        "s3": "Schalte Angebote komplett mit einem Schalter aus – er ist stärker als jeder Shop"
+        "why": "Shops, denen du folgst, und was sie dir schicken dürfen.",
+        "s1": "Drücke „Folgen“ auf einer Shop-Karte, um zu starten.",
+        "s2": "Stummschalten für Shops, deren Angebote du nicht willst.",
+        "s3": "Schalte Angebote komplett mit einem Schalter aus – er ist stärker als jeder Shop."
       },
       "me-classes": {
-        "why": "Kurse, für die du dich angemeldet hast, ihre Tickets, der Live-Link und was du mitbringen sollst",
-        "s1": "Melde dich auf einer Kursseite an und wähle, wie du bezahlst",
-        "s2": "Öffne das Ticket an der Tür – das Studio scannt dessen QR",
-        "s3": "Storniere oder verschiebe deine Buchung, solange Stornieren noch kostenlos ist"
+        "why": "Kurse, für die du dich angemeldet hast, ihre Tickets, der Live-Link und was du mitbringen sollst.",
+        "s1": "Melde dich auf einer Kursseite an und wähle, wie du bezahlst.",
+        "s2": "Öffne das Ticket an der Tür – das Studio scannt dessen QR.",
+        "s3": "Storniere oder verschiebe deine Buchung, solange Stornieren noch kostenlos ist."
       },
       "me-passes": {
-        "why": "Pässe, die du gekauft hast: verbleibende Besuche, Gültigkeitsdaten und die Karte, die du an der Tür zeigst",
-        "s1": "Aktiviere den Pass mit dem Code aus dem Kaufbrief",
-        "s2": "Zeige die Karte an der Tür – das Studio zählt einen Besuch",
-        "s3": "Behalte im Blick, was übrig ist: Ein Pass läuft nach Datum oder Besuchen ab"
+        "why": "Pässe, die du gekauft hast: verbleibende Besuche, Gültigkeitsdaten und die Karte, die du an der Tür zeigst.",
+        "s1": "Aktiviere den Pass mit dem Code aus dem Kaufbrief.",
+        "s2": "Zeige die Karte an der Tür – das Studio zählt einen Besuch.",
+        "s3": "Behalte im Blick, was übrig ist: Ein Pass läuft nach Datum oder Besuchen ab."
       },
       "me-courses": {
-        "why": "Video-Kurse, auf die du Zugriff hast, Lektion für Lektion, mit den Geräten, von denen du schaust",
-        "s1": "Hänge die Quittung deines Kaufs an, um Zugriff zu bekommen",
-        "s2": "Schau eine Lektion; die erste bezahlte registriert dieses Gerät",
-        "s3": "Trenne ein Gerät, wenn du dein Handy wechselst"
+        "why": "Video-Kurse, auf die du Zugriff hast, Lektion für Lektion, mit den Geräten, von denen du schaust.",
+        "s1": "Hänge die Quittung deines Kaufs an, um Zugriff zu bekommen.",
+        "s2": "Schau eine Lektion; die erste bezahlte registriert dieses Gerät.",
+        "s3": "Trenne ein Gerät, wenn du dein Handy wechselst."
       },
       "me-receipts": {
-        "why": "Belege deiner Käufe: was, wo, wie viel Steuer und was der Verkäufer als Cashback versprochen hat",
-        "s1": "Speichere einen Beleg über den QR-Code, den der Verkäufer zeigt, in deinem Konto",
-        "s2": "Öffne einen Beleg, um die Positionen, die Charge und die Garantie zu lesen",
-        "s3": "Fordere aus dem Beleg eine Rückgabe an, solange das Rückgabefenster offen ist"
+        "why": "Belege deiner Käufe: was, wo, wie viel Steuer und was der Verkäufer als Cashback versprochen hat.",
+        "s1": "Speichere einen Beleg über den QR-Code, den der Verkäufer zeigt, in deinem Konto.",
+        "s2": "Öffne einen Beleg, um die Positionen, die Charge und die Garantie zu lesen.",
+        "s3": "Fordere aus dem Beleg eine Rückgabe an, solange das Rückgabefenster offen ist."
       },
       "me-loyalty": {
-        "why": "Dein Netzwerklevel und was es zum Cashback-Satz des Verkäufers hinzufügt",
-        "s1": "Lies die Leiter: Die Schwellen sind in jedem Shop gleich",
-        "s2": "Sieh dir den Satz des Verkäufers auf der Produktkarte an – dein Level kommt dazu",
-        "s3": "Denk daran, dass noch nichts gutgeschrieben wird: Es gibt noch kein Plattform-Wallet"
+        "why": "Dein Netzwerklevel und was es zum Cashback-Satz des Verkäufers hinzufügt.",
+        "s1": "Lies die Leiter: Die Schwellen sind in jedem Shop gleich.",
+        "s2": "Sieh dir den Satz des Verkäufers auf der Produktkarte an – dein Level kommt dazu.",
+        "s3": "Denk daran, dass noch nichts gutgeschrieben wird: Es gibt noch kein Plattform-Wallet."
       },
       "me-admin": {
-        "why": "Der Eingang zur Plattform-Administration für Mitarbeiterkonten",
-        "s1": "Öffne die Warteschlangen und nimm einen Fall",
-        "s2": "Antworte dem Antragsteller im Thread",
-        "s3": "Unterzeichne deinen Teil der Entscheidung – die zweite Unterschrift ist von jemand anderem"
+        "why": "Der Eingang zur Plattform-Administration für Mitarbeiterkonten.",
+        "s1": "Öffne die Warteschlangen und nimm einen Fall.",
+        "s2": "Antworte dem Antragsteller im Thread.",
+        "s3": "Unterzeichne deinen Teil der Entscheidung – die zweite Unterschrift ist von jemand anderem."
       },
       "me-appearance": {
-        "why": "Ermöglicht dir, Konto-Bereiche farblich zu markieren, damit oft genutzte hervorstechen",
-        "s1": "Wähle einen Bereich aus der Palette",
-        "s2": "Wähle die Farbe – Kachelrahmen und Icon folgen ihr",
-        "s3": "Lösche eine Farbe, um den Abschnitt auf das Standarddesign zurückzusetzen"
+        "why": "Ermöglicht dir, Konto-Bereiche farblich zu markieren, damit oft genutzte hervorstechen.",
+        "s1": "Wähle einen Bereich aus der Palette.",
+        "s2": "Wähle die Farbe – Kachelrahmen und Icon folgen ihr.",
+        "s3": "Lösche eine Farbe, um den Abschnitt auf das Standarddesign zurückzusetzen."
       },
       "co-points": {
-        "why": "Orte, an denen du Kunden empfängst: Geschäfte, Büros, Geldautomaten oder Verkaufsstellen. Ein geprüfter Standort erscheint auf der Kryptokarte",
-        "s1": "Füge einen Standort mit Adresse, Öffnungszeiten und Typ hinzu",
-        "s2": "Warte auf die Moderation – nur freigegebene Standorte kommen auf die Karte",
-        "s3": "Bearbeite die Zeiten frei; das Verschieben eines Standorts schickt ihn zurück in die Moderation"
+        "why": "Orte, an denen du Kunden empfängst: Geschäfte, Büros, Geldautomaten oder Verkaufsstellen. Ein geprüfter Standort erscheint auf der Kryptokarte.",
+        "s1": "Füge einen Standort mit Adresse, Öffnungszeiten und Typ hinzu.",
+        "s2": "Warte auf die Moderation – nur freigegebene Standorte kommen auf die Karte.",
+        "s3": "Bearbeite die Zeiten frei; das Verschieben eines Standorts schickt ihn zurück in die Moderation."
       },
       "co-payments": {
-        "why": "Verbindet deine eigene Wallet, damit Käufer dich von der Shop-Karte, der Produktseite oder einem Widget aus bezahlen können. Das Geld geht in deine Wallet, niemals über uns",
-        "s1": "Mach zuerst die Unternehmensverifizierung – Zahlungen öffnen sich danach",
-        "s2": "Melde dich mit deiner Wallet im Zahlungsportal an und erstelle einen Shop",
-        "s3": "Nimm den Code von dieser Seite und füge ihn in den Titel des Shop-Links ein",
-        "s4": "Füge hier die Linknummer ein – wir fragen den Dienst ab und speichern sie",
-        "s5": "Der Button „Bezahlen“ erscheint von selbst auf deiner Karte"
+        "why": "Verbindet deine eigene Wallet, damit Käufer dich von der Shop-Karte, der Produktseite oder einem Widget aus bezahlen können. Das Geld geht in deine Wallet, niemals über uns.",
+        "s1": "Mach zuerst die Unternehmensverifizierung – Zahlungen öffnen sich danach.",
+        "s2": "Melde dich mit deiner Wallet im Zahlungsportal an und erstelle einen Shop.",
+        "s3": "Nimm den Code von dieser Seite und füge ihn in den Titel des Shop-Links ein.",
+        "s4": "Füge hier die Linknummer ein – wir fragen den Dienst ab und speichern sie.",
+        "s5": "Der Button „Bezahlen“ erscheint von selbst auf deiner Karte."
       },
       "co-products": {
-        "why": "Produktpässe: was das Ding ist. Ein Pass pro Ding in der Welt, ausgefüllt von Verkäufern und vom Hersteller bestätigt",
-        "s1": "Erstelle einen Pass oder hänge dein Angebot an einen bereits vorhandenen an",
-        "s2": "Fülle Name, Kategorie und mindestens ein Foto aus – das ist Stufe eins",
-        "s3": "Veröffentliche ihn: Deine Signatur schickt den Pass in die gemeinsame Cloud",
-        "s4": "Füge deinen Preis und Bestand hinzu, damit Käufer finden, wo sie es bekommen"
+        "why": "Produktpässe: was das Ding ist. Ein Pass pro Ding in der Welt, ausgefüllt von Verkäufern und vom Hersteller bestätigt.",
+        "s1": "Erstelle einen Pass oder hänge dein Angebot an einen bereits vorhandenen an.",
+        "s2": "Fülle Name, Kategorie und mindestens ein Foto aus – das ist Stufe eins.",
+        "s3": "Veröffentliche ihn: Deine Signatur schickt den Pass in die gemeinsame Cloud.",
+        "s4": "Füge deinen Preis und Bestand hinzu, damit Käufer finden, wo sie es bekommen."
       },
       "co-terms": {
-        "why": "Deine Verkaufsbedingungen als ein Dokument mit Version. Die Version, die ein Käufer akzeptiert hat, bleibt bei seinem Kauf",
-        "s1": "Nimm die Vorlage – sie deckt das gesetzliche Minimum deines Landes ab",
-        "s2": "Schreibe deine eigenen Klauseln: Ausnahmen, Widerruf, Lieferung, Krypto-Zahlung",
-        "s3": "Veröffentliche die Version; Käufer sehen sie von der Shop-Karte und auf jedem Beleg"
+        "why": "Deine Verkaufsbedingungen als ein Dokument mit Version. Die Version, die ein Käufer akzeptiert hat, bleibt bei seinem Kauf.",
+        "s1": "Nimm die Vorlage – sie deckt das gesetzliche Minimum deines Landes ab.",
+        "s2": "Schreibe deine eigenen Klauseln: Ausnahmen, Widerruf, Lieferung, Krypto-Zahlung.",
+        "s3": "Veröffentliche die Version; Käufer sehen sie von der Shop-Karte und auf jedem Beleg."
       },
       "co-pricing": {
-        "why": "Cashback-Sätze, die du versprichst: einer für alles, einer pro Kategorie, einer pro Produkt. Der nächstgelegene Satz zum Produkt gewinnt",
-        "s1": "Setze einen Basissatz für alles, was du verkaufst",
-        "s2": "Überschreibe ihn für eine Kategorie oder ein einzelnes Produkt, wo du es brauchst",
-        "s3": "Lösche ein Feld, um das Versprechen zurückzuziehen – ein leeres Feld ist nicht null"
+        "why": "Cashback-Sätze, die du versprichst: einer für alles, einer pro Kategorie, einer pro Produkt. Der nächstgelegene Satz zum Produkt gewinnt.",
+        "s1": "Setze einen Basissatz für alles, was du verkaufst.",
+        "s2": "Überschreibe ihn für eine Kategorie oder ein einzelnes Produkt, wo du es brauchst.",
+        "s3": "Lösche ein Feld, um das Versprechen zurückzuziehen – ein leeres Feld ist nicht null."
       },
       "co-promos": {
-        "why": "Angebote, die du an Menschen sendest, die dir folgen, und Angebote, die auf deiner Karte und in der Nähe deiner Standorte angezeigt werden",
-        "s1": "Erstelle ein Angebot mit den Daten und dem, was es gibt",
-        "s2": "Sende es an Follower – ein Versand pro Tag und nur einmal pro Angebot",
-        "s3": "Beobachte Zustellungen, Überspringen mit Grund und Klicks"
+        "why": "Angebote, die du an Menschen sendest, die dir folgen, und Angebote, die auf deiner Karte und in der Nähe deiner Standorte angezeigt werden.",
+        "s1": "Erstelle ein Angebot mit den Daten und dem, was es gibt.",
+        "s2": "Sende es an Follower – ein Versand pro Tag und nur einmal pro Angebot.",
+        "s3": "Beobachte Zustellungen, Überspringen mit Grund und Klicks."
       },
       "co-ads": {
-        "why": "Banner-Material auf deiner Karte und im Navigator: Frames, Text, Promo-Code, Vertonung und eine Aktion",
-        "s1": "Füge Frames hinzu – bis zu acht pro Material in einem Rutsch",
-        "s2": "Schreibe den Text und nimm die Vertonung auf oder lass sie generieren",
-        "s3": "Schicke es in die Moderation: Ein Prüfer sieht genau das, was Käufer sehen werden"
+        "why": "Banner-Material auf deiner Karte und im Navigator: Frames, Text, Promo-Code, Vertonung und eine Aktion.",
+        "s1": "Füge Frames hinzu – bis zu acht pro Material in einem Rutsch.",
+        "s2": "Schreibe den Text und nimm die Vertonung auf oder lass sie generieren.",
+        "s3": "Schicke es in die Moderation: Ein Prüfer sieht genau das, was Käufer sehen werden."
       },
       "co-brand-qr": {
-        "why": "Macht jeden QR deines Unternehmens zu deinem eigenen: Farben, deine Marke in der Mitte, eine Beschriftung – und wir prüfen, ob er weiterhin scannt",
-        "s1": "Wähle die Modulfarbe; wir messen den Kontrast zu Weiß",
-        "s2": "Füge deine Marke von der Karte hinzu oder lade ein quadratisches Logo hoch",
-        "s3": "Speichere – eine Einstellung, die sich nicht scannen lässt, wird gar nicht gespeichert"
+        "why": "Macht jeden QR deines Unternehmens zu deinem eigenen: Farben, deine Marke in der Mitte, eine Beschriftung – und wir prüfen, ob er weiterhin scannt.",
+        "s1": "Wähle die Modulfarbe; wir messen den Kontrast zu Weiß.",
+        "s2": "Füge deine Marke von der Karte hinzu oder lade ein quadratisches Logo hoch.",
+        "s3": "Speichere – eine Einstellung, die sich nicht scannen lässt, wird gar nicht gespeichert."
       },
       "co-customers": {
-        "why": "Nachrichten von Käufern: ein Thread pro Käufer, dein Shop antwortet mit einer Stimme",
-        "s1": "Lies einen neuen Thread – die Kachel zeigt ungelesene an",
-        "s2": "Antworte; der Käufer sieht den Shop, nicht den Mitarbeiter",
-        "s3": "Blockiere einen Käufer, der die Tür missbraucht, mit einem Grund, den du intern behältst"
+        "why": "Nachrichten von Käufern: ein Thread pro Käufer, dein Shop antwortet mit einer Stimme.",
+        "s1": "Lies einen neuen Thread – die Kachel zeigt ungelesene an.",
+        "s2": "Antworte; der Käufer sieht den Shop, nicht den Mitarbeiter.",
+        "s3": "Blockiere einen Käufer, der die Tür missbraucht, mit einem Grund, den du intern behältst."
       },
       "co-reviews": {
-        "why": "Bewertungen und Fragen zu den Dingen, die du verkaufst, und deine öffentliche Antwort darunter",
-        "s1": "Lies eine Bewertung: Nur ein Käufer mit bestätigtem Kauf kann eine schreiben",
-        "s2": "Beantworte sie einmal – nach deiner Antwort kann der Käufer den Text nicht mehr bearbeiten",
-        "s3": "Melde eine Bewertung an die Plattform, wenn sie gegen die Regeln verstößt; wir blenden sie nicht nur auf dein Wort hin aus"
+        "why": "Bewertungen und Fragen zu den Dingen, die du verkaufst, und deine öffentliche Antwort darunter.",
+        "s1": "Lies eine Bewertung: Nur ein Käufer mit bestätigtem Kauf kann eine schreiben.",
+        "s2": "Beantworte sie einmal – nach deiner Antwort kann der Käufer den Text nicht mehr bearbeiten.",
+        "s3": "Melde eine Bewertung an die Plattform, wenn sie gegen die Regeln verstößt; wir blenden sie nicht nur auf dein Wort hin aus."
       },
       "co-crm": {
-        "why": "Deine Käufer in Gruppen: Stammkunden, neue, schlafende, Follower ohne Kauf. Gruppen verengen einen Versand, sie erweitern ihn nie",
-        "s1": "Öffne eine Gruppe, um zu sehen, wer darin ist und wie viele angeschrieben werden können",
-        "s2": "Öffne die Karte eines Käufers für seine Einkaufshistorie in deinem Shop",
-        "s3": "Sende ein Angebot an eine Gruppe – nur an Follower, und es verbraucht das Tageskontingent"
+        "why": "Deine Käufer in Gruppen: Stammkunden, neue, schlafende, Follower ohne Kauf. Gruppen verengen einen Versand, sie erweitern ihn nie.",
+        "s1": "Öffne eine Gruppe, um zu sehen, wer darin ist und wie viele angeschrieben werden können.",
+        "s2": "Öffne die Karte eines Käufers für seine Einkaufshistorie in deinem Shop.",
+        "s3": "Sende ein Angebot an eine Gruppe – nur an Follower, und es verbraucht das Tageskontingent."
       },
       "co-sales": {
-        "why": "Die Kasse: Ein Verkauf nimmt die Ware aus dem Regal und erstellt einen Beleg. Das Geld wird außerhalb der Plattform entgegengenommen",
-        "s1": "Wähle das Regal, den Artikel und die Menge; der Preis kommt aus deinem Angebot",
-        "s2": "Gib an, wie der Käufer bezahlt hat – bar, mit Karte, Überweisung oder Krypto",
-        "s3": "Erfasse den Verkauf; der Beleg erhält eine Nummer und der Bestand sinkt",
-        "s4": "Zeige den Beleg-QR, damit der Käufer ihn in seinem Konto behalten kann"
+        "why": "Die Kasse: Ein Verkauf nimmt die Ware aus dem Regal und erstellt einen Beleg. Das Geld wird außerhalb der Plattform entgegengenommen.",
+        "s1": "Wähle das Regal, den Artikel und die Menge; der Preis kommt aus deinem Angebot.",
+        "s2": "Gib an, wie der Käufer bezahlt hat – bar, mit Karte, Überweisung oder Krypto.",
+        "s3": "Erfasse den Verkauf; der Beleg erhält eine Nummer und der Bestand sinkt.",
+        "s4": "Zeige den Beleg-QR, damit der Käufer ihn in seinem Konto behalten kann."
       },
       "co-returns": {
-        "why": "Rückgabeanfragen von Käufern, deine Antwort und der Streitfall, wenn du ablehnst",
-        "s1": "Lies die Anfrage: Der Käufer nennt den Grund und kann Fotos anhängen",
-        "s2": "Akzeptiere sie – das storniert den Beleg und bucht die Ware zurück auf Lager",
-        "s3": "Lehne mit einem Grund ab; der Käufer kann dann die Plattform um Eingreifen bitten"
+        "why": "Rückgabeanfragen von Käufern, deine Antwort und der Streitfall, wenn du ablehnst.",
+        "s1": "Lies die Anfrage: Der Käufer nennt den Grund und kann Fotos anhängen.",
+        "s2": "Akzeptiere sie – das storniert den Beleg und bucht die Ware zurück auf Lager.",
+        "s3": "Lehne mit einem Grund ab; der Käufer kann dann die Plattform um Eingreifen bitten."
       },
       "co-reports": {
-        "why": "Zahlen nach Zeitraum: Belege, Umsatz, Steuer, Rabatte, Cashback, nach Tag, nach Zahlungsmethode, nach Standort und nach Kassierer",
-        "s1": "Wähle einen Zeitraum und lies die Zusammenfassung",
-        "s2": "Exportiere Belege oder Zeilen als Datei für deinen Buchhalter",
-        "s3": "Stelle einen API-Schlüssel aus, wenn dein eigenes System dieselben Zahlen lesen soll"
+        "why": "Zahlen nach Zeitraum: Belege, Umsatz, Steuer, Rabatte, Cashback, nach Tag, nach Zahlungsmethode, nach Standort und nach Kassierer.",
+        "s1": "Wähle einen Zeitraum und lies die Zusammenfassung.",
+        "s2": "Exportiere Belege oder Zeilen als Datei für deinen Buchhalter.",
+        "s3": "Stelle einen API-Schlüssel aus, wenn dein eigenes System dieselben Zahlen lesen soll."
       },
       "co-crypto": {
-        "why": "Coin-Buchhaltung: Adressen, eingehende Zahlungen, Umtauschvorgänge, Auszahlungen und die Kursdifferenz nach deinen eigenen Aufzeichnungen",
-        "s1": "Füge eine Empfangsadresse hinzu – wir prüfen ihr Format für das Netzwerk",
-        "s2": "Erfasse Vorgänge, die die Kasse nicht sieht: Umtauschvorgänge und Auszahlungen",
-        "s3": "Beobachte die Sanktionsprüfung: Ein Treffer markiert die Zeile, blockiert sie aber nicht"
+        "why": "Coin-Buchhaltung: Adressen, eingehende Zahlungen, Umtauschvorgänge, Auszahlungen und die Kursdifferenz nach deinen eigenen Aufzeichnungen.",
+        "s1": "Füge eine Empfangsadresse hinzu – wir prüfen ihr Format für das Netzwerk.",
+        "s2": "Erfasse Vorgänge, die die Kasse nicht sieht: Umtauschvorgänge und Auszahlungen.",
+        "s3": "Beobachte die Sanktionsprüfung: Ein Treffer markiert die Zeile, blockiert sie aber nicht."
       },
       "co-accounting": {
-        "why": "Buchhaltung in erster Linie: Ein Journal von Buchungssätzen in doppelter Buchführung und die dazugehörigen Primärbelege, bereit zur Übergabe",
-        "s1": "Lege die Buchhaltungswährung fest – ohne sie gibt es keine Summen",
-        "s2": "Lies das Journal: Jede Buchung stammt aus einem Beleg, einer Bewegung oder einem Coin-Vorgang",
-        "s3": "Exportiere das Journal als Datei für deinen Buchhalter oder Berater",
-        "s4": "Schließe einen Monat ab, wenn der Berater sagt, dass er fertig ist"
+        "why": "Buchhaltung in erster Linie: Ein Journal von Buchungssätzen in doppelter Buchführung und die dazugehörigen Primärbelege, bereit zur Übergabe.",
+        "s1": "Lege die Buchhaltungswährung fest – ohne sie gibt es keine Summen.",
+        "s2": "Lies das Journal: Jede Buchung stammt aus einem Beleg, einer Bewegung oder einem Coin-Vorgang.",
+        "s3": "Exportiere das Journal als Datei für deinen Buchhalter oder Berater.",
+        "s4": "Schließe einen Monat ab, wenn der Berater sagt, dass er fertig ist."
       },
       "co-warehouses": {
-        "why": "Lager und Regale, der Bestand darauf und jede Bewegung, die ihn verändert hat",
-        "s1": "Erstelle ein Regal an einem deiner Standorte oder ein Großhandelslager",
-        "s2": "Erfasse eine eingehende Lieferung mit ihrem Einkaufspreis und ihrer Charge",
-        "s3": "Bewege Waren zwischen Lagern; ein benannter Frachtführer macht daraus einen Transit"
+        "why": "Lager und Regale, der Bestand darauf und jede Bewegung, die ihn verändert hat.",
+        "s1": "Erstelle ein Regal an einem deiner Standorte oder ein Großhandelslager.",
+        "s2": "Erfasse eine eingehende Lieferung mit ihrem Einkaufspreis und ihrer Charge.",
+        "s3": "Bewege Waren zwischen Lagern; ein benannter Frachtführer macht daraus einen Transit."
       },
       "co-classes": {
-        "why": "Der Stundenplan, den du betreibst: Slots, Kapazität, Raum, Trainer, Buchungen und Teilnahme",
-        "s1": "Veröffentliche einen Kurs oder eine Reihe davon mit einer Kapazität",
-        "s2": "Scanne Tickets an der Tür – bezahlte werden sofort markiert",
-        "s3": "Sage einen Kurs mit Grund ab; alle mit Buchung werden benachrichtigt"
+        "why": "Der Stundenplan, den du betreibst: Slots, Kapazität, Raum, Trainer, Buchungen und Teilnahme.",
+        "s1": "Veröffentliche einen Kurs oder eine Reihe davon mit einer Kapazität.",
+        "s2": "Scanne Tickets an der Tür – bezahlte werden sofort markiert.",
+        "s3": "Sage einen Kurs mit Grund ab; alle mit Buchung werden benachrichtigt."
       },
       "co-passes": {
-        "why": "Pässe, die du ausstellst: Besuche, Gültigkeit und die Karte, die der Inhaber an der Tür vorzeigt",
-        "s1": "Lege in deinem Angebot die Konditionen des Passes fest: Besuche und Tage",
-        "s2": "Stelle einen Pass von Hand aus oder lass ihn beim Kassenvorgang ausgeben",
-        "s3": "Zähle einen Besuch an der Tür oder storniere ihn mit Begründung"
+        "why": "Pässe, die du ausstellst: Besuche, Gültigkeit und die Karte, die der Inhaber an der Tür vorzeigt.",
+        "s1": "Lege in deinem Angebot die Konditionen des Passes fest: Besuche und Tage.",
+        "s2": "Stelle einen Pass von Hand aus oder lass ihn beim Kassenvorgang ausgeben.",
+        "s3": "Zähle einen Besuch an der Tür oder storniere ihn mit Begründung."
       },
       "co-supply": {
-        "why": "Bestellungen an Lieferanten und Nachbestellregeln, die nachts automatisch Entwürfe für dich anlegen",
-        "s1": "Füge einen Lieferanten hinzu oder bestelle über den Pass direkt beim Hersteller",
-        "s2": "Lege eine Nachbestellregel fest: Schwellenwert, Auffüllniveau und Vorlaufzeit",
-        "s3": "Buche die Lieferung Position für Position ein — so wird dein Bestand erhöht"
+        "why": "Bestellungen an Lieferanten und Nachbestellregeln, die nachts automatisch Entwürfe für dich anlegen.",
+        "s1": "Füge einen Lieferanten hinzu oder bestelle über den Pass direkt beim Hersteller.",
+        "s2": "Lege eine Nachbestellregel fest: Schwellenwert, Auffüllniveau und Vorlaufzeit.",
+        "s3": "Buche die Lieferung Position für Position ein — so wird dein Bestand erhöht."
       },
       "co-price-requests": {
-        "why": "Großhandelspreisliste für deine Händler und die Verhandlung, wenn jemand einen Spezialpreis anfragt",
-        "s1": "Stelle die Liste ein: einen Basispreis und Rabatte nach Menge, Land oder Käufer",
-        "s2": "Beantworte eine Anfrage Runde für Runde, bis ihr euch auf eine Zahl einigt",
-        "s3": "Eine vereinbarte Zahl wird zu einer Preiszeile — Bestellungen nutzen sie dann automatisch"
+        "why": "Großhandelspreisliste für deine Händler und die Verhandlung, wenn jemand einen Spezialpreis anfragt.",
+        "s1": "Stelle die Liste ein: einen Basispreis und Rabatte nach Menge, Land oder Käufer.",
+        "s2": "Beantworte eine Anfrage Runde für Runde, bis ihr euch auf eine Zahl einigt.",
+        "s3": "Eine vereinbarte Zahl wird zu einer Preiszeile — Bestellungen nutzen sie dann automatisch."
       },
       "co-attestations": {
-        "why": "Bestätigungen von Laboren, Zertifizierern und Verbänden zu den Pässen, die du besitzt",
-        "s1": "Bitte eine Fachperson, einen Block deines Passes zu bestätigen",
-        "s2": "Warte auf ihre Signatur — sie trägt eine Berichtsnummer oder einen Registerlink",
-        "s3": "Bearbeite den Block und die Bestätigung wird hinfällig: Die Fachperson hat eine andere Version geprüft"
+        "why": "Bestätigungen von Laboren, Zertifizierern und Verbänden zu den Pässen, die du besitzt.",
+        "s1": "Bitte eine Fachperson, einen Block deines Passes zu bestätigen.",
+        "s2": "Warte auf ihre Signatur — sie trägt eine Berichtsnummer oder einen Registerlink.",
+        "s3": "Bearbeite den Block und die Bestätigung wird hinfällig: Die Fachperson hat eine andere Version geprüft."
       },
       "co-team": {
-        "why": "Dein Team: wer dazugehört, was jede Person darf und mit welchen Standorten sie arbeitet",
-        "s1": "Lade eine Person per Nutzernamen ein — sie muss annehmen",
-        "s2": "Baue eine Rolle aus Berechtigungen oder nutze eine der Vorlagen",
-        "s3": "Beschränke eine Person auf bestimmte Standorte, wenn sie nur an einem Ort arbeitet"
+        "why": "Dein Team: wer dazugehört, was jede Person darf und mit welchen Standorten sie arbeitet.",
+        "s1": "Lade eine Person per Nutzernamen ein — sie muss annehmen.",
+        "s2": "Baue eine Rolle aus Berechtigungen oder nutze eine der Vorlagen.",
+        "s3": "Beschränke eine Person auf bestimmte Standorte, wenn sie nur an einem Ort arbeitet."
       },
       "co-dossiers": {
-        "why": "Geschlossene Dossiers von Spezialisten, die deinem Unternehmen Einblick geben, und die Zugriffe, die du angefragt hast",
-        "s1": "Bitte eine Fachperson von ihrer öffentlichen Karte aus um Zugriff",
-        "s2": "Lies die Dokumente, die sie freigegeben haben — wir prüfen Zeugnisse nicht selbst",
-        "s3": "Stelle die Person über eine Teameinladung ein, wenn du dich entschieden hast"
+        "why": "Geschlossene Dossiers von Spezialisten, die deinem Unternehmen Einblick geben, und die Zugriffe, die du angefragt hast.",
+        "s1": "Bitte eine Fachperson von ihrer öffentlichen Karte aus um Zugriff.",
+        "s2": "Lies die Dokumente, die sie freigegeben haben — wir prüfen Zeugnisse nicht selbst.",
+        "s3": "Stelle die Person über eine Teameinladung ein, wenn du dich entschieden hast."
       },
       "co-specialists": {
-        "why": "Menschen, die für Angebote offen sind, durchsuchbar nach Leistungsbereich, Beschäftigungsart und Stadt",
-        "s1": "Suche nach dem, was du brauchst, und wo du es brauchst",
-        "s2": "Sende ein Angebot mit einer Nachricht — Links sind darin nicht erlaubt",
-        "s3": "Öffne den Chat, wenn sie annehmen, und stelle von dort aus ein"
+        "why": "Menschen, die für Angebote offen sind, durchsuchbar nach Leistungsbereich, Beschäftigungsart und Stadt.",
+        "s1": "Suche nach dem, was du brauchst, und wo du es brauchst.",
+        "s2": "Sende ein Angebot mit einer Nachricht — Links sind darin nicht erlaubt.",
+        "s3": "Öffne den Chat, wenn sie annehmen, und stelle von dort aus ein."
       },
       "co-staff": {
-        "why": "Arbeitsverträge: Einstellung per Vertrag, Kündigungsfrist des Landes und Trennung per schriftlicher Mitteilung",
-        "s1": "Bereite einen Vertrag vor: Rolle, Vergütungssatz und Kündigungsfrist",
-        "s2": "Sende ihn an die Person; ihre Signatur erzeugt die Teamzugehörigkeit",
-        "s3": "Unterschreibe ihn auf Unternehmensseite — beide Unterschriften werden mit Zeitstempel versehen"
+        "why": "Arbeitsverträge: Einstellung per Vertrag, Kündigungsfrist des Landes und Trennung per schriftlicher Mitteilung.",
+        "s1": "Bereite einen Vertrag vor: Rolle, Vergütungssatz und Kündigungsfrist.",
+        "s2": "Sende ihn an die Person; ihre Signatur erzeugt die Teamzugehörigkeit.",
+        "s3": "Unterschreibe ihn auf Unternehmensseite — beide Unterschriften werden mit Zeitstempel versehen."
       },
       "co-timesheet": {
-        "why": "Arbeitszeit und Abgrenzungen pro Monat, berechnet aus bereits erfassten Fakten: Kursen, manuellen Einträgen, Belegen und Leistungsnachweisen",
-        "s1": "Erfasse manuell Zeit für Personen, deren Arbeit keine andere Spur hinterlässt",
-        "s2": "Lies den Monat ab: Tage, Stunden und Abgrenzung je Vertrag",
-        "s3": "Exportiere das Stundenerfassungsblatt für deine Buchhaltung",
-        "s4": "Denk daran, dass Auszahlungen hier nicht gemacht werden — es gibt noch kein Wallet"
+        "why": "Arbeitszeit und Abgrenzungen pro Monat, berechnet aus bereits erfassten Fakten: Kursen, manuellen Einträgen, Belegen und Leistungsnachweisen.",
+        "s1": "Erfasse manuell Zeit für Personen, deren Arbeit keine andere Spur hinterlässt.",
+        "s2": "Lies den Monat ab: Tage, Stunden und Abgrenzung je Vertrag.",
+        "s3": "Exportiere das Stundenerfassungsblatt für deine Buchhaltung.",
+        "s4": "Denk daran, dass Auszahlungen hier nicht gemacht werden — es gibt noch kein Wallet."
       },
       "co-tasks": {
-        "why": "Aufgaben im Team: wer was bis wann tun muss und wer es angenommen hat",
-        "s1": "Erstelle eine Aufgabe mit Priorität, Fälligkeitstermin und Zuständigem",
-        "s2": "Die ausführende Person nimmt sie an, arbeitet und liefert sie ab",
-        "s3": "Jemand anderes nimmt die Arbeit ab — nicht die Person, die sie abgegeben hat"
+        "why": "Aufgaben im Team: wer was bis wann tun muss und wer es angenommen hat.",
+        "s1": "Erstelle eine Aufgabe mit Priorität, Fälligkeitstermin und Zuständigem.",
+        "s2": "Die ausführende Person nimmt sie an, arbeitet und liefert sie ab.",
+        "s3": "Jemand anderes nimmt die Arbeit ab — nicht die Person, die sie abgegeben hat."
       },
       "co-chat": {
-        "why": "Ein einziger Raum für das ganze Team, in dem die Hälfte aller Gespräche stattfindet, die keine Aufgaben sind",
-        "s1": "Schreibe in den Raum – jedes Mitglied liest es, auch Betrachter",
-        "s2": "Erwähne eine Person mit @, um ihr eine Benachrichtigung zu schicken",
-        "s3": "Ziehe deine eigene Nachricht zurück; der Inhaber kann die von allen zurückziehen"
+        "why": "Ein einziger Raum für das ganze Team, in dem die Hälfte aller Gespräche stattfindet, die keine Aufgaben sind.",
+        "s1": "Schreibe in den Raum – jedes Mitglied liest es, auch Betrachter.",
+        "s2": "Erwähne eine Person mit @, um ihr eine Benachrichtigung zu schicken.",
+        "s3": "Ziehe deine eigene Nachricht zurück; der Inhaber kann die von allen zurückziehen."
       },
       "co-automation": {
         "why": "Regeln, die auf deinen eigenen Fakten basieren: Wenn im Unternehmen etwas passiert, folgt eine Aktion. Plus ausgehende Benachrichtigungen an deine eigenen Systeme.",
-        "s1": "Lies den Ereignis-Feed, um zu sehen, was das Unternehmen aufzeichnet",
-        "s2": "Baue eine Regel: wähle das Ereignis, die Bedingung und eine Aktion",
-        "s3": "Füge einen signierten Webhook hinzu, wenn ein externes System dieselben Ereignisse erhalten soll"
+        "s1": "Lies den Ereignis-Feed, um zu sehen, was das Unternehmen aufzeichnet.",
+        "s2": "Baue eine Regel: wähle das Ereignis, die Bedingung und eine Aktion.",
+        "s3": "Füge einen signierten Webhook hinzu, wenn ein externes System dieselben Ereignisse erhalten soll."
       },
       "co-policies": {
-        "why": "Vorlagen, die Standardwerte für neue Pässe und Angebote sowie die Cashback-Grenzen für deine eigenen Mitarbeiter ausfüllen",
-        "s1": "Erstelle eine Vorlage oder nimm eine der vier fertigen",
-        "s2": "Mache sie zum Standard oder hänge sie an eine Katalogkategorie",
-        "s3": "Setze den Cashback-Bereich fest – deine Mitarbeiter können nicht darüber hinausgehen"
+        "why": "Vorlagen, die Standardwerte für neue Pässe und Angebote sowie die Cashback-Grenzen für deine eigenen Mitarbeiter ausfüllen.",
+        "s1": "Erstelle eine Vorlage oder nimm eine der vier fertigen.",
+        "s2": "Mache sie zum Standard oder hänge sie an eine Katalogkategorie.",
+        "s3": "Setze den Cashback-Bereich fest – deine Mitarbeiter können nicht darüber hinausgehen."
       },
       "co-journal": {
-        "why": "Wer was wann geändert hat, jeweils in einer unveränderlichen Zeile. Es ersetzt nicht die Historie eines Passes oder einer Warenbewegung",
-        "s1": "Lies die neuesten Einträge, um zu sehen, was das Team gemacht hat",
-        "s2": "Finde den Autor einer Änderung, mit der du nicht gerechnet hast",
-        "s3": "Denk daran: Einträge werden nie bearbeitet oder gelöscht"
+        "why": "Wer was wann geändert hat, jeweils in einer unveränderlichen Zeile. Es ersetzt nicht die Historie eines Passes oder einer Warenbewegung.",
+        "s1": "Lies die neuesten Einträge, um zu sehen, was das Team gemacht hat.",
+        "s2": "Finde den Autor einer Änderung, mit der du nicht gerechnet hast.",
+        "s3": "Denk daran: Einträge werden nie bearbeitet oder gelöscht."
       },
       "launch-profile": {
-        "why": "Der erste Schritt: wer du auf dem Schaufenster bist – der Name, den Käufer sehen, die Stadt, die Beschreibung und das Logo",
-        "s1": "Fülle den Schaufenster-Namen und die Stadt aus",
-        "s2": "Füge eine Beschreibung und ein Logo hinzu – die Karte wirkt ohne beides leer",
-        "s3": "Reiche Dokumente zur Verifizierung ein, wenn du Zahlungen annehmen wirst",
-        "s4": "Kritische Felder gehen durch die Moderation; Logo und Öffnungszeiten nicht"
+        "why": "Der erste Schritt: wer du auf dem Schaufenster bist – der Name, den Käufer sehen, die Stadt, die Beschreibung und das Logo.",
+        "s1": "Fülle den Schaufenster-Namen und die Stadt aus.",
+        "s2": "Füge eine Beschreibung und ein Logo hinzu – die Karte wirkt ohne beides leer.",
+        "s3": "Reiche Dokumente zur Verifizierung ein, wenn du Zahlungen annehmen wirst.",
+        "s4": "Kritische Felder gehen durch die Moderation; Logo und Öffnungszeiten nicht."
       },
       "launch-activities": {
-        "why": "Teilt deinem Konto mit, was du tust, damit es die Abschnitte zeigt, die du brauchst, und den Rest ausblendet",
-        "s1": "Wähle eine oder mehrere Arten von Tätigkeit",
-        "s2": "Speichere – die Abschnitte erscheinen sofort",
-        "s3": "Schalte ein einzelnes Modul von Hand um, wenn die Einschätzung falsch war"
+        "why": "Teilt deinem Konto mit, was du tust, damit es die Abschnitte zeigt, die du brauchst, und den Rest ausblendet.",
+        "s1": "Wähle eine oder mehrere Arten von Tätigkeit.",
+        "s2": "Speichere – die Abschnitte erscheinen sofort.",
+        "s3": "Schalte ein einzelnes Modul von Hand um, wenn die Einschätzung falsch war."
       },
       "launch-place": {
-        "why": "Wo Käufer dich finden: ein Punkt auf der Kryptokarte oder nur online",
-        "s1": "Füge einen Punkt mit Adresse und Öffnungszeiten hinzu",
-        "s2": "Warte auf die Moderation – nur freigegebene Punkte erscheinen auf der Karte",
-        "s3": "Überspringe diesen Schritt, wenn du nur online verkaufst"
+        "why": "Wo Käufer dich finden: ein Punkt auf der Kryptokarte oder nur online.",
+        "s1": "Füge einen Punkt mit Adresse und Öffnungszeiten hinzu.",
+        "s2": "Warte auf die Moderation – nur freigegebene Punkte erscheinen auf der Karte.",
+        "s3": "Überspringe diesen Schritt, wenn du nur online verkaufst."
       },
       "launch-items": {
-        "why": "Was du verkaufst: ein Pass für das Ding, dein Preis und wo es verfügbar ist",
-        "s1": "Erstelle den ersten Pass mit dem Assistenten",
-        "s2": "Lege deinen Preis und die Cashback-Rate fest",
-        "s3": "Lege Bestand ins Regal oder veröffentliche einen Kurs im Zeitplan"
+        "why": "Was du verkaufst: ein Pass für das Ding, dein Preis und wo es verfügbar ist.",
+        "s1": "Erstelle den ersten Pass mit dem Assistenten.",
+        "s2": "Lege deinen Preis und die Cashback-Rate fest.",
+        "s3": "Lege Bestand ins Regal oder veröffentliche einen Kurs im Zeitplan."
       },
       "launch-marketing": {
-        "why": "Optional: ein Angebot für Follower und ein Banner auf deiner Karte",
-        "s1": "Erstelle ein Angebot mit Daten",
-        "s2": "Füge Banner-Frames mit Text und Voice-over hinzu",
-        "s3": "Schicke das Banner zur Moderation – das Angebot braucht das nicht"
+        "why": "Optional: ein Angebot für Follower und ein Banner auf deiner Karte.",
+        "s1": "Erstelle ein Angebot mit Daten.",
+        "s2": "Füge Banner-Frames mit Text und Voice-over hinzu.",
+        "s3": "Schicke das Banner zur Moderation – das Angebot braucht das nicht."
       },
       "launch-payments": {
-        "why": "Schaltet den „Zahlen“-Button frei: deine Wallet, ein Shop im Zahlungsportal und die Verknüpfungsnummer hier",
-        "s1": "Bestehe die Unternehmensverifizierung – Zahlungen werden vorher nicht freigeschaltet",
-        "s2": "Erstelle einen Shop im Zahlungsportal mit deiner Wallet",
-        "s3": "Übernimm den Code von der Zahlungsseite in den Linktitel deines Shops",
-        "s4": "Füge die Linknummer auf der Zahlungsseite ein",
-        "s5": "Teste den Button auf deiner eigenen Karte, so wie ein Käufer ihn sehen würde"
+        "why": "Schaltet den „Zahlen“-Button frei: deine Wallet, ein Shop im Zahlungsportal und die Verknüpfungsnummer hier.",
+        "s1": "Bestehe die Unternehmensverifizierung – Zahlungen werden vorher nicht freigeschaltet.",
+        "s2": "Erstelle einen Shop im Zahlungsportal mit deiner Wallet.",
+        "s3": "Übernimm den Code von der Zahlungsseite in den Linktitel deines Shops.",
+        "s4": "Füge die Linknummer auf der Zahlungsseite ein.",
+        "s5": "Teste den Button auf deiner eigenen Karte, so wie ein Käufer ihn sehen würde."
       },
       "launch-publish": {
-        "why": "Der letzte Schritt: Deine Karte wird veröffentlicht und deine Punkte erscheinen auf der Karte",
-        "s1": "Stell sicher, dass die Karte einen Namen, eine Stadt, eine Beschreibung und ein Logo hat",
-        "s2": "Warte auf die Entscheidungsfreigabe — sie wird von einer Person getroffen",
-        "s3": "Lies den Grund, falls sie abgelehnt wird, und schick sie erneut ab",
-        "s4": "Sieh zu, wie die Karte im Showcase und auf der Karte live geht"
+        "why": "Der letzte Schritt: Deine Karte wird veröffentlicht und deine Punkte erscheinen auf der Karte.",
+        "s1": "Stell sicher, dass die Karte einen Namen, eine Stadt, eine Beschreibung und ein Logo hat.",
+        "s2": "Warte auf die Entscheidungsfreigabe — sie wird von einer Person getroffen.",
+        "s3": "Lies den Grund, falls sie abgelehnt wird, und schick sie erneut ab.",
+        "s4": "Sieh zu, wie die Karte im Showcase und auf der Karte live geht."
       }
     }
   },

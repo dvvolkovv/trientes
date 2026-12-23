@@ -55,13 +55,13 @@
       "description": "Canlı fiyatlar, borsalar, fintech dizini ve sahada kripto rehberi; {count} dilde.",
       "pageDescription": "Trientes — canlı kripto fiyatları, borsalar, bir fintech dizini ve yerinde navigasyon.",
       "coinTitle": "{name} ({symbol}) fiyatı, grafik ve piyasa verileri",
-      "coinDescription": "Canlı {name} ({symbol}) fiyatı, piyasa değeri, 24s hacim, arz, borsalar ve zincir üstü istatistikler Trientes'te",
+      "coinDescription": "Canlı {name} ({symbol}) fiyatı, piyasa değeri, 24s hacim, arz, borsalar ve zincir üstü istatistikler Trientes'te.",
       "exchangeTitle": "{name} — borsa bilgisi, hacim, güven skoru",
-      "exchangeDescription": "{name} Trientes'te — güven skoru, 24s hacim, işlem çiftleri ve listelenen coinler",
+      "exchangeDescription": "{name} Trientes'te — güven skoru, 24s hacim, işlem çiftleri ve listelenen coinler.",
       "companyTitle": "{name} — kripto dostu işletme",
-      "companyDescription": "{name} kripto kabul ediyor. Trientes'te doğrulanmış profil",
+      "companyDescription": "{name} kripto kabul ediyor. Trientes'te doğrulanmış profil.",
       "fintechTitle": "{name} — fintech profili",
-      "fintechDescription": "{name} Trientes'te — hizmetler, desteklenen para birimleri ve kullanılabildiği yerler"
+      "fintechDescription": "{name} Trientes'te — hizmetler, desteklenen para birimleri ve kullanılabildiği yerler."
     },
     "products": "Ürünler",
     "colors": {
@@ -90,7 +90,7 @@
     "qr": {
       "show": "QR kodu",
       "label": "Davet bağlantısının QR kodu",
-      "hint": "Telefonlarının kamerasını bu koda doğrultmalarını söyleyin — daveti açar",
+      "hint": "Telefonlarının kamerasını bu koda doğrultmalarını söyleyin — daveti açar.",
       "close": "Kapat"
     },
     "specialists": "Uzmanlar",
@@ -110,23 +110,23 @@
     },
     "install": {
       "title": "Trientes'i telefonuna yükle",
-      "hint": "Site bir uygulama gibi çalışır: ana ekranında simge, tam ekran, uygulama mağazası yok",
+      "hint": "Site bir uygulama gibi çalışır: ana ekranında simge, tam ekran, uygulama mağazası yok.",
       "button": "Trientes'i yükle",
-      "ios": "iPhone'da: Safari'de Paylaş'a dokun, ardından “Ana Ekrana Ekle”yi seç",
+      "ios": "iPhone'da: Safari'de Paylaş'a dokun, ardından “Ana Ekrana Ekle”yi seç.",
       "busy": "Yükleniyor…",
-      "done": "Trientes yüklendi — ana ekranından aç"
+      "done": "Trientes yüklendi — ana ekranından aç."
     },
     "coins": "Coinler",
     "footer": {
-      "focus": "Önde gelen Layer-1 kripto paraları takip etmeye odaklanır",
+      "focus": "Önde gelen Layer-1 kripto paraları takip etmeye odaklanır.",
       "sibling": "trientes.com'un kardeş projesi",
       "account": "Hesap",
       "data": "Veri",
-      "dataNote": "Fiyatlar CoinGecko + Binance WS üzerinden. Her 10 dakikada bir yenilenir, ilk 20 için SSE ile canlı tikler"
+      "dataNote": "Fiyatlar CoinGecko + Binance WS üzerinden. Her 10 dakikada bir yenilenir, ilk 20 için SSE ile canlı tikler."
     },
     "notFound": {
       "title": "Sayfa bulunamadı",
-      "text": "Aradığınız sayfa mevcut değil veya artık herkese açık değil",
+      "text": "Aradığınız sayfa mevcut değil veya artık herkese açık değil.",
       "home": "Ana sayfaya git"
     }
   },
@@ -169,7 +169,7 @@
     "rank": "#",
     "name": "İsim",
     "price": "Fiyat",
-    "priceStale": "Son bilinen fiyat — bir süredir kimse bunu doğrulamadı. Coin sayfası en son ne zaman doğrulandığını gösterir",
+    "priceStale": "Son bilinen fiyat — bir süredir kimse bunu doğrulamadı. Coin sayfası en son ne zaman doğrulandığını gösterir.",
     "change1h": "1s %",
     "change24h": "24s %",
     "change7d": "7g %",
@@ -286,10 +286,10 @@
       "claim_pending": "Birisi bu yeri zaten talep etti ve biz de inceliyoruz.",
       "too_many_pending": "İncelenmeyi bekleyen çok fazla yeriniz var.",
       "type_invalid": "Desteklenmeyen yer türü.",
-      "name_required": "Bu yerin adı yok — panelinizden bir ad ekleyin",
-      "coords_invalid": "Bu yerin kullanılabilir koordinatları yok",
-      "website_invalid": "Web sitesi adresi geçerli değil",
-      "logo_invalid": "Logo adresi geçerli değil"
+      "name_required": "Bu yerin adı yok — panelinizden bir ad ekleyin.",
+      "coords_invalid": "Bu yerin kullanılabilir koordinatları yok.",
+      "website_invalid": "Web sitesi adresi geçerli değil.",
+      "logo_invalid": "Logo adresi geçerli değil."
     }
   },
   "rating": {
@@ -884,7 +884,7 @@
         },
         "notePlaceholder": "Neden? «sorun» veya «uygulanamaz» için zorunlu",
         "checkedBy": "{name}",
-        "hint": "Bir «sorun» onayı engellemez — reddetmek için bir nedendir. Engelleyen, yanıtsız kalan gerekli bir kontroldür",
+        "hint": "Bir «sorun» onayı engellemez — reddetmek için bir nedendir. Engelleyen, yanıtsız kalan gerekli bir kontroldür.",
         "errors": {
           "note_required": "Bir neden yazın — en az 3 karakter",
           "unknown_check": "Bu kontrol bu başvuru türüne ait değil",
@@ -1118,7 +1118,7 @@
         "noFile": "Talep geldiğinde dosya diskte yoktu — referans daha önce elle kaldırılmış olabilir.",
         "uploaderUnknown": "bilinmiyor — dosya onay kayıt defterinden daha eski",
         "noConsent": "kayıtlarda onay yok",
-        "noRefs": "Dosyaya hiçbir nesne tarafından atıfta bulunulmadı — yalnızca dosyanın kendisi gizlendi",
+        "noRefs": "Dosyaya hiçbir nesne tarafından atıfta bulunulmadı — yalnızca dosyanın kendisi gizlendi.",
         "field": {
           "path": "Adres",
           "basis": "Şu olarak iddia edildi",
@@ -1155,8 +1155,8 @@
         "locale": "Panel dili",
         "body": "Kişinin yazdığı metin",
         "sent": "Gönderildi",
-        "hint": "Kişi yukarıdaki başlıktaki yanıtlarınızı okur; talebi kapatmak ayrıca onlara panel dillerinde bir bildirim daha gönderir",
-        "singleSignOff": "Bir destek talebi için bir imza gerekir: bunu kapatmak hiçbir şey yayımlamaz"
+        "hint": "Kişi yukarıdaki başlıktaki yanıtlarınızı okur; talebi kapatmak ayrıca onlara panel dillerinde bir bildirim daha gönderir.",
+        "singleSignOff": "Bir destek talebi için bir imza gerekir: bunu kapatmak hiçbir şey yayımlamaz."
       },
       "dispute": {
         "title": "İade anlaşmazlığı",
@@ -1165,7 +1165,7 @@
         "sellerAnswer": "Satıcının cevabı",
         "silent": "sessiz — zamanında yanıt vermedi",
         "noPhotos": "Fotoğraf eklenmedi",
-        "hint": "Onaylamak iadeyi teyit eder ve satıcının makbuzunu iptal eder; reddetmek reddin yürürlükte kalmasını sağlar. Trientes para transferi yapmaz: iade, ödeme hangi yolla yapıldıysa o yoldan gider",
+        "hint": "Onaylamak iadeyi teyit eder ve satıcının makbuzunu iptal eder; reddetmek reddin yürürlükte kalmasını sağlar. Trientes para transferi yapmaz: iade, ödeme hangi yolla yapıldıysa o yoldan gider.",
         "consumerBody": "{country} tüketici koruması",
         "state": {
           "waiting": "satıcı bekleniyor",
@@ -1223,9 +1223,9 @@
         "90d": "son 90 gün",
         "all": "tüm zamanlar"
       },
-      "empty": "Bu zaman aralığında henüz karara bağlanan vaka yok",
-      "unattributed": "{count} karara bağlanan vaka kimseye atfedilemiyor — vaka katmanı mevcut olmadan önce karara bağlanmışlardı",
-      "hint": "Eldeki süre yaklaşık bir ölçümdür: bir vakanın ekranda açık kaldığı zamanı sayar, üzerinde düşünmeye harcanan zamanı değil",
+      "empty": "Bu zaman aralığında henüz karara bağlanan vaka yok.",
+      "unattributed": "{count} karara bağlanan vaka kimseye atfedilemiyor — vaka katmanı mevcut olmadan önce karara bağlanmışlardı.",
+      "hint": "Eldeki süre yaklaşık bir ölçümdür: bir vakanın ekranda açık kaldığı zamanı sayar, üzerinde düşünmeye harcanan zamanı değil.",
       "cols": {
         "decided": "Karara bağlandı",
         "approved": "Onaylandı",
@@ -1378,7 +1378,7 @@
         "failed": "Bu yapılamadı. Lütfen tekrar deneyin."
       },
       "strikes": {
-        "over": "Bu şirkete ait {count} nesne şu anda denetim altında ({products} pasaport, {points} puan, son {days} gün içinde kaldırıldı). Şirketi askıya alma insan kararına bağlıdır — platform bunu zamanlayıcıyla yapmaz"
+        "over": "Bu şirkete ait {count} nesne şu anda denetim altında ({products} pasaport, {points} puan, son {days} gün içinde kaldırıldı). Şirketi askıya alma insan kararına bağlıdır — platform bunu zamanlayıcıyla yapmaz."
       },
       "expert": {
         "title": "Uzman / doğrulayıcı",
@@ -1564,16 +1564,16 @@
         "reviewed_invalid": "Geçerli bir tarih seçin.",
         "not_owner": "Yalnızca platform sahibi ülke profillerini düzenleyebilir.",
         "unauth": "Yeniden oturum açın.",
-        "rate_invalid": "Oranı, en fazla bir ondalık olacak şekilde 100'ün altında bir sayı olarak girin",
-        "rate_duplicate": "İki satır aynı oranı taşıyor — birini bırakın",
+        "rate_invalid": "Oranı, en fazla bir ondalık olacak şekilde 100'ün altında bir sayı olarak girin.",
+        "rate_duplicate": "İki satır aynı oranı taşıyor — birini bırakın.",
         "activity_invalid": "Bilinmeyen faaliyet",
-        "regime_invalid": "Listeden bir rejim seçin",
-        "currency_invalid": "Para birimi üç harfli bir koddur, örneğin EUR",
-        "limit_invalid": "Eşiği tam sayı olarak girin",
-        "bookkeeping_invalid": "Bilinmeyen muhasebe türü",
+        "regime_invalid": "Listeden bir rejim seçin.",
+        "currency_invalid": "Para birimi üç harfli bir koddur, örneğin EUR.",
+        "limit_invalid": "Eşiği tam sayı olarak girin.",
+        "bookkeeping_invalid": "Bilinmeyen muhasebe türü.",
         "filing_invalid": "Bilinmeyen beyan dönemı",
         "receipt_field_invalid": "Bilinmeyen fiş alanı",
-        "tax_reviewed_invalid": "Vergi incelemesinin tarihini kontrol edin"
+        "tax_reviewed_invalid": "Vergi incelemesinin tarihini kontrol edin."
       },
       "tax": {
         "title": "Ülkenin vergi profili",
@@ -1582,7 +1582,7 @@
         "ratePercent": "Oran, yüzde",
         "addRate": "Oran ekle",
         "removeRate": "Kaldır",
-        "generalHint": "Faaliyet seçilmemiş — bu, ülkenin genel oranıdır; faaliyetli bir oran buna göre önceliklidir",
+        "generalHint": "Faaliyet seçilmemiş — bu, ülkenin genel oranıdır; faaliyetli bir oran buna göre önceliklidir.",
         "activity": {
           "goods": "Mal",
           "services": "Hizmet",
@@ -1635,7 +1635,7 @@
         "receiptHint": "Satıcı için bir liste: ülkenin bir fişten ne beklediğini söyler. Fişin kendisini değiştirmez — veride olmayanı sunma sözü vermiyoruz.",
         "taxReviewedOn": "Vergi kısmı kontrol edildiği tarih",
         "taxReviewedNote": "Vergi kısmını kimin kontrol ettiği",
-        "reviewHint": "Kendi tarihi: ürün kuralları bir avukat tarafından, vergi kısmı ise ülkenin bir vergi danışmanı tarafından kontrol edilir"
+        "reviewHint": "Kendi tarihi: ürün kuralları bir avukat tarafından, vergi kısmı ise ülkenin bir vergi danışmanı tarafından kontrol edilir."
       }
     },
     "loyalty": {
@@ -1668,24 +1668,24 @@
         "edit": "Seviyeyi düzenle",
         "newKey": "Anahtar (latin harfler, rakamlar, tire)",
         "titleField": "Kullanıcılara gösterilen ad",
-        "titleHint": "Dört yerel seviye için boş bırakın: adları çevirilerden gelir",
+        "titleHint": "Dört yerel seviye için boş bırakın: adları çevirilerden gelir.",
         "save": "Seviyeyi kaydet",
         "remove": "Seviyeyi kaldır",
         "removeConfirm": "Kaldırmak için tekrar basın",
         "saved": "Seviye kaydedildi",
         "removed": "Seviye kaldırıldı",
-        "nativeTitleHint": "Yerel seviye: ad, siz kendi adınızı belirlemedikçe çevirilerden gelir",
+        "nativeTitleHint": "Yerel seviye: ad, siz kendi adınızı belirlemedikçe çevirilerden gelir.",
         "close": "Kapat"
       },
       "sellers": {
         "heading": "Satıcılar ve oranları",
-        "hint": "Oranlar satıcı tarafından kendi panelinde ayarlanır; burada yalnızca okunabilir",
+        "hint": "Oranlar satıcı tarafından kendi panelinde ayarlanır; burada yalnızca okunabilir.",
         "company": "Satıcı",
         "base": "Her şeyde",
         "categories": "Kategoriye göre",
         "best": "En iyi oran",
         "none": "Oran ayarlanmadı",
-        "empty": "Henüz hiçbir satıcı cashback açıklamadı"
+        "empty": "Henüz hiçbir satıcı cashback açıklamadı."
       },
       "summary": {
         "receipts": "Ağdaki fişler",
@@ -1791,9 +1791,9 @@
         "volume24h": "24s Hacim"
       },
       "pairsCount": "Bu borsada {count} stabil parite",
-      "note": "Rakamlar endeksimizden değil, borsanın kendi ticker anlık görüntüsünden gelir. Fiyatı referansımızdan %25’ten fazla sapan bir parite dışarıda bırakılır: aynı ticker bir borsada farklı bir varlığa ait olabilir",
-      "unverified": "Burada işlem gören ancak gizlenen {count} coin daha var — aynı ticker’a sahip varlıklardan ayırt etmemizi sağlayacak güncel bir referans fiyatımız yok",
-      "unreachable": "Borsa şu anda yanıt vermedi — liste kısa süre içinde geri gelecek"
+      "note": "Rakamlar endeksimizden değil, borsanın kendi ticker anlık görüntüsünden gelir. Fiyatı referansımızdan %25’ten fazla sapan bir parite dışarıda bırakılır: aynı ticker bir borsada farklı bir varlığa ait olabilir.",
+      "unverified": "Burada işlem gören ancak gizlenen {count} coin daha var — aynı ticker’a sahip varlıklardan ayırt etmemizi sağlayacak güncel bir referans fiyatımız yok.",
+      "unreachable": "Borsa şu anda yanıt vermedi — liste kısa süre içinde geri gelecek."
     },
     "pairs": {
       "title": "İşlem çiftleri",
@@ -1985,7 +1985,7 @@
     "handoffApple": "Apple Haritalar ile sür",
     "handoffGoogle": "Google Haritalar ile sür",
     "handoffWeb": "Google Haritalar'da aç",
-    "handoffHint": "Hedefi telefonunuzun kendi navigasyon uygulamasına devreder — CarPlay ve Android Auto'da görünen uygulama",
+    "handoffHint": "Hedefi telefonunuzun kendi navigasyon uygulamasına devreder — CarPlay ve Android Auto'da görünen uygulama.",
     "rerouting": "Rota yeniden oluşturuluyor…",
     "zoomOut": "Uzaklaştır",
     "zoomIn2": "Yakınlaştır",
@@ -2052,12 +2052,12 @@
       "offset": "yoldan {distance} uzakta",
       "cashback": "{percent}% geri ödeme",
       "cashbackUpTo": "en fazla {percent}% geri ödeme",
-      "more": "Yol üzerinde {count} tane daha — ilgi alanlarını ya da koridorunu daralt",
-      "truncated": "Bu rota üzerinde çok fazla yer var; liste tam değil",
-      "guestHint": "Hangi yerleri arayacağını seçmek için giriş yap",
-      "prefsHint": "İlgi alanları ve koridor ayarları panelinizde bulunur",
-      "cryptoOnly": "Bunlar kripto kabul eden yerler — yoldaki her durak değil",
-      "markHint": "İşaretli bir yer bir hatırlatmadır, sapma değil: rota olduğu gibi kalır ve ses oraya varmadan önce sana söyler",
+      "more": "Yol üzerinde {count} tane daha — ilgi alanlarını ya da koridorunu daralt.",
+      "truncated": "Bu rota üzerinde çok fazla yer var; liste tam değil.",
+      "guestHint": "Hangi yerleri arayacağını seçmek için giriş yap.",
+      "prefsHint": "İlgi alanları ve koridor ayarları panelinizde bulunur.",
+      "cryptoOnly": "Bunlar kripto kabul eden yerler — yoldaki her durak değil.",
+      "markHint": "İşaretli bir yer bir hatırlatmadır, sapma değil: rota olduğu gibi kalır ve ses oraya varmadan önce sana söyler.",
       "open": "Haritada göster",
       "atStart": "başlangıçta"
     },
@@ -2245,7 +2245,7 @@
           "not_pending": "Bu davet zaten yanıtlandı."
         }
       },
-      "inviteSentPending": "Davet gönderildi — davet, panelinde görünür ve yanıtı bekler"
+      "inviteSentPending": "Davet gönderildi — davet, panelinde görünür ve yanıtı bekler."
     },
     "kyb": {
       "title": "İşletme doğrulaması (KYB)",
@@ -2490,7 +2490,7 @@
       "copyToWeekdays": "{day} gününü tüm hafta içlerine kopyala",
       "timezone": "Saat dilimi",
       "timezonePick": "Bir saat dilimi seçin",
-      "timezoneHint": "Saat dilimi olmadan program yine gösterilir, ancak asla “şu an açık” demeyiz: yanlış bir “kapalı” ifadesi birini açık bir kapının önünden geçirebilir",
+      "timezoneHint": "Saat dilimi olmadan program yine gösterilir, ancak asla “şu an açık” demeyiz: yanlış bir “kapalı” ifadesi birini açık bir kapının önünden geçirebilir.",
       "openNow": "Şu an açık",
       "closedNow": "Kapalı",
       "until": "{time} kadar",
@@ -2691,15 +2691,15 @@
           "ANNUAL": "yıllık",
           "NONE": "gerekli değil"
         },
-        "reviewedOn": "Profilin vergi kısmı {date} tarihinde kontrol edildi",
-        "notReviewed": "Bu profilin vergi kısmı henüz bir vergi danışmanı tarafından kontrol edilmedi — taslak olarak değerlendirin"
+        "reviewedOn": "Profilin vergi kısmı {date} tarihinde kontrol edildi.",
+        "notReviewed": "Bu profilin vergi kısmı henüz bir vergi danışmanı tarafından kontrol edilmedi — taslak olarak değerlendirin."
       }
     },
     "attention": {
       "title": "Dikkatinizi gerektiriyor",
       "customers": "Müşteri mesajları"
     },
-    "coinsFromAcquiringHint": "Bir alıcının tam olarak hangi coinlerle ödeme yapabileceğine ödeme hizmeti karar verir, siz değil. Ödeme kabulünü bağlayın, kartınız canlı listesini gösterecek — o zamana kadar yalnızca şunu yazar: kripto kabul ediyoruz",
+    "coinsFromAcquiringHint": "Bir alıcının tam olarak hangi coinlerle ödeme yapabileceğine ödeme hizmeti karar verir, siz değil. Ödeme kabulünü bağlayın, kartınız canlı listesini gösterecek — o zamana kadar yalnızca şunu yazar: kripto kabul ediyoruz.",
     "paymentMethods": "Diğer ödeme yöntemleri",
     "bannerPreview": "Ziyaretçiler afişinizi bu şekilde görür. Üzerine dokunmak öğeyi açar.",
     "dashboard": {
@@ -2717,12 +2717,12 @@
     "tile": {},
     "modules": {
       "title": "İş faaliyetleri ve modüller",
-      "subtitle": "Şirketin ne yaptığını seçin. Panel daha sonra yalnızca ihtiyaç duyduğunuz bölümleri gösterir — bir yoga stüdyosu depoları görmez, bir mağaza ders programlarını görmez",
-      "unset": "İş faaliyetleri henüz seçilmedi, bu yüzden her modül gösteriliyor. Faaliyetleri seçin, panel yalnızca ihtiyacınız olanları tutacak",
+      "subtitle": "Şirketin ne yaptığını seçin. Panel daha sonra yalnızca ihtiyaç duyduğunuz bölümleri gösterir — bir yoga stüdyosu depoları görmez, bir mağaza ders programlarını görmez.",
+      "unset": "İş faaliyetleri henüz seçilmedi, bu yüzden her modül gösteriliyor. Faaliyetleri seçin, panel yalnızca ihtiyacınız olanları tutacak.",
       "activitiesTitle": "Şirket ne yapıyor",
-      "activitiesHint": "Birden fazlası da olabilir: dükkânı olan bir kafe hem menüye hem de depoya sahip olur",
+      "activitiesHint": "Birden fazlası da olabilir: dükkânı olan bir kafe hem menüye hem de depoya sahip olur.",
       "modulesTitle": "Modüller",
-      "modulesHint": "Bu modüller faaliyetlere göre kendiliğinden açılır. Sahip, istediği modülü elle açıp kapatabilir",
+      "modulesHint": "Bu modüller faaliyetlere göre kendiliğinden açılır. Sahip, istediği modülü elle açıp kapatabilir.",
       "on": "Açık",
       "off": "Kapalı",
       "auto": "Faaliyetlere göre",
@@ -2751,18 +2751,18 @@
         "hr": "Personel ve çalışma süresi"
       },
       "error": {
-        "activity_invalid": "Seçilen faaliyetlerden birini bilmiyoruz. Sayfayı yenileyip tekrar deneyin",
-        "module_invalid": "Bu modülü bilmiyoruz",
-        "core_locked": "Çekirdek kapatılamaz",
-        "forbidden": "Yalnızca sahip, faaliyetleri ve modülleri değiştirebilir",
+        "activity_invalid": "Seçilen faaliyetlerden birini bilmiyoruz. Sayfayı yenileyip tekrar deneyin.",
+        "module_invalid": "Bu modülü bilmiyoruz.",
+        "core_locked": "Çekirdek kapatılamaz.",
+        "forbidden": "Yalnızca sahip, faaliyetleri ve modülleri değiştirebilir.",
         "unauth": "Tekrar giriş yapın",
         "not_found": "Şirket bulunamadı",
-        "mode_invalid": "Bu çalışma modunu bilmiyoruz"
+        "mode_invalid": "Bu çalışma modunu bilmiyoruz."
       },
-      "offCount": "Kapatılan bölümler: {count}. Kasa, raporlar veya ödemeleri açmak için açın",
+      "offCount": "Kapatılan bölümler: {count}. Kasa, raporlar veya ödemeleri açmak için açın.",
       "mode": {
         "heading": "Çalışma modu",
-        "hint": "Sadece reklam, yazar kasa, raporlar ve ödeme kabulü olmadığı anlamına gelir — panel vitrini ve haritayı tutar. İstediğiniz zaman geçiş yapabilirsiniz",
+        "hint": "Sadece reklam, yazar kasa, raporlar ve ödeme kabulü olmadığı anlamına gelir — panel vitrini ve haritayı tutar. İstediğiniz zaman geçiş yapabilirsiniz.",
         "ads": "Yalnızca reklam",
         "adsHint": "Kart, harita üzerindeki noktalar, fiyatlı mal ve hizmetler, kampanyalar.",
         "sales": "Reklam ve satış",
@@ -2792,7 +2792,7 @@
       },
       "todoHint": {
         "profile": "Tüzel ad, ülke ve şehir — moderatör bunları listelemeye karar verirken okur.",
-        "activities": "Şirketin ne yaptığını seçin: panel yalnızca ihtiyacınız olan bölümleri tutacak",
+        "activities": "Şirketin ne yaptığını seçin: panel yalnızca ihtiyacınız olan bölümleri tutacak.",
         "place": "Açıklamayı ve logoyu doldurun, müşterilerin geldiği noktayı ekleyin.",
         "items": "Vitrinde görünecek ilk pasaportu fiyatıyla birlikte oluşturun.",
         "marketing": "Bir promosyon, kartta bir banner veya bir cashback oranı.",
@@ -2801,7 +2801,7 @@
       },
       "doneHint": {
         "profile": "Bilgiler yerli yerinde.",
-        "activities": "Faaliyetler seçildi, panel onlara göre ayarlandı",
+        "activities": "Faaliyetler seçildi, panel onlara göre ayarlandı.",
         "place": "Kart dolduruldu ve nokta haritada.",
         "items": "Satacak bir şey var ve erişilebilir.",
         "marketing": "Pazarlama başlatıldı.",
@@ -2829,10 +2829,10 @@
       },
       "kyb": {
         "heading": "Şirket kontrolü (KYB)",
-        "none": "Gönderilmedi. Ödeme almak için gereklidir, vitrin veya kasa için gerekli değildir",
-        "waiting": "Belgeler moderatörde — sizden hiçbir şey gerekmiyor",
-        "approved": "Onaylandı. Ödeme kabulü açık",
-        "rejected": "Kontrol kabul edilmedi. Aşağıda belirtilenleri düzeltin ve yeniden gönderin",
+        "none": "Gönderilmedi. Ödeme almak için gereklidir, vitrin veya kasa için gerekli değildir.",
+        "waiting": "Belgeler moderatörde — sizden hiçbir şey gerekmiyor.",
+        "approved": "Onaylandı. Ödeme kabulü açık.",
+        "rejected": "Kontrol kabul edilmedi. Aşağıda belirtilenleri düzeltin ve yeniden gönderin.",
         "cta": "Belgeleri gönder"
       }
     },
@@ -2999,7 +2999,7 @@
         "last_owner": "Tek sahibi sensin — önce şirketi devret.",
         "contract_live": "Burada bir sözleşme kapsamında çalışıyorsunuz — ayrılmak yerine istifa gönderin."
       },
-      "leaveBlockedByContract": "Burada bir sözleşme kapsamında çalışıyorsunuz: ayrılmak için ihbar süresi içeren bir istifa gerekir",
+      "leaveBlockedByContract": "Burada bir sözleşme kapsamında çalışıyorsunuz: ayrılmak için ihbar süresi içeren bir istifa gerekir.",
       "myContract": "Sözleşmem",
       "contractState": "Sözleşme No. {number} · {state}",
       "openContract": "Sözleşmeyi aç"
@@ -3127,7 +3127,7 @@
       "passwordNone": "Google, GitHub veya Telegram ile oturum açıyorsunuz. Bir parola ikinci bir giriş yolu sağlar.",
       "mfa": {
         "title": "İki faktörlü kimlik doğrulama",
-        "note": "Şifrenize ek olarak bir kimlik doğrulama uygulamasından kod. Açtığınızda, panelinizi her açtığınızda kod istenir",
+        "note": "Şifrenize ek olarak bir kimlik doğrulama uygulamasından kod. Açtığınızda, panelinizi her açtığınızda kod istenir.",
         "staffNote": "Personel hesapları ikinci faktörü açık tutmalıdır: yönetim alanına her oturum açmada kod istenir.",
         "on": "{date} tarihinden beri açık.",
         "off": "Henüz kurulmadı.",
@@ -3184,8 +3184,8 @@
     },
     "person": {
       "title": "Hakkımda ve CV",
-      "intro": "Burası herkese açık tarafın. Her şey özel başlar — neyi, kime açacağına sen karar verirsin. Giriş adın ve avatarın her zaman görünür: insanlar seni bu şekilde davet eder",
-      "noLinks": "Bu metinde bağlantılara izin verilmez: sayfa herkese açıktır, bu yüzden içindeki bir bağlantı seninle ilgili bir hikâye değil, bir reklam olur",
+      "intro": "Burası herkese açık tarafın. Her şey özel başlar — neyi, kime açacağına sen karar verirsin. Giriş adın ve avatarın her zaman görünür: insanlar seni bu şekilde davet eder.",
+      "noLinks": "Bu metinde bağlantılara izin verilmez: sayfa herkese açıktır, bu yüzden içindeki bir bağlantı seninle ilgili bir hikâye değil, bir reklam olur.",
       "save": "Kaydet",
       "saving": "Kaydediliyor…",
       "saved": "Kaydedildi.",
@@ -3239,15 +3239,15 @@
         "socials_too_many": "En fazla sekiz sosyal bağlantı.",
         "skill_too_long": "Yeteneklerden biri çok uzun.",
         "skills_too_many": "En fazla otuz beceri",
-        "experience_invalid": "Her deneyim girdisinin başlığını doldurun ve başlığa bağlantı koymayın",
-        "experience_too_many": "En fazla yirmi deneyim girdisi",
-        "education_invalid": "Her eğitim girdisinin başlığını doldurun ve başlığa bağlantı koymayın",
-        "education_too_many": "En fazla on eğitim girdisi",
-        "certificates_invalid": "Her sertifikanın başlığını doldurun ve başlığa bağlantı koymayın",
-        "certificates_too_many": "En fazla yirmi sertifika",
-        "portfolio_invalid": "Portföy bağlantısı tam bir https adresi olmalı",
-        "visibility_invalid": "Görünürlük ayarlarını okuyamadık",
-        "level_invalid": "Bilinmeyen görünürlük seviyesi"
+        "experience_invalid": "Her deneyim girdisinin başlığını doldurun ve başlığa bağlantı koymayın.",
+        "experience_too_many": "En fazla yirmi deneyim girdisi.",
+        "education_invalid": "Her eğitim girdisinin başlığını doldurun ve başlığa bağlantı koymayın.",
+        "education_too_many": "En fazla on eğitim girdisi.",
+        "certificates_invalid": "Her sertifikanın başlığını doldurun ve başlığa bağlantı koymayın.",
+        "certificates_too_many": "En fazla yirmi sertifika.",
+        "portfolio_invalid": "Portföy bağlantısı tam bir https adresi olmalı.",
+        "visibility_invalid": "Görünürlük ayarlarını okuyamadık.",
+        "level_invalid": "Bilinmeyen görünürlük seviyesi."
       },
       "levelsHint": "“Şirketler” terimi, birlikte çalıştığınız şirketleri ifade eder — ekip üyesi olduğunuz şirketleri.",
       "changedList": "Değiştirildi: {fields}"
@@ -3505,7 +3505,7 @@
     },
     "claim": {
       "title": "Bu sizin hizmetiniz mi?",
-      "body": "Bu profili herkese açık kaynaklardan derledik. {domain} adresinden bize yazın, profili ekibinize devredelim",
+      "body": "Bu profili herkese açık kaynaklardan derledik. {domain} adresinden bize yazın, profili ekibinize devredelim.",
       "cta": "Nasıl devralınır"
     }
   },
@@ -3710,10 +3710,11 @@
         "exchange_unreachable": "borsaya ulaşılamadı, yeniden denenecek",
         "exchange_error": "borsa anlaşılmaz yanıt verdi, yeniden denenecek",
         "coin_closed": "burada yatırma ve ödeme işlemleri kapalı",
-        "asset_closed": "burada alım satım kapalı"
+        "asset_closed": "burada alım satım kapalı",
+        "quote_refused": "Borsamız şu anda bu parite için fiyat veremedi — aşağıdaki fiyat, en son onayladığı fiyattır."
       },
       "otc": "Tezgahüstü",
-      "otcHint": "Tezgah üstü: fonlar emir defteri dışında, doğrudan sağlayıcıyla takas edilir",
+      "otcHint": "Tezgah üstü: fonlar emir defteri dışında, doğrudan sağlayıcıyla takas edilir.",
       "confirmedByOperator": "operatör tarafından doğrulandı"
     },
     "chainTurnover": {
@@ -3731,7 +3732,7 @@
       "total": "Tüm zamanlar ({date} tarihinden beri): {amount} {symbol} ({count, plural, one {# transfer} other {# transfer}}), bunlardan Trientes köprüsü transferleri: {ours} {symbol} ({oursCount})",
       "totalPartial": "{date} tarihinden beri: {amount} {symbol} ({count, plural, one {# transfer} other {# transfer}}), bunlardan Trientes köprüsü transferleri: {ours} {symbol} ({oursCount})",
       "last30": "Son 30 gün: {amount} {symbol} ({count, plural, one {# transfer} other {# transfer}}), bunlardan Trientes köprüsü transferleri: {ours} {symbol} ({oursCount})",
-      "bigDays": "Büyük günler, bireysel katılımcıların kendi hesapları arasında fon taşımasını yansıtır",
+      "bigDays": "Büyük günler, bireysel katılımcıların kendi hesapları arasında fon taşımasını yansıtır.",
       "note": "Bir köprü transferi iki Taler transferidir: kullanıcının sipariş adresine yaptığı transfer ve köprünün ortak hesaba yaptığı süpürme. İkincisi Trientes olarak sayılır, bu nedenle ağ hacmi köprü transferlerinin toplamını aşar.",
       "noDay": "Hizmet henüz tam bir 24 saati kapsamıyor, bu yüzden günlük bir veri yok.",
       "chartTitle": "Taler ağ transferleri, {symbol}",
@@ -3749,8 +3750,8 @@
       "title": "Borsamızda 24 saatlik hacim",
       "pairs": "İşlem yapılan pariteler: {traded} / {total}",
       "clientTrades": "müşteri işlemleri, bu coin için tüm pariteler genelinde toplanmış",
-      "rowNote": "Yukarıdaki Trientes DEX satırı aynı toplamı içerir — orada gösterilen parite, fiyatımızın alındığı paritedir",
-      "rowNoteTransfers": "Yukarıdaki Trientes DEX satırı, bu toplamı coin'in ağları arasındaki transferlerle birlikte içerir",
+      "rowNote": "Yukarıdaki Trientes DEX satırı aynı toplamı içerir — orada gösterilen parite, fiyatımızın alındığı paritedir.",
+      "rowNoteTransfers": "Yukarıdaki Trientes DEX satırı, bu toplamı coin'in ağları arasındaki transferlerle birlikte içerir.",
       "none": "son 24 saatte işlem yok",
       "via": "{coin} üzerinden",
       "quiet": "Son 24 saatte işlem olmayan pariteler: {count}",
@@ -4936,13 +4937,13 @@
       },
       "thanks": {
         "subject": "Geldiğiniz için teşekkürler: {name}",
-        "body": "{company}, {when} tarihindeki “{name}” dersi için size teşekkür eder.\n\nVaktiniz varsa, dersi ve öğretmeni değerlendirin — bu, diğer insanların seçim yapmasına yardımcı olur"
+        "body": "{company}, {when} tarihindeki “{name}” dersi için size teşekkür eder.\n\nVaktiniz varsa, dersi ve öğretmeni değerlendirin — bu, diğer insanların seçim yapmasına yardımcı olur."
       },
       "praise": {
         "subject": "Öğretmenden övgü: {name}",
         "mark": "Öğretmenden övgü:",
-        "markPlain": "Bu dersteki çalışmanız öğretmen tarafından övüldü",
-        "body": "{company} · “{name}”\n\nBu dersteki çalışmanız öğretmen tarafından övüldü"
+        "markPlain": "Bu dersteki çalışmanız öğretmen tarafından övüldü.",
+        "body": "{company} · “{name}”\n\nBu dersteki çalışmanız öğretmen tarafından övüldü."
       }
     },
     "passes": {
@@ -5135,15 +5136,15 @@
       },
       "reply": {
         "subject": "{company} yanıtladı",
-        "body": "{company} ile olan konuşmanızda yeni bir yanıt var"
+        "body": "{company} ile olan konuşmanızda yeni bir yanıt var."
       },
       "cvAsked": {
         "subject": "{company} sizden CV istiyor",
-        "body": "{company} CV’nizi görmek istiyor. Hangilerini açacağınıza siz karar verirsiniz"
+        "body": "{company} CV’nizi görmek istiyor. Hangilerini açacağınıza siz karar verirsiniz."
       },
       "personReplied": {
         "subject": "Bir uzman {company}ye yanıt verdi",
-        "body": "Bir uzmanla yapılan konuşmada yeni bir yanıt var"
+        "body": "Bir uzmanla yapılan konuşmada yeni bir yanıt var."
       }
     },
     "referral": {
@@ -5166,7 +5167,7 @@
       "point": {
         "approved": {
           "subject": "Nokta onaylandı: {name}",
-          "text": "✅ “{name}” noktanız onaylandı ve artık gezgin üzerinde görünüyor"
+          "text": "✅ “{name}” noktanız onaylandı ve artık gezgin üzerinde görünüyor."
         },
         "rejected": {
           "subject": "Nokta onaylanmadı: {name}",
@@ -5216,7 +5217,7 @@
       "kyb": {
         "approved": {
           "subject": "Doğrulama onaylandı: {name}",
-          "text": "🔒 “{name}” doğrulaması onaylandı. Şirketiniz artık doğrulanmış işareti gösteriyor"
+          "text": "🔒 “{name}” doğrulaması onaylandı. Şirketiniz artık doğrulanmış işareti gösteriyor."
         },
         "rejected": {
           "subject": "Doğrulama onaylanmadı: {name}",
@@ -5285,11 +5286,11 @@
     "teamInvite": {
       "accepted": {
         "subject": "Ekip daveti kabul edildi",
-        "text": "🤝 “{company}” için ekip daveti: {who} tarafından kabul edildi"
+        "text": "🤝 “{company}” için ekip daveti: {who} tarafından kabul edildi."
       },
       "declined": {
         "subject": "Ekip daveti reddedildi",
-        "text": "🤝 “{company}” için ekip daveti: {who} tarafından reddedildi"
+        "text": "🤝 “{company}” için ekip daveti: {who} tarafından reddedildi."
       },
       "someone": "Biri"
     },
@@ -5304,27 +5305,27 @@
       },
       "declined": {
         "subject": "Sözleşme reddedildi: {position}",
-        "text": "Kişi {position} pozisyonu için sözleşmeyi reddetti"
+        "text": "Kişi {position} pozisyonu için sözleşmeyi reddetti."
       },
       "withdrawn": {
         "subject": "Sözleşme geri çekildi: {position}",
-        "text": "Şirket, {position} için imzalanmamış sözleşmeyi geri çekti"
+        "text": "Şirket, {position} için imzalanmamış sözleşmeyi geri çekti."
       },
       "resignation": {
         "subject": "İstifa: {position}",
-        "text": "📝 {position} için bir istifa alındı. Talep edilen son çalışma günü: {lastDay}"
+        "text": "📝 {position} için bir istifa alındı. Talep edilen son çalışma günü: {lastDay}."
       },
       "notice": {
         "subject": "{company} tarafından fesih bildirimi",
-        "text": "{company} size bir fesih bildirimi gönderdi. Son çalışma günü: {lastDay}"
+        "text": "{company} size bir fesih bildirimi gönderdi. Son çalışma günü: {lastDay}."
       },
       "accepted": {
         "subject": "İstifa kabul edildi: {position}",
-        "text": "İstifanız kabul edildi. Son çalışma günü: {lastDay}"
+        "text": "İstifanız kabul edildi. Son çalışma günü: {lastDay}."
       },
       "acknowledged": {
         "subject": "Bildirim alındı: {position}",
-        "text": "Kişi fesih bildirimini aldığını onayladı. Son çalışma günü: {lastDay}"
+        "text": "Kişi fesih bildirimini aldığını onayladı. Son çalışma günü: {lastDay}."
       },
       "ended": {
         "subject": "Son çalışma günü geçti: {position}",
@@ -5338,57 +5339,57 @@
     "returns": {
       "requested": {
         "subject": "Bir alıcı #{number} fişini iade etmek istiyor",
-        "text": "#{number} fişi için bir iade talebi geldi. Üç iş günü içinde yanıt verin — alıcı da geri sayımı görüyor"
+        "text": "#{number} fişi için bir iade talebi geldi. Üç iş günü içinde yanıt verin — alıcı da geri sayımı görüyor."
       },
       "disputed": {
         "subject": "#{number} fişi hakkında bir uyuşmazlık açıldı",
-        "text": "Alıcı #{number} fişi hakkında bir uyuşmazlık açtı. Buradan itibaren satıcı değil, Trientes karar verir"
+        "text": "Alıcı #{number} fişi hakkında bir uyuşmazlık açtı. Buradan itibaren satıcı değil, Trientes karar verir."
       },
       "answer": {
         "ACCEPTED": {
           "subject": "Satıcı iade talebinizi kabul etti",
-          "text": "#{number} fişi iptal edildi. Para platformun dışında satıcıdan size geri gelir"
+          "text": "#{number} fişi iptal edildi. Para platformun dışında satıcıdan size geri gelir."
         },
         "EXCHANGE": {
           "subject": "Satıcı bir değişim öneriyor",
-          "text": "Satıcı #{number} fişi için talebinize yanıt verdi ve bir değişim öneriyor"
+          "text": "Satıcı #{number} fişi için talebinize yanıt verdi ve bir değişim öneriyor."
         },
         "REPAIR": {
           "subject": "Satıcı bir tamir öneriyor",
-          "text": "Satıcı #{number} fişi için talebinize yanıt verdi ve bir tamir öneriyor"
+          "text": "Satıcı #{number} fişi için talebinize yanıt verdi ve bir tamir öneriyor."
         },
         "PARTIAL": {
           "subject": "Satıcı kısmi geri ödeme öneriyor",
-          "text": "Satıcı, #{number} fişi için iade talebinize yanıt verdi ve kısmi geri ödeme teklif ediyor"
+          "text": "Satıcı, #{number} fişi için iade talebinize yanıt verdi ve kısmi geri ödeme teklif ediyor."
         },
         "REJECTED": {
           "subject": "Satıcı iadenizi reddetti",
-          "text": "Satıcı, #{number} fişi için iade talebinizi reddetti. Katılmıyorsanız bir uyuşmazlık açabilirsiniz"
+          "text": "Satıcı, #{number} fişi için iade talebinizi reddetti. Katılmıyorsanız bir uyuşmazlık açabilirsiniz."
         }
       },
       "dispute": {
         "returned": {
           "subject": "Trientes iadenizi onayladı",
-          "text": "#{number} fişi iptal edildi. Para, platformun dışında satıcıdan geri geliyor"
+          "text": "#{number} fişi iptal edildi. Para, platformun dışında satıcıdan geri geliyor."
         },
         "kept": {
           "subject": "Trientes, satıcının reddini onadı",
-          "text": "#{number} fişiyle ilgili uyuşmazlığı inceledik ve satıcının reddini onadık. Gerekçe fiş sayfasında"
+          "text": "#{number} fişiyle ilgili uyuşmazlığı inceledik ve satıcının reddini onadık. Gerekçe fiş sayfasında."
         }
       }
     },
     "gift": {
       "offered": {
         "subject": "{giver} size bir hediye gönderdi",
-        "text": "{giver}, Trientes üzerinden size «{title}» veriyor. Kabul etmek için bağlantıyı açın"
+        "text": "{giver}, Trientes üzerinden size «{title}» veriyor. Kabul etmek için bağlantıyı açın."
       },
       "offeredAnon": {
         "subject": "Sizi bekleyen bir hediyeniz var",
-        "text": "Size Trientes'te «{title}» verildi. Kabul etmek için bağlantıyı açın"
+        "text": "Size Trientes'te «{title}» verildi. Kabul etmek için bağlantıyı açın."
       },
       "accepted": {
         "subject": "Hediyeniz kabul edildi",
-        "text": "«{title}» artık {who} ile"
+        "text": "«{title}» artık {who} ile."
       }
     }
   },
@@ -5549,7 +5550,7 @@
       "subtitle": "Şirketiniz için «{name}» pasaportunu talep edin.",
       "companyLabel": "Şirket",
       "evidenceLabel": "Bunun size ait olduğunu nasıl anlayabiliriz?",
-      "evidencePlaceholder": "Marka numarası, ambalaj üzerindeki alan adı, bir sözleşme — ekibin doğrulayabileceği herhangi bir şey",
+      "evidencePlaceholder": "Marka numarası, ambalaj üzerindeki alan adı, bir sözleşme — ekibin doğrulayabileceği herhangi bir şey.",
       "submit": "Talebi gönder",
       "sending": "Gönderiliyor…",
       "back": "Pasaporta geri dön",
@@ -5649,12 +5650,12 @@
       "PASS": "Abonman veya paket"
     },
     "kindAbout": {
-      "GOODS": "Adet, ağırlık veya hacimle sayılır; rafta tutulur",
-      "DIGITAL": "Lisans, kod veya indirme; stokta tutulacak bir şey yok",
-      "SERVICE": "Uzman tarafından yapılan iş, yerinde veya sizin mekânınızda",
-      "CLASS": "Planlı bir zaman dilimindeki kontenjanlar: ders, eğitim, atölye",
-      "BOOKING": "Bir zaman aralığı için bir kaynak: masa, oda, şarj cihazı",
-      "PASS": "Belirli sayıda ziyaret veya bir süre: on ders, bir ay"
+      "GOODS": "Adet, ağırlık veya hacimle sayılır; rafta tutulur.",
+      "DIGITAL": "Lisans, kod veya indirme; stokta tutulacak bir şey yok.",
+      "SERVICE": "Uzman tarafından yapılan iş, yerinde veya sizin mekânınızda.",
+      "CLASS": "Planlı bir zaman dilimindeki kontenjanlar: ders, eğitim, atölye.",
+      "BOOKING": "Bir zaman aralığı için bir kaynak: masa, oda, şarj cihazı.",
+      "PASS": "Belirli sayıda ziyaret veya bir süre: on ders, bir ay."
     },
     "allKinds": "Tüm türler",
     "level": {
@@ -6120,7 +6121,7 @@
       "note": "Ne istediğiniz ve neden",
       "send": "Gönder",
       "cancel": "İptal",
-      "hint": "Satıcı sana panelinde cevap verir. Ödeme platform dışında gerçekleşir",
+      "hint": "Satıcı sana panelinde cevap verir. Ödeme platform dışında gerçekleşir.",
       "error": {
         "generic": "İstek gönderilemedi.",
         "unauth": "Önce giriş yapın.",
@@ -6346,9 +6347,9 @@
       "placeCount": "Yerler: {count}"
     },
     "ask": {
-      "note": "Sorunuz satıcının gelen kutusuna gider; yanıt «Mağazalara mesajlarınız» bölümüne düşer",
+      "note": "Sorunuz satıcının gelen kutusuna gider; yanıt «Mağazalara mesajlarınız» bölümüne düşer.",
       "button": "Satıcıya soru sor",
-      "member": "Bu senin kendi mağazan — şirkete ait panelden cevap ver"
+      "member": "Bu senin kendi mağazan — şirkete ait panelden cevap ver."
     },
     "referralBadge": "{who} tarafından önerildi"
   },
@@ -6488,9 +6489,9 @@
       "not_steward": "Yalnızca pasaportun sahibi katılımcıları davet eder.",
       "restricted_banned": "Yasaklı bir grup işaretlenmiş: bu pasaport yayımlanamaz.",
       "upload_rights_required": "Yüklemeden önce hak bildirimi kutusunu işaretleyin.",
-      "hs_code_invalid": "HS kodu altı hanelidir — kontrol edin",
-      "origin_invalid": "Menşe ülkesini listeden seçin",
-      "cert_invalid": "Sertifika alanlarını kontrol edin: 'other' adlı bir işaretin adı olmalı, tarih geçerli bir tarih olmalı ve kayıt bağlantısı https:// ile başlamalı",
+      "hs_code_invalid": "HS kodu altı hanelidir — kontrol edin.",
+      "origin_invalid": "Menşe ülkesini listeden seçin.",
+      "cert_invalid": "Sertifika alanlarını kontrol edin: 'other' adlı bir işaretin adı olmalı, tarih geçerli bir tarih olmalı ve kayıt bağlantısı https:// ile başlamalı.",
       "socials_invalid": "Marka bağlantılarını kontrol edin: bir adres https:// ile başlamalı ve 500 karakterden uzun olmamalı.",
       "too_many_socials": "Çok fazla marka bağlantısı.",
       "socials_duplicate": "Aynı adres iki kez listelenmiş.",
@@ -6502,7 +6503,7 @@
       "origin_row_empty": "Malzemenin adını yazın ya da bir aşama seçin — boş bir satır hiçbir şey söylemez.",
       "origin_country_invalid": "Listeden bir ülke seçin.",
       "supply_stage_invalid": "Listeden bir tedarik zinciri aşaması seçin.",
-      "referral_invalid": "Yönlendirme oranı 0,1 ile 50 yüzde arasında olmalı veya boş bırakılmalıdır"
+      "referral_invalid": "Yönlendirme oranı 0,1 ile 50 yüzde arasında olmalı veya boş bırakılmalıdır."
     },
     "info": {
       "gtin_free": "Bu barkodla henüz pasaport yok — ilk sizsiniz.",
@@ -6611,7 +6612,7 @@
         "paused": "teklif duraklatıldı"
       }
     },
-    "kindHint": "Tür, kullanılabilirliğin nasıl ölçüldüğünü ve alıcının hangi butonu göreceğini belirler. Önce bunu seçin: özellikler şablonu buna bağlıdır",
+    "kindHint": "Tür, kullanılabilirliğin nasıl ölçüldüğünü ve alıcının hangi butonu göreceğini belirler. Önce bunu seçin: özellikler şablonu buna bağlıdır.",
     "draft": "taslak",
     "draftHeading": "Taslak — yalnızca ekibiniz",
     "draftHint": "Şirketiniz dışındaki hiç kimse bu pasaportu henüz göremez: katalogda, aramada, site haritasında veya herhangi bir vitrininde değildir. Hazır olduğunda Trientes bulutuna yayımlayın.",
@@ -6717,7 +6718,7 @@
       },
       "finish": {
         "loading": "Pasaport kontrol ediliyor…",
-        "publishedHint": "Pasaport Trientes bulutunda yayımlandı ve teklifiniz vitrinde",
+        "publishedHint": "Pasaport Trientes bulutunda yayımlandı ve teklifiniz vitrinde.",
         "viewAsBuyer": "Alıcı olarak gör",
         "toPassport": "Pasaportu panelde aç",
         "claimHint": "Bunun kendi ürününüz olduğunu söylediniz. Üretici haklarını onaylayın, kart bir marka işareti alır.",
@@ -6741,7 +6742,7 @@
         "toTab": "«{name}» öğesini aç: fiyat ve program"
       },
       "policy": {
-        "hint": "Bir politika şablonu bu pasaportun ve teklifinizin ayarlarını önceden doldurur: satıcı erişimi, ülkeler, fiyat modu, cashback, garanti ve iadeler. Yalnızca ihtiyacınız olanı değiştirirsiniz",
+        "hint": "Bir politika şablonu bu pasaportun ve teklifinizin ayarlarını önceden doldurur: satıcı erişimi, ülkeler, fiyat modu, cashback, garanti ve iadeler. Yalnızca ihtiyacınız olanı değiştirirsiniz.",
         "auto": "İşletme politikanızdaki gibi",
         "autoNamed": "Şu anda yürürlükte: {name}",
         "autoNone": "Varsayılan politikanız yok — hiçbir şey önceden doldurulmayacak",
@@ -6800,7 +6801,7 @@
       "place": {
         "piecesHint": "İlk stoğu bir rafa koyun — ürün o zaman mevcut görünür ve alıcı nereye gideceğini görür.",
         "current": "Şu anda raflarınızda: {qty}",
-        "slotsHint": "Bir sınıfın kullanılabilirliği, programıdır: koltuklar oturum başına sayılır",
+        "slotsHint": "Bir sınıfın kullanılabilirliği, programıdır: koltuklar oturum başına sayılır.",
         "slotCount": "Programdaki oturum sayısı: {count}",
         "toSchedule": "Programı aç"
       }
@@ -6878,7 +6879,7 @@
         "clean": "Uyarı yok.",
         "unchecked": "Kontrol gerçekleşmedi — servis yanıt vermedi. Yayınlamaya hâlâ izin veriliyor ve bir moderatör göz atacak."
       },
-      "photoUnreadable": "Fotoğraflardan biri servis tarafından okunamadı — yalnızca metin kontrol edildi"
+      "photoUnreadable": "Fotoğraflardan biri servis tarafından okunamadı — yalnızca metin kontrol edildi."
     },
     "variants": {
       "heading": "Varyantlar",
@@ -7025,11 +7026,11 @@
       "lotsHeld": "Fiyatınız rafta kalır, ancak bu partileriniz geri çağrıldı — satılamaz. Üreticinin talimatına uyun.",
       "lotQty": "{qty} stokta"
     },
-    "rubricHint": "Bölüm › yön › stil. Bir yön seçmek, dizinin bunun için tuttuğu alan şablonunu yükler ve katalog kategorisini doldurur",
+    "rubricHint": "Bölüm › yön › stil. Bir yön seçmek, dizinin bunun için tuttuğu alan şablonunu yükler ve katalog kategorisini doldurur.",
     "rubricSearch": "Bir yön ara — örneğin “yoga”",
     "rubricStyles": "Stiller — geçerli olanları seç",
     "rubricClear": "Başka bir rubrik seç",
-    "rubricNothing": "Hiçbir şey bulunamadı. Dizde henüz olmayan bir yön Trientes tarafından eklenir — bize yazın",
+    "rubricNothing": "Hiçbir şey bulunamadı. Dizde henüz olmayan bir yön Trientes tarafından eklenir — bize yazın.",
     "blocks": {
       "general": "Temel bilgiler",
       "description": "Açıklama",
@@ -7056,7 +7057,7 @@
       "invitePending": "Davet edildi: {blocks}. {date} tarihine kadar yanıt bekleniyor",
       "dropInvite": "Daveti geri çek",
       "inviteHeading": "Bir katılımcı davet et",
-      "inviteHint": "Davet ettiğin kişinin kullanıcı adını gir. Pasaporta hangi şirketinin katılacağını onlar seçer: katılımcı bir şirkettir ve kendi paneli, pasaportta hangi çalışanlarının çalışacağına kendisi karar verir. Kişinin kendi şirketi yoksa, bunun yerine onu ekibine davet et ve yalnızca Ürünler bölümünü açan bir rol ver",
+      "inviteHint": "Davet ettiğin kişinin kullanıcı adını gir. Pasaporta hangi şirketinin katılacağını onlar seçer: katılımcı bir şirkettir ve kendi paneli, pasaportta hangi çalışanlarının çalışacağına kendisi karar verir. Kişinin kendi şirketi yoksa, bunun yerine onu ekibine davet et ve yalnızca Ürünler bölümünü açan bir rol ver.",
       "identifierPlaceholder": "kullanıcı adı veya e-posta",
       "daysLabel": "Erişim süresi (gün cinsinden) (sınırsız için boş bırakın)",
       "daysPlaceholder": "örneğin 90",
@@ -7081,7 +7082,7 @@
         "failed": "Kaydedilemedi."
       },
       "inviteSent": "Davet gönderildi. 14 gün boyunca yanıt bekler.",
-      "formNote": "Bu pasaportun bir parçasısınız ve şu bloklar size açık: {blocks}. Geri kalanı yalnızca referans olarak gösterilir — onu pasaport sahibi düzenler"
+      "formNote": "Bu pasaportun bir parçasısınız ve şu bloklar size açık: {blocks}. Geri kalanı yalnızca referans olarak gösterilir — onu pasaport sahibi düzenler."
     },
     "approval": {
       "heading": "Blok onayı",
@@ -7319,7 +7320,7 @@
         "none": "Satıcı herhangi bir ülke belirtmedi: kendi ülkesi geçerlidir.",
         "search": "Bir ülke bulun",
         "save": "Ülke kararlarını kaydet",
-        "held": "Bu satıcının teklifi raftan kaldırıldı: şu anda ülkelerinden hiçbiri izinli değil"
+        "held": "Bu satıcının teklifi raftan kaldırıldı: şu anda ülkelerinden hiçbiri izinli değil."
       }
     },
     "exportControl": {
@@ -7622,7 +7623,7 @@
       "hint": "Paket için QR kodları: pasaport için bir tane, parti başına bir tane — paketi tarayan alıcı, partilerinin geri çağrılıp çağrılmadığını görür.",
       "open": "Etiketleri aç"
     },
-    "sizeChartHint": "Kıyafet ve ayakkabılar için: bedenlerinizin US, EU, UK, JP ve CN ile nasıl eşleştiğini yazın. Alıcılar bu tabloyu siz doldurdukça görür — bir markanın bedenlerini başka bir markaya çevirmiyoruz",
+    "sizeChartHint": "Kıyafet ve ayakkabılar için: bedenlerinizin US, EU, UK, JP ve CN ile nasıl eşleştiğini yazın. Alıcılar bu tabloyu siz doldurdukça görür — bir markanın bedenlerini başka bir markaya çevirmiyoruz.",
     "sizeMeasurePlaceholder": "Göğüs, ayak uzunluğu…",
     "sizeLabel": "Etikette",
     "sizeMeasureCm": "Ölçü, cm",
@@ -7801,9 +7802,9 @@
       "addPhoto": "Yeni fotoğraf olarak ekle",
       "replacePhoto": "Bu fotoğrafı değiştir",
       "doAnyway": "Yine de yap",
-      "changesProduct": "Bu düzenleme sadece sahneyi değil, öğenin kendisini değiştirir. Fotoğraf, alıcının gerçekte ne alacağını göstermelidir",
+      "changesProduct": "Bu düzenleme sadece sahneyi değil, öğenin kendisini değiştirir. Fotoğraf, alıcının gerçekte ne alacağını göstermelidir.",
       "refused": "Model bu görevi reddetti.",
-      "aiMarkNote": "Kaydedilen fotoğraf, herkese açık kartta “AI” olarak işaretlenir. Bu işareti biz koyarız ve kaldırılamaz",
+      "aiMarkNote": "Kaydedilen fotoğraf, herkese açık kartta “AI” olarak işaretlenir. Bu işareti biz koyarız ve kaldırılamaz.",
       "verdict": {
         "INTACT": "Ürün aynı görünüyor — sadece sahne değişmiş.",
         "CHANGED": "Dikkat: Ürünün kendisi orijinal fotoğraftan farklı görünüyor.",
@@ -7878,7 +7879,7 @@
     "taxNote": "Yukarıdaki fiyata bu vergi dahildir; fişte ayrıca gösterilir. Oranı siz belirlersiniz — vergi danışmanlığı vermiyoruz.",
     "taxHint": "Ülkenizdeki yaygın oranlar, {date} tarihinde kontrol edildi",
     "taxHintNoDate": "Ülkenizdeki olağan oranlar (kontrol tarihi henüz yok)",
-    "taxNeedsReview": "Bu oran, ülkenizin oranları arasında değil — muhasebeciniz tarafından kontrol edilmesi gerekiyor. Biz kendimiz hiçbir şeyi değiştirmiyoruz",
+    "taxNeedsReview": "Bu oran, ülkenizin oranları arasında değil — muhasebeciniz tarafından kontrol edilmesi gerekiyor. Biz kendimiz hiçbir şeyi değiştirmiyoruz.",
     "taxNotRegistered": "KDV'ye kayıtlı değil olarak işaretlendiniz, bu nedenle fişlerde vergi gösterilmez. Bunu şirket kartından değiştirin.",
     "taxRegimeUnset": "Vergi rejimi ayarlanmadığı için fişlerde vergi gösterilmez. Bunu şirket kartından ayarlayın.",
     "onlineUrl": "Bu ürünün web mağazanızdaki bağlantısı",
@@ -7952,13 +7953,13 @@
       "reply_hours_invalid": "Yanıt süresi yalnızca pazarlığa açık modlar için geçerlidir ve 1 ile 720 saat arasında olmalıdır.",
       "from_qty_invalid": "Karışık mod, fiyatın hangi miktardan itibaren pazarlık edilebilir olacağını belirten miktarı gerektirir.",
       "from_qty_unexpected": "Bu miktar yalnızca karışık moda aittir.",
-      "cashback_forbidden": "İşletme politikanız tekliflerde cashback kullanımına izin vermiyor",
-      "cashback_out_of_range": "İşletme politikanız farklı bir cashback aralığına izin veriyor — oranı değiştirmeden önce politikayı kontrol edin",
+      "cashback_forbidden": "İşletme politikanız tekliflerde cashback kullanımına izin vermiyor.",
+      "cashback_out_of_range": "İşletme politikanız farklı bir cashback aralığına izin veriyor — oranı değiştirmeden önce politikayı kontrol edin.",
       "stock_visibility_invalid": "Üç stok seçeneğinden birini seçin.",
       "stock_low_invalid": "«yalnızca birkaç tane kaldı» eşiğini bir sayı olarak girin ya da boş bırakın.",
       "referral_invalid": "Yönlendirme oranı yüzde 0,1 ile 50 arasında olmalıdır.",
-      "return_below_minimum": "İade süresi, ülkenin yasal asgari süresinden daha kısa — bunu kaydedemiyoruz",
-      "warranty_below_minimum": "Garanti süresi, ülkenin yasal asgari süresinden daha kısa — bunu kaydedemiyoruz"
+      "return_below_minimum": "İade süresi, ülkenin yasal asgari süresinden daha kısa — bunu kaydedemiyoruz.",
+      "warranty_below_minimum": "Garanti süresi, ülkenin yasal asgari süresinden daha kısa — bunu kaydedemiyoruz."
     },
     "unitsForKind": "Bu türe uygun",
     "unitsAll": "Tüm birimler",
@@ -7985,7 +7986,7 @@
       "heading": "Rezervasyonların iptali",
       "cutoff": "Ücretsiz iptal, başlangıçtan önceki saatler",
       "policy": "İptal kurallarınız kendi sözlerinizle",
-      "note": "Ders başlamadan önce rezervasyon her zaman iptal edilebilir — ölü bir yer, boş olandan daha kötüdür. Daha geç bir iptal sizin için işaretlenir ve kurallarınız platform dışında geçerlidir: platform para tutmaz ve ücret almaz"
+      "note": "Ders başlamadan önce rezervasyon her zaman iptal edilebilir — ölü bir yer, boş olandan daha kötüdür. Daha geç bir iptal sizin için işaretlenir ve kurallarınız platform dışında geçerlidir: platform para tutmaz ve ücret almaz."
     },
     "course": {
       "heading": "Video kurs erişimi",
@@ -8191,7 +8192,7 @@
       "not_cancellable": "Zaten gelen iptal edilemez: bir çıkış işlemi veya düzeltme ile geri gönderin.",
       "not_found": "Bulunamadı.",
       "not_in_transit": "Bu mallar artık yolda değil.",
-      "point_forbidden": "Yalnızca kendi satış noktalarınıza erişiminiz var: rafı onlardan birine yerleştirin",
+      "point_forbidden": "Yalnızca kendi satış noktalarınıza erişiminiz var: rafı onlardan birine yerleştirin.",
       "point_not_allowed": "Bir satış noktasına yalnızca raf konabilir.",
       "point_unknown": "Onaylı kendi noktalarınızdan birini seçin.",
       "produced_after_expiry": "Üretim tarihi, son kullanma tarihinden daha geç.",
@@ -8209,11 +8210,11 @@
       "unauth": "Önce oturum açın.",
       "warehouse_not_empty": "Bu depoda hâlâ mallar var. Önce onları çıkarın, yoksa stok sessizce kaybolur.",
       "warehouse_unknown": "Kendi, arşivlenmemiş depolarınızı seçin.",
-      "cost_invalid": "Alış fiyatını birim başına sayı olarak girin",
-      "cost_currency_required": "Alış fiyatının para birimini seçin",
-      "cost_currency_invalid": "Bu para birimi listede yok",
-      "cost_only_receipt": "Yalnızca bir alım fişi alış fiyatını belirtir: bir çıkış, rafta zaten olanı düşer",
-      "cost_needs_lot": "Alış fiyatı bir lota aittir — lot kodunu yazın"
+      "cost_invalid": "Alış fiyatını birim başına sayı olarak girin.",
+      "cost_currency_required": "Alış fiyatının para birimini seçin.",
+      "cost_currency_invalid": "Bu para birimi listede yok.",
+      "cost_only_receipt": "Yalnızca bir alım fişi alış fiyatını belirtir: bir çıkış, rafta zaten olanı düşer.",
+      "cost_needs_lot": "Alış fiyatı bir lota aittir — lot kodunu yazın."
     },
     "lot": "Parti",
     "lotAny": "Parti yok",
@@ -8234,10 +8235,10 @@
     "unitCost": "Birim başına alış fiyatı",
     "unitCostPlaceholder": "örn. 0.8333",
     "costCurrency": "Alış para birimi",
-    "unitCostNote": "Alış fiyatı lota aittir, bu yüzden yukarıya lot kodunu yazın. Fiyat içeren daha sonraki bir giriş bunu geçersiz kılar — o kodun en son teslimatının fiyatıdır. Marj yalnızca alış para birimi satış para birimiyle eşleştiğinde gösterilir",
+    "unitCostNote": "Alış fiyatı lota aittir, bu yüzden yukarıya lot kodunu yazın. Fiyat içeren daha sonraki bir giriş bunu geçersiz kılar — o kodun en son teslimatının fiyatıdır. Marj yalnızca alış para birimi satış para birimiyle eşleştiğinde gösterilir.",
     "stockValue": "Maliyet üzerinden stok: {amount}",
     "stockValueUnknown": "alış fiyatı yok: {qty}",
-    "stockValueNone": "Buradaki hiçbir lotun alış fiyatı yok, bu yüzden bu satışlar için marj hesaplanmaz",
+    "stockValueNone": "Buradaki hiçbir lotun alış fiyatı yok, bu yüzden bu satışlar için marj hesaplanmaz.",
     "lotCost": "alış {amount}/birim"
   },
   "loyalty": {
@@ -8846,7 +8847,7 @@
     "ordersHeading": "Satın alma siparişleri",
     "ordersEmpty": "Henüz satın alma siparişi yok.",
     "newOrder": "Yeni satın alma siparişi",
-    "needSupplier": "Önce bir tedarikçi ekleyin — bir siparişin gönderileceği birine ihtiyacı var",
+    "needSupplier": "Önce bir tedarikçi ekleyin — bir siparişin gönderileceği birine ihtiyacı var.",
     "incomingHeading": "Bize gelen siparişler",
     "incomingIntro": "Sizi tedarikçi olarak listeleyen işletmeler. Teslimat tarihini onaylayın, reddedin veya malları sevk edildi olarak işaretleyin.",
     "autoDrafted": "otomatik olarak taslaklandı",
@@ -8998,14 +8999,14 @@
       "self_producer": "Bu pasaportun üreticisi sizsiniz — bir işletme kendisinden sipariş veremez.",
       "producer_unavailable": "Üretici şu anda listelenmiyor, bu yüzden siparişi alacak kimse yok.",
       "supplier_failed": "Üretici tedarikçi olarak eklenemedi. Tekrar deneyin.",
-      "cost_invalid": "Bu sipariş satırındaki alış fiyatı kullanılabilir bir sayı değil",
-      "cost_currency_required": "Siparişin alış fiyatı için para birimi yok",
-      "cost_currency_invalid": "Sipariş para birimi, alış para birimleri listesinde yok",
+      "cost_invalid": "Bu sipariş satırındaki alış fiyatı kullanılabilir bir sayı değil.",
+      "cost_currency_required": "Siparişin alış fiyatı için para birimi yok.",
+      "cost_currency_invalid": "Sipariş para birimi, alış para birimleri listesinde yok.",
       "code_required": "Lot kodunu girin",
-      "code_too_long": "Lot kodu çok uzun",
-      "code_has_link": "Lot kodundan bağlantıyı kaldırın",
-      "code_taken": "Bu koda sahip bir lot başka bir ürün için zaten mevcut",
-      "produced_after_expiry": "Üretim tarihi son kullanma tarihinden sonra"
+      "code_too_long": "Lot kodu çok uzun.",
+      "code_has_link": "Lot kodundan bağlantıyı kaldırın.",
+      "code_taken": "Bu koda sahip bir lot başka bir ürün için zaten mevcut.",
+      "produced_after_expiry": "Üretim tarihi son kullanma tarihinden sonra."
     },
     "selfDrivenHint": "Bu tedarikçinin Trientes'te bir portalı yok, bu yüzden sipariş durumlarını kendin takip edersin: verdikleri tarihi not al ve sevkiyat yola çıktığında işaretle.",
     "ruleBelow": "eşik altında",
@@ -9036,11 +9037,11 @@
     "responsibleNeedTargets": "Ekipte henüz kimsenin bu bölüme erişimi yok: açamayan birine yönlendirilen taslak bir yere varmaz.",
     "responsibleNeedScope": "Bu eksende henüz seçilecek bir şey yok.",
     "limitHeading": "Onay limiti",
-    "limitIntro": "Bu tutarı aşan bir talep, tedarikçiye gitmek yerine onayınıza gönderilir. Onayladığınızda sipariş gönderilir",
+    "limitIntro": "Bu tutarı aşan bir talep, tedarikçiye gitmek yerine onayınıza gönderilir. Onayladığınızda sipariş gönderilir.",
     "limitAmount": "Limit",
     "limitCurrency": "Para birimi",
-    "limitHint": "Boş alan limiti kaldırır; sıfır değildir. Fiyatsız ya da farklı bir para birimindeki bir talep her zaman onayınızı gerektirir — karşılaştırılamayanı karşılaştırmayız",
-    "seasonalityNote": "Öneriler kendi verilerinizden hesaplanır: planlanan promosyon ve geçen ayın satış eğilimi. Mevsimsellik hesaba katılmaz — yıllar süren satışlar gerekir ve buradaki kayıtlar sadece birkaç haftalıktır",
+    "limitHint": "Boş alan limiti kaldırır; sıfır değildir. Fiyatsız ya da farklı bir para birimindeki bir talep her zaman onayınızı gerektirir — karşılaştırılamayanı karşılaştırmayız.",
+    "seasonalityNote": "Öneriler kendi verilerinizden hesaplanır: planlanan promosyon ve geçen ayın satış eğilimi. Mevsimsellik hesaba katılmaz — yıllar süren satışlar gerekir ve buradaki kayıtlar sadece birkaç haftalıktır.",
     "draftReason": {
       "below_point": "stokta {qty} — sipariş noktasında veya altında",
       "lead_time": "bu hızda {qty} {days} g içinde tükenir — teslim süresine göre sipariş noktasının altında",
@@ -9191,7 +9192,7 @@
       "forbidden": "Bunu yapmaya izniniz yok.",
       "not_found": "Sohbet bulunamadı.",
       "unauth": "Önce giriş yapın.",
-      "slot_unknown": "Bu dersi rezervasyonlarınızla eşleştiremedik"
+      "slot_unknown": "Bu dersi rezervasyonlarınızla eşleştiremedik."
     },
     "aboutClass": "Ders hakkında: {name} · {when}"
   },
@@ -9342,14 +9343,14 @@
       "voice_timeout": "Ses hizmeti zaman aşımına uğradı. Tekrar deneyin.",
       "voice_empty": "Henüz sesli okunacak bir şey yok.",
       "point_or_place_required": "Noktalarınızdan birini seçin veya aşağıya bu materyalin kendi adresini ekleyin.",
-      "on_review": "Öğe moderatörde — düzenlemeden önce geri çekin",
-      "not_submittable": "Bu öğe şu anda incelemeye gönderilemez",
-      "not_withdrawable": "Geri çekilecek bir şey yok",
-      "incomplete": "İncelemeye göndermeden önce bir çerçeve ve bir başlık ekleyin",
-      "moderated_only": "Öğeleri bir moderatör yayımlar — bunu incelemeye gönderebilirsiniz",
-      "payload_invalid": "Bekleyen değişiklikler artık denetimlerden geçmiyor. Satıcıdan bunları yeniden göndermesini isteyin",
-      "reason_too_short": "Nedeni sözcüklerle yazın",
-      "not_pending": "Bu öğeyle ilgili karar verilecek bir şey yok",
+      "on_review": "Öğe moderatörde — düzenlemeden önce geri çekin.",
+      "not_submittable": "Bu öğe şu anda incelemeye gönderilemez.",
+      "not_withdrawable": "Geri çekilecek bir şey yok.",
+      "incomplete": "İncelemeye göndermeden önce bir çerçeve ve bir başlık ekleyin.",
+      "moderated_only": "Öğeleri bir moderatör yayımlar — bunu incelemeye gönderebilirsiniz.",
+      "payload_invalid": "Bekleyen değişiklikler artık denetimlerden geçmiyor. Satıcıdan bunları yeniden göndermesini isteyin.",
+      "reason_too_short": "Nedeni sözcüklerle yazın.",
+      "not_pending": "Bu öğeyle ilgili karar verilecek bir şey yok.",
       "slides_too_many": "Öğe başına en fazla 8 slayt.",
       "rights_required": "Yüklemeden önce hak bildirimi kutusunu işaretleyin."
     },
@@ -9408,10 +9409,10 @@
     "slideNo": "Toplam {total} slayttan {n}. slayt",
     "docsTitle": "Bu öğe için belgeler",
     "docsSubtitle": "İzinler, lisanslar, beyanlar — bannerda söylenenlerin arkasındaki belgeler. Bunlar şirket vitrini yerine bu öğenin sayfasında görünür.",
-    "moderationHint": "Her öğeyi bir moderatör yayımlar. İncelemeye gönderin; onaylandığında karuselde görünür",
-    "frozenOnReview": "Bu öğe moderatörde. İnceleme altındayken düzenlenemez — bir şeyi değiştirmeniz gerekiyorsa önce geri çekin",
-    "proposalHint": "Bu öğe yayında. Değişiklikleriniz bir moderatöre gider ve onaylanana kadar geçerli sürüm karuselde kalır",
-    "draftHint": "Henüz hiçbir şey yayımlanmadı: öğeyi kaydedin, gözden geçirin ve incelemeye gönderin",
+    "moderationHint": "Her öğeyi bir moderatör yayımlar. İncelemeye gönderin; onaylandığında karuselde görünür.",
+    "frozenOnReview": "Bu öğe moderatörde. İnceleme altındayken düzenlenemez — bir şeyi değiştirmeniz gerekiyorsa önce geri çekin.",
+    "proposalHint": "Bu öğe yayında. Değişiklikleriniz bir moderatöre gider ve onaylanana kadar geçerli sürüm karuselde kalır.",
+    "draftHint": "Henüz hiçbir şey yayımlanmadı: öğeyi kaydedin, gözden geçirin ve incelemeye gönderin.",
     "saveForReview": "Kaydet ve incelemeye gönder",
     "submit": "İncelemeye gönder",
     "withdraw": "İncelemeden geri çek",
@@ -9466,24 +9467,24 @@
     "saved": "Kaydedildi",
     "clear": "Markalı görünümü kaldır",
     "cleared": "Kaldırıldı — kodlar yine sade",
-    "readOnly": "Markalı koda bakabilirsiniz, ama onu değiştirmek için pazarlama bölümüne ihtiyaç var",
+    "readOnly": "Markalı koda bakabilirsiniz, ama onu değiştirmek için pazarlama bölümüne ihtiyaç var.",
     "error": {
-      "color_invalid": "Rengi #rrggbb biçiminde yazın",
-      "color_too_light": "Bu renk çok açık — tarayıcı modülleri arka plandan ayırt edemez. Daha koyu bir renk alın",
-      "corner_invalid": "Köşe rengini #rrggbb biçiminde yazın",
-      "corner_too_light": "Köşe rengi çok açık — tarayıcının önce bulduğu yer köşelerdir",
-      "logo_size_invalid": "İşaretin boyutunu listeden seçin",
-      "logo_not_ours": "Kendi işaretinizi yükleyin ya da kart logosunu seçin",
-      "caption_too_long": "Başlık kodun altındaki tek satır için fazla uzun",
-      "unreadable": "Bu ayarlarla kod okunmuyor — kod çözücü bir bilet bağlantısında başarısız oldu. Daha küçük bir işaret ya da daha koyu bir renk alın",
+      "color_invalid": "Rengi #rrggbb biçiminde yazın.",
+      "color_too_light": "Bu renk çok açık — tarayıcı modülleri arka plandan ayırt edemez. Daha koyu bir renk alın.",
+      "corner_invalid": "Köşe rengini #rrggbb biçiminde yazın.",
+      "corner_too_light": "Köşe rengi çok açık — tarayıcının önce bulduğu yer köşelerdir.",
+      "logo_size_invalid": "İşaretin boyutunu listeden seçin.",
+      "logo_not_ours": "Kendi işaretinizi yükleyin ya da kart logosunu seçin.",
+      "caption_too_long": "Başlık kodun altındaki tek satır için fazla uzun.",
+      "unreadable": "Bu ayarlarla kod okunmuyor — kod çözücü bir bilet bağlantısında başarısız oldu. Daha küçük bir işaret ya da daha koyu bir renk alın.",
       "unauth": "Oturum açın",
-      "forbidden": "Markalı kodu değiştirmek için pazarlama bölümü gerekiyor",
+      "forbidden": "Markalı kodu değiştirmek için pazarlama bölümü gerekiyor.",
       "not_found": "Şirket bulunamadı",
-      "upload": "İşaret yüklenemedi",
+      "upload": "İşaret yüklenemedi.",
       "bad_type": "Yalnızca PNG, JPEG veya WebP",
       "too_large": "Dosya çok büyük",
       "no_file": "Bir dosya seçin",
-      "bad_form": "Form bize ulaşmadı",
+      "bad_form": "Form bize ulaşmadı.",
       "company_required": "Şirket adı girilmemiş"
     }
   },
@@ -9536,11 +9537,11 @@
     "api": {
       "title": "Bir API'niz varsa",
       "body": "Diğer toplayıcılara gönderdiğinizle aynı verileri bir API veya JSON akışı üzerinden yayımlıyor musunuz? Adresini e‑postanıza ekleyin; mühendislerimiz bağlasın, böylece kimse elle girmeden sayfanız güncel kalsın.",
-      "honest": "Dürüst olmak gerekirse: henüz self-servis bir uç nokta yok. Gönderdiğiniz adresi bir kişi okur, bağlantıyı mühendisler kurar"
+      "honest": "Dürüst olmak gerekirse: henüz self-servis bir uç nokta yok. Gönderdiğiniz adresi bir kişi okur, bağlantıyı mühendisler kurar."
     },
     "other": {
       "title": "Henüz Trientes'te değil misiniz?",
-      "body": "Kartı olmayan bir coin ya da kendi lokasyonlarında kripto kabul eden bir şirket — ikisinin de kendi kapısı var",
+      "body": "Kartı olmayan bir coin ya da kendi lokasyonlarında kripto kabul eden bir şirket — ikisinin de kendi kapısı var.",
       "request": "Coin gönder",
       "business": "İşletme kaydet"
     }
@@ -9661,7 +9662,7 @@
       "unauth": "Lütfen yeniden oturum açın.",
       "warehouse_unknown": "O raf kullanılamıyor.",
       "lot_recalled": "Bu parti üretici tarafından geri çağrıldı ve satılamaz. Başka bir parti seçin.",
-      "period_closed": "Bu fişin ait olduğu ay muhasebeci tarafından kapatıldı — iptal edebilmek için ayı yeniden açın"
+      "period_closed": "Bu fişin ait olduğu ay muhasebeci tarafından kapatıldı — iptal edebilmek için ayı yeniden açın."
     },
     "openCustomer": "Müşteri kartı",
     "payAddress": "Alıcı adresi",
@@ -9812,7 +9813,7 @@
         "reason_required": "Kısaca anahtarın neden iptal edildiğini söyleyin.",
         "not_found": "O anahtar zaten iptal edilmiş.",
         "failed": "Kaydedilemedi. Tekrar deneyin.",
-        "scopes_required": "Anahtarın okuyabileceği en az bir şey seçin: hiçbir şey okuyamayan bir anahtar hiçbir şey yapamaz"
+        "scopes_required": "Anahtarın okuyabileceği en az bir şey seçin: hiçbir şey okuyamayan bir anahtar hiçbir şey yapamaz."
       },
       "scopesHeading": "Bu anahtar neleri okuyabilir",
       "scopesOf": "okuyabilir: {list}",
@@ -9828,14 +9829,14 @@
         "sales:read": "Fişler ve belirli bir dönem için özet.",
         "events:read": "Satışlar, stok ve müşteri mesajları akış olarak.",
         "catalogue:read": "Pasaportlarınız ve tekliflerinizi, JSON ya da paneldekiyle aynı CSV olarak.",
-        "offers:write": "Fiyatı, birimi, cashback ve vergi oranını ayarlayın, teklifinizi duraklatın veya kaldırın, bir üreticiden satış izni isteyin",
-        "stock:write": "Tüm depolarınızdaki bakiyeleri okuyun ve mal girişleri, mal çıkışları ve düzeltmeleri kaydedin. Bir anahtarın satış noktası kapsamı yoktur: tüm şirket genelinde çalışır"
+        "offers:write": "Fiyatı, birimi, cashback ve vergi oranını ayarlayın, teklifinizi duraklatın veya kaldırın, bir üreticiden satış izni isteyin.",
+        "stock:write": "Tüm depolarınızdaki bakiyeleri okuyun ve mal girişleri, mal çıkışları ve düzeltmeleri kaydedin. Bir anahtarın satış noktası kapsamı yoktur: tüm şirket genelinde çalışır."
       },
       "portalLink": "Geliştirici portalında ayrıntılı açıklama →"
     },
     "costCoverage": "{lines} satırın {costed} satırı için maliyet biliniyor",
     "costMismatch": "alış para birimi {lines} satırda farklı, bu yüzden bunlar dışarıda bırakıldı",
-    "costNone": "Hiçbir satır alış fiyatı taşımıyor, bu yüzden marj hesaplanmaz. Stoğu bir lota alırken onu girin"
+    "costNone": "Hiçbir satır alış fiyatı taşımıyor, bu yüzden marj hesaplanmaz. Stoğu bir lota alırken onu girin."
   },
   "cabinetDashboard": {
     "title": "Günlük özet",
@@ -10113,7 +10114,7 @@
     "removeYes": "Evet, kaldır",
     "removed": "Ödeme bağlantısı kaldırıldı.",
     "disabledNote": "Ödeme servisi bu bağlantının panelinizde kapalı olduğunu bildiriyor. Alıcılar bunu ödeme sayfasında görecek.",
-    "hiddenMissing": "Ödeme servisi bu linki artık tanımıyor, bu yüzden Öde butonu gizli. Panelinizde yeni bir link oluşturup buraya yapıştırın",
+    "hiddenMissing": "Ödeme servisi bu linki artık tanımıyor, bu yüzden Öde butonu gizli. Panelinizde yeni bir link oluşturup buraya yapıştırın.",
     "hiddenMismatch": "Bu bağlantı artık buraya sabitlenenden farklı bir mağaza kimliği bildiriyor, bu yüzden Öde düğmesi gizlendi. Lütfen tekrar kullanmadan önce bizimle iletişime geçin.",
     "pendingTitle": "Bir değişiklik bekliyor",
     "pendingBody": "Mağaza {merchant} ({merchantId}) bağlantısı {when} tarihinde etkinleşecek.",
@@ -10152,12 +10153,12 @@
       "bad_link": "Bu bir Trientes ödeme bağlantısı değil. https://trientes.org/exchange/#/l/pl_… gibi görünmeli ya da pl_… kimliğinin kendisi olmalı.",
       "too_many_checks": "Son bir saatte çok fazla kontrol yapıldı. Daha sonra tekrar deneyin.",
       "link_missing": "Ödemeler servisi bu bağlantıyı bilmiyor.",
-      "link_off": "Bu link ödeme panelinizde kapalı. Önce orada açın",
+      "link_off": "Bu link ödeme panelinizde kapalı. Önce orada açın.",
       "link_later": "Ödemeler servisi yanıt vermedi. Lütfen daha sonra tekrar deneyin.",
       "stale_login": "Oturumu çok uzun zaman önce açtınız.",
-      "code_required": "Kod henüz link adında değil. Ödeme panelinizde ekleyin («Linkler» → linkiniz → «Adı») ve tekrar kontrol edin",
+      "code_required": "Kod henüz link adında değil. Ödeme panelinizde ekleyin («Linkler» → linkiniz → «Adı») ve tekrar kontrol edin.",
       "contact_frozen": "Son 24 saat içinde hesabınızın e-postasını veya Telegram'ını değiştirdiniz, bu yüzden ödeme bağlantıları o zamana kadar donduruldu.",
-      "no_channel": "Var olan bir linki değiştirmek için size ulaşabilmemiz gerekiyor, şu anda ulaşamıyoruz: Hesabınıza Telegram bağlayın veya doğrulanmış adresiniz için e‑posta bildirimlerini açın (Panel → Uyarılar → bildirim kanalları)",
+      "no_channel": "Var olan bir linki değiştirmek için size ulaşabilmemiz gerekiyor, şu anda ulaşamıyoruz: Hesabınıza Telegram bağlayın veya doğrulanmış adresiniz için e‑posta bildirimlerini açın (Panel → Uyarılar → bildirim kanalları).",
       "same_link": "Bu bağlantı zaten kartınızda.",
       "no_pending": "Bekleyen bir değişiklik yok.",
       "no_link": "Bu kartta ödeme bağlantısı yok."
@@ -10217,11 +10218,11 @@
       "personal": {
         "install": {
           "subject": "Ödeme bağlantınız bağlandı",
-          "body": "{merchant} için bir ödeme bağlantısı artık Trientes hesabınıza bağlı. Bunu siz yapmadıysanız {url} adresini açın ve bağlantıyı kaldırın"
+          "body": "{merchant} için bir ödeme bağlantısı artık Trientes hesabınıza bağlı. Bunu siz yapmadıysanız {url} adresini açın ve bağlantıyı kaldırın."
         },
         "replace": {
           "subject": "Ödeme bağlantınız değiştirildi",
-          "body": "Trientes hesabınızdaki ödeme bağlantısı değiştirildi; artık {merchant} adresine yönlendiriyor. Bunu siz yapmadıysanız {url} adresini açın ve bağlantıyı kaldırın"
+          "body": "Trientes hesabınızdaki ödeme bağlantısı değiştirildi; artık {merchant} adresine yönlendiriyor. Bunu siz yapmadıysanız {url} adresini açın ve bağlantıyı kaldırın."
         }
       }
     },
@@ -10230,7 +10231,7 @@
     "cardBlockHidden": "{merchant} mağazasının ödeme bağlantısı çalışmıyor, bu yüzden kartınızdaki Öde düğmesi gizlendi.",
     "cardBlockManage": "Ödeme ayarları",
     "cardBlockHaveLink": "Zaten bir mağazanız var mı? Ödeme bağlantınızı yapıştırın",
-    "noChannelHint": "Şu anda size ulaşamıyoruz: Telegram bağlayın veya doğrulanmış adresiniz için e‑posta bildirimlerini açın (Panel → Uyarılar → bildirim kanalları). O zamana kadar var olan bir ödeme linki değiştirilemez — sessiz bir değişiklik tam olarak bu gecikmenin sizi koruduğu şeydir"
+    "noChannelHint": "Şu anda size ulaşamıyoruz: Telegram bağlayın veya doğrulanmış adresiniz için e‑posta bildirimlerini açın (Panel → Uyarılar → bildirim kanalları). O zamana kadar var olan bir ödeme linki değiştirilemez — sessiz bir değişiklik tam olarak bu gecikmenin sizi koruduğu şeydir."
   },
   "reauth": {
     "kicker": "Güvenlik",
@@ -10385,7 +10386,7 @@
       "tx_invalid": "Bu işlem hash'i öyle görünmüyor.",
       "daily_limit": "Bugün çok fazla kayıt var. Kalanı yarına kadar bekleyebilir.",
       "not_found": "Bu kayıt artık yok.",
-      "period_closed": "Bu ay muhasebeci tarafından kapatıldı — önce ayı yeniden açın"
+      "period_closed": "Bu ay muhasebeci tarafından kapatıldı — önce ayı yeniden açın."
     }
   },
   "companyScreens": {
@@ -10475,7 +10476,7 @@
       "placeholder": "İşi anlatın: neyin yanlış olduğunu, nerede olduğunu ve size ne zaman uyduğunu.",
       "send": "Gönder",
       "cancel": "İptal",
-      "hint": "Uzman Trientes panelinde cevap verir; telefon numaranız gizli kalır",
+      "hint": "Uzman Trientes panelinde cevap verir; telefon numaranız gizli kalır.",
       "err": {
         "body_required": "İş hakkında birkaç kelime yazın.",
         "body_too_long": "Mesaj çok uzun.",
@@ -10512,8 +10513,8 @@
       "actingUnset": "Henüz ayarlanmadı"
     },
     "servicesHeading": "Hizmet satırları",
-    "servicesNote": "Her satırın kendi fiyatı, formatı, bölgesi, programı ve kendi «şimdi uygun» anahtarı vardır",
-    "servicesEmpty": "Henüz yayımlanmış hizmet satırı yok"
+    "servicesNote": "Her satırın kendi fiyatı, formatı, bölgesi, programı ve kendi «şimdi uygun» anahtarı vardır.",
+    "servicesEmpty": "Henüz yayımlanmış hizmet satırı yok."
   },
   "cabinetSpecialist": {
     "title": "Uzman profili",
@@ -10595,7 +10596,7 @@
     },
     "services": {
       "heading": "Hizmet satırları",
-      "hint": "Bir satır, yaptığınız tek bir iştir: gitar dersleri, elektrik işleri, temizlik. Her birinin kendi fiyatı, formatı, bölgesi, programı ve «şimdi uygun» anahtarı vardır",
+      "hint": "Bir satır, yaptığınız tek bir iştir: gitar dersleri, elektrik işleri, temizlik. Her birinin kendi fiyatı, formatı, bölgesi, programı ve «şimdi uygun» anahtarı vardır.",
       "profileOff": "Uzman profiliniz kapalı, bu yüzden satırların hiçbiri görünmüyor — yukarıdan açın.",
       "add": "Hizmet satırı ekle",
       "limit": "En fazla {max} satır.",
@@ -10625,13 +10626,13 @@
       "priceHint": "Serbest bir satır, sayı değil: kesin tutar müşteriyle birlikte kararlaştırılır.",
       "formatHeading": "Biçim",
       "formatHint": "En az bir tane: olmadan işin nasıl yapılacağını kimse anlayamaz.",
-      "hoursHint": "Bu plan bu satıra aittir: hafta sonları gitar, hafta içi akşamları elektrik işleri",
+      "hoursHint": "Bu plan bu satıra aittir: hafta sonları gitar, hafta içi akşamları elektrik işleri.",
       "actingHeading": "Çalışma şekli",
-      "actingHint": "Bir şirket burada yalnızca sizin için «şirket adına sipariş alabilir» seçeneğini açtıysa görünür",
-      "actingNoCompanies": "Henüz hiçbir şirket sizin onun adına çalışmanıza izin vermedi, bu yüzden yalnızca «serbest meslek» kullanılabilir",
+      "actingHint": "Bir şirket burada yalnızca sizin için «şirket adına sipariş alabilir» seçeneğini açtıysa görünür.",
+      "actingNoCompanies": "Henüz hiçbir şirket sizin onun adına çalışmanıza izin vermedi, bu yüzden yalnızca «serbest meslek» kullanılabilir.",
       "save": "Taslak olarak kaydet",
       "saveAndPublish": "Kaydet ve yayımla",
-      "alreadyPublished": "Bu satır yayımlandı: yaptığınız değişiklikler kaydeder etmez yayına girer",
+      "alreadyPublished": "Bu satır yayımlandı: yaptığınız değişiklikler kaydeder etmez yayına girer.",
       "savedDraft": "Kaydedildi"
     }
   },
@@ -10683,10 +10684,10 @@
       "no_mic": "Mikrofona erişemedik.",
       "no_geo": "Konumunuzu alamadık. Konum erişimine izin verip tekrar deneyin.",
       "geo_invalid": "Bu konumu okuyamadık.",
-      "empty": "Birkaç kelime yazın veya bir şey ekleyin",
-      "failed": "Gönderilemedi. Tekrar deneyin",
-      "bad_form": "Gönderilemedi. Tekrar deneyin",
-      "bad_name": "Bu dosya mevcut değil"
+      "empty": "Birkaç kelime yazın veya bir şey ekleyin.",
+      "failed": "Gönderilemedi. Tekrar deneyin.",
+      "bad_form": "Gönderilemedi. Tekrar deneyin.",
+      "bad_name": "Bu dosya mevcut değil."
     },
     "aboutClass": "Ders hakkında: {name} · {when}",
     "addPhoto": "Fotoğraf ekle",
@@ -10698,7 +10699,7 @@
     "voiceNote": "Sesli mesaj",
     "geoTitle": "Haritadaki konum",
     "geoOpen": "Haritada aç",
-    "mediaHint": "Fotoğraflar, belgeler ve sesli notlar gizli kalır: yalnızca ikiniz açabilirsiniz",
+    "mediaHint": "Fotoğraflar, belgeler ve sesli notlar gizli kalır: yalnızca ikiniz açabilirsiniz.",
     "mediaPreview": {
       "photo": "Fotoğraf",
       "file": "Belge",
@@ -10709,19 +10710,19 @@
   "proDirectory": {
     "metaTitle": "Ustalar",
     "title": "Bir usta bulun",
-    "subtitle": "Size gelen ustaların hizmet satırları: bir zanaat seçin, satırı açın, onlara yazın. Arıza raporlu ve kabul tutanaklı siparişler daha sonra gelir — şimdilik sadece bir sohbet",
+    "subtitle": "Size gelen ustaların hizmet satırları: bir zanaat seçin, satırı açın, onlara yazın. Arıza raporlu ve kabul tutanaklı siparişler daha sonra gelir — şimdilik sadece bir sohbet.",
     "openMap": "Haritada göster",
     "becomePro": "Ustayım — profilimi aç",
     "skillsHeading": "Meslek",
     "all": "Tüm meslekler",
     "emptyAll": "Henüz hiç hizmet satırı yok",
     "emptySkill": "Bu zanaatte henüz satır yok",
-    "emptyHint": "Kendi satırınızı ekleyin, böylece haritada komşular için bir iğneniz olur",
+    "emptyHint": "Kendi satırınızı ekleyin, böylece haritada komşular için bir iğneniz olur.",
     "showAll": "Herkesi göster",
     "truncated": "Toplam {total} arasından ilk {shown} gösteriliyor.",
     "notesHeading": "Bu liste nasıl çalışır",
-    "orderNote": "Sıralama: önce şu anda müsait olanlar, ardından satırın en son ne zaman güncellendiğine göre",
-    "whereNote": "Birinin nerede çalıştığı haritada görünür: satırın bir seyahat bölgesi vardır, adresi değil",
+    "orderNote": "Sıralama: önce şu anda müsait olanlar, ardından satırın en son ne zaman güncellendiğine göre.",
+    "whereNote": "Birinin nerede çalıştığı haritada görünür: satırın bir seyahat bölgesi vardır, adresi değil.",
     "orderSoonNote": "Henüz puanlama yok — imzalı kabul tutanağından sonra puan verilir.",
     "mapFilter": "Haritada: yalnızca {skill}",
     "mapFilterClear": "Herkesi göster"
@@ -10736,7 +10737,7 @@
     "timeline": "Sipariş geçmişi",
     "onBehalf": "{company} adına",
     "declinedWith": "Reddetme nedeni: {reason}",
-    "noMoneyFooter": "Para bu sürümde platform üzerinden geçmez: teklif ve tutanak burada imzalanır ve ödeme aranızda doğrudan yapılır",
+    "noMoneyFooter": "Para bu sürümde platform üzerinden geçmez: teklif ve tutanak burada imzalanır ve ödeme aranızda doğrudan yapılır.",
     "status": {
       "REQUESTED": "Çağrı gönderildi",
       "DECLINED": "Reddedildi",
@@ -11147,7 +11148,7 @@
       "attendedDone": "Katıldı ✓",
       "noShow": "Gelmedi",
       "noShowDone": "Gelmedi ✓",
-      "tooEarly": "Yoklama dersten bir saat önce açılır",
+      "tooEarly": "Yoklama dersten bir saat önce açılır.",
       "error": {
         "unauth": "Önce giriş yapın",
         "forbidden": "Bu dersi siz vermiyorsunuz",
@@ -11171,7 +11172,7 @@
         "unauth": "Önce giriş yapın",
         "forbidden": "Kullanılamıyor",
         "not_found": "Rezervasyon bulunamadı",
-        "too_late": "Ders zaten başladı — yer artık boşaltılamaz",
+        "too_late": "Ders zaten başladı — yer artık boşaltılamaz.",
         "cancelled": "Bu rezervasyon iptal edildi",
         "not_booked": "Bu rezervasyon aktif değil.",
         "slot_started": "Ders zaten başladı.",
@@ -11187,7 +11188,7 @@
       "rescheduleHint": "Aynı tekliften başka bir ders seçin. Biletiniz değişmez ve bir geçiş ziyareti iki kez harcanmaz. Rezervasyon başına bir kez taşıma.",
       "wasMoved": "Başka bir dersten taşındı — bir rezervasyon bir kez taşınabilir.",
       "rescheduleTooLate": "Bu rezervasyonu yeniden planlamak için çok geç: ücretsiz iptal süresi geçti. Yine de iptal edebilir veya planlandığı gibi gelebilirsiniz.",
-      "payFailed": "Ödeme gerçekleşmedi — yeriniz tutuldu, tekrar ödemeyi deneyin"
+      "payFailed": "Ödeme gerçekleşmedi — yeriniz tutuldu, tekrar ödemeyi deneyin."
     },
     "seatsAny": "Yerler sınırlı değil",
     "live": {
@@ -11199,9 +11200,9 @@
         "no_link": "Satıcı henüz bir yayın bağlantısı vermedi.",
         "cancelled": "Ders iptal edildi, bu yüzden bağlantı yok."
       },
-      "publicHint": "Çevrimiçi ders: yayın linki dersten {min} dk önce panelinizde görünür",
+      "publicHint": "Çevrimiçi ders: yayın linki dersten {min} dk önce panelinizde görünür.",
       "publicNoLink": "Çevrimiçi ders: satıcı henüz bir akış bağlantısı vermedi.",
-      "ticketHint": "Yayın linki bilette değil, dersten {min} dk önce panelinizde “Derslerim” altında"
+      "ticketHint": "Yayın linki bilette değil, dersten {min} dk önce panelinizde “Derslerim” altında."
     },
     "cancelBy": "Ücretsiz iptal {at} tarihine kadar (başlangıçtan {hours} sa önce)",
     "cancel": {
@@ -11264,7 +11265,7 @@
       "placeholder": "Bu ders hakkında öğretmeninize bir soru",
       "send": "Gönder",
       "cancel": "İptal",
-      "hint": "{name} hangi ders hakkında sorduğunuzu görecek. Stüdyo için sorular “Stüdyoya sor” üzerinden gider",
+      "hint": "{name} hangi ders hakkında sorduğunuzu görecek. Stüdyo için sorular “Stüdyoya sor” üzerinden gider.",
       "err": {
         "unauth": "Lütfen yeniden oturum açın.",
         "not_found": "Bu dersi rezervasyonlarınızla eşleştiremedik.",
@@ -11332,12 +11333,12 @@
       "noContactsLink": "Profili aç",
       "err": {
         "unauth": "Lütfen tekrar giriş yapın",
-        "not_found": "Bu stüdyoyu bulamadık",
-        "no_contacts": "Profilinizde henüz telefon veya e‑posta yok"
+        "not_found": "Bu stüdyoyu bulamadık.",
+        "no_contacts": "Profilinizde henüz telefon veya e‑posta yok."
       }
     },
     "praise": {
-      "got": "Bu dersteki çalışmalarınız öğretmen tarafından övüldü"
+      "got": "Bu dersteki çalışmalarınız öğretmen tarafından övüldü."
     },
     "homework": {
       "pointer": "Görevler: {count} · tamamlandı işaretlenen: {done}",
@@ -11347,7 +11348,7 @@
   "cabinetClasses": {
     "title": "Ders programı",
     "subtitle": "Bir ders için program, uygunluk bilgisidir: slotlar, kontenjan ve atanmış eğitmen.",
-    "notListed": "Mağaza kartı onaylanana kadar program panel içinde kalır: alıcılar bu dersleri henüz görmez",
+    "notListed": "Mağaza kartı onaylanana kadar program panel içinde kalır: alıcılar bu dersleri henüz görmez.",
     "onlyMine": "Size atanmış dersleri görüyorsunuz.",
     "empty": "Planlanmış ders yok.",
     "online": "Çevrimiçi",
@@ -11386,10 +11387,10 @@
       "capacity": "Yer sayısı",
       "repeat": "Şunlarda tekrarla",
       "weeks": "Önümüzdeki hafta sayısı (en fazla {max})",
-      "singleHint": "Gün seçilmedi — yalnızca yukarıdaki tarihte bir ders",
+      "singleHint": "Gün seçilmedi — yalnızca yukarıdaki tarihte bir ders.",
       "instructor": "Eğitmen",
       "noInstructor": "Atanmadı",
-      "instructorHint": "Yalnızca bir ekip üyesi. Alıcılar, kişinin uzman profili olduğunda ve mağaza onun adına hareket etmesine izin verdiğinde adı görür",
+      "instructorHint": "Yalnızca bir ekip üyesi. Alıcılar, kişinin uzman profili olduğunda ve mağaza onun adına hareket etmesine izin verdiğinde adı görür.",
       "note": "Alıcı için not",
       "submit": "Takvime ekle",
       "saving": "Kaydediliyor…",
@@ -11447,16 +11448,16 @@
     "lateCancel": "Ücretsiz iptal süresinden sonra iptal edildi",
     "range": {
       "heading": "Bir dönem için dersleri iptal et",
-      "hint": "Tatiller, ara, kapalı stüdyo: tek dönem, tek neden, kişi başına tek mesaj",
+      "hint": "Tatiller, ara, kapalı stüdyo: tek dönem, tek neden, kişi başına tek mesaj.",
       "product": "Ders",
       "from": "Başlangıç",
       "to": "Bitiş",
-      "timezoneNote": "Günler, her dersin yerel saatine göre sayılır",
+      "timezoneNote": "Günler, her dersin yerel saatine göre sayılır.",
       "check": "Nelerin bu aralığa girdiğini kontrol et",
       "checking": "Kontrol ediliyor…",
       "preview": "İptal edilecek dersler: {slots} · rezervasyonlar: {bookings} · bekleyenler: {waiting} · gün: {days}",
       "reason": "Etkilenen herkes için neden",
-      "reasonNote": "Neden, rezervasyonu olan herkese ve şirket günlüğüne gider",
+      "reasonNote": "Neden, rezervasyonu olan herkese ve şirket günlüğüne gider.",
       "submit": "Bu dersleri iptal et",
       "sending": "İptal ediliyor…",
       "done": "İptal edildi: {cancelled} · bilgilendirilen kişiler: {notified}",
@@ -11485,7 +11486,7 @@
       "clear": "Notu kaldır",
       "cancel": "İptal",
       "placeholder": "Öğretmenin bilmesi gerekenler — bir sakatlık, seviye, tercih",
-      "privacy": "Öğrenci bu notu panelinde görmez ama kişisel veri dışa aktarımında talep edebilir",
+      "privacy": "Öğrenci bu notu panelinde görmez ama kişisel veri dışa aktarımında talep edebilir.",
       "by": "Özel not · son düzenleyen {who}",
       "byUnknown": "Özel not",
       "err": {
@@ -11498,7 +11499,7 @@
     },
     "praise": {
       "heading": "Övgü",
-      "on": "Bu öğrenciyi ders için övdün",
+      "on": "Bu öğrenciyi ders için övdün.",
       "chip": "Övgü var",
       "set": "Bu öğrenciyi öv",
       "clear": "Övgüyü kaldır",
@@ -11558,26 +11559,26 @@
         "contactsOpen": "Kişiler açık",
         "contactsAsked": "İstek gönderildi"
       },
-      "groupHint": "Tek bir mesaj, herkesin kendi sohbetine gider. Sınıf başına günde bir kez",
+      "groupHint": "Tek bir mesaj, herkesin kendi sohbetine gider. Sınıf başına günde bir kez.",
       "sendGroup": "Tüm gruba yaz",
       "sendSelected": "Seçilene yaz ({count})",
-      "groupBlocked": "Bugün bu gruba zaten yazdınız — bir sonrakini yarın gönderebilirsiniz",
+      "groupBlocked": "Bugün bu gruba zaten yazdınız — bir sonrakini yarın gönderebilirsiniz.",
       "groupPlaceholder": "Örneğin: Perşembe gününe geçiyoruz, aynı saat",
       "send": "Gönder",
       "cancel": "İptal",
       "write": "Trientes’te yaz",
-      "writeClosed": "Yazma, atanmış öğretmene, dersten sonra 30 gün boyunca açıktır",
+      "writeClosed": "Yazma, atanmış öğretmene, dersten sonra 30 gün boyunca açıktır.",
       "doneSent": "Gönderildi: {count} · atlandı: {skipped}",
       "doneMarked": "İşaretlendi: {count} · atlandı: {skipped}",
       "doneMarkedOne": "Yoklama kaydedildi",
       "doneReminded": "Hatırlatıldı: {count} · atlandı: {skipped}",
       "doneRemindedOne": "Hatırlatma gönderildi",
       "doneCash": "Nakit alındı",
-      "doneAsked": "Kendilerinden iletişim bilgilerini istedik",
+      "doneAsked": "Kendilerinden iletişim bilgilerini istedik.",
       "bulkAttended": "Katıldı olarak işaretle",
       "bulkRemind": "Hatırlat",
-      "bulkMarkBlocked": "Sınıf henüz başlamadı — yoklama almak için çok erken",
-      "bulkRemindBlocked": "Seçtiğiniz herkes bugün zaten hatırlatıldı — bir sonrakini yarın gönderebilirsiniz",
+      "bulkMarkBlocked": "Sınıf henüz başlamadı — yoklama almak için çok erken.",
+      "bulkRemindBlocked": "Seçtiğiniz herkes bugün zaten hatırlatıldı — bir sonrakini yarın gönderebilirsiniz.",
       "personTitle": "Öğrenci",
       "close": "Kapat",
       "factVisits": "sizinle yapılan ders",
@@ -11586,36 +11587,36 @@
       "factPassSmall": "paket tarafından karşılandı",
       "factPaySmall": "ödeme",
       "contactsTitle": "Kişiler",
-      "contactsShared": "Bunları stüdyonuza açtılar. Geri alırlarsa, kişiler burada anında kaybolur",
-      "contactsNone": "Telefonlarını veya e-postalarını açmadılar. Trientes üzerinden yazın — açtıkları kanaldan ulaşır",
-      "contactsAsked": "Telefon ve e-postalarını istediniz — yanıtlarını bekliyorsunuz. Yarın tekrar isteyebilirsiniz",
-      "contactsAskedAgain": "Telefon ve e-posta istediniz ve hâlâ yanıt yok — tekrar isteyebilirsiniz",
-      "contactsNothing": "Profillerinde henüz telefon veya e-posta yok",
+      "contactsShared": "Bunları stüdyonuza açtılar. Geri alırlarsa, kişiler burada anında kaybolur.",
+      "contactsNone": "Telefonlarını veya e-postalarını açmadılar. Trientes üzerinden yazın — açtıkları kanaldan ulaşır.",
+      "contactsAsked": "Telefon ve e-postalarını istediniz — yanıtlarını bekliyorsunuz. Yarın tekrar isteyebilirsiniz.",
+      "contactsAskedAgain": "Telefon ve e-posta istediniz ve hâlâ yanıt yok — tekrar isteyebilirsiniz.",
+      "contactsNothing": "Profillerinde henüz telefon veya e-posta yok.",
       "askContacts": "Kişi iste",
       "call": "Ara",
       "mail": "E-posta",
       "lessonTitle": "Bu derste",
       "remind": "Dersi hatırlat",
-      "remindedToday": "Bugün zaten bir hatırlatma gitti — bir sonraki yarın gidebilir",
+      "remindedToday": "Bugün zaten bir hatırlatma gitti — bir sonraki yarın gidebilir.",
       "lastVisitTitle": "Son gelişi",
       "err": {
         "unauth": "Lütfen yeniden oturum açın",
-        "forbidden": "Bu dersi siz yönetmiyorsunuz",
-        "not_found": "Bu rezervasyonu bulamadık",
-        "empty": "Önce en az bir kişi seçin",
-        "too_many": "Aynı anda çok fazla kişi",
-        "too_soon": "Bugün bu gruba zaten yazdınız",
-        "already_shared": "Kişilerini size zaten açtılar",
-        "no_contacts": "Profillerinde telefon veya e-posta yok",
-        "status_invalid": "Bu işareti anlamadık",
-        "not_attended": "Önce yoklamayı işaretleyin — övgü, kişinin katıldığı dersle ilgilidir",
+        "forbidden": "Bu dersi siz yönetmiyorsunuz.",
+        "not_found": "Bu rezervasyonu bulamadık.",
+        "empty": "Önce en az bir kişi seçin.",
+        "too_many": "Aynı anda çok fazla kişi.",
+        "too_soon": "Bugün bu gruba zaten yazdınız.",
+        "already_shared": "Kişilerini size zaten açtılar.",
+        "no_contacts": "Profillerinde telefon veya e-posta yok.",
+        "status_invalid": "Bu işareti anlamadık.",
+        "not_attended": "Önce yoklamayı işaretleyin — övgü, kişinin katıldığı dersle ilgilidir.",
         "note_too_long": "Bu satır çok uzun",
         "body_required": "Önce mesajı yazın",
         "body_too_long": "Mesaj çok uzun",
-        "daily_limit": "Bugün çok yazdınız — yarın tekrar deneyin",
-        "unanswered_limit": "Tekrar yazmadan önce yanıt bekleyin",
-        "blocked": "Bu kişi konuşmayı kapattı",
-        "profile_off": "Bu konuşma kapalı",
+        "daily_limit": "Bugün çok yazdınız — yarın tekrar deneyin.",
+        "unanswered_limit": "Tekrar yazmadan önce yanıt bekleyin.",
+        "blocked": "Bu kişi konuşmayı kapattı.",
+        "profile_off": "Bu konuşma kapalı.",
         "self_thread": "O sizsiniz",
         "unknown": "Bunu kaydedemedik"
       }
@@ -11627,8 +11628,8 @@
       "open": "Tara",
       "reading": "Okunuyor…",
       "title": "Bilet koduna doğrultun",
-      "hint": "Kod, kişinin telefonunda, sınıf biletinde",
-      "manual": "Yine de aşağıdaki grup listesinden yoklama işaretleyebilirsiniz",
+      "hint": "Kod, kişinin telefonunda, sınıf biletinde.",
+      "manual": "Yine de aşağıdaki grup listesinden yoklama işaretleyebilirsiniz.",
       "cancel": "Kapat",
       "again": "Sonrakini tara",
       "namedHint": "Ad, bu kişinin izniyle gösteriliyor",
@@ -11636,7 +11637,7 @@
       "cashDue": "Kapıda nakit ödenecek",
       "marked": "Yoklama işaretlendi · {at}",
       "already": "Zaten yoklaması işaretlendi · {at}",
-      "passHint": "Geçiş ziyareti rezervasyonda düşüldü — kapıda hiçbir şey düşülmez",
+      "passHint": "Geçiş ziyareti rezervasyonda düşüldü — kapıda hiçbir şey düşülmez.",
       "bookingCancelled": "Bu rezervasyon iptal edildi — yer artık tutulmuyor",
       "noShow": "Gelmedi olarak işaretlendi",
       "camera": {
@@ -11675,13 +11676,13 @@
       "chipDone": "tamamlandı",
       "chipWaiting": "bekliyor",
       "chipUndelivered": "teslim edilmedi",
-      "undeliveredHint": "Öğrenci tarafından kapatılan bir konuşma ödevi teslim etmiş sayılmaz — ona başka bir yoldan söyleyin",
+      "undeliveredHint": "Öğrenci tarafından kapatılan bir konuşma ödevi teslim etmiş sayılmaz — ona başka bir yoldan söyleyin.",
       "photos": "Fotoğraflar: {count}",
       "fromTeacher": "Öğretmenden ödev",
       "fromTeacherGroup": "Grup için ödev",
       "markDone": "Tamamlandı olarak işaretle",
       "undo": "Yapılmadı olarak işaretle",
-      "doneByStudent": "Öğrenci tarafından yapıldı olarak işaretlendi",
+      "doneByStudent": "Öğrenci tarafından yapıldı olarak işaretlendi.",
       "notDoneYet": "Henüz tamamlandı olarak işaretlenmedi.",
       "pointer": "Ödevler: {count} · tamamlandı olarak işaretlenen: {done}",
       "open": "Sohbeti aç",
@@ -11731,7 +11732,7 @@
       "hint": "Geçerlilik süresi, geçişi siz etkinleştirdiğiniz anda başlar, satıldığı anda değil.",
       "myPasses": "Geçişlerim",
       "error": {
-        "unauth": "Önce giriş yapın — geçiş kartı panelinizde saklanır",
+        "unauth": "Önce giriş yapın — geçiş kartı panelinizde saklanır.",
         "code_invalid": "Bu bir Trientes kodu değil. Şuna benzer: TRN-XXXX-XXXX.",
         "not_found": "Bu kodla geçiş yok. Satıcının mektubunu kontrol edin.",
         "already_activated": "Bu geçiş zaten etkinleştirildi.",
@@ -11874,7 +11875,7 @@
         "unauth": "Önce oturum açın.",
         "forbidden": "İzin verilmiyor.",
         "not_found": "Geçiş bulunamadı.",
-        "already_activated": "Geçiş kartı zaten etkin — sahibinin panelinde bulunur",
+        "already_activated": "Geçiş kartı zaten etkin — sahibinin panelinde bulunur.",
         "cancelled": "Geçiş iptal edildi.",
         "email_invalid": "Bu e-posta adresi doğru görünmüyor."
       }
@@ -12098,7 +12099,7 @@
       "placeholder": "Merhaba! Bu hala mevcut mu?",
       "send": "Gönder",
       "cancel": "İptal",
-      "hint": "Sohbet panelinizde açılır; satıcı oradan cevap verir",
+      "hint": "Sohbet panelinizde açılır; satıcı oradan cevap verir.",
       "err": {
         "unauth": "Lütfen yeniden oturum açın.",
         "not_found": "Bu ilan artık mevcut değil.",
@@ -12295,15 +12296,15 @@
     "accessForever": "Süresiz erişiminiz var — {company} tarafından açıldı.",
     "accessExpired": "Bu kurstaki erişiminiz sona erdi.",
     "accessRevoked": "Satıcı erişiminizi kapattı. Gerekçe: {reason}",
-    "deviceNote": "Kullanılan cihazlar: {used} / {limit}. Bir cihazın bağlantısını panelinizde kaldırabilirsiniz",
-    "receiptClaim": "Bu fiş video kursları içeriyor ({n}). Fişi hesabınıza kaydedin, kurslar panelinizde açılır",
-    "receiptMine": "Bu fişteki video kursları ({n}) panelinizde açık",
+    "deviceNote": "Kullanılan cihazlar: {used} / {limit}. Bir cihazın bağlantısını panelinizde kaldırabilirsiniz.",
+    "receiptClaim": "Bu fiş video kursları içeriyor ({n}). Fişi hesabınıza kaydedin, kurslar panelinizde açılır.",
+    "receiptMine": "Bu fişteki video kursları ({n}) panelinizde açık.",
     "watchError": {
       "no_video": "Video henüz yüklenmedi.",
       "need_access": "Bu kursa sahip olan hesapla oturum açın.",
       "access_expired": "Bu kurstaki erişiminiz sona erdi.",
       "access_revoked": "Satıcı erişiminizi kapattı.",
-      "device_limit": "Cihaz sınırına ulaştınız. Buradan izlemek için panelinizde bir cihazın bağlantısını kaldırın",
+      "device_limit": "Cihaz sınırına ulaştınız. Buradan izlemek için panelinizde bir cihazın bağlantısını kaldırın.",
       "not_configured": "Bu sunucuda video oynatma henüz ayarlanmadı.",
       "not_found": "Ders bulunamadı.",
       "bad_request": "Ders bulunamadı.",
@@ -12336,7 +12337,7 @@
   "cabinetCourses": {
     "studio": {
       "heading": "Kurs dersleri",
-      "intro": "Dersler pasaportun parçasıdır: alıcı onları kurs sayfasında görür ve panelde izler",
+      "intro": "Dersler pasaportun parçasıdır: alıcı onları kurs sayfasında görür ve panelde izler.",
       "protection": "Güç konusunda dürüstüz: oynatma bağlantısı imzalanır ve yaklaşık altı saat sürer. Kopya koruması yok — alıcının elinden çıkan bir bağlantı, süresi dolana kadar çalışır.",
       "notConfigured": "Bu sunucuda video oynatma ayarlanmadı: yöneticiden COURSE_LINK_SECRET isteyin.",
       "terms": "Erişim koşulları teklifinizden gelir: gün {days} (0 — zaman sınırı yok), cihaz {limit} (0 — sınır yok).",
@@ -12540,14 +12541,14 @@
   "developers": {
     "kicker": "Açık API",
     "title": "Geliştirici portalı",
-    "subtitle": "Dünya ürün pasaportu makine tarafından okunabilir. Genel veriler için anahtar gerekmez; şirketin kendi verileri ise panelinde verilen bir anahtarla okunur",
+    "subtitle": "Dünya ürün pasaportu makine tarafından okunabilir. Genel veriler için anahtar gerekmez; şirketin kendi verileri ise panelinde verilen bir anahtarla okunur.",
     "public": {
       "title": "Herkese açık okuma — anahtar yok",
       "body": "Pasaportları arayın ve okuyun: ad, marka, fotoğraflar, özellikler, beden tablosu, belgeler, garanti, kısıtlamalar, ihracat engeli, yaşam döngüsü, varyantlar, orta lama puan, uzman onayları ve fiyatlar ve yerler içeren canlı teklifler. Bir pasaport, bizim slug'ımızla, id'mizle ya da kendi barkodu ile adreslenebilir.",
       "limits": "Adres başına hız limiti: dakikada {minute} ve saatte {hour} istek. Her yanıt x-ratelimit-* başlıkları taşır; bir ret yanıtı retry-after taşır. Önbelleğimiz çökerse kapıyı kilitlemeyiz — okuma çalışmaya devam eder.",
-      "closed": "Asla herkese açık olmayanlar: kesin stok sayıları (bu satıcının kendi rakamıdır ve biz bunu doğrulamadık), kişilerin adları, satın alma fiyatları, satın alma talepleri ve yazışmalar. Taslaklar, moderatörlerimiz tarafından kaldırılmış pasaportlar ve başka birine birleştirilmiş pasaportlar hiç bulunmaz — onları katalogdan gizleyen aynı kural",
+      "closed": "Asla herkese açık olmayanlar: kesin stok sayıları (bu satıcının kendi rakamıdır ve biz bunu doğrulamadık), kişilerin adları, satın alma fiyatları, satın alma talepleri ve yazışmalar. Taslaklar, moderatörlerimiz tarafından kaldırılmış pasaportlar ve başka birine birleştirilmiş pasaportlar hiç bulunmaz — onları katalogdan gizleyen aynı kural.",
       "socials": "Marka bağlantıları (web sitesi ve sosyal sayfalar) pasaportla birlikte ve schema.org `sameAs` içinde gelir: ağ alan adından türetilir, bu yüzden bilinmeyen bir host kendi adını korur. Bunlar salt okunurdur — pasaportun kendisi API üzerinden yazılmaz.",
-      "units": "Değerler ve beden tablosu satıcının girdiği gibi metrik sistemdedir: emperyal değer metrik olanın yanında sayfalarımızda gösterilir ve cevabın parçası değildir — sisteminiz hangi sisteme ihtiyaç duyduğunu bilir"
+      "units": "Değerler ve beden tablosu satıcının girdiği gibi metrik sistemdedir: emperyal değer metrik olanın yanında sayfalarımızda gösterilir ve cevabın parçası değildir — sisteminiz hangi sisteme ihtiyaç duyduğunu bilir."
     },
     "keys": {
       "title": "Şirketin kendi verileri — anahtarla",
@@ -12561,16 +12562,16 @@
       },
       "limits": "Anahtar başına saatte {hour} istek. Yetkisi olmayan bir anahtar 403 scope_missing alır — boş bir liste değil: boş bir yanıt «veriniz yok» diye okunurdu.",
       "journal": "Ürün yelpazesinin dışa aktarılması şirket günlüğüne yazılır: platformdan veri çıkarmak ayrı bir eylemdir. Sık okumalar oraya yazılmaz — insanların işini gömerlerdi; her anahtar en son ne zaman kullanıldığını taşır.",
-      "csv": "format=csv ile yanıt, panelin dışa aktardığı dosyayla bayt bayt aynıdır; böylece «dışa aktar, bir sütunu düzelt, içe aktar» işlemi de API üzerinden kapanır"
+      "csv": "format=csv ile yanıt, panelin dışa aktardığı dosyayla bayt bayt aynıdır; böylece «dışa aktar, bir sütunu düzelt, içe aktar» işlemi de API üzerinden kapanır."
     },
     "write": {
       "title": "Yazma — bir anahtarla",
-      "body": "İki yazma yetkisi: offers:write fiyatlar için ve stock:write bakiyeler için. Her yazma, panelin kullandığıyla aynı fonksiyondan geçer; dolayısıyla aynı korumalar geçerlidir: üreticinin satış izni, ülke filtresi, lisans gerekliliği, aktif ürün geri çağırması ve yalnızca kurs sahibinin kurs satabilmesi kuralı",
-      "partial": "Yazma kısmi olur: adını anmadığınız şey değişmez. Bir teklif, sınıf, geçiş, kurs, garanti ve ülke koşulları gibi iki düzine daha alan taşır — ve tüm satırı değiştirmek, sisteminizin hakkında hiçbir şey bilmediği şeyleri sessizce siler. Bilinmeyen bir alan yok sayılmak yerine adıyla reddedilir",
-      "idempotency": "Bir PUT isteğini tekrarlamak doğası gereği zararsızdır; bir mal girişini tekrarlamak ise değildir. external_id — hareket için kendi anahtarınızı — iletin ve tekrarlandığında, malları raflara iki kez koymak yerine duplicate: true ile tam olarak aynı hareketi döndürür",
-      "kinds": "Kabul edilen hareketler: RECEIPT, ISSUE ve ADJUST (bir düzeltme bir not gerektirir). Taşıyıcı ile bir transfer kabul edilmez ve bunu belirtir: her biri için sorumlu bir kişinin olduğu üç adım gerektirir ve yalnızca ilkini yapabilen bir kapı, malları sonsuza dek taşıyıcıda bırakır",
-      "limits": "Bir kişi için olanla aynı tavanlar: şirket başına günde 500 hareket, aynı sayaçla sayılır. Bir anahtar, bir kişinin aşamayacağı bir sınırı aşamaz",
-      "passport": "Pasaportun kendisi API üzerinden yazılmaz: onu buluta yayımlayan rıza bir kişi tarafından imzalanır ve yayımlanmış bir bloğun düzenlenmesi onaydan geçer. Bir blockchain'e de hiçbir şey imzalanmaz — proje hiç işlem göndermemiştir"
+      "body": "İki yazma yetkisi: offers:write fiyatlar için ve stock:write bakiyeler için. Her yazma, panelin kullandığıyla aynı fonksiyondan geçer; dolayısıyla aynı korumalar geçerlidir: üreticinin satış izni, ülke filtresi, lisans gerekliliği, aktif ürün geri çağırması ve yalnızca kurs sahibinin kurs satabilmesi kuralı.",
+      "partial": "Yazma kısmi olur: adını anmadığınız şey değişmez. Bir teklif, sınıf, geçiş, kurs, garanti ve ülke koşulları gibi iki düzine daha alan taşır — ve tüm satırı değiştirmek, sisteminizin hakkında hiçbir şey bilmediği şeyleri sessizce siler. Bilinmeyen bir alan yok sayılmak yerine adıyla reddedilir.",
+      "idempotency": "Bir PUT isteğini tekrarlamak doğası gereği zararsızdır; bir mal girişini tekrarlamak ise değildir. external_id — hareket için kendi anahtarınızı — iletin ve tekrarlandığında, malları raflara iki kez koymak yerine duplicate: true ile tam olarak aynı hareketi döndürür.",
+      "kinds": "Kabul edilen hareketler: RECEIPT, ISSUE ve ADJUST (bir düzeltme bir not gerektirir). Taşıyıcı ile bir transfer kabul edilmez ve bunu belirtir: her biri için sorumlu bir kişinin olduğu üç adım gerektirir ve yalnızca ilkini yapabilen bir kapı, malları sonsuza dek taşıyıcıda bırakır.",
+      "limits": "Bir kişi için olanla aynı tavanlar: şirket başına günde 500 hareket, aynı sayaçla sayılır. Bir anahtar, bir kişinin aşamayacağı bir sınırı aşamaz.",
+      "passport": "Pasaportun kendisi API üzerinden yazılmaz: onu buluta yayımlayan rıza bir kişi tarafından imzalanır ve yayımlanmış bir bloğun düzenlenmesi onaydan geçer. Bir blockchain'e de hiçbir şey imzalanmaz — proje hiç işlem göndermemiştir."
     },
     "hooks": {
       "title": "Giden bildirimler",
@@ -12765,7 +12766,7 @@
       "currency": "Para birimi",
       "replyHours": "Yanıtlama süresi, saat",
       "cashbackHeading": "Nakit iade",
-      "cashbackHint": "Varsayılan oran yeni tekliflere önceden doldurulur. Aralık gerçek bir sınırdır: ekibiniz bu sınırların dışında bir teklifi kaydedemez. Boş alan, politikanın bu konuda bir şey söylemediği anlamına gelir — sıfır değil",
+      "cashbackHint": "Varsayılan oran yeni tekliflere önceden doldurulur. Aralık gerçek bir sınırdır: ekibiniz bu sınırların dışında bir teklifi kaydedemez. Boş alan, politikanın bu konuda bir şey söylemediği anlamına gelir — sıfır değil.",
       "cashbackForbidden": "Cashback kesinlikle yasak",
       "cashbackDefault": "Varsayılan oran, %",
       "cashbackMin": "İzin verilen en düşük, %",
@@ -12975,17 +12976,17 @@
     "experience": "Deneyim",
     "education": "Eğitim",
     "certificates": "Sertifikalar",
-    "empty": "Bu kişi profilinde henüz hiçbir şeyi açmadı",
+    "empty": "Bu kişi profilinde henüz hiçbir şeyi açmadı.",
     "emptySelf": "Profiliniz kapalı: her şey gizli başlar ve neyi açacağınıza siz karar verirsiniz. Panelinizde alanlar açın."
   },
   "companyOffers": {
     "personTitle": "İşletmelerden gelen teklifler",
-    "personIntro": "İşletmeler, profesyonel profilinizde “İşletmelerden gelen tekliflere açığım” seçeneğini açtıysanız size ulaşabilir. Buradan kabul edebilir, reddedebilir veya yanıt verebilirsiniz",
+    "personIntro": "İşletmeler, profesyonel profilinizde “İşletmelerden gelen tekliflere açığım” seçeneğini açtıysanız size ulaşabilir. Buradan kabul edebilir, reddedebilir veya yanıt verebilirsiniz.",
     "personNone": "Henüz teklif yok",
     "companyTitle": "Uzmanlar ve teklifler",
-    "companySubtitle": "Tekliflere açık olan kişileri arayın, onlara yazın ve işe alın. Yalnızca bunu kendisi izin verenler burada görünür",
+    "companySubtitle": "Tekliflere açık olan kişileri arayın, onlara yazın ve işe alın. Yalnızca bunu kendisi izin verenler burada görünür.",
     "companySent": "Teklifleriniz",
-    "companyNone": "Henüz kimseye yazmadınız",
+    "companyNone": "Henüz kimseye yazmadınız.",
     "companyProfile": "İşletme profili",
     "blockedMark": "bu kapıyı siz kapattınız",
     "blockedMarkCompany": "uzman bu kapıyı kapattı",
@@ -13066,7 +13067,7 @@
       "noLinks": "Lütfen bağlantı eklemeyin: bu mesaj sizden bize geliyor, içindeki tüm bağlantılardan biz sorumlu oluruz.",
       "closedDeclined": "Teklif reddedildi — bu konuşma kapalı.",
       "closedBlocked": "Bu kapıyı kapattınız: şirket size yazamaz.",
-      "closedBlockedCompany": "Uzman bu kapıyı kapattı: ona yazamazsınız"
+      "closedBlockedCompany": "Uzman bu kapıyı kapattı: ona yazamazsınız."
     },
     "decide": {
       "heading": "Yanıtınız",
@@ -13133,8 +13134,8 @@
   },
   "notifications": {
     "title": "Bildirimler",
-    "intro": "Platformun size söylediği her şey — alışverişler, işler, şirketler, başvurular — kaynak etiketli tek bir akışta",
-    "empty": "Henüz bir şey yok. Alışverişleriniz, işleriniz ve şirketlerinizle ilgili bildirimler burada görünecek",
+    "intro": "Platformun size söylediği her şey — alışverişler, işler, şirketler, başvurular — kaynak etiketli tek bir akışta.",
+    "empty": "Henüz bir şey yok. Alışverişleriniz, işleriniz ve şirketlerinizle ilgili bildirimler burada görünecek.",
     "filterAll": "Tümü",
     "settingsLink": "Kanallar, günlük limit ve sessiz saatler →",
     "source": {
@@ -13150,8 +13151,8 @@
       "platform": "Platform"
     },
     "held": {
-      "quiet_hours": "Kanallarınıza gönderilmedi: sessiz saatler",
-      "daily_limit": "Kanallarınıza gönderilmedi: günlük sınıra ulaşıldı"
+      "quiet_hours": "Kanallarınıza gönderilmedi: sessiz saatler.",
+      "daily_limit": "Kanallarınıza gönderilmedi: günlük sınıra ulaşıldı."
     },
     "settings": {
       "title": "Bildirimler",
@@ -13221,7 +13222,7 @@
         "cancelled": "Bu bağlantının arkasındaki satın alma iptal edildi.",
         "expired": "Bu bağlantının süresi doldu: 24 saat yaşar."
       },
-      "yours": "Bu bağlantı size ait — bu satıcıdan yapacağınız alışveriş, onu size öneren kişi için sayılacak"
+      "yours": "Bu bağlantı size ait — bu satıcıdan yapacağınız alışveriş, onu size öneren kişi için sayılacak."
     },
     "mine": {
       "title": "Önerilerim",
@@ -13248,7 +13249,7 @@
   "voiceInput": {
     "open": "Mesaj dikte et",
     "close": "Kapat",
-    "intro": "Mesajınızı kaydedin, konuşma metne dönüşsün. Yapay zeka düzenlemesi tanımayı, noktalama işaretlerini ve gereksiz doldurucu sözcükleri düzeltir — metni ekleyip kendi başınıza gönder tuşuna basmadığınız sürece hiçbir şey gönderilmez",
+    "intro": "Mesajınızı kaydedin, konuşma metne dönüşsün. Yapay zeka düzenlemesi tanımayı, noktalama işaretlerini ve gereksiz doldurucu sözcükleri düzeltir — metni ekleyip kendi başınıza gönder tuşuna basmadığınız sürece hiçbir şey gönderilmez.",
     "record": "Kaydı başlat",
     "listening": "Dinleniyor… {seconds} sn",
     "stop": "Durdur",
@@ -13262,7 +13263,7 @@
     "hideCompare": "Tanınan metni gizle",
     "wasLabel": "Önce:",
     "insert": "Mesaja ekle",
-    "inserted": "Metin mesaj alanında — düzenleyip gönder'e bas",
+    "inserted": "Metin mesaj alanında — düzenleyip gönder'e bas.",
     "always": "Göndermeden önce her zaman yapay zeka ile düzenle",
     "promise": "Yapay zeka kendi anlamını katmaz: yalnızca tanıma hatalarını, noktalama işaretlerini ve tekrarları düzeltir. Kayıt yalnızca tanıma için kullanılır ve saklanmaz. Sesinizi olduğu gibi göndermek için sesli mesaj düğmesini kullanın.",
     "err": {
@@ -13297,11 +13298,11 @@
     "topicLabel": "Konu",
     "companyLabel": "Hangi işletme hakkında (zorunlu değil)",
     "bodyLabel": "Ne oldu",
-    "bodyPlaceholder": "Kendi sözlerinizle anlatın. Sipariş veya pasaport bağlantısı yardımcı olur",
+    "bodyPlaceholder": "Kendi sözlerinizle anlatın. Sipariş veya pasaport bağlantısı yardımcı olur.",
     "send": "Talep gönder",
     "sent": "Talep gönderildi. Yanıt, ilgili sohbet içinde görünecek.",
     "listTitle": "Talepleriniz",
-    "empty": "Bize henüz yazmadınız",
+    "empty": "Bize henüz yazmadınız.",
     "open": "İleti dizisini aç",
     "state": {
       "open": "Devam ediyor",
@@ -13313,12 +13314,12 @@
     "quota": "Bugün kalan istek: {left} / {max}",
     "hint": "Destek ekibi kullanıcı adınızı ve gönderdiğiniz metni görür. Talep açıldıktan sonra sohbete dosya ekleyebilirsiniz.",
     "error": {
-      "topic_invalid": "Listeden bir konu seçin",
-      "body_too_short": "Ne olduğunu birkaç kelimeyle yazın — en az {min} karakter",
-      "body_too_long": "Bu çok uzun: {max} karakterin altında tutun",
+      "topic_invalid": "Listeden bir konu seçin.",
+      "body_too_short": "Ne olduğunu birkaç kelimeyle yazın — en az {min} karakter.",
+      "body_too_long": "Bu çok uzun: {max} karakterin altında tutun.",
       "daily_limit": "Bugün gönderilen istek: {max}. Sonraki istek yarın gönderilebilir.",
       "open_limit": "Açık istek sayısı: {max}. Yenisini almadan önce bunlara yanıt vereceğiz.",
-      "failed": "İstek gönderilemedi. Tekrar deneyin"
+      "failed": "İstek gönderilemedi. Tekrar deneyin."
     }
   },
   "cabinetTerms": {
@@ -13327,15 +13328,15 @@
     "readOnly": "Bu kuralları okuyabilirsiniz, ancak onları düzenlemek için şirket kartına erişim gerekir.",
     "save": "Değişiklikleri kaydet",
     "allSaved": "✓ Her şey kaydedildi",
-    "saved": "Kaydedildi. Henüz yayımlanmadı — aşağıdan yayımla tuşuna bas",
+    "saved": "Kaydedildi. Henüz yayımlanmadı — aşağıdan yayımla tuşuna bas.",
     "publishFirst": "Sürüm 1’i yayımla",
     "publishNext": "{version} sürümünü yayımla",
-    "publishNothing": "Yayımlanacak bir şey yok: yayımlanmış sürüm buradakiyle aynı",
+    "publishNothing": "Yayımlanacak bir şey yok: yayımlanmış sürüm buradakiyle aynı.",
     "state": {
       "heading": "Alıcıların şu anda gördüğü",
-      "none": "Henüz hiçbir şey yayımlanmadı. Alıcılar senden hiçbir kural görmüyor, bu yüzden ülkenin yasaları kendiliğinden geçerli",
-      "published": "Yayımlandı: sürüm {version}. Alıcılar ödeme yaptıklarında bunu kabul eder",
-      "dirty": "Yayımlandı: sürüm {version}. Yayımlanmamış değişikliklerin var — alıcılar hâlâ yayımlanmış sürümü görüyor",
+      "none": "Henüz hiçbir şey yayımlanmadı. Alıcılar senden hiçbir kural görmüyor, bu yüzden ülkenin yasaları kendiliğinden geçerli.",
+      "published": "Yayımlandı: sürüm {version}. Alıcılar ödeme yaptıklarında bunu kabul eder.",
+      "dirty": "Yayımlandı: sürüm {version}. Yayımlanmamış değişikliklerin var — alıcılar hâlâ yayımlanmış sürümü görüyor.",
       "open": "Yayımlanmış belgeyi aç"
     },
     "returns": {
@@ -13343,13 +13344,13 @@
       "days": "İade süresi, gün",
       "daysPlaceholder": "örneğin 14",
       "text": "Kendi sözlerinle verdiğin sözler",
-      "minimum": "{country} yasası en az {days} gün gerektiriyor. Daha fazlasına izin var, daha azı kaydedilmez",
-      "minimumNone": "{country} için bir ülke profili tutuyoruz ama onda asgari iade süresi ayarlı değil",
-      "noProfile": "Henüz ülkenin kurallarını tutmuyoruz, bu yüzden burada hiçbir şey kontrol etmiyoruz. Yasa yine de senin için geçerli"
+      "minimum": "{country} yasası en az {days} gün gerektiriyor. Daha fazlasına izin var, daha azı kaydedilmez.",
+      "minimumNone": "{country} için bir ülke profili tutuyoruz ama onda asgari iade süresi ayarlı değil.",
+      "noProfile": "Henüz ülkenin kurallarını tutmuyoruz, bu yüzden burada hiçbir şey kontrol etmiyoruz. Yasa yine de senin için geçerli."
     },
     "items": {
       "heading": "Diğer maddeler",
-      "hint": "Kısa, kendi sözlerinle. Yazmak yerine sesle dikte edebilirsin. Metnin yazıldığı gibi gösterilir ve asla makineyle çevrilmez",
+      "hint": "Kısa, kendi sözlerinle. Yazmak yerine sesle dikte edebilirsin. Metnin yazıldığı gibi gösterilir ve asla makineyle çevrilmez.",
       "template": "Şablonu al",
       "remove": "Maddeyi kaldır",
       "titlePlaceholder": "Maddenin adı"
@@ -13372,22 +13373,22 @@
       "heading": "Yayımlanmış sürümler"
     },
     "error": {
-      "return_days_invalid": "İade süresini tam gün sayısı olarak ver (1–3650) ya da boş bırak",
-      "return_policy_long": "Metin çok uzun — kısalt",
-      "items_invalid": "Maddeleri okuyamadık — sayfayı yeniden yükle",
-      "item_key_invalid": "Maddelerden biri bilinmeyen türde — sayfayı yeniden yükle",
-      "item_text_required": "Maddenin metnini yaz ya da maddeyi kaldır",
-      "item_text_long": "Bir madde çok uzun — kısalt",
+      "return_days_invalid": "İade süresini tam gün sayısı olarak ver (1–3650) ya da boş bırak.",
+      "return_policy_long": "Metin çok uzun — kısalt.",
+      "items_invalid": "Maddeleri okuyamadık — sayfayı yeniden yükle.",
+      "item_key_invalid": "Maddelerden biri bilinmeyen türde — sayfayı yeniden yükle.",
+      "item_text_required": "Maddenin metnini yaz ya da maddeyi kaldır.",
+      "item_text_long": "Bir madde çok uzun — kısalt.",
       "item_title_required": "Kendi maddene bir ad ver",
-      "item_title_long": "Maddenin adı çok uzun",
-      "item_duplicate": "Bu madde zaten var — her türden yalnızca bir tane olabilir",
+      "item_title_long": "Maddenin adı çok uzun.",
+      "item_duplicate": "Bu madde zaten var — her türden yalnızca bir tane olabilir.",
       "items_too_many": "Çok fazla madde var",
-      "terms_empty": "Yayımlanacak hiçbir şey yok: bir iade süresi ya da en az bir madde ekleyin",
-      "return_below_minimum": "{country} yasaları en az {minimum} gün gerektiriyor — daha azını kaydedemeyiz",
-      "warranty_below_minimum": "{country} yasaları en az {minimum} aylık garanti gerektiriyor — daha azını kaydedemeyiz",
-      "forbidden": "Şirket kartına erişiminiz yok",
+      "terms_empty": "Yayımlanacak hiçbir şey yok: bir iade süresi ya da en az bir madde ekleyin.",
+      "return_below_minimum": "{country} yasaları en az {minimum} gün gerektiriyor — daha azını kaydedemeyiz.",
+      "warranty_below_minimum": "{country} yasaları en az {minimum} aylık garanti gerektiriyor — daha azını kaydedemeyiz.",
+      "forbidden": "Şirket kartına erişiminiz yok.",
       "unauth": "Tekrar oturum açın",
-      "not_found": "Bu şirket artık yok — sayfayı yenileyin",
+      "not_found": "Bu şirket artık yok — sayfayı yenileyin.",
       "failed": "Kaydedilemedi"
     }
   },
@@ -13396,11 +13397,11 @@
     "meta": "Sürüm {version} · yayımlanma tarihi {date}",
     "language": "Orijinalin dili: {language}",
     "legal": "Satıcı: {name}",
-    "note": "Hukuken, orijinal dildeki metin geçerlidir. Satın alma işleminiz, ödemenizi yaptığınız sırada yürürlükte olan sürüm tarafından yönetilir — numarası makbuzunuzda yer alır",
+    "note": "Hukuken, orijinal dildeki metin geçerlidir. Satın alma işleminiz, ödemenizi yaptığınız sırada yürürlükte olan sürüm tarafından yönetilir — numarası makbuzunuzda yer alır.",
     "returns": {
       "heading": "İadeler",
       "days": "İade süresi: {days} gün",
-      "none": "Satıcı bir iade süresi belirtmiyor; kendi ülkesinin yasaları geçerlidir"
+      "none": "Satıcı bir iade süresi belirtmiyor; kendi ülkesinin yasaları geçerlidir."
     },
     "item": {
       "exceptions": "İstisnalar",
@@ -13411,7 +13412,7 @@
   },
   "cabinetAccounting": {
     "title": "Muhasebe",
-    "subtitle": "Döneme ait kaynak belgeler ve kayıt günlüğü. Kayıtlar, zaten kaydedilmiş olgulardan — fişler, stok hareketleri ve kripto defteri — türetilir; böylece hiçbir sayının ikinci bir yazarı olmaz",
+    "subtitle": "Döneme ait kaynak belgeler ve kayıt günlüğü. Kayıtlar, zaten kaydedilmiş olgulardan — fişler, stok hareketleri ve kripto defteri — türetilir; böylece hiçbir sayının ikinci bir yazarı olmaz.",
     "range": {
       "today": "Bugün",
       "week": "7 gün",
@@ -13421,7 +13422,7 @@
     "fromLabel": "Başlangıç",
     "toLabel": "Bitiş",
     "apply": "Uygula",
-    "timezoneNote": "Günler {tz} içinde sayılır",
+    "timezoneNote": "Günler {tz} içinde sayılır.",
     "timezoneMixed": "Yerleriniz farklı saat dilimlerinde, bu yüzden yevmiye UTC'ye geçti.",
     "truncated": "Bu dönem, aynı anda gösterdiğimizden daha fazla belge içeriyor — tam tablo için dönemi daraltın.",
     "currency": {
@@ -13484,7 +13485,7 @@
     },
     "gap": {
       "otherCurrency": "Başka para birimindeki belgeler: {count}. Toplamlara girmezler — işlem kuru bizim için hiç görünür olmadı.",
-      "costUnknown": "Satın alma fiyatının tamamen veya kısmen bilinmediği belgeler: {count}. Bunlar için envanterden herhangi bir düşüm yapılmaz",
+      "costUnknown": "Satın alma fiyatının tamamen veya kısmen bilinmediği belgeler: {count}. Bunlar için envanterden herhangi bir düşüm yapılmaz.",
       "fiatUnknown": "Para tutarı belirtilmemiş coin işlemleri: {count}. Bunların hiç kaydı yok.",
       "transfers": "Kendi depolarınız arasındaki transferler: {count}. Bunlar belgedir, ancak muhasebe değişmez.",
       "cashback": "Cashback muhasebeleştirilmez: cüzdan ve tahakkuk yoktur — bu alıcıya verilmiş bir taahhüttür ve tutar Raporlar’da durur."
@@ -13495,7 +13496,7 @@
       "transfer_no_effect": "Her iki taraf da envanterdir: muhasebe değişmez.",
       "cogs_via_sale": "Zaten fişte satılan malın maliyetiyle düşüldü.",
       "cancelled": "İptal edildi: karşı yönlü hareket kaydı taşır.",
-      "cost_unknown_lines": "Bazı satırların bilinen bir satın alma fiyatı yoktur — bunlar için envanterden herhangi bir düşüm yapılmaz"
+      "cost_unknown_lines": "Bazı satırların bilinen bir satın alma fiyatı yoktur — bunlar için envanterden herhangi bir düşüm yapılmaz."
     },
     "docs": {
       "heading": "Kaynak belgeler",
@@ -13519,20 +13520,20 @@
       "crypto": "Kripto defteri: alınan, dönüştürülen ve çekilen coin’ler",
       "tax": "Vergi rejimi ve ülke profili",
       "warehouses": "Depolar: stok, lotlar ve alış fiyatları",
-      "note": "Burada el ile yapılmış kayıt yok: el ile yapılmış bir kayıt, aynı tutarın ikinci bir kaynağı olur ve bunu ülke hesap planıyla birlikte ekleyeceğiz"
+      "note": "Burada el ile yapılmış kayıt yok: el ile yapılmış bir kayıt, aynı tutarın ikinci bir kaynağı olur ve bunu ülke hesap planıyla birlikte ekleyeceğiz."
     },
     "period": {
       "heading": "Dönem kapatma",
-      "hint": "Bir ayı kapatmak sayıları dondurmaz — sadece bu sayıların arkasındaki işlemlerin değişmesini engeller: kapatılmış bir aya ait fiş artık iptal edilemez ve bu ay içinde hiçbir kripto kaydı oluşturulamaz veya silinemez. Bir şeyi düzeltmeniz gerekiyorsa ayı yeniden açın",
+      "hint": "Bir ayı kapatmak sayıları dondurmaz — sadece bu sayıların arkasındaki işlemlerin değişmesini engeller: kapatılmış bir aya ait fiş artık iptal edilemez ve bu ay içinde hiçbir kripto kaydı oluşturulamaz veya silinemez. Bir şeyi düzeltmeniz gerekiyorsa ayı yeniden açın.",
       "monthLabel": "Kapatılacak ay",
       "monthNone": "Bir ay seçin",
-      "currentHint": "Geçerli ay ({month}) kapatılamaz: kayıtlar gelmeye devam ediyor",
+      "currentHint": "Geçerli ay ({month}) kapatılamaz: kayıtlar gelmeye devam ediyor.",
       "noteLabel": "Not (isteğe bağlı)",
       "notePlaceholder": "Kapatmanın dayanağı nedir",
       "close": "Ayı kapat",
       "closed": "{month} kapatıldı",
-      "readonly": "Yalnızca vergi ayarlarına erişimi olan biri bir dönemi kapatabilir",
-      "empty": "Henüz hiç ay kapatılmadı",
+      "readonly": "Yalnızca vergi ayarlarına erişimi olan biri bir dönemi kapatabilir.",
+      "empty": "Henüz hiç ay kapatılmadı.",
       "state": {
         "closed": "Kapatıldı",
         "reopened": "Yeniden açıldı"
@@ -13545,27 +13546,27 @@
       "reopenReasonLabel": "Neden yeniden açıyorsunuz",
       "reopenConfirm": "Bu gerekçeyle onayla",
       "reopenCancel": "Kapalı kalsın",
-      "guardNote": "Kapatılmış aylarda kasa fişleri iptal edemez ve kripto defteri düzenlenemez — her işlem bunu metinle belirtir",
+      "guardNote": "Kapatılmış aylarda kasa fişleri iptal edemez ve kripto defteri düzenlenemez — her işlem bunu metinle belirtir.",
       "error": {
-        "month_invalid": "Listeden bir ay seçin",
-        "month_not_over": "Bu ay henüz bitmedi — sona ermesini bekleyin",
-        "currency_required": "Önce muhasebe para birimini adlandırın: olmadan kaydedilecek toplamlar olmaz",
-        "already_closed": "Bu ay zaten kapatıldı",
-        "not_found": "Bu kapatılmış ayı bulamadık",
-        "forbidden": "Bu işletmenin vergi ayarlarına erişiminiz yok",
+        "month_invalid": "Listeden bir ay seçin.",
+        "month_not_over": "Bu ay henüz bitmedi — sona ermesini bekleyin.",
+        "currency_required": "Önce muhasebe para birimini adlandırın: olmadan kaydedilecek toplamlar olmaz.",
+        "already_closed": "Bu ay zaten kapatıldı.",
+        "not_found": "Bu kapatılmış ayı bulamadık.",
+        "forbidden": "Bu işletmenin vergi ayarlarına erişiminiz yok.",
         "unauth": "Yeniden oturum açın",
-        "reason_required": "Ayı neden yeniden açtığınızı kısaca belirtin"
+        "reason_required": "Ayı neden yeniden açtığınızı kısaca belirtin."
       }
     }
   },
   "employment": {
     "title": "Personel ve sözleşmeler",
-    "subtitle": "Sözleşmeli işe alım: koşullar, iki imza, ihbar süresiyle istifa. Puantajlar ve maaş bordroları daha sonra gelir",
+    "subtitle": "Sözleşmeli işe alım: koşullar, iki imza, ihbar süresiyle istifa. Puantajlar ve maaş bordroları daha sonra gelir.",
     "backToCompany": "Şirket",
-    "empty": "Henüz sözleşme yok. Zaten Trientes hesabı olan bir kişi için sözleşme yapın",
+    "empty": "Henüz sözleşme yok. Zaten Trientes hesabı olan bir kişi için sözleşme yapın.",
     "newContract": "Yeni sözleşme",
     "personLabel": "Kişinin kullanıcı adı veya e-postası",
-    "personHint": "Kişinin zaten bir Trientes hesabı olmalı — yoksa önce onu davet edin",
+    "personHint": "Kişinin zaten bir Trientes hesabı olmalı — yoksa önce onu davet edin.",
     "kindLabel": "Sözleşme türü",
     "kind": {
       "EMPLOYMENT": "İstihdam",
@@ -13573,11 +13574,11 @@
     },
     "positionLabel": "Pozisyon",
     "roleLabel": "İmzadan sonra panel rolü",
-    "roleHint": "Sözleşme ile sahibi atanamaz: bu, bir sözleşmenin hak verme hakkını dağıtmasına izin verirdi",
+    "roleHint": "Sözleşme ile sahibi atanamaz: bu, bir sözleşmenin hak verme hakkını dağıtmasına izin verirdi.",
     "teamRoleLabel": "Ekip rolü (isteğe bağlı)",
     "teamRoleNone": "Eski haklar (editör her bölümü görür)",
     "rateLabel": "Ücret",
-    "rateHint": "İstihdam sözleşmesi için gereklidir. Hizmet sözleşmesi için fiyat sipariş tahmininde yer alır",
+    "rateHint": "İstihdam sözleşmesi için gereklidir. Hizmet sözleşmesi için fiyat sipariş tahmininde yer alır.",
     "currencyLabel": "Para birimi",
     "rateUnitLabel": "Birim",
     "rateUnit": {
@@ -13592,11 +13593,11 @@
     "startLabel": "Başlangıç tarihi",
     "probationLabel": "Deneme süresi sonu (isteğe bağlı)",
     "noticeLabel": "İhbar süresi, gün",
-    "noticeHint": "Biliyorsak, şirket ülkesinin yasal asgari süresi aşağıya çekilemez",
+    "noticeHint": "Biliyorsak, şirket ülkesinin yasal asgari süresi aşağıya çekilemez.",
     "noticeMinimum": "Ülke asgari süresi: {days} gün",
-    "noticeNoMinimum": "Bu ülke için ihbar süresini tutmuyoruz — bir avukata danışın",
+    "noticeNoMinimum": "Bu ülke için ihbar süresini tutmuyoruz — bir avukata danışın.",
     "termsLabel": "Fesih şartları ve diğer ifadeler",
-    "termsHint": "Şirket tarafından yazılır: Trientes istihdam sözleşmeleri hazırlamaz. Hukuken orijinal dildeki metin geçerlidir",
+    "termsHint": "Şirket tarafından yazılır: Trientes istihdam sözleşmeleri hazırlamaz. Hukuken orijinal dildeki metin geçerlidir.",
     "save": "Taslağı kaydet",
     "send": "Kişiye gönder",
     "sign": "Şirket adına imzala",
@@ -13621,7 +13622,7 @@
     "notSignedCompany": "Henüz şirket adına imzalanmadı",
     "notSignedPerson": "Henüz kişi tarafından imzalanmadı",
     "signatureNote": "Buradaki imza zaman damgalı ve tarafı belli bir tıklamadır. Cüzdan imzası ve PDF yoktur: kâğıt kopyaya ihtiyacınız varsa bu sayfayı yazdırın.",
-    "onlyOwnerSigns": "Şirket adına yalnızca şirket sahibi imza atar",
+    "onlyOwnerSigns": "Şirket adına yalnızca şirket sahibi imza atar.",
     "conditions": "Şartlar",
     "lastDay": "Son çalışma günü: {date}",
     "resign": "İstifa ver",
@@ -13643,7 +13644,7 @@
     "commentLabel": "Yorum",
     "commentHint": "Yazın ya da dikte edin. Neden “Diğer” olduğunda zorunludur.",
     "lastDayLabel": "Son çalışma günü",
-    "lastDayHint": "İhbar süresine göre bugünden itibaren hesaplanır. Daha ileri bir gün seçilebilir, daha erken olan ise kabul edilmez",
+    "lastDayHint": "İhbar süresine göre bugünden itibaren hesaplanır. Daha ileri bir gün seçilebilir, daha erken olan ise kabul edilmez.",
     "submit": "Gönder",
     "withdrawResignation": "İstifayı geri çek",
     "accept": "Kabul et",
@@ -13677,7 +13678,7 @@
       "start_invalid": "Başlangıç tarihini girin.",
       "probation_invalid": "Deneme süresi başlangıç tarihinden sonra ve 12 ay içinde bitmelidir.",
       "notice_invalid": "İhbar süresi: 1 ile 180 arasında tam gün sayısı.",
-      "notice_below_minimum": "Ülkede izin süresi {minimum} günden az olamaz",
+      "notice_below_minimum": "Ülkede izin süresi {minimum} günden az olamaz.",
       "terms_too_long": "Metin çok uzun.",
       "reason_invalid": "Bir neden seçin.",
       "comment_required": "“Diğer” nedeni için bir açıklama gerekir.",
@@ -13706,21 +13707,21 @@
       "days": "Çalışma günleri: {count}",
       "hours": "Saat: {hours} sa {minutes} dk",
       "accrual": "Tahakkuk: {value}",
-      "note": "Derslerden, görevlerden, imzalanmış tutanaklardan, makbuzlardan ve şirketin sizin için kaydettiği saatlerden hesaplanır. Bir görev, bir tutanak ve bir makbuzun süresi yoktur, bu yüzden saat değil gün eklerler. Bordro ve maaş pusulaları burada henüz yok",
+      "note": "Derslerden, görevlerden, imzalanmış tutanaklardan, makbuzlardan ve şirketin sizin için kaydettiği saatlerden hesaplanır. Bir görev, bir tutanak ve bir makbuzun süresi yoktur, bu yüzden saat değil gün eklerler. Bordro ve maaş pusulaları burada henüz yok.",
       "prevMonth": "← Önceki ay",
       "nextMonth": "Sonraki ay →"
     }
   },
   "cabinetTimesheet": {
     "title": "Puantaj ve tahakkuklar",
-    "subtitle": "Ay bazında iş günleri, saatler ve tahakkuklar. Puantaj, zaten kaydedilmiş olanlardan — dersler, görevler, imzalanmış tutanaklar ve makbuzlardan — artı elle girdiğiniz saatlerden hesaplanır",
+    "subtitle": "Ay bazında iş günleri, saatler ve tahakkuklar. Puantaj, zaten kaydedilmiş olanlardan — dersler, görevler, imzalanmış tutanaklar ve makbuzlardan — artı elle girdiğiniz saatlerden hesaplanır.",
     "prevMonth": "← Önceki ay",
     "nextMonth": "Sonraki ay →",
     "exportCsv": "CSV indir",
-    "timezoneNote": "Günler {tz} içinde sayılır",
-    "timezoneMixed": "Kayıt noktalarınız farklı saat dilimlerinde, bu yüzden puantaj UTC kullanır",
-    "payrollNote": "Bordro burada değil: henüz bir ödeme cüzdanı ve maaş pusulası yok ve maaşın kripto ile ödenmesi şemasının önce bir avukat ve bir vergi danışmanı tarafından kontrol edilmesi gerekiyor",
-    "empty": "Bu ay yürürlükte bir sözleşme yoktu, bu yüzden sayılacak bir şey yok. Sözleşmeler «Personel ve sözleşmeler» bölümünde bulunur",
+    "timezoneNote": "Günler {tz} içinde sayılır.",
+    "timezoneMixed": "Kayıt noktalarınız farklı saat dilimlerinde, bu yüzden puantaj UTC kullanır.",
+    "payrollNote": "Bordro burada değil: henüz bir ödeme cüzdanı ve maaş pusulası yok ve maaşın kripto ile ödenmesi şemasının önce bir avukat ve bir vergi danışmanı tarafından kontrol edilmesi gerekiyor.",
+    "empty": "Bu ay yürürlükte bir sözleşme yoktu, bu yüzden sayılacak bir şey yok. Sözleşmeler «Personel ve sözleşmeler» bölümünde bulunur.",
     "unnamed": "İsim verilmemiş",
     "contractNo": "Sözleşme no. {no}",
     "workDays": "İş günleri: {count}",
@@ -13735,9 +13736,9 @@
       "partial_month": "Sözleşme ayın sadece bir kısmında yürürlükteydi — burada aylık maaş günlere bölünmez",
       "null": "Tahakkuk hesaplanmadı"
     },
-    "partialMonth": "Bu ay sözleşmenin yürürlükte olduğu günler: {days}",
-    "noDuration": "Süresi olmayan kayıtlar: {count}. Bir görev, bir imzalı tutanak ve bir makbuz ne yapıldığını söyler, ne kadar sürdüğünü değil — onlar için saat uydurmuyoruz",
-    "truncated": "Bir seferde okuduğumuzdan daha fazla kayıt var — buradaki sayılar alt sınırdır",
+    "partialMonth": "Bu ay sözleşmenin yürürlükte olduğu günler: {days}.",
+    "noDuration": "Süresi olmayan kayıtlar: {count}. Bir görev, bir imzalı tutanak ve bir makbuz ne yapıldığını söyler, ne kadar sürdüğünü değil — onlar için saat uydurmuyoruz.",
+    "truncated": "Bir seferde okuduğumuzdan daha fazla kayıt var — buradaki sayılar alt sınırdır.",
     "facts": {
       "heading": "Nelerin sayıldığı: {count}"
     },
@@ -13750,7 +13751,7 @@
     },
     "entry": {
       "heading": "Çalışma süresi kaydet",
-      "hint": "Gün başına tek bir sayı: «1,5» bir buçuk saat anlamına gelir, «90» doksan dakika anlamına gelir",
+      "hint": "Gün başına tek bir sayı: «1,5» bir buçuk saat anlamına gelir, «90» doksan dakika anlamına gelir.",
       "day": "Gün",
       "duration": "Saat veya dakika",
       "durationPlaceholder": "1.5 veya 90",
@@ -13763,29 +13764,29 @@
     },
     "error": {
       "unauth": "Lütfen tekrar oturum açın",
-      "forbidden": "Zaman çizelgesini tutmak için raporlara erişiminiz olmalı",
+      "forbidden": "Zaman çizelgesini tutmak için raporlara erişiminiz olmalı.",
       "not_found": "Böyle bir girdi yok",
-      "module_off": "“Personel ve çalışma süresi” modülü bu şirket için kapalı",
-      "module_blocked": "Modülün çalışması için muhasebenin açık olması gerekiyor",
+      "module_off": "“Personel ve çalışma süresi” modülü bu şirket için kapalı.",
+      "module_blocked": "Modülün çalışması için muhasebenin açık olması gerekiyor.",
       "day_invalid": "Bir gün seçin",
-      "day_out_of_month": "Bu gün, baktığınız ayın dışında",
-      "minutes_invalid": "Zamanı bir sayı olarak girin: bir buçuk saat için «1.5» veya dakikalar için «90», günde 24 saate kadar",
+      "day_out_of_month": "Bu gün, baktığınız ayın dışında.",
+      "minutes_invalid": "Zamanı bir sayı olarak girin: bir buçuk saat için «1.5» veya dakikalar için «90», günde 24 saate kadar.",
       "note_too_long": "Not çok uzun",
-      "no_contract": "Bu kişinin şirketle sözleşmesi yok — zaman çizelgesi sözleşmeden itibaren sayılır"
+      "no_contract": "Bu kişinin şirketle sözleşmesi yok — zaman çizelgesi sözleşmeden itibaren sayılır."
     },
-    "salaryNote": "Aylık maaş, kayıt sayısına bağlı değildir: sözleşmede belirtildiği gibi ay için ödenir"
+    "salaryNote": "Aylık maaş, kayıt sayısına bağlı değildir: sözleşmede belirtildiği gibi ay için ödenir."
   },
   "selfEmployed": {
     "title": "Muhasebem",
-    "intro": "Kendi defterleriniz, şirket olmadan: hizmet siparişleriniz için faturalar ve makbuzlar, fiş fotoğraflı giderler ve vergi danışmanınız için bir rapor",
+    "intro": "Kendi defterleriniz, şirket olmadan: hizmet siparişleriniz için faturalar ve makbuzlar, fiş fotoğraflı giderler ve vergi danışmanınız için bir rapor.",
     "setup": {
       "title": "Kurulum",
-      "kycHint": "Taler ID üzerinden kimlik kontrolü (KYC), doğrulama verilerine erişim sağladığımızda görünecek — şimdilik ülkeniz ve vergi numaranız kendi beyanınızdır",
-      "offHint": "Muhasebe kapalı. Açmak için muhasebe para birimini doldurup kaydedin; numaralı belgeleriniz yerlerinde kalır"
+      "kycHint": "Taler ID üzerinden kimlik kontrolü (KYC), doğrulama verilerine erişim sağladığımızda görünecek — şimdilik ülkeniz ve vergi numaranız kendi beyanınızdır.",
+      "offHint": "Muhasebe kapalı. Açmak için muhasebe para birimini doldurup kaydedin; numaralı belgeleriniz yerlerinde kalır."
     },
     "form": {
       "currency": "Muhasebe para birimi",
-      "currencyHint": "Toplamlar para birimi başına gösterilir ve asla toplanmaz: başka bir para birimindeki bir belge ayrı olarak hesaplanır",
+      "currencyHint": "Toplamlar para birimi başına gösterilir ve asla toplanmaz: başka bir para birimindeki bir belge ayrı olarak hesaplanır.",
       "country": "Kayıt ülkesi",
       "taxNumber": "Vergi numarası",
       "regime": "Vergi durumu",
@@ -13871,11 +13872,11 @@
       "note": "Ne için olduğu",
       "noOrder": "Bir siparişe bağlı değil",
       "photo": "Fişin fotoğrafı",
-      "photoHint": "Fotoğraf gizlidir: yalnızca sen açabilirsin. PNG, JPEG veya WebP, en fazla 8 MB",
+      "photoHint": "Fotoğraf gizlidir: yalnızca sen açabilirsin. PNG, JPEG veya WebP, en fazla 8 MB.",
       "save": "Gideri kaydet",
       "saved": "Gider kaydedildi",
       "needAmount": "Tutarı gir",
-      "empty": "Henüz gider kaydedilmedi",
+      "empty": "Henüz gider kaydedilmedi.",
       "remove": "Kaldır",
       "removeConfirm": "Kaldırmak için tekrar dokun",
       "openPhoto": "Fotoğrafı aç",
@@ -13884,13 +13885,13 @@
     "reports": {
       "title": "Gelir ve giderler",
       "income": "Gelir",
-      "incomeHint": "Gelir, fişleri sayar: fatura, tahsil edilen para değil, ödeme talebidir",
+      "incomeHint": "Gelir, fişleri sayar: fatura, tahsil edilen para değil, ödeme talebidir.",
       "tax": "Bunun içindeki vergi",
       "invoicedOpen": "Faturalanan ve henüz ödenmeyen",
       "cancelled": "İptal edilen fişler",
       "expenses": "Giderler",
-      "otherCurrency": "Muhasebe paran birimi {currency}. Başka para birimindeki belgeler: {docs}. Başka para birimindeki giderler: {expenses}. Bunlar ayrı gösterilir ve asla toplanmaz",
-      "truncated": "Dönemin yalnızca bir kısmı bu ekrana sığıyor — dönemi daralt",
+      "otherCurrency": "Muhasebe paran birimi {currency}. Başka para birimindeki belgeler: {docs}. Başka para birimindeki giderler: {expenses}. Bunlar ayrı gösterilir ve asla toplanmaz.",
+      "truncated": "Dönemin yalnızca bir kısmı bu ekrana sığıyor — dönemi daralt.",
       "exportDocs": "Faturaları ve makbuzları indir (CSV)",
       "exportExpenses": "Giderleri indir (CSV)",
       "consultantHint": "Dosyada İngilizce sütun adları ve BOM vardır, bu yüzden bir danışman dosyayı herhangi bir tablo programında açabilir.",
@@ -14001,8 +14002,8 @@
       "bad_type": "Yalnızca PNG, JPEG veya WebP.",
       "too_many": "Aynı anda çok fazla dosya",
       "no_file": "Bir fotoğraf seç",
-      "forbidden": "Bu fiş hesabınla bağlantılı değil",
-      "failed": "Kaydedilemedi. Yeniden dene"
+      "forbidden": "Bu fiş hesabınla bağlantılı değil.",
+      "failed": "Kaydedilemedi. Yeniden dene."
     },
     "uploadFailed": "Fotoğraf eklenmedi: {reason}",
     "respondByOverdue": "Satıcının {date} tarihine kadar süresi vardı ve yanıt vermedi"
@@ -14016,11 +14017,11 @@
     "answerTitle": "Cevabın",
     "answerSend": "Cevabı gönder",
     "sending": "Gönderiliyor…",
-    "notePlaceholder": "Ne teklif ediyorsun veya neden reddediyorsun Yazmak yerine dikte edebilirsin",
-    "acceptNote": "Kabul etmek fişi iptal eder ve malları aynı partiye geri döndürür. Parayı sen iade edersin, platformun dışında",
+    "notePlaceholder": "Ne teklif ediyorsun veya neden reddediyorsun Yazmak yerine dikte edebilirsin.",
+    "acceptNote": "Kabul etmek fişi iptal eder ve malları aynı partiye geri döndürür. Parayı sen iade edersin, platformun dışında.",
     "yourAnswer": "Cevabın:",
     "platformSaid": "Trientes kararı:",
-    "moneyNote": "Trientes para hareket ettirmez: iadeler ödemenin gittiği yoldan gider. Nakit, kasiyerin notuyla birlikte nakit",
+    "moneyNote": "Trientes para hareket ettirmez: iadeler ödemenin gittiği yoldan gider. Nakit, kasiyerin notuyla birlikte nakit.",
     "field": {
       "reason": "Sebep",
       "buyer": "Alıcı",
@@ -14046,14 +14047,14 @@
       "dispute_kept": "Trientes, red kararınızı onayladı"
     },
     "noAnswer": {
-      "accepted": "Bu iadeyi kabul ettin — fiş iptal edildi",
-      "offered": "Bu talebe zaten cevap verdin",
-      "rejected": "Bu talebi zaten reddettin",
-      "dispute": "Alıcı ihtilaf açtı: buradan itibaren kararı satıcı değil, Trientes verir",
-      "dispute_returned": "Trientes iadeyi onayladı",
-      "dispute_kept": "Trientes, red kararınızı onayladı",
-      "waiting": "Cevaplamak için kasaya yetkin olmalı",
-      "overdue": "Cevaplamak için kasaya yetkin olmalı"
+      "accepted": "Bu iadeyi kabul ettin — fiş iptal edildi.",
+      "offered": "Bu talebe zaten cevap verdin.",
+      "rejected": "Bu talebi zaten reddettin.",
+      "dispute": "Alıcı ihtilaf açtı: buradan itibaren kararı satıcı değil, Trientes verir.",
+      "dispute_returned": "Trientes iadeyi onayladı.",
+      "dispute_kept": "Trientes, red kararınızı onayladı.",
+      "waiting": "Cevaplamak için kasaya yetkin olmalı.",
+      "overdue": "Cevaplamak için kasaya yetkin olmalı."
     },
     "decision": {
       "ACCEPTED": "İadeyi kabul et",
@@ -14064,36 +14065,36 @@
     },
     "blocked": {
       "pickDecision": "Yukarıdan bir cevap seç",
-      "noteRequired": "Birkaç kelime yaz: alıcı okuyacak"
+      "noteRequired": "Birkaç kelime yaz: alıcı okuyacak."
     },
     "error": {
       "unauth": "Oturum aç",
-      "forbidden": "Cevaplamak için kasaya yetkin olmalı",
+      "forbidden": "Cevaplamak için kasaya yetkin olmalı.",
       "not_found": "İstek bulunamadı",
-      "already_answered": "Bu istek zaten cevaplanmış",
-      "in_dispute": "Alıcı bir uyuşmazlık açtı: buradan sonra Trientes karar verir",
+      "already_answered": "Bu istek zaten cevaplanmış.",
+      "in_dispute": "Alıcı bir uyuşmazlık açtı: buradan sonra Trientes karar verir.",
       "decision_invalid": "Bir cevap seç",
-      "note_required": "Birkaç kelime yaz: alıcı okuyacak",
-      "already_cancelled": "Bu fiş zaten iptal edilmiş",
-      "reason_required": "Birkaç kelime yaz: alıcı okuyacak",
-      "failed": "Kaydedilemedi. Yeniden dene",
-      "period_closed": "Bu fişin ait olduğu ay muhasebeci tarafından kapatılmış — iade kabul etmeden önce ayı yeniden açın"
+      "note_required": "Birkaç kelime yaz: alıcı okuyacak.",
+      "already_cancelled": "Bu fiş zaten iptal edilmiş.",
+      "reason_required": "Birkaç kelime yaz: alıcı okuyacak.",
+      "failed": "Kaydedilemedi. Yeniden dene.",
+      "period_closed": "Bu fişin ait olduğu ay muhasebeci tarafından kapatılmış — iade kabul etmeden önce ayı yeniden açın."
     },
     "truncated": "Gösterilen son istekler: {count}."
   },
   "advisorClients": {
     "title": "Müşteri işletmeler",
-    "intro": "Vergi ayarlarına size erişim vermiş işletmeler. Kendi işletmeleriniz burada değildir — onlar “İşletmelerim” bölümündedir",
-    "empty": "Henüz hiçbir işletme sizi danışman olarak davet etmedi",
-    "accountingOff": "Bu işletmede muhasebe kapalı — henüz tutulacak bir şey yok",
+    "intro": "Vergi ayarlarına size erişim vermiş işletmeler. Kendi işletmeleriniz burada değildir — onlar “İşletmelerim” bölümündedir.",
+    "empty": "Henüz hiçbir işletme sizi danışman olarak davet etmedi.",
+    "accountingOff": "Bu işletmede muhasebe kapalı — henüz tutulacak bir şey yok.",
     "filing": "KDV beyannamesi: {filing}",
-    "noProfile": "Bu ülkenin kurallarını henüz tutmuyoruz",
+    "noProfile": "Bu ülkenin kurallarını henüz tutmuyoruz.",
     "lastClosed": "Son kapatılan ay: {month}",
     "neverClosed": "Henüz hiç ay kapatılmadı",
     "openMonths": "kapatılmayı bekliyor: {count}",
-    "noCurrency": "Muhasebe para birimi belirtilmemiş — dönemler kapatılamaz",
-    "needsReview": "Beyan edilen vergi rejimi bu ülkenin oranlarından farklı — kontrol edilmesi gerekiyor",
-    "readonly": "Bakabilirsiniz, ancak ayarları değiştiremezsiniz",
+    "noCurrency": "Muhasebe para birimi belirtilmemiş — dönemler kapatılamaz.",
+    "needsReview": "Beyan edilen vergi rejimi bu ülkenin oranlarından farklı — kontrol edilmesi gerekiyor.",
+    "readonly": "Bakabilirsiniz, ancak ayarları değiştiremezsiniz.",
     "openAccounting": "Muhasebeyi aç",
     "openReports": "Raporları aç",
     "vatFiling": {
@@ -14147,32 +14148,32 @@
     "blocked": {
       "not_booked": "Yalnızca canlı bir rezervasyon hediye edilebilir.",
       "slot_cancelled": "Stüdyo bu dersi iptal etti.",
-      "slot_started": "Ders zaten başladı",
-      "already_marked": "Bu ders için yoklaman zaten alındı",
-      "covered_by_pass": "Bu rezervasyon geçişinle ödendi — bunun yerine geçişin kendisini ver",
-      "not_activated": "Bu geçiş henüz etkinleştirilmedi: bunun yerine etkinleştirme kodunu ver, asıl geçiş odur",
-      "cancelled": "Bu geçiş satıcı tarafından iptal edildi",
+      "slot_started": "Ders zaten başladı.",
+      "already_marked": "Bu ders için yoklaman zaten alındı.",
+      "covered_by_pass": "Bu rezervasyon geçişinle ödendi — bunun yerine geçişin kendisini ver.",
+      "not_activated": "Bu geçiş henüz etkinleştirilmedi: bunun yerine etkinleştirme kodunu ver, asıl geçiş odur.",
+      "cancelled": "Bu geçiş satıcı tarafından iptal edildi.",
       "expired": "Bu geçişin süresi dolmuş",
-      "used": "Yalnızca kullanılmamış bir geçiş hediye edilebilir",
-      "not_transferable": "Satıcı bu geçişi devredilemez olarak işaretledi"
+      "used": "Yalnızca kullanılmamış bir geçiş hediye edilebilir.",
+      "not_transferable": "Satıcı bu geçişi devredilemez olarak işaretledi."
     },
     "error": {
       "unauth": "Önce giriş yap",
       "not_found": "Bunu bulamadık",
-      "already_gifted": "Bunun için bir hediye zaten bekliyor — önce onu geri al",
-      "recipient_unknown": "Bu kullanıcı adını tanımıyoruz. Kontrol et, bir e‑posta kullan ya da bağlantı için alanı boş bırak",
+      "already_gifted": "Bunun için bir hediye zaten bekliyor — önce onu geri al.",
+      "recipient_unknown": "Bu kullanıcı adını tanımıyoruz. Kontrol et, bir e‑posta kullan ya da bağlantı için alanı boş bırak.",
       "self_gift": "Bu sensin",
-      "too_many_today": "Bugünkü hediye sınırına ulaştın — yarın tekrar dene",
+      "too_many_today": "Bugünkü hediye sınırına ulaştın — yarın tekrar dene.",
       "message_long": "Not çok uzun",
-      "message_has_link": "Lütfen notundaki bağlantıyı kaldır",
-      "accepted": "Çok geç: hediye kabul edildi",
-      "taken": "Artık mevcut değil",
-      "already_booked": "Bu ders için zaten bir rezervasyonun var — bunun için bir hediye kabul edilemez",
-      "too_many": "Zaten çok fazla aktif geçişin var",
-      "cancelled": "Hediye eden bu hediyeyi geri aldı",
+      "message_has_link": "Lütfen notundaki bağlantıyı kaldır.",
+      "accepted": "Çok geç: hediye kabul edildi.",
+      "taken": "Artık mevcut değil.",
+      "already_booked": "Bu ders için zaten bir rezervasyonun var — bunun için bir hediye kabul edilemez.",
+      "too_many": "Zaten çok fazla aktif geçişin var.",
+      "cancelled": "Hediye eden bu hediyeyi geri aldı.",
       "expired": "Bu hediyenin süresi dolmuş",
-      "not_for_you": "Bu hediye başka birine ait",
-      "own_gift": "Bu hediye size ait — bağlantıyı onu vermek istediğiniz kişiye gönderin"
+      "not_for_you": "Bu hediye başka birine ait.",
+      "own_gift": "Bu hediye size ait — bağlantıyı onu vermek istediğiniz kişiye gönderin."
     }
   },
   "personalPay": {
@@ -14184,7 +14185,7 @@
       "hint": "Ödemeler kontrolünüzde olan bir kripto cüzdanına yatar. Trientes cüzdan uygulaması yolda; şimdilik ödeme paneline giriş yapabilen herhangi bir cüzdan kullanın.",
       "appStore": "App Store — yakında",
       "googlePlay": "Google Play — yakında",
-      "soon": "Kendi cüzdan uygulamamız henüz yayımlanmadı. Zaten bir cüzdanın mı var O zaman doğrudan 1. adıma geç"
+      "soon": "Kendi cüzdan uygulamamız henüz yayımlanmadı. Zaten bir cüzdanın mı var O zaman doğrudan 1. adıma geç."
     },
     "connectTitle": "Bağlantını bağla",
     "replaceTitle": "Bağlantıyı değiştir",
@@ -14230,30 +14231,30 @@
     "share": {
       "linkTitle": "Ödeme bağlantısı",
       "qrTitle": "QR kodu",
-      "qrHint": "Yazdırın veya ekranda gösterin — kamera ödeme sayfasını açar",
+      "qrHint": "Yazdırın veya ekranda gösterin — kamera ödeme sayfasını açar.",
       "widgetTitle": "Siteniz veya kasanız için widget",
-      "widgetHint": "İki satır. Buton, ödeme penceresini açar ve ödemenin gerçekleştiğini kasanıza bildirir",
+      "widgetHint": "İki satır. Buton, ödeme penceresini açar ve ödemenin gerçekleştiğini kasanıza bildirir.",
       "widgetLabel": "Öde"
     },
-    "hiddenNote": "Ödeme hizmeti bu linki artık tanımıyor. Yenisini oluşturun ve yeniden bağlayın",
+    "hiddenNote": "Ödeme hizmeti bu linki artık tanımıyor. Yenisini oluşturun ve yeniden bağlayın.",
     "disabledNote": "Bağlantı ödeme panelinde kapatılmış. Oradan tekrar açın veya başka bir bağlantı bağlayın.",
-    "staleLogin": "Oturum açmanızın üzerinden biraz zaman geçti. Siz olduğunuzu onaylayın — bu sayfa paranın nereye gideceğini değiştirir",
+    "staleLogin": "Oturum açmanızın üzerinden biraz zaman geçti. Siz olduğunuzu onaylayın — bu sayfa paranın nereye gideceğini değiştirir.",
     "reauth": "Ben olduğumu onayla",
-    "safetyNote": "Anahtarlarınızı asla tutmayız ve paraya dokunmayız. Sayfalarınızda Öde butonu görünebilsin diye sadece link numarasını hatırlarız",
-    "fullServiceNote": "Mağaza kartı, navigasyon haritasında nokta, müşteriler, cashback ve muhasebe mi istiyorsunuz? Bunlar tam hizmettir — doğrulamadan geçer",
+    "safetyNote": "Anahtarlarınızı asla tutmayız ve paraya dokunmayız. Sayfalarınızda Öde butonu görünebilsin diye sadece link numarasını hatırlarız.",
+    "fullServiceNote": "Mağaza kartı, navigasyon haritasında nokta, müşteriler, cashback ve muhasebe mi istiyorsunuz? Bunlar tam hizmettir — doğrulamadan geçer.",
     "error": {
-      "generic": "Bunu kaydedemedik. Yeniden deneyin",
+      "generic": "Bunu kaydedemedik. Yeniden deneyin.",
       "unauth": "Tekrar oturum açın",
-      "csrf": "Sayfa eskidi. Yenileyin ve tekrar deneyin",
+      "csrf": "Sayfa eskidi. Yenileyin ve tekrar deneyin.",
       "empty": "Link numarasını yapıştırın",
-      "bad_link": "Bu bir Trientes ödeme linki değil",
-      "too_many_checks": "Art arda çok fazla kontrol yapıldı. Bir saat sonra tekrar deneyin",
-      "link_missing": "Ödeme hizmeti bu linki tanımıyor",
+      "bad_link": "Bu bir Trientes ödeme linki değil.",
+      "too_many_checks": "Art arda çok fazla kontrol yapıldı. Bir saat sonra tekrar deneyin.",
+      "link_missing": "Ödeme hizmeti bu linki tanımıyor.",
       "link_off": "Bu bağlantı ödeme panelinde kapatılmış.",
-      "link_later": "Ödeme hizmeti yanıt vermedi. Birkaç dakika sonra tekrar deneyin",
-      "stale_login": "Oturum açmanızın üzerinden biraz zaman geçti — önce siz olduğunuzu onaylayın",
+      "link_later": "Ödeme hizmeti yanıt vermedi. Birkaç dakika sonra tekrar deneyin.",
+      "stale_login": "Oturum açmanızın üzerinden biraz zaman geçti — önce siz olduğunuzu onaylayın.",
       "code_required": "Kodu ödeme panelindeki bağlantı başlığına koyun, sonra tekrar kontrol edin.",
-      "same_link": "Bu link zaten bağlı"
+      "same_link": "Bu link zaten bağlı."
     },
     "notify": {}
   },
@@ -14267,295 +14268,295 @@
     "try": "Dene",
     "support": "Desteğe yaz",
     "back": "Geri",
-    "noVideo": "Burada video yok. Ekran kaydı üretmiyoruz: platformda video araçları yok ve hiç gelmeyecek bir videonun sözü verilip tutulmaması, hiç söz vermemekten daha kötüdür. Aşağıdaki metin talimatın tamamıdır ve yüksek sesle okutabilirsiniz",
+    "noVideo": "Burada video yok. Ekran kaydı üretmiyoruz: platformda video araçları yok ve hiç gelmeyecek bir videonun sözü verilip tutulmaması, hiç söz vermemekten daha kötüdür. Aşağıdaki metin talimatın tamamıdır ve yüksek sesle okutabilirsiniz.",
     "consentTitle": "Bunu açmadan önce",
-    "consentHint": "Bu bölüm ne yaptığını okuduktan sonra buradan açılır",
+    "consentHint": "Bu bölüm ne yaptığını okuduktan sonra buradan açılır.",
     "enable": "Aç",
     "enabled": "Zaten açık",
-    "enableOwnerOnly": "Bunu yalnızca işletme sahibi açabilir",
+    "enableOwnerOnly": "Bunu yalnızca işletme sahibi açabilir.",
     "openSection": "Bölümü aç",
     "card": {
       "me-notifications": {
-        "why": "Platformun size söylediği her şey, kaynağı etiketlenmiş olarak tek bir akışta buraya gelir; böylece alıcı olarak gezerken size verilen bir iş siparişi kaybolmaz",
-        "s1": "Akışı aç ve en üstteki en yeni girdileri oku",
-        "s2": "Yalnızca tek bir tür gerektiğinde kaynağa göre filtrele",
-        "s3": "Gece kanallar sessiz kalsın diye profilinde sessiz saatleri ve günlük sınırı ayarla"
+        "why": "Platformun size söylediği her şey, kaynağı etiketlenmiş olarak tek bir akışta buraya gelir; böylece alıcı olarak gezerken size verilen bir iş siparişi kaybolmaz.",
+        "s1": "Akışı aç ve en üstteki en yeni girdileri oku.",
+        "s2": "Yalnızca tek bir tür gerektiğinde kaynağa göre filtrele.",
+        "s3": "Gece kanallar sessiz kalsın diye profilinde sessiz saatleri ve günlük sınırı ayarla."
       },
       "me-alerts": {
-        "why": "Bir coin fiyatına ulaştığında ya da kripto kabul eden bir yere yaklaştığında haber verir; böylece grafikleri izlemen gerekmez",
-        "s1": "Bir uyarı ekle: coini ve önemli olan fiyatı seç",
-        "s2": "Kabul eden yerlere yakın olduğunda bir dürtme istersen coğrafi uyarı ekle",
-        "s3": "İşini bitirdiğinde uyarıyı sil — kendiliğinden sona ermez"
+        "why": "Bir coin fiyatına ulaştığında ya da kripto kabul eden bir yere yaklaştığında haber verir; böylece grafikleri izlemen gerekmez.",
+        "s1": "Bir uyarı ekle: coini ve önemli olan fiyatı seç.",
+        "s2": "Kabul eden yerlere yakın olduğunda bir dürtme istersen coğrafi uyarı ekle.",
+        "s3": "İşini bitirdiğinde uyarıyı sil — kendiliğinden sona ermez."
       },
       "me-interests": {
-        "why": "Seçtiğin koridor genişliği içinde, rota boyunca ne sunduğumuzu şekillendirir: yakıt, yemek, konaklama, mağazalar ya da nakit noktaları",
-        "s1": "Neleri sevdiğini ve asla görmek istemediklerini işaretle",
-        "s2": "Koridor genişliğini ve ne kadar önceden uyarılmak istediğini ayarla",
-        "s3": "Haritada bir rota oluştur — yol boyunca liste bu işaretleri takip eder"
+        "why": "Seçtiğin koridor genişliği içinde, rota boyunca ne sunduğumuzu şekillendirir: yakıt, yemek, konaklama, mağazalar ya da nakit noktaları.",
+        "s1": "Neleri sevdiğini ve asla görmek istemediklerini işaretle.",
+        "s2": "Koridor genişliğini ve ne kadar önceden uyarılmak istediğini ayarla.",
+        "s3": "Haritada bir rota oluştur — yol boyunca liste bu işaretleri takip eder."
       },
       "me-find-pro": {
-        "why": "Sipariş alan kişilerin kataloğu: elektrikçiler, eğitmenler, taşıyıcılar. Hizmet alanını, bölgesini ve şu anda müsait olup olmadıklarını görürsün",
-        "s1": "Bir meslek seç ya da tüm listeyi aç",
-        "s2": "Fiyat listesini, bölgeyi ve çalışma saatlerini okumak için bir kart aç",
-        "s3": "Kişiye yaz ya da sipariş formundaki adrese çağır"
+        "why": "Sipariş alan kişilerin kataloğu: elektrikçiler, eğitmenler, taşıyıcılar. Hizmet alanını, bölgesini ve şu anda müsait olup olmadıklarını görürsün.",
+        "s1": "Bir meslek seç ya da tüm listeyi aç.",
+        "s2": "Fiyat listesini, bölgeyi ve çalışma saatlerini okumak için bir kart aç.",
+        "s3": "Kişiye yaz ya da sipariş formundaki adrese çağır."
       },
       "me-specialist": {
-        "why": "Hesabını profesyonel profile çevirir: hizmet alanları, gittiğin bir bölge, bir çalışma takvimi ve kullanıcı adınla herkese açık bir sayfa",
-        "s1": "Profili aç ve saat dilimini ayarla — olmadan takvim okunamaz",
-        "s2": "Bir hizmet alanı ekle: meslek, fiyat, bölge ve çalışma saatleri",
-        "s3": "Satırı yayımla — katalogda ve haritada görünür",
-        "s4": "Uzaktayken bir satırı duraklat: kart kalır, iğne haritadan gider"
+        "why": "Hesabını profesyonel profile çevirir: hizmet alanları, gittiğin bir bölge, bir çalışma takvimi ve kullanıcı adınla herkese açık bir sayfa.",
+        "s1": "Profili aç ve saat dilimini ayarla — olmadan takvim okunamaz.",
+        "s2": "Bir hizmet alanı ekle: meslek, fiyat, bölge ve çalışma saatleri.",
+        "s3": "Satırı yayımla — katalogda ve haritada görünür.",
+        "s4": "Uzaktayken bir satırı duraklat: kart kalır, iğne haritadan gider."
       },
       "me-orders": {
-        "why": "Verdiğin veya aldığın her hizmet siparişi, ilk aramadan imzalı tutanağa kadar — fotoğraflarla, keşif bedeliyle ve son puanla",
-        "s1": "Nerede durduğunu ve senden ne beklendiğini görmek için bir siparişi aç",
-        "s2": "Karşı taraf gönderdiğinde keşif bedelini veya tutanağı imzala",
-        "s3": "Tutanağın imzalanmasından sonra işi puanla"
+        "why": "Verdiğin veya aldığın her hizmet siparişi, ilk aramadan imzalı tutanağa kadar — fotoğraflarla, keşif bedeliyle ve son puanla.",
+        "s1": "Nerede durduğunu ve senden ne beklendiğini görmek için bir siparişi aç.",
+        "s2": "Karşı taraf gönderdiğinde keşif bedelini veya tutanağı imzala.",
+        "s3": "Tutanağın imzalanmasından sonra işi puanla."
       },
       "me-offers": {
-        "why": "Seni işe almak isteyen işletmeler buraya yazar. Özgeçmişini açıp açmamaya ve hiç konuşup konuşmamaya sen karar verirsin",
-        "s1": "Profesyonel profilinde 'tekliflere açığım'ı aç",
-        "s2": "Bir teklifi oku ve bir gerekçeyle kabul et ya da reddet",
-        "s3": "Sürekli yazan bir işletmeye kapıyı kapat — sana bir daha ulaşamaz"
+        "why": "Seni işe almak isteyen işletmeler buraya yazar. Özgeçmişini açıp açmamaya ve hiç konuşup konuşmamaya sen karar verirsin.",
+        "s1": "Profesyonel profilinde 'tekliflere açığım'ı aç.",
+        "s2": "Bir teklifi oku ve bir gerekçeyle kabul et ya da reddet.",
+        "s3": "Sürekli yazan bir işletmeye kapıyı kapat — sana bir daha ulaşamaz."
       },
       "me-self-employed": {
-        "why": "Şirket kurmadan basit muhasebe: kendi işin için faturalar ve makbuzlar, fotoğraflı giderler ve döneme göre rapor",
-        "s1": "Bölümü açın ve çalıştığınız para birimini adlandırın",
-        "s2": "İmzalı bir ön tekliften fatura, imzalı bir iş bitirme belgesinden makbuz kesin",
-        "s3": "Giderleri, fişin fotoğrafıyla kaydedin",
-        "s4": "Gelir, gider ve ödenmemiş faturaları görmek için raporu açın"
+        "why": "Şirket kurmadan basit muhasebe: kendi işin için faturalar ve makbuzlar, fotoğraflı giderler ve döneme göre rapor.",
+        "s1": "Bölümü açın ve çalıştığınız para birimini adlandırın.",
+        "s2": "İmzalı bir ön tekliften fatura, imzalı bir iş bitirme belgesinden makbuz kesin.",
+        "s3": "Giderleri, fişin fotoğrafıyla kaydedin.",
+        "s4": "Gelir, gider ve ödenmemiş faturaları görmek için raporu açın."
       },
       "me-advisor-clients": {
-        "why": "Sizi vergi danışmanı olarak davet etmiş işletmeler; bunların beyan son tarihleri ve sizin kapattığınız son ay",
-        "s1": "Bir işletme sahibinden davet bekleyin — kendinizi ekleyemezsiniz",
-        "s2": "Defterini okumak ve bir ayı kapatmak için bir müşteriyi açın",
-        "s3": "Düzeltilmesi gereken bir şey varsa, gerekçe yazarak ayı yeniden açın"
+        "why": "Sizi vergi danışmanı olarak davet etmiş işletmeler; bunların beyan son tarihleri ve sizin kapattığınız son ay.",
+        "s1": "Bir işletme sahibinden davet bekleyin — kendinizi ekleyemezsiniz.",
+        "s2": "Defterini okumak ve bir ayı kapatmak için bir müşteriyi açın.",
+        "s3": "Düzeltilmesi gereken bir şey varsa, gerekçe yazarak ayı yeniden açın."
       },
       "me-dossier": {
-        "why": "Diplomalarınız, lisanslarınız ve sertifikalarınız tek kapalı bir yerde; sadece içeri almayı seçtiğiniz işletmelere gösterilir — ve kim ne zaman baktı, siz görürsünüz",
-        "s1": "Bir dosyayla veya kamu siciline bağlantıyla bir belge ekleyin",
-        "s2": "Erişim isteyen bir işletmeye yanıt verin: tamamına, bir kısmına veya hayır",
-        "s3": "Erişimi istediğiniz an geri alın — aynı saniyede çalışması durur"
+        "why": "Diplomalarınız, lisanslarınız ve sertifikalarınız tek kapalı bir yerde; sadece içeri almayı seçtiğiniz işletmelere gösterilir — ve kim ne zaman baktı, siz görürsünüz.",
+        "s1": "Bir dosyayla veya kamu siciline bağlantıyla bir belge ekleyin.",
+        "s2": "Erişim isteyen bir işletmeye yanıt verin: tamamına, bir kısmına veya hayır.",
+        "s3": "Erişimi istediğiniz an geri alın — aynı saniyede çalışması durur."
       },
       "me-referrals": {
-        "why": "Beğendiğiniz ürünler için paylaştığınız bağlantılar. Biri bağlantınız üzerinden satın alırsa, satıcının vaat ettiği pay sizin için kaydedilir",
-        "s1": "Bir ürün kartını açın ve 'Öner' düğmesine basın — bir bağlantı ve QR görünür",
-        "s2": "Bağlantıyı paylaşın; ona ilk tıklayan kişi size bağlanır",
-        "s3": "Satın almayı buradan izleyin: satıcının iade süresi bitince hazır hale gelir"
+        "why": "Beğendiğiniz ürünler için paylaştığınız bağlantılar. Biri bağlantınız üzerinden satın alırsa, satıcının vaat ettiği pay sizin için kaydedilir.",
+        "s1": "Bir ürün kartını açın ve 'Öner' düğmesine basın — bir bağlantı ve QR görünür.",
+        "s2": "Bağlantıyı paylaşın; ona ilk tıklayan kişi size bağlanır.",
+        "s3": "Satın almayı buradan izleyin: satıcının iade süresi bitince hazır hale gelir."
       },
       "me-payments": {
-        "why": "Şirket ve yazar kasa olmadan, doğrudan kendi cüzdanınıza ödeme alır: bağlantı, QR kod ve siteniz için bir düğme",
-        "s1": "Cüzdanınızla ödeme paneline girin ve orada bir mağaza oluşturun",
-        "s2": "Bu sayfadaki kodu alın ve mağaza bağlantısı başlığına koyun",
-        "s3": "Bağlantı numarasını buraya yapıştırın — hizmete biz sorar ve kaydederiz",
-        "s4": "Bağlantıyı veya QR’yi paylaşın; para bizim üzerimizden geçmeden cüzdanınıza gider"
+        "why": "Şirket ve yazar kasa olmadan, doğrudan kendi cüzdanınıza ödeme alır: bağlantı, QR kod ve siteniz için bir düğme.",
+        "s1": "Cüzdanınızla ödeme paneline girin ve orada bir mağaza oluşturun.",
+        "s2": "Bu sayfadaki kodu alın ve mağaza bağlantısı başlığına koyun.",
+        "s3": "Bağlantı numarasını buraya yapıştırın — hizmete biz sorar ve kaydederiz.",
+        "s4": "Bağlantıyı veya QR’yi paylaşın; para bizim üzerimizden geçmeden cüzdanınıza gider."
       },
       "me-minis": {
-        "why": "Tek kişiden küçük ilanlar: ev yapımı hamur işleri, bahçe sebzeleri, yedek bisiklet. Bölgenizin içindeki haritada iki hafta boyunca, şirket gerekmeden",
-        "s1": "Ürünü fotoğraflayın ve metni asistana yazdırın",
-        "s2": "Bölgeyi ve fiyatı ayarlayın, sonra yayınlayın",
-        "s3": "İki hafta dolduğunda satıldı olarak işaretleyin veya süresini uzatın"
+        "why": "Tek kişiden küçük ilanlar: ev yapımı hamur işleri, bahçe sebzeleri, yedek bisiklet. Bölgenizin içindeki haritada iki hafta boyunca, şirket gerekmeden.",
+        "s1": "Ürünü fotoğraflayın ve metni asistana yazdırın.",
+        "s2": "Bölgeyi ve fiyatı ayarlayın, sonra yayınlayın.",
+        "s3": "İki hafta dolduğunda satıldı olarak işaretleyin veya süresini uzatın."
       },
       "me-pro-chats": {
-        "why": "Uzmanlar ve özel satıcılarla konuşmalarınız, bir hizmet siparişinin her adımı dahil",
-        "s1": "Hizmet adımları dahil tüm geçmişi okumak için bir konuyu açın",
-        "s2": "Sözlerin yetmediği yerde bir fotoğraf, belge veya sesli mesaj ekleyin",
-        "s3": "Artık istemediğiniz bir konuyu kapatın — karşı taraf oraya yazamaz"
+        "why": "Uzmanlar ve özel satıcılarla konuşmalarınız, bir hizmet siparişinin her adımı dahil.",
+        "s1": "Hizmet adımları dahil tüm geçmişi okumak için bir konuyu açın.",
+        "s2": "Sözlerin yetmediği yerde bir fotoğraf, belge veya sesli mesaj ekleyin.",
+        "s3": "Artık istemediğiniz bir konuyu kapatın — karşı taraf oraya yazamaz."
       },
       "me-price-requests": {
-        "why": "Satıcıya özel fiyat için gönderdiğiniz talepler; tur tur, anlaşılan adede kadar",
-        "s1": "Satıcının izin verdiği bir ürün kartından fiyat isteyin",
-        "s2": "Satıcının karşı teklifine yanıt verin veya onu kabul edin",
-        "s3": "Anlaşılan fiyatı satıcıya gösterin — kasaları bu fiyattan satış yapabilir"
+        "why": "Satıcıya özel fiyat için gönderdiğiniz talepler; tur tur, anlaşılan adede kadar.",
+        "s1": "Satıcının izin verdiği bir ürün kartından fiyat isteyin.",
+        "s2": "Satıcının karşı teklifine yanıt verin veya onu kabul edin.",
+        "s3": "Anlaşılan fiyatı satıcıya gösterin — kasaları bu fiyattan satış yapabilir."
       },
       "me-product-invites": {
-        "why": "Bir ürün pasaportunu tutmaya yardım davetleri: bir üretici veya satıcı bunun bazı bloklarını işletmenize açar",
-        "s1": "Hangi blokların ne kadar süreyle açık olduğunu okuyun",
-        "s2": "Davetiyeyi işletmelerinizden biriyle kabul edin — adı pasaport geçmişine girer",
-        "s3": "İş bittiğinde pasaportu bırakın"
+        "why": "Bir ürün pasaportunu tutmaya yardım davetleri: bir üretici veya satıcı bunun bazı bloklarını işletmenize açar.",
+        "s1": "Hangi blokların ne kadar süreyle açık olduğunu okuyun.",
+        "s2": "Davetiyeyi işletmelerinizden biriyle kabul edin — adı pasaport geçmişine girer.",
+        "s3": "İş bittiğinde pasaportu bırakın."
       },
       "me-cases": {
-        "why": "Platforma gönderdiğiniz başvurular — bir işletme, haritada bir nokta, bir coin kartı — bunların son tarihleri ve size cevap verdiğimiz konu dizisiyle",
-        "s1": "Aşamasını ve sizden ne beklendiğini görmek için bir başvuruyu açın",
-        "s2": "Konuda değerlendirene yanıt verin; biz sizden cevap beklerken süre işlemez",
-        "s3": "Bir redden sonra tekrar gönderin — bir vaka yeni bir son tarih ile yeniden açılır"
+        "why": "Platforma gönderdiğiniz başvurular — bir işletme, haritada bir nokta, bir coin kartı — bunların son tarihleri ve size cevap verdiğimiz konu dizisiyle.",
+        "s1": "Aşamasını ve sizden ne beklendiğini görmek için bir başvuruyu açın.",
+        "s2": "Konuda değerlendirene yanıt verin; biz sizden cevap beklerken süre işlemez.",
+        "s3": "Bir redden sonra tekrar gönderin — bir vaka yeni bir son tarih ile yeniden açılır."
       },
       "me-companies": {
-        "why": "Sahibi olduğunuz veya çalıştığınız işletmeler, her birinin kendi paneli, ekibi ve bölümleriyle",
-        "s1": "Bir işletme kaydedin veya birine daveti kabul edin",
-        "s2": "Vitrinine, ürünlerine, kasasına ve raporlarına ulaşmak için bir işletmeyi açın",
-        "s3": "Artık ait olmadığınız bir ekipten ayrılın — kendi profiliniz kalır"
+        "why": "Sahibi olduğunuz veya çalıştığınız işletmeler, her birinin kendi paneli, ekibi ve bölümleriyle.",
+        "s1": "Bir işletme kaydedin veya birine daveti kabul edin.",
+        "s2": "Vitrinine, ürünlerine, kasasına ve raporlarına ulaşmak için bir işletmeyi açın.",
+        "s3": "Artık ait olmadığınız bir ekipten ayrılın — kendi profiliniz kalır."
       },
       "me-coins": {
-        "why": "Küratörlüğünü yaptığınız coin kartları: ağ bilgileri, arz, piyasalar ve coininizin fiyat endeksi",
-        "s1": "Coin sayfasından bir kart talep edin veya yeni bir tane gönderin",
-        "s2": "Kartı doldurun — doğrulayabildiğimiz her sayıyı zincirden kendimiz okuruz",
-        "s3": "Uyumsuzluklara dikkat edin: iddianızı ölçülmüş bilginin yanında gösteririz"
+        "why": "Küratörlüğünü yaptığınız coin kartları: ağ bilgileri, arz, piyasalar ve coininizin fiyat endeksi.",
+        "s1": "Coin sayfasından bir kart talep edin veya yeni bir tane gönderin.",
+        "s2": "Kartı doldurun — doğrulayabildiğimiz her sayıyı zincirden kendimiz okuruz.",
+        "s3": "Uyumsuzluklara dikkat edin: iddianızı ölçülmüş bilginin yanında gösteririz."
       },
       "me-exchanges": {
-        "why": "Gönderdiğiniz borsa listeleri ve bunların moderasyon durumu",
-        "s1": "Bir borsayı kendi sayfasından veya katalogdan gönderin",
-        "s2": "Bir şey eksikse vaka dizisinde inceleyene cevap verin",
-        "s3": "Başvuru onaylandığında kartın nasıl herkese açıldığını izleyin"
+        "why": "Gönderdiğiniz borsa listeleri ve bunların moderasyon durumu.",
+        "s1": "Bir borsayı kendi sayfasından veya katalogdan gönderin.",
+        "s2": "Bir şey eksikse vaka dizisinde inceleyene cevap verin.",
+        "s3": "Başvuru onaylandığında kartın nasıl herkese açıldığını izleyin."
       },
       "me-support": {
-        "why": "Platforma doğrudan hat: bir konu, sözleriniz ve son tarih ile yanıtı olan bir vaka",
-        "s1": "Bir konu seçin — ödeme, cashback, sipariş, hesap, doğrulama, diğer",
-        "s2": "Sorunu yazın veya sesle anlatın; neyi kastettiğinize dair bir bağlantı ekleyin",
-        "s3": "Yanıtı dizide okuyun; isteği bir sonuçla kapatırız"
+        "why": "Platforma doğrudan hat: bir konu, sözleriniz ve son tarih ile yanıtı olan bir vaka.",
+        "s1": "Bir konu seçin — ödeme, cashback, sipariş, hesap, doğrulama, diğer.",
+        "s2": "Sorunu yazın veya sesle anlatın; neyi kastettiğinize dair bir bağlantı ekleyin.",
+        "s3": "Yanıtı dizide okuyun; isteği bir sonuçla kapatırız."
       },
       "me-messages": {
-        "why": "Mağazalarla sohbetleriniz: mağaza başına bir dizi, mağaza tek bir sesle yanıt verir",
-        "s1": "Bir mağazaya kendi kartından yazın",
-        "s2": "Sorunun neyle ilgili olduğunu işaretleyin — örneğin bir sınıf",
-        "s3": "Yanıtı burada okuyun; mağaza sizin tarafınızda hiçbir personel adı görmez"
+        "why": "Mağazalarla sohbetleriniz: mağaza başına bir dizi, mağaza tek bir sesle yanıt verir.",
+        "s1": "Bir mağazaya kendi kartından yazın.",
+        "s2": "Sorunun neyle ilgili olduğunu işaretleyin — örneğin bir sınıf.",
+        "s3": "Yanıtı burada okuyun; mağaza sizin tarafınızda hiçbir personel adı görmez."
       },
       "me-subscriptions": {
-        "why": "Takip ettiğiniz mağazalar ve size ne gönderebilecekleri",
-        "s1": "Başlamak için bir mağaza kartında 'Takip et'e basın",
-        "s2": "Tekliflerini istemediğiniz bir mağazayı susturun",
-        "s3": "Teklifleri tek bir düğmeyle tamamen kapatın — bu, herhangi bir mağazadan daha güçlüdür"
+        "why": "Takip ettiğiniz mağazalar ve size ne gönderebilecekleri.",
+        "s1": "Başlamak için bir mağaza kartında 'Takip et'e basın.",
+        "s2": "Tekliflerini istemediğiniz bir mağazayı susturun.",
+        "s3": "Teklifleri tek bir düğmeyle tamamen kapatın — bu, herhangi bir mağazadan daha güçlüdür."
       },
       "me-classes": {
-        "why": "Kaydolduğunuz sınıflar, biletleri, canlı yayın bağlantısı ve yanınızda getirmeniz gerekenler",
-        "s1": "Bir sınıf sayfasından kaydolun ve nasıl ödeme yapacağınızı seçin",
-        "s2": "Kapıda bileti açın — stüdyo QR’ını tarar",
-        "s3": "İptal hâlâ ücretsizken rezervasyonunuzu iptal edin veya erteleyin"
+        "why": "Kaydolduğunuz sınıflar, biletleri, canlı yayın bağlantısı ve yanınızda getirmeniz gerekenler.",
+        "s1": "Bir sınıf sayfasından kaydolun ve nasıl ödeme yapacağınızı seçin.",
+        "s2": "Kapıda bileti açın — stüdyo QR’ını tarar.",
+        "s3": "İptal hâlâ ücretsizken rezervasyonunuzu iptal edin veya erteleyin."
       },
       "me-passes": {
-        "why": "Satın aldığınız abonmanlar: kalan ziyaretler, geçerli tarihler ve kapıda gösterdiğiniz kart",
-        "s1": "Abonmanı, satın alma mektubundaki kodla etkinleştirin",
-        "s2": "Kapıda kartı gösterin — stüdyo bir ziyareti sayar",
-        "s3": "Neler kaldığını izleyin: bir abonman tarihle veya ziyaretlerle sona erer"
+        "why": "Satın aldığınız abonmanlar: kalan ziyaretler, geçerli tarihler ve kapıda gösterdiğiniz kart.",
+        "s1": "Abonmanı, satın alma mektubundaki kodla etkinleştirin.",
+        "s2": "Kapıda kartı gösterin — stüdyo bir ziyareti sayar.",
+        "s3": "Neler kaldığını izleyin: bir abonman tarihle veya ziyaretlerle sona erer."
       },
       "me-courses": {
-        "why": "Erişiminiz olan video kurslar: ders ders ve izlediğiniz cihazlarla birlikte",
-        "s1": "Erişim açmak için satın alma fişinizi ekleyin",
-        "s2": "Bir ders izleyin; ilk ücretli olan bu cihazı kaydeder",
-        "s3": "Telefonunuzu değiştirdiğinizde bir cihazın bağlantısını kaldırın"
+        "why": "Erişiminiz olan video kurslar: ders ders ve izlediğiniz cihazlarla birlikte.",
+        "s1": "Erişim açmak için satın alma fişinizi ekleyin.",
+        "s2": "Bir ders izleyin; ilk ücretli olan bu cihazı kaydeder.",
+        "s3": "Telefonunuzu değiştirdiğinizde bir cihazın bağlantısını kaldırın."
       },
       "me-receipts": {
-        "why": "Satın alımlarınızın fişleri: ne, nerede, ne kadar vergi ve satıcının cashback olarak ne vadettiği",
-        "s1": "Satıcının gösterdiği QR’dan bir fişi hesabınıza kaydedin",
-        "s2": "Satırları, partiyi ve garantiyi okumak için bir fişi açın",
-        "s3": "İade süresi bitmeden fişten iade isteyin"
+        "why": "Satın alımlarınızın fişleri: ne, nerede, ne kadar vergi ve satıcının cashback olarak ne vadettiği.",
+        "s1": "Satıcının gösterdiği QR’dan bir fişi hesabınıza kaydedin.",
+        "s2": "Satırları, partiyi ve garantiyi okumak için bir fişi açın.",
+        "s3": "İade süresi bitmeden fişten iade isteyin."
       },
       "me-loyalty": {
-        "why": "Ağ seviyeniz ve satıcının cashback oranına ne eklediği",
-        "s1": "Basamakları okuyun: eşikler her dükkânda aynıdır",
-        "s2": "Ürün kartında satıcının oranına bakın — seviyeniz ona eklenir",
-        "s3": "Henüz hiçbir şeyin yatırılmadığını unutmayın: platform cüzdanı yok"
+        "why": "Ağ seviyeniz ve satıcının cashback oranına ne eklediği.",
+        "s1": "Basamakları okuyun: eşikler her dükkânda aynıdır.",
+        "s2": "Ürün kartında satıcının oranına bakın — seviyeniz ona eklenir.",
+        "s3": "Henüz hiçbir şeyin yatırılmadığını unutmayın: platform cüzdanı yok."
       },
       "me-admin": {
-        "why": "Personel hesapları için platform yönetimine giriş",
-        "s1": "Kuyrukları açın ve bir vaka alın",
-        "s2": "Başvuru sahibine ileti dizisinde cevap verin",
-        "s3": "Kararın size ait kısmını imzalayın — ikinci imza başkasının"
+        "why": "Personel hesapları için platform yönetimine giriş.",
+        "s1": "Kuyrukları açın ve bir vaka alın.",
+        "s2": "Başvuru sahibine ileti dizisinde cevap verin.",
+        "s3": "Kararın size ait kısmını imzalayın — ikinci imza başkasının."
       },
       "me-appearance": {
-        "why": "Sık kullandığınız bölümler öne çıksın diye panel bölümlerini renklendirmenizi sağlar",
-        "s1": "Paletten bir bölüm seçin",
-        "s2": "Rengini seçin — karo kenarlığı ve simge onu takip eder",
-        "s3": "Bir bölümü varsayılan görünüme döndürmek için rengini temizleyin"
+        "why": "Sık kullandığınız bölümler öne çıksın diye panel bölümlerini renklendirmenizi sağlar.",
+        "s1": "Paletten bir bölüm seçin.",
+        "s2": "Rengini seçin — karo kenarlığı ve simge onu takip eder.",
+        "s3": "Bir bölümü varsayılan görünüme döndürmek için rengini temizleyin."
       },
       "co-points": {
-        "why": "Müşteri kabul ettiğiniz yerler: dükkânlar, ofisler, ATM’ler veya satış noktaları. Onaylanan bir nokta kripto haritasında görünür",
-        "s1": "Adresini, çalışma saatlerini ve türünü yazarak bir nokta ekleyin",
-        "s2": "Moderatör onayını bekleyin — yalnızca onaylı noktalar haritada görünür",
-        "s3": "Saatleri dilediğiniz gibi düzenleyin; bir noktayı taşımak onu tekrar moderasyona gönderir"
+        "why": "Müşteri kabul ettiğiniz yerler: dükkânlar, ofisler, ATM’ler veya satış noktaları. Onaylanan bir nokta kripto haritasında görünür.",
+        "s1": "Adresini, çalışma saatlerini ve türünü yazarak bir nokta ekleyin.",
+        "s2": "Moderatör onayını bekleyin — yalnızca onaylı noktalar haritada görünür.",
+        "s3": "Saatleri dilediğiniz gibi düzenleyin; bir noktayı taşımak onu tekrar moderasyona gönderir."
       },
       "co-payments": {
-        "why": "Kendi cüzdanınızı bağlayarak alıcıların dükkân kartından, ürün sayfasından veya bir widget’tan size ödeme yapmasını sağlar. Para sizin cüzdanınıza gider, asla bizim üzerimizden geçmez",
-        "s1": "Önce işletme doğrulamasını geçin — ödemeler bundan sonra açılır",
-        "s2": "Cüzdanınızla ödeme paneline giriş yapın ve bir dükkân oluşturun",
-        "s3": "Bu sayfadaki kodu alın ve dükkân bağlantısı başlığına koyun",
-        "s4": "Bağlantı numarasını buraya yapıştırın — hizmete sorup kaydediyoruz",
-        "s5": "'Öde' düğmesi kartınızda kendiliğinden görünür"
+        "why": "Kendi cüzdanınızı bağlayarak alıcıların dükkân kartından, ürün sayfasından veya bir widget’tan size ödeme yapmasını sağlar. Para sizin cüzdanınıza gider, asla bizim üzerimizden geçmez.",
+        "s1": "Önce işletme doğrulamasını geçin — ödemeler bundan sonra açılır.",
+        "s2": "Cüzdanınızla ödeme paneline giriş yapın ve bir dükkân oluşturun.",
+        "s3": "Bu sayfadaki kodu alın ve dükkân bağlantısı başlığına koyun.",
+        "s4": "Bağlantı numarasını buraya yapıştırın — hizmete sorup kaydediyoruz.",
+        "s5": "'Öde' düğmesi kartınızda kendiliğinden görünür."
       },
       "co-products": {
-        "why": "Ürün pasaportları: şeyin ne olduğu. Dünyadaki her şey için bir pasaport, satıcılarca doldurulur ve üretici tarafından onaylanır",
-        "s1": "Bir pasaport oluşturun veya teklifinizi zaten var olana ekleyin",
-        "s2": "Adı, kategoriyi ve en az bir fotoğrafı doldurun — bu birinci seviye",
-        "s3": "Yayınlayın: imzanız pasaportu paylaşılan buluta gönderir",
-        "s4": "Alıcıların nereden alacağını bulabilmesi için fiyatınızı ve stoğunuzu ekleyin"
+        "why": "Ürün pasaportları: şeyin ne olduğu. Dünyadaki her şey için bir pasaport, satıcılarca doldurulur ve üretici tarafından onaylanır.",
+        "s1": "Bir pasaport oluşturun veya teklifinizi zaten var olana ekleyin.",
+        "s2": "Adı, kategoriyi ve en az bir fotoğrafı doldurun — bu birinci seviye.",
+        "s3": "Yayınlayın: imzanız pasaportu paylaşılan buluta gönderir.",
+        "s4": "Alıcıların nereden alacağını bulabilmesi için fiyatınızı ve stoğunuzu ekleyin."
       },
       "co-terms": {
-        "why": "Satış kurallarınızın sürümlü tek bir belge hâli. Bir alıcının kabul ettiği sürüm, onun satın alımıyla birlikte kalır",
-        "s1": "Şablonu alın — ülkenizin yasal asgari gerekliliklerini doldurur",
-        "s2": "Kendi maddelerinizi yazın: istisnalar, iptal, teslimat, kripto ödemesi",
-        "s3": "Sürümü yayınlayın; alıcılar onu dükkân kartından ve her fişten görür"
+        "why": "Satış kurallarınızın sürümlü tek bir belge hâli. Bir alıcının kabul ettiği sürüm, onun satın alımıyla birlikte kalır.",
+        "s1": "Şablonu alın — ülkenizin yasal asgari gerekliliklerini doldurur.",
+        "s2": "Kendi maddelerinizi yazın: istisnalar, iptal, teslimat, kripto ödemesi.",
+        "s3": "Sürümü yayınlayın; alıcılar onu dükkân kartından ve her fişten görür."
       },
       "co-pricing": {
-        "why": "Verdiğiniz cashback oranları: her şey için tek, kategori başına bir, ürün başına bir. Ürüne en yakın oran kazanır",
-        "s1": "Sattığınız her şey için bir taban oran belirleyin",
-        "s2": "Gereken yerde bir kategori veya tek bir ürün için bunu geçersiz kılın",
-        "s3": "Taahhüdü kaldırmak için bir alanı temizleyin — boş alan sıfır değildir"
+        "why": "Verdiğiniz cashback oranları: her şey için tek, kategori başına bir, ürün başına bir. Ürüne en yakın oran kazanır.",
+        "s1": "Sattığınız her şey için bir taban oran belirleyin.",
+        "s2": "Gereken yerde bir kategori veya tek bir ürün için bunu geçersiz kılın.",
+        "s3": "Taahhüdü kaldırmak için bir alanı temizleyin — boş alan sıfır değildir."
       },
       "co-promos": {
-        "why": "Sizi takip eden kişilere gönderdiğiniz teklifler ve kartınızda ile noktalarınızın yakınında gösterilen teklifler",
-        "s1": "Tarihler ve ne sunduğu ile bir teklif oluşturun",
-        "s2": "Onu takipçilerinize gönderin — günde bir toplu gönderim ve her teklif için yalnızca bir kez",
-        "s3": "Teslimatları, nedenleriyle birlikte atlananları ve tıklamaları izleyin"
+        "why": "Sizi takip eden kişilere gönderdiğiniz teklifler ve kartınızda ile noktalarınızın yakınında gösterilen teklifler.",
+        "s1": "Tarihler ve ne sunduğu ile bir teklif oluşturun.",
+        "s2": "Onu takipçilerinize gönderin — günde bir toplu gönderim ve her teklif için yalnızca bir kez.",
+        "s3": "Teslimatları, nedenleriyle birlikte atlananları ve tıklamaları izleyin."
       },
       "co-ads": {
-        "why": "Kartınızda ve gezginde banner materyali: kareler, metin, promosyon kodu, seslendirme ve tek bir eylem",
-        "s1": "Kareler ekleyin — her materyal için sekize kadar, tek seferde",
-        "s2": "Metni yazın ve seslendirmeyi kaydedin veya üretin",
-        "s3": "Kontrole gönderin: incelenecek olan, alıcıların tam olarak göreceği şeydir"
+        "why": "Kartınızda ve gezginde banner materyali: kareler, metin, promosyon kodu, seslendirme ve tek bir eylem.",
+        "s1": "Kareler ekleyin — her materyal için sekize kadar, tek seferde.",
+        "s2": "Metni yazın ve seslendirmeyi kaydedin veya üretin.",
+        "s3": "Kontrole gönderin: incelenecek olan, alıcıların tam olarak göreceği şeydir."
       },
       "co-brand-qr": {
-        "why": "İşletmenizin her QR kodunu size ait yapar: renkler, ortada işaretiniz, bir başlık — ve hâlâ okunabildiğini kontrol ederiz",
-        "s1": "Modül rengini seçin; beyaza karşı kontrastı ölçüyoruz",
-        "s2": "Karttan işaretinizi ekleyin veya kare bir tane yükleyin",
-        "s3": "Kaydedin — okunamayan bir ayar hiç kaydedilmez"
+        "why": "İşletmenizin her QR kodunu size ait yapar: renkler, ortada işaretiniz, bir başlık — ve hâlâ okunabildiğini kontrol ederiz.",
+        "s1": "Modül rengini seçin; beyaza karşı kontrastı ölçüyoruz.",
+        "s2": "Karttan işaretinizi ekleyin veya kare bir tane yükleyin.",
+        "s3": "Kaydedin — okunamayan bir ayar hiç kaydedilmez."
       },
       "co-customers": {
-        "why": "Alıcılardan mesajlar: alıcı başına tek bir sohbet, mağazanız tek bir sesle yanıt verir",
-        "s1": "Yeni bir sohbeti okuyun — kutucuk okunmamış olanları gösterir",
-        "s2": "Yanıtlayın; alıcı çalışanı değil mağazayı görür",
-        "s3": "Kapıyı suistimal eden bir alıcıyı, yalnızca sizin göreceğiniz bir gerekçeyle engelleyin"
+        "why": "Alıcılardan mesajlar: alıcı başına tek bir sohbet, mağazanız tek bir sesle yanıt verir.",
+        "s1": "Yeni bir sohbeti okuyun — kutucuk okunmamış olanları gösterir.",
+        "s2": "Yanıtlayın; alıcı çalışanı değil mağazayı görür.",
+        "s3": "Kapıyı suistimal eden bir alıcıyı, yalnızca sizin göreceğiniz bir gerekçeyle engelleyin."
       },
       "co-reviews": {
-        "why": "Sattıklarınız hakkında yorumlar ve sorular, ve onların altında herkese açık yanıtınız",
-        "s1": "Bir yorumu okuyun: yalnızca onaylı bir satın alması olan bir alıcı yazabilir",
-        "s2": "Bir kez yanıtlayın — yanıtınızdan sonra alıcı metni düzenleyemez",
-        "s3": "Yorumu kuralları çiğniyorsa platforma şikâyet edin; yalnızca sözünüze dayanarak gizlemiyoruz"
+        "why": "Sattıklarınız hakkında yorumlar ve sorular, ve onların altında herkese açık yanıtınız.",
+        "s1": "Bir yorumu okuyun: yalnızca onaylı bir satın alması olan bir alıcı yazabilir.",
+        "s2": "Bir kez yanıtlayın — yanıtınızdan sonra alıcı metni düzenleyemez.",
+        "s3": "Yorumu kuralları çiğniyorsa platforma şikâyet edin; yalnızca sözünüze dayanarak gizlemiyoruz."
       },
       "co-crm": {
-        "why": "Alıcılarınız gruplar hâlinde: müdavimler, yeni, uyuyanlar, satın alma yapmamış takipçiler. Gruplar bir gönderimi daraltır, asla genişletmez",
-        "s1": "İçindekileri ve kaç kişiye yazılabildiğini görmek için bir grubu açın",
-        "s2": "Mağazanızdaki satın alma geçmişi için bir alıcının kartını açın",
-        "s3": "Bir gruba teklif gönderin — yalnızca takipçilere, ve günlük kotayı tüketir"
+        "why": "Alıcılarınız gruplar hâlinde: müdavimler, yeni, uyuyanlar, satın alma yapmamış takipçiler. Gruplar bir gönderimi daraltır, asla genişletmez.",
+        "s1": "İçindekileri ve kaç kişiye yazılabildiğini görmek için bir grubu açın.",
+        "s2": "Mağazanızdaki satın alma geçmişi için bir alıcının kartını açın.",
+        "s3": "Bir gruba teklif gönderin — yalnızca takipçilere, ve günlük kotayı tüketir."
       },
       "co-sales": {
-        "why": "Kasa: bir satış ürünü raftan düşürür ve fiş keser. Para platformun dışında alınır",
-        "s1": "Rafı, ürünü ve miktarı seçin; fiyat teklifinizden gelir",
-        "s2": "Alıcının nasıl ödediğini yazın — nakit, kart, havale veya kripto",
-        "s3": "Satışı kaydedin; fiş bir numara alır ve stok düşer",
-        "s4": "Alıcının fişi hesabında saklayabilmesi için fişin QR kodunu gösterin"
+        "why": "Kasa: bir satış ürünü raftan düşürür ve fiş keser. Para platformun dışında alınır.",
+        "s1": "Rafı, ürünü ve miktarı seçin; fiyat teklifinizden gelir.",
+        "s2": "Alıcının nasıl ödediğini yazın — nakit, kart, havale veya kripto.",
+        "s3": "Satışı kaydedin; fiş bir numara alır ve stok düşer.",
+        "s4": "Alıcının fişi hesabında saklayabilmesi için fişin QR kodunu gösterin."
       },
       "co-returns": {
-        "why": "Alıcılardan iade talepleri, yanıtınız ve reddederseniz ortaya çıkacak uyuşmazlık",
-        "s1": "Talebi okuyun: alıcı gerekçeyi yazar ve fotoğraf ekleyebilir",
-        "s2": "Kabul edin — bu fişi iptal eder ve malları stoğa iade eder",
-        "s3": "Gerekçeyle reddedin; ardından alıcı platformdan devreye girmesini isteyebilir"
+        "why": "Alıcılardan iade talepleri, yanıtınız ve reddederseniz ortaya çıkacak uyuşmazlık.",
+        "s1": "Talebi okuyun: alıcı gerekçeyi yazar ve fotoğraf ekleyebilir.",
+        "s2": "Kabul edin — bu fişi iptal eder ve malları stoğa iade eder.",
+        "s3": "Gerekçeyle reddedin; ardından alıcı platformdan devreye girmesini isteyebilir."
       },
       "co-reports": {
-        "why": "Döneme göre rakamlar: fişler, ciro, vergi, indirimler, cashback; güne, ödeme yöntemine, noktaya ve kasiyere göre",
-        "s1": "Bir dönem seçin ve özeti okuyun",
-        "s2": "Muhasebeciniz için fişleri veya satırları bir dosya olarak dışa aktarın",
-        "s3": "Kendi sisteminizin aynı rakamları okuması gerekiyorsa bir API anahtarı çıkarın"
+        "why": "Döneme göre rakamlar: fişler, ciro, vergi, indirimler, cashback; güne, ödeme yöntemine, noktaya ve kasiyere göre.",
+        "s1": "Bir dönem seçin ve özeti okuyun.",
+        "s2": "Muhasebeciniz için fişleri veya satırları bir dosya olarak dışa aktarın.",
+        "s3": "Kendi sisteminizin aynı rakamları okuması gerekiyorsa bir API anahtarı çıkarın."
       },
       "co-crypto": {
-        "why": "Coin muhasebesi: adresler, gelen ödemeler, dönüşümler, çekimler ve kendi kayıtlarınıza göre kur farkı",
-        "s1": "Bir alım adresi ekleyin — ağ için biçimini kontrol ediyoruz",
-        "s2": "Kasanın görmediği işlemleri kaydedin: dönüşümler ve çekimler",
-        "s3": "Yaptırım kontrolünü izleyin: eşleşme satırı işaretler, engellemez"
+        "why": "Coin muhasebesi: adresler, gelen ödemeler, dönüşümler, çekimler ve kendi kayıtlarınıza göre kur farkı.",
+        "s1": "Bir alım adresi ekleyin — ağ için biçimini kontrol ediyoruz.",
+        "s2": "Kasanın görmediği işlemleri kaydedin: dönüşümler ve çekimler.",
+        "s3": "Yaptırım kontrolünü izleyin: eşleşme satırı işaretler, engellemez."
       },
       "co-accounting": {
-        "why": "İlk hat muhasebesi: çift taraflı kayıt günlüğü ve arkalarındaki birincil belgeler, devretmeye hazır",
-        "s1": "Muhasebe para birimini adlandırın — olmadan toplamlar yoktur",
-        "s2": "Günlüğü okuyun: her kayıt bir fişten, bir hareketten veya bir coin işleminden gelir",
+        "why": "İlk hat muhasebesi: çift taraflı kayıt günlüğü ve arkalarındaki birincil belgeler, devretmeye hazır.",
+        "s1": "Muhasebe para birimini adlandırın — olmadan toplamlar yoktur.",
+        "s2": "Günlüğü okuyun: her kayıt bir fişten, bir hareketten veya bir coin işleminden gelir.",
         "s3": "Yevmiyeyi muhasebeciniz veya danışmanınız için bir dosya olarak dışa aktarın.",
         "s4": "Danışman bittiğini söylediğinde ayı kapatın."
       },
@@ -14616,91 +14617,91 @@
       "co-staff": {
         "why": "İstihdam sözleşmeleri: sözleşmeyle işe alma, ülkenin ihbar süresi ve yazılı bildirimle ayrılma.",
         "s1": "Bir sözleşme hazırlayın: rol, ücret oranı ve ihbar süresi.",
-        "s2": "Bunu kişiye gönderin; onun imzası ekip üyeliğini oluşturur",
-        "s3": "İşletme tarafında imzalayın — iki imza da zaman damgalıdır"
+        "s2": "Bunu kişiye gönderin; onun imzası ekip üyeliğini oluşturur.",
+        "s3": "İşletme tarafında imzalayın — iki imza da zaman damgalıdır."
       },
       "co-timesheet": {
-        "why": "Zaten kaydettiğiniz verilerden sayılan, ay bazında çalışma süresi ve tahakkuklar: dersler, manuel girişler, makbuzlar ve fiiller",
-        "s1": "Başka hiçbir iz bırakmayan işler için kişilere manuel süre kaydedin",
-        "s2": "Ayı okuyun: günler, saatler ve her sözleşme için tahakkuk",
-        "s3": "Muhasebeciniz için puantajı dışa aktarın",
-        "s4": "Ödemelerin burada yapılmadığını unutmayın — henüz cüzdan yok"
+        "why": "Zaten kaydettiğiniz verilerden sayılan, ay bazında çalışma süresi ve tahakkuklar: dersler, manuel girişler, makbuzlar ve fiiller.",
+        "s1": "Başka hiçbir iz bırakmayan işler için kişilere manuel süre kaydedin.",
+        "s2": "Ayı okuyun: günler, saatler ve her sözleşme için tahakkuk.",
+        "s3": "Muhasebeciniz için puantajı dışa aktarın.",
+        "s4": "Ödemelerin burada yapılmadığını unutmayın — henüz cüzdan yok."
       },
       "co-tasks": {
-        "why": "Ekip içi görevlendirmeler: kim neyi, ne zamana kadar yapmalı ve kimin kabul ettiği",
-        "s1": "Öncelik, son tarih ve sorumlu kişiyle bir görev oluşturun",
-        "s2": "Görevi yapan kişi alır, üzerinde çalışır ve teslim eder",
-        "s3": "Bir başkası işi kabul eder — teslim eden kişi edemez"
+        "why": "Ekip içi görevlendirmeler: kim neyi, ne zamana kadar yapmalı ve kimin kabul ettiği.",
+        "s1": "Öncelik, son tarih ve sorumlu kişiyle bir görev oluşturun.",
+        "s2": "Görevi yapan kişi alır, üzerinde çalışır ve teslim eder.",
+        "s3": "Bir başkası işi kabul eder — teslim eden kişi edemez."
       },
       "co-chat": {
-        "why": "Tüm ekip için tek bir oda; görevlendirme olmayan konuşmaların yarısı burada olur",
-        "s1": "Odaya yazın — izleyiciler dahil her üye okur",
-        "s2": "Bir kişiden @ ile bahsederek ona bildirim gönderin",
-        "s3": "Kendi mesajınızı geri çekin; sahibi herkesinkini geri çekebilir"
+        "why": "Tüm ekip için tek bir oda; görevlendirme olmayan konuşmaların yarısı burada olur.",
+        "s1": "Odaya yazın — izleyiciler dahil her üye okur.",
+        "s2": "Bir kişiden @ ile bahsederek ona bildirim gönderin.",
+        "s3": "Kendi mesajınızı geri çekin; sahibi herkesinkini geri çekebilir."
       },
       "co-automation": {
-        "why": "Kendi olgularınıza göre hareket eden kurallar: işletmede bir şey olduğunda, ardından bir eylem gelir. Artı kendi sistemlerinize giden dış bildirimler",
-        "s1": "İşletmenin ne kaydettiğini görmek için olay akışını okuyun",
-        "s2": "Bir kural kurun: olayı, koşulu ve tek bir eylemi seçin",
-        "s3": "Dış bir sistemin aynı olayları duyması gerekiyorsa imzalı bir webhook ekleyin"
+        "why": "Kendi olgularınıza göre hareket eden kurallar: işletmede bir şey olduğunda, ardından bir eylem gelir. Artı kendi sistemlerinize giden dış bildirimler.",
+        "s1": "İşletmenin ne kaydettiğini görmek için olay akışını okuyun.",
+        "s2": "Bir kural kurun: olayı, koşulu ve tek bir eylemi seçin.",
+        "s3": "Dış bir sistemin aynı olayları duyması gerekiyorsa imzalı bir webhook ekleyin."
       },
       "co-policies": {
-        "why": "Yeni pasaportlar ve tekliflere varsayılanları dolduran ve kendi personeliniz için cashback limitlerini belirleyen şablonlar",
-        "s1": "Bir şablon oluşturun veya hazır dört taneden birini alın",
-        "s2": "Onu varsayılan yapın veya bir katalog kategorisine bağlayın",
-        "s3": "Cashback aralığını belirleyin — personeliniz bunun dışına çıkamaz"
+        "why": "Yeni pasaportlar ve tekliflere varsayılanları dolduran ve kendi personeliniz için cashback limitlerini belirleyen şablonlar.",
+        "s1": "Bir şablon oluşturun veya hazır dört taneden birini alın.",
+        "s2": "Onu varsayılan yapın veya bir katalog kategorisine bağlayın.",
+        "s3": "Cashback aralığını belirleyin — personeliniz bunun dışına çıkamaz."
       },
       "co-journal": {
-        "why": "Kim neyi, ne zaman değiştirdi — her biri tek, değiştirilemez bir satırda. Bir pasaportun veya stok hareketinin geçmişinin yerini almaz",
-        "s1": "Ekip ne yaptı görmek için son girdileri okuyun",
-        "s2": "Beklemediğiniz bir değişikliğin yazarını bulun",
-        "s3": "Kayıtların asla düzenlenmediğini veya silinmediğini unutmayın"
+        "why": "Kim neyi, ne zaman değiştirdi — her biri tek, değiştirilemez bir satırda. Bir pasaportun veya stok hareketinin geçmişinin yerini almaz.",
+        "s1": "Ekip ne yaptı görmek için son girdileri okuyun.",
+        "s2": "Beklemediğiniz bir değişikliğin yazarını bulun.",
+        "s3": "Kayıtların asla düzenlenmediğini veya silinmediğini unutmayın."
       },
       "launch-profile": {
-        "why": "İlk adım: vitrinde kim olduğunuz — alıcıların gördüğü ad, şehir, açıklama ve logo",
-        "s1": "Vitrin adını ve şehri doldurun",
-        "s2": "Bir açıklama ve logo ekleyin — bunlar olmadan kart boş görünür",
-        "s3": "Ödemeleri kabul edecekseniz doğrulama için belgeleri gönderin",
-        "s4": "Kritik alanlar moderasyondan geçer; logo ve çalışma saatleri geçmez"
+        "why": "İlk adım: vitrinde kim olduğunuz — alıcıların gördüğü ad, şehir, açıklama ve logo.",
+        "s1": "Vitrin adını ve şehri doldurun.",
+        "s2": "Bir açıklama ve logo ekleyin — bunlar olmadan kart boş görünür.",
+        "s3": "Ödemeleri kabul edecekseniz doğrulama için belgeleri gönderin.",
+        "s4": "Kritik alanlar moderasyondan geçer; logo ve çalışma saatleri geçmez."
       },
       "launch-activities": {
-        "why": "Panelin ne yaptığınızı bilmesini sağlar; böylece ihtiyacınız olan bölümleri gösterir, diğerlerini gizler",
-        "s1": "Bir veya daha fazla faaliyet türü seçin",
-        "s2": "Kaydedin — bölümler hemen görünür",
-        "s3": "Tahmin yanlışsa tek bir modülü elle açıp kapatın"
+        "why": "Panelin ne yaptığınızı bilmesini sağlar; böylece ihtiyacınız olan bölümleri gösterir, diğerlerini gizler.",
+        "s1": "Bir veya daha fazla faaliyet türü seçin.",
+        "s2": "Kaydedin — bölümler hemen görünür.",
+        "s3": "Tahmin yanlışsa tek bir modülü elle açıp kapatın."
       },
       "launch-place": {
-        "why": "Alıcıların sizi bulduğu yer: kripto haritada bir nokta ya da sadece çevrim içi",
-        "s1": "Adres ve çalışma saatleriyle bir nokta ekleyin",
-        "s2": "Moderasyonu bekleyin — yalnızca onaylı noktalar haritaya düşer",
-        "s3": "Yalnızca çevrim içi satış yapıyorsanız bu adımı atlayın"
+        "why": "Alıcıların sizi bulduğu yer: kripto haritada bir nokta ya da sadece çevrim içi.",
+        "s1": "Adres ve çalışma saatleriyle bir nokta ekleyin.",
+        "s2": "Moderasyonu bekleyin — yalnızca onaylı noktalar haritaya düşer.",
+        "s3": "Yalnızca çevrim içi satış yapıyorsanız bu adımı atlayın."
       },
       "launch-items": {
-        "why": "Ne sattığınız: şey için bir pasaport, fiyatınız ve nerede erişilebilir olduğu",
-        "s1": "Sihirbazla ilk pasaportu oluşturun",
-        "s2": "Fiyatınızı ve cashback oranını ayarlayın",
-        "s3": "Stoğu bir rafa koyun veya takvimde bir ders yayınlayın"
+        "why": "Ne sattığınız: şey için bir pasaport, fiyatınız ve nerede erişilebilir olduğu.",
+        "s1": "Sihirbazla ilk pasaportu oluşturun.",
+        "s2": "Fiyatınızı ve cashback oranını ayarlayın.",
+        "s3": "Stoğu bir rafa koyun veya takvimde bir ders yayınlayın."
       },
       "launch-marketing": {
-        "why": "İsteğe bağlı: takipçilere bir teklif ve kartınızda bir banner",
-        "s1": "Tarihlerle bir teklif oluşturun",
-        "s2": "Metin ve seslendirme ile banner kareleri ekleyin",
-        "s3": "Banner’ı moderasyona gönderin — teklifin buna ihtiyacı yok"
+        "why": "İsteğe bağlı: takipçilere bir teklif ve kartınızda bir banner.",
+        "s1": "Tarihlerle bir teklif oluşturun.",
+        "s2": "Metin ve seslendirme ile banner kareleri ekleyin.",
+        "s3": "Banner’ı moderasyona gönderin — teklifin buna ihtiyacı yok."
       },
       "launch-payments": {
-        "why": "'Öde' düğmesini açar: cüzdanınız, ödeme panelinde bir mağaza ve buradaki bağlantı numarası",
-        "s1": "İşletme doğrulamasını geçin — ondan önce ödemeler açılmaz",
-        "s2": "Cüzdanınızla ödeme panelinde bir mağaza oluşturun",
-        "s3": "Ödemeler sayfasından kodu mağaza bağlantı başlığına alın",
-        "s4": "Bağlantı numarasını ödemeler sayfasına yapıştırın",
-        "s5": "Düğmeyi kendi kartınızda bir alıcı görüyormuş gibi kontrol edin"
+        "why": "'Öde' düğmesini açar: cüzdanınız, ödeme panelinde bir mağaza ve buradaki bağlantı numarası.",
+        "s1": "İşletme doğrulamasını geçin — ondan önce ödemeler açılmaz.",
+        "s2": "Cüzdanınızla ödeme panelinde bir mağaza oluşturun.",
+        "s3": "Ödemeler sayfasından kodu mağaza bağlantı başlığına alın.",
+        "s4": "Bağlantı numarasını ödemeler sayfasına yapıştırın.",
+        "s5": "Düğmeyi kendi kartınızda bir alıcı görüyormuş gibi kontrol edin."
       },
       "launch-publish": {
-        "why": "Son adım: kartınız yayına açılır ve puanlarınız haritaya ulaşır",
-        "s1": "Kartın bir adı, bir şehri, bir açıklaması ve bir logosu olduğundan emin olun",
-        "s2": "Listeleme kararını bekleyin — bunu bir kişi verir",
-        "s3": "Reddedilirse nedeni okuyun ve tekrar gönderin",
-        "s4": "Kartın vitrine ve haritaya canlı çıkışını izleyin"
+        "why": "Son adım: kartınız yayına açılır ve puanlarınız haritaya ulaşır.",
+        "s1": "Kartın bir adı, bir şehri, bir açıklaması ve bir logosu olduğundan emin olun.",
+        "s2": "Listeleme kararını bekleyin — bunu bir kişi verir.",
+        "s3": "Reddedilirse nedeni okuyun ve tekrar gönderin.",
+        "s4": "Kartın vitrine ve haritaya canlı çıkışını izleyin."
       }
     }
   },
@@ -14757,10 +14758,10 @@
       "link_off": "Bu bağlantı mağaza panelinde kapatılmış.",
       "link_later": "Ödeme servisi cevap vermedi. Bir dakika sonra tekrar deneyin.",
       "code_required": "Kod, bağlantının adında değil. Oraya yazın ve tekrar deneyin.",
-      "same_link": "Bu bağlantı zaten bağlı",
-      "no_channel": "Önce Telegram veya doğrulanmış bir e‑posta ekleyin: paranın alıcısındaki değişiklik fark edilmelidir",
-      "contact_frozen": "Kişiniz bir günden daha kısa süre önce değişti — değişiklikler bir gün bekler",
-      "generic": "Bu işe yaramadı Deneyin tekrar",
+      "same_link": "Bu bağlantı zaten bağlı.",
+      "no_channel": "Önce Telegram veya doğrulanmış bir e‑posta ekleyin: paranın alıcısındaki değişiklik fark edilmelidir.",
+      "contact_frozen": "Kişiniz bir günden daha kısa süre önce değişti — değişiklikler bir gün bekler.",
+      "generic": "Bu işe yaramadı Deneyin tekrar.",
       "no_proposal": "Cüzdan henüz bir bağlantı göndermedi. Aşağıya bağlantı numarasını yapıştırın veya kodu cüzdanda tekrar tarayın."
     },
     "proposal": {

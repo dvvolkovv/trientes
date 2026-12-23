@@ -53,15 +53,15 @@
     "meta": {
       "title": "Trientes — hlavná kniha digitálnych mincí",
       "description": "Živé ceny, burzy, adresár fintechu a terénny krypto navigátor v {count} jazykoch.",
-      "pageDescription": "Trientes — živé ceny kryptomien, burzy, fintech adresár a terénny navigátor",
+      "pageDescription": "Trientes — živé ceny kryptomien, burzy, fintech adresár a terénny navigátor.",
       "coinTitle": "Cena, graf a trhové dáta {name} ({symbol})",
-      "coinDescription": "Aktuálna cena {name} ({symbol}), trhová kapitalizácia, 24h objem, ponuka, burzy a on-chain štatistiky na Trientes",
+      "coinDescription": "Aktuálna cena {name} ({symbol}), trhová kapitalizácia, 24h objem, ponuka, burzy a on-chain štatistiky na Trientes.",
       "exchangeTitle": "{name} — informácie o burze, objem, skóre dôvery",
-      "exchangeDescription": "{name} na Trientes — skóre dôvery, 24h objem, obchodné páry a zaradené mince",
+      "exchangeDescription": "{name} na Trientes — skóre dôvery, 24h objem, obchodné páry a zaradené mince.",
       "companyTitle": "{name} — krypto-friendly firma",
-      "companyDescription": "{name} prijíma krypto. Overený profil na Trientes",
+      "companyDescription": "{name} prijíma krypto. Overený profil na Trientes.",
       "fintechTitle": "{name} — fintech profil",
-      "fintechDescription": "{name} na Trientes — služby, podporované meny a kde je dostupná"
+      "fintechDescription": "{name} na Trientes — služby, podporované meny a kde je dostupná."
     },
     "products": "Produkty",
     "colors": {
@@ -118,15 +118,15 @@
     },
     "coins": "Mince",
     "footer": {
-      "focus": "Zamerané na sledovanie popredných Layer‑1 kryptomien",
+      "focus": "Zamerané na sledovanie popredných Layer‑1 kryptomien.",
       "sibling": "Sesterský projekt trientes.com",
       "account": "Účet",
       "data": "Dáta",
-      "dataNote": "Ceny cez CoinGecko + Binance WS. Obnovované každých 10 min, živé ticky pre top 20 cez SSE"
+      "dataNote": "Ceny cez CoinGecko + Binance WS. Obnovované každých 10 min, živé ticky pre top 20 cez SSE."
     },
     "notFound": {
       "title": "Stránka nebola nájdená",
-      "text": "Stránka, ktorú hľadáte, neexistuje alebo už nie je verejná",
+      "text": "Stránka, ktorú hľadáte, neexistuje alebo už nie je verejná.",
       "home": "Na domovskú stránku"
     }
   },
@@ -169,7 +169,7 @@
     "rank": "#",
     "name": "Názov",
     "price": "Cena",
-    "priceStale": "Posledná známa cena — už nejaký čas ju nikto nepotvrdil. Na stránke mince je uvedené, kedy bola naposledy potvrdená",
+    "priceStale": "Posledná známa cena — už nejaký čas ju nikto nepotvrdil. Na stránke mince je uvedené, kedy bola naposledy potvrdená.",
     "change1h": "1 h %",
     "change24h": "24 h %",
     "change7d": "7 d %",
@@ -286,7 +286,7 @@
       "claim_pending": "Niekto si už toto miesto nárokoval a preverujeme to.",
       "too_many_pending": "Máte príliš veľa miest čakajúcich na preskúmanie.",
       "type_invalid": "Nepodporovaný typ miesta.",
-      "name_required": "Miesto nemá názov — pridajte ho vo svojom účte",
+      "name_required": "Miesto nemá názov — pridajte ho vo svojom účte.",
       "coords_invalid": "Miesto nemá použiteľné súradnice.",
       "website_invalid": "Adresa webu nie je platná.",
       "logo_invalid": "Adresa loga nie je platná."
@@ -702,15 +702,15 @@
         "selected": "{count} vybraných",
         "reason": "Prečo je toto spam?",
         "close": "Zatvoriť ako spam ({count})",
-        "limit": "Naraz až {max} prípadov; žiadateľ nie je upozornený",
+        "limit": "Naraz až {max} prípadov; žiadateľ nie je upozornený.",
         "done": "{count} zatvorených ako spam",
         "error": {
           "empty": "Vyberte aspoň jeden prípad",
-          "too_many": "Príliš veľa naraz — najviac {max}",
-          "reason_too_short": "V pár slovách uveďte, prečo je to spam",
-          "not_spam_closable": "Prípady v tomto fronte nemožno zatvárať ako spam",
-          "not_found": "Niektoré z vybraných prípadov zmizli — obnovte stránku",
-          "no_access": "Nemáte oprávnenie zatvárať prípady v tomto fronte",
+          "too_many": "Príliš veľa naraz — najviac {max}.",
+          "reason_too_short": "V pár slovách uveďte, prečo je to spam.",
+          "not_spam_closable": "Prípady v tomto fronte nemožno zatvárať ako spam.",
+          "not_found": "Niektoré z vybraných prípadov zmizli — obnovte stránku.",
+          "no_access": "Nemáte oprávnenie zatvárať prípady v tomto fronte.",
           "failed": "Nepodarilo sa zatvoriť: {reason}"
         }
       }
@@ -884,7 +884,7 @@
         },
         "notePlaceholder": "Prečo? Povinné pri probléme alebo «nevzťahuje sa»",
         "checkedBy": "{name}",
-        "hint": "«Problém» neblokuje schválenie — je to dôvod na zamietnutie. Blokuje nezodpovedaná povinná kontrola",
+        "hint": "«Problém» neblokuje schválenie — je to dôvod na zamietnutie. Blokuje nezodpovedaná povinná kontrola.",
         "errors": {
           "note_required": "Napíšte dôvod — aspoň 3 znaky",
           "unknown_check": "Táto kontrola nepatrí k tomuto typu žiadosti",
@@ -895,7 +895,7 @@
       "docs": {
         "title": "Dokumenty",
         "summary": "{judged} z {total} posúdených",
-        "empty": "Zatiaľ žiadne dokumenty. Zobrazia sa tu z formulára KYB a z príloh žiadateľa — do samotného prípadu sa nič nenahráva",
+        "empty": "Zatiaľ žiadne dokumenty. Zobrazia sa tu z formulára KYB a z príloh žiadateľa — do samotného prípadu sa nič nenahráva.",
         "verdict": {
           "PENDING": "neposúdené",
           "ACCEPTED": "prijaté",
@@ -1155,8 +1155,8 @@
         "locale": "Jazyk môjho účtu",
         "body": "Čo používateľ napísal",
         "sent": "Odoslané",
-        "hint": "Osoba si číta vaše odpovede vo vlákne vyššie; uzavretie žiadosti jej zároveň odošle jedno upozornenie v jazyku jej účtu",
-        "singleSignOff": "Žiadosť o podporu potrebuje jeden podpis: jej uzavretie nič nezverejní"
+        "hint": "Osoba si číta vaše odpovede vo vlákne vyššie; uzavretie žiadosti jej zároveň odošle jedno upozornenie v jazyku jej účtu.",
+        "singleSignOff": "Žiadosť o podporu potrebuje jeden podpis: jej uzavretie nič nezverejní."
       },
       "dispute": {
         "title": "Spor o vrátenie",
@@ -1165,7 +1165,7 @@
         "sellerAnswer": "Odpoveď predajcu",
         "silent": "mlčí — neodpovedal včas",
         "noPhotos": "Nie sú priložené žiadne fotografie",
-        "hint": "Schválením potvrdíte vrátenie a zrušíte príjem predajcu; zamietnutím ponecháte v platnosti odmietnutie. Trientes s peniazmi nemanipuluje: vrátenie ide rovnakou cestou ako platba",
+        "hint": "Schválením potvrdíte vrátenie a zrušíte príjem predajcu; zamietnutím ponecháte v platnosti odmietnutie. Trientes s peniazmi nemanipuluje: vrátenie ide rovnakou cestou ako platba.",
         "consumerBody": "Ochrana spotrebiteľa v {country}",
         "state": {
           "waiting": "čaká sa na predajcu",
@@ -1564,25 +1564,25 @@
         "reviewed_invalid": "Vyberte platný dátum.",
         "not_owner": "Iba vlastník platformy môže upravovať profily krajín.",
         "unauth": "Prihláste sa znova.",
-        "rate_invalid": "Zadajte mieru ako číslo menšie než 100, s najviac jedným desatinným miestom",
-        "rate_duplicate": "Dva riadky majú rovnakú mieru — ponechajte jeden",
+        "rate_invalid": "Zadajte mieru ako číslo menšie než 100, s najviac jedným desatinným miestom.",
+        "rate_duplicate": "Dva riadky majú rovnakú mieru — ponechajte jeden.",
         "activity_invalid": "Neznáma aktivita",
-        "regime_invalid": "Vyberte režim zo zoznamu",
-        "currency_invalid": "Mena je trojznakový kód, napríklad EUR",
-        "limit_invalid": "Zadajte hranicu ako celé číslo",
-        "bookkeeping_invalid": "Neznámy typ účtovníctva",
+        "regime_invalid": "Vyberte režim zo zoznamu.",
+        "currency_invalid": "Mena je trojznakový kód, napríklad EUR.",
+        "limit_invalid": "Zadajte hranicu ako celé číslo.",
+        "bookkeeping_invalid": "Neznámy typ účtovníctva.",
         "filing_invalid": "Neznáme obdobie podania",
         "receipt_field_invalid": "Neznáme pole účtenky",
-        "tax_reviewed_invalid": "Skontrolujte dátum daňovej kontroly"
+        "tax_reviewed_invalid": "Skontrolujte dátum daňovej kontroly."
       },
       "tax": {
         "title": "Daňový profil krajiny",
-        "subtitle": "Vyplnené platformou spolu s daňovým poradcom tejto krajiny. Predajcovia to vidia ako usmernenie a sami to potvrdzujú: my robíme výpočty a vytlačíme to, čo predajca deklaruje – neuplatňujeme daňové právo",
+        "subtitle": "Vyplnené platformou spolu s daňovým poradcom tejto krajiny. Predajcovia to vidia ako usmernenie a sami to potvrdzujú: my robíme výpočty a vytlačíme to, čo predajca deklaruje – neuplatňujeme daňové právo.",
         "rates": "Sadzby DPH a činnosti, na ktoré sa vzťahujú",
         "ratePercent": "Sadzba, percentá",
         "addRate": "Pridať sadzbu",
         "removeRate": "Odstrániť",
-        "generalHint": "Nie je vybraná žiadna činnosť — ide o všeobecnú sadzbu krajiny; sadzba s činnosťami má pred ňou prednosť",
+        "generalHint": "Nie je vybraná žiadna činnosť — ide o všeobecnú sadzbu krajiny; sadzba s činnosťami má pred ňou prednosť.",
         "activity": {
           "goods": "Tovar",
           "services": "Služby",
@@ -1595,20 +1595,20 @@
         "regimeNone": "Nenastavené",
         "regimeVat": "Platca DPH",
         "regimeNotVat": "Nie je platiteľom DPH (malý podnik)",
-        "regimeHint": "Blok na príjemke pozná iba dva režimy: tlačiť DPH alebo nie. Malý podnik oslobodený od DPH je druhý režim plus prah uvedený nižšie",
+        "regimeHint": "Blok na príjemke pozná iba dva režimy: tlačiť DPH alebo nie. Malý podnik oslobodený od DPH je druhý režim plus prah uvedený nižšie.",
         "currency": "Mena hraníc",
-        "currencyHint": "Hranica 55 000 bez meny nie je číslo",
+        "currencyHint": "Hranica 55 000 bez meny nie je číslo.",
         "smallBusinessLimit": "Prah pre malý podnik",
         "smallBusinessNote": "Poznámka k režimu malého podniku",
         "ossLimit": "Hranica OSS",
         "cashRegisterLimit": "Hranica pre registračnú pokladnicu",
-        "cashRegisterHint": "Obrat, od ktorého krajina vyžaduje certifikovanú registračnú pokladnicu. My ho iba zobrazujeme: účtenka Trientes nie je podpísaná",
+        "cashRegisterHint": "Obrat, od ktorého krajina vyžaduje certifikovanú registračnú pokladnicu. My ho iba zobrazujeme: účtenka Trientes nie je podpísaná.",
         "bookkeeping": "Typ účtovníctva",
         "bookkeepingKind": {
           "SIMPLE": "Príjmy a výdavky",
           "DOUBLE": "Podvojné účtovníctvo s ročnou závierkou"
         },
-        "bookkeepingHint": "Referencia pre predajcu a pre účtovný modul; zatiaľ sa z toho nič nepočíta",
+        "bookkeepingHint": "Referencia pre predajcu a pre účtovný modul; zatiaľ sa z toho nič nepočíta.",
         "bookkeepingLimit": "Hranica pre podvojné účtovníctvo",
         "vatFiling": "Daňové priznanie k DPH",
         "filing": {
@@ -1632,10 +1632,10 @@
           "buyerOnRequest": "Údaje kupujúceho na požiadanie",
           "signature": "Podpis certifikovaného registra"
         },
-        "receiptHint": "Zoznam pre predávajúceho: hovorí, čo krajina očakáva od dokladu. Samotný doklad nemení — nesľubujeme, čo údaje neobsahujú",
+        "receiptHint": "Zoznam pre predávajúceho: hovorí, čo krajina očakáva od dokladu. Samotný doklad nemení — nesľubujeme, čo údaje neobsahujú.",
         "taxReviewedOn": "Daňová časť skontrolovaná",
         "taxReviewedNote": "Kto kontroloval daňovú časť",
-        "reviewHint": "Vlastné dátumy: produktové pravidlá kontroluje právnik, daňovú časť daňový poradca danej krajiny"
+        "reviewHint": "Vlastné dátumy: produktové pravidlá kontroluje právnik, daňovú časť daňový poradca danej krajiny."
       }
     },
     "loyalty": {
@@ -1791,13 +1791,13 @@
         "volume24h": "24h objem"
       },
       "pairsCount": "{count} stabilných párov na tejto burze",
-      "note": "Čísla pochádzajú zo snímky vlastného tickeru burzy, nie z nášho indexu. Pár, ktorého cena sa odlišuje od našej referencie o viac než 25 %, je vynechaný: rovnaký ticker môže na burze patriť inému aktívu",
-      "unverified": "{count} ďalších mincí sa tu obchoduje, ale sú skryté — nemáme čerstvú referenčnú cenu, aby sme ich odlíšili od aktív s rovnakým tickerom",
-      "unreachable": "Burza práve neodpovedala — zoznam bude čoskoro späť"
+      "note": "Čísla pochádzajú zo snímky vlastného tickeru burzy, nie z nášho indexu. Pár, ktorého cena sa odlišuje od našej referencie o viac než 25 %, je vynechaný: rovnaký ticker môže na burze patriť inému aktívu.",
+      "unverified": "{count} ďalších mincí sa tu obchoduje, ale sú skryté — nemáme čerstvú referenčnú cenu, aby sme ich odlíšili od aktív s rovnakým tickerom.",
+      "unreachable": "Burza práve neodpovedala — zoznam bude čoskoro späť."
     },
     "pairs": {
       "title": "Obchodné páry",
-      "empty": "Trhové dáta sa indexujú — vráťte sa čoskoro",
+      "empty": "Trhové dáta sa indexujú — vráťte sa čoskoro.",
       "topN": "Top {count} podľa objemu",
       "newBadge": "NOVÉ",
       "columns": {
@@ -1973,7 +1973,7 @@
     "ownListing": "Vlastné zaradenie",
     "showcasePhotos": "Fotky",
     "openCompany": "Profil spoločnosti",
-    "claimTitle": "Toto miesto si na Trientes ešte nikto nenárokoval",
+    "claimTitle": "Toto miesto si na Trientes ešte nikto nenárokoval.",
     "claimCta": "Toto je môj podnik",
     "routeOnMap": "Zobraziť na mape",
     "pageOf": "Strana {n} z {total}",
@@ -1985,7 +1985,7 @@
     "handoffApple": "Navigovať v Apple Mapách",
     "handoffGoogle": "Navigovať v Mapách Google",
     "handoffWeb": "Otvoriť v Mapách Google",
-    "handoffHint": "Odošle cieľ do vstavaného navigátora vo vašom telefóne — toho, ktorý sa zobrazuje v CarPlay a Android Auto",
+    "handoffHint": "Odošle cieľ do vstavaného navigátora vo vašom telefóne — toho, ktorý sa zobrazuje v CarPlay a Android Auto.",
     "rerouting": "Prepočítavanie trasy…",
     "zoomOut": "Oddialiť",
     "zoomIn2": "Priblížiť",
@@ -2664,7 +2664,7 @@
       "profile": {
         "title": "Usmernenie z profilu krajiny",
         "regime": "Navrhovaný režim pre vašu krajinu: {regime}",
-        "needsReview": "Váš režim sa líši od odporúčaného pre túto krajinu — vyžaduje kontrolu účtovníkom. Sami nič nemeníme",
+        "needsReview": "Váš režim sa líši od odporúčaného pre túto krajinu — vyžaduje kontrolu účtovníkom. Sami nič nemeníme.",
         "activity": {
           "goods": "Tovar",
           "services": "Služby",
@@ -2701,7 +2701,7 @@
     },
     "coinsFromAcquiringHint": "O tom, ktorými mincami môže kupujúci presne zaplatiť, rozhoduje platobná služba, nie vy. Pripojte prijímanie platieb a vaša karta zobrazí aktuálny zoznam tejto služby — dovtedy bude jednoducho uvádzať: prijímame krypto.",
     "paymentMethods": "Iné spôsoby platby",
-    "bannerPreview": "Takto návštevníci vidia váš banner. Ťuknutím sa položka otvorí",
+    "bannerPreview": "Takto návštevníci vidia váš banner. Ťuknutím sa položka otvorí.",
     "dashboard": {
       "heading": "Pracovný deň",
       "part": {
@@ -2751,15 +2751,15 @@
         "hr": "Personál a pracovný čas"
       },
       "error": {
-        "activity_invalid": "Jednu zo zvolených aktivít nepoznáme. Obnovte stránku a skúste to znova",
-        "module_invalid": "Tento modul nepoznáme",
-        "core_locked": "Jadro sa nedá vypnúť",
-        "forbidden": "Aktivity a moduly môže meniť iba vlastník",
+        "activity_invalid": "Jednu zo zvolených aktivít nepoznáme. Obnovte stránku a skúste to znova.",
+        "module_invalid": "Tento modul nepoznáme.",
+        "core_locked": "Jadro sa nedá vypnúť.",
+        "forbidden": "Aktivity a moduly môže meniť iba vlastník.",
         "unauth": "Prihláste sa znova",
         "not_found": "Spoločnosť sa nenašla",
-        "mode_invalid": "Tento pracovný režim nepoznáme"
+        "mode_invalid": "Tento pracovný režim nepoznáme."
       },
-      "offCount": "Vypnuté sekcie: {count}. Otvorte ich, aby ste zapli pokladňu, reporty alebo platby",
+      "offCount": "Vypnuté sekcie: {count}. Otvorte ich, aby ste zapli pokladňu, reporty alebo platby.",
       "mode": {
         "heading": "Pracovný režim",
         "hint": "Režim iba reklama znamená bez pokladne, bez výkazov a bez prijímania platieb — účet ponechá výklad a mapu. Režim môžete kedykoľvek zmeniť.",
@@ -2797,23 +2797,23 @@
         "items": "Vytvorte prvý pas s jeho cenou — to je to, čo sa zobrazuje vo výklade.",
         "marketing": "Promo, banner na karte alebo miera cashbacku.",
         "payments": "Pripojte platobný odkaz, aby sa na karte zobrazilo tlačidlo Zaplatiť.",
-        "publish": "Odoslať žiadosť, keď je karta pripravená"
+        "publish": "Odoslať žiadosť, keď je karta pripravená."
       },
       "doneHint": {
         "profile": "Podrobnosti sú vyplnené",
         "activities": "Činnosti sú vybrané, účet je im prispôsobený.",
-        "place": "Karta je vyplnená a miesto je na mape",
-        "items": "Je čo predávať a je to dostupné",
-        "marketing": "Marketing bol spustený",
-        "payments": "Platby sa prijímajú",
-        "publish": "Spoločnosť je vo výklade"
+        "place": "Karta je vyplnená a miesto je na mape.",
+        "items": "Je čo predávať a je to dostupné.",
+        "marketing": "Marketing bol spustený.",
+        "payments": "Platby sa prijímajú.",
+        "publish": "Spoločnosť je vo výklade."
       },
       "waiting": {
-        "publish": "Žiadosť je u moderátora — od vás nie je nič potrebné"
+        "publish": "Žiadosť je u moderátora — od vás nie je nič potrebné."
       },
       "blocked": {
-        "kyb": "Otvorí sa po schválení kontroly spoločnosti (KYB)",
-        "suspended": "Spoločnosť bola dohľadom stiahnutá z výkladu — dôvod je uvedený na karte"
+        "kyb": "Otvorí sa po schválení kontroly spoločnosti (KYB).",
+        "suspended": "Spoločnosť bola dohľadom stiahnutá z výkladu — dôvod je uvedený na karte."
       },
       "need": {
         "displayName": "zobrazované meno",
@@ -2829,10 +2829,10 @@
       },
       "kyb": {
         "heading": "Kontrola spoločnosti (KYB)",
-        "none": "Nepodaný. Je potrebný na prijímanie platieb, a nie je potrebný pre výklad ani pokladňu",
-        "waiting": "Dokumenty sú u moderátora — od vás nie je nič potrebné",
-        "approved": "Schválený. Prijímanie platieb je otvorené",
-        "rejected": "Kontrola nebola akceptovaná. Opravte to, čo je uvedené nižšie, a odošlite znova",
+        "none": "Nepodaný. Je potrebný na prijímanie platieb, a nie je potrebný pre výklad ani pokladňu.",
+        "waiting": "Dokumenty sú u moderátora — od vás nie je nič potrebné.",
+        "approved": "Schválený. Prijímanie platieb je otvorené.",
+        "rejected": "Kontrola nebola akceptovaná. Opravte to, čo je uvedené nižšie, a odošlite znova.",
         "cta": "Odoslať dokumenty"
       }
     },
@@ -2999,7 +2999,7 @@
         "last_owner": "Ste jediný vlastník — najprv odovzdajte spoločnosť.",
         "contract_live": "Pracujete tu na základe zmluvy — namiesto odchodu podajte výpoveď."
       },
-      "leaveBlockedByContract": "Tu pracujete na základe zmluvy: odchod vyžaduje výpoveď s výpovednou lehotou",
+      "leaveBlockedByContract": "Tu pracujete na základe zmluvy: odchod vyžaduje výpoveď s výpovednou lehotou.",
       "myContract": "Moja zmluva",
       "contractState": "Zmluva č. {number} · {state}",
       "openContract": "Otvoriť zmluvu"
@@ -3117,7 +3117,7 @@
     },
     "appearance": {
       "title": "Farby sekcií",
-      "subtitle": "Každej dlaždici priraďte farbu obrysu, ktorú ľahko rozpoznáte. Voľba je len na vás",
+      "subtitle": "Každej dlaždici priraďte farbu obrysu, ktorú ľahko rozpoznáte. Voľba je len na vás.",
       "reset": "Obnoviť všetky farby"
     },
     "security": {
@@ -3136,20 +3136,20 @@
         "rotate": "Presunúť na iný telefón",
         "disable": "Vypnúť",
         "disableSure": "Ťuknite znova na vypnutie",
-        "ownerOnly": "Iba vlastník môže vypnúť faktor pre zamestnanecký účet",
+        "ownerOnly": "Iba vlastník môže vypnúť faktor pre zamestnanecký účet.",
         "errors": {
-          "verify_first": "Najprv zadajte kód z vašej overovacej aplikácie",
-          "staff_owner_only": "Iba vlastník môže toto vypnúť pre zamestnanecký účet",
+          "verify_first": "Najprv zadajte kód z vašej overovacej aplikácie.",
+          "staff_owner_only": "Iba vlastník môže toto vypnúť pre zamestnanecký účet.",
           "no_access": "Nie ste prihlásení",
-          "not_enrolled": "Druhý faktor nie je nastavený"
+          "not_enrolled": "Druhý faktor nie je nastavený."
         }
       },
       "sessions": {
         "title": "Zariadenia a relácie",
-        "note": "Každé prihlásenie má vlastnú reláciu. Neuchovávame, odkiaľ ste sa prihlásili, takže okrem počtu aktívnych relácií nemáme čo zobraziť",
+        "note": "Každé prihlásenie má vlastnú reláciu. Neuchovávame, odkiaľ ste sa prihlásili, takže okrem počtu aktívnych relácií nemáme čo zobraziť.",
         "count": "Aktívne relácie: {count}",
         "signOutOthers": "Odhlásiť sa všade inde",
-        "aloneHere": "Toto je vaša jediná relácia",
+        "aloneHere": "Toto je vaša jediná relácia.",
         "closed": "Ukončené: {count}"
       }
     },
@@ -3249,7 +3249,7 @@
         "visibility_invalid": "Nastavenia viditeľnosti sa nepodarilo prečítať.",
         "level_invalid": "Neznáma úroveň viditeľnosti."
       },
-      "levelsHint": "„Spoločnosti“ znamenajú spoločnosti, s ktorými pracujete — tie, kde ste členom tímu",
+      "levelsHint": "„Spoločnosti“ znamenajú spoločnosti, s ktorými pracujete — tie, kde ste členom tímu.",
       "changedList": "Zmenené: {fields}"
     }
   },
@@ -3545,7 +3545,7 @@
     "officeHoursTitle": "Úradné hodiny",
     "officeHoursHint": "Čas, keď odpovedá telefón, email a personál. Obchodné hodiny sú uvedené pri každom predajnom mieste.",
     "documentsTitle": "Dokumenty",
-    "hoursFromCompany": "Otváracie hodiny spoločnosti — obchodné hodiny pre toto miesto nie sú nastavené",
+    "hoursFromCompany": "Otváracie hodiny spoločnosti — obchodné hodiny pre toto miesto nie sú nastavené.",
     "requisitesAndContacts": "Firemné údaje a kontakty",
     "pointsCount": "Miesta: {points} · mestá: {cities}",
     "pointsFieldHint": "Ťuknite na bod pre jeho adresu, otváracie hodiny a navigáciu na mapu. Nové miesta sa tu budú objavovať automaticky, ako bude sieť rásť.",
@@ -3710,7 +3710,8 @@
         "exchange_unreachable": "burza bola nedostupná, skúsime znova",
         "exchange_error": "burza vrátila nečitateľnú odpoveď, skúsime znova",
         "coin_closed": "vklady a výbery sú tu pozastavené",
-        "asset_closed": "obchodovanie je tu pozastavené"
+        "asset_closed": "obchodovanie je tu pozastavené",
+        "quote_refused": "Naša burza teraz nemohla oceniť tento pár – cena nižšie je posledná, ktorú potvrdila."
       },
       "otc": "OTC",
       "otcHint": "Over-the-counter: prostriedky sa vymieňajú priamo s poskytovateľom, mimo knihy objednávok.",
@@ -3731,7 +3732,7 @@
       "total": "Celkovo (od {date}): {amount} {symbol} ({count, plural, one {# prevod} few {# prevody} other {# prevodov}}), z toho prevody mosta Trientes: {ours} {symbol} ({oursCount})",
       "totalPartial": "Od {date}: {amount} {symbol} ({count, plural, one {# prevod} few {# prevody} other {# prevodov}}), z toho prevody mosta Trientes: {ours} {symbol} ({oursCount})",
       "last30": "Posledných 30 dní: {amount} {symbol} ({count, plural, one {# prevod} few {# prevody} other {# prevodov}}), z toho prevody mosta Trientes: {ours} {symbol} ({oursCount})",
-      "bigDays": "Veľké dni odrážajú individuálnych účastníkov, ktorí presúvajú prostriedky medzi vlastnými účtami",
+      "bigDays": "Veľké dni odrážajú individuálnych účastníkov, ktorí presúvajú prostriedky medzi vlastnými účtami.",
       "note": "Prevod cez most sú dva prevody v sieti Taler: používateľov na adresu objednávky a zmetenie mosta na spoločný účet. Druhý sa počíta ako Trientes, takže objem siete presahuje súčet prevodov cez most.",
       "noDay": "Služba ešte nepokryla celý interval 24 hodín, takže denný údaj zatiaľ nie je k dispozícii.",
       "chartTitle": "Prevody v sieti Taler, {symbol}",
@@ -3743,13 +3744,13 @@
       "windowDays": "Od {date}",
       "windowHours": "Zobrazených posledných 72 hodín",
       "asOf": "údaje k {at}",
-      "backfill": "Údaje od {date}; história sa ešte načítava"
+      "backfill": "Údaje od {date}; história sa ešte načítava."
     },
     "dexVolume": {
       "title": "24h objem na našej burze",
       "pairs": "Páry s obchodmi: {traded} z {total}",
       "clientTrades": "obchody klientov, sčítané naprieč každým párom tejto mince",
-      "rowNote": "Riadok Trientes DEX vyššie uvádza rovnaký súčet — zobrazený pár je ten, z ktorého pochádza naša cena",
+      "rowNote": "Riadok Trientes DEX vyššie uvádza rovnaký súčet — zobrazený pár je ten, z ktorého pochádza naša cena.",
       "rowNoteTransfers": "Riadok Trientes DEX vyššie zahŕňa túto sumu spolu s prevodmi mince medzi jej sieťami.",
       "none": "žiadne obchody za posledných 24 hodín",
       "via": "cez {coin}",
@@ -3818,7 +3819,7 @@
       "description": "Popis",
       "descriptionHint": "Aspoň 120 znakov, aby sa započítalo do úplnosti",
       "logo": "Logo",
-      "logoHint": "PNG, JPG alebo WebP, do 6 MB. Štvorec funguje najlepšie",
+      "logoHint": "PNG, JPG alebo WebP, do 6 MB. Štvorec funguje najlepšie.",
       "nativeCoin": "Natívna minca vlastného blockchainu (bez tokenového kontraktu)",
       "contract": "Kontrakt",
       "chain": "Reťazec",
@@ -3834,11 +3835,11 @@
       "totalSupply": "Celková ponuka",
       "maxSupply": "Maximálna ponuka",
       "excludedAddresses": "Adresy vylúčené z ponuky v obehu",
-      "excludedAddressesHint": "Po jednej na riadok: treasury, tím, burn adresa. Toto je metodika, ktorej čitatelia dôverujú",
+      "excludedAddressesHint": "Po jednej na riadok: treasury, tím, burn adresa. Toto je metodika, ktorej čitatelia dôverujú.",
       "emission": "Emisia",
       "burnMechanism": "Mechanizmus pálenia",
       "marketsLabel": "Kde sa obchoduje",
-      "marketsHint": "Uveďte burzy a pooly, na ktorých ste zaradení. Overíme ich podľa nášho agregátora",
+      "marketsHint": "Uveďte burzy a pooly, na ktorých ste zaradení. Overíme ich podľa nášho agregátora.",
       "exchangeName": "Burza",
       "pair": "Pár",
       "tradeUrl": "Odkaz na obchodovanie",
@@ -4806,7 +4807,7 @@
       }
     },
     "companyInvite": {
-      "text": "{company} vás pozýva, aby ste sa pripojili k ich tímu na Trientes. Otvorte sekciu „Môj účet“, aby ste pozvanie prijali alebo odmietli",
+      "text": "{company} vás pozýva, aby ste sa pripojili k ich tímu na Trientes. Otvorte sekciu „Môj účet“, aby ste pozvanie prijali alebo odmietli.",
       "subject": "Pozvánka do tímu od {company}"
     },
     "serviceOrder": {
@@ -4814,11 +4815,11 @@
       "body": "Vo vašej servisnej objednávke sa niečo pohlo: {what}."
     },
     "dossierRequest": {
-      "text": "{company} žiada prístup k vášmu spisu na Trientes. Otvorte Môj účet a povoľte všetky dokumenty, vybrané, alebo prístup odmietnite",
+      "text": "{company} žiada prístup k vášmu spisu na Trientes. Otvorte Môj účet a povoľte všetky dokumenty, vybrané, alebo prístup odmietnite.",
       "subject": "Žiadosť o prístup k spisu od {company}"
     },
     "dossierGranted": {
-      "text": "Špecialista vám na Trientes sprístupnil svoj spis. Otvorte firemný účet a prečítajte si ho",
+      "text": "Špecialista vám na Trientes sprístupnil svoj spis. Otvorte firemný účet a prečítajte si ho.",
       "subject": "Prístup k spisu povolený"
     },
     "dossierDenied": {
@@ -4832,7 +4833,7 @@
       },
       "seller_joined": {
         "subject": "Nový predajca na vašom pase: {name}",
-        "body": "K pasu „{name}“ ({number}) bola pripojená nová ponuka. Predajca: {actor}"
+        "body": "K pasu „{name}“ ({number}) bola pripojená nová ponuka. Predajca: {actor}."
       },
       "revision_proposed": {
         "subject": "Navrhnutá úprava pre {name}",
@@ -4912,7 +4913,7 @@
         "subject": "Pripomienka: {name} o {when}",
         "body": "{company} · „{name}”\n{when}\n{place}",
         "link": "Odkaz na stream: {url}",
-        "linkSoon": "Odkaz na stream sa zobrazí v Môj účet {min} min pred začiatkom"
+        "linkSoon": "Odkaz na stream sa zobrazí v Môj účet {min} min pred začiatkom."
       },
       "cancelledBatch": {
         "subject": "Zrušené hodiny: {name}",
@@ -4920,7 +4921,7 @@
       },
       "waitlistOffer": {
         "subject": "Uvoľnilo sa miesto: {name}",
-        "body": "Uvoľnilo sa miesto na „{name}“ ({company}), {when}.\n\nDržíme ho pre vás do {until}. Zoberte si ho v Môj účet, inak pôjde ďalšiemu vo fronte"
+        "body": "Uvoľnilo sa miesto na „{name}“ ({company}), {when}.\n\nDržíme ho pre vás do {until}. Zoberte si ho v Môj účet, inak pôjde ďalšiemu vo fronte."
       },
       "waitlistCancelled": {
         "subject": "Zrušená hodina: {name}",
@@ -4928,11 +4929,11 @@
       },
       "contactsAsked": {
         "subject": "{company} žiada vaše kontakty",
-        "body": "Štúdio {company} by rado videlo vaše telefónne číslo a email, aby vás mohlo kontaktovať ohľadom lekcií. Vy rozhodnete: otvoríte ich v Môj účet, v „Moje lekcie“, alebo necháte iba správy v Trientes"
+        "body": "Štúdio {company} by rado videlo vaše telefónne číslo a email, aby vás mohlo kontaktovať ohľadom lekcií. Vy rozhodnete: otvoríte ich v Môj účet, v „Moje lekcie“, alebo necháte iba správy v Trientes."
       },
       "remindManual": {
         "subject": "Pripomenutie: {name}",
-        "body": "{company} vám pripomína {name} dňa {when}"
+        "body": "{company} vám pripomína {name} dňa {when}."
       },
       "thanks": {
         "subject": "Ďakujeme, že ste prišli: {name}",
@@ -4941,14 +4942,14 @@
       "praise": {
         "subject": "Pochvala od učiteľa: {name}",
         "mark": "Pochvala od učiteľa:",
-        "markPlain": "Vašu prácu v tomto kurze učiteľ pochválil",
+        "markPlain": "Vašu prácu v tomto kurze učiteľ pochválil.",
         "body": "{company} · „{name}“\n\nVašu prácu v tomto kurze učiteľ pochválil."
       }
     },
     "passes": {
       "issued": {
         "subject": "Vaša permanentka v {company}",
-        "body": "Vstupenka od {company}: {name} ({terms}).\n\nAktivačný kód: {code}\n\nAktivujte ju vo svojom účte Trientes — platnosť sa začne v tom momente. Kód funguje do {until}"
+        "body": "Vstupenka od {company}: {name} ({terms}).\n\nAktivačný kód: {code}\n\nAktivujte ju vo svojom účte Trientes — platnosť sa začne v tom momente. Kód funguje do {until}."
       },
       "visit": {
         "subject": "Na vašej permanentke bola započítaná návšteva",
@@ -4982,12 +4983,12 @@
     },
     "miniExpired": {
       "subject": "Vaše zaradenie „{title}“ vypršalo",
-      "body": "Vami zvolená doba uplynula, takže zaradenie sa už nezobrazuje na mape. Môžete ho obnoviť jedným ťuknutím"
+      "body": "Vami zvolená doba uplynula, takže zaradenie sa už nezobrazuje na mape. Môžete ho obnoviť jedným ťuknutím."
     },
     "recall": {
       "recall_seller_withdraw": {
         "subject": "Stiahnutie: zastavte predaj {name}",
-        "body": "Výrobca stiahol {name}. Šarže: {batches}. Dôvod: {reason}. Inštrukcia pre kupujúcich: {instruction}\n\nVaša cena je stiahnutá z poličky. Ak nemáte na poličke žiadnu zo stiahnutých šarží, otvorte položku v Môj účet a potvrďte kontrolu — vaša cena sa vráti"
+        "body": "Výrobca stiahol {name}. Šarže: {batches}. Dôvod: {reason}. Inštrukcia pre kupujúcich: {instruction}\n\nVaša cena je stiahnutá z poličky. Ak nemáte na poličke žiadnu zo stiahnutých šarží, otvorte položku v Môj účet a potvrďte kontrolu — vaša cena sa vráti."
       },
       "recall_seller_block": {
         "subject": "Stiahnutie: predaj {name} je zablokovaný",
@@ -5003,19 +5004,19 @@
       },
       "recall_seller_lots": {
         "subject": "Stiahnutie: šarže {name} sú stiahnuté",
-        "body": "Výrobca stiahol šarže {name}. Šarže, ktoré držíte a boli stiahnuté: {lots}. Dôvod: {reason}. Pokyny pre kupujúcich: {instruction}\n\nVaša cena zostáva na poličke — skladom nie sú len tieto šarže. Odpíšte ich a riaďte sa pokynmi"
+        "body": "Výrobca stiahol šarže {name}. Šarže, ktoré držíte a boli stiahnuté: {lots}. Dôvod: {reason}. Pokyny pre kupujúcich: {instruction}\n\nVaša cena zostáva na poličke — skladom nie sú len tieto šarže. Odpíšte ich a riaďte sa pokynmi."
       },
       "recall_seller_untouched": {
         "subject": "Upozornenie na stiahnutie: {name}",
-        "body": "Výrobca stiahol šarže {name}. Šarže: {batches}. Dôvod: {reason}. Pokyny pre kupujúcich: {instruction}\n\nŽiadna z vašich šarží sa nezhoduje, takže vaša cena zostáva na poličke. Skontrolujte prosím sami kódy na obale — my vidíme naše záznamy, vy vidíte krabice"
+        "body": "Výrobca stiahol šarže {name}. Šarže: {batches}. Dôvod: {reason}. Pokyny pre kupujúcich: {instruction}\n\nŽiadna z vašich šarží sa nezhoduje, takže vaša cena zostáva na poličke. Skontrolujte prosím sami kódy na obale — my vidíme naše záznamy, vy vidíte krabice."
       },
       "buyer_lot": {
         "subject": "Upozornenie na stiahnutie: váš {name}",
-        "body": "Výrobca stiahol šaržu, ktorú ste kúpili: {lot}. Položka: {name}. Dôvod: {reason}.\n\nČo robiť: {instruction}\n\nToto dostávate, pretože šarža na vašom doklade je jednou zo stiahnutých"
+        "body": "Výrobca stiahol šaržu, ktorú ste kúpili: {lot}. Položka: {name}. Dôvod: {reason}.\n\nČo robiť: {instruction}\n\nToto dostávate, pretože šarža na vašom doklade je jednou zo stiahnutých."
       },
       "buyer_unknown_lot": {
         "subject": "Upozornenie na stiahnutie: {name}",
-        "body": "Výrobca stiahol niektoré šarže {name}: {batches}. Dôvod: {reason}.\n\nČo robiť: {instruction}\n\nNa vašom doklade nie je uvedené, ktorú šaržu ste dostali, preto si porovnajte kód na obale. Toto dostávate, pretože ste túto položku kúpili na Trientes"
+        "body": "Výrobca stiahol niektoré šarže {name}: {batches}. Dôvod: {reason}.\n\nČo robiť: {instruction}\n\nNa vašom doklade nie je uvedené, ktorú šaržu ste dostali, preto si porovnajte kód na obale. Toto dostávate, pretože ste túto položku kúpili na Trientes."
       }
     },
     "courses": {
@@ -5027,7 +5028,7 @@
     "productMember": {
       "invited": {
         "subject": "Ste pozvaní do pasu \"{product}\"",
-        "text": "{steward} vás pozýva pomôcť vyplniť pas „{product}“. Ponúknuté bloky: {blocks}. Otvorte Môj účet, prijmite a vyberte, ktorá z vašich spoločností sa pridá"
+        "text": "{steward} vás pozýva pomôcť vyplniť pas „{product}“. Ponúknuté bloky: {blocks}. Otvorte Môj účet, prijmite a vyberte, ktorá z vašich spoločností sa pridá."
       },
       "joined": {
         "subject": "Nový účastník v \"{product}\"",
@@ -5099,7 +5100,7 @@
     "priceRequest": {
       "opened": {
         "subject": "Kupujúci žiada o cenu: {product}",
-        "body": "Kupujúci požiadal o cenu na {product}. Odpovedzte v Môj účet"
+        "body": "Kupujúci požiadal o cenu na {product}. Odpovedzte v Môj účet."
       },
       "round_seller": {
         "subject": "Predávajúci odpovedal k cene: {product}",
@@ -5121,7 +5122,7 @@
     "productNote": {
       "mentioned": {
         "subject": "Boli ste spomenutí v pracovnom priestore «{product}»",
-        "body": "Poznámka v bloku pasu «{product}» vás spomína"
+        "body": "Poznámka v bloku pasu «{product}» vás spomína."
       }
     },
     "accountDeleted": {
@@ -5131,34 +5132,34 @@
     "companyOffer": {
       "offer": {
         "subject": "{company} má pre vás ponuku",
-        "body": "{company} vám napísala na Trientes. Otvorte Môj účet a prijmite, odmietnite alebo odpovedzte"
+        "body": "{company} vám napísala na Trientes. Otvorte Môj účet a prijmite, odmietnite alebo odpovedzte."
       },
       "reply": {
         "subject": "{company} odpovedal",
-        "body": "Nová odpoveď v konverzácii s {company}"
+        "body": "Nová odpoveď v konverzácii s {company}."
       },
       "cvAsked": {
         "subject": "{company} žiada váš životopis",
-        "body": "{company} by si rád pozrel váš životopis. Vy rozhodnete, čo sprístupníte"
+        "body": "{company} by si rád pozrel váš životopis. Vy rozhodnete, čo sprístupníte."
       },
       "personReplied": {
         "subject": "Špecialista odpovedal {company}",
-        "body": "Nová odpoveď v konverzácii so špecialistom"
+        "body": "Nová odpoveď v konverzácii so špecialistom."
       }
     },
     "referral": {
       "subject": "Vaše odporúčanie viedlo k nákupu",
-      "text": "Váš odkaz priniesol nákup: {product} u {company}.\n\nSľúbené pre vás: {amount}. Pripravené bude okolo {date}, keď uplynie lehota na vrátenie u predajcu.\n\nZatiaľ sa nič nevypláca: platforma nemá peňaženku. Všetky vaše odporúčania sú v Môj účet"
+      "text": "Váš odkaz priniesol nákup: {product} u {company}.\n\nSľúbené pre vás: {amount}. Pripravené bude okolo {date}, keď uplynie lehota na vrátenie u predajcu.\n\nZatiaľ sa nič nevypláca: platforma nemá peňaženku. Všetky vaše odporúčania sú v Môj účet."
     },
     "support": {
       "resolved": {
         "subject": "Vaša žiadosť na podporu bola vyriešená",
-        "body": "Vašu žiadosť na podporu sme uzavreli ako vyriešenú. Celé vlákno zostáva v Môj účet",
+        "body": "Vašu žiadosť na podporu sme uzavreli ako vyriešenú. Celé vlákno zostáva v Môj účet.",
         "bodyWithReason": "Vašu žiadosť na podporu sme uzavreli ako vyriešenú. {reason}"
       },
       "closed": {
         "subject": "Vaša žiadosť na podporu bola uzavretá",
-        "body": "Vašu žiadosť na podporu sme uzavreli. Celé vlákno zostáva v Môj účet",
+        "body": "Vašu žiadosť na podporu sme uzavreli. Celé vlákno zostáva v Môj účet.",
         "bodyWithReason": "Vašu žiadosť na podporu sme uzavreli. {reason}"
       }
     },
@@ -5216,7 +5217,7 @@
       "kyb": {
         "approved": {
           "subject": "Overenie schválené: {name}",
-          "text": "🔒 Overenie „{name}“ je schválené. Vaša spoločnosť je teraz označená ako overená"
+          "text": "🔒 Overenie „{name}“ je schválené. Vaša spoločnosť je teraz označená ako overená."
         },
         "rejected": {
           "subject": "Overenie neschválené: {name}",
@@ -5285,18 +5286,18 @@
     "teamInvite": {
       "accepted": {
         "subject": "Pozvanie do tímu prijaté",
-        "text": "🤝 Pozvánka do tímu „{company}“: prijatá používateľom {who}"
+        "text": "🤝 Pozvánka do tímu „{company}“: prijatá používateľom {who}."
       },
       "declined": {
         "subject": "Pozvanie do tímu odmietnuté",
-        "text": "🤝 Pozvánka do tímu „{company}“: odmietnutá používateľom {who}"
+        "text": "🤝 Pozvánka do tímu „{company}“: odmietnutá používateľom {who}."
       },
       "someone": "Niekto"
     },
     "employment": {
       "sent": {
         "subject": "Pracovná zmluva od {company}",
-        "text": "📄 {company} vám posiela zmluvu na pozíciu {position}. Prečítajte si ju a podpíšte v Môj účet"
+        "text": "📄 {company} vám posiela zmluvu na pozíciu {position}. Prečítajte si ju a podpíšte v Môj účet."
       },
       "signed": {
         "subject": "Zmluva podpísaná: {position}",
@@ -5328,11 +5329,11 @@
       },
       "ended": {
         "subject": "Posledný pracovný deň uplynul: {position}",
-        "text": "Vaša zmluva na {position} skončila a prístup do Môj účet je uzavretý. Váš profil, hodnotenie a história práce vám zostávajú"
+        "text": "Vaša zmluva na {position} skončila a prístup do Môj účet je uzavretý. Váš profil, hodnotenie a história práce vám zostávajú."
       },
       "endedCompany": {
         "subject": "Zmluva ukončená: {position}",
-        "text": "Posledný pracovný deň uplynul; prístup do Môj účet pre {position} je uzavretý"
+        "text": "Posledný pracovný deň uplynul; prístup do Môj účet pre {position} je uzavretý."
       }
     },
     "returns": {
@@ -5380,15 +5381,15 @@
     "gift": {
       "offered": {
         "subject": "Darček pre vás od {giver}",
-        "text": "{giver} vám na Trientes dáva «{title}». Otvorte odkaz a prijmite ho"
+        "text": "{giver} vám na Trientes dáva «{title}». Otvorte odkaz a prijmite ho."
       },
       "offeredAnon": {
         "subject": "Máte čakajúci darček",
-        "text": "Dostali ste «{title}» na Trientes. Otvorte odkaz a prijmite ho"
+        "text": "Dostali ste «{title}» na Trientes. Otvorte odkaz a prijmite ho."
       },
       "accepted": {
         "subject": "Váš darček bol prijatý",
-        "text": "«{title}» je teraz u používateľa {who}"
+        "text": "«{title}» je teraz u používateľa {who}."
       }
     }
   },
@@ -5433,7 +5434,7 @@
   "mfa": {
     "kicker": "Druhý faktor",
     "setupTitle": "Nastavte si druhý faktor",
-    "setupSubtitle": "Kód z autentifikačnej aplikácie nad rámec vášho hesla. Účty zamestnancov ho musia používať; ktokoľvek si ho môže zapnúť",
+    "setupSubtitle": "Kód z autentifikačnej aplikácie nad rámec vášho hesla. Účty zamestnancov ho musia používať; ktokoľvek si ho môže zapnúť.",
     "verifyTitle": "Zadajte kód",
     "verifySubtitle": "Šesť číslic, ktoré vám práve zobrazuje autentifikačná aplikácia.",
     "step1": "Otvorte ľubovoľnú autentifikačnú aplikáciu — Google Authenticator, 1Password, Aegis, Authy.",
@@ -5521,7 +5522,7 @@
       "manufacturer": "potvrdený výrobca",
       "document": "aspoň jeden dokument"
     },
-    "tokenNote": "Token vydáva sieť, nie tento web: vlastníctvo sú peniaze a peniaze majú jedného autora",
+    "tokenNote": "Token vydáva sieť, nie tento web: vlastníctvo sú peniaze a peniaze majú jedného autora.",
     "report": {
       "open": "Nahlásiť problém",
       "title": "Čo je s týmto pasom zle?",
@@ -5590,7 +5591,7 @@
     "scanCreate": "Vytvoriť",
     "whereToBuy": {
       "heading": "Kde kúpiť",
-      "empty": "Toto zatiaľ nikto nepredáva. Ak áno predávate, zverejnite svoju cenu z firemného účtu",
+      "empty": "Toto zatiaľ nikto nepredáva. Ak áno predávate, zverejnite svoju cenu z firemného účtu.",
       "inStock": "Skladom",
       "outOfStock": "Momentálne nie je na sklade",
       "cashback": "cashback {percent} %",
@@ -5666,7 +5667,7 @@
         "4": "Overený"
       },
       "next": "na dosiahnutie L{level} ešte potrebujete",
-      "l4Note": "Úroveň L4 sa udeľuje na základe živého potvrdenia od odborníka — laboratória, certifikačného orgánu alebo združenia overeného Trientes. Vlastník pasu oň požiada; odborník ho podpíše"
+      "l4Note": "Úroveň L4 sa udeľuje na základe živého potvrdenia od odborníka — laboratória, certifikačného orgánu alebo združenia overeného Trientes. Vlastník pasu oň požiada; odborník ho podpíše."
     },
     "levelMissing": {
       "name": "názov",
@@ -6120,7 +6121,7 @@
       "note": "Čo potrebujete a prečo",
       "send": "Odoslať",
       "cancel": "Zrušiť",
-      "hint": "Predajca vám odpovie v mojom účte. Platba prebieha mimo platformy",
+      "hint": "Predajca vám odpovie v mojom účte. Platba prebieha mimo platformy.",
       "error": {
         "generic": "Žiadosť sa nepodarilo odoslať.",
         "unauth": "Najprv sa prihláste.",
@@ -6305,7 +6306,7 @@
       "wholeCountry": "Celá krajina",
       "note": "Zobrazujeme, čo sú predajcovia ochotní predávať v zvolenej krajine. Vaša voľba sa zapamätá.",
       "locating": "Hľadáme vašu polohu…",
-      "denied": "Váš prehliadač nezdieľal polohu. Nižšie vyberte krajinu",
+      "denied": "Váš prehliadač nezdieľal polohu. Nižšie vyberte krajinu.",
       "change": "zmeniť"
     },
     "steps": {
@@ -6328,7 +6329,7 @@
       "title": "Uložené vyhľadávania",
       "remove": "odstrániť"
     },
-    "metaDescription": "Tovar a služby od overených predajcov: zistite, čo sa predáva vo vašej krajine",
+    "metaDescription": "Tovar a služby od overených predajcov: zistite, čo sa predáva vo vašej krajine.",
     "boxes": {
       "overview": "Prehľad",
       "schedule": "Rezervovať kurz",
@@ -6348,7 +6349,7 @@
     "ask": {
       "note": "Vaša otázka príde do schránky predajcu; odpoveď nájdete v časti „Správy obchodom“.",
       "button": "Opýtať sa predajcu",
-      "member": "Toto je váš vlastný obchod — odpovedzte z firemného účtu"
+      "member": "Toto je váš vlastný obchod — odpovedzte z firemného účtu."
     },
     "referralBadge": "Odporúča {who}"
   },
@@ -6502,7 +6503,7 @@
       "origin_row_empty": "Pomenujte materiál alebo vyberte etapu — prázdny riadok nič nehovorí.",
       "origin_country_invalid": "Vyberte krajinu zo zoznamu.",
       "supply_stage_invalid": "Vyberte etapu dodávateľského reťazca zo zoznamu.",
-      "referral_invalid": "Výška provízie musí byť medzi 0,1 a 50 percentami alebo prázdna"
+      "referral_invalid": "Výška provízie musí byť medzi 0,1 a 50 percentami alebo prázdna."
     },
     "info": {
       "gtin_free": "S týmto čiarovým kódom zatiaľ neexistuje žiadny pas — ste prví.",
@@ -6611,7 +6612,7 @@
         "paused": "ponuka je pozastavená"
       }
     },
-    "kindHint": "Typ určuje, ako sa meria dostupnosť a ktoré tlačidlo kupujúci dostane. Najprv ho vyberte: šablóna vlastností od neho závisí",
+    "kindHint": "Typ určuje, ako sa meria dostupnosť a ktoré tlačidlo kupujúci dostane. Najprv ho vyberte: šablóna vlastností od neho závisí.",
     "draft": "návrh",
     "draftHeading": "Návrh — len pre váš tím",
     "draftHint": "Tento pas zatiaľ nevidí nikto mimo vašej spoločnosti: nie je v katalógu, vo vyhľadávaní, v mape stránok ani na žiadnej výkladnej stránke. Zverejnite ho v cloude Trientes, keď bude pripravený.",
@@ -6654,7 +6655,7 @@
         "banned": "Je označená zakázaná skupina — publikovanie nie je možné."
       },
       "withVariants": "Varianty tohto modelu sa nahrajú do cloudu s rovnakým podpisom: {count}.",
-      "signedInBatch": "Súhlas pre tento pas už bol podpísaný spolu s dávkou nahrávania — jeden podpis sa vzťahuje na celý súbor"
+      "signedInBatch": "Súhlas pre tento pas už bol podpísaný spolu s dávkou nahrávania — jeden podpis sa vzťahuje na celý súbor."
     },
     "wizard": {
       "title": "Nová položka",
@@ -6741,7 +6742,7 @@
         "toTab": "Otvoriť «{name}»: cena a rozvrh"
       },
       "policy": {
-        "hint": "Šablóna politiky predvyplní nastavenia tohto pasu a vašej ponuky: prístup predajcu, krajiny, cenový režim, cashback, záruka a vrátenia. Meníte len to, čo potrebujete",
+        "hint": "Šablóna politiky predvyplní nastavenia tohto pasu a vašej ponuky: prístup predajcu, krajiny, cenový režim, cashback, záruka a vrátenia. Meníte len to, čo potrebujete.",
         "auto": "Ako vo vašej firemnej politike",
         "autoNamed": "Aktuálne platí: {name}",
         "autoNone": "Nemáte predvolenú politiku — nič sa nevypĺňa vopred",
@@ -6980,7 +6981,7 @@
         "scope_invalid": "Vyberte, ktorých šarží sa stiahnutie z trhu týka.",
         "batches_required": "Uveďte čísla šarží alebo sériové čísla, ktoré sa sťahujú z trhu.",
         "reason_required": "V pár slovách uveďte, v čom je problém.",
-        "lift_reason_required": "Stručne uveďte, prečo rušíte stiahnutie z trhu",
+        "lift_reason_required": "Stručne uveďte, prečo rušíte stiahnutie z trhu.",
         "instruction_required": "Povedzte kupujúcim, čo majú s položkou urobiť.",
         "recall_active": "Pre tento pas už je aktívne stiahnutie z trhu. Pred vyhlásením ďalšieho ho zrušte.",
         "already_lifted": "Toto stiahnutie z trhu už bolo zrušené.",
@@ -7025,11 +7026,11 @@
       "lotsHeld": "Vaša cena ostáva na pulte, ale tieto vaše šarže sú stiahnuté — nesmú sa predávať. Postupujte podľa pokynov výrobcu.",
       "lotQty": "{qty} na sklade"
     },
-    "rubricHint": "Sekcia › smer › štýl. Výber smeru načíta šablónu polí, ktorú preň adresár uchováva, a vyplní kategóriu katalógu",
+    "rubricHint": "Sekcia › smer › štýl. Výber smeru načíta šablónu polí, ktorú preň adresár uchováva, a vyplní kategóriu katalógu.",
     "rubricSearch": "Hľadajte smer — napríklad „joga“",
     "rubricStyles": "Štýly — vyberte ľubovoľný počet",
     "rubricClear": "Vyberte inú rubriku",
-    "rubricNothing": "Nič sa nenašlo. Smer, ktorý ešte nie je v adresári, pridáva Trientes — napíšte nám",
+    "rubricNothing": "Nič sa nenašlo. Smer, ktorý ešte nie je v adresári, pridáva Trientes — napíšte nám.",
     "blocks": {
       "general": "Základy",
       "description": "Popis",
@@ -7056,7 +7057,7 @@
       "invitePending": "Pozvané: {blocks}. Čaká sa na odpoveď do {date}",
       "dropInvite": "Stiahnuť pozvanie",
       "inviteHeading": "Pozvať účastníka",
-      "inviteHint": "Zadajte používateľské meno osoby, ktorú pozývate. Ona si vyberie, ktorá z jej firiem sa pripojí k pasu: účastník je firma a jej vlastný firemný účet určí, ktorí zamestnanci budú na pase pracovať. Ak človek nemá vlastnú firmu, pozvite ho namiesto toho do svojho tímu a dajte mu rolu s prístupom iba do sekcie Produkty",
+      "inviteHint": "Zadajte používateľské meno osoby, ktorú pozývate. Ona si vyberie, ktorá z jej firiem sa pripojí k pasu: účastník je firma a jej vlastný firemný účet určí, ktorí zamestnanci budú na pase pracovať. Ak človek nemá vlastnú firmu, pozvite ho namiesto toho do svojho tímu a dajte mu rolu s prístupom iba do sekcie Produkty.",
       "identifierPlaceholder": "používateľské meno alebo e‑mail",
       "daysLabel": "Obdobie prístupu v dňoch (nechajte prázdne bez obmedzenia)",
       "daysPlaceholder": "napríklad 90",
@@ -7319,7 +7320,7 @@
         "none": "Predávajúci neuviedol žiadnu krajinu: počíta sa jeho vlastná krajina.",
         "search": "Nájsť krajinu",
         "save": "Uložiť rozhodnutia o krajinách",
-        "held": "Ponuka tohto predajcu je stiahnutá z predaja: žiadna z jeho krajín momentálne nie je povolená"
+        "held": "Ponuka tohto predajcu je stiahnutá z predaja: žiadna z jeho krajín momentálne nie je povolená."
       }
     },
     "exportControl": {
@@ -7622,7 +7623,7 @@
       "hint": "QR kódy pre balenie: jeden pre pas, jeden na šaržu — kupujúci, ktorý naskenuje balenie, uvidí, či bola jeho šarža stiahnutá z predaja.",
       "open": "Otvoriť štítky"
     },
-    "sizeChartHint": "Pre oblečenie a obuv: napíšte, ako vaše veľkosti zodpovedajú US, EU, UK, JP a CN. Kupujúci túto tabuľku vidia počas toho, ako ju vypĺňate – veľkosti jednej značky neprevádzame na veľkosti inej značky",
+    "sizeChartHint": "Pre oblečenie a obuv: napíšte, ako vaše veľkosti zodpovedajú US, EU, UK, JP a CN. Kupujúci túto tabuľku vidia počas toho, ako ju vypĺňate – veľkosti jednej značky neprevádzame na veľkosti inej značky.",
     "sizeMeasurePlaceholder": "Hrudník, dĺžka chodidla…",
     "sizeLabel": "Na štítku",
     "sizeMeasureCm": "Meranie, cm",
@@ -7666,16 +7667,16 @@
         "not_found": "Pas alebo žiadosť už neexistuje.",
         "forbidden": "Nemáte právo pracovať s pasmi v tejto spoločnosti.",
         "not_steward": "O potvrdenie môže požiadať iba spoločnosť, ktorá tento pas vlastní.",
-        "not_expert": "Táto spoločnosť už nemá označenie experta",
-        "self_steward": "Expert nemôže potvrdiť pas, ktorý sám vlastní",
-        "self_seller": "Tento expert predáva túto položku — podpis na vlastnom tovare nie je podpis",
-        "self_member": "Tento expert upravuje tento pas ako účastník — podpis na vlastnej práci nie je podpis",
-        "already_issued": "Tento expert už potvrdil tento blok",
-        "already_requested": "Tento expert už bol požiadaný ohľadom tohto bloku",
+        "not_expert": "Táto spoločnosť už nemá označenie experta.",
+        "self_steward": "Expert nemôže potvrdiť pas, ktorý sám vlastní.",
+        "self_seller": "Tento expert predáva túto položku — podpis na vlastnom tovare nie je podpis.",
+        "self_member": "Tento expert upravuje tento pas ako účastník — podpis na vlastnej práci nie je podpis.",
+        "already_issued": "Tento expert už potvrdil tento blok.",
+        "already_requested": "Tento expert už bol požiadaný ohľadom tohto bloku.",
         "note_too_long": "Poznámka je príliš dlhá",
-        "too_many": "Tento pas už má maximálny počet aktívnych potvrdení",
-        "daily_limit": "Dnešné žiadosti sú vyčerpané — ďalšie môžete poslať zajtra",
-        "not_pending": "Expert už na túto žiadosť odpovedal",
+        "too_many": "Tento pas už má maximálny počet aktívnych potvrdení.",
+        "daily_limit": "Dnešné žiadosti sú vyčerpané — ďalšie môžete poslať zajtra.",
+        "not_pending": "Expert už na túto žiadosť odpovedal.",
         "unauth": "Prihláste sa",
         "failed": "Nepodarilo sa uložiť"
       }
@@ -7716,7 +7717,7 @@
       "subtitle": "Čo ešte chýba, kto na tom pracuje a čo kolegovia označili.",
       "backToPassport": "Späť na pas",
       "blocksHeading": "Bloky pasu",
-      "notesHint": "Poznámky sú viazané na blok, nie na chat, a nie je tu počítadlo neprečítaných. Ak chcete osloviť osobu, označte ju pomocou @login alebo vytvorte úlohu",
+      "notesHint": "Poznámky sú viazané na blok, nie na chat, a nie je tu počítadlo neprečítaných. Ak chcete osloviť osobu, označte ju pomocou @login alebo vytvorte úlohu.",
       "blockDone": "Hotovo",
       "blockMissingCount": "Ešte treba: {count}",
       "attestationDone": "Potvrdenia: expert podpísal blok tohto pasu.",
@@ -7779,7 +7780,7 @@
     "referral": {
       "heading": "Sadzba za odporúčanie",
       "percent": "Sadzba pre odporúčateľa, %",
-      "note": "Vaše predvolené nastavenie pre každého predajcu tejto položky: predajca si môže určiť vlastnú sadzbu a vyhrá tá nižšia. Prázdne znamená žiadny prísľub. Zatiaľ sa nič nevypláca: platforma nemá peňaženku"
+      "note": "Vaše predvolené nastavenie pre každého predajcu tejto položky: predajca si môže určiť vlastnú sadzbu a vyhrá tá nižšia. Prázdne znamená žiadny prísľub. Zatiaľ sa nič nevypláca: platforma nemá peňaženku."
     },
     "image": {
       "editPhoto": "✨ Zmeniť fotku {n} pomocou AI",
@@ -7813,28 +7814,28 @@
       "err": {
         "failed": "Niečo sa pokazilo. Skúste to znova.",
         "not_configured": "Generovanie obrázkov nie je na tomto webe nastavené.",
-        "instruction_required": "Povedzte, čo urobiť s obrázkom",
-        "image_daily_limit": "Dnešné bezplatné obrázky sú minuté — ďalšie budú k dispozícii zajtra",
-        "image_budget_limit": "Mesačný rozpočet platformy na obrázky je minutý. Skúste to prosím budúci mesiac",
-        "chain_too_long": "Obrázok môžete upraviť päťkrát za sebou. Uložte ho a začnite znova",
-        "photo_not_found": "Túto fotografiu sme v pase nenašli",
-        "parent_not_found": "Predchádzajúci obrázok je preč — začnite znova",
-        "rights_required": "Pred uložením obrázka zaškrtnite vyššie políčko o právach",
-        "source_missing": "Pôvodný súbor chýba",
-        "unreadable": "Odpoveď modelu sa nedala prečítať. Skúste úlohu preformulovať",
-        "upstream": "Služba obrázkov neodpovedá. Skúste to znova neskôr",
-        "timeout": "Služba obrázkov trvala príliš dlho. Skúste to znova",
-        "blocked": "Služba pre túto úlohu nevrátila žiadny obrázok",
-        "bad_result": "Služba vrátila niečo, čo nie je obrázok",
-        "too_large": "Obrázok je príliš veľký pre pas",
-        "stuck": "Úloha sa nedokončila. Skúste to znova",
-        "internal": "Na našej strane sa niečo pokazilo. Skúste to znova",
-        "not_ready": "Obrázok ešte nie je pripravený",
-        "not_waiting": "Táto úloha nečaká na potvrdenie",
-        "forbidden": "Tento pas nemôžete upravovať",
+        "instruction_required": "Povedzte, čo urobiť s obrázkom.",
+        "image_daily_limit": "Dnešné bezplatné obrázky sú minuté — ďalšie budú k dispozícii zajtra.",
+        "image_budget_limit": "Mesačný rozpočet platformy na obrázky je minutý. Skúste to prosím budúci mesiac.",
+        "chain_too_long": "Obrázok môžete upraviť päťkrát za sebou. Uložte ho a začnite znova.",
+        "photo_not_found": "Túto fotografiu sme v pase nenašli.",
+        "parent_not_found": "Predchádzajúci obrázok je preč — začnite znova.",
+        "rights_required": "Pred uložením obrázka zaškrtnite vyššie políčko o právach.",
+        "source_missing": "Pôvodný súbor chýba.",
+        "unreadable": "Odpoveď modelu sa nedala prečítať. Skúste úlohu preformulovať.",
+        "upstream": "Služba obrázkov neodpovedá. Skúste to znova neskôr.",
+        "timeout": "Služba obrázkov trvala príliš dlho. Skúste to znova.",
+        "blocked": "Služba pre túto úlohu nevrátila žiadny obrázok.",
+        "bad_result": "Služba vrátila niečo, čo nie je obrázok.",
+        "too_large": "Obrázok je príliš veľký pre pas.",
+        "stuck": "Úloha sa nedokončila. Skúste to znova.",
+        "internal": "Na našej strane sa niečo pokazilo. Skúste to znova.",
+        "not_ready": "Obrázok ešte nie je pripravený.",
+        "not_waiting": "Táto úloha nečaká na potvrdenie.",
+        "forbidden": "Tento pas nemôžete upravovať.",
         "not_found": "Nenašlo sa",
-        "gone": "Náhľad je preč — náhľady sa uchovávajú jeden deň",
-        "bad_type": "Súbor nie je obrázok, ktorý akceptujeme"
+        "gone": "Náhľad je preč — náhľady sa uchovávajú jeden deň.",
+        "bad_type": "Súbor nie je obrázok, ktorý akceptujeme."
       }
     },
     "photosPick": "Vyberte fotografie",
@@ -7873,12 +7874,12 @@
     "cashback": "Cashback, %",
     "cashbackNote": "Sadzba cashbacku je váš sľub kupujúcemu. Pripisovanie sa začne, keď bude platba cez peňaženku platformy aktívna.",
     "referral": "Sadzba za odporúčanie, %",
-    "referralNote": "To, čo sľubujete osobe, ktorá privedie kupujúceho — nie cashback pre kupujúceho. Ak necháte prázdne, referral program nebude: na karte sa nezobrazí tlačidlo „Odporučiť“. Zatiaľ sa nič nevypláca: platforma nemá peňaženku",
+    "referralNote": "To, čo sľubujete osobe, ktorá privedie kupujúceho — nie cashback pre kupujúceho. Ak necháte prázdne, referral program nebude: na karte sa nezobrazí tlačidlo „Odporučiť“. Zatiaľ sa nič nevypláca: platforma nemá peňaženku.",
     "tax": "Sadzba dane, %",
     "taxNote": "Cena vyššie zahŕňa túto daň; na účtenke je uvedená samostatne. Sadzbu si volíte vy — neposkytujeme daňové poradenstvo.",
     "taxHint": "Bežné sadzby vo vašej krajine, overené {date}",
     "taxHintNoDate": "Bežné sadzby vo vašej krajine (dátum kontroly ešte nie je k dispozícii)",
-    "taxNeedsReview": "Táto sadzba nepatrí medzi sadzby vašej krajiny — vyžaduje kontrolu vaším účtovníkom. Sami nič nemeníme",
+    "taxNeedsReview": "Táto sadzba nepatrí medzi sadzby vašej krajiny — vyžaduje kontrolu vaším účtovníkom. Sami nič nemeníme.",
     "taxNotRegistered": "Máte označené, že nie ste registrovaní pre DPH, preto účtenky neobsahujú daň. Zmeňte to na karte firmy.",
     "taxRegimeUnset": "Daňový režim nie je nastavený, preto účtenky neobsahujú daň. Nastavte ho na karte firmy.",
     "onlineUrl": "Odkaz na túto položku vo vašom e-shope",
@@ -7952,13 +7953,13 @@
       "reply_hours_invalid": "Čas na odpoveď platí len pre vyjednávacie režimy a musí byť 1 až 720 hodín.",
       "from_qty_invalid": "Zmiešaný režim potrebuje množstvo, od ktorého sa cena stáva vyjednávateľnou.",
       "from_qty_unexpected": "To množstvo patrí len k zmiešanému režimu.",
-      "cashback_forbidden": "Vaša firemná politika nepovoľuje cashback pri ponukách",
-      "cashback_out_of_range": "Vaša firemná politika povoľuje iné rozpätie cashbacku — pred zmenou sadzby skontrolujte politiku",
+      "cashback_forbidden": "Vaša firemná politika nepovoľuje cashback pri ponukách.",
+      "cashback_out_of_range": "Vaša firemná politika povoľuje iné rozpätie cashbacku — pred zmenou sadzby skontrolujte politiku.",
       "stock_visibility_invalid": "Vyberte jednu z troch možností zobrazenia zásob.",
       "stock_low_invalid": "Zadajte «only a few left» prah ako číslo, alebo ho nechajte prázdny.",
-      "referral_invalid": "Sadzba za odporúčanie musí byť medzi 0,1 a 50 percentami",
-      "return_below_minimum": "Lehota na vrátenie je kratšia než zákonné minimum v danej krajine — nemôžeme ju uložiť",
-      "warranty_below_minimum": "Záruka je kratšia než zákonné minimum v danej krajine — nemôžeme ju uložiť"
+      "referral_invalid": "Sadzba za odporúčanie musí byť medzi 0,1 a 50 percentami.",
+      "return_below_minimum": "Lehota na vrátenie je kratšia než zákonné minimum v danej krajine — nemôžeme ju uložiť.",
+      "warranty_below_minimum": "Záruka je kratšia než zákonné minimum v danej krajine — nemôžeme ju uložiť."
     },
     "unitsForKind": "Hodí sa pre tento typ",
     "unitsAll": "Všetky jednotky",
@@ -8209,11 +8210,11 @@
       "unauth": "Najprv sa prihláste.",
       "warehouse_not_empty": "Tento sklad stále obsahuje tovar. Najprv ho presuňte preč, inak by zásoby potichu zmizli.",
       "warehouse_unknown": "Vyberte svoje vlastné, nearchivované sklady.",
-      "cost_invalid": "Zadajte nákupnú cenu ako číslo na jednotku",
-      "cost_currency_required": "Vyberte menu nákupnej ceny",
-      "cost_currency_invalid": "Táto mena nie je v zozname",
-      "cost_only_receipt": "Nákupnú cenu uvádza iba príjemka: výdaj odpíše to, čo je už na poličke",
-      "cost_needs_lot": "Nákupná cena patrí k šarži — zadajte kód šarže"
+      "cost_invalid": "Zadajte nákupnú cenu ako číslo na jednotku.",
+      "cost_currency_required": "Vyberte menu nákupnej ceny.",
+      "cost_currency_invalid": "Táto mena nie je v zozname.",
+      "cost_only_receipt": "Nákupnú cenu uvádza iba príjemka: výdaj odpíše to, čo je už na poličke.",
+      "cost_needs_lot": "Nákupná cena patrí k šarži — zadajte kód šarže."
     },
     "lot": "Šarža",
     "lotAny": "Bez šarže",
@@ -8229,7 +8230,7 @@
     "lotsHeading": "Šarže",
     "lotsNote": "Expirovaný tovar sa nepredáva a nezapočítava do dostupnosti — odpíšte ho výdajom alebo opravou. Pri príjme zásob sa dávka označí kódom: nový kód zakladá novú dávku.",
     "lotPick": "Vyberte šaržu",
-    "lotNeededHint": "Tento produkt sa sleduje podľa šarží — vyberte, z ktorej šarže sa pohyb uskutoční",
+    "lotNeededHint": "Tento produkt sa sleduje podľa šarží — vyberte, z ktorej šarže sa pohyb uskutoční.",
     "lotRecalled": "stiahnuté výrobcom",
     "unitCost": "Nákupná cena za jednotku",
     "unitCostPlaceholder": "napr. 0.8333",
@@ -8260,7 +8261,7 @@
       "from": "od {amount}",
       "bonus": "+{points} bb od platformy",
       "noBonus": "len sadzba predajcu",
-      "note": "Bonus platformy sa pripočítava k sadzbe predajcu a vypláca ho platforma. Zatiaľ sa nepripisuje nič: neexistuje peňaženka platformy",
+      "note": "Bonus platformy sa pripočítava k sadzbe predajcu a vypláca ho platforma. Zatiaľ sa nepripisuje nič: neexistuje peňaženka platformy.",
       "measured": "Vypočítané z vašich blokov: {amount} za {days} d · bločky: {receipts}",
       "otherCurrency": "bločky v iných menách sa nepočítajú: {count}"
     }
@@ -8361,8 +8362,8 @@
         "unauth": "Najprv sa prihláste.",
         "forbidden": "Len vlastníci.",
         "not_found": "Člen sa nenašiel.",
-        "owner_target": "Vlastník nie je obmedzený na miesta",
-        "point_unknown": "Jedno z miest nepatrí tejto spoločnosti"
+        "owner_target": "Vlastník nie je obmedzený na miesta.",
+        "point_unknown": "Jedno z miest nepatrí tejto spoločnosti."
       }
     }
   },
@@ -8991,21 +8992,21 @@
       "not_pending": "Táto žiadosť nečaká na schválenie.",
       "no_suggestion": "V tomto riadku nie je žiadny návrh.",
       "nothing_proposed": "Uveďte množstvo aspoň pre jeden riadok.",
-      "all_zero": "Nula v každom riadku znamená odmietnutie — namiesto toho objednávku zamietnite s uvedením dôvodu",
+      "all_zero": "Nula v každom riadku znamená odmietnutie — namiesto toho objednávku zamietnite s uvedením dôvodu.",
       "line_unknown": "Tento riadok nie je v tejto objednávke.",
       "body_required": "Najprv niečo napíšte.",
       "no_producer": "Tento pas nemá na platforme výrobcu.",
       "self_producer": "Vy ste výrobcom tohto pasu — firma nemôže objednávať sama od seba.",
       "producer_unavailable": "Výrobca momentálne nie je zaradený, takže nikto nemôže prijať objednávku.",
       "supplier_failed": "Nepodarilo sa pridať výrobcu ako dodávateľa. Skúste to znova.",
-      "cost_invalid": "Nákupná cena v tomto riadku objednávky nie je číslo, ktoré vieme použiť",
-      "cost_currency_required": "Objednávka nemá menu pre nákupnú cenu",
-      "cost_currency_invalid": "Mena objednávky nie je v zozname nákupných mien",
+      "cost_invalid": "Nákupná cena v tomto riadku objednávky nie je číslo, ktoré vieme použiť.",
+      "cost_currency_required": "Objednávka nemá menu pre nákupnú cenu.",
+      "cost_currency_invalid": "Mena objednávky nie je v zozname nákupných mien.",
       "code_required": "Zadajte kód lotu",
-      "code_too_long": "Kód lotu je príliš dlhý",
-      "code_has_link": "Odstráňte odkaz z kódu lotu",
-      "code_taken": "Lot s týmto kódom už existuje pre iný produkt",
-      "produced_after_expiry": "Dátum výroby je neskorší ako dátum exspirácie"
+      "code_too_long": "Kód lotu je príliš dlhý.",
+      "code_has_link": "Odstráňte odkaz z kódu lotu.",
+      "code_taken": "Lot s týmto kódom už existuje pre iný produkt.",
+      "produced_after_expiry": "Dátum výroby je neskorší ako dátum exspirácie."
     },
     "selfDrivenHint": "Tento dodávateľ nemá portál na Trientes, preto si stavy objednávky vediete sami: zapíšte si dátum, ktorý vám poskytol, a označte zásielku pri odoslaní.",
     "ruleBelow": "pod hranicou",
@@ -9087,7 +9088,7 @@
     "threadPlaceholder": "Napíšte druhej strane tejto objednávky",
     "threadSend": "Odoslať",
     "threadNoPortal": "Tento dodávateľ nemá na platforme svoj účet, takže tu nemá kto prečítať správu — zavolajte mu alebo pošlite e‑mail.",
-    "threadClosed": "Objednávka je uzavretá: vlákno je len na čítanie",
+    "threadClosed": "Objednávka je uzavretá: vlákno je len na čítanie.",
     "proposeNotePlaceholder": "prečo, ak to pomôže",
     "changesHeadingSelf": "Váš návrh k riadkom",
     "sideBuyerLabel": "Kupujúci",
@@ -9229,18 +9230,18 @@
       "openPage": "Otvoriť túto položku",
       "placeHere": "Miesto"
     },
-    "coinsFromAcquiring": "Tento zoznam pochádza z akceptácie platieb Trientes: môžete tu priamo zaplatiť týmito mincami",
+    "coinsFromAcquiring": "Tento zoznam pochádza z akceptácie platieb Trientes: môžete tu priamo zaplatiť týmito mincami.",
     "cryptoNoList": "Predajca prijíma krypto. Platba prebieha mimo platformy; presný zoznam mincí sa tu zobrazí, keď predajca pripojí prijímanie platieb Trientes.",
-    "coinsStale": "Platobná služba momentálne neodpovedá, takže tento zoznam môže byť neaktuálny",
+    "coinsStale": "Platobná služba momentálne neodpovedá, takže tento zoznam môže byť neaktuálny.",
     "coinsTitle": "Čím môžete platiť",
     "coinsCount": "Mince: {count}"
   },
   "cabinetAds": {
     "title": "Banner karty",
-    "subtitle": "To, čo návštevníci vidia na vrchu vašej karty: čistý rám s podrobnosťami pod ním",
-    "notListed": "Banner sa zobrazí po zaradení firmy",
+    "subtitle": "To, čo návštevníci vidia na vrchu vašej karty: čistý rám s podrobnosťami pod ním.",
+    "notListed": "Banner sa zobrazí po zaradení firmy.",
     "liveCount": "Použité snímky v karuseli: {count} z {max} (naživo a čakajú na kontrolu)",
-    "hint": "Ťuknutie na rám otvorí text, promo kód a akciu. Klip a hlasový komentár sú voliteľné",
+    "hint": "Ťuknutie na rám otvorí text, promo kód a akciu. Klip a hlasový komentár sú voliteľné.",
     "newTitle": "Nová položka",
     "editTitle": "Upraviť položku",
     "fieldKind": "Typ",
@@ -9341,15 +9342,15 @@
       "voice_upstream": "Hlasová služba neodpovedala. Skúste znova.",
       "voice_timeout": "Hlasová služba neodpovedala včas. Skúste znova.",
       "voice_empty": "Zatiaľ nie je čo nahovoriť.",
-      "point_or_place_required": "Vyberte jedno zo svojich miest alebo nižšie pridajte vlastnú adresu tohto materiálu",
-      "on_review": "Položka je u moderátora — pred úpravami ju stiahnite",
-      "not_submittable": "Túto položku teraz nemožno poslať na kontrolu",
-      "not_withdrawable": "Nie je čo stiahnuť",
-      "incomplete": "Pred odoslaním na kontrolu pridajte snímku a nadpis",
-      "moderated_only": "Položky publikuje moderátor — túto môžete poslať na kontrolu",
-      "payload_invalid": "Čakajúce zmeny už neprechádzajú kontrolami. Požiadajte predajcu, aby ich znova odoslal",
-      "reason_too_short": "Uveďte dôvod slovami",
-      "not_pending": "Pri tejto položke nie je o čom rozhodnúť",
+      "point_or_place_required": "Vyberte jedno zo svojich miest alebo nižšie pridajte vlastnú adresu tohto materiálu.",
+      "on_review": "Položka je u moderátora — pred úpravami ju stiahnite.",
+      "not_submittable": "Túto položku teraz nemožno poslať na kontrolu.",
+      "not_withdrawable": "Nie je čo stiahnuť.",
+      "incomplete": "Pred odoslaním na kontrolu pridajte snímku a nadpis.",
+      "moderated_only": "Položky publikuje moderátor — túto môžete poslať na kontrolu.",
+      "payload_invalid": "Čakajúce zmeny už neprechádzajú kontrolami. Požiadajte predajcu, aby ich znova odoslal.",
+      "reason_too_short": "Uveďte dôvod slovami.",
+      "not_pending": "Pri tejto položke nie je o čom rozhodnúť.",
       "slides_too_many": "Maximálne 8 snímok na položku.",
       "rights_required": "Pred nahraním zaškrtnite vyhlásenie o právach."
     },
@@ -9357,7 +9358,7 @@
     "eventEndHint": "Pri jednodňovom podujatí nechajte prázdne.",
     "placeTitle": "Kde sa nachádza",
     "placeAdd": "Pridať miesto",
-    "placeHint": "Pre objekt, ktorý propagujete — kanceláriu, priestor, nehnuteľnosť. Nie je to miesto prijímajúce krypto: vyhľadávanie a filtre mapy ho nepoznajú. Otvorte ho z publikovaného materiálu a mapa sa naň zameria s vaším logom na značke",
+    "placeHint": "Pre objekt, ktorý propagujete — kanceláriu, priestor, nehnuteľnosť. Nie je to miesto prijímajúce krypto: vyhľadávanie a filtre mapy ho nepoznajú. Otvorte ho z publikovaného materiálu a mapa sa naň zameria s vaším logom na značke.",
     "placeRemove": "Odstrániť miesto",
     "placeName": "Názov miesta",
     "placeAddress": "Adresa",
@@ -9408,15 +9409,15 @@
     "slideNo": "Snímka {n} z {total}",
     "docsTitle": "Dokumenty k tejto položke",
     "docsSubtitle": "Povolenia, licencie, vyhlásenia — podklady k tomu, čo hovorí banner. Zobrazia sa na stránke tejto položky, nie na firemnej prezentácii.",
-    "moderationHint": "Každú položku zverejňuje moderátor. Pošlite ju na kontrolu a po schválení sa zobrazí v karuseli",
-    "frozenOnReview": "Táto položka je u moderátora. Počas kontroly ju nemožno upravovať — ak potrebujete niečo zmeniť, najprv ju stiahnite",
-    "proposalHint": "Táto položka je zverejnená. Vaše zmeny idú moderátorovi a aktuálna verzia zostáva v karuseli, kým nebudú schválené",
-    "draftHint": "Zatiaľ nie je nič zverejnené: uložte položku, skontrolujte ju a pošlite na kontrolu",
+    "moderationHint": "Každú položku zverejňuje moderátor. Pošlite ju na kontrolu a po schválení sa zobrazí v karuseli.",
+    "frozenOnReview": "Táto položka je u moderátora. Počas kontroly ju nemožno upravovať — ak potrebujete niečo zmeniť, najprv ju stiahnite.",
+    "proposalHint": "Táto položka je zverejnená. Vaše zmeny idú moderátorovi a aktuálna verzia zostáva v karuseli, kým nebudú schválené.",
+    "draftHint": "Zatiaľ nie je nič zverejnené: uložte položku, skontrolujte ju a pošlite na kontrolu.",
     "saveForReview": "Uložiť a poslať na kontrolu",
     "submit": "Poslať na kontrolu",
     "withdraw": "Stiahnuť z kontroly",
     "withdrawChanges": "Stiahnuť zmeny",
-    "pendingChanges": "Zmeny sú u moderátora. V karuseli sa zatiaľ zobrazuje schválená verzia",
+    "pendingChanges": "Zmeny sú u moderátora. V karuseli sa zatiaľ zobrazuje schválená verzia.",
     "rejectedReason": "Neprijaté: {reason}",
     "changesRejectedReason": "Vaše zmeny neboli prijaté: {reason}. Živá verzia zostáva v karuseli.",
     "slideImage": "Fotka",
@@ -9424,7 +9425,7 @@
     "slideCover": "Titulná — zobrazená v feedoch a v zdieľaných odkazoch",
     "slideUp": "Hore",
     "slideDown": "Dole",
-    "mediaEmpty": "Zatiaľ žiadne snímky — pridajte fotku alebo klip a banner sa zobrazí tu",
+    "mediaEmpty": "Zatiaľ žiadne snímky — pridajte fotku alebo klip a banner sa zobrazí tu.",
     "slideLeft": "Vľavo",
     "slideRight": "Vpravo",
     "coverBadge": "Obálka",
@@ -9652,7 +9653,7 @@
       "payment_invalid": "Vyberte, ako zákazník zaplatil.",
       "price_above_list": "Cena nemôže byť vyššia než zverejnená.",
       "price_invalid": "Cena musí byť číslo väčšie než nula.",
-      "price_required": "Táto ponuka má dohodovateľnú cenu: zadajte do riadku dohodnutú cenu — vitrína nesľubovala žiadne číslo",
+      "price_required": "Táto ponuka má dohodovateľnú cenu: zadajte do riadku dohodnutú cenu — vitrína nesľubovala žiadne číslo.",
       "qty_invalid": "Množstvo musí byť číslo väčšie než nula.",
       "rate_invalid": "Kurz a množstvo mince musia byť čísla väčšie než nula.",
       "reason_required": "V pár slovách uveďte dôvod.",
@@ -9660,7 +9661,7 @@
       "too_many_lines": "Príliš veľa položiek v jednej účtenke.",
       "unauth": "Prosím, prihláste sa znova.",
       "warehouse_unknown": "Táto polica nie je dostupná.",
-      "lot_recalled": "Táto šarža bola stiahnutá výrobcom a nemožno ju predať. Vyberte inú šaržu",
+      "lot_recalled": "Táto šarža bola stiahnutá výrobcom a nemožno ju predať. Vyberte inú šaržu.",
       "period_closed": "Mesiac tejto účtenky je uzavretý účtovníkom — na jej zrušenie mesiac znovu otvorte."
     },
     "openCustomer": "Karta zákazníka",
@@ -9678,7 +9679,7 @@
     "lotQty": "zostáva {qty}",
     "lotExpires": "minimálna trvanlivosť do {date}",
     "lotExpired": "po minimálnej trvanlivosti od {date}",
-    "lotNone": "Na poličke zatiaľ nie sú žiadne šarže tohto produktu. Najprv zaevidujte príjem so šaržou na stránke Sklady",
+    "lotNone": "Na poličke zatiaľ nie sú žiadne šarže tohto produktu. Najprv zaevidujte príjem so šaržou na stránke Sklady.",
     "lotRecalled": "stiahnutá"
   },
   "receipt": {
@@ -9835,7 +9836,7 @@
     },
     "costCoverage": "Cena je známa pri {costed} z {lines} riadkov",
     "costMismatch": "nákupná mena sa líši na {lines} riadkoch, preto sú vynechané",
-    "costNone": "Žiadny riadok neobsahuje nákupnú cenu, preto sa marža nepočíta. Zadajte ju, keď prijmete zásoby do lotu"
+    "costNone": "Žiadny riadok neobsahuje nákupnú cenu, preto sa marža nepočíta. Zadajte ju, keď prijmete zásoby do lotu."
   },
   "cabinetDashboard": {
     "title": "Denný prehľad",
@@ -10385,7 +10386,7 @@
       "tx_invalid": "Tento hash transakcie tak nevyzerá.",
       "daily_limit": "Dnes je príliš veľa položiek. Zvyšok môže počkať do zajtra.",
       "not_found": "Tá položka je preč.",
-      "period_closed": "Tento mesiac je uzavretý účtovníkom — najprv znovu otvorte mesiac"
+      "period_closed": "Tento mesiac je uzavretý účtovníkom — najprv znovu otvorte mesiac."
     }
   },
   "companyScreens": {
@@ -10582,7 +10583,7 @@
     },
     "marks": {
       "title": "Vaša karta uvádza, že pracujete v mene:",
-      "hint": "Spoločnosť to povolila. Opustite tím na jeho stránke a značka zmizne — váš profil, hodnotenie a pracovná história zostanú s vami"
+      "hint": "Spoločnosť to povolila. Opustite tím na jeho stránke a značka zmizne — váš profil, hodnotenie a pracovná história zostanú s vami."
     },
     "classRating": {
       "title": "Vaše hodnotenia kurzu",
@@ -11073,7 +11074,7 @@
   },
   "classes": {
     "heading": "Rozvrh a rezervácie",
-    "empty": "Zatiaľ nie sú zverejnené žiadne hodiny. Pri hodine rozvrh znamená jej dostupnosť: keď predajca pridá termíny, zobrazia sa tu",
+    "empty": "Zatiaľ nie sú zverejnené žiadne hodiny. Pri hodine rozvrh znamená jej dostupnosť: keď predajca pridá termíny, zobrazia sa tu.",
     "online": "Online",
     "inTimezone": "Miestny čas miesta ({tz})",
     "seatsLeft": "{left} z {capacity} miest zostáva",
@@ -11160,7 +11161,7 @@
       "kicker": "Môj účet",
       "title": "Moje hodiny",
       "back": "Môj účet",
-      "empty": "Zatiaľ nemáte žiadne rezervácie",
+      "empty": "Zatiaľ nemáte žiadne rezervácie.",
       "past": "Hodina už prebehla",
       "showTicket": "Zobraziť lístok",
       "ticketPending": "Vystavuje sa…",
@@ -11171,7 +11172,7 @@
         "unauth": "Najprv sa prihláste",
         "forbidden": "Nedostupné",
         "not_found": "Rezervácia sa nenašla",
-        "too_late": "Hodina sa už začala — miesto nemožno uvoľniť",
+        "too_late": "Hodina sa už začala — miesto nemožno uvoľniť.",
         "cancelled": "Táto rezervácia bola zrušená",
         "not_booked": "Táto rezervácia nie je aktívna.",
         "slot_started": "Hodina sa už začala.",
@@ -11187,7 +11188,7 @@
       "rescheduleHint": "Vyberte si inú hodinu z tej istej ponuky. Váš lístok zostáva rovnaký a návšteva z permanentky sa neodpočíta dvakrát. Jeden presun na rezerváciu.",
       "wasMoved": "Presunuté z inej hodiny — rezerváciu možno presunúť raz.",
       "rescheduleTooLate": "Príliš neskoro na presun tejto rezervácie: lehota na bezplatné zrušenie už uplynula. Stále ju môžete zrušiť alebo prísť podľa rezervácie.",
-      "payFailed": "Platba neprešla — vaše miesto je rezervované, skúste zaplatiť znova"
+      "payFailed": "Platba neprešla — vaše miesto je rezervované, skúste zaplatiť znova."
     },
     "seatsAny": "Miesta nie sú obmedzené",
     "live": {
@@ -11324,7 +11325,7 @@
     },
     "shareContacts": {
       "on": "{company} vidí váš telefón a e‑mail.",
-      "off": "{company} nevidí váš telefón ani e‑mail — iba správy v Trientes",
+      "off": "{company} nevidí váš telefón ani e‑mail — iba správy v Trientes.",
       "asked": "{company} požiadala o váš telefón a e‑mail.",
       "show": "Dajte ich štúdiu",
       "hide": "Vezmite ich späť",
@@ -11337,7 +11338,7 @@
       }
     },
     "praise": {
-      "got": "Vašu prácu v tejto hodine učiteľ pochválil"
+      "got": "Vašu prácu v tejto hodine učiteľ pochválil."
     },
     "homework": {
       "pointer": "Úlohy: {count} · označené ako splnené: {done}",
@@ -11346,18 +11347,18 @@
   },
   "cabinetClasses": {
     "title": "Rozvrh hodín",
-    "subtitle": "Pri hodine rozvrh znamená jej dostupnosť: termíny, miesta a priradený inštruktor",
-    "notListed": "Kým nie je karta obchodu schválená, rozvrh zostáva v účte: kupujúci tieto hodiny ešte nevidia",
-    "onlyMine": "Vidíte hodiny, ktoré máte pridelené viesť",
+    "subtitle": "Pri hodine rozvrh znamená jej dostupnosť: termíny, miesta a priradený inštruktor.",
+    "notListed": "Kým nie je karta obchodu schválená, rozvrh zostáva v účte: kupujúci tieto hodiny ešte nevidia.",
+    "onlyMine": "Vidíte hodiny, ktoré máte pridelené viesť.",
     "empty": "Žiadne naplánované hodiny",
     "online": "Online",
     "cancelled": "Zrušené",
     "seats": "{booked} z {capacity} rezervovaných · zostáva {left}",
     "inTimezone": "Miestny čas miesta konania ({tz})",
     "formHeading": "Pridať hodiny",
-    "noClassOffers": "Ešte nemáte aktívnu ponuku hodiny. Najprv nastavte pas typu „hodina“ a cenu",
+    "noClassOffers": "Ešte nemáte aktívnu ponuku hodiny. Najprv nastavte pas typu „hodina“ a cenu.",
     "bookingsHeading": "Kto má rezerváciu",
-    "noBookings": "Túto hodinu si zatiaľ nikto nezarezervoval",
+    "noBookings": "Túto hodinu si zatiaľ nikto nezarezervoval.",
     "state": {
       "booked": "Rezervované",
       "attended": "Zúčastnil sa",
@@ -11485,7 +11486,7 @@
       "clear": "Odstrániť poznámku",
       "cancel": "Zrušiť",
       "placeholder": "Čo by mal učiteľ vedieť — zranenie, úroveň, preferencia",
-      "privacy": "Študent túto poznámku vo svojom účte nevidí, ale môže si ju vyžiadať v exporte svojich osobných údajov",
+      "privacy": "Študent túto poznámku vo svojom účte nevidí, ale môže si ju vyžiadať v exporte svojich osobných údajov.",
       "by": "Súkromná poznámka · naposledy upravil(a) {who}",
       "byUnknown": "Súkromná poznámka",
       "err": {
@@ -11498,13 +11499,13 @@
     },
     "praise": {
       "heading": "Pochvala",
-      "on": "Tento/túto študenta/študentku ste za túto hodinu pochválili",
+      "on": "Tento/túto študenta/študentku ste za túto hodinu pochválili.",
       "chip": "Má pochvalu",
       "set": "Pochváliť tohto študenta",
       "clear": "Odobrať pochvalu",
       "placeholder": "Krátka veta pre nich – čo sa dnes podarilo",
-      "needsAttendance": "Pochvala sa sprístupní, keď označíte, že prišli: je o práci, ktorú na hodine odviedli",
-      "privacy": "Toto vidí iba študent a vaše štúdio. Nie sú tu žiadne hviezdičky ani verejné hodnotenie ľudí"
+      "needsAttendance": "Pochvala sa sprístupní, keď označíte, že prišli: je o práci, ktorú na hodine odviedli.",
+      "privacy": "Toto vidí iba študent a vaše štúdio. Nie sú tu žiadne hviezdičky ani verejné hodnotenie ľudí."
     },
     "writeStudent": {
       "open": "Napísať študentovi",
@@ -11576,8 +11577,8 @@
       "doneAsked": "Požiadali sme ich o kontakty.",
       "bulkAttended": "Označiť ako prítomných",
       "bulkRemind": "Pripomenúť",
-      "bulkMarkBlocked": "Trieda sa ešte nezačala — na označenie účasti je priskoro",
-      "bulkRemindBlocked": "Všetkým, ktorých ste vybrali, už bolo dnes pripomenuté — ďalšie pripomenutie môže ísť zajtra",
+      "bulkMarkBlocked": "Trieda sa ešte nezačala — na označenie účasti je priskoro.",
+      "bulkRemindBlocked": "Všetkým, ktorých ste vybrali, už bolo dnes pripomenuté — ďalšie pripomenutie môže ísť zajtra.",
       "personTitle": "Študent",
       "close": "Zavrieť",
       "factVisits": "lekcií s vami",
@@ -11589,7 +11590,7 @@
       "contactsShared": "Tieto sprístupnili vášmu štúdiu. Ak to vezmú späť, kontakty tu hneď zmiznú.",
       "contactsNone": "Neotvorili svoj telefón ani email. Napíšte v Trientes — príde im to cez kanál, ktorý si zapli.",
       "contactsAsked": "Požiadali ste ich o telefón a email — čakáme na ich odpoveď. Znova sa môžete opýtať zajtra.",
-      "contactsAskedAgain": "Žiadali ste o telefón a email a stále nie je odpoveď — môžete požiadať znova",
+      "contactsAskedAgain": "Žiadali ste o telefón a email a stále nie je odpoveď — môžete požiadať znova.",
       "contactsNothing": "V ich profile zatiaľ nie je telefón ani email.",
       "askContacts": "Požiadať o kontakty",
       "call": "Zavolať",
@@ -11607,15 +11608,15 @@
         "too_soon": "Tejto skupine ste už dnes písali.",
         "already_shared": "Svoje kontakty vám už sprístupnili.",
         "no_contacts": "V ich profile nie je telefón ani email.",
-        "status_invalid": "Tomuto označeniu nerozumieme",
+        "status_invalid": "Tomuto označeniu nerozumieme.",
         "not_attended": "Najprv označte účasť — pochvala sa viaže na hodinu, na ktorej osoba bola.",
         "note_too_long": "Tá veta je príliš dlhá",
         "body_required": "Najprv napíšte správu",
         "body_too_long": "Správa je príliš dlhá",
-        "daily_limit": "Dnes ste napísali veľa — skúste to znova zajtra",
-        "unanswered_limit": "Pred ďalším písaním počkajte na odpoveď",
-        "blocked": "Táto osoba konverzáciu ukončila",
-        "profile_off": "Táto konverzácia je ukončená",
+        "daily_limit": "Dnes ste napísali veľa — skúste to znova zajtra.",
+        "unanswered_limit": "Pred ďalším písaním počkajte na odpoveď.",
+        "blocked": "Táto osoba konverzáciu ukončila.",
+        "profile_off": "Táto konverzácia je ukončená.",
         "self_thread": "To ste vy",
         "unknown": "Toto sa nám nepodarilo uložiť"
       }
@@ -11675,13 +11676,13 @@
       "chipDone": "hotovo",
       "chipWaiting": "čaká sa",
       "chipUndelivered": "nedodané",
-      "undeliveredHint": "Konverzácia ukončená študentom neodošle domácu úlohu — dajte mu ju iným spôsobom",
+      "undeliveredHint": "Konverzácia ukončená študentom neodošle domácu úlohu — dajte mu ju iným spôsobom.",
       "photos": "Fotografie: {count}",
       "fromTeacher": "Domáca úloha od učiteľa",
       "fromTeacherGroup": "Domáca úloha pre skupinu",
       "markDone": "Označiť ako splnené",
       "undo": "Predsa len nesplnené",
-      "doneByStudent": "Označené študentom ako hotové",
+      "doneByStudent": "Označené študentom ako hotové.",
       "notDoneYet": "Zatiaľ neoznačené ako splnené.",
       "pointer": "Zadania: {count} · označené ako splnené: {done}",
       "open": "Otvoriť konverzáciu",
@@ -11697,9 +11698,9 @@
         "link_invalid": "Tento odkaz nevyzerá ako https adresa.",
         "link_in_body": "Odstráňte odkaz z textu — je naň samostatné pole.",
         "too_large": "Tá fotografia je príliš veľká",
-        "bad_type": "Iba fotografie PNG, JPEG alebo WebP. Video vložte ako odkaz",
-        "bad_form": "Tomuto formuláru sme nerozumeli",
-        "failed": "Domácu úlohu sa nepodarilo odoslať"
+        "bad_type": "Iba fotografie PNG, JPEG alebo WebP. Video vložte ako odkaz.",
+        "bad_form": "Tomuto formuláru sme nerozumeli.",
+        "failed": "Domácu úlohu sa nepodarilo odoslať."
       }
     }
   },
@@ -11731,7 +11732,7 @@
       "hint": "Doba platnosti začína v momente aktivácie, nie pri predaji permanentky.",
       "myPasses": "Moje permanentky",
       "error": {
-        "unauth": "Najprv sa prihláste — permanentka sa uloží do vášho účtu",
+        "unauth": "Najprv sa prihláste — permanentka sa uloží do vášho účtu.",
         "code_invalid": "To nie je kód Trientes. Vyzerá ako TRN-XXXX-XXXX.",
         "not_found": "Žiadna permanentka s týmto kódom. Skontrolujte list od predajcu.",
         "already_activated": "Táto permanentka už bola aktivovaná.",
@@ -11874,7 +11875,7 @@
         "unauth": "Najprv sa prihláste.",
         "forbidden": "Nie je povolené.",
         "not_found": "Pass sa nenašiel.",
-        "already_activated": "Permanentka je už aktivovaná — je v účte držiteľa",
+        "already_activated": "Permanentka je už aktivovaná — je v účte držiteľa.",
         "cancelled": "Pass bol zrušený.",
         "email_invalid": "Tá e-mailová adresa nevyzerá správne."
       }
@@ -12098,7 +12099,7 @@
       "placeholder": "Dobrý deň! Je to ešte k dispozícii?",
       "send": "Odoslať",
       "cancel": "Zrušiť",
-      "hint": "Konverzácia sa otvorí vo vašom účte; predávajúci odpovedá tam",
+      "hint": "Konverzácia sa otvorí vo vašom účte; predávajúci odpovedá tam.",
       "err": {
         "unauth": "Prihláste sa znova, prosím.",
         "not_found": "Toto zaradenie už nie je k dispozícii.",
@@ -12147,19 +12148,19 @@
     "empty": "Zatiaľ žiadna dávka. Na začiatok vyberte súbor vyššie.",
     "template": "Stiahnuť šablónu",
     "exportCatalog": "Exportovať môj katalóg",
-    "exportHint": "Export používa presne tie stĺpce, ktoré prijíma nahrávanie: exportujte, opravte stĺpec, nahrajte znova",
+    "exportHint": "Export používa presne tie stĺpce, ktoré prijíma nahrávanie: exportujte, opravte stĺpec, nahrajte znova.",
     "upload": {
       "heading": "Súbor",
-      "formatHint": "CSV s hlavičkovým riadkom. Excel a Numbers vedia uložiť CSV; oddeľovače čiarka, bodkočiarka aj tabulátor sa načítajú. Súbor musí byť UTF-8",
-      "limits": "Až {rows} riadkov a {kb} KB na súbor",
-      "noPrices": "Nemáte právo na ceny, preto bude súbor so stĺpcami cien odmietnutý. Nahrajte rozsah bez nich",
-      "stockHint": "Sklad nie je importovaný: množstvá sa zapisujú skladovými pohybmi a číslo zapísané mimo nich by zanechalo audit zásob bez vysvetlenia",
+      "formatHint": "CSV s hlavičkovým riadkom. Excel a Numbers vedia uložiť CSV; oddeľovače čiarka, bodkočiarka aj tabulátor sa načítajú. Súbor musí byť UTF-8.",
+      "limits": "Až {rows} riadkov a {kb} KB na súbor.",
+      "noPrices": "Nemáte právo na ceny, preto bude súbor so stĺpcami cien odmietnutý. Nahrajte rozsah bez nich.",
+      "stockHint": "Sklad nie je importovaný: množstvá sa zapisujú skladovými pohybmi a číslo zapísané mimo nich by zanechalo audit zásob bez vysvetlenia.",
       "pick": "Vyberte súbor CSV"
     },
     "columns": {
       "heading": "Stĺpce a povolené hodnoty",
-      "hint": "product_slug, sku, gtin, name, kind (GOODS, DIGITAL, SERVICE, CLASS, BOOKING, PASS), brand, manufacturer, category (food, drinks, electronics, clothing, home, beauty, health, auto, industrial, materials, agriculture, services, other), language, description, usage, ingredients, attributes, price, currency, unit, cashback_percent, tax_percent, sale_rules, online_url. Neznáme stĺpce sa ignorujú",
-      "attrHint": "Vlastnosti patria do jednej bunky ako key=value;key=value, s jednotkou za zvislou čiarou: weight=250|g. Akceptuje sa aj JSON pole"
+      "hint": "product_slug, sku, gtin, name, kind (GOODS, DIGITAL, SERVICE, CLASS, BOOKING, PASS), brand, manufacturer, category (food, drinks, electronics, clothing, home, beauty, health, auto, industrial, materials, agriculture, services, other), language, description, usage, ingredients, attributes, price, currency, unit, cashback_percent, tax_percent, sale_rules, online_url. Neznáme stĺpce sa ignorujú.",
+      "attrHint": "Vlastnosti patria do jednej bunky ako key=value;key=value, s jednotkou za zvislou čiarou: weight=250|g. Akceptuje sa aj JSON pole."
     },
     "batch": {
       "heading": "Dávka",
@@ -12191,7 +12192,7 @@
     },
     "row": {
       "line": "Riadok {line}",
-      "disputed": "Pas s podobným názvom už existuje. Pripojte k nemu svoju ponuku alebo vytvorte vlastný",
+      "disputed": "Pas s podobným názvom už existuje. Pripojte k nemu svoju ponuku alebo vytvorte vlastný.",
       "attachTo": "Pripojiť k „{name}”",
       "create": "Vytvoriť nový pas",
       "skip": "Preskočiť"
@@ -12295,15 +12296,15 @@
     "accessForever": "Máte prístup bez časového obmedzenia — sprístupnila spoločnosť {company}.",
     "accessExpired": "Váš prístup k tomuto kurzu sa skončil.",
     "accessRevoked": "Predajca vám zrušil prístup. Dôvod: {reason}",
-    "deviceNote": "Použité zariadenia: {used} z {limit}. Zariadenie môžete odpojiť vo svojom účte",
-    "receiptClaim": "Tento doklad obsahuje videokurzy ({n}). Uložte doklad do svojho účtu a kurzy sa otvoria vo vašom účte",
-    "receiptMine": "Videokurzy z tohto dokladu ({n}) sú otvorené vo vašom účte",
+    "deviceNote": "Použité zariadenia: {used} z {limit}. Zariadenie môžete odpojiť vo svojom účte.",
+    "receiptClaim": "Tento doklad obsahuje videokurzy ({n}). Uložte doklad do svojho účtu a kurzy sa otvoria vo vašom účte.",
+    "receiptMine": "Videokurzy z tohto dokladu ({n}) sú otvorené vo vašom účte.",
     "watchError": {
       "no_video": "Video ešte nebolo nahrané.",
       "need_access": "Prihláste sa do účtu, ktorý vlastní tento kurz.",
       "access_expired": "Váš prístup k tomuto kurzu sa skončil.",
       "access_revoked": "Predajca vám zrušil prístup.",
-      "device_limit": "Dosiahli ste limit zariadení. Ak chcete pozerať tu, odpojte zariadenie vo svojom účte",
+      "device_limit": "Dosiahli ste limit zariadení. Ak chcete pozerať tu, odpojte zariadenie vo svojom účte.",
       "not_configured": "Prehrávanie videa na tomto serveri ešte nie je nastavené.",
       "not_found": "Lekcia sa nenašla.",
       "bad_request": "Lekcia sa nenašla.",
@@ -12336,7 +12337,7 @@
   "cabinetCourses": {
     "studio": {
       "heading": "Lekcie kurzu",
-      "intro": "Lekcie sú súčasťou pasu: kupujúci ich vidí na stránke kurzu a pozerá ich v účte",
+      "intro": "Lekcie sú súčasťou pasu: kupujúci ich vidí na stránke kurzu a pozerá ich v účte.",
       "protection": "Úprimne o odolnosti: odkaz na prehrávanie je podpísaný a platí približne šesť hodín. Ochrana proti kopírovaniu neexistuje — odkaz, ktorý sa dostane mimo rúk kupujúceho, funguje až do vypršania.",
       "notConfigured": "Prehrávanie videa nie je na tomto serveri nastavené: požiadajte správcu o COURSE_LINK_SECRET.",
       "terms": "Podmienky prístupu vychádzajú z vašej ponuky: dni {days} (0 — bez časového limitu), zariadenia {limit} (0 — bez limitu).",
@@ -12540,7 +12541,7 @@
   "developers": {
     "kicker": "Otvorené API",
     "title": "Vývojársky portál",
-    "subtitle": "Svetový produktový pas je strojovo čitateľný. Verejné údaje nevyžadujú kľúč; firemné údaje sa čítajú kľúčom vydaným v jej účte",
+    "subtitle": "Svetový produktový pas je strojovo čitateľný. Verejné údaje nevyžadujú kľúč; firemné údaje sa čítajú kľúčom vydaným v jej účte.",
     "public": {
       "title": "Verejné čítanie — bez kľúča",
       "body": "Vyhľadávajte a čítajte pasy: názov, značka, fotografie, atribúty, tabuľka veľkostí, dokumenty, záruka, obmedzenia, exportný blok, životný cyklus, varianty, priemerné hodnotenie, potvrdenia odborníkov a živé ponuky s cenami a miestami. K pasu je možné pristupovať pomocou nášho slugu, nášho id alebo jeho čiarového kódu.",
@@ -12561,11 +12562,11 @@
       },
       "limits": "{hour} požiadaviek za hodinu na kľúč. Kľúč bez oprávnenia dostane 403 scope_missing — nie prázdny zoznam: prázdna odpoveď by znela ako «nemáte dáta».",
       "journal": "Export sortimentu sa zapisuje do firemného denníka: vynášanie dát z platformy je samostatná akcia. Časté čítania sa tam nezapisujú — zahltili by prácu ľudí; každý kľúč nesie čas svojho posledného použitia.",
-      "csv": "S format=csv je odpoveď bajt po bajte rovnaký súbor, aký exportuje účet, takže «exportovať, upraviť stĺpec, importovať» sa uzatvára aj cez API"
+      "csv": "S format=csv je odpoveď bajt po bajte rovnaký súbor, aký exportuje účet, takže «exportovať, upraviť stĺpec, importovať» sa uzatvára aj cez API."
     },
     "write": {
       "title": "Zápis — s kľúčom",
-      "body": "Dve práva na zápis: offers:write pre ceny a stock:write pre stavy zásob. Každý zápis prechádza tou istou funkciou, ktorú používa účet, takže platia rovnaké kontroly: povolenie výrobcu predávať, filter krajín, požiadavka na licenciu, aktívne stiahnutie produktu z predaja a pravidlo, že kurz môže predávať len jeho vlastník",
+      "body": "Dve práva na zápis: offers:write pre ceny a stock:write pre stavy zásob. Každý zápis prechádza tou istou funkciou, ktorú používa účet, takže platia rovnaké kontroly: povolenie výrobcu predávať, filter krajín, požiadavka na licenciu, aktívne stiahnutie produktu z predaja a pravidlo, že kurz môže predávať len jeho vlastník.",
       "partial": "Zápis je čiastkový: čo nepomenujete, sa nezmení. Ponuka nesie ešte dve desiatky polí — trieda, permanentka, kurz, záruka a podmienky podľa krajiny — a nahradenie celého riadka by potichu zmazalo to, o čom váš systém nič nevie. Neznáme pole je odmietnuté podľa názvu, nie ignorované.",
       "idempotency": "Opakovanie požiadavky PUT je zo svojej podstaty neškodné, ale opakovanie príjmu tovaru nie. Pošlite external_id — váš vlastný kľúč pre pohyb — a pri opakovaní sa vráti ten istý pohyb s duplicate: true namiesto toho, aby sa tovar zarátal na sklad dvakrát.",
       "kinds": "Akceptované pohyby: RECEIPT, ISSUE a ADJUST (oprava potrebuje poznámku). Presun s dopravcom sa neakceptuje a povie to: vyžaduje tri kroky s osobou zodpovednou za každý z nich a dvere, ktoré zvládnu iba prvý, by nechali tovar u dopravcu natrvalo.",
@@ -12581,9 +12582,9 @@
     },
     "formats": {
       "title": "Formáty",
-      "schema": "schema.org Product je vložený na každej verejnej stránke pasu ako JSON-LD: name, brand, gtin13, category, rating a offers. Ceny sa zhrnú do AggregateOffer iba vtedy, keď všetci predajcovia uvádzajú jednu menu — meny sa nikdy nesčítavajú",
-      "gs1": "GS1 Digital Link: adresa vytlačená v QR kóde na obale vedie k pasu",
-      "gs1Note": "Koncovka šarže a sériového čísla (/10/…, /21/…) je akceptovaná a vedie k tomu istému pasu: šarže ani sériové čísla neevidujeme, preto sa netvárime, že ich rozlišujeme"
+      "schema": "schema.org Product je vložený na každej verejnej stránke pasu ako JSON-LD: name, brand, gtin13, category, rating a offers. Ceny sa zhrnú do AggregateOffer iba vtedy, keď všetci predajcovia uvádzajú jednu menu — meny sa nikdy nesčítavajú.",
+      "gs1": "GS1 Digital Link: adresa vytlačená v QR kóde na obale vedie k pasu.",
+      "gs1Note": "Koncovka šarže a sériového čísla (/10/…, /21/…) je akceptovaná a vedie k tomu istému pasu: šarže ani sériové čísla neevidujeme, preto sa netvárime, že ich rozlišujeme."
     },
     "absent": {
       "title": "Čo tu nie je — jasne",
@@ -12635,7 +12636,7 @@
   "priceRequests": {
     "kicker": "Cena",
     "title": "Žiadosti o cenu",
-    "subtitle": "Tu sú vyjednávacie a na požiadanie určované ceny: vaše žiadosti, ponuky predajcu a dohodnutá cena",
+    "subtitle": "Tu sú vyjednávacie a na požiadanie určované ceny: vaše žiadosti, ponuky predajcu a dohodnutá cena.",
     "back": "Môj účet",
     "empty": "Zatiaľ žiadne žiadosti o cenu",
     "seller": "Predajca: {name}",
@@ -12646,9 +12647,9 @@
     "sideSeller": "Predajca",
     "agreed": "Dohodnutá cena: {price}",
     "agreedUntil": "platí do {date}",
-    "agreedNote": "Toto je dokument, nie platba: ukážte ho predajcovi — pokladňa môže predať za túto cenu. Platba prebieha mimo platformy",
-    "overdue": "Predajca neodpovedal v sľúbenom čase",
-    "overdueSeller": "Sľúbili ste odpoveď skôr",
+    "agreedNote": "Toto je dokument, nie platba: ukážte ho predajcovi — pokladňa môže predať za túto cenu. Platba prebieha mimo platformy.",
+    "overdue": "Predajca neodpovedal v sľúbenom čase.",
+    "overdueSeller": "Sľúbili ste odpoveď skôr.",
     "rejected": "Odmietnuté: {reason}",
     "status": {
       "OPEN": "Otvorené",
@@ -12765,7 +12766,7 @@
       "currency": "Mena",
       "replyHours": "Hodiny na odpoveď",
       "cashbackHeading": "Cashback",
-      "cashbackHint": "Predvolená sadzba sa predvyplní do nových ponúk. Rozsah je reálny limit: váš tím nemôže uložiť ponuku mimo neho. Prázdne pole znamená, že politika k tomu nič nehovorí — nie nulu",
+      "cashbackHint": "Predvolená sadzba sa predvyplní do nových ponúk. Rozsah je reálny limit: váš tím nemôže uložiť ponuku mimo neho. Prázdne pole znamená, že politika k tomu nič nehovorí — nie nulu.",
       "cashbackForbidden": "Cashback nie je vôbec povolený",
       "cashbackDefault": "Predvolená sadzba, %",
       "cashbackMin": "Najnižšie povolené, %",
@@ -12832,18 +12833,18 @@
   },
   "cabinetProductSupply": {
     "title": "Nákup",
-    "asProducer": "Objednávky, ktoré vám kupujúci zadali na túto položku, a vlákno pri každej z nich",
-    "asBuyer": "Vaše objednávky na túto položku u jej výrobcu a vlákno pri každej z nich",
+    "asProducer": "Objednávky, ktoré vám kupujúci zadali na túto položku, a vlákno pri každej z nich.",
+    "asBuyer": "Vaše objednávky na túto položku u jej výrobcu a vlákno pri každej z nich.",
     "producerHeading": "Výrobca",
     "priceNow": "Platná cena: {price} {currency} / {unit}",
-    "priceNone": "Výrobca pre vás zatiaľ nemá veľkoobchodnú cenu — objednávka ide bez ceny a dohodnete si ju s ním",
+    "priceNone": "Výrobca pre vás zatiaľ nemá veľkoobchodnú cenu — objednávka ide bez ceny a dohodnete si ju s ním.",
     "qty": "Množstvo",
     "warehouse": "Doručiť do",
     "warehouseNone": "Zatiaľ nerozhodnuté",
     "orderSubmit": "Objednať od výrobcu",
-    "orderHint": "Objednávka sa vytvorí ako koncept: nič sa neodošle, kým ju neodošlete. Platba prebieha mimo platformy",
+    "orderHint": "Objednávka sa vytvorí ako koncept: nič sa neodošle, kým ju neodošlete. Platba prebieha mimo platformy.",
     "historyHeading": "Objednávky pre túto položku",
-    "historyEmpty": "Pre túto položku zatiaľ nie sú žiadne objednávky",
+    "historyEmpty": "Pre túto položku zatiaľ nie sú žiadne objednávky.",
     "qtyLine": "{qty} {unit}",
     "receivedLine": "prijaté {qty}",
     "changesWaiting": "navrhnuté zmeny",
@@ -12975,8 +12976,8 @@
     "experience": "Skúsenosti",
     "education": "Vzdelanie",
     "certificates": "Certifikáty",
-    "empty": "Táto osoba ešte nemá v profile nič otvorené",
-    "emptySelf": "Váš profil je zatvorený: všetko je najprv súkromné a vy rozhodujete, čo otvoríte. Polia otvoríte vo svojom účte"
+    "empty": "Táto osoba ešte nemá v profile nič otvorené.",
+    "emptySelf": "Váš profil je zatvorený: všetko je najprv súkromné a vy rozhodujete, čo otvoríte. Polia otvoríte vo svojom účte."
   },
   "companyOffers": {
     "personTitle": "Ponuky od firiem",
@@ -12985,7 +12986,7 @@
     "companyTitle": "Špecialisti a ponuky",
     "companySubtitle": "Nájdite ľudí otvorených ponukám, napíšte im a najmite si ich. Zobrazujú sa tu iba tí, ktorí to sami povolili.",
     "companySent": "Vaše ponuky",
-    "companyNone": "Zatiaľ ste nikomu nenapísali",
+    "companyNone": "Zatiaľ ste nikomu nenapísali.",
     "companyProfile": "Firemný profil",
     "blockedMark": "tieto dvere ste zatvorili",
     "blockedMarkCompany": "špecialista zatvoril tieto dvere",
@@ -13066,7 +13067,7 @@
       "noLinks": "Prosíme bez odkazov: táto správa prichádza od nás, takže odkazy v nej sú na našej strane.",
       "closedDeclined": "Ponuka bola zamietnutá — táto konverzácia je uzavretá.",
       "closedBlocked": "Tieto dvere ste zatvorili: firma vám nemôže písať.",
-      "closedBlockedCompany": "Špecialista zatvoril tieto dvere: nemôžete mu napísať"
+      "closedBlockedCompany": "Špecialista zatvoril tieto dvere: nemôžete mu napísať."
     },
     "decide": {
       "heading": "Vaša odpoveď",
@@ -13111,24 +13112,24 @@
     },
     "err": {
       "unauth": "Najprv sa prihláste",
-      "not_found": "Túto ponuku nevieme nájsť",
-      "forbidden": "Na toto je vo firemnom profile potrebné náborové oprávnenie",
-      "company_unavailable": "Firma nie je zaradená alebo je pod dohľadom, preto nemôže písať špecialistom",
-      "kind_invalid": "Vyberte, čo ponúkate",
-      "reason_required": "Stručne uveďte dôvod — aspoň tri znaky",
-      "too_many_messages": "Tento rozhovor je plný. Pokračujte inde",
-      "not_open": "Táto osoba neprijíma ponuky od firiem",
-      "blocked_by_person": "Táto osoba zavrela dvere vašej firme",
-      "already_open": "S touto osobou už máte rozhovor — pokračujte v ňom tam",
-      "daily_limit": "Dnešné ponuky sú vyčerpané — ďalšie odídu zajtra",
+      "not_found": "Túto ponuku nevieme nájsť.",
+      "forbidden": "Na toto je vo firemnom profile potrebné náborové oprávnenie.",
+      "company_unavailable": "Firma nie je zaradená alebo je pod dohľadom, preto nemôže písať špecialistom.",
+      "kind_invalid": "Vyberte, čo ponúkate.",
+      "reason_required": "Stručne uveďte dôvod — aspoň tri znaky.",
+      "too_many_messages": "Tento rozhovor je plný. Pokračujte inde.",
+      "not_open": "Táto osoba neprijíma ponuky od firiem.",
+      "blocked_by_person": "Táto osoba zavrela dvere vašej firme.",
+      "already_open": "S touto osobou už máte rozhovor — pokračujte v ňom tam.",
+      "daily_limit": "Dnešné ponuky sú vyčerpané — ďalšie odídu zajtra.",
       "empty": "Napíšte správu",
       "too_long": "Správa je príliš dlhá",
-      "has_link": "Odstráňte odkaz zo správy",
-      "bad_chars": "Správa obsahuje znaky, ktoré nevieme prijať",
-      "city_invalid": "Skontrolujte mesto: jeden krátky riadok, žiadne odkazy",
-      "country_invalid": "Vyberte krajinu zo zoznamu",
-      "too_many_areas": "Príliš veľa krajín alebo miest",
-      "kind_required": "Vyberte aspoň jeden typ práce, na ktorý ste otvorení"
+      "has_link": "Odstráňte odkaz zo správy.",
+      "bad_chars": "Správa obsahuje znaky, ktoré nevieme prijať.",
+      "city_invalid": "Skontrolujte mesto: jeden krátky riadok, žiadne odkazy.",
+      "country_invalid": "Vyberte krajinu zo zoznamu.",
+      "too_many_areas": "Príliš veľa krajín alebo miest.",
+      "kind_required": "Vyberte aspoň jeden typ práce, na ktorý ste otvorení."
     }
   },
   "notifications": {
@@ -13155,7 +13156,7 @@
     },
     "settings": {
       "title": "Upozornenia",
-      "intro": "Kde vás zastihneme, ako často a kedy byť potichu. kanál vo vašom účte vždy zachová všetko — tieto nastavenia len určujú, či vás vyrušíme",
+      "intro": "Kde vás zastihneme, ako často a kedy byť potichu. kanál vo vašom účte vždy zachová všetko — tieto nastavenia len určujú, či vás vyrušíme.",
       "timezone": "Vaše časové pásmo",
       "timezoneNone": "Nenastavené",
       "timezoneGuess": "Použiť {zone}",
@@ -13194,11 +13195,11 @@
       "not_found": "Tento odkaz nepoznáme.",
       "no_program": "Tento predajca za odporúčanie nič nesľubuje — namiesto toho zdieľajte kartu.",
       "too_many": "Dnes ste vytvorili príliš veľa odkazov. Skúste to znova zajtra.",
-      "own_company": "Toto je váš vlastný obchod: odporúčať si vlastnú položku by bolo nafukovanie, nie odporúčanie",
+      "own_company": "Toto je váš vlastný obchod: odporúčať si vlastnú položku by bolo nafukovanie, nie odporúčanie.",
       "link_expired": "Tento odkaz vypršal",
-      "already_taken": "Tento odkaz si už nárokoval niekto iný",
-      "self_referral": "Toto je váš vlastný odkaz: položku si nemôžete odporučiť sami sebe",
-      "already_bound": "Pre túto položku už máte aktívne odporúčanie — počíta sa prvé",
+      "already_taken": "Tento odkaz si už nárokoval niekto iný.",
+      "self_referral": "Toto je váš vlastný odkaz: položku si nemôžete odporučiť sami sebe.",
+      "already_bound": "Pre túto položku už máte aktívne odporúčanie — počíta sa prvé.",
       "failed": "Nepodarilo sa"
     },
     "landing": {
@@ -13212,29 +13213,29 @@
       "claim": "Získať ho a otvoriť položku",
       "claiming": "Získava sa…",
       "openProduct": "Otvoriť položku",
-      "note": "Ak kúpite túto položku od tohto predajcu, {percent, number}% z vášho nákupu je prisľúbených človeku, ktorý ju odporučil. Vám sa nič nestrháva a nič sa zatiaľ nevypláca: platforma nemá peňaženku",
+      "note": "Ak kúpite túto položku od tohto predajcu, {percent, number}% z vášho nákupu je prisľúbených človeku, ktorý ju odporučil. Vám sa nič nestrháva a nič sa zatiaľ nevypláca: platforma nemá peňaženku.",
       "state": {
         "active": "Tento odkaz je aktívny",
-        "claimed": "Tento odkaz je už získaný",
-        "hold": "Tomuto odkazu sa už počíta nákup",
-        "ready": "Tomuto odkazu sa už počíta nákup",
-        "cancelled": "Nákup za týmto odkazom bol zrušený",
-        "expired": "Tomuto odkazu skončila platnosť: platí 24 hodín"
+        "claimed": "Tento odkaz je už získaný.",
+        "hold": "Tomuto odkazu sa už počíta nákup.",
+        "ready": "Tomuto odkazu sa už počíta nákup.",
+        "cancelled": "Nákup za týmto odkazom bol zrušený.",
+        "expired": "Tomuto odkazu skončila platnosť: platí 24 hodín."
       },
-      "yours": "Tento odkaz je priradený vám — váš nákup od tohto predajcu sa započíta osobe, ktorá vám ho odporučila"
+      "yours": "Tento odkaz je priradený vám — váš nákup od tohto predajcu sa započíta osobe, ktorá vám ho odporučila."
     },
     "mine": {
       "title": "Moje odporúčania",
-      "intro": "Každý odkaz, ktorý ste vytvorili, a čo z neho bolo. Odkaz platí 24 hodín a počíta jeden nákup. Prísľub sa stane pripraveným, keď predajcovi skončí reklamačná lehota — alebo po {days} dňoch od nákupu, ak predajca lehotu neurčil",
-      "empty": "Zatiaľ ste nič neodporučili. Tlačidlo «Odporučiť» je na karte položky, pri ktorej predajca sľubuje odmenu",
+      "intro": "Každý odkaz, ktorý ste vytvorili, a čo z neho bolo. Odkaz platí 24 hodín a počíta jeden nákup. Prísľub sa stane pripraveným, keď predajcovi skončí reklamačná lehota — alebo po {days} dňoch od nákupu, ak predajca lehotu neurčil.",
+      "empty": "Zatiaľ ste nič neodporučili. Tlačidlo «Odporučiť» je na karte položky, pri ktorej predajca sľubuje odmenu.",
       "seller": "Predáva {company}",
       "reward": "prisľúbené vám: {amount}",
       "rewardPercent": "prisľúbené vám: {percent, number}% z nákupu",
       "expires": "Platí do {at}",
       "hold": "Pripravené okolo {at}",
-      "cancelled": "Nákup bol zrušený, takže prísľub neplatí",
+      "cancelled": "Nákup bol zrušený, takže prísľub neplatí.",
       "claimedBy": "Získal {who}",
-      "note": "Nič sa zatiaľ nevypláca: platforma nemá peňaženku a hovoríme to otvorene, namiesto sľubovania peňazí",
+      "note": "Nič sa zatiaľ nevypláca: platforma nemá peňaženku a hovoríme to otvorene, namiesto sľubovania peňazí.",
       "state": {
         "active": "Čaká, kým ho niekto získa",
         "claimed": "Získaný, čaká na nákup",
@@ -13271,13 +13272,13 @@
       "empty": "Nič sa nerozpoznalo — skúste nahrať znova, bližšie k mikrofónu.",
       "too_large": "Nahrávka je príliš veľká.",
       "too_long": "Text je príliš dlhý na úpravu pomocou AI.",
-      "bad_type": "Tento prehliadač vytvoril audioformát, ktorý nevieme prečítať",
-      "daily_limit": "Dnešné hlasové zadávanie ste už použili — bude opäť dostupné zajtra",
-      "not_configured": "Úprava pomocou AI teraz nie je k dispozícii — môžete vložiť rozpoznaný text tak, ako je",
-      "upstream": "Úprava pomocou AI teraz nie je k dispozícii — môžete vložiť rozpoznaný text tak, ako je",
-      "timeout": "Služba včas neodpovedala — skúste to znova alebo vložte rozpoznaný text tak, ako je",
-      "unreadable": "Úprava pomocou AI sa nepodarila — vložte rozpoznaný text tak, ako je alebo nahrávku uskutočnite znova",
-      "failed": "Niečo sa pokazilo — skúste to znova"
+      "bad_type": "Tento prehliadač vytvoril audioformát, ktorý nevieme prečítať.",
+      "daily_limit": "Dnešné hlasové zadávanie ste už použili — bude opäť dostupné zajtra.",
+      "not_configured": "Úprava pomocou AI teraz nie je k dispozícii — môžete vložiť rozpoznaný text tak, ako je.",
+      "upstream": "Úprava pomocou AI teraz nie je k dispozícii — môžete vložiť rozpoznaný text tak, ako je.",
+      "timeout": "Služba včas neodpovedala — skúste to znova alebo vložte rozpoznaný text tak, ako je.",
+      "unreadable": "Úprava pomocou AI sa nepodarila — vložte rozpoznaný text tak, ako je alebo nahrávku uskutočnite znova.",
+      "failed": "Niečo sa pokazilo — skúste to znova."
     }
   },
   "support": {
@@ -13292,14 +13293,14 @@
   },
   "cabinetSupport": {
     "title": "Podpora",
-    "subtitle": "Napíšte nám: odpovieme v rámci vlákna a odpoveď vám príde ako notifikácia",
+    "subtitle": "Napíšte nám: odpovieme v rámci vlákna a odpoveď vám príde ako notifikácia.",
     "newTitle": "Nová žiadosť",
     "topicLabel": "Téma",
     "companyLabel": "Ktorej firmy sa týka (po želaní)",
     "bodyLabel": "Čo sa stalo",
     "bodyPlaceholder": "Popíšte to vlastnými slovami. Pomôže odkaz na objednávku alebo doklad.",
     "send": "Odoslať žiadosť",
-    "sent": "Žiadosť odoslaná. Odpoveď sa zobrazí v príslušnom vlákne",
+    "sent": "Žiadosť odoslaná. Odpoveď sa zobrazí v príslušnom vlákne.",
     "listTitle": "Vaše žiadosti",
     "empty": "Ešte ste nám nenapísali.",
     "open": "Otvoriť konverzáciu",
@@ -13311,7 +13312,7 @@
     },
     "reason": "Dôvod: {reason}",
     "quota": "Zostávajúce žiadosti na dnes: {left} z {max}",
-    "hint": "Podpora vidí vaše používateľské meno a text, ktorý odošlete. Súbory môžete k žiadosti priložiť vo vlákne po jej otvorení",
+    "hint": "Podpora vidí vaše používateľské meno a text, ktorý odošlete. Súbory môžete k žiadosti priložiť vo vlákne po jej otvorení.",
     "error": {
       "topic_invalid": "Vyberte tému zo zoznamu.",
       "body_too_short": "Napíšte pár slov o tom, čo sa stalo — aspoň {min} znakov.",
@@ -13323,19 +13324,19 @@
   },
   "cabinetTerms": {
     "title": "Podmienky predaja",
-    "subtitle": "Vaše pravidlá a lehota na vrátenie. Zverejnením sa vytvorí očíslovaná verzia — kupujúci ju prijmú pri platbe a vaše neskoršie úpravy ich nákup nezmenia",
-    "readOnly": "Tieto pravidlá si môžete prečítať, ale na ich úpravu potrebujete prístup k firemnej karte",
+    "subtitle": "Vaše pravidlá a lehota na vrátenie. Zverejnením sa vytvorí očíslovaná verzia — kupujúci ju prijmú pri platbe a vaše neskoršie úpravy ich nákup nezmenia.",
+    "readOnly": "Tieto pravidlá si môžete prečítať, ale na ich úpravu potrebujete prístup k firemnej karte.",
     "save": "Uložiť zmeny",
     "allSaved": "✓ Všetko uložené",
-    "saved": "Uložené. Zatiaľ nie je zverejnené — nižšie stlačte publikovať",
+    "saved": "Uložené. Zatiaľ nie je zverejnené — nižšie stlačte publikovať.",
     "publishFirst": "Zverejniť verziu 1",
     "publishNext": "Zverejniť verziu {version}",
-    "publishNothing": "Niet čo zverejniť: zverejnená verzia sa zhoduje s tým, čo je tu",
+    "publishNothing": "Niet čo zverejniť: zverejnená verzia sa zhoduje s tým, čo je tu.",
     "state": {
       "heading": "Čo teraz vidia kupujúci",
-      "none": "Zatiaľ nie je nič zverejnené. Kupujúci od vás nevidia žiadne pravidlá, takže samostatne platí zákon vašej krajiny",
-      "published": "Zverejnené: verzia {version}. Kupujúci ju prijímajú pri platbe",
-      "dirty": "Zverejnené: verzia {version}. Máte nezverejnené úpravy — kupujúci stále vidia zverejnenú verziu",
+      "none": "Zatiaľ nie je nič zverejnené. Kupujúci od vás nevidia žiadne pravidlá, takže samostatne platí zákon vašej krajiny.",
+      "published": "Zverejnené: verzia {version}. Kupujúci ju prijímajú pri platbe.",
+      "dirty": "Zverejnené: verzia {version}. Máte nezverejnené úpravy — kupujúci stále vidia zverejnenú verziu.",
       "open": "Otvoriť zverejnený dokument"
     },
     "returns": {
@@ -13484,7 +13485,7 @@
     },
     "gap": {
       "otherCurrency": "Dokumenty v inej mene: {count}. Nezapočítavajú sa do súhrnov — kurz obchodu sme nikdy nevideli.",
-      "costUnknown": "Doklady, pri ktorých nie je nákupná cena úplne alebo čiastočne známa: {count}. Zásoby sa pri nich neodpisujú",
+      "costUnknown": "Doklady, pri ktorých nie je nákupná cena úplne alebo čiastočne známa: {count}. Zásoby sa pri nich neodpisujú.",
       "fiatUnknown": "Operácie s mincami bez uvedenej peňažnej sumy: {count}. Nemajú žiadny účtovný zápis.",
       "transfers": "Presuny medzi vašimi vlastnými skladmi: {count}. Sú to dokumenty, ale účtovníctvo sa nemení.",
       "cashback": "Cashback sa nezaúčtováva: nie je naň peňaženka ani nárok – je to prísľub kupujúcemu a hodnota je len v prehľadoch."
@@ -13494,13 +13495,13 @@
       "fiat_unknown": "Predávajúci neuviedol peňažnú sumu, preto nie je žiadny zápis.",
       "transfer_no_effect": "Obe strany sú zásoby: účtovníctvo sa nemení.",
       "cogs_via_sale": "Už vyradené cez náklady na predaný tovar na pokladničnom doklade.",
-      "cancelled": "Zrušené: zaúčtovanie nesie zodpovedajúci proti-pohyb",
-      "cost_unknown_lines": "Niektoré riadky nemajú známu nákupnú cenu — zásoby sa pri nich neodpisujú"
+      "cancelled": "Zrušené: zaúčtovanie nesie zodpovedajúci proti-pohyb.",
+      "cost_unknown_lines": "Niektoré riadky nemajú známu nákupnú cenu — zásoby sa pri nich neodpisujú."
     },
     "docs": {
       "heading": "Zdrojové dokumenty",
       "hint": "Všetko tu je fakt už zaznamenaný inde: pokladničný doklad, pohyb skladu, riadok v crypto účtovnej knihe. Manuálne dokumenty tu zatiaľ nie sú.",
-      "empty": "V tomto období nie sú žiadne dokumenty"
+      "empty": "V tomto období nie sú žiadne dokumenty."
     },
     "link": {
       "sale": "Doklad {number}",
@@ -13511,7 +13512,7 @@
       "heading": "Export pre vášho účtovníka",
       "hint": "Jeden riadok na jedno zaúčtovanie, s dokumentom, produktom a hashom transakcie. CSV, UTF-8 s BOM.",
       "journal": "Stiahnuť účtovný denník",
-      "forbidden": "Denník si môžete pozrieť, ale na stiahnutie potrebujete prístup na úpravu reportov"
+      "forbidden": "Denník si môžete pozrieť, ale na stiahnutie potrebujete prístup na úpravu reportov."
     },
     "elsewhere": {
       "heading": "Inde vo vašom účte",
@@ -13519,20 +13520,20 @@
       "crypto": "Crypto účtovná kniha: prijaté, prevedené a vybraté mince",
       "tax": "Daňový režim a profil krajiny",
       "warehouses": "Sklady: zásoby, šarže a nákupné ceny",
-      "note": "Nie sú tu žiadne ručne zadané účtovné zápisy: ručne zadaný zápis by bol druhým autorom tej istej sumy a my ho pridáme spolu so štátnou účtovou osnovou"
+      "note": "Nie sú tu žiadne ručne zadané účtovné zápisy: ručne zadaný zápis by bol druhým autorom tej istej sumy a my ho pridáme spolu so štátnou účtovou osnovou."
     },
     "period": {
       "heading": "Uzavretie obdobia",
-      "hint": "Uzavretie mesiaca nezmrazí čísla — zastaví zmeny v skutočnostiach za nimi: príjemku z uzavretého mesiaca už nie je možné stornovať a v jeho rámci nemožno zaúčtovať ani odstrániť žiadny krypto zápis. Ak je potrebná oprava, mesiac znovu otvorte",
+      "hint": "Uzavretie mesiaca nezmrazí čísla — zastaví zmeny v skutočnostiach za nimi: príjemku z uzavretého mesiaca už nie je možné stornovať a v jeho rámci nemožno zaúčtovať ani odstrániť žiadny krypto zápis. Ak je potrebná oprava, mesiac znovu otvorte.",
       "monthLabel": "Mesiac na uzavretie",
       "monthNone": "Vyberte mesiac",
-      "currentHint": "Aktuálny mesiac ({month}) nemožno uzavrieť: skutočnosti ešte pribúdajú",
+      "currentHint": "Aktuálny mesiac ({month}) nemožno uzavrieť: skutočnosti ešte pribúdajú.",
       "noteLabel": "Poznámka (voliteľné)",
       "notePlaceholder": "Na základe čoho sa uzatvára",
       "close": "Uzavrieť mesiac",
       "closed": "{month} je uzavretý",
-      "readonly": "Obdobie môže uzavrieť iba niekto s prístupom k daňovým nastaveniam",
-      "empty": "Zatiaľ nebol uzavretý žiadny mesiac",
+      "readonly": "Obdobie môže uzavrieť iba niekto s prístupom k daňovým nastaveniam.",
+      "empty": "Zatiaľ nebol uzavretý žiadny mesiac.",
       "state": {
         "closed": "Uzavretý",
         "reopened": "Znovu otvorený"
@@ -13641,7 +13642,7 @@
     },
     "reasonOther": "Iné",
     "commentLabel": "Komentár",
-    "commentHint": "Napíšte ho alebo nadiktujte. Povinné, ak je dôvod „Iné“",
+    "commentHint": "Napíšte ho alebo nadiktujte. Povinné, ak je dôvod „Iné“.",
     "lastDayLabel": "Posledný pracovný deň",
     "lastDayHint": "Počíta sa odo dneška podľa výpovednej lehoty. Neskorší deň je povolený, skorší nie.",
     "submit": "Odoslať",
@@ -13661,23 +13662,23 @@
     "submittedAt": "Odoslané {date}",
     "requestedLastDay": "Požadovaný posledný pracovný deň: {date}",
     "agreedLastDay": "Dohodnutý posledný pracovný deň: {date}",
-    "accessNote": "Prístup k účtu sa automaticky uzavrie v posledný pracovný deň",
-    "noPdf": "Zatiaľ žiadne PDF: ak potrebujete kópiu, vytlačte stránku",
+    "accessNote": "Prístup k účtu sa automaticky uzavrie v posledný pracovný deň.",
+    "noPdf": "Zatiaľ žiadne PDF: ak potrebujete kópiu, vytlačte stránku.",
     "staffCount": "Platné zmluvy: {count}",
     "error": {
-      "kind_invalid": "Vyberte typ zmluvy",
+      "kind_invalid": "Vyberte typ zmluvy.",
       "position_required": "Uveďte názov pozície",
-      "role_invalid": "Vyberte si rolu v účte zo zoznamu",
-      "rate_required": "Pracovná zmluva potrebuje sadzbu",
-      "rate_invalid": "Zadajte sadzbu ako číslo",
-      "currency_invalid": "Vyberte menu zo zoznamu",
-      "unit_invalid": "Vyberte, za čo je sadzba",
-      "hours_invalid": "Hodiny týždenne: celé číslo do 80",
-      "schedule_too_long": "Poznámka k rozvrhu je príliš dlhá",
+      "role_invalid": "Vyberte si rolu v účte zo zoznamu.",
+      "rate_required": "Pracovná zmluva potrebuje sadzbu.",
+      "rate_invalid": "Zadajte sadzbu ako číslo.",
+      "currency_invalid": "Vyberte menu zo zoznamu.",
+      "unit_invalid": "Vyberte, za čo je sadzba.",
+      "hours_invalid": "Hodiny týždenne: celé číslo do 80.",
+      "schedule_too_long": "Poznámka k rozvrhu je príliš dlhá.",
       "start_invalid": "Zadajte dátum začiatku",
-      "probation_invalid": "Skúšobná doba sa musí skončiť po dátume začiatku a do 12 mesiacov",
-      "notice_invalid": "Výpovedná lehota: celé číslo dní od 1 do 180",
-      "notice_below_minimum": "Krajina povoľuje lehotu oznámenia najmenej {minimum} dní",
+      "probation_invalid": "Skúšobná doba sa musí skončiť po dátume začiatku a do 12 mesiacov.",
+      "notice_invalid": "Výpovedná lehota: celé číslo dní od 1 do 180.",
+      "notice_below_minimum": "Krajina povoľuje lehotu oznámenia najmenej {minimum} dní.",
       "terms_too_long": "Formulácia je príliš dlhá.",
       "reason_invalid": "Vyberte dôvod.",
       "comment_required": "Dôvod „Iné“ vyžaduje komentár.",
@@ -13706,7 +13707,7 @@
       "days": "Pracovné dni: {count}",
       "hours": "Hodiny: {hours} h {minutes} min",
       "accrual": "Nárok: {value}",
-      "note": "Počítané z hodín lekcií, úloh, podpísaných aktov, potvrdeniek a hodín, ktoré vám zaznamenala spoločnosť. Úloha, akt a potvrdenka nemajú trvanie, takže pridávajú dni, nie hodiny. Mzdy a výplatné pásky tu zatiaľ nie sú",
+      "note": "Počítané z hodín lekcií, úloh, podpísaných aktov, potvrdeniek a hodín, ktoré vám zaznamenala spoločnosť. Úloha, akt a potvrdenka nemajú trvanie, takže pridávajú dni, nie hodiny. Mzdy a výplatné pásky tu zatiaľ nie sú.",
       "prevMonth": "← Skorší mesiac",
       "nextMonth": "Neskorší mesiac →"
     }
@@ -13773,7 +13774,7 @@
       "note_too_long": "Poznámka je príliš dlhá.",
       "no_contract": "Táto osoba nemá so spoločnosťou zmluvu — pracovný výkaz sa počíta zo zmluvy."
     },
-    "salaryNote": "Mesačná mzda nezávisí od počtu záznamov: vypláca sa za mesiac podľa zmluvy"
+    "salaryNote": "Mesačná mzda nezávisí od počtu záznamov: vypláca sa za mesiac podľa zmluvy."
   },
   "selfEmployed": {
     "title": "Moje účtovníctvo",
@@ -13871,11 +13872,11 @@
       "note": "Na čo to bolo",
       "noOrder": "Neviazané na objednávku",
       "photo": "Fotka bločka",
-      "photoHint": "Fotka je súkromná: otvoriť si ju môžete iba vy. PNG, JPEG alebo WebP, do 8 MB",
+      "photoHint": "Fotka je súkromná: otvoriť si ju môžete iba vy. PNG, JPEG alebo WebP, do 8 MB.",
       "save": "Uložiť výdavok",
       "saved": "Výdavok uložený",
       "needAmount": "Zadajte sumu",
-      "empty": "Zatiaľ nemáte zaznamenané žiadne výdavky",
+      "empty": "Zatiaľ nemáte zaznamenané žiadne výdavky.",
       "remove": "Odstrániť",
       "removeConfirm": "Ťuknite znova na odstránenie",
       "openPhoto": "Otvoriť fotku",
@@ -13884,17 +13885,17 @@
     "reports": {
       "title": "Príjmy a výdavky",
       "income": "Príjmy",
-      "incomeHint": "Príjem počíta bločky: faktúra je žiadosť o platbu, nie prijaté peniaze",
+      "incomeHint": "Príjem počíta bločky: faktúra je žiadosť o platbu, nie prijaté peniaze.",
       "tax": "Z toho daň",
       "invoicedOpen": "Vyfakturované a ešte nezaplatené",
       "cancelled": "Stornované bločky",
       "expenses": "Výdavky",
-      "otherCurrency": "Vaša účtovná mena je {currency}. Dokumenty v inej mene: {docs}. Výdavky v inej mene: {expenses}. Zobrazujú sa zvlášť a nikdy sa nesčítavajú",
-      "truncated": "Na túto obrazovku sa zmestí iba časť obdobia — skráťte obdobie",
+      "otherCurrency": "Vaša účtovná mena je {currency}. Dokumenty v inej mene: {docs}. Výdavky v inej mene: {expenses}. Zobrazujú sa zvlášť a nikdy sa nesčítavajú.",
+      "truncated": "Na túto obrazovku sa zmestí iba časť obdobia — skráťte obdobie.",
       "exportDocs": "Stiahnuť faktúry a bločky (CSV)",
       "exportExpenses": "Stiahnuť výdavky (CSV)",
-      "consultantHint": "Súbor má anglické názvy stĺpcov a BOM, takže si ho konzultant otvorí v akomkoľvek tabuľkovom procesore",
-      "utc": "Dni sa počítajú v UTC: nemáte žiadne predajné miesta, takže nie je aké časové pásmo zohľadniť"
+      "consultantHint": "Súbor má anglické názvy stĺpcov a BOM, takže si ho konzultant otvorí v akomkoľvek tabuľkovom procesore.",
+      "utc": "Dni sa počítajú v UTC: nemáte žiadne predajné miesta, takže nie je aké časové pásmo zohľadniť."
     },
     "range": {
       "today": "Dnes",
@@ -13902,36 +13903,36 @@
       "month": "30 dní"
     },
     "error": {
-      "currency_invalid": "Vyberte účtovnú menu zo zoznamu",
-      "country_invalid": "Krajina je dvojpísmenový kód, napríklad AT",
-      "tax_number_invalid": "Skontrolujte daňové číslo: žiadne odkazy a aspoň dva znaky",
+      "currency_invalid": "Vyberte účtovnú menu zo zoznamu.",
+      "country_invalid": "Krajina je dvojpísmenový kód, napríklad AT.",
+      "tax_number_invalid": "Skontrolujte daňové číslo: žiadne odkazy a aspoň dva znaky.",
       "regime_invalid": "Vyberte daňový status",
-      "tax_percent_invalid": "Zadajte sadzbu dane ako číslo menšie ako 100, napríklad 20",
-      "payout_pair": "Peňaženka potrebuje aj mincu, aj adresu — alebo ani jedno",
-      "payout_address_invalid": "Táto adresa neprejde kontrolou formátu pre danú mincu",
+      "tax_percent_invalid": "Zadajte sadzbu dane ako číslo menšie ako 100, napríklad 20.",
+      "payout_pair": "Peňaženka potrebuje aj mincu, aj adresu — alebo ani jedno.",
+      "payout_address_invalid": "Táto adresa neprejde kontrolou formátu pre danú mincu.",
       "kind_invalid": "Neznámy typ dokumentu",
-      "pay_method_required": "Uveďte, ako peniaze prišli: príjemka bez toho nič nehovorí",
+      "pay_method_required": "Uveďte, ako peniaze prišli: príjemka bez toho nič nehovorí.",
       "pay_method_invalid": "Neznámy spôsob platby",
       "pay_coin_required": "Pomenujte mincu",
-      "pay_amount_invalid": "Zadajte sumu v minci",
+      "pay_amount_invalid": "Zadajte sumu v minci.",
       "pay_rate_invalid": "Skontrolujte kurz",
-      "pay_hash_invalid": "Skontrolujte hash transakcie",
-      "pay_on_invoice": "Faktúra sa vystavuje pred platbou — údaje o platbe patria na príjemku",
-      "day_invalid": "Vyberte deň, ktorý nie je v budúcnosti",
+      "pay_hash_invalid": "Skontrolujte hash transakcie.",
+      "pay_on_invoice": "Faktúra sa vystavuje pred platbou — údaje o platbe patria na príjemku.",
+      "day_invalid": "Vyberte deň, ktorý nie je v budúcnosti.",
       "category_invalid": "Vyberte kategóriu",
       "amount_invalid": "Zadajte sumu",
       "order_unknown": "Tá objednávka nie je vaša",
-      "company_order": "Táto objednávka patrí firme: jej doklady sa vystavujú z firemnej pokladne",
-      "no_quote": "Ponuka ešte nie je podpísaná, takže nie je čo fakturovať",
-      "no_act": "Akceptačný protokol ešte nie je podpísaný",
-      "already_issued": "Tento dokument je pre objednávku už vystavený",
-      "reason_required": "Stručne uveďte, prečo je zrušená",
-      "daily_limit": "Dnes ste už vyčerpali zápisy výdavkov — skúste to znova zajtra",
-      "too_large": "Fotografia je príliš veľká: do 8 MB",
+      "company_order": "Táto objednávka patrí firme: jej doklady sa vystavujú z firemnej pokladne.",
+      "no_quote": "Ponuka ešte nie je podpísaná, takže nie je čo fakturovať.",
+      "no_act": "Akceptačný protokol ešte nie je podpísaný.",
+      "already_issued": "Tento dokument je pre objednávku už vystavený.",
+      "reason_required": "Stručne uveďte, prečo je zrušená.",
+      "daily_limit": "Dnes ste už vyčerpali zápisy výdavkov — skúste to znova zajtra.",
+      "too_large": "Fotografia je príliš veľká: do 8 MB.",
       "bad_type": "Len PNG, JPEG alebo WebP",
-      "bad_form": "Formulár sa nepodarilo prečítať",
+      "bad_form": "Formulár sa nepodarilo prečítať.",
       "save_failed": "Toto sa nepodarilo uložiť",
-      "not_active": "Najprv si zapnite účtovanie",
+      "not_active": "Najprv si zapnite účtovanie.",
       "not_found": "Nenašli sme to",
       "unauth": "Na pokračovanie sa prihláste"
     }
@@ -13976,33 +13977,33 @@
       "dispute_kept": "Trientes potvrdil odmietnutie zo strany predajcu"
     },
     "blocked": {
-      "not_buyer": "Tento doklad nie je prepojený s vaším účtom",
-      "sale_cancelled": "Tento doklad je už zrušený",
-      "already_requested": "Pre tento nákup ste už poslali žiadosť",
-      "no_window": "Predajca neurčil lehotu na vrátenie pre tento nákup",
-      "window_closed": "Lehota na vrátenie pre tento nákup už uplynula",
-      "not_found": "Tento nákup sa nám nepodarilo nájsť"
+      "not_buyer": "Tento doklad nie je prepojený s vaším účtom.",
+      "sale_cancelled": "Tento doklad je už zrušený.",
+      "already_requested": "Pre tento nákup ste už poslali žiadosť.",
+      "no_window": "Predajca neurčil lehotu na vrátenie pre tento nákup.",
+      "window_closed": "Lehota na vrátenie pre tento nákup už uplynula.",
+      "not_found": "Tento nákup sa nám nepodarilo nájsť."
     },
     "error": {
-      "unauth": "Na odoslanie žiadosti sa prihláste",
-      "not_found": "Tento nákup sa nám nepodarilo nájsť",
-      "not_buyer": "Tento doklad nie je prepojený s vaším účtom",
-      "sale_cancelled": "Tento doklad je už zrušený",
-      "already_requested": "Pre tento nákup ste už poslali žiadosť",
-      "no_window": "Predajca neurčil lehotu na vrátenie pre tento nákup",
-      "window_closed": "Lehota na vrátenie pre tento nákup už uplynula",
+      "unauth": "Na odoslanie žiadosti sa prihláste.",
+      "not_found": "Tento nákup sa nám nepodarilo nájsť.",
+      "not_buyer": "Tento doklad nie je prepojený s vaším účtom.",
+      "sale_cancelled": "Tento doklad je už zrušený.",
+      "already_requested": "Pre tento nákup ste už poslali žiadosť.",
+      "no_window": "Predajca neurčil lehotu na vrátenie pre tento nákup.",
+      "window_closed": "Lehota na vrátenie pre tento nákup už uplynula.",
       "reason_invalid": "Vyberte dôvod",
       "comment_too_long": "Komentár je príliš dlhý",
       "too_many_photos": "Príliš veľa fotografií",
-      "nothing_to_dispute": "Zatiaľ nie je čo napadnúť: predajca ešte má čas odpovedať",
-      "already_disputed": "Spor je už otvorený",
-      "closed": "O tejto žiadosti je už rozhodnuté",
+      "nothing_to_dispute": "Zatiaľ nie je čo napadnúť: predajca ešte má čas odpovedať.",
+      "already_disputed": "Spor je už otvorený.",
+      "closed": "O tejto žiadosti je už rozhodnuté.",
       "too_large": "Fotografia je príliš veľká",
       "bad_type": "Len PNG, JPEG alebo WebP",
       "too_many": "Naraz je príliš veľa súborov",
       "no_file": "Vyberte fotografiu",
-      "forbidden": "Tento doklad nie je prepojený s vaším účtom",
-      "failed": "Nepodarilo sa uložiť. Skúste znova"
+      "forbidden": "Tento doklad nie je prepojený s vaším účtom.",
+      "failed": "Nepodarilo sa uložiť. Skúste znova."
     },
     "uploadFailed": "Fotografia nebola pridaná: {reason}",
     "respondByOverdue": "Predajca mal čas do {date}, ale neodpovedal"
@@ -14016,8 +14017,8 @@
     "answerTitle": "Vaša odpoveď",
     "answerSend": "Odoslať odpoveď",
     "sending": "Odosiela sa…",
-    "notePlaceholder": "Čo ponúkate alebo prečo odmietate? Namiesto písania môžete diktovať",
-    "acceptNote": "Prijatím sa doklad zruší a tovar sa vráti do toho istého lotu. Peniaze vrátite sami, mimo platformy",
+    "notePlaceholder": "Čo ponúkate alebo prečo odmietate? Namiesto písania môžete diktovať.",
+    "acceptNote": "Prijatím sa doklad zruší a tovar sa vráti do toho istého lotu. Peniaze vrátite sami, mimo platformy.",
     "yourAnswer": "Vaša odpoveď:",
     "platformSaid": "Trientes rozhodol:",
     "moneyNote": "Trientes nepresúva peniaze: vrátenia idú rovnakým spôsobom ako platba. Hotovosť v hotovosti, s poznámkou pokladníka.",
@@ -14074,12 +14075,12 @@
       "in_dispute": "Kupujúci otvoril spor: odteraz rozhoduje Trientes.",
       "decision_invalid": "Vyberte odpoveď.",
       "note_required": "Napíšte pár slov: kupujúci si ich prečíta.",
-      "already_cancelled": "Tento doklad je už zrušený",
-      "reason_required": "Napíšte pár slov: kupujúci si ich prečíta",
-      "failed": "Nepodarilo sa uložiť. Skúste znova",
+      "already_cancelled": "Tento doklad je už zrušený.",
+      "reason_required": "Napíšte pár slov: kupujúci si ich prečíta.",
+      "failed": "Nepodarilo sa uložiť. Skúste znova.",
       "period_closed": "Mesiac tejto účtenky je uzavretý účtovníkom — pred prijatím vrátenia mesiac znova otvorte."
     },
-    "truncated": "Zobrazené sú najnovšie žiadosti: {count}"
+    "truncated": "Zobrazené sú najnovšie žiadosti: {count}."
   },
   "advisorClients": {
     "title": "Klientske podniky",
@@ -14137,34 +14138,34 @@
     "passUntil": "platí do {date}",
     "dueAtDoor": "Na zaplatenie pri vstupe: {amount} {currency}",
     "fromNamed": "Darček od {who}",
-    "fromAnon": "Darca sa rozhodol zostať nemenovaný",
+    "fromAnon": "Darca sa rozhodol zostať nemenovaný.",
     "until": "Môžete ho prijať do {date}",
-    "signInHint": "Prihláste sa alebo si vytvorte účet, aby ste darček prijali — potom bude váš",
+    "signInHint": "Prihláste sa alebo si vytvorte účet, aby ste darček prijali — potom bude váš.",
     "signIn": "Prihlásenie",
     "accept": "Prijať darček",
     "accepting": "Prijímanie…",
-    "acceptHint": "Keď darček prijmete, lístok sa stane vaším a darcov QR kód prestane fungovať",
+    "acceptHint": "Keď darček prijmete, lístok sa stane vaším a darcov QR kód prestane fungovať.",
     "blocked": {
-      "not_booked": "Darovať sa dá iba živá rezervácia",
-      "slot_cancelled": "Štúdio túto hodinu zrušilo",
-      "slot_started": "Táto hodina sa už začala",
-      "already_marked": "Na túto hodinu ste už boli označení ako prítomní",
-      "covered_by_pass": "Táto rezervácia je zaplatená vašou permanentkou — darujte namiesto toho samotnú permanentku",
-      "not_activated": "Táto permanentka ešte nie je aktivovaná: odovzdajte namiesto nej aktivačný kód, ten je permanentkou",
-      "cancelled": "Túto permanentku zrušil predajca",
+      "not_booked": "Darovať sa dá iba živá rezervácia.",
+      "slot_cancelled": "Štúdio túto hodinu zrušilo.",
+      "slot_started": "Táto hodina sa už začala.",
+      "already_marked": "Na túto hodinu ste už boli označení ako prítomní.",
+      "covered_by_pass": "Táto rezervácia je zaplatená vašou permanentkou — darujte namiesto toho samotnú permanentku.",
+      "not_activated": "Táto permanentka ešte nie je aktivovaná: odovzdajte namiesto nej aktivačný kód, ten je permanentkou.",
+      "cancelled": "Túto permanentku zrušil predajca.",
       "expired": "Tomuto permanentke vypršala platnosť",
-      "used": "Darovať sa dá iba nepoužitá permanentka",
-      "not_transferable": "Predajca označil túto permanentku ako neprevoditeľnú"
+      "used": "Darovať sa dá iba nepoužitá permanentka.",
+      "not_transferable": "Predajca označil túto permanentku ako neprevoditeľnú."
     },
     "error": {
       "unauth": "Najprv sa prihláste",
       "not_found": "Nenašli sme to",
-      "already_gifted": "Darček na toto už čaká — najprv ho vezmite späť",
-      "recipient_unknown": "Toto používateľské meno nepoznáme. Skontrolujte ho, použite e‑mail, alebo nechajte pole prázdne pre odkaz",
+      "already_gifted": "Darček na toto už čaká — najprv ho vezmite späť.",
+      "recipient_unknown": "Toto používateľské meno nepoznáme. Skontrolujte ho, použite e‑mail, alebo nechajte pole prázdne pre odkaz.",
       "self_gift": "To ste vy",
-      "too_many_today": "Dosiahli ste dnešný limit darčekov — skúste znova zajtra",
+      "too_many_today": "Dosiahli ste dnešný limit darčekov — skúste znova zajtra.",
       "message_long": "Poznámka je príliš dlhá",
-      "message_has_link": "Odstráňte prosím odkaz zo svojej poznámky",
+      "message_has_link": "Odstráňte prosím odkaz zo svojej poznámky.",
       "accepted": "Príliš neskoro: dar bol už prijatý.",
       "taken": "Toto už nie je k dispozícii.",
       "already_booked": "Už máte rezerváciu na tento kurz — dar naň nemožno prijať.",
@@ -14172,7 +14173,7 @@
       "cancelled": "Darca tento dar vzal späť.",
       "expired": "Platnosť tohto daru vypršala.",
       "not_for_you": "Tento dar je určený niekomu inému.",
-      "own_gift": "Toto je váš vlastný darček — pošlite odkaz osobe, ktorej bol určený"
+      "own_gift": "Toto je váš vlastný darček — pošlite odkaz osobe, ktorej bol určený."
     }
   },
   "personalPay": {
@@ -14181,7 +14182,7 @@
     "fee": "Platobná služba si ponechá {percent}% z každej platby. Trientes nikdy nedrží vaše peniaze.",
     "wallet": {
       "title": "Krok 0 — vaša peňaženka",
-      "hint": "Platby prichádzajú do krypto peňaženky, ktorú ovládate vy. Aplikácia Trientes peňaženka je na ceste; zatiaľ použite akúkoľvek peňaženku, ktorá sa vie prihlásiť do platobného účtu",
+      "hint": "Platby prichádzajú do krypto peňaženky, ktorú ovládate vy. Aplikácia Trientes peňaženka je na ceste; zatiaľ použite akúkoľvek peňaženku, ktorá sa vie prihlásiť do platobného účtu.",
       "appStore": "App Store — už čoskoro",
       "googlePlay": "Google Play — už čoskoro",
       "soon": "Naša vlastná aplikácia peňaženky ešte nie je zverejnená. Už máte peňaženku? Prejdite rovno na krok 1."
@@ -14194,7 +14195,7 @@
     "stateHidden": "Nenašlo sa",
     "step1": {
       "title": "1. Získajte kód",
-      "hint": "Vložte tento kód do názvu odkazu v platobnom účte. Potvrdzuje, že odkaz je váš — nikto vám nemôže podstrčiť iný odkaz na vloženie",
+      "hint": "Vložte tento kód do názvu odkazu v platobnom účte. Potvrdzuje, že odkaz je váš — nikto vám nemôže podstrčiť iný odkaz na vloženie.",
       "cta": "Získať kód",
       "again": "Získať nový kód",
       "until": "Platný do {when}"
@@ -14215,7 +14216,7 @@
     "savedReplace": "Nahradené. Starý odkaz už tejto stránke nepatrí.",
     "dropped": "Odpojené.",
     "drop": "Odpojiť",
-    "dropConfirm": "Odkaz vám v mojom platobnom účte zostáva — len ho tu zabudneme. Stlačte znova na potvrdenie",
+    "dropConfirm": "Odkaz vám v mojom platobnom účte zostáva — len ho tu zabudneme. Stlačte znova na potvrdenie.",
     "dropYes": "Áno, odpojiť",
     "copied": "Skopírované",
     "copyLink": "Kopírovať odkaz",
@@ -14236,7 +14237,7 @@
       "widgetLabel": "Zaplatit"
     },
     "hiddenNote": "Platobná služba tento odkaz už nepozná. Vytvorte nový a pripojte ho znova.",
-    "disabledNote": "Odkaz je v mojom platobnom účte vypnutý. Zapnite ho tam znova alebo pripojte iný",
+    "disabledNote": "Odkaz je v mojom platobnom účte vypnutý. Zapnite ho tam znova alebo pripojte iný.",
     "staleLogin": "Prihlásili ste sa pred dlhším časom. Potvrďte, že ste to vy — táto stránka mení, kam idú vaše peniaze.",
     "reauth": "Potvrdiť, že som to ja",
     "safetyNote": "Nikdy nedržíme vaše kľúče a peňazí sa nedotýkame. Pamätáme si len číslo odkazu, aby vaše stránky vedeli zobraziť tlačidlo „Opatť“.",
@@ -14248,12 +14249,12 @@
       "empty": "Vložte číslo odkazu.",
       "bad_link": "Toto nie je platobný odkaz Trientes.",
       "too_many_checks": "Príliš veľa kontrol za sebou. Skúste znova o hodinu.",
-      "link_missing": "Platobná služba túto linku nepozná",
-      "link_off": "Tento odkaz je v mojom platobnom účte vypnutý",
-      "link_later": "Platobná služba neodpovedala. Skúste znova o pár minút",
-      "stale_login": "Prihlásili ste sa pred dlhším časom — najprv potvrďte, že ste to vy",
-      "code_required": "Zadajte kód do názvu odkazu v mojom platobnom účte a potom skontrolujte znova",
-      "same_link": "Táto linka je už pripojená"
+      "link_missing": "Platobná služba túto linku nepozná.",
+      "link_off": "Tento odkaz je v mojom platobnom účte vypnutý.",
+      "link_later": "Platobná služba neodpovedala. Skúste znova o pár minút.",
+      "stale_login": "Prihlásili ste sa pred dlhším časom — najprv potvrďte, že ste to vy.",
+      "code_required": "Zadajte kód do názvu odkazu v mojom platobnom účte a potom skontrolujte znova.",
+      "same_link": "Táto linka je už pripojená."
     },
     "notify": {}
   },
@@ -14267,24 +14268,24 @@
     "try": "Vyskúšať",
     "support": "Napísať podpore",
     "back": "Späť",
-    "noVideo": "Nie je tu žiadne video. Nezaznamenávame obrazovku: platforma nemá video nástroje a sľúbené video, ktoré nikdy nepríde, je horšie ako žiadny sľub. Text nižšie je celý návod a môžete si ho nechať prečítať nahlas",
+    "noVideo": "Nie je tu žiadne video. Nezaznamenávame obrazovku: platforma nemá video nástroje a sľúbené video, ktoré nikdy nepríde, je horšie ako žiadny sľub. Text nižšie je celý návod a môžete si ho nechať prečítať nahlas.",
     "consentTitle": "Skôr než to zapnete",
-    "consentHint": "Táto sekcia sa zapína odtiaľto, až keď si prečítate, čo robí",
+    "consentHint": "Táto sekcia sa zapína odtiaľto, až keď si prečítate, čo robí.",
     "enable": "Zapnúť",
     "enabled": "Už zapnuté",
-    "enableOwnerOnly": "Zapnúť to môže iba vlastník firmy",
+    "enableOwnerOnly": "Zapnúť to môže iba vlastník firmy.",
     "openSection": "Otvoriť sekciu",
     "card": {
       "me-notifications": {
-        "why": "Všetko, čo vám platforma oznámi, prichádza sem do jedného feedu, označené podľa zdroja, aby sa objednávka na vašu prácu nestratila, keď prechádzate platformu ako kupujúci",
-        "s1": "Otvorte feed a čítajte najnovšie záznamy navrchu",
-        "s2": "Filtrovaním podľa zdroja si zobrazte len ten typ, ktorý práve potrebujete",
-        "s3": "V profile si nastavte tiché hodiny a denný limit, aby kanály v noci mlčali"
+        "why": "Všetko, čo vám platforma oznámi, prichádza sem do jedného feedu, označené podľa zdroja, aby sa objednávka na vašu prácu nestratila, keď prechádzate platformu ako kupujúci.",
+        "s1": "Otvorte feed a čítajte najnovšie záznamy navrchu.",
+        "s2": "Filtrovaním podľa zdroja si zobrazte len ten typ, ktorý práve potrebujete.",
+        "s3": "V profile si nastavte tiché hodiny a denný limit, aby kanály v noci mlčali."
       },
       "me-alerts": {
-        "why": "Dá vám vedieť, keď minca dosiahne vašu cenu alebo keď sa priblížite k miestu, ktoré berie krypto, aby ste nemuseli sledovať grafy",
-        "s1": "Pridajte upozornenie: vyberte mincu a cenu, na ktorej vám záleží",
-        "s2": "Pridajte geo upozornenie, ak chcete postrčenie v blízkosti miest, ktoré prijímajú krypto",
+        "why": "Dá vám vedieť, keď minca dosiahne vašu cenu alebo keď sa priblížite k miestu, ktoré berie krypto, aby ste nemuseli sledovať grafy.",
+        "s1": "Pridajte upozornenie: vyberte mincu a cenu, na ktorej vám záleží.",
+        "s2": "Pridajte geo upozornenie, ak chcete postrčenie v blízkosti miest, ktoré prijímajú krypto.",
         "s3": "Vymažte upozornenie, keď splní svoju úlohu — samo od seba nevyprší."
       },
       "me-interests": {
@@ -14345,124 +14346,124 @@
       },
       "me-payments": {
         "why": "Prijíma platby priamo do vašej vlastnej peňaženky, bez firmy a bez kontroly: odkaz, QR kód a tlačidlo pre váš web.",
-        "s1": "Prihláste sa do platobného môjho účtu pomocou peňaženky a vytvorte si tam obchod",
-        "s2": "Vezmite kód z tejto stránky a vložte ho do názvu odkazu na obchod",
-        "s3": "Vložte sem číslo odkazu — službu sa opýtame a uložíme ho",
-        "s4": "Zdieľajte odkaz alebo QR; peniaze idú do vašej peňaženky, nejdú cez nás"
+        "s1": "Prihláste sa do platobného môjho účtu pomocou peňaženky a vytvorte si tam obchod.",
+        "s2": "Vezmite kód z tejto stránky a vložte ho do názvu odkazu na obchod.",
+        "s3": "Vložte sem číslo odkazu — službu sa opýtame a uložíme ho.",
+        "s4": "Zdieľajte odkaz alebo QR; peniaze idú do vašej peňaženky, nejdú cez nás."
       },
       "me-minis": {
-        "why": "Malé inzeráty od jednotlivca: domáce pečenie, zelenina zo záhrady, náhradný bicykel. Dva týždne na mape vo vašej zóne, bez potreby firmy",
-        "s1": "Odfoťte vec a nechajte asistenta napísať text",
-        "s2": "Nastavte zónu a cenu, potom zverejnite",
-        "s3": "Označte ako predané alebo predĺžte, keď uplynú dva týždne"
+        "why": "Malé inzeráty od jednotlivca: domáce pečenie, zelenina zo záhrady, náhradný bicykel. Dva týždne na mape vo vašej zóne, bez potreby firmy.",
+        "s1": "Odfoťte vec a nechajte asistenta napísať text.",
+        "s2": "Nastavte zónu a cenu, potom zverejnite.",
+        "s3": "Označte ako predané alebo predĺžte, keď uplynú dva týždne."
       },
       "me-pro-chats": {
-        "why": "Vaše konverzácie so špecialistami a súkromnými predajcami, vrátane každého kroku objednávky služby",
-        "s1": "Otvorte vlákno a prečítajte si celý príbeh, vrátane krokov objednávky",
-        "s2": "Priložte fotografiu, dokument alebo hlasovú správu, keď slová nestačia",
-        "s3": "Zatvorte vlákno, ktoré už nechcete — druhá strana doň nemôže písať"
+        "why": "Vaše konverzácie so špecialistami a súkromnými predajcami, vrátane každého kroku objednávky služby.",
+        "s1": "Otvorte vlákno a prečítajte si celý príbeh, vrátane krokov objednávky.",
+        "s2": "Priložte fotografiu, dokument alebo hlasovú správu, keď slová nestačia.",
+        "s3": "Zatvorte vlákno, ktoré už nechcete — druhá strana doň nemôže písať."
       },
       "me-price-requests": {
-        "why": "Žiadosti, ktoré ste poslali predajcovi o špeciálnu cenu, kolo za kolom, až po dohodnuté číslo",
-        "s1": "Požiadajte o cenu z karty produktu, kde to predajca umožňuje",
-        "s2": "Odpovedzte na protiponuku predajcu alebo ju prijmite",
-        "s3": "Ukážte dohodnutú cenu predajcovi — jeho pokladňa za ňu môže predať"
+        "why": "Žiadosti, ktoré ste poslali predajcovi o špeciálnu cenu, kolo za kolom, až po dohodnuté číslo.",
+        "s1": "Požiadajte o cenu z karty produktu, kde to predajca umožňuje.",
+        "s2": "Odpovedzte na protiponuku predajcu alebo ju prijmite.",
+        "s3": "Ukážte dohodnutú cenu predajcovi — jeho pokladňa za ňu môže predať."
       },
       "me-product-invites": {
-        "why": "Pozvánky, aby ste pomohli udržiavať produktový pas: výrobca alebo predajca otvorí niektoré jeho bloky pre vašu firmu",
-        "s1": "Prečítajte si, ktoré bloky sú otvorené a na ako dlho",
-        "s2": "Prijmite jednou z vašich firiem — jej názov prejde do histórie pasu",
-        "s3": "Opustite pas, keď je práca hotová"
+        "why": "Pozvánky, aby ste pomohli udržiavať produktový pas: výrobca alebo predajca otvorí niektoré jeho bloky pre vašu firmu.",
+        "s1": "Prečítajte si, ktoré bloky sú otvorené a na ako dlho.",
+        "s2": "Prijmite jednou z vašich firiem — jej názov prejde do histórie pasu.",
+        "s3": "Opustite pas, keď je práca hotová."
       },
       "me-cases": {
-        "why": "Žiadosti, ktoré ste poslali platforme — firma, miesto na mape, karta mince — s ich termínmi a vláknom, kde odpovedáme",
-        "s1": "Otvorte prípad, aby ste videli jeho fázu a čo sa od vás očakáva",
-        "s2": "Odpovedzte hodnotiteľovi vo vlákne; hodiny stoja, kým na vás čakáme",
-        "s3": "Odošlite znova po zamietnutí — prípad sa znovu otvorí s novým termínom"
+        "why": "Žiadosti, ktoré ste poslali platforme — firma, miesto na mape, karta mince — s ich termínmi a vláknom, kde odpovedáme.",
+        "s1": "Otvorte prípad, aby ste videli jeho fázu a čo sa od vás očakáva.",
+        "s2": "Odpovedzte hodnotiteľovi vo vlákne; hodiny stoja, kým na vás čakáme.",
+        "s3": "Odošlite znova po zamietnutí — prípad sa znovu otvorí s novým termínom."
       },
       "me-companies": {
-        "why": "Firmy, ktoré vlastníte alebo v nich pracujete, každá s vlastným mojím účtom, tímom a sekciami",
-        "s1": "Zaregistrujte firmu alebo prijmite pozvanie do nej",
-        "s2": "Otvorte firmu a dostanete sa k jej výkladnej skrini, tovaru, pokladni a reportom",
-        "s3": "Opustite tím, do ktorého už nepatríte — váš vlastný profil zostáva"
+        "why": "Firmy, ktoré vlastníte alebo v nich pracujete, každá s vlastným mojím účtom, tímom a sekciami.",
+        "s1": "Zaregistrujte firmu alebo prijmite pozvanie do nej.",
+        "s2": "Otvorte firmu a dostanete sa k jej výkladnej skrini, tovaru, pokladni a reportom.",
+        "s3": "Opustite tím, do ktorého už nepatríte — váš vlastný profil zostáva."
       },
       "me-coins": {
-        "why": "Karty mincí, ktoré spravujete: fakty o sieti, ponuka, trhy a cenový index vašej mince",
-        "s1": "Prevzatím si nárokujte kartu zo stránky mince alebo odošlite novú",
-        "s2": "Vyplňte kartu — každé číslo, ktoré vieme overiť, čítame z chainu sami",
-        "s3": "Sledujte nezhody: vašu deklaráciu ukážeme vedľa nameranej skutočnosti"
+        "why": "Karty mincí, ktoré spravujete: fakty o sieti, ponuka, trhy a cenový index vašej mince.",
+        "s1": "Prevzatím si nárokujte kartu zo stránky mince alebo odošlite novú.",
+        "s2": "Vyplňte kartu — každé číslo, ktoré vieme overiť, čítame z chainu sami.",
+        "s3": "Sledujte nezhody: vašu deklaráciu ukážeme vedľa nameranej skutočnosti."
       },
       "me-exchanges": {
-        "why": "Zaradenia búrz, ktoré ste odoslali, s ich stavom moderácie",
-        "s1": "Odošlite burzu z jej stránky alebo z katalógu",
-        "s2": "Odpovedzte hodnotiteľovi vo vlákne prípadu, ak niečo chýba",
-        "s3": "Sledujte, ako sa karta stane verejnou po schválení žiadosti"
+        "why": "Zaradenia búrz, ktoré ste odoslali, s ich stavom moderácie.",
+        "s1": "Odošlite burzu z jej stránky alebo z katalógu.",
+        "s2": "Odpovedzte hodnotiteľovi vo vlákne prípadu, ak niečo chýba.",
+        "s3": "Sledujte, ako sa karta stane verejnou po schválení žiadosti."
       },
       "me-support": {
-        "why": "Priame spojenie s platformou: téma, vaše slová a prípad s termínom a odpoveďou",
-        "s1": "Vyberte tému — platba, cashback, objednávka, účet, overenie, iné",
-        "s2": "Napíšte alebo nadiktujte problém; priložte odkaz na to, čo máte na mysli",
-        "s3": "Prečítajte si odpoveď vo vlákne; žiadosť uzavrieme s výsledkom"
+        "why": "Priame spojenie s platformou: téma, vaše slová a prípad s termínom a odpoveďou.",
+        "s1": "Vyberte tému — platba, cashback, objednávka, účet, overenie, iné.",
+        "s2": "Napíšte alebo nadiktujte problém; priložte odkaz na to, čo máte na mysli.",
+        "s3": "Prečítajte si odpoveď vo vlákne; žiadosť uzavrieme s výsledkom."
       },
       "me-messages": {
-        "why": "Vaše konverzácie s obchodmi: jedno vlákno na obchod, obchod odpovedá jedným hlasom",
-        "s1": "Napíšte obchodu z jeho karty",
-        "s2": "Označte, čoho sa otázka týka — napríklad kurzu",
-        "s3": "Odpoveď si prečítajte tu; obchod na vašej strane nevidí meno pracovníka"
+        "why": "Vaše konverzácie s obchodmi: jedno vlákno na obchod, obchod odpovedá jedným hlasom.",
+        "s1": "Napíšte obchodu z jeho karty.",
+        "s2": "Označte, čoho sa otázka týka — napríklad kurzu.",
+        "s3": "Odpoveď si prečítajte tu; obchod na vašej strane nevidí meno pracovníka."
       },
       "me-subscriptions": {
-        "why": "Obchody, ktoré sledujete, a čo vám smú posielať",
-        "s1": "Na karte obchodu stlačte „Sledovať“ a začnite",
-        "s2": "Stlmte obchod, o ktorého ponuky nestojíte",
-        "s3": "Vypnite ponuky úplne jedným prepínačom — je silnejší než ktorýkoľvek obchod"
+        "why": "Obchody, ktoré sledujete, a čo vám smú posielať.",
+        "s1": "Na karte obchodu stlačte „Sledovať“ a začnite.",
+        "s2": "Stlmte obchod, o ktorého ponuky nestojíte.",
+        "s3": "Vypnite ponuky úplne jedným prepínačom — je silnejší než ktorýkoľvek obchod."
       },
       "me-classes": {
-        "why": "Kurzy, na ktoré ste sa prihlásili, ich vstupenky, živý odkaz a čo si priniesť",
-        "s1": "Prihláste sa z stránky kurzu a zvoľte spôsob platby",
-        "s2": "Pri dverách otvorte vstupenku — štúdio naskenuje jej QR",
-        "s3": "Zrušte alebo presuňte rezerváciu, kým je zrušenie ešte bez poplatku"
+        "why": "Kurzy, na ktoré ste sa prihlásili, ich vstupenky, živý odkaz a čo si priniesť.",
+        "s1": "Prihláste sa z stránky kurzu a zvoľte spôsob platby.",
+        "s2": "Pri dverách otvorte vstupenku — štúdio naskenuje jej QR.",
+        "s3": "Zrušte alebo presuňte rezerváciu, kým je zrušenie ešte bez poplatku."
       },
       "me-passes": {
-        "why": "Permanentky, ktoré ste kúpili: zostávajúce vstupy, platné dátumy a karta, ktorú ukazujete pri dverách",
-        "s1": "Aktivujte permanentku kódom z potvrdzovacieho e-mailu o nákupe",
-        "s2": "Pri dverách ukážte kartu — štúdio odpočíta vstup",
-        "s3": "Sledujte, čo zostáva: permanentka exspiruje podľa dátumu alebo podľa počtu vstupov"
+        "why": "Permanentky, ktoré ste kúpili: zostávajúce vstupy, platné dátumy a karta, ktorú ukazujete pri dverách.",
+        "s1": "Aktivujte permanentku kódom z potvrdzovacieho e-mailu o nákupe.",
+        "s2": "Pri dverách ukážte kartu — štúdio odpočíta vstup.",
+        "s3": "Sledujte, čo zostáva: permanentka exspiruje podľa dátumu alebo podľa počtu vstupov."
       },
       "me-courses": {
-        "why": "Videokurzy, ku ktorým máte prístup, lekciu po lekcii, aj so zariadeniami, z ktorých pozeráte",
-        "s1": "Pripojte doklad o nákupe, aby ste si otvorili prístup",
-        "s2": "Pozrite si lekciu; prvá platená zaregistruje toto zariadenie",
-        "s3": "Odpojte zariadenie, keď meníte telefón"
+        "why": "Videokurzy, ku ktorým máte prístup, lekciu po lekcii, aj so zariadeniami, z ktorých pozeráte.",
+        "s1": "Pripojte doklad o nákupe, aby ste si otvorili prístup.",
+        "s2": "Pozrite si lekciu; prvá platená zaregistruje toto zariadenie.",
+        "s3": "Odpojte zariadenie, keď meníte telefón."
       },
       "me-receipts": {
-        "why": "Bloky z vašich nákupov: čo, kde, koľko dane a aký cashback predajca sľúbil",
-        "s1": "Uložte si blok do účtu z QR kódu, ktorý predajca ukáže",
-        "s2": "Otvorte blok a prečítajte si položky, šaržu a záruku",
-        "s3": "Požiadajte o vrátenie z bloku, kým trvá lehota na vrátenie"
+        "why": "Bloky z vašich nákupov: čo, kde, koľko dane a aký cashback predajca sľúbil.",
+        "s1": "Uložte si blok do účtu z QR kódu, ktorý predajca ukáže.",
+        "s2": "Otvorte blok a prečítajte si položky, šaržu a záruku.",
+        "s3": "Požiadajte o vrátenie z bloku, kým trvá lehota na vrátenie."
       },
       "me-loyalty": {
-        "why": "Vaša úroveň v sieti a o koľko zvyšuje mieru cashbacku predajcu",
-        "s1": "Prečítajte si rebrík: prahy sú v každom obchode rovnaké",
-        "s2": "Sledujte mieru predajcu na karte produktu — vaša úroveň ju zvyšuje",
-        "s3": "Pamätajte, že sa zatiaľ nič nepripisuje: platforma nemá peňaženku"
+        "why": "Vaša úroveň v sieti a o koľko zvyšuje mieru cashbacku predajcu.",
+        "s1": "Prečítajte si rebrík: prahy sú v každom obchode rovnaké.",
+        "s2": "Sledujte mieru predajcu na karte produktu — vaša úroveň ju zvyšuje.",
+        "s3": "Pamätajte, že sa zatiaľ nič nepripisuje: platforma nemá peňaženku."
       },
       "me-admin": {
-        "why": "Vstup do administrácie platformy pre personálne účty",
-        "s1": "Otvorte fronty a vezmite si prípad",
-        "s2": "Odpovedzte žiadateľovi vo vlákne",
-        "s3": "Podpíšte svoju časť rozhodnutia — druhý podpis patrí niekomu inému"
+        "why": "Vstup do administrácie platformy pre personálne účty.",
+        "s1": "Otvorte fronty a vezmite si prípad.",
+        "s2": "Odpovedzte žiadateľovi vo vlákne.",
+        "s3": "Podpíšte svoju časť rozhodnutia — druhý podpis patrí niekomu inému."
       },
       "me-appearance": {
-        "why": "Umožní vám farebne odlíšiť sekcie môjho účtu, aby tie, ktoré často používate, viac vynikli",
-        "s1": "Vyberte sekciu z palety",
-        "s2": "Zvoľte jej farbu — rámček dlaždice a ikona sa jej prispôsobia",
-        "s3": "Vymažte farbu, aby ste sekciu vrátili do predvoleného vzhľadu"
+        "why": "Umožní vám farebne odlíšiť sekcie môjho účtu, aby tie, ktoré často používate, viac vynikli.",
+        "s1": "Vyberte sekciu z palety.",
+        "s2": "Zvoľte jej farbu — rámček dlaždice a ikona sa jej prispôsobia.",
+        "s3": "Vymažte farbu, aby ste sekciu vrátili do predvoleného vzhľadu."
       },
       "co-points": {
-        "why": "Miesta, kde prijímate zákazníkov: obchody, kancelárie, bankomaty alebo predajné miesta. Schválené miesto sa zobrazí na krypto mape",
-        "s1": "Pridajte miesto s jeho adresou, otváracími hodinami a typom",
-        "s2": "Počkajte na moderovanie — na mapu idú len schválené miesta",
-        "s3": "Hodiny upravujte voľne; presunutie miesta ho pošle späť na moderovanie"
+        "why": "Miesta, kde prijímate zákazníkov: obchody, kancelárie, bankomaty alebo predajné miesta. Schválené miesto sa zobrazí na krypto mape.",
+        "s1": "Pridajte miesto s jeho adresou, otváracími hodinami a typom.",
+        "s2": "Počkajte na moderovanie — na mapu idú len schválené miesta.",
+        "s3": "Hodiny upravujte voľne; presunutie miesta ho pošle späť na moderovanie."
       },
       "co-payments": {
         "why": "Pripája vašu vlastnú peňaženku, aby vám kupujúci mohli zaplatiť z karty obchodu, stránky produktu alebo widgetu. Peniaze idú do vašej peňaženky, nikdy cez nás.",
@@ -14581,126 +14582,126 @@
         "why": "Objednávky dodávateľom a pravidlá doobjednávania, ktoré vám ich v noci pripravia v návrhu.",
         "s1": "Pridajte dodávateľa alebo objednávajte od výrobcu cez pas.",
         "s2": "Nastavte pravidlo doobjednávania: prah, cieľovú zásobu a dodaciu lehotu.",
-        "s3": "Prijímajte dodávky položku po položke — to je to, čo zvyšuje váš sklad"
+        "s3": "Prijímajte dodávky položku po položke — to je to, čo zvyšuje váš sklad."
       },
       "co-price-requests": {
-        "why": "Veľkoobchodný cenník pre vašich dealerov a vyjednávanie, keď niekto požiada o špeciálnu cenu",
-        "s1": "Nastavte zoznam: základnú cenu a zľavy podľa objemu, krajiny alebo kupujúceho",
-        "s2": "Odpovedajte na žiadosť kolo za kolom, kým sa nedohodne číslo",
-        "s3": "Dohodnuté číslo sa stane cenovým riadkom — objednávky ho potom používajú samy"
+        "why": "Veľkoobchodný cenník pre vašich dealerov a vyjednávanie, keď niekto požiada o špeciálnu cenu.",
+        "s1": "Nastavte zoznam: základnú cenu a zľavy podľa objemu, krajiny alebo kupujúceho.",
+        "s2": "Odpovedajte na žiadosť kolo za kolom, kým sa nedohodne číslo.",
+        "s3": "Dohodnuté číslo sa stane cenovým riadkom — objednávky ho potom používajú samy."
       },
       "co-attestations": {
-        "why": "Potvrdenia od laboratórií, certifikačných orgánov a asociácií v pasoch, ktoré vlastníte",
-        "s1": "Požiadajte experta, aby potvrdil blok vášho pasu",
-        "s2": "Počkajte na ich podpis — nesie číslo správy alebo odkaz na register",
-        "s3": "Upravte blok a potvrdenie sa stane neplatným: expert kontroloval inú verziu"
+        "why": "Potvrdenia od laboratórií, certifikačných orgánov a asociácií v pasoch, ktoré vlastníte.",
+        "s1": "Požiadajte experta, aby potvrdil blok vášho pasu.",
+        "s2": "Počkajte na ich podpis — nesie číslo správy alebo odkaz na register.",
+        "s3": "Upravte blok a potvrdenie sa stane neplatným: expert kontroloval inú verziu."
       },
       "co-team": {
-        "why": "Váš tím: kto v ňom je, čo každý môže robiť a s ktorými miestami pracuje",
-        "s1": "Pozvite osobu podľa používateľského mena — musí pozvanie prijať",
-        "s2": "Postavte rolu z povolení alebo použite jednu zo šablón",
-        "s3": "Obmedzte osobu na určité miesta, keď pracuje len na jednom mieste"
+        "why": "Váš tím: kto v ňom je, čo každý môže robiť a s ktorými miestami pracuje.",
+        "s1": "Pozvite osobu podľa používateľského mena — musí pozvanie prijať.",
+        "s2": "Postavte rolu z povolení alebo použite jednu zo šablón.",
+        "s3": "Obmedzte osobu na určité miesta, keď pracuje len na jednom mieste."
       },
       "co-dossiers": {
-        "why": "Uzavreté spisy špecialistov, ktorí vášmu podniku umožnili ich čítať, a prístupy, o ktoré ste požiadali",
-        "s1": "Požiadajte špecialistu o prístup z jeho verejnej karty",
-        "s2": "Čítajte dokumenty, ktoré otvoril — diplomy sami neoverujeme",
-        "s3": "Keď sa rozhodnete, najmíte osobu cez pozvánku do tímu"
+        "why": "Uzavreté spisy špecialistov, ktorí vášmu podniku umožnili ich čítať, a prístupy, o ktoré ste požiadali.",
+        "s1": "Požiadajte špecialistu o prístup z jeho verejnej karty.",
+        "s2": "Čítajte dokumenty, ktoré otvoril — diplomy sami neoverujeme.",
+        "s3": "Keď sa rozhodnete, najmíte osobu cez pozvánku do tímu."
       },
       "co-specialists": {
-        "why": "Ľudia otvorení ponukám, vyhľadateľní podľa druhu služby, typu zamestnania a mesta",
-        "s1": "Hľadajte podľa toho, čo potrebujete a kde",
-        "s2": "Pošlite ponuku so správou — odkazy v nej nie sú povolené",
-        "s3": "Otvorte vlákno, keď ju prijmú, a odtiaľ ich najmite"
+        "why": "Ľudia otvorení ponukám, vyhľadateľní podľa druhu služby, typu zamestnania a mesta.",
+        "s1": "Hľadajte podľa toho, čo potrebujete a kde.",
+        "s2": "Pošlite ponuku so správou — odkazy v nej nie sú povolené.",
+        "s3": "Otvorte vlákno, keď ju prijmú, a odtiaľ ich najmite."
       },
       "co-staff": {
-        "why": "Pracovné zmluvy: prijatie do práce na základe zmluvy, výpovedná lehota krajiny a rozchod písomnou výpoveďou",
-        "s1": "Pripravte zmluvu: rolu, sadzbu odmeny a výpovednú lehotu",
-        "s2": "Pošlite ju osobe; jej podpis vytvorí členstvo v tíme",
-        "s3": "Podpíšte ju zo strany podniku — oba podpisy sú časovo označené"
+        "why": "Pracovné zmluvy: prijatie do práce na základe zmluvy, výpovedná lehota krajiny a rozchod písomnou výpoveďou.",
+        "s1": "Pripravte zmluvu: rolu, sadzbu odmeny a výpovednú lehotu.",
+        "s2": "Pošlite ju osobe; jej podpis vytvorí členstvo v tíme.",
+        "s3": "Podpíšte ju zo strany podniku — oba podpisy sú časovo označené."
       },
       "co-timesheet": {
-        "why": "Pracovný čas a nároky podľa mesiaca, spočítané z faktov, ktoré ste už zaznamenali: hodín, ručných záznamov, účteniek a aktov",
-        "s1": "Zaznamenajte ručný čas pre ľudí, ktorých práca nezanecháva inú stopu",
-        "s2": "Prečítajte mesiac: dni, hodiny a nárok podľa každej zmluvy",
-        "s3": "Exportujte výkaz pracovného času pre svojho účtovníka",
-        "s4": "Pamätajte, že výplaty sa tu nerobia — peňaženka tu zatiaľ nie je"
+        "why": "Pracovný čas a nároky podľa mesiaca, spočítané z faktov, ktoré ste už zaznamenali: hodín, ručných záznamov, účteniek a aktov.",
+        "s1": "Zaznamenajte ručný čas pre ľudí, ktorých práca nezanecháva inú stopu.",
+        "s2": "Prečítajte mesiac: dni, hodiny a nárok podľa každej zmluvy.",
+        "s3": "Exportujte výkaz pracovného času pre svojho účtovníka.",
+        "s4": "Pamätajte, že výplaty sa tu nerobia — peňaženka tu zatiaľ nie je."
       },
       "co-tasks": {
-        "why": "Úlohy v rámci tímu: kto čo musí urobiť, dokedy a kto to prijal",
-        "s1": "Vytvorte úlohu s prioritou, termínom a pridelenou osobou",
-        "s2": "Realizátor ju prevezme, pracuje na nej a odovzdá ju",
-        "s3": "Niekto iný prácu prijme — ten, kto ju odovzdal, nemôže"
+        "why": "Úlohy v rámci tímu: kto čo musí urobiť, dokedy a kto to prijal.",
+        "s1": "Vytvorte úlohu s prioritou, termínom a pridelenou osobou.",
+        "s2": "Realizátor ju prevezme, pracuje na nej a odovzdá ju.",
+        "s3": "Niekto iný prácu prijme — ten, kto ju odovzdal, nemôže."
       },
       "co-chat": {
-        "why": "Jedna miestnosť pre celý tím, kde prebieha polovica rozhovorov, ktoré nie sú úlohami",
-        "s1": "Napíšte do miestnosti — každý člen si to prečíta, vrátane divákov",
-        "s2": "Spomeňte osobu pomocou @, aby ste jej poslali upozornenie",
-        "s3": "Stiahnite svoju vlastnú správu; vlastník môže stiahnuť správy kohokoľvek"
+        "why": "Jedna miestnosť pre celý tím, kde prebieha polovica rozhovorov, ktoré nie sú úlohami.",
+        "s1": "Napíšte do miestnosti — každý člen si to prečíta, vrátane divákov.",
+        "s2": "Spomeňte osobu pomocou @, aby ste jej poslali upozornenie.",
+        "s3": "Stiahnite svoju vlastnú správu; vlastník môže stiahnuť správy kohokoľvek."
       },
       "co-automation": {
-        "why": "Pravidlá, ktoré vychádzajú z vašich vlastných údajov: keď sa v podnikaní niečo stane, nasleduje jedna akcia. Plus odchádzajúce notifikácie do vašich vlastných systémov",
-        "s1": "Čítajte kanál udalostí, aby ste videli, čo podnik zaznamenáva",
-        "s2": "Vytvorte pravidlo: vyberte udalosť, podmienku a jednu akciu",
-        "s3": "Pridajte podpísaný webhook, ak má rovnaké udalosti prijímať aj externý systém"
+        "why": "Pravidlá, ktoré vychádzajú z vašich vlastných údajov: keď sa v podnikaní niečo stane, nasleduje jedna akcia. Plus odchádzajúce notifikácie do vašich vlastných systémov.",
+        "s1": "Čítajte kanál udalostí, aby ste videli, čo podnik zaznamenáva.",
+        "s2": "Vytvorte pravidlo: vyberte udalosť, podmienku a jednu akciu.",
+        "s3": "Pridajte podpísaný webhook, ak má rovnaké udalosti prijímať aj externý systém."
       },
       "co-policies": {
-        "why": "Šablóny, ktoré doplnia predvolené nastavenia pre nové pasy a ponuky a limity cashbacku pre vašich vlastných zamestnancov",
-        "s1": "Vytvorte šablónu alebo si vezmite jednu zo štyroch pripravených",
-        "s2": "Nastavte ju ako predvolenú alebo ju priraďte ku kategórii katalógu",
-        "s3": "Nastavte rozpätie cashbacku — vaši zamestnanci z neho nemôžu vybočiť"
+        "why": "Šablóny, ktoré doplnia predvolené nastavenia pre nové pasy a ponuky a limity cashbacku pre vašich vlastných zamestnancov.",
+        "s1": "Vytvorte šablónu alebo si vezmite jednu zo štyroch pripravených.",
+        "s2": "Nastavte ju ako predvolenú alebo ju priraďte ku kategórii katalógu.",
+        "s3": "Nastavte rozpätie cashbacku — vaši zamestnanci z neho nemôžu vybočiť."
       },
       "co-journal": {
-        "why": "Kto čo a kedy zmenil, v jednom nemennom riadku na každú zmenu. Nenahrádza históriu pasu alebo pohybu zásob",
-        "s1": "Prečítajte si posledné záznamy a zistite, čo tím urobil",
-        "s2": "Nájdite autora zmeny, ktorú ste nečakali",
-        "s3": "Pamätajte, že záznamy sa nikdy neupravujú ani neodstraňujú"
+        "why": "Kto čo a kedy zmenil, v jednom nemennom riadku na každú zmenu. Nenahrádza históriu pasu alebo pohybu zásob.",
+        "s1": "Prečítajte si posledné záznamy a zistite, čo tím urobil.",
+        "s2": "Nájdite autora zmeny, ktorú ste nečakali.",
+        "s3": "Pamätajte, že záznamy sa nikdy neupravujú ani neodstraňujú."
       },
       "launch-profile": {
-        "why": "Prvý krok: kto ste vo výklade — názov, ktorý vidia kupujúci, mesto, popis a logo",
-        "s1": "Vyplňte názov výkladu a mesto",
-        "s2": "Pridajte popis a logo — karta bez nich pôsobí prázdno",
-        "s3": "Odošlite dokumenty na overenie, ak budete prijímať platby",
-        "s4": "Kritické polia prechádzajú moderovaním; logo a otváracie hodiny nie"
+        "why": "Prvý krok: kto ste vo výklade — názov, ktorý vidia kupujúci, mesto, popis a logo.",
+        "s1": "Vyplňte názov výkladu a mesto.",
+        "s2": "Pridajte popis a logo — karta bez nich pôsobí prázdno.",
+        "s3": "Odošlite dokumenty na overenie, ak budete prijímať platby.",
+        "s4": "Kritické polia prechádzajú moderovaním; logo a otváracie hodiny nie."
       },
       "launch-activities": {
-        "why": "Povie môjmu účtu, čomu sa venujete, aby zobrazil sekcie, ktoré potrebujete, a ostatné skryl",
-        "s1": "Vyberte jeden alebo viac druhov činnosti",
-        "s2": "Uložte — sekcie sa zobrazia okamžite",
-        "s3": "Ručne prepnete jednotlivý modul, ak bol odhad nesprávny"
+        "why": "Povie môjmu účtu, čomu sa venujete, aby zobrazil sekcie, ktoré potrebujete, a ostatné skryl.",
+        "s1": "Vyberte jeden alebo viac druhov činnosti.",
+        "s2": "Uložte — sekcie sa zobrazia okamžite.",
+        "s3": "Ručne prepnete jednotlivý modul, ak bol odhad nesprávny."
       },
       "launch-place": {
-        "why": "Kde vás kupujúci nájdu: miesto na krypto mape alebo iba online",
-        "s1": "Pridajte miesto s adresou a otváracími hodinami",
-        "s2": "Počkajte na moderovanie — iba schválené miesta sa dostanú na mapu",
-        "s3": "Tento krok preskočte, ak predávate iba online"
+        "why": "Kde vás kupujúci nájdu: miesto na krypto mape alebo iba online.",
+        "s1": "Pridajte miesto s adresou a otváracími hodinami.",
+        "s2": "Počkajte na moderovanie — iba schválené miesta sa dostanú na mapu.",
+        "s3": "Tento krok preskočte, ak predávate iba online."
       },
       "launch-items": {
-        "why": "Čo predávate: pas pre vec, vaša cena a kde je dostupná",
-        "s1": "Vytvorte prvý pas pomocou sprievodcu",
-        "s2": "Nastavte svoju cenu a mieru cashbacku",
-        "s3": "Umiestnite zásobu na poličku alebo zverejnite hodinu v rozvrhu"
+        "why": "Čo predávate: pas pre vec, vaša cena a kde je dostupná.",
+        "s1": "Vytvorte prvý pas pomocou sprievodcu.",
+        "s2": "Nastavte svoju cenu a mieru cashbacku.",
+        "s3": "Umiestnite zásobu na poličku alebo zverejnite hodinu v rozvrhu."
       },
       "launch-marketing": {
-        "why": "Voliteľné: ponuka pre sledujúcich a banner na vašej karte",
-        "s1": "Vytvorte ponuku s dátumami",
-        "s2": "Pridajte rámce banneru s textom a hlasovým komentárom",
-        "s3": "Pošlite banner na moderovanie — ponuka to nepotrebuje"
+        "why": "Voliteľné: ponuka pre sledujúcich a banner na vašej karte.",
+        "s1": "Vytvorte ponuku s dátumami.",
+        "s2": "Pridajte rámce banneru s textom a hlasovým komentárom.",
+        "s3": "Pošlite banner na moderovanie — ponuka to nepotrebuje."
       },
       "launch-payments": {
-        "why": "Zapína tlačidlo „Opłatiť“: vaša peňaženka, obchod v platobnom účte a číslo odkazu tu",
-        "s1": "Prejdite firemným overením — platby sa predtým neotvoria",
-        "s2": "Vytvorte obchod v platobnom účte s vašou peňaženkou",
-        "s3": "Zoberte kód zo stránky platieb do názvu odkazu obchodu",
-        "s4": "Vložte číslo odkazu do stránky platieb",
-        "s5": "Skontrolujte tlačidlo na vlastnej karte tak, ako by ho videl kupujúci"
+        "why": "Zapína tlačidlo „Opłatiť“: vaša peňaženka, obchod v platobnom účte a číslo odkazu tu.",
+        "s1": "Prejdite firemným overením — platby sa predtým neotvoria.",
+        "s2": "Vytvorte obchod v platobnom účte s vašou peňaženkou.",
+        "s3": "Zoberte kód zo stránky platieb do názvu odkazu obchodu.",
+        "s4": "Vložte číslo odkazu do stránky platieb.",
+        "s5": "Skontrolujte tlačidlo na vlastnej karte tak, ako by ho videl kupujúci."
       },
       "launch-publish": {
-        "why": "Posledný krok: vaša karta sa stane verejnou a vaše miesta sa dostanú na mapu",
-        "s1": "Uistite sa, že karta má názov, mesto, popis a logo",
-        "s2": "Počkajte na rozhodnutie o zaradení — robí ho človek",
-        "s3": "Ak je žiadosť zamietnutá, prečítajte si dôvod a odošlite ju znova",
-        "s4": "Sledujte, ako sa karta zobrazí vo vitríne a na mape"
+        "why": "Posledný krok: vaša karta sa stane verejnou a vaše miesta sa dostanú na mapu.",
+        "s1": "Uistite sa, že karta má názov, mesto, popis a logo.",
+        "s2": "Počkajte na rozhodnutie o zaradení — robí ho človek.",
+        "s3": "Ak je žiadosť zamietnutá, prečítajte si dôvod a odošlite ju znova.",
+        "s4": "Sledujte, ako sa karta zobrazí vo vitríne a na mape."
       }
     }
   },

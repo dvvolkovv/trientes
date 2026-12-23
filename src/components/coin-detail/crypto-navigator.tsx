@@ -84,6 +84,7 @@ import {
 } from "@/lib/maplibre-attribution";
 import { tryCreateMap } from "@/lib/maplibre-map";
 import { basemapStyle } from "@/lib/basemap";
+import { LineIcon } from "@/components/icons/line-icon";
 
 
 // MapLibre flattens non-primitive feature properties to JSON strings, so `socials`
@@ -2096,7 +2097,7 @@ export default function CryptoNavigator({
                     (voiceOn ? "border-accent/50 bg-accent/10" : "border-hairline text-muted")
                   }
                 >
-                  {voiceOn ? "🔊" : "🔇"}
+                  <LineIcon name={voiceOn ? "speak" : "mute"} className="h-[16px] w-[16px]" />
                 </button>
               )}
               {navOffRoute !== null && navOffRoute > 30 && (
