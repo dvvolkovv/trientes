@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { LIVE_CARD_COMPANY, PUBLIC_COMPANY } from "@/lib/company-visibility";
+import { COIN_HAS_PAGE } from "@/lib/coin-page-exists";
 
 export const dynamic = "force-dynamic";
 
@@ -25,6 +26,11 @@ export async function GET(req: Request) {
     prisma.coin.findMany({
       where: {
         isActive: true,
+        // Монета без цены и без карточки страницы не имеет: ссылка на неё — приглашение
+        // в 404 (живой замер 23.12.2026 — 52 такие монеты). Через `AND`, а не спредом:
+        // у запроса уже есть свой `OR` по имени, и второй его перезаписал бы молча
+        // (ровно ловушка AR).
+        AND: [COIN_HAS_PAGE],
         OR: [
           { name: { contains: q, mode: "insensitive" } },
           { symbol: { contains: q, mode: "insensitive" } },

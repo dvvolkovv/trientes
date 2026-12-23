@@ -4,6 +4,7 @@ import { LIVE_CARD_COMPANY } from "@/lib/company-visibility";
 import { SUPPORTED_LOCALES, DEFAULT_LOCALE } from "@/lib/locales";
 import { NOT_DELETED } from "@/lib/soft-delete";
 import { VISIBLE_PRODUCT } from "@/lib/products/read";
+import { COIN_HAS_PAGE } from "@/lib/coin-page-exists";
 
 const SITE = process.env.PUBLIC_ORIGIN ?? "https://trientes.org";
 
@@ -33,7 +34,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const [coins, cards, exchanges, fintechs, companies, products] = await Promise.all([
     prisma.coin.findMany({
-      where: { isActive: true },
+      // Только те, у кого страница есть: карта сайта обещала 52 страницы, которых нет.
+      where: { isActive: true, ...COIN_HAS_PAGE },
       orderBy: { rank: "asc" },
       take: 500,
       select: { id: true, updatedAt: true },
