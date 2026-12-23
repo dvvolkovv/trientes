@@ -14760,7 +14760,14 @@
       "same_link": "This link is already connected.",
       "no_channel": "Add Telegram or a confirmed email first: a change of the money's receiver has to be noticed.",
       "contact_frozen": "Your contact changed less than a day ago — changes wait a day.",
-      "generic": "That did not work. Try again."
+      "generic": "That did not work. Try again.",
+      "no_proposal": "The wallet has not sent a link yet. Paste the link number below, or scan the code again in the wallet."
+    },
+    "proposal": {
+      "title": "The wallet sent a link",
+      "lead": "Your wallet proposed a payment link. Nothing is connected until you confirm it here — that is what keeps a stranger who saw your code from pointing payments at themselves.",
+      "leadHere": "Check the link number below and confirm. Until you do, nothing is connected.",
+      "confirm": "Confirm connection"
     }
   }
 }

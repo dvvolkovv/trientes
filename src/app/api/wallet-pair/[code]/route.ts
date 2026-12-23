@@ -2,20 +2,22 @@
  * Приёмник сопряжения (слайс ID): дверь, в которую стучит **кошелёк**.
  *
  * Маршрут, а не серверное действие: зовёт чужое приложение, у него нет ни нашего сеанса,
- * ни CSRF-токена. Защита — сам код: восемь знаков без похожих букв, десять минут,
- * одноразовый, привязан к учётной записи, и рядом на экране сказано, что чужой код
- * сканировать нельзя (та же модель и та же оговорка, что у QR-входа в кабинет магазина).
+ * ни CSRF-токена.
  *
- * `GET` отвечает, к чему подключаются (кошелёк это показывает человеку), `POST` подключает
- * через общее ядро `finishPairing` — второй реализации решения тут нет (правило BI).
+ * **Он ничего не применяет** (починка IG, дыра С-1 от координатора DEX 22.12.2026): код
+ * сопряжения виден на экране, и доказать, что сканировал его владелец, нечем ни нам, ни
+ * кошельку. Подсмотревший QR вписал бы код в название **своей** ссылки — и платежи ушли бы
+ * ему. Поэтому `POST` только **предлагает** ссылку, а применяет её владелец своим сеансом
+ * на `/{locale}/w/[code]`; кошельку отвечаем `applied: false` с причиной `awaiting_owner`
+ * и адресом подтверждения.
+ *
+ * `GET` отвечает, к чему подключаются (кошелёк это показывает человеку).
  */
 import { NextResponse } from "next/server";
-import { headers } from "next/headers";
-import { clientIp } from "@/lib/client-ip";
-import { normalizePairCode, pairingState, pairingTargetOf } from "@/lib/pay-link/pairing";
-import { readPairingByCode } from "@/lib/pay-link/pairing-store";
+import { normalizePairCode, pairUrl, pairingState, pairingTargetOf } from "@/lib/pay-link/pairing";
+import { proposePairing, readPairingByCode } from "@/lib/pay-link/pairing-store";
 import { bumpPairAttempt } from "@/lib/pay-link/pairing-limit";
-import { finishPairing } from "@/lib/pay-link/pairing-finish";
+import { parsePayLinkInput } from "@/lib/pay-link/parse";
 
 export const dynamic = "force-dynamic";
 
@@ -72,21 +74,27 @@ export async function POST(req: Request, ctx: { params: Promise<{ code: string }
   const linkRaw = body?.link_id;
   if (typeof linkRaw !== "string") return fail("bad_link");
 
-  const h = await headers();
-  const done = await finishPairing({
-    rawCode: code,
-    rawLink: linkRaw,
-    actor: {
-      userId: null,
-      ip: clientIp(new Request("https://trientes.org", { headers: h })),
-      userAgent: h.get("user-agent"),
-    },
-  });
-  if (!done.ok) return fail(done.reason, done.status);
+  // Форму ссылки разбираем здесь же: кошельку надо сказать «это не ссылка Trientes» сразу,
+  // а не показывать владельцу мусор на экране подтверждения (парсер адресов — правило CP).
+  const parsed = parsePayLinkInput(linkRaw);
+  if (!parsed.ok) return fail("bad_link");
 
-  return NextResponse.json(
-    done.applied
-      ? { ok: true, applied: true, kind: done.kind }
-      : { ok: true, applied: false, effective_at: done.effectiveAt.toISOString() },
-  );
+  const row = await readPairingByCode(code);
+  const state = pairingState(row, new Date());
+  if (state === "unknown") return fail("code_unknown", 404);
+  if (state === "used") return fail("code_used", 409);
+  if (state === "expired") return fail("code_expired", 410);
+  if (!pairingTargetOf(row!)) return fail("code_unknown", 404);
+
+  const stored = await proposePairing(row!.id, { linkId: parsed.linkId });
+  if (!stored) return fail("code_used", 409);
+
+  // Служба об этой ссылке не спрашивается вовсе: спрашивать её будет подтверждение
+  // владельца. Иначе чужой код давал бы сканирующему бесплатный запрос к чужой службе.
+  return NextResponse.json({
+    ok: true,
+    applied: false,
+    reason: "awaiting_owner",
+    confirm_url: pairUrl(code),
+  });
 }

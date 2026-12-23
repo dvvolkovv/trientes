@@ -5403,6 +5403,12 @@ model WalletPairing {
   linkId    String?
   outcome   String?
 
+  /// Что **предложил** кошелёк, пока владелец не подтвердил (починка IG).
+  /// Приёмник только предлагает: своего сеанса у кошелька нет, и применять по коду,
+  /// который можно подсмотреть, значит отдать чужие платежи перехватившему.
+  proposedLinkId String?
+  proposedAt     DateTime?
+
   @@index([userId, usedAt])
   @@index([expiresAt])
 }

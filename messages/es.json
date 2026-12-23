@@ -14760,7 +14760,14 @@
       "same_link": "Este enlace ya está conectado.",
       "no_channel": "Añade primero Telegram o un correo electrónico confirmado: hay que notificar un cambio en el receptor del dinero.",
       "contact_frozen": "Tu contacto cambió hace menos de un día: los cambios esperan un día.",
-      "generic": "Eso no funcionó. Inténtalo de nuevo."
+      "generic": "Eso no funcionó. Inténtalo de nuevo.",
+      "no_proposal": "El monedero aún no ha enviado un enlace. Pega el número de enlace abajo o escanea el código de nuevo en el monedero."
+    },
+    "proposal": {
+      "title": "El monedero envió un enlace",
+      "lead": "Tu monedero propuso un enlace de pago. Nada se conecta hasta que lo confirmes aquí; eso es lo que evita que un desconocido que haya visto tu código desvíe los pagos hacia sí mismo.",
+      "leadHere": "Comprueba el número de enlace abajo y confirma. Hasta que lo hagas, nada se conecta.",
+      "confirm": "Confirmar conexión"
     }
   }
 }

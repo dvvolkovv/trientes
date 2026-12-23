@@ -14760,7 +14760,14 @@
       "same_link": "Ce lien est déjà connecté",
       "no_channel": "Ajoutez d’abord Telegram ou un e-mail confirmé : un changement de destinataire de l’argent doit être remarqué",
       "contact_frozen": "Votre contact a changé il y a moins d’un jour — les changements attendent un jour",
-      "generic": "Cela n’a pas fonctionné. Réessayez"
+      "generic": "Cela n’a pas fonctionné. Réessayez",
+      "no_proposal": "Le portefeuille n’a pas encore envoyé de lien. Collez le numéro du lien ci‑dessous ou rescanez le code dans le portefeuille."
+    },
+    "proposal": {
+      "title": "Le portefeuille a envoyé un lien",
+      "lead": "Votre portefeuille a proposé un lien de paiement. Rien n’est connecté tant que vous ne l’avez pas confirmé ici — c’est ce qui empêche un inconnu ayant vu votre code de rediriger les paiements vers lui.",
+      "leadHere": "Vérifiez le numéro du lien ci‑dessous et confirmez. Tant que vous ne l’avez pas fait, rien n’est connecté.",
+      "confirm": "Confirmer la connexion"
     }
   }
 }

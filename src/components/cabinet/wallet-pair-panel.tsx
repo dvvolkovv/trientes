@@ -22,7 +22,7 @@ import {
  */
 const POLL_MS = 3000;
 
-type Live = { code: string; url: string; expiresAt: string };
+type Live = { code: string; url: string; expiresAt: string; proposed?: string };
 
 export function WalletPairPanel({
   locale,
@@ -68,7 +68,8 @@ export function WalletPairPanel({
       setLive(null);
       return;
     }
-    if (r.state === "live") setLive({ code: r.code, url: r.url, expiresAt: r.expiresAt });
+    if (r.state === "live")
+      setLive({ code: r.code, url: r.url, expiresAt: r.expiresAt, proposed: r.proposed });
     if (r.state === "none") setState("idle");
   }, [target]);
 
@@ -115,7 +116,20 @@ export function WalletPairPanel({
       <p className="text-[15px] font-bold">{t("title")}</p>
       <p className="mt-1 text-[13px] leading-snug text-muted">{t("lead")}</p>
 
-      {state === "waiting" && live ? (
+      {state === "waiting" && live?.proposed ? (
+        /*
+         * Кошелёк прислал ссылку и ждёт подтверждения. Показываем это **вместо** QR: QR уже
+         * отсканирован, и держать его на экране значило бы звать сканировать снова.
+         */
+        <div className="mt-4 rounded-2xl border border-accent/40 bg-accent/5 p-4">
+          <p className="text-[15px] font-bold">{t("proposal.title")}</p>
+          <p className="mt-1 text-[13px] leading-snug text-muted">{t("proposal.lead")}</p>
+          <p className="num mt-2 break-all text-[13px] font-semibold">{live.proposed}</p>
+          <a className={`${ADMIN_BUTTON} mt-3`} href={`/${locale}/w/${live.code}`}>
+            {t("proposal.confirm")}
+          </a>
+        </div>
+      ) : state === "waiting" && live ? (
         <>
           <div className="mt-4 flex justify-center">
             <div className="rounded-2xl bg-white p-3">

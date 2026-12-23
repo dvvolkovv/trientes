@@ -68,6 +68,9 @@ export type PairingWithOwner = {
   usedAt: Date | null;
   linkId: string | null;
   outcome: string | null;
+  /** Что предложил кошелёк и когда — применяет это владелец (починка IG). */
+  proposedLinkId: string | null;
+  proposedAt: Date | null;
   username: string | null;
   companyName: string | null;
 };
@@ -79,6 +82,7 @@ export async function readPairingByCode(code: string): Promise<PairingWithOwner 
     select: {
       id: true, code: true, kind: true, userId: true, companyId: true,
       createdAt: true, expiresAt: true, usedAt: true, linkId: true, outcome: true,
+      proposedLinkId: true, proposedAt: true,
       user: { select: { username: true } },
       company: { select: { displayName: true, legalName: true } },
     },
@@ -88,9 +92,34 @@ export async function readPairingByCode(code: string): Promise<PairingWithOwner 
     id: row.id, code: row.code, kind: row.kind, userId: row.userId, companyId: row.companyId,
     createdAt: row.createdAt, expiresAt: row.expiresAt, usedAt: row.usedAt,
     linkId: row.linkId, outcome: row.outcome,
+    proposedLinkId: row.proposedLinkId, proposedAt: row.proposedAt,
     username: row.user?.username ?? null,
     companyName: row.company ? (row.company.displayName ?? row.company.legalName) : null,
   };
+}
+
+/**
+ * Предложить ссылку (починка IG): всё, что приёмник кошелька вправе сделать сам.
+ *
+ * Ссылку он **не применяет** — ни кошельку, ни нам нечем доказать, что сканировал её
+ * владелец кода: код виден на экране, и подсмотревший его привязал бы свою ссылку к чужой
+ * учётной записи. Поэтому здесь остаётся только запись «кошелёк прислал вот это», а
+ * применяет её владелец своим сеансом (`finishPairing`).
+ *
+ * Код при этом **не гасится**: гасит его подтверждение. Иначе чужое сканирование лишало бы
+ * владельца кода, и он ждал бы новый (правило AR о задаче капчи).
+ *
+ * Условный `updateMany` по `usedAt: null` — в потраченный код писать нечего.
+ */
+export async function proposePairing(
+  id: string,
+  input: { linkId: string; now?: Date },
+): Promise<boolean> {
+  const done = await prisma.walletPairing.updateMany({
+    where: { id, usedAt: null },
+    data: { proposedLinkId: input.linkId, proposedAt: input.now ?? new Date() },
+  });
+  return done.count === 1;
 }
 
 /**
@@ -113,6 +142,9 @@ export async function latestPairing(userId: string, target: PairingTarget) {
   return prisma.walletPairing.findFirst({
     where: { userId, kind: kindOf(target), companyId: companyOf(target) },
     orderBy: { createdAt: "desc" },
-    select: { code: true, createdAt: true, expiresAt: true, usedAt: true, linkId: true, outcome: true },
+    select: {
+      code: true, createdAt: true, expiresAt: true, usedAt: true, linkId: true, outcome: true,
+      proposedLinkId: true, proposedAt: true,
+    },
   });
 }

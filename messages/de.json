@@ -14760,7 +14760,14 @@
       "same_link": "Dieser Link ist bereits verbunden.",
       "no_channel": "Füge zuerst Telegram oder eine bestätigte E-Mail hinzu: Eine Änderung des Zahlungsempfängers muss bemerkt werden.",
       "contact_frozen": "Dein Kontakt wurde vor weniger als einem Tag geändert — Änderungen warten einen Tag.",
-      "generic": "Das hat nicht geklappt. Versuche es erneut."
+      "generic": "Das hat nicht geklappt. Versuche es erneut.",
+      "no_proposal": "Das Wallet hat noch keinen Link gesendet. Füge unten die Linknummer ein oder scanne den Code im Wallet noch einmal."
+    },
+    "proposal": {
+      "title": "Das Wallet hat einen Link gesendet",
+      "lead": "Dein Wallet hat einen Zahlungslink vorgeschlagen. Nichts ist verbunden, bis du das hier bestätigst – so verhindern wir, dass eine fremde Person, die deinen Code gesehen hat, Zahlungen auf sich selbst umleitet.",
+      "leadHere": "Überprüfe unten die Linknummer und bestätige sie. Solange du das nicht tust, ist nichts verbunden.",
+      "confirm": "Verbindung bestätigen"
     }
   }
 }

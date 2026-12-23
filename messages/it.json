@@ -14760,7 +14760,14 @@
       "same_link": "Questo link è già collegato",
       "no_channel": "Aggiungi prima Telegram o un'email confermata: un cambio del destinatario del denaro deve essere segnalato",
       "contact_frozen": "Il tuo contatto è cambiato da meno di un giorno — le modifiche aspettano un giorno",
-      "generic": "Non ha funzionato. Riprova"
+      "generic": "Non ha funzionato. Riprova",
+      "no_proposal": "Il portafoglio non ha ancora inviato un link. Incolla qui sotto il numero del link o scansiona di nuovo il codice nel portafoglio."
+    },
+    "proposal": {
+      "title": "Il portafoglio ha inviato un link",
+      "lead": "Il tuo portafoglio ha proposto un link di pagamento. Nulla è collegato finché non lo confermi qui — è questo che impedisce a uno sconosciuto che ha visto il tuo codice di indirizzare i pagamenti verso di sé.",
+      "leadHere": "Controlla qui sotto il numero del link e conferma. Finché non lo fai, nulla è collegato.",
+      "confirm": "Conferma collegamento"
     }
   }
 }

@@ -14760,7 +14760,14 @@
       "same_link": "Ten link jest już podłączony",
       "no_channel": "Najpierw dodaj Telegram lub potwierdzony e-mail: zmiana odbiorcy pieniędzy musi zostać zauważona",
       "contact_frozen": "Twój kontakt zmienił się mniej niż dzień temu — zmiany czekają dzień",
-      "generic": "Nie udało się. Spróbuj ponownie"
+      "generic": "Nie udało się. Spróbuj ponownie",
+      "no_proposal": "Portfel nie wysłał jeszcze linku. Wklej poniżej numer linku albo zeskanuj ponownie kod w portfelu."
+    },
+    "proposal": {
+      "title": "Portfel wysłał link",
+      "lead": "Twój portfel zaproponował link płatniczy. Nic nie zostanie połączone, dopóki tego tutaj nie potwierdzisz — to właśnie chroni przed tym, żeby ktoś obcy, kto zobaczył Twój kod, nie przekierował płatności na siebie.",
+      "leadHere": "Sprawdź poniżej numer linku i potwierdź. Dopóki tego nie zrobisz, nic nie jest połączone.",
+      "confirm": "Potwierdź połączenie"
     }
   }
 }

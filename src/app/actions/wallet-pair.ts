@@ -75,7 +75,15 @@ export async function startWalletPairing(
 
 export type PairPoll =
   | { ok: true; state: "none" }
-  | { ok: true; state: "live"; code: string; url: string; expiresAt: string }
+  | {
+      ok: true;
+      state: "live";
+      code: string;
+      url: string;
+      expiresAt: string;
+      /** Кошелёк прислал ссылку и ждёт подтверждения владельца (починка IG). */
+      proposed?: string;
+    }
   | { ok: true; state: "done"; outcome: string; linkId: string }
   | { ok: true; state: "expired" }
   | PairFail;
@@ -103,13 +111,16 @@ export async function pollWalletPairing(input: PairTargetInput): Promise<PairPol
     code: row.code,
     url: pairUrl(row.code),
     expiresAt: row.expiresAt.toISOString(),
+    // Без этого человек смотрел бы на QR и не знал, что от него ждут подтверждения —
+    // ровно дефект «кнопка гасла без объяснения» (BG).
+    proposed: row.proposedLinkId ?? undefined,
   };
 }
 
 /**
- * Доделать сопряжение руками (страница `/{locale}/w/<код>`) — запасной путь, пока кошелёк
- * не узнаёт наш QR. Решение и запись — то же ядро, что у приёмника (правило BI); здесь
- * добавляется только одно: код обязан принадлежать вошедшему.
+ * Применить ссылку (страница `/{locale}/w/<код>`) — **единственная** дверь, за которой
+ * платёжная ссылка действительно подключается: приёмник кошелька только предлагает
+ * (починка IG). Пустая `rawLink` означает «подтверждаю то, что предложил кошелёк».
  */
 export async function finishWalletPairing(
   csrf: string,

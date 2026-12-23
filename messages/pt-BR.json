@@ -14760,7 +14760,14 @@
       "same_link": "Esse link já está conectado.",
       "no_channel": "Adicione primeiro o Telegram ou um email confirmado: é preciso avisar sobre mudança no recebedor do dinheiro.",
       "contact_frozen": "Seu contato foi alterado há menos de um dia — mudanças esperam um dia.",
-      "generic": "Não funcionou. Tente de novo."
+      "generic": "Não funcionou. Tente de novo.",
+      "no_proposal": "A carteira ainda não enviou um link. Cole o número do link abaixo ou escaneie o código novamente na carteira."
+    },
+    "proposal": {
+      "title": "A carteira enviou um link",
+      "lead": "Sua carteira propôs um link de pagamento. Nada fica conectado até você confirmar aqui — é isso que impede que um estranho que viu seu código aponte os pagamentos para si mesmo.",
+      "leadHere": "Confira o número do link abaixo e confirme. Até você fazer isso, nada fica conectado.",
+      "confirm": "Confirmar conexão"
     }
   }
 }

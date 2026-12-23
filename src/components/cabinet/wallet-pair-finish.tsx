@@ -7,18 +7,23 @@ import { ADMIN_BUTTON, ADMIN_BUTTON_SECONDARY } from "@/lib/admin-ui";
 import { finishWalletPairing } from "@/app/actions/wallet-pair";
 
 /**
- * Доделать сопряжение руками (слайс ID): человек открыл QR-ссылку браузером телефона.
+ * Применить платёжную ссылку (слайс ID, починка IG) — **единственная** дверь, где она
+ * действительно подключается.
  *
- * Правила те же, что у кошелька, и проверяет их сервер: код должен быть вписан в название
- * ссылки, а сам код — принадлежать вошедшему.
+ * Два пути и одно правило: подтвердить то, что предложил кошелёк, или набрать номер руками.
+ * Проверяет сервер: код вписан в название ссылки, а сам код принадлежит вошедшему — у
+ * приёмника кошелька своего сеанса нет, и применять по подсмотренному коду нельзя.
  */
 export function WalletPairFinish({
   code,
+  proposed,
   csrf,
   cabinetHref,
   doneHref,
 }: {
   code: string;
+  /** Что прислал кошелёк; `null` — он ещё не приходил. */
+  proposed: string | null;
   csrf: string;
   cabinetHref: string;
   doneHref: string;
@@ -31,10 +36,12 @@ export function WalletPairFinish({
   const [copied, setCopied] = useState(false);
   const [busy, start] = useTransition();
 
-  const onSave = () =>
+  // Пустая строка означает «подтверждаю предложенное»: выбор ссылки — одно правило на
+  // сервере, и второй его копии в браузере нет (урок BX).
+  const onSave = (link = raw) =>
     start(async () => {
       setError(null);
-      const r = await finishWalletPairing(csrf, code, raw);
+      const r = await finishWalletPairing(csrf, code, link);
       if (!r.ok) {
         setError(t.has(`error.${r.reason}`) ? t(`error.${r.reason}`) : t("error.generic"));
         return;
@@ -56,6 +63,18 @@ export function WalletPairFinish({
 
   return (
     <div className="mt-4 grid gap-3">
+      {proposed ? (
+        <div className="rounded-2xl border border-accent/40 bg-accent/5 p-4">
+          <p className="text-[15px] font-bold">{t("proposal.title")}</p>
+          <p className="mt-1 text-[13px] leading-snug text-muted">{t("proposal.leadHere")}</p>
+          <p className="num mt-2 break-all text-[13px] font-semibold">{proposed}</p>
+          <button type="button" className={`${ADMIN_BUTTON} mt-3`} onClick={() => onSave("")} disabled={busy}>
+            {busy ? t("page.saving") : t("proposal.confirm")}
+          </button>
+          {error ? <p className="mt-3 text-[13px] text-down">{error}</p> : null}
+        </div>
+      ) : null}
+
       <div className="rounded-2xl border border-hairline bg-card p-4">
         <p className="text-[11px] font-bold uppercase tracking-[0.08em] text-muted">{t("page.codeLabel")}</p>
         <p className="num mt-1 text-[22px] font-bold tracking-[0.12em]">{code}</p>
@@ -95,7 +114,12 @@ export function WalletPairFinish({
           autoComplete="off"
           spellCheck={false}
         />
-        <button type="button" className={`${ADMIN_BUTTON} mt-3`} onClick={onSave} disabled={busy || raw.trim() === ""}>
+        <button
+          type="button"
+          className={`${ADMIN_BUTTON} mt-3`}
+          onClick={() => onSave()}
+          disabled={busy || raw.trim() === ""}
+        >
           {busy ? t("page.saving") : t("page.connect")}
         </button>
         {error ? <p className="mt-3 text-[13px] text-down">{error}</p> : null}

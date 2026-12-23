@@ -14760,7 +14760,14 @@
       "same_link": "Tento odkaz je už pripojený.",
       "no_channel": "Najprv pridajte Telegram alebo potvrdený e-mail: zmenu príjemcu peňazí je potrebné zaznamenať.",
       "contact_frozen": "Váš kontakt sa zmenil pred menej ako dňom — zmeny čakajú deň.",
-      "generic": "Toto nevyšlo. Skúste to znova."
+      "generic": "Toto nevyšlo. Skúste to znova.",
+      "no_proposal": "Peňaženka zatiaľ neposlala odkaz. Vložte nižšie číslo odkazu alebo znova naskenujte kód v peňaženke."
+    },
+    "proposal": {
+      "title": "Peňaženka poslala odkaz",
+      "lead": "Vaša peňaženka navrhla platobný odkaz. Nič sa neprepojí, kým to tu nepotvrdíte — práve to zabráni cudziemu, ktorý videl váš kód, presmerovať platby na seba.",
+      "leadHere": "Skontrolujte nižšie číslo odkazu a potvrďte. Kým to neurobíte, nič nie je prepojené.",
+      "confirm": "Potvrdiť prepojenie"
     }
   }
 }

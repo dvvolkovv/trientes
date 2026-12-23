@@ -14760,7 +14760,14 @@
       "same_link": "Ova poveznica je već povezana.",
       "no_channel": "Najprije dodati Telegram ili potvrđenu e‑poštu: promjenu primatelja novca treba primijetiti.",
       "contact_frozen": "Vaš je kontakt promijenjen prije manje od jednog dana — promjene čekaju jedan dan.",
-      "generic": "To nije uspjelo. Pokušati ponovno."
+      "generic": "To nije uspjelo. Pokušati ponovno.",
+      "no_proposal": "Novčanik još nije poslao poveznicu. Zalijepite broj poveznice u nastavku ili ponovno skenirajte kôd u novčaniku."
+    },
+    "proposal": {
+      "title": "Novčanik je poslao poveznicu",
+      "lead": "Vaš novčanik je predložio poveznicu za plaćanje. Ništa nije povezano dok to ovdje ne potvrdite — upravo to sprječava stranca koji je vidio vaš kôd da usmjeri plaćanja na sebe.",
+      "leadHere": "Provjerite broj poveznice u nastavku i potvrdite. Dok to ne učinite, ništa nije povezano.",
+      "confirm": "Potvrditi povezivanje"
     }
   }
 }

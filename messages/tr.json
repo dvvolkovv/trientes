@@ -14760,7 +14760,14 @@
       "same_link": "Bu bağlantı zaten bağlı",
       "no_channel": "Önce Telegram veya doğrulanmış bir e‑posta ekleyin: paranın alıcısındaki değişiklik fark edilmelidir",
       "contact_frozen": "Kişiniz bir günden daha kısa süre önce değişti — değişiklikler bir gün bekler",
-      "generic": "Bu işe yaramadı Deneyin tekrar"
+      "generic": "Bu işe yaramadı Deneyin tekrar",
+      "no_proposal": "Cüzdan henüz bir bağlantı göndermedi. Aşağıya bağlantı numarasını yapıştırın veya kodu cüzdanda tekrar tarayın."
+    },
+    "proposal": {
+      "title": "Cüzdan bir bağlantı gönderdi",
+      "lead": "Cüzdanınız bir ödeme bağlantısı önerdi. Burada onaylayana kadar hiçbir şey bağlanmaz — bu da kodunuzu gören bir yabancının ödemeleri kendi hesabına yönlendirmesini engeller.",
+      "leadHere": "Aşağıdaki bağlantı numarasını kontrol edin ve onaylayın. Bunu yapana kadar hiçbir şey bağlanmaz.",
+      "confirm": "Bağlantıyı onayla"
     }
   }
 }

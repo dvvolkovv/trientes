@@ -60,6 +60,7 @@ export default async function WalletPairPage({
           </p>
           <WalletPairFinish
             code={row!.code}
+            proposed={row!.proposedLinkId}
             csrf={csrf ?? ""}
             cabinetHref={payCabinetHref(locale)}
             doneHref={
