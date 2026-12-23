@@ -218,6 +218,17 @@ select:focus-visible {
 
 /* The base map is the light OpenStreetMap raster, so the fixed attribution
    needs its own plate to stay readable over streets and parks. */
+/*
+ * Штатная кнопка геолокации MapLibre скрыта, а сам контрол остаётся: по нему рисуется
+ * синяя точка, курс и слежение, и наша кнопка «моё положение» под картой дёргает именно
+ * его. Две кнопки одного действия — лишняя, и чужая вдобавок стоит **поверх** окна карты
+ * (ровно то, из-за чего управление и переехало под карту) и подписана по-английски на
+ * любом языке (болезнь AU). Найдено живым замером 23.12.2026.
+ */
+.maplibregl-ctrl-geolocate {
+  display: none !important;
+}
+
 .maplibregl-ctrl-attrib.maplibregl-ctrl {
   background: rgba(255, 255, 255, 0.82);
   color: #30303a;
