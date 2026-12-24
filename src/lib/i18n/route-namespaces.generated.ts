@@ -6,7 +6,7 @@ export const BASE_NAMESPACES = ["common","common.a11y","common.tabs"] as const;
 
 /** Области сверх базовых — по шаблону маршрута (адрес без локали). */
 export const ROUTE_NAMESPACES: Readonly<Record<string, readonly string[]>> = {
-  "": ["listing","watchlist"],
+  "": ["listing","softWall","watchlist"],
   "[...unmatched]": [],
   "ad/[id]": ["adPage","business","companyCard","customerMessages","promos"],
   "admin": [],
@@ -143,7 +143,7 @@ export const ROUTE_NAMESPACES: Readonly<Record<string, readonly string[]>> = {
   "cabinet/support": ["cabinetSupport","support.topic","voiceInput"],
   "cabinet/welcome": ["cabinet.person","cabinetInterests","cardWizard"],
   "claim/[poiId]": ["claimPoint"],
-  "coin/[slug]": ["business","business.hours","cabinetInterests.axis","captcha","coinCard.dexChart","coinCard.index","coinCard.talerNetwork","companyCard","companyPublic","companyShare","cryptoMap","cryptoMap.stops","detail","payLink","products.sale","products.showcase","products.stock","products.stock.unit","rating","watchlist"],
+  "coin/[slug]": ["business","business.hours","cabinetInterests.axis","captcha","coinCard.dexChart","coinCard.index","coinCard.talerNetwork","companyCard","companyPublic","companyShare","cryptoMap","cryptoMap.stops","detail","payLink","products.sale","products.showcase","products.stock","products.stock.unit","rating","softWall","watchlist"],
   "companies": [],
   "companies/[id]": ["business","business.hours","companyCard","companyPublic","companyScreens","companyShare","customerMessages","promos"],
   "companies/[id]/showcase": ["companyScreens","products.sale","products.showcase","products.stock","products.stock.unit"],
@@ -151,7 +151,7 @@ export const ROUTE_NAMESPACES: Readonly<Record<string, readonly string[]>> = {
   "compare": ["compare"],
   "crypto-map": ["business","business.hours","cabinetInterests.axis","captcha","companyCard","companyPublic","companyShare","cryptoMap","cryptoMap.stops","payLink","products.sale","products.showcase","products.stock","products.stock.unit"],
   "developers": [],
-  "exchanges": ["exchanges"],
+  "exchanges": ["exchanges","softWall"],
   "exchanges/[id]": [],
   "fintech": ["fintech"],
   "fintech/[slug]": [],
@@ -187,5 +187,5 @@ export const ROUTE_NAMESPACES: Readonly<Record<string, readonly string[]>> = {
   "ticket/[token]": ["classes","common.qr"],
   "u/[username]": ["common.share"],
   "w/[code]": ["walletPair"],
-  "watchlist": ["exchanges","listing","watchlist"],
+  "watchlist": ["exchanges","listing","softWall","watchlist"],
 };

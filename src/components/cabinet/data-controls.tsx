@@ -10,6 +10,7 @@
  */
 
 import { useState, useTransition } from "react";
+import { profileHref } from "@/lib/cabinet/profile-tabs";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { ADMIN_BUTTON_SECONDARY, ADMIN_BUTTON_DANGER } from "@/lib/admin-ui";
@@ -51,7 +52,7 @@ export function DeleteAccountButton({
         <p className="text-[13px] text-muted">{t("staleLogin")}</p>
         <a
           className={BTN}
-          href={`/${locale}/cabinet/reauth?next=${encodeURIComponent(`/${locale}/cabinet/profile#data`)}`}
+          href={`/${locale}/cabinet/reauth?next=${encodeURIComponent(profileHref(locale, "data"))}`}
         >
           {t("confirmIdentity")}
         </a>

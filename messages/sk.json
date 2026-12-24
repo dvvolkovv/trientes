@@ -163,6 +163,50 @@
       "limits": "Dnes od ${min} do ${max}.",
       "presetsLabel": "Vyberte sumu",
       "other": "Iná suma"
+    },
+    "guest": {
+      "title": "Plaťte kryptomenou blízko domova a získavajte cashback v celej sieti",
+      "subtitle": "Obchody, špecialisti a kurzy na jednej mape. Môžete sa poobzerať aj bez registrácie.",
+      "door": {
+        "buy": {
+          "title": "Nakupujte v okolí",
+          "body": "Plaťte kryptomenou a získajte cashback"
+        },
+        "pro": {
+          "title": "Ponúknite svoje služby",
+          "body": "Majster, tréner alebo lektor — ľudia vás nájdu na mape"
+        },
+        "biz": {
+          "title": "Pripojte firmu",
+          "body": "Vizitka, miesto na mape, výklad a platby"
+        }
+      },
+      "register": "Vytvoriť účet",
+      "haveAccount": "Máte už účet?",
+      "signIn": "Prihlásenie",
+      "map": {
+        "title": "Otvoriť mapu",
+        "body": "Kde prijímajú kryptomeny a aký je cashback"
+      },
+      "catalog": {
+        "title": "Prehliadať katalóg",
+        "body": "Tovar, služby a kurzy od predajcov na Trientes"
+      },
+      "how": {
+        "title": "Ako to funguje",
+        "find": {
+          "title": "Nájdite miesto",
+          "body": "Mapa ukazuje, kde prijímajú kryptomeny a aký je cashback."
+        },
+        "pay": {
+          "title": "Zaplatiť",
+          "body": "Peniaze idú priamo predajcovi; potvrdenka sa uloží do vášho účtu."
+        },
+        "cashback": {
+          "title": "Získajte cashback",
+          "body": "Predajca oznámi sadzbu; vaša úroveň rastie s vaším obratom v celej sieti."
+        }
+      }
     }
   },
   "listing": {
@@ -2914,6 +2958,23 @@
           "unauth": "Nie ste prihlásení.",
           "upload_failed": "Nepodarilo sa nahrať — skúste znova."
         }
+      },
+      "tabs": {
+        "label": "Sekcie profilu",
+        "card": "Karta",
+        "pro": "Špecialista",
+        "security": "Prihlásenie a bezpečnosť",
+        "settings": "Nastavenia",
+        "data": "Moje údaje"
+      },
+      "pro": {
+        "becomeTitle": "Staňte sa špecialistom",
+        "becomeBody": "Ľudia vás nájdu na mape podľa profesie a lokality. Objednávky, cenové ponuky a odovzdávacie protokoly žijú na jednom mieste. Vaše meno, fotografia a mesto sa preberajú z vašej karty.",
+        "become": "Stať sa špecialistom",
+        "haveTitle": "Váš profil špecialistu",
+        "onBody": "Váš profil špecialistu je zapnutý a viditeľný na mape.",
+        "offBody": "Váš profil špecialistu je nastavený, ale vypnutý — nikto ho neuvidí, kým ho nezapnete.",
+        "open": "Otvoriť profil špecialistu"
       }
     },
     "settings": {
@@ -14964,5 +15025,12 @@
       "unknown_error": "Niečo sa pokazilo. Skúste to znova.",
       "captcha_expired": "Overenie vypršalo. Zostavte novú značku."
     }
+  },
+  "softWall": {
+    "title": "Uložte si to medzi obľúbené",
+    "body": "Na to je potrebný účet — zaberie to menej ako minútu. Po registrácii alebo prihlásení vás vrátime späť sem a táto položka už bude medzi obľúbenými.",
+    "register": "Vytvoriť účet",
+    "signIn": "Prihlásenie",
+    "notNow": "Teraz nie"
   }
 }

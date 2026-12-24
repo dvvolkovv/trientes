@@ -9,6 +9,7 @@ import { SUPPORTED_LOCALES, localeDir, type Locale } from "@/lib/locales";
 import { namespacesForPathname, pickNamespaces } from "@/lib/i18n/client-messages";
 import { clientDictionaryUrl } from "@/lib/i18n/client-dictionary";
 import { MessagesProvider } from "@/components/i18n/messages-provider";
+import { PendingFavorite } from "@/components/pending-favorite";
 import { ThemeProvider } from "@/components/theme-provider";
 import { CountryNamesProvider } from "@/components/common/country-names";
 import { countryNames } from "@/lib/country-label";
@@ -181,6 +182,7 @@ export default async function LocaleLayout({
               signedIn={signedIn}
               exchangeHref={dexHref(locale)}
             />
+            {signedIn ? <PendingFavorite /> : null}
             <Suspense fallback={null}>
               <AnalyticsTracker locale={locale} />
             </Suspense>

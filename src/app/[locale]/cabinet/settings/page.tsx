@@ -1,4 +1,5 @@
 import { permanentRedirect } from "next/navigation";
+import { profileHref } from "@/lib/cabinet/profile-tabs";
 
 /**
  * Настройки переехали в профиль (слайс BT). Адрес остаётся живым: ссылки на него
@@ -11,5 +12,5 @@ export default async function CabinetSettingsPage({
   params: Promise<{ locale: string }>;
 }) {
   const { locale } = await params;
-  permanentRedirect(`/${locale}/cabinet/profile#settings`);
+  permanentRedirect(profileHref(locale, "settings"));
 }

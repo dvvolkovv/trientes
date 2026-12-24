@@ -163,6 +163,50 @@
       "limits": "Bugün ${min} ile ${max} arası.",
       "presetsLabel": "Bir tutar seç",
       "other": "Başka bir tutar"
+    },
+    "guest": {
+      "title": "Evine yakın kripto ile öde, ağ genelinde cashback al",
+      "subtitle": "Mağazalar, uzmanlar ve kurslar tek bir haritada. Kayıt olmadan etrafa bakınabilirsin.",
+      "door": {
+        "buy": {
+          "title": "Yakında satın al",
+          "body": "Kripto ile öde ve cashback al"
+        },
+        "pro": {
+          "title": "Hizmetlerini sun",
+          "body": "Tesisatçı, koç veya özel ders hocası — insanlar seni haritada bulacak"
+        },
+        "biz": {
+          "title": "Bir işletme bağla",
+          "body": "Kartvizit, haritada bir nokta, vitrin ve ödemeler"
+        }
+      },
+      "register": "Hesap oluştur",
+      "haveAccount": "Zaten hesabın var mı?",
+      "signIn": "Giriş yap",
+      "map": {
+        "title": "Haritayı aç",
+        "body": "Kriptonun nerede kabul edildiği ve cashback oranı"
+      },
+      "catalog": {
+        "title": "Kataloğa göz at",
+        "body": "Trientes’teki satıcılardan ürünler, hizmetler ve kurslar"
+      },
+      "how": {
+        "title": "Nasıl çalışır",
+        "find": {
+          "title": "Bir yer bul",
+          "body": "Harita, kriptonun nerede kabul edildiğini ve cashback oranını gösterir."
+        },
+        "pay": {
+          "title": "Öde",
+          "body": "Para doğrudan satıcıya gider; fiş hesabına düşer."
+        },
+        "cashback": {
+          "title": "Cashback al",
+          "body": "Oranı satıcı açıklar; seviyen ağ genelindeki cironla birlikte yükselir."
+        }
+      }
     }
   },
   "listing": {
@@ -2914,6 +2958,23 @@
           "unauth": "Oturum açmadınız.",
           "upload_failed": "Yüklenemedi — tekrar deneyin."
         }
+      },
+      "tabs": {
+        "label": "Profil bölümleri",
+        "card": "Kart",
+        "pro": "Uzman",
+        "security": "Giriş ve güvenlik",
+        "settings": "Ayarlar",
+        "data": "Verilerim"
+      },
+      "pro": {
+        "becomeTitle": "Uzman ol",
+        "becomeBody": "İnsanlar seni mesleğine ve bölgen ne olduğuna göre haritada bulacak. Siparişler, tahminler ve devir teslim tutanakları tek yerde durur. İsim, fotoğraf ve şehrin kartından buraya taşınır.",
+        "become": "Uzman ol",
+        "haveTitle": "Uzman profilin",
+        "onBody": "Uzman profilin açık ve haritada görünüyor.",
+        "offBody": "Uzman profilin kurulmuş ama kapalı — açana kadar kimse görmez.",
+        "open": "Uzman profilini aç"
       }
     },
     "settings": {
@@ -6326,7 +6387,7 @@
     "moreWorld": "Dünyanın her yerinde {count} tane daha",
     "saved": {
       "remember": "Bu aramayı hatırla",
-      "none": "",
+      "none": "Kaydedilmiş ürün yok",
       "title": "Kaydedilmiş aramalar",
       "remove": "kaldır"
     },
@@ -14964,5 +15025,12 @@
       "unknown_error": "Bir şeyler ters gitti. Tekrar deneyin.",
       "captcha_expired": "Kontrolün süresi doldu. Yeni işareti birleştirin."
     }
+  },
+  "softWall": {
+    "title": "Favorilerine kaydet",
+    "body": "Bunun için hesap gerekir — bir dakikadan az sürer. Kayıt olduktan veya giriş yaptıktan sonra seni tekrar buraya getireceğiz ve bu öğe çoktan favorilerinde olacak.",
+    "register": "Hesap oluştur",
+    "signIn": "Giriş yap",
+    "notNow": "Şimdi değil"
   }
 }

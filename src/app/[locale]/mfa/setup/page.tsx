@@ -1,4 +1,5 @@
 import { redirect } from "next/navigation";
+import { profileHref } from "@/lib/cabinet/profile-tabs";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { loadMfaGate, loadViewerAccess } from "@/lib/authz/guard";
 import { isStaffRole } from "@/lib/authz/policy";
@@ -20,7 +21,7 @@ export default async function MfaSetupPage({
 
   const access = await loadViewerAccess();
   if (!access) redirect(`/${locale}/login?next=/${locale}/cabinet`);
-  const home = isStaffRole(access.role) ? `/${locale}/admin` : `/${locale}/cabinet/profile`;
+  const home = isStaffRole(access.role) ? `/${locale}/admin` : profileHref(locale, "security");
   const back = typeof next === "string" ? safeNext(next, locale) : home;
   const gate = await loadMfaGate();
   // Фактор уже заведён: «перевести на другой телефон» идёт тем же экраном, но

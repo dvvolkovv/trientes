@@ -100,3 +100,49 @@ export async function toggleCardWatchlist(
   revalidatePath("/", "layout");
   return { ok: true, watched: true };
 }
+
+/**
+ * Отложенная закладка мягкой стены (`src/lib/favorites/pending.ts`): гость
+ * нажал звёздочку, вошёл или завёл учётку и вернулся. **Только добавляет** —
+ * переключатель снял бы закладку у того, кто успел отметить её сам, а повторный
+ * заход по тому же адресу не должен её гасить. Проверки существования объекта
+ * те же, что у переключателей.
+ */
+export async function addPendingFavorite(
+  raw: string,
+): Promise<{ ok: boolean; reason?: string }> {
+  const { parseFav } = await import("@/lib/favorites/pending");
+  const fav = parseFav(raw);
+  if (!fav) return { ok: false, reason: "invalid_id" };
+  const session = await auth();
+  const userId = (session?.user as { id?: string } | undefined)?.id;
+  if (!userId) return { ok: false, reason: "unauth" };
+
+  try {
+    if (fav.kind === "coin") {
+      const coin = await prisma.coin.findUnique({ where: { id: fav.id }, select: { id: true } });
+      if (!coin) return { ok: false, reason: "not_found" };
+      const has = await prisma.watchlist.findUnique({ where: { userId_coinId: { userId, coinId: fav.id } } });
+      if (!has) await prisma.watchlist.create({ data: { userId, coinId: fav.id } });
+    } else if (fav.kind === "card") {
+      const card = await prisma.coinCard.findFirst({
+        where: { slug: fav.id, status: "APPROVED" },
+        select: { slug: true },
+      });
+      if (!card) return { ok: false, reason: "not_found" };
+      const has = await prisma.cardWatchlist.findUnique({ where: { userId_cardSlug: { userId, cardSlug: fav.id } } });
+      if (!has) await prisma.cardWatchlist.create({ data: { userId, cardSlug: fav.id } });
+    } else {
+      const ex = await prisma.exchange.findUnique({ where: { id: fav.id }, select: { id: true } });
+      if (!ex) return { ok: false, reason: "not_found" };
+      const has = await prisma.exchangeWatchlist.findUnique({
+        where: { userId_exchangeId: { userId, exchangeId: fav.id } },
+      });
+      if (!has) await prisma.exchangeWatchlist.create({ data: { userId, exchangeId: fav.id } });
+    }
+  } catch (e) {
+    // Гонка двух вкладок: уникальный индекс уже держит закладку — это успех.
+    if ((e as { code?: string }).code !== "P2002") throw e;
+  }
+  return { ok: true };
+}

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { profileHref } from "@/lib/cabinet/profile-tabs";
 import { getTranslations } from "next-intl/server";
 import { prisma } from "@/lib/prisma";
 import { CreateAlertForm } from "@/components/cabinet/create-alert-form";
@@ -40,7 +41,7 @@ export async function AlertsSection({ userId, locale }: Props) {
           уведомлениями, а не только ценой монеты. Здесь остаётся ссылка —
           двух дверей к одной настройке не держим (правило BW). */}
       <p className="text-sm text-muted">
-        <Link href={`/${locale}/cabinet/profile#notifications`} className="underline">
+        <Link href={profileHref(locale, "notifications")} className="underline">
           {t("channelsMoved")}
         </Link>
       </p>

@@ -163,6 +163,50 @@
       "limits": "Hoje de ${min} a ${max}.",
       "presetsLabel": "Escolha um valor",
       "other": "Outro valor"
+    },
+    "guest": {
+      "title": "Pague com cripto perto de casa e receba cashback em toda a rede",
+      "subtitle": "Lojas, especialistas e aulas em um só mapa. Você pode dar uma olhada sem se cadastrar.",
+      "door": {
+        "buy": {
+          "title": "Compre perto de você",
+          "body": "Pague com cripto e receba cashback"
+        },
+        "pro": {
+          "title": "Ofereça seus serviços",
+          "body": "Faz-tudo, coach ou professor particular — as pessoas vão encontrar você no mapa"
+        },
+        "biz": {
+          "title": "Conecte um negócio",
+          "body": "Um cartão de visita, um ponto no mapa, uma vitrine e pagamentos"
+        }
+      },
+      "register": "Criar uma conta",
+      "haveAccount": "Já tem uma conta?",
+      "signIn": "Entrar",
+      "map": {
+        "title": "Abrir o mapa",
+        "body": "Onde a cripto é aceita e qual é o cashback"
+      },
+      "catalog": {
+        "title": "Explorar o catálogo",
+        "body": "Produtos, serviços e aulas de vendedores na Trientes"
+      },
+      "how": {
+        "title": "Como funciona",
+        "find": {
+          "title": "Encontre um lugar",
+          "body": "O mapa mostra onde a cripto é aceita e qual é o cashback."
+        },
+        "pay": {
+          "title": "Pague",
+          "body": "O dinheiro vai direto para o vendedor; o comprovante cai na sua conta."
+        },
+        "cashback": {
+          "title": "Receba cashback",
+          "body": "O vendedor anuncia a taxa; seu nível cresce com seu volume de compras em toda a rede."
+        }
+      }
     }
   },
   "listing": {
@@ -2914,6 +2958,23 @@
           "unauth": "Você não está conectado.",
           "upload_failed": "Não foi possível enviar — tente novamente."
         }
+      },
+      "tabs": {
+        "label": "Seções do perfil",
+        "card": "Cartão",
+        "pro": "Especialista",
+        "security": "Entrada e segurança",
+        "settings": "Configurações",
+        "data": "Meus dados"
+      },
+      "pro": {
+        "becomeTitle": "Torne-se um especialista",
+        "becomeBody": "As pessoas vão encontrar você no mapa por profissão e região. Pedidos, orçamentos e termos de entrega ficam em um só lugar. Seu nome, foto e cidade são puxados do seu cartão.",
+        "become": "Tornar-se especialista",
+        "haveTitle": "Seu perfil de especialista",
+        "onBody": "Seu perfil de especialista está ligado e visível no mapa.",
+        "offBody": "Seu perfil de especialista está configurado, mas desligado — ninguém o vê até você ligá‑lo.",
+        "open": "Abrir o perfil de especialista"
       }
     },
     "settings": {
@@ -14964,5 +15025,12 @@
       "unknown_error": "Algo deu errado. Tente novamente.",
       "captcha_expired": "A verificação expirou. Monte a nova marca."
     }
+  },
+  "softWall": {
+    "title": "Salve nos seus favoritos",
+    "body": "Isso requer uma conta — leva menos de um minuto. Depois que você se cadastrar ou entrar, vamos trazer você de volta para cá, e este item já estará nos seus favoritos.",
+    "register": "Criar uma conta",
+    "signIn": "Entrar",
+    "notNow": "Agora não"
   }
 }

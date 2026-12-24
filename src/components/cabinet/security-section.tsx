@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { profileHref } from "@/lib/cabinet/profile-tabs";
 import { getTranslations } from "next-intl/server";
 import { prisma } from "@/lib/prisma";
 import { isStaffRole, type ViewerRole } from "@/lib/authz/policy";
@@ -43,7 +44,7 @@ export async function SecuritySection({
   ]);
   const on = Boolean(mfa?.confirmedAt && !mfa.disabledAt);
   const others = sessions.filter((s) => s.sessionToken !== currentSessionToken).length;
-  const setupHref = `/${locale}/mfa/setup?next=${encodeURIComponent(`/${locale}/cabinet/profile`)}`;
+  const setupHref = `/${locale}/mfa/setup?next=${encodeURIComponent(profileHref(locale, "security"))}`;
 
   return (
     <section id="security" className="scroll-mt-24 flex flex-col gap-4">

@@ -163,6 +163,50 @@
       "limits": "Oggi da ${min} a ${max}.",
       "presetsLabel": "Scegli un importo",
       "other": "Altro importo"
+    },
+    "guest": {
+      "title": "Paga in crypto vicino a casa e ottieni cashback in tutta la rete",
+      "subtitle": "Negozi, specialisti e lezioni su un’unica mappa. Puoi dare un’occhiata senza registrarti.",
+      "door": {
+        "buy": {
+          "title": "Compra vicino a te",
+          "body": "Paga in crypto e ottieni cashback"
+        },
+        "pro": {
+          "title": "Offri i tuoi servizi",
+          "body": "Tuttofare, coach o tutor — le persone ti troveranno sulla mappa"
+        },
+        "biz": {
+          "title": "Collega un’attività",
+          "body": "Un biglietto da visita, un punto sulla mappa, una vetrina e i pagamenti"
+        }
+      },
+      "register": "Crea un account",
+      "haveAccount": "Hai già un account?",
+      "signIn": "Accedi",
+      "map": {
+        "title": "Apri la mappa",
+        "body": "Dove la crypto è accettata e quale cashback c’è"
+      },
+      "catalog": {
+        "title": "Sfoglia il catalogo",
+        "body": "Prodotti, servizi e lezioni dai venditori su Trientes"
+      },
+      "how": {
+        "title": "Come funziona",
+        "find": {
+          "title": "Trova un luogo",
+          "body": "La mappa mostra dove la crypto è accettata e quale cashback c’è."
+        },
+        "pay": {
+          "title": "Paga",
+          "body": "Il denaro va direttamente al venditore; lo scontrino arriva nel tuo account."
+        },
+        "cashback": {
+          "title": "Ottieni il cashback",
+          "body": "Il venditore annuncia il tasso; il tuo livello cresce con il tuo volume di spesa in tutta la rete."
+        }
+      }
     }
   },
   "listing": {
@@ -2914,6 +2958,23 @@
           "unauth": "Non hai effettuato l'accesso.",
           "upload_failed": "Impossibile caricare — riprova."
         }
+      },
+      "tabs": {
+        "label": "Sezioni del profilo",
+        "card": "Scheda",
+        "pro": "Specialista",
+        "security": "Accesso e sicurezza",
+        "settings": "Impostazioni",
+        "data": "I miei dati"
+      },
+      "pro": {
+        "becomeTitle": "Diventa specialista",
+        "becomeBody": "Le persone ti troveranno sulla mappa per mestiere e zona. Incarichi, preventivi e verbali di consegna vivono tutti in un unico posto. Il tuo nome, la tua foto e la tua città vengono ripresi dalla tua scheda.",
+        "become": "Diventa specialista",
+        "haveTitle": "Il tuo profilo da specialista",
+        "onBody": "Il tuo profilo da specialista è attivo e visibile sulla mappa.",
+        "offBody": "Il tuo profilo da specialista è configurato ma disattivato — nessuno lo vede finché non lo attivi.",
+        "open": "Apri il profilo da specialista"
       }
     },
     "settings": {
@@ -14964,5 +15025,12 @@
       "unknown_error": "Qualcosa è andato storto. Riprova.",
       "captcha_expired": "Il controllo è scaduto. Crea un nuovo simbolo."
     }
+  },
+  "softWall": {
+    "title": "Salvalo nei preferiti",
+    "body": "Per questo serve un account — ci vuole meno di un minuto. Dopo che ti sarai registrato o avrai effettuato l’accesso ti riporteremo qui, e questo articolo sarà già nei tuoi preferiti.",
+    "register": "Crea un account",
+    "signIn": "Accedi",
+    "notNow": "Non ora"
   }
 }

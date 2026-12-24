@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { profileHref } from "@/lib/cabinet/profile-tabs";
 import { setRequestLocale, getTranslations } from "next-intl/server";
 import { requireCabinetUser } from "@/lib/cabinet/viewer";
 import { CabinetSectionShell } from "@/components/cabinet/section-shell";
@@ -70,7 +71,7 @@ export default async function NotificationsPage({
       <FeedRows locale={locale} rows={rows.map((r) => ({ ...r, createdAt: r.createdAt.toISOString() }))} />
 
       <p className="mt-6 text-[12px] text-muted">
-        <Link href={`/${locale}/cabinet/profile#notifications`} className="underline">
+        <Link href={profileHref(locale, "notifications")} className="underline">
           {t("notifications.settingsLink")}
         </Link>
       </p>

@@ -163,6 +163,50 @@
       "limits": "Heute von ${min} bis ${max}.",
       "presetsLabel": "Betrag wählen",
       "other": "Anderer Betrag"
+    },
+    "guest": {
+      "title": "In der Nähe mit Krypto bezahlen und im ganzen Netzwerk Cashback bekommen",
+      "subtitle": "Läden, Spezialisten und Kurse auf einer Karte. Du kannst dich umschauen, ohne dich zu registrieren.",
+      "door": {
+        "buy": {
+          "title": "In der Nähe einkaufen",
+          "body": "Mit Krypto bezahlen und Cashback erhalten"
+        },
+        "pro": {
+          "title": "Biete deine Dienste an",
+          "body": "Handwerker, Coach oder Nachhilfelehrer – man findet dich auf der Karte"
+        },
+        "biz": {
+          "title": "Ein Unternehmen verbinden",
+          "body": "Visitenkarte, Punkt auf der Karte, Schaufenster und Zahlungen"
+        }
+      },
+      "register": "Konto erstellen",
+      "haveAccount": "Hast du schon ein Konto?",
+      "signIn": "Anmelden",
+      "map": {
+        "title": "Karte öffnen",
+        "body": "Wo Krypto akzeptiert wird und wie hoch das Cashback ist"
+      },
+      "catalog": {
+        "title": "Katalog durchsuchen",
+        "body": "Waren, Dienstleistungen und Kurse von Anbietern auf Trientes"
+      },
+      "how": {
+        "title": "So funktioniert es",
+        "find": {
+          "title": "Finde einen Ort",
+          "body": "Die Karte zeigt, wo Krypto akzeptiert wird und wie hoch das Cashback ist."
+        },
+        "pay": {
+          "title": "Bezahlen",
+          "body": "Das Geld geht direkt an den Verkäufer; der Beleg landet in deinem Konto."
+        },
+        "cashback": {
+          "title": "Cashback erhalten",
+          "body": "Der Verkäufer gibt den Satz vor; deine Stufe wächst mit deinem Umsatz im Netzwerk."
+        }
+      }
     }
   },
   "listing": {
@@ -2914,6 +2958,23 @@
           "unauth": "Du bist nicht angemeldet.",
           "upload_failed": "Hochladen fehlgeschlagen — versuch es noch einmal."
         }
+      },
+      "tabs": {
+        "label": "Profilbereiche",
+        "card": "Meine Angaben",
+        "pro": "Spezialist",
+        "security": "Anmeldung und Sicherheit",
+        "settings": "Einstellungen",
+        "data": "Meine Daten"
+      },
+      "pro": {
+        "becomeTitle": "Spezialist werden",
+        "becomeBody": "Man findet dich auf der Karte nach Branche und Gebiet. Aufträge, Kostenvoranschläge und Übergabeprotokolle leben an einem Ort. Dein Name, Foto und deine Stadt werden aus deiner Karte übernommen.",
+        "become": "Spezialist werden",
+        "haveTitle": "Dein Spezialistenprofil",
+        "onBody": "Dein Spezialistenprofil ist eingeschaltet und auf der Karte sichtbar.",
+        "offBody": "Dein Spezialistenprofil ist eingerichtet, aber ausgeschaltet – niemand sieht es, bis du es einschaltest.",
+        "open": "Spezialistenprofil öffnen"
       }
     },
     "settings": {
@@ -6326,7 +6387,7 @@
     "moreWorld": "{count} weitere weltweit",
     "saved": {
       "remember": "Diese Suche merken",
-      "none": "",
+      "none": "Keine gespeicherten Produkte",
       "title": "Gespeicherte Suchen",
       "remove": "entfernen"
     },
@@ -14964,5 +15025,12 @@
       "unknown_error": "Etwas ist schiefgelaufen. Versuche es erneut.",
       "captcha_expired": "Die Prüfung ist abgelaufen. Setze die neue Markierung zusammen."
     }
+  },
+  "softWall": {
+    "title": "In Favoriten speichern",
+    "body": "Dafür brauchst du ein Konto – das dauert weniger als eine Minute. Nachdem du dich registriert oder angemeldet hast, bringen wir dich hierher zurück und dieser Eintrag ist bereits in deinen Favoriten.",
+    "register": "Konto erstellen",
+    "signIn": "Anmelden",
+    "notNow": "Nicht jetzt"
   }
 }

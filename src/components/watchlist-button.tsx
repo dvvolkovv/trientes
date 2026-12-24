@@ -1,8 +1,8 @@
 "use client";
 
-import { useState, useTransition } from "react";
-import { useRouter } from "next/navigation";
+import { useCallback, useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
+import { SoftWallSheet } from "@/components/soft-wall";
 import { toggleWatchlist, toggleCardWatchlist } from "@/app/actions/watchlist";
 
 type Size = "sm" | "md";
@@ -31,12 +31,14 @@ export function WatchlistButton({
 }) {
   const [watched, setWatched] = useState(initialWatched);
   const [pending, start] = useTransition();
-  const router = useRouter();
+  const [wall, setWall] = useState(false);
+  const closeWall = useCallback(() => setWall(false), []);
   const t = useTranslations("watchlist");
 
   const dims = size === "sm" ? "h-4 w-4" : "h-6 w-6";
 
   return (
+    <>
     <button
       type="button"
       aria-label={watched ? t("removeFromWatchlist") : t("addToWatchlist")}
@@ -46,7 +48,9 @@ export function WatchlistButton({
         e.stopPropagation();
         e.preventDefault();
         if (!isAuthed) {
-          router.push(`/${locale}/login`);
+          // Мягкая стена: объясняем, зачем аккаунт, и после входа возвращаем
+          // сюда с уже отмеченным (`src/lib/favorites/pending.ts`).
+          setWall(true);
           return;
         }
         // Optimistic
@@ -81,5 +85,7 @@ export function WatchlistButton({
         <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
       </svg>
     </button>
+    <SoftWallSheet open={wall} onClose={closeWall} locale={locale} fav={{ kind: kind, id: coinId }} />
+    </>
   );
 }

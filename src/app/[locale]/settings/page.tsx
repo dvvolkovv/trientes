@@ -1,4 +1,5 @@
 import { redirect } from "next/navigation";
+import { profileHref } from "@/lib/cabinet/profile-tabs";
 
 export default async function SettingsRedirect({
   params,
@@ -6,5 +7,5 @@ export default async function SettingsRedirect({
   params: Promise<{ locale: string }>;
 }) {
   const { locale } = await params;
-  redirect(`/${locale}/cabinet/profile#settings`);
+  redirect(profileHref(locale, "settings"));
 }

@@ -8,6 +8,7 @@ import { SelfListedRail } from "@/components/self-listed-rail";
 import { ListingTabs } from "@/components/listing-tabs";
 import { countSelfListedCards } from "@/lib/coin-card-directory";
 import { NewsRail } from "@/components/news-rail";
+import { GuestWelcome } from "@/components/guest-welcome";
 import { DonateRail } from "@/components/donate-rail";
 import { LivePrices } from "@/components/live-prices";
 import { HomeTicker, type TickerItem } from "@/components/home-ticker";
@@ -171,6 +172,9 @@ export default async function Home({
       <HomeTicker items={tickerItems} ariaLabel={th("ticker.ariaLabel")} />
 
       <div className="max-w-[1600px] mx-auto px-4 md:px-12 xl:px-20">
+        {/* GUEST — зачем сайт и три двери; вошедшему не показывается */}
+        {!isAuthed && <GuestWelcome locale={locale} />}
+
         {/* HERO */}
         <section className="py-12 md:py-20">
           {/*

@@ -163,6 +163,50 @@
       "limits": "Dziś od ${min} do ${max}.",
       "presetsLabel": "Wybierz kwotę",
       "other": "Inna kwota"
+    },
+    "guest": {
+      "title": "Płać krypto blisko domu i zgarniaj cashback w całej sieci",
+      "subtitle": "Sklepy, specjaliści i zajęcia na jednej mapie. Możesz się rozejrzeć bez rejestracji.",
+      "door": {
+        "buy": {
+          "title": "Kupuj w pobliżu",
+          "body": "Płać krypto i odbieraj cashback"
+        },
+        "pro": {
+          "title": "Zaoferuj swoje usługi",
+          "body": "Złota rączka, trener czy korepetytor — ludzie znajdą Cię na mapie"
+        },
+        "biz": {
+          "title": "Podłącz firmę",
+          "body": "Wizytówka, punkt na mapie, wystawa i płatności"
+        }
+      },
+      "register": "Utwórz konto",
+      "haveAccount": "Masz już konto?",
+      "signIn": "Logowanie",
+      "map": {
+        "title": "Otwórz mapę",
+        "body": "Gdzie akceptują krypto i jaki jest cashback"
+      },
+      "catalog": {
+        "title": "Przeglądaj katalog",
+        "body": "Towary, usługi i zajęcia od sprzedawców na Trientes"
+      },
+      "how": {
+        "title": "Jak to działa",
+        "find": {
+          "title": "Znajdź miejsce",
+          "body": "Mapa pokazuje, gdzie akceptują krypto i jaki jest cashback."
+        },
+        "pay": {
+          "title": "Zapłać",
+          "body": "Pieniądze trafiają prosto do sprzedawcy, a paragon ląduje na Twoim koncie."
+        },
+        "cashback": {
+          "title": "Odbierz cashback",
+          "body": "Sprzedawca ogłasza stawkę, a Twój poziom rośnie wraz z obrotami w całej sieci."
+        }
+      }
     }
   },
   "listing": {
@@ -2914,6 +2958,23 @@
           "unauth": "Nie jesteś zalogowany",
           "upload_failed": "Nie udało się wgrać — spróbuj ponownie."
         }
+      },
+      "tabs": {
+        "label": "Sekcje profilu",
+        "card": "Karta",
+        "pro": "Specjalista",
+        "security": "Logowanie i bezpieczeństwo",
+        "settings": "Ustawienia",
+        "data": "Moje dane"
+      },
+      "pro": {
+        "becomeTitle": "Zostań specjalistą",
+        "becomeBody": "Ludzie znajdą Cię na mapie po zawodzie i lokalizacji. Zlecenia, wyceny i protokoły odbioru są w jednym miejscu. Twoje imię, zdjęcie i miasto przechodzą z karty.",
+        "become": "Zostań specjalistą",
+        "haveTitle": "Twój profil specjalisty",
+        "onBody": "Twój profil specjalisty jest włączony i widoczny na mapie.",
+        "offBody": "Twój profil specjalisty jest skonfigurowany, ale wyłączony — nikt go nie widzi, dopóki go nie włączysz.",
+        "open": "Otwórz profil specjalisty"
       }
     },
     "settings": {
@@ -6326,7 +6387,7 @@
     "moreWorld": "Jeszcze {count} w całym świecie",
     "saved": {
       "remember": "Zapamiętaj to wyszukiwanie",
-      "none": "",
+      "none": "Brak zapisanych produktów",
       "title": "Zapisane wyszukiwania",
       "remove": "usuń"
     },
@@ -14964,5 +15025,12 @@
       "unknown_error": "Coś poszło nie tak. Spróbuj ponownie.",
       "captcha_expired": "Sprawdzenie wygasło. Złóż nowy znak."
     }
+  },
+  "softWall": {
+    "title": "Zapisz w ulubionych",
+    "body": "Do tego potrzebne jest konto — zajmie to mniej niż minutę. Po rejestracji lub logowaniu wrócimy Cię tutaj, a ten element będzie już w Twoich ulubionych.",
+    "register": "Utwórz konto",
+    "signIn": "Logowanie",
+    "notNow": "Nie teraz"
   }
 }

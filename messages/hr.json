@@ -163,6 +163,50 @@
       "limits": "Danas od ${min} do ${max}.",
       "presetsLabel": "Odaberite iznos",
       "other": "Drugi iznos"
+    },
+    "guest": {
+      "title": "Plaćajte kriptom blizu kuće i dobivajte cashback u cijeloj mreži",
+      "subtitle": "Trgovine, stručnjaci i tečajevi na jednoj karti. Možete razgledavati bez registracije.",
+      "door": {
+        "buy": {
+          "title": "Kupnja u blizini",
+          "body": "Platiti kriptom i dobiti cashback"
+        },
+        "pro": {
+          "title": "Ponudite svoje usluge",
+          "body": "Majstor, trener ili instruktor — ljudi će vas pronaći na karti"
+        },
+        "biz": {
+          "title": "Povežite poslovanje",
+          "body": "Poslovna kartica, lokacija na karti, izlog i plaćanja"
+        }
+      },
+      "register": "Stvoriti račun",
+      "haveAccount": "Već imate račun?",
+      "signIn": "Prijava",
+      "map": {
+        "title": "Otvoriti kartu",
+        "body": "Gdje se kripto prihvaća i koliki je cashback"
+      },
+      "catalog": {
+        "title": "Pregledavati katalog",
+        "body": "Roba, usluge i tečajevi prodavača na Trientes"
+      },
+      "how": {
+        "title": "Kako funkcionira",
+        "find": {
+          "title": "Pronaći lokaciju",
+          "body": "Karta pokazuje gdje se kripto prihvaća i koliki je cashback."
+        },
+        "pay": {
+          "title": "Platiti",
+          "body": "Novac ide izravno prodavaču; račun dolazi u vaš račun."
+        },
+        "cashback": {
+          "title": "Dobiti cashback",
+          "body": "Prodavač objavljuje stopu; vaša razina raste s prometom po mreži."
+        }
+      }
     }
   },
   "listing": {
@@ -2914,6 +2958,23 @@
           "unauth": "Niste prijavljeni.",
           "upload_failed": "Nije moguće učitati — pokušajte ponovno."
         }
+      },
+      "tabs": {
+        "label": "Odjeljci profila",
+        "card": "Kartica",
+        "pro": "Specijalist",
+        "security": "Prijava i sigurnost",
+        "settings": "Postavke",
+        "data": "Moji podaci"
+      },
+      "pro": {
+        "becomeTitle": "Postati stručnjak",
+        "becomeBody": "Ljudi će vas naći na karti prema struci i području. Nalozi, ponude i primopredajni zapisnici nalaze se na jednom mjestu. Vaše ime, fotografija i grad preuzimaju se s vaše kartice.",
+        "become": "Postati stručnjak",
+        "haveTitle": "Vaš profil stručnjaka",
+        "onBody": "Vaš profil stručnjaka je uključen i vidljiv na karti.",
+        "offBody": "Vaš profil stručnjaka je postavljen, ali isključen — nitko ga ne vidi dok ga ne uključite.",
+        "open": "Otvoriti profil stručnjaka"
       }
     },
     "settings": {
@@ -6326,7 +6387,7 @@
     "moreWorld": "{count} još diljem svijeta",
     "saved": {
       "remember": "Zapamtiti ovu pretragu",
-      "none": "",
+      "none": "Nema spremljenih proizvoda",
       "title": "Spremljena pretraživanja",
       "remove": "ukloniti"
     },
@@ -14964,5 +15025,12 @@
       "unknown_error": "Nešto je pošlo po zlu. Pokušajte ponovno.",
       "captcha_expired": "Provjera je istekla. Sastavite novu oznaku."
     }
+  },
+  "softWall": {
+    "title": "Spremiti u favorite",
+    "body": "Za to je potreban račun — potrebno je manje od minute. Nakon registracije ili prijave vratit ćemo vas ovamo, a ova stavka će već biti u vašim favoritima.",
+    "register": "Stvoriti račun",
+    "signIn": "Prijava",
+    "notNow": "Ne sada"
   }
 }

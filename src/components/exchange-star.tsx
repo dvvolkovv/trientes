@@ -1,8 +1,8 @@
 "use client";
 
-import { useState, useTransition } from "react";
-import { useRouter } from "next/navigation";
+import { useCallback, useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
+import { SoftWallSheet } from "@/components/soft-wall";
 import { toggleExchangeWatchlist } from "@/app/actions/watchlist";
 
 export function ExchangeStar({
@@ -18,10 +18,12 @@ export function ExchangeStar({
 }) {
   const [watched, setWatched] = useState(initialWatched);
   const [pending, start] = useTransition();
-  const router = useRouter();
+  const [wall, setWall] = useState(false);
+  const closeWall = useCallback(() => setWall(false), []);
   const t = useTranslations("exchanges");
 
   return (
+    <>
     <button
       type="button"
       aria-label={watched ? t("unfavorite") : t("favorite")}
@@ -31,7 +33,9 @@ export function ExchangeStar({
         e.stopPropagation();
         e.preventDefault();
         if (!isAuthed) {
-          router.push(`/${locale}/login`);
+          // Мягкая стена: объясняем, зачем аккаунт, и после входа возвращаем
+          // сюда с уже отмеченным (`src/lib/favorites/pending.ts`).
+          setWall(true);
           return;
         }
         const next = !watched;
@@ -60,5 +64,7 @@ export function ExchangeStar({
         <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
       </svg>
     </button>
+    <SoftWallSheet open={wall} onClose={closeWall} locale={locale} fav={{ kind: "exchange", id: exchangeId }} />
+    </>
   );
 }

@@ -163,6 +163,50 @@
       "limits": "Aujourd'hui de ${min} à ${max}.",
       "presetsLabel": "Choisissez un montant",
       "other": "Autre montant"
+    },
+    "guest": {
+      "title": "Payez en crypto près de chez vous et obtenez du cashback sur tout le réseau",
+      "subtitle": "Commerces, spécialistes et cours sur une seule carte. Vous pouvez jeter un œil sans vous inscrire.",
+      "door": {
+        "buy": {
+          "title": "Acheter à proximité",
+          "body": "Payez en crypto et obtenez du cashback"
+        },
+        "pro": {
+          "title": "Proposez vos services",
+          "body": "Bricoleur, coach ou tuteur — les gens vous trouveront sur la carte"
+        },
+        "biz": {
+          "title": "Connecter une entreprise",
+          "body": "Une carte de visite, un point sur la carte, une vitrine et des paiements"
+        }
+      },
+      "register": "Créer un compte",
+      "haveAccount": "Vous avez déjà un compte ?",
+      "signIn": "Se connecter",
+      "map": {
+        "title": "Ouvrir la carte",
+        "body": "Où la crypto est acceptée et quel est le cashback"
+      },
+      "catalog": {
+        "title": "Parcourir le catalogue",
+        "body": "Produits, services et cours des vendeurs sur Trientes"
+      },
+      "how": {
+        "title": "Comment ça marche",
+        "find": {
+          "title": "Trouver un lieu",
+          "body": "La carte montre où la crypto est acceptée et quel est le cashback."
+        },
+        "pay": {
+          "title": "Payer",
+          "body": "L’argent va directement au vendeur ; le reçu arrive dans votre compte."
+        },
+        "cashback": {
+          "title": "Obtenir du cashback",
+          "body": "Le vendeur annonce le taux ; votre niveau augmente avec votre volume d’achats sur le réseau."
+        }
+      }
     }
   },
   "listing": {
@@ -2914,6 +2958,23 @@
           "unauth": "Vous n’êtes pas connecté.",
           "upload_failed": "Téléversement impossible — réessayez."
         }
+      },
+      "tabs": {
+        "label": "Sections du profil",
+        "card": "Ma fiche",
+        "pro": "Spécialiste",
+        "security": "Connexion et sécurité",
+        "settings": "Paramètres",
+        "data": "Mes données"
+      },
+      "pro": {
+        "becomeTitle": "Devenir spécialiste",
+        "becomeBody": "Les gens vous trouveront sur la carte par métier et par zone. Commandes, devis et procès-verbaux de remise vivent au même endroit. Votre nom, votre photo et votre ville sont repris de votre carte.",
+        "become": "Devenir spécialiste",
+        "haveTitle": "Votre profil de spécialiste",
+        "onBody": "Votre profil de spécialiste est activé et visible sur la carte.",
+        "offBody": "Votre profil de spécialiste est configuré mais désactivé — personne ne le voit tant que vous ne l’activez pas.",
+        "open": "Ouvrir le profil de spécialiste"
       }
     },
     "settings": {
@@ -6326,7 +6387,7 @@
     "moreWorld": "{count} de plus dans le monde entier",
     "saved": {
       "remember": "Mémoriser cette recherche",
-      "none": "",
+      "none": "Aucun produit enregistré",
       "title": "Recherches enregistrées",
       "remove": "supprimer"
     },
@@ -14964,5 +15025,12 @@
       "unknown_error": "Un problème est survenu. Réessayez.",
       "captcha_expired": "Le contrôle a expiré. Assemblez la nouvelle marque."
     }
+  },
+  "softWall": {
+    "title": "Enregistrez-le dans vos favoris",
+    "body": "Cela nécessite un compte — cela prend moins d’une minute. Après votre inscription ou connexion, nous vous ramènerons ici et cet élément sera déjà dans vos favoris.",
+    "register": "Créer un compte",
+    "signIn": "Se connecter",
+    "notNow": "Pas maintenant"
   }
 }

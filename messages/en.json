@@ -163,6 +163,50 @@
       "limits": "Today from ${min} to ${max}.",
       "presetsLabel": "Choose a sum",
       "other": "Another sum"
+    },
+    "guest": {
+      "title": "Pay with crypto near home and get cashback across the network",
+      "subtitle": "Shops, specialists and classes on one map. You can look around without signing up.",
+      "door": {
+        "buy": {
+          "title": "Buy nearby",
+          "body": "Pay with crypto and get cashback"
+        },
+        "pro": {
+          "title": "Offer your services",
+          "body": "Handyman, coach or tutor — people will find you on the map"
+        },
+        "biz": {
+          "title": "Connect a business",
+          "body": "A business card, a point on the map, a storefront and payments"
+        }
+      },
+      "register": "Create an account",
+      "haveAccount": "Already have an account?",
+      "signIn": "Sign in",
+      "map": {
+        "title": "Open the map",
+        "body": "Where crypto is accepted and what the cashback is"
+      },
+      "catalog": {
+        "title": "Browse the catalogue",
+        "body": "Goods, services and classes from sellers on Trientes"
+      },
+      "how": {
+        "title": "How it works",
+        "find": {
+          "title": "Find a place",
+          "body": "The map shows where crypto is accepted and what the cashback is."
+        },
+        "pay": {
+          "title": "Pay",
+          "body": "The money goes straight to the seller; the receipt lands in your account."
+        },
+        "cashback": {
+          "title": "Get cashback",
+          "body": "The seller announces the rate; your level grows with your turnover across the network."
+        }
+      }
     }
   },
   "listing": {
@@ -2914,6 +2958,23 @@
           "unauth": "You are not signed in.",
           "upload_failed": "Could not upload — try again."
         }
+      },
+      "tabs": {
+        "label": "Profile sections",
+        "card": "Card",
+        "pro": "Specialist",
+        "security": "Sign-in and security",
+        "settings": "Settings",
+        "data": "My data"
+      },
+      "pro": {
+        "becomeTitle": "Become a specialist",
+        "becomeBody": "People will find you on the map by trade and area. Orders, estimates and handover acts live in one place. Your name, photo and city carry over from your card.",
+        "become": "Become a specialist",
+        "haveTitle": "Your specialist profile",
+        "onBody": "Your specialist profile is switched on and visible on the map.",
+        "offBody": "Your specialist profile is set up but switched off — nobody sees it until you switch it on.",
+        "open": "Open the specialist profile"
       }
     },
     "settings": {
@@ -14964,5 +15025,12 @@
       "unknown_error": "Something went wrong. Try again.",
       "captcha_expired": "The check has expired. Assemble the new mark."
     }
+  },
+  "softWall": {
+    "title": "Save it to your favourites",
+    "body": "That needs an account — it takes less than a minute. After you sign up or sign in we will bring you back here, and this item will already be in your favourites.",
+    "register": "Create an account",
+    "signIn": "Sign in",
+    "notNow": "Not now"
   }
 }
