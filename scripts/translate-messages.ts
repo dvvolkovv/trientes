@@ -15,6 +15,11 @@
  *   npx tsx scripts/translate-messages.ts hr --force     # перевести всё заново
  *   npx tsx scripts/translate-messages.ts hr --dump      # что осталось непереведённым
  *   npx tsx scripts/translate-messages.ts hr --restyle   # привести подписи кнопок к одной форме
+ *   npx tsx scripts/translate-messages.ts --mark-synced a.b c.d  # ICU-строки освежены руками
+ *
+ * Изменённую английскую строку прогон переводит заново сам: отпечаток оригинала
+ * лежит в `scripts/i18n/en.synced.json` (не в `messages/`: тесты обходят тот каталог как список языков) (починка IK). Удалять ключ из локалей,
+ * чтобы прогон его освежил, больше не нужно.
  *
  * Переводят две службы: OpenAI (`TRANSLATE_MODEL`) и, когда у него кончились деньги или
  * ключа нет вовсе, gemini (`TRANSLATE_ENGINE`, `TRANSLATE_GEMINI_MODEL`).
@@ -22,6 +27,7 @@
  */
 
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
+import { enHash, flattenTree, isIcu, isStale, readSync, writeSync } from "./i18n/en-sync";
 import path from "node:path";
 import OpenAI from "openai";
 import { config as loadEnv } from "dotenv";
@@ -773,17 +779,8 @@ function isCreditExhausted(e: unknown): boolean {
   );
 }
 
-function flatten(node: Node, prefix: string, out: [string, string][]): void {
-  if (typeof node === "string") {
-    out.push([prefix, node]);
-    return;
-  }
-  if (Array.isArray(node)) {
-    node.forEach((item, i) => flatten(item, `${prefix}[${i}]`, out));
-    return;
-  }
-  for (const [k, v] of Object.entries(node)) flatten(v, prefix ? `${prefix}.${k}` : k, out);
-}
+/** Одно написание ключа на скрипт, тест и снимок — `scripts/i18n/en-sync.ts`. */
+const flatten: (node: Node, prefix: string, out: [string, string][]) => void = flattenTree;
 
 /** Собирает дерево обратно по форме английского файла: форму задаёт источник. */
 function rebuild(enNode: Node, prefix: string, translated: Map<string, string>): Node {
@@ -970,16 +967,62 @@ async function restyle(locale: string): Promise<void> {
  */
 async function translateAll(flags: string[]): Promise<void> {
   const locales = SUPPORTED_LOCALES.filter((l) => l !== "en");
+  // Ключ попадает в снимок, только если он переведён (или освежён) во ВСЕХ локалях:
+  // иначе снимок объявил бы освежённым то, что в части языков ещё старое.
+  let fresh: Set<string> | null = null;
   for (const locale of locales) {
     console.log(`\n── ${locale} ──`);
-    await translateOne(locale, flags);
+    const got = await translateOne(locale, flags);
+    if (!got) {
+      fresh = new Set();
+      continue;
+    }
+    fresh = fresh ? new Set([...fresh].filter((k) => got.has(k))) : got;
   }
+  if (flags.includes("--dump") || !fresh) return;
+  const en = JSON.parse(readFileSync(path.join(process.cwd(), "messages", "en.json"), "utf8")) as Tree;
+  const enFlat: [string, string][] = [];
+  flatten(en, "", enFlat);
+  const map = readSync();
+  const left: string[] = [];
+  for (const [k, v] of enFlat) {
+    if (fresh.has(k)) map[k] = enHash(v);
+    else if (isStale(k, v, map) || map[k] === undefined) left.push(k);
+  }
+  writeSync(enFlat, map);
+  if (left.length) {
+    console.log(`\nen.synced.json: ${left.length} keys still not in sync — ICU strings need a hand refresh and --mark-synced:`);
+    for (const k of left.slice(0, 40)) console.log(`  ${k}`);
+  }
+}
+
+/** Отмечает ключи освежёнными руками: ICU-строки прогон переводов не берёт. */
+function markSynced(keys: string[]): void {
+  const en = JSON.parse(readFileSync(path.join(process.cwd(), "messages", "en.json"), "utf8")) as Tree;
+  const enFlat: [string, string][] = [];
+  flatten(en, "", enFlat);
+  const values = new Map(enFlat);
+  const map = readSync();
+  for (const k of keys) {
+    const v = values.get(k);
+    if (v === undefined) {
+      console.error(`no such key in en.json: ${k}`);
+      process.exit(1);
+    }
+    map[k] = enHash(v);
+  }
+  writeSync(enFlat, map);
+  console.log(`marked ${keys.length} key(s) synced`);
 }
 
 async function main() {
   const [locale, ...flags] = process.argv.slice(2);
   if (locale === "--all") {
     await translateAll(flags);
+    return;
+  }
+  if (locale === "--mark-synced") {
+    markSynced(flags);
     return;
   }
   if (!locale) {
@@ -989,10 +1032,11 @@ async function main() {
   await translateOne(locale, flags);
 }
 
-async function translateOne(locale: string, flags: string[]) {
+/** Отдаёт ключи, которые в этой локали теперь переведены с нынешнего английского; `null` — прогон не дошёл до конца. */
+async function translateOne(locale: string, flags: string[]): Promise<Set<string> | null> {
   if (flags.includes("--restyle")) {
     await restyle(locale);
-    return;
+    return null;
   }
   const force = flags.includes("--force");
   const dump = flags.includes("--dump");
@@ -1016,19 +1060,43 @@ async function translateOne(locale: string, flags: string[]) {
 
   // Ключ считается переведённым, только если он есть в старом файле и не равен
   // английскому: равное значение означает, что прошлый прогон его не осилил.
-  const todo = enFlat.filter(([k, v]) => {
+  // И если английский с тех пор не правили (`scripts/i18n/en.synced.json`, починка IK) —
+  // иначе перевод отстал от оригинала. ICU-строку модель не возьмёт, поэтому
+  // она в работу не идёт: её освежают руками (`--mark-synced`).
+  const sync = readSync();
+  const translatedNow = (k: string, v: string) => {
     const prev = done.get(k);
-    return !(typeof prev === "string" && prev.trim() && prev !== v);
-  });
+    return typeof prev === "string" && !!prev.trim() && prev !== v;
+  };
+  const todo = enFlat.filter(([k, v]) => !translatedNow(k, v) || (isStale(k, v, sync) && !isIcu(v)));
+  const staleCount = enFlat.filter(([k, v]) => translatedNow(k, v) && isStale(k, v, sync)).length;
+  if (staleCount) console.log(`${staleCount} translation(s) lag behind an edited English original`);
 
   console.log(`en: ${enFlat.length} strings; already translated: ${enFlat.length - todo.length}; to do: ${todo.length}`);
   if (dump) {
     for (const [k, v] of todo.slice(0, 60)) console.log(`  ${k} = ${v.slice(0, 70)}`);
-    return;
+    return null;
   }
+  // Что после прогона переведено с нынешнего английского: всё, кроме отставших ICU-строк.
+  const freshKeys = () => {
+    const out = new Set<string>();
+    for (const [k, v] of enFlat) {
+      const now = translated.get(k);
+      // Равное английскому после прогона — тоже ответ модели («Logo» по-немецки
+      // законно Logo); не освежённой остаётся только отставшая ICU-строка.
+      const ok = typeof now === "string" && !!now.trim();
+      if (ok && !(isStale(k, v, sync) && isIcu(v))) out.add(k);
+    }
+    return out;
+  };
   if (!todo.length) {
     console.log("nothing to do");
-    return;
+    const out = new Set<string>();
+    for (const [k, v] of enFlat) {
+      const now = done.get(k);
+      if (typeof now === "string" && now.trim() && !isStale(k, v, sync)) out.add(k);
+    }
+    return out;
   }
 
   const batches: [string, string][][] = [];
@@ -1076,7 +1144,11 @@ async function translateOne(locale: string, flags: string[]) {
     return src === v;
   });
   console.log(`wrote ${target}: ${outFlat.length} strings, ${untouched.length} still English`);
-  if (failedBatches) console.log(`failed batches: ${failedBatches} — rerun to fill the gaps`);
+  if (failedBatches) {
+    console.log(`failed batches: ${failedBatches} — rerun to fill the gaps`);
+    return null;
+  }
+  return freshKeys();
 }
 
 main().catch((e) => {

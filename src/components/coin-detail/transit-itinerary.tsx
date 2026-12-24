@@ -7,6 +7,8 @@ import { vehicleKey, type TransitCue } from "@/lib/transit-guidance";
 import { spokenDistance, shortDistance, type StepTranslator } from "@/components/coin-detail/route-steps-panel";
 import { DirArrow } from "@/components/dir-arrow";
 import { intlLocale } from "@/lib/locales";
+import { LineIcon } from "@/components/icons/line-icon";
+import type { LineIconName } from "@/lib/ui/line-icons";
 
 /**
  * Составной маршрут человеческими словами: нитка поездки до неё и подсказка
@@ -17,18 +19,18 @@ import { intlLocale } from "@/lib/locales";
  * `route-steps-panel.tsx` произносит.
  */
 
-const LEG_ICON: Record<string, string> = {
-  walk: "🚶",
-  metro: "🚇",
-  rail: "🚆",
-  bus: "🚌",
-  tram: "🚊",
-  ferry: "⛴️",
-  transit: "🚍",
+const LEG_ICON: Record<string, LineIconName> = {
+  walk: "walk",
+  metro: "metro",
+  rail: "rail",
+  bus: "bus",
+  tram: "tram",
+  ferry: "ferry",
+  transit: "bus",
 };
 
-export function legIcon(mode: string): string {
-  return LEG_ICON[vehicleKey(mode)] ?? "🚍";
+export function legIcon(mode: string): LineIconName {
+  return LEG_ICON[vehicleKey(mode)] ?? "bus";
 }
 
 /**
@@ -107,8 +109,8 @@ function LineBadge({ leg }: { leg: TransitLeg }) {
 }
 
 /** Значок подсказки: пешая нога — пешеход, в транспорте — сам транспорт. */
-function cueIcon(cue: TransitCue): string {
-  if (cue.kind === "walk") return "🚶";
+function cueIcon(cue: TransitCue): LineIconName {
+  if (cue.kind === "walk") return "walk";
   const leg = cue.kind === "board" ? cue.nextLeg ?? cue.leg : cue.leg;
   return legIcon(leg.mode);
 }
@@ -126,14 +128,12 @@ export function TransitBanner({ cue, t }: { cue: TransitCue; t: StepTranslator }
     cue.kind === "ride" || cue.kind === "alightNext"
       ? t("nav.transit.stopsCount", { count: cue.stopsLeft ?? 1 })
       : null;
-  // Цвет линии стоит на знаке номера, а не на значке: значок — эмодзи, и
-  // своего цвета он не отдаёт.
+  // Цвет линии стоит на знаке номера, а не на значке: знак один цвет с текстом
+  // строки, и окрашенный знак рядом с окрашенным номером был бы повтором.
   const leg = cue.kind === "board" ? (cue.nextLeg ?? cue.leg) : cue.leg;
   return (
     <div className="flex items-center gap-3 rounded-[14px] border border-hairline bg-card px-3 py-2">
-      <span aria-hidden className="text-[22px] leading-none">
-        {cueIcon(cue)}
-      </span>
+      <LineIcon name={cueIcon(cue)} className="h-[22px] w-[22px] shrink-0" />
       {!leg.dashed && <LineBadge leg={leg} />}
       <span className="flex-1 text-[13px] leading-snug text-foreground">{transitCueText(cue, t)}</span>
       {counter && <span className="num shrink-0 text-[13px] text-muted">{counter}</span>}
@@ -171,9 +171,7 @@ export function TransitItinerary({ legs, t }: { legs: readonly TransitLeg[]; t: 
         const target = leg.dashed ? (nextLeg?.from ?? leg.to) : leg.to;
         return (
           <li key={i} className="flex items-start gap-2.5 text-[12px] leading-snug">
-            <span aria-hidden className="w-5 shrink-0 text-center text-[15px]">
-              {legIcon(leg.mode)}
-            </span>
+            <LineIcon name={legIcon(leg.mode)} className="mt-px h-4 w-5 shrink-0" />
             <div className="min-w-0 flex-1 space-y-1">
               <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
                 {!leg.dashed && <LineBadge leg={leg} />}

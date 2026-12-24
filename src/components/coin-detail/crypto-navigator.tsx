@@ -2195,9 +2195,7 @@ export default function CryptoNavigator({
         <div className="flex flex-wrap items-center gap-3 border-t border-hairline pt-3 text-[13px]">
           {route && (
             <>
-              <span aria-hidden className="text-[15px]">
-                {MODE_ICON[route.mode]}
-              </span>
+              <LineIcon name={MODE_ICON[route.mode]} className="h-4 w-4 shrink-0" />
               <span className="text-muted">
                 {t("duration")}:{" "}
                 <span className="num text-foreground">

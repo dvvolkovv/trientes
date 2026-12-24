@@ -13,6 +13,7 @@ import { AdBanner } from "@/components/company-card/ad-banner";
 import { CardPayWays, CardPointBanner, CardRequisites } from "@/components/company-card/panels";
 import { DocList } from "@/components/company-card/doc-list";
 import { LineIcon } from "@/components/icons/line-icon";
+import type { LineIconName } from "@/lib/ui/line-icons";
 import { CARD_ACTION, CARD_ACTION_PRIMARY } from "@/lib/company-card-ui";
 import { PayButton } from "@/components/company-card/pay-button";
 import { useCompanyCard } from "@/components/company-card/use-company-card";
@@ -46,7 +47,7 @@ export function PoiPaneCard({
   locale: string;
   near: boolean;
   /** Сводка активного маршрута к этой точке, уже собранная оболочкой. */
-  routeSummary: { icon: string; text: string } | null;
+  routeSummary: { icon: LineIconName; text: string } | null;
   onShowRoute: () => void;
   /** Переход на соседнюю страницу «Витрина» — там товары и услуги. */
   onShowShowcase: () => void;
@@ -130,7 +131,7 @@ export function PoiPaneCard({
       <div className="space-y-5 px-4 pt-4">
         {routeSummary && (
           <button type="button" onClick={onShowRoute} className={ROW_BTN}>
-            <span aria-hidden>{routeSummary.icon}</span>
+            <LineIcon name={routeSummary.icon} className="h-4 w-4 shrink-0" />
             <span className="num font-semibold">{routeSummary.text}</span>
             <span className="ms-auto text-[12px] text-muted">{t("routeOnMap")} <DirArrow /></span>
           </button>

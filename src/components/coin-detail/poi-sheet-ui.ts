@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { PointerEvent as ReactPointerEvent } from "react";
 import type { OgPreview, Poi, RouteMode, RouteStep, TransitLeg } from "@/lib/crypto-map";
+import type { LineIconName } from "@/lib/ui/line-icons";
 import { TILE_DRAG_MIN, settleTile } from "@/lib/poi-tile";
 
 /**
@@ -21,7 +22,7 @@ export const LAYER_DOT: Record<string, string> = {
   fintech: "#A855F7",
 };
 
-export const MODE_ICON: Record<RouteMode, string> = { walk: "🚶", car: "🚗", transit: "🚍" };
+export const MODE_ICON: Record<RouteMode, LineIconName> = { walk: "walk", car: "car", transit: "bus" };
 
 // Кнопка под палец: 44 px — минимум, по которому попадают не глядя.
 export const TAP = "min-h-[44px] rounded-xl text-[13px] font-medium transition-all flex items-center gap-2 px-3";

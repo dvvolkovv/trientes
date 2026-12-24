@@ -172,9 +172,7 @@ export function PoiPaneMap({
                   : "border-hairline text-muted hover:text-foreground")
               }
             >
-              <span aria-hidden className="text-[18px] leading-none">
-                {MODE_ICON[m]}
-              </span>
+              <LineIcon name={MODE_ICON[m]} />
               {t(`mode_${m}`)}
             </button>
           ))}
@@ -201,7 +199,7 @@ export function PoiPaneMap({
                   <span key={i} className="inline-flex items-center gap-1">
                     {i > 0 && <span className="text-muted/50">›</span>}
                     <span style={{ color: lg.dashed ? undefined : lg.color }}>
-                      {legIcon(lg.mode)}
+                      <LineIcon name={legIcon(lg.mode)} className="inline h-3.5 w-3.5 align-[-2px]" />
                       {lg.line ? ` ${lg.line}` : ""}
                     </span>
                   </span>
