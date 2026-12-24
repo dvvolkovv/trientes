@@ -72,3 +72,17 @@ export async function updateNotifySettings(input: QuietInput) {
   revalidatePath("/", "layout");
   return { ok: true as const };
 }
+
+/**
+ * Только дневной предел — шаг «Разрешения» мастера карточки (слайс IL). Тихие
+ * часы и пояс не трогает: шаг их не показывает, и переписать их молча значило
+ * бы стереть чужую настройку. Разбор — тот же `parseDailyLimit`.
+ */
+export async function setNotifyDailyLimit(raw: string | null) {
+  const userId = await requireUserId();
+  if (!userId) return { ok: false as const, reason: "unauth" as const };
+  const limit = parseDailyLimit(raw);
+  if (limit === "invalid") return { ok: false as const, reason: "limit_invalid" as const };
+  await prisma.user.update({ where: { id: userId }, data: { notifyDailyLimit: limit } });
+  return { ok: true as const };
+}

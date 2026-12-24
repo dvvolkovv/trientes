@@ -14797,5 +14797,128 @@
       "leadHere": "核对下方的链接编号并确认。在你确认之前，不会建立任何连接。",
       "confirm": "确认连接"
     }
+  },
+  "cardWizard": {
+    "title": "您的卡片",
+    "stepOf": "第 {n} 步，共 {total} 步",
+    "required": "必填",
+    "back": "返回",
+    "skip": "跳过",
+    "next": "下一步",
+    "finish": "完成",
+    "error": {
+      "generic": "无法保存。请重试。",
+      "name_required": "请输入名字。",
+      "username_taken": "此用户名已被占用。",
+      "username_too_short": "用户名至少需要 3 个字符。",
+      "username_too_long": "用户名最多为 32 个字符。",
+      "username_invalid_chars": "用户名中只能使用拉丁字母、数字和下划线。",
+      "username_reserved": "此用户名已被保留。",
+      "first_name_too_long": "名字太长。",
+      "city_too_long": "城市名称太长。",
+      "country_invalid": "请从列表中选择一个国家。",
+      "too_large": "照片太大：最大 8 MB。",
+      "bad_type": "仅支持 PNG、JPEG 或 WebP。",
+      "no_file": "请选择一张照片。",
+      "limit_invalid": "请从列表中选择一个数字。",
+      "verify_first": "请先确认来自验证器应用的验证码。",
+      "unauth": "请重新登录。"
+    },
+    "name": {
+      "title": "我们该如何称呼你",
+      "sub": "卖家和专家在对话中能看到你的姓名；所有人都能看到你的用户名。",
+      "firstName": "名字",
+      "username": "用户名",
+      "publicPage": "你的公开页面：",
+      "why": "请输入名字以继续。"
+    },
+    "photo": {
+      "title": "照片",
+      "sub": "专家和商家更愿意回复有照片的用户。你可以跳过此步骤。",
+      "pick": "选择照片",
+      "replace": "更换照片",
+      "remove": "移除照片",
+      "formats": "PNG、JPEG 或 WebP，最大 8 MB。"
+    },
+    "place": {
+      "title": "你所在的位置",
+      "sub": "我们会展示你附近的内容。我们只会保存城市，而不会保存你的具体坐标。",
+      "locate": "按位置查找",
+      "locateHint": "只有在你点击按钮后，浏览器才会请求授权。",
+      "locating": "正在查找你所在的位置…",
+      "geoUnavailable": "此浏览器无法获取你的位置 — 请改为手动输入城市名称。",
+      "geoSilent": "我们无法识别当前位置 — 请改为输入城市名称。",
+      "geoFound": "已找到 — 请核对城市和国家。",
+      "geoDenied": "未获得位置访问权限 — 请改为输入城市名称。",
+      "city": "城市",
+      "country": "国家",
+      "changeCountry": "更改",
+      "countryPlaceholder": "开始输入国家名称"
+    },
+    "interests": {
+      "title": "你对什么感兴趣",
+      "sub": "我们会根据这些为你在地图上挑选地点，并在路线中提供提示。",
+      "like": "感兴趣",
+      "dislike": "不适合我",
+      "savedHint": "已保存。“不适合我”只会在提示中隐藏该类别，不会从地图上移除。",
+      "noneHint": "如果不作标记，则表示所有内容都感兴趣。"
+    },
+    "permissions": {
+      "title": "通知",
+      "sub": "每个权限都会附带说明原因。浏览器只会在你按下按钮后再进行请求。",
+      "push": "此浏览器中的通知",
+      "pushWhy": "收据、专家和商家的回复、附近的优惠。",
+      "pushUnsupported": "此浏览器无法接收通知 — 它们仍会出现在你的个人中心动态中。",
+      "pushDenied": "通知在浏览器设置中被阻止 — 它们仍会出现在你的个人中心动态中。",
+      "pushOn": "允许通知",
+      "pushOff": "关闭通知",
+      "limit": "每天最多通知数",
+      "limitHint": "收据和付款通知将始终发送 — 数量限制不影响它们。",
+      "noLimit": "不限制"
+    },
+    "visibility": {
+      "title": "他人如何看到你",
+      "sub": "你的用户名和头像始终可见。其余内容由你决定。",
+      "name": "姓名",
+      "city": "城市",
+      "preview": "访客将这样看到你",
+      "contactsHidden": "你的邮箱和手机号对任何人都不可见。"
+    },
+    "done": {
+      "title": "你的卡片已准备好",
+      "missing": "尚有未完成步骤：{count}。我们会在你的个人中心提醒你。",
+      "complete": "所有步骤均已完成。",
+      "return": "返回之前的位置",
+      "toCabinet": "进入我的个人中心",
+      "otherDoors": "其他入口保持在你的个人中心中打开"
+    },
+    "goal": {
+      "buy": {
+        "title": "附近商家",
+        "desc": "在地图上显示接受加密货币并提供返现的地点。",
+        "next": "打开地图"
+      },
+      "pro": {
+        "title": "提供你的服务",
+        "desc": "按职业和地区在地图上被人发现。",
+        "next": "成为专家"
+      },
+      "biz": {
+        "title": "连接一家企业",
+        "desc": "带有展示和支付功能的商店、工作室或服务。",
+        "next": "注册企业"
+      }
+    },
+    "meter": {
+      "filled": "你的名片已完成 {percent}%",
+      "next": {
+        "name": "添加你的姓名",
+        "photo": "添加一张照片",
+        "place": "告诉我们你所在的城市",
+        "interests": "标记你的兴趣",
+        "permissions": "设置通知",
+        "visibility": "检查他人如何看到你"
+      }
+    }
   }
 }

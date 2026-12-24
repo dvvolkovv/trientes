@@ -14797,5 +14797,128 @@
       "leadHere": "Confira o número do link abaixo e confirme. Até você fazer isso, nada fica conectado.",
       "confirm": "Confirmar conexão"
     }
+  },
+  "cardWizard": {
+    "title": "Seu cartão",
+    "stepOf": "Etapa {n} de {total}",
+    "required": "obrigatório",
+    "back": "Voltar",
+    "skip": "Pular",
+    "next": "Avançar",
+    "finish": "Concluir",
+    "error": {
+      "generic": "Não foi possível salvar. Tente novamente.",
+      "name_required": "Informe seu primeiro nome.",
+      "username_taken": "Este nome de usuário já está em uso.",
+      "username_too_short": "O nome de usuário deve ter ao menos 3 caracteres.",
+      "username_too_long": "O nome de usuário deve ter no máximo 32 caracteres.",
+      "username_invalid_chars": "Use apenas letras latinas, dígitos e sublinhado no nome de usuário.",
+      "username_reserved": "Este nome de usuário é reservado.",
+      "first_name_too_long": "O nome é muito longo.",
+      "city_too_long": "O nome da cidade é muito longo.",
+      "country_invalid": "Escolha um país da lista.",
+      "too_large": "A foto é muito grande: até 8 MB.",
+      "bad_type": "Apenas PNG, JPEG ou WebP.",
+      "no_file": "Escolha uma foto.",
+      "limit_invalid": "Escolha um número da lista.",
+      "verify_first": "Confirme primeiro o código no seu app autenticador.",
+      "unauth": "Entre novamente."
+    },
+    "name": {
+      "title": "Como devemos te chamar",
+      "sub": "Vendedores e especialistas veem seu nome nas conversas; todos veem seu nome de usuário.",
+      "firstName": "Nome",
+      "username": "Nome de usuário",
+      "publicPage": "Sua página pública:",
+      "why": "Informe um nome para continuar."
+    },
+    "photo": {
+      "title": "Foto",
+      "sub": "Especialistas e lojas respondem com mais frequência para quem tem foto. Você pode pular esta etapa.",
+      "pick": "Escolher uma foto",
+      "replace": "Substituir a foto",
+      "remove": "Remover a foto",
+      "formats": "PNG, JPEG ou WebP, até 8 MB."
+    },
+    "place": {
+      "title": "Onde você está",
+      "sub": "Vamos mostrar o que está por perto. Apenas a cidade é armazenada — nunca suas coordenadas.",
+      "locate": "Encontrar pela localização",
+      "locateHint": "Seu navegador só pedirá permissão depois que você apertar o botão.",
+      "locating": "Procurando onde você está…",
+      "geoUnavailable": "Este navegador não consegue informar sua localização — digite a cidade em vez disso.",
+      "geoSilent": "Não conseguimos reconhecer o lugar — digite a cidade em vez disso.",
+      "geoFound": "Encontrado — confira a cidade e o país.",
+      "geoDenied": "O acesso à localização não foi concedido — digite a cidade em vez disso.",
+      "city": "Cidade",
+      "country": "País",
+      "changeCountry": "Alterar",
+      "countryPlaceholder": "Comece a digitar um país"
+    },
+    "interests": {
+      "title": "O que te interessa",
+      "sub": "Usamos isso para escolher lugares no mapa e dicas ao longo das suas rotas.",
+      "like": "Tenho interesse",
+      "dislike": "Não é para mim",
+      "savedHint": "Salvo. “Não é para mim” remove a categoria das dicas, não do mapa.",
+      "noneHint": "Nada marcado significa que tudo é interessante."
+    },
+    "permissions": {
+      "title": "Notificações",
+      "sub": "Cada permissão vem com o motivo para ela. O navegador só pergunta depois que você apertar o botão.",
+      "push": "Notificações neste navegador",
+      "pushWhy": "Comprovantes, respostas de especialistas e lojas, ofertas próximas.",
+      "pushUnsupported": "Este navegador não consegue receber notificações — elas ainda vão aparecer no seu feed do painel.",
+      "pushDenied": "As notificações estão bloqueadas nas configurações do navegador — elas ainda vão aparecer no seu feed do painel.",
+      "pushOn": "Permitir notificações",
+      "pushOff": "Desativar notificações",
+      "limit": "Não mais notificações por dia do que",
+      "limitHint": "Comprovantes e pagamentos sempre chegam — o limite não os afeta.",
+      "noLimit": "Sem limite"
+    },
+    "visibility": {
+      "title": "Como os outros veem você",
+      "sub": "Seu nome de usuário e foto são sempre visíveis. O resto depende de você.",
+      "name": "Nome",
+      "city": "Cidade",
+      "preview": "É assim que um visitante vê você",
+      "contactsHidden": "Seu e-mail e telefone não são visíveis para ninguém."
+    },
+    "done": {
+      "title": "Seu cartão está pronto",
+      "missing": "Etapas restantes para preencher: {count}. Vamos lembrar você no seu painel.",
+      "complete": "Todas as etapas foram preenchidas.",
+      "return": "Voltar para onde você estava",
+      "toCabinet": "Ir para meu painel",
+      "otherDoors": "Outras portas continuam abertas no seu painel"
+    },
+    "goal": {
+      "buy": {
+        "title": "Comprar perto de você",
+        "desc": "Lugares que aceitam cripto e cashback no mapa.",
+        "next": "Abrir o mapa"
+      },
+      "pro": {
+        "title": "Oferecer seus serviços",
+        "desc": "Seja encontrado no mapa por profissão e região.",
+        "next": "Tornar-se um especialista"
+      },
+      "biz": {
+        "title": "Conectar um negócio",
+        "desc": "Uma loja, estúdio ou serviço com vitrine e pagamentos.",
+        "next": "Registrar um negócio"
+      }
+    },
+    "meter": {
+      "filled": "Seu cartão está {percent}% completo",
+      "next": {
+        "name": "Adicione seu nome",
+        "photo": "Adicione uma foto",
+        "place": "Diga sua cidade",
+        "interests": "Marque seus interesses",
+        "permissions": "Configure as notificações",
+        "visibility": "Veja como os outros veem você"
+      }
+    }
   }
 }

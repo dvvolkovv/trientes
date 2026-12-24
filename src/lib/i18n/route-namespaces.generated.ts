@@ -141,6 +141,7 @@ export const ROUTE_NAMESPACES: Readonly<Record<string, readonly string[]>> = {
   "cabinet/specialist/services/[id]": ["cabinetMini.zone","cabinetSpecialist","cabinetSpecialist.zone","specialist"],
   "cabinet/subscriptions": ["promos.subscriptions"],
   "cabinet/support": ["cabinetSupport","support.topic","voiceInput"],
+  "cabinet/welcome": ["cabinet.person","cabinetInterests","cardWizard"],
   "claim/[poiId]": ["claimPoint"],
   "coin/[slug]": ["business","business.hours","cabinetInterests.axis","captcha","coinCard.dexChart","coinCard.index","coinCard.talerNetwork","companyCard","companyPublic","companyShare","cryptoMap","cryptoMap.stops","detail","payLink","products.sale","products.showcase","products.stock","products.stock.unit","rating","watchlist"],
   "companies": [],

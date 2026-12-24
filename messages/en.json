@@ -14797,5 +14797,128 @@
       "leadHere": "Check the link number below and confirm. Until you do, nothing is connected.",
       "confirm": "Confirm connection"
     }
+  },
+  "cardWizard": {
+    "title": "Your card",
+    "stepOf": "Step {n} of {total}",
+    "required": "required",
+    "back": "Back",
+    "skip": "Skip",
+    "next": "Next",
+    "finish": "Done",
+    "error": {
+      "generic": "Could not save. Try again.",
+      "name_required": "Enter your first name.",
+      "username_taken": "This username is already taken.",
+      "username_too_short": "The username must be at least 3 characters.",
+      "username_too_long": "The username must be at most 32 characters.",
+      "username_invalid_chars": "Use only Latin letters, digits and underscores in the username.",
+      "username_reserved": "This username is reserved.",
+      "first_name_too_long": "The name is too long.",
+      "city_too_long": "The city name is too long.",
+      "country_invalid": "Pick a country from the list.",
+      "too_large": "The photo is too large: up to 8 MB.",
+      "bad_type": "Only PNG, JPEG or WebP.",
+      "no_file": "Choose a photo.",
+      "limit_invalid": "Pick a number from the list.",
+      "verify_first": "Confirm the code from your authenticator app first.",
+      "unauth": "Sign in again."
+    },
+    "name": {
+      "title": "What should we call you",
+      "sub": "Sellers and specialists see your name in conversations; everyone sees your username.",
+      "firstName": "First name",
+      "username": "Username",
+      "publicPage": "Your public page:",
+      "why": "Enter a first name to continue."
+    },
+    "photo": {
+      "title": "Photo",
+      "sub": "Specialists and shops reply more often to people with a photo. You can skip this.",
+      "pick": "Choose a photo",
+      "replace": "Replace the photo",
+      "remove": "Remove the photo",
+      "formats": "PNG, JPEG or WebP, up to 8 MB."
+    },
+    "place": {
+      "title": "Where you are",
+      "sub": "We will show what is nearby. Only the city is stored — never your coordinates.",
+      "locate": "Find by location",
+      "locateHint": "Your browser asks for permission only after you press the button.",
+      "locating": "Looking up where you are…",
+      "geoUnavailable": "This browser cannot report your location — type the city instead.",
+      "geoSilent": "We could not recognise the place — type the city instead.",
+      "geoFound": "Found — check the city and the country.",
+      "geoDenied": "Location access was not granted — type the city instead.",
+      "city": "City",
+      "country": "Country",
+      "changeCountry": "Change",
+      "countryPlaceholder": "Start typing a country"
+    },
+    "interests": {
+      "title": "What interests you",
+      "sub": "We use this to pick places on the map and hints along your routes.",
+      "like": "Interested",
+      "dislike": "Not for me",
+      "savedHint": "Saved. “Not for me” removes the category from hints, not from the map.",
+      "noneHint": "Nothing marked means everything is interesting."
+    },
+    "permissions": {
+      "title": "Notifications",
+      "sub": "Each permission comes with the reason for it. The browser asks only after you press the button.",
+      "push": "Notifications in this browser",
+      "pushWhy": "Receipts, replies from specialists and shops, offers nearby.",
+      "pushUnsupported": "This browser cannot receive notifications — they will still arrive in your cabinet feed.",
+      "pushDenied": "Notifications are blocked in the browser settings — they will still arrive in your cabinet feed.",
+      "pushOn": "Allow notifications",
+      "pushOff": "Turn notifications off",
+      "limit": "No more notifications per day than",
+      "limitHint": "Receipts and payments always arrive — the limit does not affect them.",
+      "noLimit": "No limit"
+    },
+    "visibility": {
+      "title": "How others see you",
+      "sub": "Your username and photo are always visible. The rest is up to you.",
+      "name": "Name",
+      "city": "City",
+      "preview": "This is how a guest sees you",
+      "contactsHidden": "Your email and phone are not visible to anyone."
+    },
+    "done": {
+      "title": "Your card is ready",
+      "missing": "Steps left to fill: {count}. We will remind you in your cabinet.",
+      "complete": "All steps are filled in.",
+      "return": "Go back to where you were",
+      "toCabinet": "To my cabinet",
+      "otherDoors": "Other doors stay open in your cabinet"
+    },
+    "goal": {
+      "buy": {
+        "title": "Shop nearby",
+        "desc": "Places that accept crypto and cashback on the map.",
+        "next": "Open the map"
+      },
+      "pro": {
+        "title": "Offer your services",
+        "desc": "Get found on the map by profession and area.",
+        "next": "Become a specialist"
+      },
+      "biz": {
+        "title": "Connect a business",
+        "desc": "A shop, studio or service with a showcase and payments.",
+        "next": "Register a business"
+      }
+    },
+    "meter": {
+      "filled": "Your card is {percent}% complete",
+      "next": {
+        "name": "Add your name",
+        "photo": "Add a photo",
+        "place": "Tell us your city",
+        "interests": "Mark your interests",
+        "permissions": "Set up notifications",
+        "visibility": "Check how others see you"
+      }
+    }
   }
 }

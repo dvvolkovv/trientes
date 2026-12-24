@@ -14797,5 +14797,128 @@
       "leadHere": "Vérifiez le numéro du lien ci‑dessous et confirmez. Tant que vous ne l’avez pas fait, rien n’est connecté.",
       "confirm": "Confirmer la connexion"
     }
+  },
+  "cardWizard": {
+    "title": "Votre carte",
+    "stepOf": "Étape {n} sur {total}",
+    "required": "obligatoire",
+    "back": "Retour",
+    "skip": "Ignorer",
+    "next": "Suivant",
+    "finish": "Terminé",
+    "error": {
+      "generic": "Enregistrement impossible. Réessayez.",
+      "name_required": "Saisissez votre prénom.",
+      "username_taken": "Ce nom d’utilisateur est déjà pris.",
+      "username_too_short": "Le nom d’utilisateur doit comporter au moins 3 caractères.",
+      "username_too_long": "Le nom d’utilisateur doit comporter au maximum 32 caractères.",
+      "username_invalid_chars": "Utilisez uniquement des lettres latines, des chiffres et des underscores dans le nom d’utilisateur.",
+      "username_reserved": "Ce nom d’utilisateur est réservé.",
+      "first_name_too_long": "Le prénom est trop long.",
+      "city_too_long": "Le nom de la ville est trop long.",
+      "country_invalid": "Choisissez un pays dans la liste.",
+      "too_large": "La photo est trop grande : jusqu’à 8 Mo.",
+      "bad_type": "Uniquement PNG, JPEG ou WebP.",
+      "no_file": "Choisissez une photo.",
+      "limit_invalid": "Choisissez un nombre dans la liste.",
+      "verify_first": "Confirmez d’abord le code depuis votre application d’authentification.",
+      "unauth": "Connectez-vous de nouveau."
+    },
+    "name": {
+      "title": "Comment devons-nous vous appeler",
+      "sub": "Les vendeurs et spécialistes voient votre nom dans les conversations ; tout le monde voit votre nom d’utilisateur.",
+      "firstName": "Prénom",
+      "username": "Nom d’utilisateur",
+      "publicPage": "Votre page publique :",
+      "why": "Saisissez un prénom pour continuer."
+    },
+    "photo": {
+      "title": "Photo",
+      "sub": "Les spécialistes et les commerces répondent plus souvent aux personnes avec une photo. Vous pouvez passer cette étape.",
+      "pick": "Choisir une photo",
+      "replace": "Remplacer la photo",
+      "remove": "Supprimer la photo",
+      "formats": "PNG, JPEG ou WebP, jusqu’à 8 Mo."
+    },
+    "place": {
+      "title": "Où vous êtes",
+      "sub": "Nous afficherons ce qui est à proximité. Seule la ville est enregistrée — jamais vos coordonnées.",
+      "locate": "Trouver par localisation",
+      "locateHint": "Votre navigateur demande une autorisation uniquement après que vous avez appuyé sur le bouton.",
+      "locating": "Recherche de l’endroit où vous êtes…",
+      "geoUnavailable": "Ce navigateur ne peut pas transmettre votre position — saisissez plutôt la ville.",
+      "geoSilent": "Nous n’avons pas pu reconnaître l’endroit — saisissez plutôt la ville.",
+      "geoFound": "Trouvé — vérifiez la ville et le pays.",
+      "geoDenied": "L’accès à la localisation n’a pas été accordé — saisissez plutôt la ville.",
+      "city": "Ville",
+      "country": "Pays",
+      "changeCountry": "Modifier",
+      "countryPlaceholder": "Commencez à saisir un pays"
+    },
+    "interests": {
+      "title": "Ce qui vous intéresse",
+      "sub": "Nous l’utilisons pour choisir les lieux sur la carte et les suggestions le long de vos trajets.",
+      "like": "Intéressé",
+      "dislike": "Pas pour moi",
+      "savedHint": "Enregistré. « Pas pour moi » retire la catégorie des suggestions, pas de la carte.",
+      "noneHint": "Si rien n’est marqué, tout est intéressant."
+    },
+    "permissions": {
+      "title": "Notifications",
+      "sub": "Chaque autorisation est accompagnée de sa raison. Le navigateur ne demande qu’après que vous avez appuyé sur le bouton.",
+      "push": "Notifications dans ce navigateur",
+      "pushWhy": "Reçus, réponses des spécialistes et des commerces, offres à proximité.",
+      "pushUnsupported": "Ce navigateur ne peut pas recevoir de notifications — elles arriveront tout de même dans le fil de votre espace personnel.",
+      "pushDenied": "Les notifications sont bloquées dans les paramètres du navigateur — elles arriveront tout de même dans le fil de votre espace personnel.",
+      "pushOn": "Autoriser les notifications",
+      "pushOff": "Désactiver les notifications",
+      "limit": "Pas plus de notifications par jour que",
+      "limitHint": "Les reçus et paiements arrivent toujours — la limite ne les affecte pas.",
+      "noLimit": "Aucune limite"
+    },
+    "visibility": {
+      "title": "Comment les autres vous voient",
+      "sub": "Votre nom d’utilisateur et votre photo sont toujours visibles. Le reste dépend de vous.",
+      "name": "Nom",
+      "city": "Ville",
+      "preview": "Voici comment un invité vous voit",
+      "contactsHidden": "Votre e-mail et votre téléphone ne sont visibles par personne."
+    },
+    "done": {
+      "title": "Votre carte est prête",
+      "missing": "Étapes restantes à remplir : {count}. Nous vous le rappellerons dans votre espace personnel.",
+      "complete": "Toutes les étapes sont remplies.",
+      "return": "Revenir là où vous étiez",
+      "toCabinet": "Vers mon espace",
+      "otherDoors": "D’autres portes restent ouvertes dans votre espace personnel"
+    },
+    "goal": {
+      "buy": {
+        "title": "Acheter à proximité",
+        "desc": "Lieux qui acceptent les cryptos et le cashback sur la carte.",
+        "next": "Ouvrir la carte"
+      },
+      "pro": {
+        "title": "Proposer vos services",
+        "desc": "Soyez trouvé sur la carte par profession et par zone.",
+        "next": "Devenir spécialiste"
+      },
+      "biz": {
+        "title": "Connecter une entreprise",
+        "desc": "Une boutique, un studio ou un service avec vitrine et paiements.",
+        "next": "Enregistrer une entreprise"
+      }
+    },
+    "meter": {
+      "filled": "Votre carte est complétée à {percent} %",
+      "next": {
+        "name": "Ajoutez votre nom",
+        "photo": "Ajoutez une photo",
+        "place": "Indiquez votre ville",
+        "interests": "Indiquez vos centres d’intérêt",
+        "permissions": "Configurez les notifications",
+        "visibility": "Vérifiez comment les autres vous voient"
+      }
+    }
   }
 }

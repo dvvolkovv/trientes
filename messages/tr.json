@@ -14797,5 +14797,128 @@
       "leadHere": "Aşağıdaki bağlantı numarasını kontrol edin ve onaylayın. Bunu yapana kadar hiçbir şey bağlanmaz.",
       "confirm": "Bağlantıyı onayla"
     }
+  },
+  "cardWizard": {
+    "title": "Kartınız",
+    "stepOf": "Adım {n} / {total}",
+    "required": "zorunlu",
+    "back": "Geri",
+    "skip": "Atla",
+    "next": "İleri",
+    "finish": "Bitti",
+    "error": {
+      "generic": "Kaydedilemedi. Tekrar deneyin.",
+      "name_required": "Adınızı girin.",
+      "username_taken": "Bu kullanıcı adı zaten alınmış.",
+      "username_too_short": "Kullanıcı adı en az 3 karakter olmalıdır.",
+      "username_too_long": "Kullanıcı adı en fazla 32 karakter olmalıdır.",
+      "username_invalid_chars": "Kullanıcı adında yalnızca Latin harfleri, rakamlar ve alt çizgi kullanın.",
+      "username_reserved": "Bu kullanıcı adı ayrılmış.",
+      "first_name_too_long": "Bu ad çok uzun.",
+      "city_too_long": "Şehir adı çok uzun.",
+      "country_invalid": "Listeden bir ülke seçin.",
+      "too_large": "Fotoğraf çok büyük: en fazla 8 MB.",
+      "bad_type": "Yalnızca PNG, JPEG veya WebP.",
+      "no_file": "Bir fotoğraf seçin.",
+      "limit_invalid": "Listeden bir sayı seçin.",
+      "verify_first": "Önce doğrulayıcı uygulamanızdaki kodu onaylayın.",
+      "unauth": "Yeniden oturum açın."
+    },
+    "name": {
+      "title": "Size nasıl hitap edelim",
+      "sub": "Satıcılar ve uzmanlar konuşmalarda adınızı görür; herkes kullanıcı adınızı görür.",
+      "firstName": "Ad",
+      "username": "Kullanıcı adı",
+      "publicPage": "Genel sayfanız:",
+      "why": "Devam etmek için bir ad girin."
+    },
+    "photo": {
+      "title": "Fotoğraf",
+      "sub": "Uzmanlar ve mağazalar, fotoğrafı olan kişilere daha sık yanıt verir. Bunu atlayabilirsiniz.",
+      "pick": "Fotoğraf seçin",
+      "replace": "Fotoğrafı değiştir",
+      "remove": "Fotoğrafı kaldır",
+      "formats": "PNG, JPEG veya WebP, en fazla 8 MB."
+    },
+    "place": {
+      "title": "Neredesiniz",
+      "sub": "Size yakın olanı göstereceğiz. Yalnızca şehir saklanır — konum koordinatlarınız asla saklanmaz.",
+      "locate": "Konuma göre bul",
+      "locateHint": "Tarayıcınız izni yalnızca düğmeye bastıktan sonra ister.",
+      "locating": "Nerede olduğunuz aranıyor…",
+      "geoUnavailable": "Bu tarayıcı konumunuzu bildiremiyor — bunun yerine şehri yazın.",
+      "geoSilent": "Konumu tanıyamadık — bunun yerine şehri yazın.",
+      "geoFound": "Bulundu — şehri ve ülkeyi kontrol edin.",
+      "geoDenied": "Konum erişimine izin verilmedi — bunun yerine şehri yazın.",
+      "city": "Şehir",
+      "country": "Ülke",
+      "changeCountry": "Değiştir",
+      "countryPlaceholder": "Bir ülke yazmaya başlayın"
+    },
+    "interests": {
+      "title": "Sizi ne ilgilendiriyor",
+      "sub": "Bunu, haritadaki yerleri ve rotalarınızdaki ipuçlarını seçmek için kullanıyoruz.",
+      "like": "İlgileniyorum",
+      "dislike": "Bana göre değil",
+      "savedHint": "Kaydedildi. “Bana göre değil” kategoriyi harita yerine yalnızca ipuçlarından kaldırır.",
+      "noneHint": "Hiçbir şey işaretlenmemişse her şey ilginç demektir."
+    },
+    "permissions": {
+      "title": "Bildirimler",
+      "sub": "Her izin kendi gerekçesiyle birlikte gelir. Tarayıcı, yalnızca düğmeye bastıktan sonra sorar.",
+      "push": "Bu tarayıcıda bildirimler",
+      "pushWhy": "Fişler, uzmanlardan ve mağazalardan yanıtlar, yakındaki teklifler.",
+      "pushUnsupported": "Bu tarayıcı bildirim alamıyor — bildirimler yine de panel akışınıza gelir.",
+      "pushDenied": "Bildirimler tarayıcı ayarlarında engellenmiş — bildirimler yine de panel akışınıza gelir.",
+      "pushOn": "Bildirimlere izin ver",
+      "pushOff": "Bildirimleri kapat",
+      "limit": "Günde en fazla bu kadar bildirim",
+      "limitHint": "Fişler ve ödemeler her zaman gelir — bu sınır onları etkilemez.",
+      "noLimit": "Sınır yok"
+    },
+    "visibility": {
+      "title": "Başkaları sizi nasıl görür",
+      "sub": "Kullanıcı adınız ve fotoğrafınız her zaman görünür. Geri kalanı size bağlı.",
+      "name": "İsim",
+      "city": "Şehir",
+      "preview": "Bir misafir sizi böyle görür",
+      "contactsHidden": "E-postanız ve telefonunuz hiç kimseye görünmez."
+    },
+    "done": {
+      "title": "Kartınız hazır",
+      "missing": "Doldurulacak kalan adım sayısı: {count}. Panelinizde size hatırlatacağız.",
+      "complete": "Tüm adımlar dolduruldu.",
+      "return": "Bulunduğunuz yere geri dönün",
+      "toCabinet": "Panelime git",
+      "otherDoors": "Diğer kapılar panelinizde açık kalır"
+    },
+    "goal": {
+      "buy": {
+        "title": "Yakındaki mağaza",
+        "desc": "Kripto kabul eden yerler ve haritada cashback.",
+        "next": "Haritayı aç"
+      },
+      "pro": {
+        "title": "Hizmetlerinizi sunun",
+        "desc": "Mesleğe ve bölgeye göre haritada bulun.",
+        "next": "Uzman olun"
+      },
+      "biz": {
+        "title": "Bir işletme bağlayın",
+        "desc": "Vitrini ve ödemeleri olan bir mağaza, stüdyo veya hizmet.",
+        "next": "İşletme kaydet"
+      }
+    },
+    "meter": {
+      "filled": "Kartınız % {percent} tamamlandı",
+      "next": {
+        "name": "Adınızı ekleyin",
+        "photo": "Bir fotoğraf ekleyin",
+        "place": "Bize şehrinizi söyleyin",
+        "interests": "İlgi alanlarınızı işaretleyin",
+        "permissions": "Bildirimleri ayarlayın",
+        "visibility": "Başkalarının sizi nasıl gördüğünü kontrol edin"
+      }
+    }
   }
 }

@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { safeNext } from "@/lib/safe-next";
+import { parseCardGoal, welcomeHref } from "@/lib/person/card-steps";
 import { prisma } from "@/lib/prisma";
 import { Prisma } from "@prisma/client";
 import { clientIp } from "@/lib/client-ip";
@@ -29,6 +30,7 @@ export async function POST(req: Request) {
     locale?: unknown;
     next?: unknown;
     captcha?: unknown;
+    goal?: unknown;
   };
   try {
     body = await req.json();
@@ -107,7 +109,12 @@ export async function POST(req: Request) {
     subject: "Welcome to Trientes",
   }).catch(() => {});
 
-  const res = NextResponse.json({ ok: true, redirect: safeNext(body.next, locale) });
+  // Новый человек попадает в мастер карточки (слайс IL), а место, откуда его
+  // позвали зарегистрироваться, уезжает возвратом — экран «Готово» вернёт туда.
+  const res = NextResponse.json({
+    ok: true,
+    redirect: welcomeHref(locale, safeNext(body.next, locale), parseCardGoal(body.goal)),
+  });
   res.cookies.set(cookie);
   return res;
 }

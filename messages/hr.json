@@ -14797,5 +14797,128 @@
       "leadHere": "Provjerite broj poveznice u nastavku i potvrdite. Dok to ne učinite, ništa nije povezano.",
       "confirm": "Potvrditi povezivanje"
     }
+  },
+  "cardWizard": {
+    "title": "Vaša kartica",
+    "stepOf": "Korak {n} od {total}",
+    "required": "obavezno",
+    "back": "Natrag",
+    "skip": "Preskoči",
+    "next": "Dalje",
+    "finish": "Gotovo",
+    "error": {
+      "generic": "Nije bilo moguće spremiti. Pokušajte ponovno.",
+      "name_required": "Unesite svoje ime.",
+      "username_taken": "To je korisničko ime već zauzeto.",
+      "username_too_short": "Korisničko ime mora imati najmanje 3 znaka.",
+      "username_too_long": "Korisničko ime može imati najviše 32 znaka.",
+      "username_invalid_chars": "U korisničkom imenu koristiti samo latinična slova, znamenke i donje crte.",
+      "username_reserved": "Ovo je korisničko ime rezervirano.",
+      "first_name_too_long": "Ime je predugačko.",
+      "city_too_long": "Naziv grada je predugačak.",
+      "country_invalid": "Odabrati državu s popisa.",
+      "too_large": "Fotografija je prevelika: do 8 MB.",
+      "bad_type": "Samo PNG, JPEG ili WebP.",
+      "no_file": "Odabrati fotografiju.",
+      "limit_invalid": "Odabrati broj s popisa.",
+      "verify_first": "Najprije potvrditi kod iz aplikacije za autentifikaciju.",
+      "unauth": "Prijavite se ponovno."
+    },
+    "name": {
+      "title": "Kako da vas zovemo",
+      "sub": "Prodavači i stručnjaci vide vaše ime u razgovorima; svi vide vaše korisničko ime.",
+      "firstName": "Ime",
+      "username": "Korisničko ime",
+      "publicPage": "Vaša javna stranica:",
+      "why": "Unijeti ime za nastavak."
+    },
+    "photo": {
+      "title": "Fotografija",
+      "sub": "Stručnjaci i trgovine češće odgovaraju osobama s fotografijom. Ovo možete preskočiti.",
+      "pick": "Odabrati fotografiju",
+      "replace": "Zamijeniti fotografiju",
+      "remove": "Ukloniti fotografiju",
+      "formats": "PNG, JPEG ili WebP, do 8 MB."
+    },
+    "place": {
+      "title": "Gdje se nalazite",
+      "sub": "Pokazat ćemo što vam je u blizini. Sprema se samo grad — nikada vaše koordinate.",
+      "locate": "Pronaći prema lokaciji",
+      "locateHint": "Preglednik traži dopuštenje tek nakon što pritisnete gumb.",
+      "locating": "Tražimo gdje se nalazite…",
+      "geoUnavailable": "Ovaj preglednik ne može prijaviti vašu lokaciju — umjesto toga upišite grad.",
+      "geoSilent": "Nismo uspjeli prepoznati mjesto — umjesto toga upišite grad.",
+      "geoFound": "Pronađeno — provjerite grad i državu.",
+      "geoDenied": "Pristup lokaciji nije odobren — umjesto toga upišite grad.",
+      "city": "Grad",
+      "country": "Država",
+      "changeCountry": "Promijeniti",
+      "countryPlaceholder": "Počnite pisati državu"
+    },
+    "interests": {
+      "title": "Što vas zanima",
+      "sub": "To koristimo za odabir lokacija na karti i savjeta uz vaše rute.",
+      "like": "Zanima me",
+      "dislike": "Nije za mene",
+      "savedHint": "Spremljeno. „Nije za mene” uklanja kategoriju iz prijedloga, ne s karte.",
+      "noneHint": "Ako ništa nije označeno, sve je zanimljivo."
+    },
+    "permissions": {
+      "title": "Obavijesti",
+      "sub": "Uz svako dopuštenje stoji objašnjenje zašto je potrebno. Preglednik će pitati tek nakon što pritisnete gumb.",
+      "push": "Obavijesti u ovom pregledniku",
+      "pushWhy": "Računi, odgovori stručnjaka i trgovina, ponude u blizini.",
+      "pushUnsupported": "Ovaj preglednik ne može primati obavijesti — one će i dalje stizati u vaš feed u mojem računu.",
+      "pushDenied": "Obavijesti su blokirane u postavkama preglednika — one će i dalje stizati u vaš feed u mojem računu.",
+      "pushOn": "Dopustiti obavijesti",
+      "pushOff": "Isključiti obavijesti",
+      "limit": "Ne više obavijesti na dan od",
+      "limitHint": "Računi i plaćanja uvijek stižu — ograničenje se na njih ne primjenjuje.",
+      "noLimit": "Bez ograničenja"
+    },
+    "visibility": {
+      "title": "Kako vas drugi vide",
+      "sub": "Vaše korisničko ime i fotografija uvijek su vidljivi. Ostalo je na vama.",
+      "name": "Ime",
+      "city": "Grad",
+      "preview": "Tako vas vidi gost",
+      "contactsHidden": "Vaš email i telefon nikome nisu vidljivi."
+    },
+    "done": {
+      "title": "Vaša kartica je spremna",
+      "missing": "Preostali koraci za popunjavanje: {count}. Podsjetit ćemo vas u mojem računu.",
+      "complete": "Svi koraci su popunjeni.",
+      "return": "Vratiti se natrag gdje ste bili",
+      "toCabinet": "U moj račun",
+      "otherDoors": "Ostala vrata ostaju otvorena u vašem mojem računu"
+    },
+    "goal": {
+      "buy": {
+        "title": "Kupnja u blizini",
+        "desc": "Lokacije koje prihvaćaju kripto i cashback na karti.",
+        "next": "Otvoriti kartu"
+      },
+      "pro": {
+        "title": "Ponuditi svoje usluge",
+        "desc": "Neka vas pronađu na karti po struci i području.",
+        "next": "Postati stručnjak"
+      },
+      "biz": {
+        "title": "Povezati poslovanje",
+        "desc": "Trgovina, studio ili usluga s izlogom i plaćanjima.",
+        "next": "Registrirati poslovanje"
+      }
+    },
+    "meter": {
+      "filled": "Vaša kartica je popunjena {percent}%",
+      "next": {
+        "name": "Dodati svoje ime",
+        "photo": "Dodati fotografiju",
+        "place": "Reći nam svoj grad",
+        "interests": "Označite svoje interese",
+        "permissions": "Postavite obavijesti",
+        "visibility": "Provjerite kako vas drugi vide"
+      }
+    }
   }
 }

@@ -8,7 +8,7 @@ import { MarkCaptcha, type CaptchaSolution } from "@/components/captcha/mark-cap
 const fieldCls =
   "w-full bg-card border border-hairline rounded-md px-3 py-2 text-sm placeholder:text-muted focus:ring-1 focus:ring-accent outline-none";
 
-export function RegisterForm({ locale, next }: { locale: string; next?: string }) {
+export function RegisterForm({ locale, next, goal }: { locale: string; next?: string; goal?: string | null }) {
   const t = useTranslations("register");
   const router = useRouter();
   const [username, setUsername] = useState("");
@@ -36,6 +36,7 @@ export function RegisterForm({ locale, next }: { locale: string; next?: string }
               email: email || undefined,
               locale,
               next,
+              goal: goal ?? undefined,
               captcha,
             }),
           });

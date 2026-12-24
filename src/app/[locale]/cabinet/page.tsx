@@ -22,9 +22,11 @@ import { CabinetTile, TILE_GRID } from "@/components/cabinet/cabinet-tile";
 import { helpKeyForPersonalTile } from "@/lib/help/registry";
 import { CabinetHashRedirect } from "@/components/cabinet/hash-redirect";
 import { InstallApp } from "@/components/install-app";
+import { cardProgress } from "@/lib/person/card-steps";
 import {
   ADMIN_BUTTON_SECONDARY,
   ADMIN_COLUMN,
+  ADMIN_PILL,
   ADMIN_TAB,
   ADMIN_TAB_STRIP,
   adminChoiceLook,
@@ -184,6 +186,27 @@ export default async function CabinetPage({
     advisorClients,
   };
 
+  // Полоса заполненности карточки (слайс IL): шаги считаются по фактам, своей
+  // отметки «пройдено» нет — правило то же, что у мастера.
+  const [cardPerson, cardInterests, cardPush] = await Promise.all([
+    prisma.personProfile.findUnique({
+      where: { userId },
+      select: { city: true, countryCode: true, visibility: true },
+    }),
+    prisma.userInterest.count({ where: { userId } }),
+    prisma.pushSubscription.count({ where: { userId } }),
+  ]);
+  const card = cardProgress({
+    firstName: user.firstName,
+    image: user.image,
+    city: cardPerson?.city ?? null,
+    countryCode: cardPerson?.countryCode ?? null,
+    interests: cardInterests,
+    notifyDailyLimit: user.notifyDailyLimit,
+    pushSubscriptions: cardPush,
+    visibility: cardPerson?.visibility ?? null,
+  });
+
   return (
     <main className={`${ADMIN_COLUMN} py-10 md:py-14`}>
       <CabinetHashRedirect locale={locale} />
@@ -244,6 +267,22 @@ export default async function CabinetPage({
               </div>
             </div>
           </div>
+          {card.next ? (
+            <div className="mt-4">
+              <div className="text-[13px]">{t("cardWizard.meter.filled", { percent: card.percent })}</div>
+              <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-hairline" aria-hidden>
+                <i className="block h-full rounded-full bg-accent" style={{ width: `${card.percent}%` }} />
+              </div>
+              {/* Действие — кнопкой, а не словом (правило AN): следующий
+                  незаполненный шаг, а не список всех. */}
+              <Link
+                href={`/${locale}/cabinet/welcome?step=${card.next}`}
+                className={`${ADMIN_PILL} mt-3 border-accent text-accent`}
+              >
+                {t(`cardWizard.meter.next.${card.next}`)}
+              </Link>
+            </div>
+          ) : null}
           <Link
             href={`/${locale}/cabinet/profile`}
             className={`${ADMIN_BUTTON_SECONDARY} mt-4 sm:w-fit sm:px-8`}

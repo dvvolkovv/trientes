@@ -6,16 +6,17 @@ import { RegisterForm } from "@/components/register-form";
 import { TalerIdButton } from "@/components/taler-id-button";
 import { talerIdProvider } from "@/lib/taler-id";
 import { safeNext } from "@/lib/safe-next";
+import { parseCardGoal } from "@/lib/person/card-steps";
 
 export default async function RegisterPage({
   params,
   searchParams,
 }: {
   params: Promise<{ locale: string }>;
-  searchParams: Promise<{ next?: string }>;
+  searchParams: Promise<{ next?: string; goal?: string }>;
 }) {
   const { locale } = await params;
-  const { next } = await searchParams;
+  const { next, goal } = await searchParams;
   setRequestLocale(locale);
   const target = safeNext(next, locale);
   const session = await auth();
@@ -41,7 +42,7 @@ export default async function RegisterPage({
             </div>
           </div>
         ) : null}
-        <RegisterForm locale={locale} next={target} />
+        <RegisterForm locale={locale} next={target} goal={parseCardGoal(goal)} />
       </div>
     </main>
   );

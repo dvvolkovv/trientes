@@ -14797,5 +14797,128 @@
       "leadHere": "Skontrolujte nižšie číslo odkazu a potvrďte. Kým to neurobíte, nič nie je prepojené.",
       "confirm": "Potvrdiť prepojenie"
     }
+  },
+  "cardWizard": {
+    "title": "Vaša karta",
+    "stepOf": "Krok {n} z {total}",
+    "required": "povinné",
+    "back": "Späť",
+    "skip": "Preskočiť",
+    "next": "Ďalej",
+    "finish": "Hotovo",
+    "error": {
+      "generic": "Nepodarilo sa uložiť. Skúste znova.",
+      "name_required": "Zadajte svoje krstné meno.",
+      "username_taken": "Toto používateľské meno je už obsadené.",
+      "username_too_short": "Používateľské meno musí mať aspoň 3 znaky.",
+      "username_too_long": "Používateľské meno môže mať najviac 32 znakov.",
+      "username_invalid_chars": "V používateľskom mene používajte iba latinské písmená, číslice a podčiarkovníky.",
+      "username_reserved": "Toto používateľské meno je rezervované.",
+      "first_name_too_long": "Meno je príliš dlhé.",
+      "city_too_long": "Názov mesta je príliš dlhý.",
+      "country_invalid": "Vyberte krajinu zo zoznamu.",
+      "too_large": "Fotografia je príliš veľká: do 8 MB.",
+      "bad_type": "Len PNG, JPEG alebo WebP.",
+      "no_file": "Vyberte fotografiu.",
+      "limit_invalid": "Vyberte číslo zo zoznamu.",
+      "verify_first": "Najprv potvrďte kód z aplikácie autentifikátora.",
+      "unauth": "Prihláste sa znova."
+    },
+    "name": {
+      "title": "Ako vás máme volať",
+      "sub": "Predajcovia a špecialisti vidia vaše meno v konverzáciách; všetci vidia vaše používateľské meno.",
+      "firstName": "Meno",
+      "username": "Používateľské meno",
+      "publicPage": "Vaša verejná stránka:",
+      "why": "Zadajte meno, aby ste mohli pokračovať."
+    },
+    "photo": {
+      "title": "Fotka",
+      "sub": "Špecialisti a obchody odpovedajú častejšie ľuďom s fotkou. Tento krok môžete preskočiť.",
+      "pick": "Vybrať fotku",
+      "replace": "Nahradiť fotku",
+      "remove": "Odstrániť fotku",
+      "formats": "PNG, JPEG alebo WebP, do 8 MB."
+    },
+    "place": {
+      "title": "Kde sa nachádzate",
+      "sub": "Ukážeme vám, čo je nablízku. Ukladáme len mesto — nikdy nie vaše súradnice.",
+      "locate": "Nájsť podľa polohy",
+      "locateHint": "Váš prehliadač požiada o povolenie až po stlačení tlačidla.",
+      "locating": "Hľadáme, kde sa nachádzate…",
+      "geoUnavailable": "Tento prehliadač nevie zistiť vašu polohu — zadajte miesto toho mesto.",
+      "geoSilent": "Miesto sa nepodarilo rozpoznať — zadajte miesto toho mesto.",
+      "geoFound": "Nájdené — skontrolujte mesto a krajinu.",
+      "geoDenied": "Prístup k polohe nebol udelený — zadajte miesto toho mesto.",
+      "city": "Mesto",
+      "country": "Krajina",
+      "changeCountry": "Zmeniť",
+      "countryPlaceholder": "Začnite písať krajinu"
+    },
+    "interests": {
+      "title": "Čo vás zaujíma",
+      "sub": "Použijeme to na výber miest na mape a tipov pozdĺž vašich trás.",
+      "like": "Zaujíma ma",
+      "dislike": "Nie je pre mňa",
+      "savedHint": "Uložené. „Nie je pre mňa“ odstráni kategóriu z tipov, nie z mapy.",
+      "noneHint": "Ak nič neoznačíte, znamená to, že všetko je zaujímavé."
+    },
+    "permissions": {
+      "title": "Upozornenia",
+      "sub": "Pri každom povolení uvedieme dôvod. Prehliadač sa spýta až po stlačení tlačidla.",
+      "push": "Upozornenia v tomto prehliadači",
+      "pushWhy": "Potvrdenia, odpovede od špecialistov a obchodov, ponuky v okolí.",
+      "pushUnsupported": "Tento prehliadač nedokáže prijímať upozornenia — tie aj tak dorazia do vášho kanála v mojom účte.",
+      "pushDenied": "Upozornenia sú zablokované v nastaveniach prehliadača — aj tak dorazia do vášho kanála v mojom účte.",
+      "pushOn": "Povoliť upozornenia",
+      "pushOff": "Vypnúť upozornenia",
+      "limit": "Denne najviac upozornení",
+      "limitHint": "Príjmy a platby vždy prídu — limit na ne nemá vplyv.",
+      "noLimit": "Bez limitu"
+    },
+    "visibility": {
+      "title": "Ako vás vidia ostatní",
+      "sub": "Vaše používateľské meno a fotka sú vždy viditeľné. Zvyšok je na vás.",
+      "name": "Meno",
+      "city": "Mesto",
+      "preview": "Takto vás vidí hosť",
+      "contactsHidden": "Váš email a telefón nie sú viditeľné pre nikoho."
+    },
+    "done": {
+      "title": "Vaša karta je pripravená",
+      "missing": "Krokov zostáva vyplniť: {count}. Pripomenieme vám to v mojom účte.",
+      "complete": "Všetky kroky sú vyplnené.",
+      "return": "Vrátiť sa späť tam, kde ste boli",
+      "toCabinet": "Do môjho účtu",
+      "otherDoors": "Ďalšie dvere zostávajú otvorené v mojom účte"
+    },
+    "goal": {
+      "buy": {
+        "title": "Nakupujte v okolí",
+        "desc": "Miesta, ktoré prijímajú krypto a cashback na mape.",
+        "next": "Otvoriť mapu"
+      },
+      "pro": {
+        "title": "Ponúknite svoje služby",
+        "desc": "Nechajte sa nájsť na mape podľa profesie a oblasti.",
+        "next": "Stať sa špecialistom"
+      },
+      "biz": {
+        "title": "Pripojiť firmu",
+        "desc": "Obchod, štúdio alebo služba s výkladom a platbami.",
+        "next": "Zaregistrovať firmu"
+      }
+    },
+    "meter": {
+      "filled": "Vaša karta je hotová na {percent} %",
+      "next": {
+        "name": "Pridajte svoje meno",
+        "photo": "Pridajte fotku",
+        "place": "Povedzte nám svoje mesto",
+        "interests": "Označte svoje záujmy",
+        "permissions": "Nastavte upozornenia",
+        "visibility": "Skontrolujte, ako vás vidia ostatní"
+      }
+    }
   }
 }

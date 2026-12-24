@@ -81,7 +81,7 @@
       "via": "Wyślij link przez:",
       "close": "Zamknij",
       "target": {
-        "email": "Email",
+        "email": "E-mail",
         "sms": "Wiadomość SMS",
         "telegram": "Telegram",
         "whatsapp": "WhatsApp"
@@ -405,7 +405,7 @@
     "users": {
       "title": "Użytkownicy",
       "subtitle": "Zarządzaj rolami zarejestrowanych użytkowników.",
-      "email": "Email",
+      "email": "E-mail",
       "name": "Nazwa",
       "providers": "Dostawcy",
       "role": "Rola",
@@ -14796,6 +14796,129 @@
       "lead": "Twój portfel zaproponował link płatniczy. Nic nie zostanie połączone, dopóki tego tutaj nie potwierdzisz — to właśnie chroni przed tym, żeby ktoś obcy, kto zobaczył Twój kod, nie przekierował płatności na siebie.",
       "leadHere": "Sprawdź poniżej numer linku i potwierdź. Dopóki tego nie zrobisz, nic nie jest połączone.",
       "confirm": "Potwierdź połączenie"
+    }
+  },
+  "cardWizard": {
+    "title": "Twoja karta",
+    "stepOf": "Krok {n} z {total}",
+    "required": "wymagane",
+    "back": "Wstecz",
+    "skip": "Pomiń",
+    "next": "Dalej",
+    "finish": "Gotowe",
+    "error": {
+      "generic": "Nie udało się zapisać. Spróbuj ponownie.",
+      "name_required": "Podaj swoje imię.",
+      "username_taken": "Ta nazwa użytkownika jest już zajęta.",
+      "username_too_short": "Nazwa użytkownika musi mieć co najmniej 3 znaki.",
+      "username_too_long": "Nazwa użytkownika może mieć maksymalnie 32 znaki.",
+      "username_invalid_chars": "Używaj w nazwie użytkownika tylko liter łacińskich, cyfr i podkreśleń.",
+      "username_reserved": "Ta nazwa użytkownika jest zarezerwowana.",
+      "first_name_too_long": "Imię jest za długie.",
+      "city_too_long": "Nazwa miasta jest za długa.",
+      "country_invalid": "Wybierz kraj z listy.",
+      "too_large": "Zdjęcie jest za duże: maksymalnie 8 MB.",
+      "bad_type": "Tylko PNG, JPEG lub WebP.",
+      "no_file": "Wybierz zdjęcie.",
+      "limit_invalid": "Wybierz liczbę z listy.",
+      "verify_first": "Najpierw potwierdź kod z aplikacji uwierzytelniającej.",
+      "unauth": "Zaloguj się ponownie."
+    },
+    "name": {
+      "title": "Jak mamy do Ciebie mówić",
+      "sub": "Sprzedawcy i specjaliści widzą Twoje imię w rozmowach; wszyscy widzą Twoją nazwę użytkownika.",
+      "firstName": "Imię",
+      "username": "Nazwa użytkownika",
+      "publicPage": "Twoja publiczna strona:",
+      "why": "Podaj imię, aby kontynuować."
+    },
+    "photo": {
+      "title": "Zdjęcie",
+      "sub": "Specjaliści i sklepy częściej odpowiadają osobom ze zdjęciem. Możesz to pominąć.",
+      "pick": "Wybierz zdjęcie",
+      "replace": "Zmień zdjęcie",
+      "remove": "Usuń zdjęcie",
+      "formats": "PNG, JPEG lub WebP, maksymalnie 8 MB."
+    },
+    "place": {
+      "title": "Gdzie jesteś",
+      "sub": "Pokażemy, co jest w pobliżu. Zapisujemy tylko miasto — nigdy Twoje współrzędne.",
+      "locate": "Znajdź po lokalizacji",
+      "locateHint": "Twoja przeglądarka poprosi o zgodę dopiero po kliknięciu przycisku.",
+      "locating": "Ustalamy, gdzie jesteś…",
+      "geoUnavailable": "Ta przeglądarka nie potrafi odczytać Twojej lokalizacji — wpisz zamiast tego miasto.",
+      "geoSilent": "Nie udało się rozpoznać miejsca — wpisz zamiast tego miasto.",
+      "geoFound": "Znalezione — sprawdź miasto i kraj.",
+      "geoDenied": "Dostęp do lokalizacji nie został przyznany — wpisz zamiast tego miasto.",
+      "city": "Miasto",
+      "country": "Kraj",
+      "changeCountry": "Zmień",
+      "countryPlaceholder": "Zacznij wpisywać kraj"
+    },
+    "interests": {
+      "title": "Co Cię interesuje",
+      "sub": "Używamy tego, by wybrać miejsca na mapie i podpowiedzi wzdłuż Twoich tras.",
+      "like": "Interesuje mnie",
+      "dislike": "Nie dla mnie",
+      "savedHint": "Zapisano. „Nie dla mnie” usuwa kategorię z podpowiedzi, nie z mapy.",
+      "noneHint": "Jeśli nic nie zaznaczysz, interesuje Cię wszystko."
+    },
+    "permissions": {
+      "title": "Powiadomienia",
+      "sub": "Przy każdej zgodzie wyjaśniamy powód. Przeglądarka pyta dopiero po kliknięciu przycisku.",
+      "push": "Powiadomienia w tej przeglądarce",
+      "pushWhy": "Paragony, odpowiedzi od specjalistów i sklepów, oferty w pobliżu.",
+      "pushUnsupported": "Ta przeglądarka nie obsługuje powiadomień — wciąż będą pojawiać się w Twoim panelu.",
+      "pushDenied": "Powiadomienia są zablokowane w ustawieniach przeglądarki — wciąż będą pojawiać się w Twoim panelu.",
+      "pushOn": "Włącz powiadomienia",
+      "pushOff": "Wyłącz powiadomienia",
+      "limit": "Nie więcej powiadomień dziennie niż",
+      "limitHint": "Paragony i płatności zawsze przychodzą — limit ich nie dotyczy.",
+      "noLimit": "Bez limitu"
+    },
+    "visibility": {
+      "title": "Jak widzą Cię inni",
+      "sub": "Twoja nazwa użytkownika i zdjęcie są zawsze widoczne. Reszta zależy od Ciebie.",
+      "name": "Imię i nazwisko",
+      "city": "Miasto",
+      "preview": "Tak widzi Cię gość",
+      "contactsHidden": "Twój e‑mail i telefon nie są widoczne dla nikogo."
+    },
+    "done": {
+      "title": "Twoja karta jest gotowa",
+      "missing": "Kroki pozostałe do uzupełnienia: {count}. Przypomnimy Ci o nich w Twoim panelu.",
+      "complete": "Wszystkie kroki są uzupełnione.",
+      "return": "Wróć tam, gdzie byłeś",
+      "toCabinet": "Do mojego panelu",
+      "otherDoors": "Inne drzwi w Twoim panelu pozostają otwarte"
+    },
+    "goal": {
+      "buy": {
+        "title": "Rób zakupy w pobliżu",
+        "desc": "Miejsca, które akceptują krypto i cashback, na mapie.",
+        "next": "Otwórz mapę"
+      },
+      "pro": {
+        "title": "Oferuj swoje usługi",
+        "desc": "Daj się znaleźć na mapie po zawodzie i okolicy.",
+        "next": "Zostań specjalistą"
+      },
+      "biz": {
+        "title": "Podłącz firmę",
+        "desc": "Sklep, studio lub usługa z wizytówką i płatnościami.",
+        "next": "Zarejestruj firmę"
+      }
+    },
+    "meter": {
+      "filled": "Twoja karta jest ukończona w {percent}%",
+      "next": {
+        "name": "Dodaj swoje imię",
+        "photo": "Dodaj zdjęcie",
+        "place": "Powiedz nam, z jakiego jesteś miasta",
+        "interests": "Zaznacz swoje zainteresowania",
+        "permissions": "Skonfiguruj powiadomienia",
+        "visibility": "Sprawdź, jak widzą Cię inni"
+      }
     }
   }
 }

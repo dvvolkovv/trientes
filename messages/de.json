@@ -14797,5 +14797,128 @@
       "leadHere": "Überprüfe unten die Linknummer und bestätige sie. Solange du das nicht tust, ist nichts verbunden.",
       "confirm": "Verbindung bestätigen"
     }
+  },
+  "cardWizard": {
+    "title": "Deine Karte",
+    "stepOf": "Schritt {n} von {total}",
+    "required": "erforderlich",
+    "back": "Zurück",
+    "skip": "Überspringen",
+    "next": "Weiter",
+    "finish": "Fertig",
+    "error": {
+      "generic": "Konnte nicht gespeichert werden. Versuch es noch einmal.",
+      "name_required": "Gib deinen Vornamen ein.",
+      "username_taken": "Dieser Benutzername ist bereits vergeben.",
+      "username_too_short": "Der Benutzername muss mindestens 3 Zeichen lang sein.",
+      "username_too_long": "Der Benutzername darf höchstens 32 Zeichen lang sein.",
+      "username_invalid_chars": "Verwende im Benutzernamen nur lateinische Buchstaben, Ziffern und Unterstriche.",
+      "username_reserved": "Dieser Benutzername ist reserviert.",
+      "first_name_too_long": "Der Name ist zu lang.",
+      "city_too_long": "Der Städtename ist zu lang.",
+      "country_invalid": "Wähle ein Land aus der Liste.",
+      "too_large": "Das Foto ist zu groß: bis zu 8 MB.",
+      "bad_type": "Nur PNG, JPEG oder WebP.",
+      "no_file": "Wähle ein Foto.",
+      "limit_invalid": "Wähle eine Zahl aus der Liste.",
+      "verify_first": "Bestätige zuerst den Code aus deiner Authenticator-App.",
+      "unauth": "Melde dich erneut an."
+    },
+    "name": {
+      "title": "Wie sollen wir dich nennen",
+      "sub": "Verkäufer und Spezialisten sehen deinen Namen in Unterhaltungen; alle sehen deinen Benutzernamen.",
+      "firstName": "Vorname",
+      "username": "Benutzername",
+      "publicPage": "Deine öffentliche Seite:",
+      "why": "Gib einen Vornamen ein, um fortzufahren."
+    },
+    "photo": {
+      "title": "Foto",
+      "sub": "Spezialisten und Shops antworten eher auf Personen mit Foto. Du kannst das überspringen.",
+      "pick": "Foto auswählen",
+      "replace": "Foto ersetzen",
+      "remove": "Foto entfernen",
+      "formats": "PNG, JPEG oder WebP, bis zu 8 MB."
+    },
+    "place": {
+      "title": "Wo du bist",
+      "sub": "Wir zeigen dir, was in der Nähe ist. Es wird nur die Stadt gespeichert – niemals deine Koordinaten.",
+      "locate": "Per Standort finden",
+      "locateHint": "Dein Browser fragt erst nach Berechtigung, nachdem du den Button gedrückt hast.",
+      "locating": "Wir ermitteln, wo du bist…",
+      "geoUnavailable": "Dieser Browser kann deinen Standort nicht melden – gib stattdessen die Stadt ein.",
+      "geoSilent": "Wir konnten den Ort nicht erkennen – gib stattdessen die Stadt ein.",
+      "geoFound": "Gefunden – überprüfe Stadt und Land.",
+      "geoDenied": "Zugriff auf den Standort wurde nicht gewährt – gib stattdessen die Stadt ein.",
+      "city": "Stadt",
+      "country": "Land",
+      "changeCountry": "Ändern",
+      "countryPlaceholder": "Tippe ein Land ein"
+    },
+    "interests": {
+      "title": "Was dich interessiert",
+      "sub": "Wir nutzen das, um Orte auf der Karte und Hinweise entlang deiner Routen auszuwählen.",
+      "like": "Interessiert mich",
+      "dislike": "Nicht für mich",
+      "savedHint": "Gespeichert. „Nicht für mich“ entfernt die Kategorie aus Hinweisen, nicht von der Karte.",
+      "noneHint": "Wenn nichts markiert ist, ist alles interessant."
+    },
+    "permissions": {
+      "title": "Benachrichtigungen",
+      "sub": "Zu jeder Berechtigung gibt es den Grund dafür. Der Browser fragt erst nach, wenn du auf den Button drückst.",
+      "push": "Benachrichtigungen in diesem Browser",
+      "pushWhy": "Belege, Antworten von Spezialisten und Shops, Angebote in deiner Nähe.",
+      "pushUnsupported": "Dieser Browser kann keine Benachrichtigungen empfangen — sie erscheinen trotzdem in deinem Konto-Feed.",
+      "pushDenied": "Benachrichtigungen sind in den Browser-Einstellungen blockiert — sie erscheinen trotzdem in deinem Konto-Feed.",
+      "pushOn": "Benachrichtigungen erlauben",
+      "pushOff": "Benachrichtigungen ausschalten",
+      "limit": "Nicht mehr Benachrichtigungen pro Tag als",
+      "limitHint": "Belege und Zahlungen kommen immer an — das Limit betrifft sie nicht.",
+      "noLimit": "Kein Limit"
+    },
+    "visibility": {
+      "title": "Wie andere dich sehen",
+      "sub": "Dein Benutzername und dein Foto sind immer sichtbar. Den Rest bestimmst du.",
+      "name": "Name",
+      "city": "Stadt",
+      "preview": "So sieht dich ein Gast",
+      "contactsHidden": "Deine E-Mail und Telefonnummer sind für niemanden sichtbar."
+    },
+    "done": {
+      "title": "Deine Karte ist fertig",
+      "missing": "Noch auszufüllende Schritte: {count}. Wir erinnern dich in deinem Konto.",
+      "complete": "Alle Schritte sind ausgefüllt.",
+      "return": "Zurück dorthin, wo du warst",
+      "toCabinet": "Zu meinem Konto",
+      "otherDoors": "Andere Türen bleiben in deinem Konto offen"
+    },
+    "goal": {
+      "buy": {
+        "title": "In der Nähe einkaufen",
+        "desc": "Orte auf der Karte, die Krypto akzeptieren und Cashback bieten.",
+        "next": "Karte öffnen"
+      },
+      "pro": {
+        "title": "Deine Dienste anbieten",
+        "desc": "Lass dich auf der Karte nach Beruf und Bereich finden.",
+        "next": "Spezialist werden"
+      },
+      "biz": {
+        "title": "Ein Business anbinden",
+        "desc": "Ein Shop, Studio oder Service mit Schaufenster und Zahlungen.",
+        "next": "Business registrieren"
+      }
+    },
+    "meter": {
+      "filled": "Deine Karte ist zu {percent}% ausgefüllt",
+      "next": {
+        "name": "Füge deinen Namen hinzu",
+        "photo": "Füge ein Foto hinzu",
+        "place": "Sag uns deine Stadt",
+        "interests": "Markiere deine Interessen",
+        "permissions": "Benachrichtigungen einrichten",
+        "visibility": "Prüfe, wie andere dich sehen"
+      }
+    }
   }
 }
