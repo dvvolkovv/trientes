@@ -18,6 +18,7 @@ import type { PairingTarget } from "@/lib/pay-link/pairing";
 import { planPayLinkChange } from "@/lib/pay-link/rules";
 import { planPersonalPayLink } from "@/lib/pay-link/personal";
 import { readChannels } from "@/lib/pay-link/channels";
+import { isLinkTakenError, linkTakenElsewhere } from "@/lib/pay-link/taken";
 import {
   notifyOwners,
   readPayLinkState,
@@ -36,7 +37,7 @@ export type ApplyInput = {
   userId: string;
   linkId: string;
   info: PayLinkInfo;
-  /** Нашёлся ли код двери в названии ссылки. Чей это код, решает дверь. */
+  /** Совпал ли код привязки ссылки с кодом двери. Чей это код, решает дверь. */
   codeOk: boolean;
   /** Когда в этом пути подтверждали личность: сеанс у экшена, выдача кода у QR. */
   freshLoginAt: Date | null;
@@ -57,17 +58,26 @@ export type ApplyResult =
 /** Личная ссылка: установка и смена идут сразу — кошелёк и получатель денег одни. */
 async function applyPersonal(input: ApplyInput): Promise<ApplyResult> {
   const now = input.now ?? new Date();
-  const state = await readPersonalPayState(input.userId);
+  const [state, takenElsewhere] = await Promise.all([
+    readPersonalPayState(input.userId),
+    linkTakenElsewhere(input.linkId, { kind: "personal", userId: input.userId }),
+  ]);
   const plan = planPersonalPayLink({
     current: state.link ? { linkId: state.link.linkId, merchantId: state.link.merchantId } : null,
     next: { linkId: input.linkId, merchantId: input.info.merchantId },
     now,
     freshLoginAt: input.freshLoginAt,
     codeOk: input.codeOk,
+    takenElsewhere,
   });
   if (plan.kind === "deny") return { ok: false, reason: plan.reason };
 
-  await savePersonalLink(input.userId, input.linkId, input.info);
+  try {
+    await savePersonalLink(input.userId, input.linkId, input.info);
+  } catch (err) {
+    if (isLinkTakenError(err)) return { ok: false, reason: "link_taken" };
+    throw err;
+  }
   await notifyPersonalLinkChanged(input.userId, plan.kind, input.info.merchant);
   return { ok: true, applied: true, kind: plan.kind };
 }
@@ -75,10 +85,11 @@ async function applyPersonal(input: ApplyInput): Promise<ApplyResult> {
 /** Ссылка предприятия: чужой магазин — через сутки, и всё это время работает прежняя. */
 async function applyCompany(input: ApplyInput, companyId: string): Promise<ApplyResult> {
   const now = input.now ?? new Date();
-  const [state, user, channels] = await Promise.all([
+  const [state, user, channels, takenElsewhere] = await Promise.all([
     readPayLinkState(companyId),
     prisma.user.findUnique({ where: { id: input.userId }, select: { contactChangedAt: true } }),
     readChannels(input.userId),
+    linkTakenElsewhere(input.linkId, { kind: "company", companyId }),
   ]);
   const plan = planPayLinkChange({
     current: state.link ? { linkId: state.link.linkId, merchantId: state.link.merchantId } : null,
@@ -89,6 +100,7 @@ async function applyCompany(input: ApplyInput, companyId: string): Promise<Apply
     hasTelegram: channels.chatId !== null,
     hasEmail: channels.email !== null,
     codeOk: input.codeOk,
+    takenElsewhere,
   });
   if (plan.kind === "deny") return { ok: false, reason: plan.reason };
 
@@ -108,14 +120,19 @@ async function applyCompany(input: ApplyInput, companyId: string): Promise<Apply
     return { ok: true, applied: false, effectiveAt: plan.effectiveAt };
   }
 
-  await writePayLink({
-    companyId,
-    linkId: input.linkId,
-    info: input.info,
-    actor: input.actor,
-    before: state.link ? { linkId: state.link.linkId, merchantId: state.link.merchantId } : null,
-    now,
-  });
+  try {
+    await writePayLink({
+      companyId,
+      linkId: input.linkId,
+      info: input.info,
+      actor: input.actor,
+      before: state.link ? { linkId: state.link.linkId, merchantId: state.link.merchantId } : null,
+      now,
+    });
+  } catch (err) {
+    if (isLinkTakenError(err)) return { ok: false, reason: "link_taken" };
+    throw err;
+  }
   await notifyOwners(companyId, plan.kind === "install" ? "installed" : "sameMerchant", {
     merchant: input.info.merchant,
     merchantId: input.info.merchantId,

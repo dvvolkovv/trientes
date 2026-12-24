@@ -5343,7 +5343,10 @@ model PersonalPayLink {
   user   User   @relation("PersonalPayLinkOwner", fields: [userId], references: [id], onDelete: Cascade)
 
   /// `pl_…` — только номер. Адрес кнопки собирается из постоянного шаблона (правило CP).
-  linkId       String
+  /// Номер один на всю платформу (В-7).
+  linkId       String  @unique
+  /// Код привязки из поля `bind` службы (С-8); суточная проверка сверяет его.
+  bindCode     String?
   merchantId   String
   merchantName String
   title        String?
@@ -5418,8 +5421,13 @@ model CompanyPayLink {
   companyId String  @unique
   company   Company @relation(fields: [companyId], references: [id], onDelete: Cascade)
 
-  /// `pl_…`, строго 11 знаков после приставки, с учётом регистра.
-  linkId       String
+  /// `pl_…`, строго 11 знаков после приставки, с учётом регистра. Номер один на всю
+  /// платформу (В-7): уникален здесь, а между таблицами держит `linkTakenElsewhere`.
+  linkId       String  @unique
+  /// Код привязки, который служба отдаёт полем `bind` (С-8): его вписал владелец в
+  /// кабинете магазина, и суточная проверка сверяет, что он на месте. Пусто — проверять
+  /// нечего (ссылка того же магазина, поставленная без кода).
+  bindCode     String?
   /// Закреплённый номер магазина. Расхождение с ответом службы — тревога.
   merchantId   String
   /// Имя магазина и название ссылки, уже очищенные от bidi и невидимых знаков.
@@ -5460,6 +5468,8 @@ model CompanyPayLinkPending {
   company   Company @relation(fields: [companyId], references: [id], onDelete: Cascade)
 
   linkId       String
+  /// Код привязки на момент запроса: исполнение сверит, что он ещё на месте.
+  bindCode     String?
   merchantId   String
   merchantName String
   title        String?

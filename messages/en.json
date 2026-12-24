@@ -10095,7 +10095,7 @@
     "step1Body": "You register the shop yourself in the Trientes payments cabinet: shop name, the coin and the address you want to be paid at, and the wallet you sign in with. We are not part of that step and never see your keys.",
     "connect": "Connect payments",
     "step2Title": "Step 2. Prove the link is yours",
-    "step2Body": "In the payments cabinet open «Links» → your link → «Name» and add this code to the link name. The cabinet signs that edit with your shop wallet, so only you can do it. Once saved you can remove the code from the name again.",
+    "step2Body": "In the payments cabinet open your link and put this code into the bind code field («bind»). The cabinet signs that edit with your shop wallet, so only you can do it. Keep the code there: we check it every day, and if it disappears the Pay button is hidden until you put it back.",
     "codeWarning": "You type this code yourself, in your own cabinet. Never tell it to anyone — Trientes staff never ask for it.",
     "getCode": "Get a code",
     "codeExpires": "Valid until {when}",
@@ -10156,12 +10156,13 @@
       "link_off": "This link is switched off in your payments cabinet. Switch it on there first.",
       "link_later": "The payments service did not answer. Please try again later.",
       "stale_login": "You signed in too long ago.",
-      "code_required": "The code is not in the link name yet. Add it in your payments cabinet («Links» → your link → «Name») and check again.",
+      "code_required": "The code is not in the link’s bind code field yet. Add it in your payments cabinet (your link → «bind») and check again.",
       "contact_frozen": "You changed the email or Telegram of your account in the last 24 hours, so payment links are frozen until then.",
       "no_channel": "To change an existing link we have to be able to reach you, and right now we cannot: link Telegram to your account, or switch email notifications on for your verified address (Cabinet → Alerts → notification channels).",
       "same_link": "This link is already on your card.",
       "no_pending": "There is no waiting change.",
-      "no_link": "There is no payment link on this card."
+      "no_link": "There is no payment link on this card.",
+      "link_taken": "This payment link is already connected to another account on Trientes. Disconnect it there first, or create a new link for this card."
     },
     "notify": {
       "installed": {
@@ -10223,7 +10224,27 @@
         "replace": {
           "subject": "Your payment link was replaced",
           "body": "The payment link on your Trientes account was replaced; it now points to {merchant}. If this was not you, open {url} and disconnect it."
+        },
+        "missing": {
+          "subject": "Your payment link no longer works",
+          "body": "The payment service no longer knows your link for {merchant}, so we stopped showing it. Create a new link and connect it again: {url}"
+        },
+        "disabled": {
+          "subject": "Your payment link is switched off",
+          "body": "Your link for {merchant} is switched off in the payment cabinet. Turn it back on there, or connect another one: {url}"
+        },
+        "mismatch": {
+          "subject": "Your payment link reports a different shop",
+          "body": "Your link now reports a shop other than {merchant}, so we stopped showing it. Please contact us before using it again: {url}"
+        },
+        "bindLost": {
+          "subject": "Your payment link lost its bind code",
+          "body": "The bind code of your link for {merchant} has disappeared, so we stopped showing the link. Set the code again in the link’s «bind» field in the payment cabinet — it comes back with the next daily check: {url}"
         }
+      },
+      "bindLost": {
+        "subject": "Your Trientes payment link lost its bind code",
+        "body": "The bind code of the payment link of shop {merchant} has disappeared, so the Pay button on your card is hidden. Set the code again in the link’s «bind» field in your payments cabinet — the button returns with the next daily check: {link}"
       }
     },
     "cardBlockOffer": "Let buyers pay you in crypto straight from this card. The money goes to your own wallet; Trientes never holds it.",
@@ -10231,7 +10252,8 @@
     "cardBlockHidden": "The payment link of {merchant} is not working, so the Pay button is hidden on your card.",
     "cardBlockManage": "Payment settings",
     "cardBlockHaveLink": "Already have a shop? Paste your payment link",
-    "noChannelHint": "We cannot reach you right now: link Telegram, or switch email notifications on for your verified address (Cabinet → Alerts → notification channels). Until then an existing payment link cannot be changed — a silent change is exactly what the delay protects you from."
+    "noChannelHint": "We cannot reach you right now: link Telegram, or switch email notifications on for your verified address (Cabinet → Alerts → notification channels). Until then an existing payment link cannot be changed — a silent change is exactly what the delay protects you from.",
+    "hiddenBindLost": "The bind code has disappeared from this link (editing a link in the payments cabinet can wipe it), so the Pay button is hidden. Put the code back into the link’s «bind» field — the button comes back with the next daily check."
   },
   "reauth": {
     "kicker": "Security",
@@ -14195,14 +14217,14 @@
     "stateHidden": "Not found",
     "step1": {
       "title": "1. Get the code",
-      "hint": "Paste this code into the link title in the payment cabinet. It proves the link is yours — nobody can hand you a link to paste instead.",
+      "hint": "Put this code into the bind code field («bind») of your link in the payment cabinet. It proves the link is yours — nobody can hand you a link to paste instead. Keep it there: we check it every day.",
       "cta": "Get the code",
       "again": "Get a new code",
       "until": "Valid until {when}"
     },
     "step2": {
       "title": "2. Create the link",
-      "hint": "Sign in with your wallet, create a shop and a payment link, and put the code into its title.",
+      "hint": "Sign in with your wallet, create a shop and a payment link, and put the code into its «bind» field.",
       "cta": "Open the payment cabinet"
     },
     "step3": {
@@ -14253,10 +14275,13 @@
       "link_off": "This link is switched off in the payment cabinet.",
       "link_later": "The payment service did not answer. Try again in a few minutes.",
       "stale_login": "You signed in a while ago — confirm it is you first.",
-      "code_required": "Put the code into the link title in the payment cabinet, then check again.",
-      "same_link": "This link is already connected."
+      "code_required": "Put the code into the link’s «bind» field in the payment cabinet, then check again.",
+      "same_link": "This link is already connected.",
+      "link_taken": "This payment link is already connected to another account on Trientes. Create a new link for yourself."
     },
-    "notify": {}
+    "notify": {},
+    "hiddenBindLost": "The bind code has disappeared from this link, so we stopped showing it. Put the code back into the link’s «bind» field — it returns with the next daily check.",
+    "hiddenMismatch": "This link now reports a different shop, so we stopped showing it. Please contact us before using it again."
   },
   "help": {
     "title": "What is this?",
@@ -14347,7 +14372,7 @@
       "me-payments": {
         "why": "Accepts payments straight to your own wallet, without a company and without a check: a link, a QR code and a button for your site.",
         "s1": "Sign in to the payment cabinet with your wallet and create a shop there.",
-        "s2": "Take the code from this page and put it into the shop link title.",
+        "s2": "Take the code from this page and put it into the «bind» field of the shop link.",
         "s3": "Paste the link number here — we ask the service and save it.",
         "s4": "Share the link or the QR; money goes to your wallet, not through us."
       },
@@ -14469,7 +14494,7 @@
         "why": "Connects your own wallet so buyers can pay you from the shop card, the product page or a widget. Money goes to your wallet, never through us.",
         "s1": "Pass the business verification first — payments open after it.",
         "s2": "Sign in to the payment cabinet with your wallet and create a shop.",
-        "s3": "Take the code from this page and put it into the shop link title.",
+        "s3": "Take the code from this page and put it into the «bind» field of the shop link.",
         "s4": "Paste the link number here — we ask the service and save it.",
         "s5": "The 'Pay' button appears on your card by itself."
       },
@@ -14692,7 +14717,7 @@
         "why": "Turns the 'Pay' button on: your wallet, a shop in the payment cabinet, and the link number here.",
         "s1": "Pass business verification — payments do not open before it.",
         "s2": "Create a shop in the payment cabinet with your wallet.",
-        "s3": "Take the code from the payments page into the shop link title.",
+        "s3": "Take the code from the payments page into the «bind» field of the shop link.",
         "s4": "Paste the link number into the payments page.",
         "s5": "Check the button on your own card as a buyer would see it."
       },
@@ -14717,7 +14742,7 @@
     "copied": "Copied",
     "step1": "In the wallet: Shop → Connect a site",
     "step2": "Scan the code or paste the link",
-    "step3": "The code {code} goes into the payment link's name — that is what proves the link is yours",
+    "step3": "The code {code} goes into the payment link’s «bind» field — that is what proves the link is yours",
     "waiting": "Waiting for the wallet…",
     "until": "Code works until {time}",
     "warning": "Show this code only from your own screen. Someone else's code gives them your payments.",
@@ -14734,7 +14759,7 @@
       "codeLabel": "Your code",
       "copyCode": "Copy the code",
       "step1": "Open the shop dashboard and sign in with your wallet",
-      "step2": "Create a payment link and put this code into its name",
+      "step2": "Create a payment link and put this code into its «bind» field",
       "step3": "Paste the link's number below",
       "openCabinet": "Open the shop dashboard",
       "linkLabel": "Payment link number",
@@ -14758,12 +14783,13 @@
       "link_missing": "The payment service does not know this link.",
       "link_off": "This link is switched off in the shop dashboard.",
       "link_later": "The payment service did not answer. Try again in a minute.",
-      "code_required": "The code is not in the link's name. Put it there and try again.",
+      "code_required": "The code is not in the link’s «bind» field. Put it there and try again.",
       "same_link": "This link is already connected.",
       "no_channel": "Add Telegram or a confirmed email first: a change of the money's receiver has to be noticed.",
       "contact_frozen": "Your contact changed less than a day ago — changes wait a day.",
       "generic": "That did not work. Try again.",
-      "no_proposal": "The wallet has not sent a link yet. Paste the link number below, or scan the code again in the wallet."
+      "no_proposal": "The wallet has not sent a link yet. Paste the link number below, or scan the code again in the wallet.",
+      "link_taken": "This payment link is already connected to another account on Trientes. Take another link."
     },
     "proposal": {
       "title": "The wallet sent a link",

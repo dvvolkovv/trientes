@@ -22,17 +22,16 @@ import { clientIp } from "@/lib/client-ip";
 import { currentFreshLoginAt } from "@/lib/session-fresh";
 import { parsePayLinkInput } from "@/lib/pay-link/parse";
 import { fetchPayLink, type PayLinkInfo } from "@/lib/pay-link/service";
-import { codeUsable, CODE_TTL_MS, newPairingCode, titleHasCode } from "@/lib/pay-link/code";
+import { bindMatches, codeUsable, CODE_TTL_MS, newPairingCode } from "@/lib/pay-link/code";
+import { linkTakenElsewhere } from "@/lib/pay-link/taken";
+import { applyPayLink } from "@/lib/pay-link/apply";
 import { checkLinkRateLimit, recordLinkCheck } from "@/lib/pay-link/limits";
 import { planPayLinkChange, type PayLinkPlan } from "@/lib/pay-link/rules";
 import { readChannels } from "@/lib/pay-link/channels";
 import {
   cancelPending,
   deletePayLink,
-  notifyOwners,
   readPayLinkState,
-  schedulePayLink,
-  writePayLink,
   type ActorFacts,
 } from "@/lib/pay-link/store";
 import { NOT_DELETED } from "@/lib/soft-delete";
@@ -92,7 +91,7 @@ async function actorFacts(userId: string): Promise<ActorFacts> {
 }
 
 /**
- * Выдать одноразовый код для названия ссылки (§ 2.3). Прежние невостребованные коды
+ * Выдать одноразовый код привязки ссылки (§ 2.3, поле `bind` — С-8). Прежние невостребованные коды
  * гасятся: просьба о новом коде отменяет прежнюю (прецедент — ссылка сброса пароля).
  */
 export async function issuePayLinkCode(
@@ -177,12 +176,13 @@ async function planFor(
   info: PayLinkInfo,
 ): Promise<PayLinkPlan> {
   const now = new Date();
-  const [state, user, channels, freshLoginAt, code] = await Promise.all([
+  const [state, user, channels, freshLoginAt, code, takenElsewhere] = await Promise.all([
     readPayLinkState(companyId),
     prisma.user.findUnique({ where: { id: userId }, select: { contactChangedAt: true } }),
     readChannels(userId),
     currentFreshLoginAt(),
     liveCode(companyId, userId, now),
+    linkTakenElsewhere(linkId, { kind: "company", companyId }),
   ]);
   return planPayLinkChange({
     current: state.link ? { linkId: state.link.linkId, merchantId: state.link.merchantId } : null,
@@ -192,7 +192,8 @@ async function planFor(
     contactChangedAt: user?.contactChangedAt ?? null,
     hasTelegram: channels.chatId !== null,
     hasEmail: channels.email !== null,
-    codeOk: code !== null && titleHasCode(info.rawTitle, code.code),
+    codeOk: code !== null && bindMatches(info.bind, code.code),
+    takenElsewhere,
   });
 }
 
@@ -227,26 +228,23 @@ export async function savePayLink(
   if (outcome.kind === "off") return { ok: false, reason: "link_off" };
   if (outcome.kind === "later") return { ok: false, reason: "link_later" };
 
+  // Решает и пишет единственная дверь записи (`applyPayLink`, слайс ID): до 24.12.2026
+  // здесь стояла её вторая копия, и проверку занятости номера (В-7) пришлось бы
+  // дописывать дважды (правило BI).
   const now = new Date();
-  const [state, user, channels, freshLoginAt, code] = await Promise.all([
-    readPayLinkState(companyId),
-    prisma.user.findUnique({ where: { id: me.userId }, select: { contactChangedAt: true } }),
-    readChannels(me.userId),
-    currentFreshLoginAt(),
-    liveCode(companyId, me.userId, now),
-  ]);
-  const codeOk = code !== null && titleHasCode(outcome.info.rawTitle, code.code);
-  const plan = planPayLinkChange({
-    current: state.link ? { linkId: state.link.linkId, merchantId: state.link.merchantId } : null,
-    next: { linkId: parsed.linkId, merchantId: outcome.info.merchantId },
-    now,
-    freshLoginAt,
-    contactChangedAt: user?.contactChangedAt ?? null,
-    hasTelegram: channels.chatId !== null,
-    hasEmail: channels.email !== null,
+  const [freshLoginAt, code] = await Promise.all([currentFreshLoginAt(), liveCode(companyId, me.userId, now)]);
+  const codeOk = code !== null && bindMatches(outcome.info.bind, code.code);
+  const applied = await applyPayLink({
+    target: { kind: "company", companyId },
+    userId: me.userId,
+    linkId: parsed.linkId,
+    info: outcome.info,
     codeOk,
+    freshLoginAt,
+    actor: facts,
+    now,
   });
-  if (plan.kind === "deny") return { ok: false, reason: plan.reason };
+  if (!applied.ok) return { ok: false, reason: applied.reason };
 
   // Код одноразовый и гасится **при успешном сохранении**, а не при проверке: иначе
   // владелец, упёршийся в чужой отказ, остался бы без кода и ждал бы новый.
@@ -257,39 +255,10 @@ export async function savePayLink(
     });
   }
 
-  if (plan.kind === "delayed") {
-    await schedulePayLink({
-      companyId,
-      linkId: parsed.linkId,
-      info: outcome.info,
-      effectiveAt: plan.effectiveAt,
-      actor: facts,
-      before: {
-        linkId: state.link!.linkId,
-        merchantId: state.link!.merchantId,
-        merchantName: state.link!.merchantName,
-      },
-    });
-    revalidatePath("/", "layout");
-    return { ok: true, applied: false, effectiveAt: plan.effectiveAt.toISOString() };
-  }
-
-  await writePayLink({
-    companyId,
-    linkId: parsed.linkId,
-    info: outcome.info,
-    actor: facts,
-    before: state.link ? { linkId: state.link.linkId, merchantId: state.link.merchantId } : null,
-    now,
-  });
-  // Сообщение владельцу обязательно и при первой установке, и при ссылке того же
-  // магазина: тихая смена получателя денег — это и есть то, чего мы боимся.
-  await notifyOwners(companyId, plan.kind === "install" ? "installed" : "sameMerchant", {
-    merchant: outcome.info.merchant,
-    merchantId: outcome.info.merchantId,
-  });
   revalidatePath("/", "layout");
-  return { ok: true, applied: true };
+  return applied.applied
+    ? { ok: true, applied: true }
+    : { ok: true, applied: false, effectiveAt: applied.effectiveAt.toISOString() };
 }
 
 /** «Отменить» из сообщения: постоянный адрес страницы, вход обязателен (§ 2.6). */

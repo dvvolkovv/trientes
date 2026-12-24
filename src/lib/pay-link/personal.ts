@@ -9,7 +9,7 @@
  *
  * Что переиспользуется у слайса CP целиком: разбор ввода парсером адресов
  * (`parsePayLinkInput`), единственный запрос к службе (`fetchPayLink`), код в названии
- * (`newPairingCode` / `titleHasCode`), сборка адреса кнопки (`payHref`). Второй разбор
+ * (`newPairingCode` / `bindMatches`), сборка адреса кнопки (`payHref`). Второй разбор
  * тех же данных разошёлся бы с первым — правило BI.
  *
  * Чем правило здесь **отличается** от правила предприятия, и почему:
@@ -23,8 +23,8 @@
  *   «просто принимать платежи». Весть уходит, если канал есть.
  *
  * Что осталось **как у предприятия** и трогать нельзя: свежий вход (украденный cookie
- * живёт месяц, подтверждение личности — четверть часа) и код в названии (его выдаёт наша
- * страница, а вписать можно только в кабинете оплаты, где правка названия подписывается
+ * живёт месяц, подтверждение личности — четверть часа) и код привязки (его выдаёт наша
+ * страница, а вписать можно только в кабинете оплаты, где правка ссылки подписывается
  * кошельком). Эти двое закрывают и захват учётной записи, и «вставьте вот эту ссылку».
  */
 import { prisma } from "@/lib/prisma";
@@ -38,7 +38,7 @@ const SITE = process.env.PUBLIC_ORIGIN ?? "https://trientes.org";
 /** Постоянный адрес страницы личного приёма платежей: без токенов, вход обязателен. */
 export const personalPayPageUrl = (locale: string): string => `${SITE}/${locale}/cabinet/payments`;
 
-export type PersonalPlanDenial = "stale_login" | "code_required" | "same_link";
+export type PersonalPlanDenial = "stale_login" | "code_required" | "same_link" | "link_taken";
 
 export type PersonalPlan =
   | { kind: "install" }
@@ -51,8 +51,10 @@ export type PersonalPlanInput = {
   next: PayLinkRef;
   now: Date;
   freshLoginAt: Date | null;
-  /** Код из названия ссылки подтверждён (`titleHasCode`). */
+  /** Код привязки ссылки совпал с нашим (`bindMatches`). */
   codeOk: boolean;
+  /** Номер подключён к другой учётной записи или предприятию (В-7). */
+  takenElsewhere: boolean;
 };
 
 const within = (at: Date | null, ms: number, now: Date): boolean =>
@@ -76,6 +78,8 @@ export function planPersonalPayLink(input: PersonalPlanInput): PersonalPlan {
   const { current, next, now } = input;
   if (!within(input.freshLoginAt, FRESH_LOGIN_MS, now)) return { kind: "deny", reason: "stale_login" };
   if (personalCodeRequired() && !input.codeOk) return { kind: "deny", reason: "code_required" };
+  // После кода — по той же причине, что у предприятия (`planPayLinkChange`).
+  if (input.takenElsewhere) return { kind: "deny", reason: "link_taken" };
   if (current !== null && current.linkId === next.linkId) return { kind: "deny", reason: "same_link" };
   return current === null ? { kind: "install" } : { kind: "replace" };
 }
@@ -83,6 +87,7 @@ export function planPersonalPayLink(input: PersonalPlanInput): PersonalPlan {
 export type PersonalPayState = {
   link: {
     linkId: string;
+    bindCode: string | null;
     merchantId: string;
     merchantName: string;
     title: string | null;
@@ -101,6 +106,7 @@ export async function readPersonalPayState(userId: string): Promise<PersonalPayS
     where: { userId },
     select: {
       linkId: true,
+      bindCode: true,
       merchantId: true,
       merchantName: true,
       title: true,
@@ -125,6 +131,8 @@ export async function savePersonalLink(userId: string, linkId: string, info: Pay
   const now = new Date();
   const data = {
     linkId,
+    // Код привязки ложится вместе со ссылкой: его сверит суточная проверка (С-8).
+    bindCode: info.bind,
     merchantId: info.merchantId,
     merchantName: info.merchant,
     title: info.title || null,

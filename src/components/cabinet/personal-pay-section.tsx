@@ -24,6 +24,7 @@ import {
 export const PERSONAL_PAY_ERRORS = new Set([
   "unauth", "csrf", "empty", "bad_link", "too_many_checks",
   "link_missing", "link_off", "link_later", "stale_login", "code_required", "same_link",
+  "link_taken",
 ]);
 
 export function PersonalPaySection({
@@ -54,6 +55,8 @@ export function PersonalPaySection({
     checkedAt: string;
     disabled: boolean;
     hidden: boolean;
+    /** Почему ссылка скрыта: `missing`, `merchant_mismatch` или `bind_lost` (С-8). */
+    hiddenReason: string | null;
   } | null;
   loginFresh: boolean;
   reauthHref: string;
@@ -212,7 +215,13 @@ export function PersonalPaySection({
 
           {current.hidden ? (
             <p className="rounded-xl border border-red-500/30 bg-red-500/10 px-3 py-2 text-[12.5px] leading-snug text-red-300">
-              {t("hiddenNote")}
+              {t(
+                current.hiddenReason === "bind_lost"
+                  ? "hiddenBindLost"
+                  : current.hiddenReason === "merchant_mismatch"
+                    ? "hiddenMismatch"
+                    : "hiddenNote",
+              )}
             </p>
           ) : null}
           {current.disabled ? (

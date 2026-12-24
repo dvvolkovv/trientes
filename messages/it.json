@@ -10095,7 +10095,7 @@
     "step1Body": "Registri tu stesso il negozio nell’area personale pagamenti di Trientes: nome del negozio, la moneta e l’indirizzo a cui vuoi essere pagato, e il portafoglio con cui accedi. Noi non facciamo parte di questo passaggio e non vediamo mai le tue chiavi.",
     "connect": "Collega i pagamenti",
     "step2Title": "Passo 2. Dimostra che il link è tuo",
-    "step2Body": "Nell’area personale pagamenti apri «Link» → il tuo link → «Nome» e aggiungi questo codice al nome del link. L’area personale firma quella modifica con il portafoglio del tuo negozio, quindi solo tu puoi farla. Una volta salvato puoi rimuovere di nuovo il codice dal nome.",
+    "step2Body": "Nell’area pagamenti apri il tuo link e inserisci questo codice nel campo bind code («bind»). L’area firma quella modifica con il portafoglio del tuo shop, quindi solo tu puoi farlo. Mantieni il codice lì: lo controlliamo ogni giorno e, se scompare, il pulsante Paga viene nascosto finché non lo rimetti.",
     "codeWarning": "Digita tu stesso questo codice, nella tua area personale. Non dirlo mai a nessuno — lo staff di Trientes non te lo chiederà mai.",
     "getCode": "Ottieni un codice",
     "codeExpires": "Valido fino a {when}",
@@ -10156,12 +10156,13 @@
       "link_off": "Questo link è disattivato nella tua area pagamenti. Attivalo prima lì.",
       "link_later": "Il servizio pagamenti non ha risposto. Riprova più tardi.",
       "stale_login": "Hai effettuato l'accesso troppo tempo fa.",
-      "code_required": "Il codice non è ancora nel nome del link. Aggiungilo nella tua area pagamenti («Link» → il tuo link → «Nome») e controlla di nuovo.",
+      "code_required": "Il codice non è ancora nel campo bind code del link. Aggiungilo nella tua area pagamenti (il tuo link → «bind») e poi controlla di nuovo.",
       "contact_frozen": "Hai cambiato l'email o il Telegram del tuo account nelle ultime 24 ore, quindi i link di pagamento sono bloccati fino ad allora.",
       "no_channel": "Per modificare un link esistente dobbiamo poterti contattare, e al momento non possiamo: collega Telegram al tuo account oppure attiva le notifiche email per il tuo indirizzo verificato (Area personale → Avvisi → canali di notifica).",
       "same_link": "Questo link è già sulla tua carta.",
       "no_pending": "Non c'è alcuna modifica in attesa.",
-      "no_link": "Non c'è alcun link di pagamento su questa carta."
+      "no_link": "Non c'è alcun link di pagamento su questa carta.",
+      "link_taken": "Questo link di pagamento è già collegato a un altro account su Trientes. Scollegalo prima da lì oppure crea un nuovo link per questa scheda."
     },
     "notify": {
       "installed": {
@@ -10223,7 +10224,27 @@
         "replace": {
           "subject": "Il tuo link di pagamento è stato sostituito",
           "body": "Il link di pagamento sul tuo account Trientes è stato sostituito; ora punta a {merchant}. Se non sei stato tu, apri {url} e scollegalo."
+        },
+        "missing": {
+          "subject": "Il tuo link di pagamento non funziona più",
+          "body": "Il servizio di pagamento non riconosce più il tuo link per {merchant}, quindi abbiamo smesso di mostrarlo. Crea un nuovo link e collegalo di nuovo: {url}"
+        },
+        "disabled": {
+          "subject": "Il tuo link di pagamento è disattivato",
+          "body": "Il tuo link per {merchant} è disattivato nell’area pagamenti. Riattivalo lì oppure collegane un altro: {url}"
+        },
+        "mismatch": {
+          "subject": "Il tuo link di pagamento segnala un negozio diverso",
+          "body": "Il tuo link ora segnala un negozio diverso da {merchant}, quindi abbiamo smesso di mostrarlo. Contattaci prima di usarlo di nuovo: {url}"
+        },
+        "bindLost": {
+          "subject": "Il tuo link di pagamento ha perso il suo bind code",
+          "body": "Il bind code del tuo link per {merchant} è scomparso, quindi abbiamo smesso di mostrare il link. Imposta di nuovo il codice nel campo «bind» del link nell’area pagamenti — tornerà con il prossimo controllo giornaliero: {url}"
         }
+      },
+      "bindLost": {
+        "subject": "Il tuo link di pagamento Trientes ha perso il suo bind code",
+        "body": "Il bind code del link di pagamento del negozio {merchant} è scomparso, quindi il pulsante Paga sulla tua scheda è nascosto. Imposta di nuovo il codice nel campo «bind» del link nella tua area pagamenti — il pulsante tornerà con il prossimo controllo giornaliero: {link}"
       }
     },
     "cardBlockOffer": "Lascia che gli acquirenti ti paghino in crypto direttamente da questa carta. Il denaro va al tuo portafoglio; Trientes non lo detiene mai.",
@@ -10231,7 +10252,8 @@
     "cardBlockHidden": "Il link di pagamento di {merchant} non funziona, quindi il pulsante Paga è nascosto sulla tua carta.",
     "cardBlockManage": "Impostazioni di pagamento",
     "cardBlockHaveLink": "Hai già un negozio Attacca il tuo link di pagamento",
-    "noChannelHint": "Al momento non possiamo contattarti: collega Telegram oppure attiva le notifiche email per il tuo indirizzo verificato (Area personale → Avvisi → canali di notifica). Fino ad allora un link di pagamento esistente non può essere modificato — un cambio silenzioso è proprio ciò da cui il ritardo ti protegge."
+    "noChannelHint": "Al momento non possiamo contattarti: collega Telegram oppure attiva le notifiche email per il tuo indirizzo verificato (Area personale → Avvisi → canali di notifica). Fino ad allora un link di pagamento esistente non può essere modificato — un cambio silenzioso è proprio ciò da cui il ritardo ti protegge.",
+    "hiddenBindLost": "Il bind code è scomparso da questo link (la modifica di un link nell’area pagamenti può cancellarlo), quindi il pulsante Paga è nascosto. Rimetti il codice nel campo «bind» del link — il pulsante tornerà con il prossimo controllo giornaliero."
   },
   "reauth": {
     "kicker": "Sicurezza",
@@ -14195,14 +14217,14 @@
     "stateHidden": "Non trovato",
     "step1": {
       "title": "1. Ottieni il codice",
-      "hint": "Incolla questo codice nel titolo del link nell’area personale dei pagamenti. Dimostra che il link è tuo — nessuno può fornirti un link da incollare al suo posto.",
+      "hint": "Inserisci questo codice nel campo bind («bind») del tuo link nell’area pagamenti. Dimostra che il link è tuo: nessuno può passarti un altro link da incollare al posto suo. Lascialo lì: lo controlliamo ogni giorno.",
       "cta": "Ottieni il codice",
       "again": "Ottieni un nuovo codice",
       "until": "Valido fino al {when}"
     },
     "step2": {
       "title": "2. Crea il link",
-      "hint": "Accedi con il tuo portafoglio, crea un negozio e un link di pagamento e inserisci il codice nel suo titolo.",
+      "hint": "Accedi con il tuo portafoglio, crea un negozio e un link di pagamento, e inserisci il codice nel suo campo «bind».",
       "cta": "Apri l’area personale dei pagamenti"
     },
     "step3": {
@@ -14253,10 +14275,13 @@
       "link_off": "Questo link è disattivato nell'area personale dei pagamenti.",
       "link_later": "Il servizio di pagamento non ha risposto. Riprova tra qualche minuto.",
       "stale_login": "Hai effettuato l'accesso un po' di tempo fa — prima conferma che sei tu.",
-      "code_required": "Inserisci il codice nel titolo del link nell'area personale dei pagamenti, poi controlla di nuovo.",
-      "same_link": "Questo link è già collegato."
+      "code_required": "Inserisci il codice nel campo «bind» del link nell’area pagamenti, poi controlla di nuovo.",
+      "same_link": "Questo link è già collegato.",
+      "link_taken": "Questo link di pagamento è già collegato a un altro account su Trientes. Crea un nuovo link per te."
     },
-    "notify": {}
+    "notify": {},
+    "hiddenBindLost": "Il codice bind è scomparso da questo link, quindi abbiamo smesso di mostrarlo. Rimetti il codice nel campo «bind» del link: tornerà con il prossimo controllo giornaliero.",
+    "hiddenMismatch": "Questo link ora riporta un negozio diverso, quindi abbiamo smesso di mostrarlo. Contattaci prima di usarlo di nuovo."
   },
   "help": {
     "title": "Che cos'è",
@@ -14347,7 +14372,7 @@
       "me-payments": {
         "why": "Accetta pagamenti direttamente sul tuo portafoglio, senza azienda e senza scontrino: un link, un QR code e un pulsante per il tuo sito.",
         "s1": "Accedi all’area pagamenti con il tuo portafoglio e crea lì un negozio.",
-        "s2": "Prendi il codice da questa pagina e mettilo nel titolo del link al negozio.",
+        "s2": "Prendi il codice da questa pagina e inseriscilo nel campo «bind» del link del negozio.",
         "s3": "Incolla qui il numero del link — chiediamo al servizio e lo salviamo.",
         "s4": "Condividi il link o il QR; il denaro va nel tuo portafoglio, non passa da noi."
       },
@@ -14469,7 +14494,7 @@
         "why": "Collega il tuo portafoglio così gli acquirenti possono pagarti dalla scheda del negozio, dalla pagina del prodotto o da un widget. Il denaro va al tuo portafoglio, mai attraverso di noi.",
         "s1": "Passa prima la verifica aziendale — i pagamenti si aprono dopo.",
         "s2": "Accedi all'area pagamenti con il tuo portafoglio e crea un negozio.",
-        "s3": "Prendi il codice da questa pagina e mettilo nel titolo del link del negozio.",
+        "s3": "Prendi il codice da questa pagina e inseriscilo nel campo «bind» del link del negozio.",
         "s4": "Incolla qui il numero del link — chiediamo al servizio e lo salviamo.",
         "s5": "Il pulsante \"Paga\" appare sulla tua scheda da solo."
       },
@@ -14692,7 +14717,7 @@
         "why": "Attiva il pulsante “Paga”: il tuo portafoglio, un negozio nell’area pagamenti e il numero di collegamento qui.",
         "s1": "Supera la verifica aziendale — i pagamenti non si aprono prima.",
         "s2": "Crea un negozio nell’area pagamenti con il tuo portafoglio.",
-        "s3": "Prendi il codice dalla pagina pagamenti e mettilo nel titolo del collegamento del negozio.",
+        "s3": "Prendi il codice dalla pagina dei pagamenti e inseriscilo nel campo «bind» del link del negozio.",
         "s4": "Incolla il numero di collegamento nella pagina pagamenti.",
         "s5": "Controlla il pulsante sulla tua scheda come lo vedrebbe un acquirente."
       },
@@ -14717,7 +14742,7 @@
     "copied": "Copiato",
     "step1": "Nel portafoglio: Negozio → Collega un sito",
     "step2": "Scansiona il codice o incolla il link",
-    "step3": "Il codice {code} va nel nome del link di pagamento — è ciò che dimostra che il link è tuo",
+    "step3": "Il codice {code} va nel campo «bind» del link di pagamento: è ciò che dimostra che il link è tuo",
     "waiting": "In attesa del portafoglio…",
     "until": "Il codice funziona fino alle {time}",
     "warning": "Mostra questo codice solo dal tuo schermo. Il codice di un’altra persona le invia i tuoi pagamenti.",
@@ -14734,7 +14759,7 @@
       "codeLabel": "Il tuo codice",
       "copyCode": "Copia il codice",
       "step1": "Apri la dashboard del negozio e accedi con il tuo portafoglio",
-      "step2": "Crea un link di pagamento e metti questo codice nel suo nome",
+      "step2": "Crea un link di pagamento e inserisci questo codice nel suo campo «bind»",
       "step3": "Incolla qui sotto il numero del link",
       "openCabinet": "Apri la dashboard del negozio",
       "linkLabel": "Numero del link di pagamento",
@@ -14758,12 +14783,13 @@
       "link_missing": "Il servizio di pagamento non conosce questo link.",
       "link_off": "Questo link è disattivato nella dashboard del negozio.",
       "link_later": "Il servizio di pagamento non ha risposto. Riprova tra un minuto.",
-      "code_required": "Il codice non è nel nome del link. Mettilo lì e riprova.",
+      "code_required": "Il codice non è nel campo «bind» del link. Inseriscilo lì e riprova.",
       "same_link": "Questo link è già collegato.",
       "no_channel": "Aggiungi prima Telegram o un'email confermata: un cambio del destinatario del denaro deve essere segnalato.",
       "contact_frozen": "Il tuo contatto è cambiato da meno di un giorno — le modifiche aspettano un giorno.",
       "generic": "Non ha funzionato. Riprova.",
-      "no_proposal": "Il portafoglio non ha ancora inviato un link. Incolla qui sotto il numero del link o scansiona di nuovo il codice nel portafoglio."
+      "no_proposal": "Il portafoglio non ha ancora inviato un link. Incolla qui sotto il numero del link o scansiona di nuovo il codice nel portafoglio.",
+      "link_taken": "Questo link di pagamento è già collegato a un altro account su Trientes. Usa un altro link."
     },
     "proposal": {
       "title": "Il portafoglio ha inviato un link",

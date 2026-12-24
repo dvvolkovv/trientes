@@ -10095,7 +10095,7 @@
     "step1Body": "Trgovinu registrirate sami u Trientes platnom računu: naziv trgovine, kovanicu i adresu na koju želite primati plaćanje te novčanik kojim se prijavljujete. Mi nismo dio tog koraka i nikada ne vidimo vaše ključeve.",
     "connect": "Povežite plaćanja",
     "step2Title": "Korak 2. Dokažite da je poveznica vaša",
-    "step2Body": "U platnom računu otvoriti «Poveznice» → svoju poveznicu → «Naziv» i dodati ovaj kod u naziv poveznice. Račun potpisuje to uređivanje vašim novčanikom trgovine, tako da to možete učiniti samo vi. Nakon spremanja kod opet možete ukloniti iz naziva.",
+    "step2Body": "U platnom računu otvorite svoju poveznicu i unesite ovaj kod u polje za bind kod («bind»). Račun potpisuje tu izmjenu vašim novčanikom trgovine, tako da je samo vi možete napraviti. Ostavite kod tamo: provjeravamo ga svaki dan, i ako nestane, gumb „Pay“ je skriven dok ga ponovno ne unesete.",
     "codeWarning": "Ovaj kod unosite sami, u vlastitom računu. Nikada ga nikome ne otkrivati — Trientes osoblje ga nikada ne traži.",
     "getCode": "Dohvatite kod",
     "codeExpires": "Vrijedi do {when}",
@@ -10156,12 +10156,13 @@
       "link_off": "Ova je poveznica isključena u vašem platnom računu. Najprije je ondje uključiti.",
       "link_later": "Usluga plaćanja nije odgovorila. Pokušajte ponovno kasnije.",
       "stale_login": "Prijava je prestara.",
-      "code_required": "Koda još nema u nazivu poveznice. Dodati ga u svom platnom računu («Poveznice» → vaša poveznica → «Naziv») i ponovno provjeriti.",
+      "code_required": "Koda još nema u polju za bind kod («bind») ove poveznice. Dodajte je u svom platnom računu (vaša poveznica → «bind») i pokušajte ponovno.",
       "contact_frozen": "Promijenili ste e-poštu ili Telegram svojeg računa u posljednja 24 sata, zato su poveznice za plaćanje zamrznute do tada.",
       "no_channel": "Da bismo promijenili postojeću poveznicu, moramo vas moći kontaktirati, a trenutačno ne možemo: povezati Telegram s računom ili uključiti obavijesti e-poštom za svoju potvrđenu adresu (Moj račun → Upozorenja → kanali obavijesti).",
       "same_link": "Ta je poveznica već na vašoj kartici.",
       "no_pending": "Nema promjene na čekanju.",
-      "no_link": "Na ovoj kartici nema poveznice za plaćanje."
+      "no_link": "Na ovoj kartici nema poveznice za plaćanje.",
+      "link_taken": "Ova platna poveznica već je povezana s drugim računom na Trientesu. Najprije je ondje odspojite ili za ovu karticu izradite novu poveznicu."
     },
     "notify": {
       "installed": {
@@ -10223,7 +10224,27 @@
         "replace": {
           "subject": "Vaša poveznica za plaćanje je zamijenjena",
           "body": "Poveznica za plaćanje na vašem Trientes računu je zamijenjena; sada vodi na {merchant}. Ako to niste bili vi, otvorite {url} i odspojite je."
+        },
+        "missing": {
+          "subject": "Vaša platna poveznica više ne radi",
+          "body": "Platna usluga više ne prepoznaje vašu poveznicu za {merchant}, pa smo je prestali prikazivati. Izradite novu poveznicu i ponovno je povežite: {url}"
+        },
+        "disabled": {
+          "subject": "Vaša platna poveznica je isključena",
+          "body": "Vaša poveznica za {merchant} isključena je u platnom računu. Ondje je ponovno uključite ili povežite neku drugu: {url}"
+        },
+        "mismatch": {
+          "subject": "Vaša platna poveznica prijavljuje drugu trgovinu",
+          "body": "Vaša poveznica sada prijavljuje trgovinu različitu od {merchant}, pa smo je prestali prikazivati. Molimo kontaktirajte nas prije nego što je ponovno upotrijebite: {url}"
+        },
+        "bindLost": {
+          "subject": "Vaša platna poveznica je izgubila svoj bind kod",
+          "body": "Bind kod vaše poveznice za {merchant} je nestao, pa smo prestali prikazivati poveznicu. Ponovno postavite kod u polje «bind» te poveznice u platnom računu — vratit će se pri sljedećoj dnevnoj provjeri: {url}"
         }
+      },
+      "bindLost": {
+        "subject": "Vaša Trientes platna poveznica je izgubila svoj bind kod",
+        "body": "Bind kod platne poveznice trgovine {merchant} je nestao, pa je gumb „Pay“ na vašoj kartici skriven. Ponovno postavite kod u polje «bind» te poveznice u svom platnom računu — gumb će se vratiti pri sljedećoj dnevnoj provjeri: {link}"
       }
     },
     "cardBlockOffer": "Neka kupci plate u kriptovaluti izravno s ove kartice. Novac ide u vaš vlastiti novčanik; Trientes ga nikada ne drži.",
@@ -10231,7 +10252,8 @@
     "cardBlockHidden": "Poveznica za plaćanje od {merchant} ne radi, zato je gumb Plati skriven na vašoj kartici.",
     "cardBlockManage": "Postavke plaćanja",
     "cardBlockHaveLink": "Već imate trgovinu? Zalijepite svoju poveznicu za plaćanje",
-    "noChannelHint": "Trenutačno vas ne možemo kontaktirati: povezati Telegram ili uključiti obavijesti e-poštom za svoju potvrđenu adresu (Moj račun → Upozorenja → kanali obavijesti). Dok se to ne učini, postojeća platna poveznica ne može se mijenjati — tihi ječka promjena upravo ono od čega vas ova odgoda štiti."
+    "noChannelHint": "Trenutačno vas ne možemo kontaktirati: povezati Telegram ili uključiti obavijesti e-poštom za svoju potvrđenu adresu (Moj račun → Upozorenja → kanali obavijesti). Dok se to ne učini, postojeća platna poveznica ne može se mijenjati — tihi ječka promjena upravo ono od čega vas ova odgoda štiti.",
+    "hiddenBindLost": "Bind kod je nestao iz ove poveznice (uređivanje poveznice u platnom računu može ga izbrisati), pa je gumb „Pay“ skriven. Vratite kod u polje «bind» poveznice — gumb će se vratiti pri sljedećoj dnevnoj provjeri."
   },
   "reauth": {
     "kicker": "Sigurnost",
@@ -14195,14 +14217,14 @@
     "stateHidden": "Nije pronađeno",
     "step1": {
       "title": "1. Preuzeti kod",
-      "hint": "Zalijepiti ovaj kod u naslov poveznice u platnom računu. On potvrđuje da je poveznica vaša — nitko vam ne može podvaliti drugu poveznicu za lijepljenje.",
+      "hint": "Unesite ovaj kod u polje bind («bind») svoje poveznice u platnom kabinetu. Time se dokazuje da je poveznica vaša — nitko vam ne može podvaliti drugu poveznicu za lijepljenje. Ostavite ga tamo: provjeravamo ga svaki dan.",
       "cta": "Preuzeti kod",
       "again": "Preuzeti novi kod",
       "until": "Vrijedi do {when}"
     },
     "step2": {
       "title": "2. Izraditi poveznicu",
-      "hint": "Prijaviti se svojim novčanikom, izraditi trgovinu i poveznicu za plaćanje te unijeti kod u njezin naslov.",
+      "hint": "Prijavite se svojim novčanikom, izradite trgovinu i platnu poveznicu te unesite kod u njezino polje «bind».",
       "cta": "Otvoriti platni račun"
     },
     "step3": {
@@ -14253,10 +14275,13 @@
       "link_off": "Ova je poveznica isključena u platnom računu.",
       "link_later": "Platna usluga nije odgovorila. Pokušajte ponovno za nekoliko minuta.",
       "stale_login": "Prijavili ste se prije nekog vremena — najprije potvrdite da ste to vi.",
-      "code_required": "Unijeti kod u naslov poveznice u platnom računu, zatim ponovno provjeriti.",
-      "same_link": "Ova poveznica je već povezana."
+      "code_required": "Unesite kod u polje «bind» poveznice u platnom kabinetu, a zatim ponovno provjerite.",
+      "same_link": "Ova poveznica je već povezana.",
+      "link_taken": "Ova platna poveznica je već povezana s drugim računom na Trientesu. Izradite novu poveznicu za sebe."
     },
-    "notify": {}
+    "notify": {},
+    "hiddenBindLost": "Kod bind je nestao iz ove poveznice, pa je više ne prikazujemo. Vratite kod u polje «bind» poveznice — vratit će se pri sljedećoj dnevnoj provjeri.",
+    "hiddenMismatch": "Ova poveznica sada prijavljuje drugu trgovinu, pa je više ne prikazujemo. Molimo kontaktirajte nas prije ponovne upotrebe."
   },
   "help": {
     "title": "Što je ovo?",
@@ -14347,7 +14372,7 @@
       "me-payments": {
         "why": "Prima uplate izravno u vaš vlastiti novčanik, bez tvrtke i bez računa: poveznica, QR kod i gumb za vašu stranicu.",
         "s1": "Prijaviti se u platni moj račun sa svojim novčanikom i tamo izraditi trgovinu.",
-        "s2": "Preuzeti kod s ove stranice i staviti ga u naslov poveznice na trgovinu.",
+        "s2": "Uzmite kod s ove stranice i unesite ga u polje «bind» poveznice trgovine.",
         "s3": "Zalijepiti broj poveznice ovdje — mi pitamo uslugu i spremamo ga.",
         "s4": "Podijeliti poveznicu ili QR; novac ide u vaš novčanik, ne prolazi preko nas."
       },
@@ -14469,7 +14494,7 @@
         "why": "Povezuje vaš vlastiti novčanik kako bi vas kupci mogli platiti s kartice trgovine, stranice proizvoda ili widgeta. Novac ide u vaš novčanik, nikada preko nas.",
         "s1": "Najprije proći poslovnu verifikaciju — plaćanja se otvaraju nakon toga.",
         "s2": "Prijaviti se u platni moj račun svojim novčanikom i stvoriti trgovinu.",
-        "s3": "Uzeti kod s ove stranice i staviti ga u naslov poveznice trgovine.",
+        "s3": "Uzmite kod s ove stranice i unesite ga u polje «bind» poveznice trgovine.",
         "s4": "Zalijepiti broj poveznice ovdje — mi ćemo pitati servis i spremiti ga.",
         "s5": "Gumb „Pay” pojavljuje se na vašoj kartici sam od sebe."
       },
@@ -14692,7 +14717,7 @@
         "why": "Uključuje gumb „Pay”: vaš novčanik, trgovinu u platnom računu i broj poveznice ovdje.",
         "s1": "Proći poslovnu verifikaciju — plaćanja se ne otvaraju prije toga.",
         "s2": "Kreirati trgovinu u platnom računu s vašim novčanikom.",
-        "s3": "Uzeti kod sa stranice plaćanja u naslov poveznice trgovine.",
+        "s3": "Uzmite kod sa stranice plaćanja i unesite ga u polje «bind» poveznice trgovine.",
         "s4": "Zalijepiti broj poveznice na stranicu plaćanja.",
         "s5": "Provjeriti gumb na vlastitoj kartici kao što bi ga vidio kupac."
       },
@@ -14717,7 +14742,7 @@
     "copied": "Kopirano",
     "step1": "U novčaniku: Trgovina → Povezati stranicu",
     "step2": "Skenirati kod ili zalijepiti poveznicu",
-    "step3": "Kod {code} ide u naziv poveznice za plaćanje — time se dokazuje da je poveznica vaša",
+    "step3": "Kod {code} ide u polje «bind» platne poveznice — to dokazuje da je poveznica vaša",
     "waiting": "Čeka se novčanik…",
     "until": "Kod vrijedi do {time}",
     "warning": "Prikazati ovaj kod samo sa svojeg zaslona. Tuđi kod toj osobi daje vaše uplate.",
@@ -14734,7 +14759,7 @@
       "codeLabel": "Vaš kod",
       "copyCode": "Kopirati kod",
       "step1": "Otvoriti nadzornu ploču trgovine i prijaviti se novčanikom",
-      "step2": "Stvoriti poveznicu za plaćanje i staviti ovaj kod u njezin naziv",
+      "step2": "Izraditi platnu poveznicu i unijeti ovaj kod u njezino polje «bind»",
       "step3": "Zalijepiti broj poveznice ispod",
       "openCabinet": "Otvoriti nadzornu ploču trgovine",
       "linkLabel": "Broj poveznice za plaćanje",
@@ -14758,12 +14783,13 @@
       "link_missing": "Servis za plaćanje ne poznaje ovu poveznicu.",
       "link_off": "Ova poveznica je isključena u nadzornoj ploči trgovine.",
       "link_later": "Servis za plaćanje nije odgovorio. Pokušati ponovno za minutu.",
-      "code_required": "Koda nema u nazivu poveznice. Staviti ga ondje i pokušati ponovno.",
+      "code_required": "Kod nije u polju «bind» poveznice. Unesite ga tamo i pokušajte ponovno.",
       "same_link": "Ova poveznica je već povezana.",
       "no_channel": "Najprije dodati Telegram ili potvrđenu e‑poštu: promjenu primatelja novca treba primijetiti.",
       "contact_frozen": "Vaš je kontakt promijenjen prije manje od jednog dana — promjene čekaju jedan dan.",
       "generic": "To nije uspjelo. Pokušati ponovno.",
-      "no_proposal": "Novčanik još nije poslao poveznicu. Zalijepite broj poveznice u nastavku ili ponovno skenirajte kôd u novčaniku."
+      "no_proposal": "Novčanik još nije poslao poveznicu. Zalijepite broj poveznice u nastavku ili ponovno skenirajte kôd u novčaniku.",
+      "link_taken": "Ova platna poveznica je već povezana s drugim računom na Trientesu. Uzmite drugu poveznicu."
     },
     "proposal": {
       "title": "Novčanik je poslao poveznicu",

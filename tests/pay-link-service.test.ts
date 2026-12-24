@@ -54,12 +54,28 @@ describe("разбор ответа службы оплаты", () => {
     expect(parseLinkPayload({ ...good, title: "x".repeat(201) })).toBeNull();
   });
 
-  it("имя и название чистятся, но полное название остаётся для поиска кода", () => {
+  it("имя и название чистятся и режутся для показа", () => {
     const long = `${"a".repeat(150)} ABCD2345`;
     const r = parseLinkPayload({ ...good, merchant: "Coffee‮House", title: long });
     expect(r && "info" in r && r.info.merchant).toBe("CoffeeHouse");
     expect(r && "info" in r && r.info.title.length).toBe(80);
-    expect(r && "info" in r && r.info.rawTitle).toBe(long);
+  });
+
+  it("код привязки: нет поля — null, есть — как прислали", () => {
+    const none = parseLinkPayload(good);
+    expect(none && "info" in none && none.info.bind).toBeNull();
+    const set = parseLinkPayload({ ...good, bind: "ABCD2345" });
+    expect(set && "info" in set && set.info.bind).toBe("ABCD2345");
+    const dashed = parseLinkPayload({ ...good, bind: "shop_main-1" });
+    expect(dashed && "info" in dashed && dashed.info.bind).toBe("shop_main-1");
+  });
+
+  it("код привязки не той формы — не ответ, а не «код снят»", () => {
+    expect(parseLinkPayload({ ...good, bind: "" })).toBeNull();
+    expect(parseLinkPayload({ ...good, bind: "с пробелом" })).toBeNull();
+    expect(parseLinkPayload({ ...good, bind: "x".repeat(65) })).toBeNull();
+    expect(parseLinkPayload({ ...good, bind: 123 })).toBeNull();
+    expect(parseLinkPayload({ ...good, bind: null })).toBeNull();
   });
 
   it("не объект — не ответ", () => {

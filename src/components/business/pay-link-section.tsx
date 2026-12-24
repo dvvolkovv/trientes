@@ -27,7 +27,7 @@ import {
 export const KNOWN_ERRORS = new Set([
   "unauth", "not_found", "suspended", "csrf", "empty", "bad_link", "too_many_checks",
   "link_missing", "link_off", "link_later", "stale_login", "code_required",
-  "contact_frozen", "no_channel", "same_link", "no_pending", "no_link",
+  "contact_frozen", "no_channel", "same_link", "no_pending", "no_link", "link_taken",
 ]);
 
 export function PayLinkSection({
@@ -168,7 +168,13 @@ export function PayLinkSection({
           </dl>
           {current.hidden ? (
             <p className="rounded-xl border border-red-500/30 bg-red-500/10 px-3 py-2 text-[12.5px] leading-snug text-red-300">
-              {t(current.hiddenReason === "merchant_mismatch" ? "hiddenMismatch" : "hiddenMissing")}
+              {t(
+                current.hiddenReason === "merchant_mismatch"
+                  ? "hiddenMismatch"
+                  : current.hiddenReason === "bind_lost"
+                    ? "hiddenBindLost"
+                    : "hiddenMissing",
+              )}
             </p>
           ) : null}
           {current.disabled ? (

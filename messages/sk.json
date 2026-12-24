@@ -10095,7 +10095,7 @@
     "step1Body": "Obchod si zaregistrujete sami vo firemnom platobnom účte Trientes: názov shopu, minca a adresa, na ktorú chcete dostávať platby, a peňaženka, s ktorou sa prihlasujete. My sa tohto kroku nezúčastňujeme a vaše kľúče nikdy nevidíme.",
     "connect": "Pripojiť platby",
     "step2Title": "Krok 2. Overte, že odkaz je váš",
-    "step2Body": "Vo firemnom platobnom účte otvorte «Links» → váš link → «Name» a pridajte tento kód k názvu linku. Účet túto úpravu podpisuje peňaženkou vášho shopu, takže to môžete urobiť len vy. Po uložení môžete kód z názvu zase odstrániť.",
+    "step2Body": "Vo vašom platobnom účte otvorte svoj odkaz a vložte tento kód do poľa bind code („bind“). Účet podpíše túto úpravu peňaženkou vášho obchodu, takže ju môžete vykonať iba vy. Kód tam nechajte: kontrolujeme ho každý deň a ak zmizne, tlačidlo «Oplatíť» sa skryje, kým ho znova nevložíte.",
     "codeWarning": "Tento kód zadávate sami, vo svojom účte. Nikomu ho nikdy neprezrádzajte — tím Trientes ho od vás nikdy nebude žiadať.",
     "getCode": "Získať kód",
     "codeExpires": "Platné do {when}",
@@ -10156,12 +10156,13 @@
       "link_off": "Tento link je vo vašom firemnom platobnom účte vypnutý. Najskôr ho tam zapnite.",
       "link_later": "Platobná služba neodpovedala. Skúste to neskôr.",
       "stale_login": "Prihlásili ste sa príliš dávno.",
-      "code_required": "Kód zatiaľ nie je v názve linku. Pridajte ho vo svojom firemnom platobnom účte («Links» → váš link → «Name») a skontrolujte znova.",
+      "code_required": "Kód ešte nie je v poli bind code odkazu. Pridajte ho vo svojom platobnom účte (váš odkaz → „bind“) a skúste to znova.",
       "contact_frozen": "Za posledných 24 hodín ste zmenili e‑mail alebo Telegram svojho účtu, preto sú platobné odkazy do tej doby zmrazené.",
       "no_channel": "Aby sme mohli zmeniť existujúci link, musíme sa k vám vedieť dostať, a momentálne nevieme: prepojte svoj účet s Telegramom alebo zapnite emailové upozornenia pre svoju overenú adresu (Môj účet → Upozornenia → komunikačné kanály).",
       "same_link": "Tento odkaz už je na vašej karte.",
       "no_pending": "Nie je žiadna čakajúca zmena.",
-      "no_link": "Na tejto karte nie je žiadny platobný odkaz."
+      "no_link": "Na tejto karte nie je žiadny platobný odkaz.",
+      "link_taken": "Tento platobný odkaz je už pripojený k inému účtu na Trientes. Najskôr ho tam odpojte alebo vytvorte nový odkaz pre túto kartu."
     },
     "notify": {
       "installed": {
@@ -10223,7 +10224,27 @@
         "replace": {
           "subject": "Váš platobný odkaz bol nahradený",
           "body": "Platobný odkaz vo vašom účte Trientes bol nahradený; teraz smeruje na {merchant}. Ak ste to neboli vy, otvorte {url} a odpojte ho."
+        },
+        "missing": {
+          "subject": "Váš platobný odkaz už nefunguje",
+          "body": "Platobná služba už nepozná váš odkaz pre {merchant}, preto sme ho prestali zobrazovať. Vytvorte nový odkaz a znova ho pripojte: {url}"
+        },
+        "disabled": {
+          "subject": "Váš platobný odkaz je vypnutý",
+          "body": "Váš odkaz pre {merchant} je v platobnom účte vypnutý. Zapnite ho tam znova alebo pripojte iný: {url}"
+        },
+        "mismatch": {
+          "subject": "Váš platobný odkaz hlási iný obchod",
+          "body": "Váš odkaz teraz hlási obchod iný než {merchant}, preto sme ho prestali zobrazovať. Pred ďalším použitím nás, prosím, kontaktujte: {url}"
+        },
+        "bindLost": {
+          "subject": "Váš platobný odkaz stratil svoj bind kód",
+          "body": "Bind kód vášho odkazu pre {merchant} zmizol, preto sme prestali odkaz zobrazovať. Nastavte kód znova v poli odkazu «bind» v platobnom účte — vráti sa pri ďalšej dennej kontrole: {url}"
         }
+      },
+      "bindLost": {
+        "subject": "Váš platobný odkaz Trientes stratil svoj bind kód",
+        "body": "Bind kód platobného odkazu obchodu {merchant} zmizol, preto je tlačidlo «Oplatit» na vašej karte skryté. Nastavte kód znova v poli odkazu «bind» vo vašom platobnom účte — tlačidlo sa vráti pri ďalšej dennej kontrole: {link}"
       }
     },
     "cardBlockOffer": "Umožnite kupujúcim zaplatiť vám v kryptomenách priamo z tejto karty. Peniaze idú do vašej vlastnej peňaženky; Trientes ich nikdy nedrží.",
@@ -10231,7 +10252,8 @@
     "cardBlockHidden": "Platobný odkaz {merchant} nefunguje, preto je na vašej karte skryté tlačidlo Zaplatiť.",
     "cardBlockManage": "Nastavenia platieb",
     "cardBlockHaveLink": "Už máte obchod? Vložte svoj platobný odkaz",
-    "noChannelHint": "Momentálne sa k vám nevieme dostať: prepojte Telegram alebo zapnite emailové upozornenia pre svoju overenú adresu (Môj účet → Upozornenia → komunikačné kanály). Dovtedy nie je možné meniť existujúci platobný link — práve pred tichou zmenou vás táto čakacia doba chráni."
+    "noChannelHint": "Momentálne sa k vám nevieme dostať: prepojte Telegram alebo zapnite emailové upozornenia pre svoju overenú adresu (Môj účet → Upozornenia → komunikačné kanály). Dovtedy nie je možné meniť existujúci platobný link — práve pred tichou zmenou vás táto čakacia doba chráni.",
+    "hiddenBindLost": "Bind kód z tohto odkazu zmizol (úprava odkazu v platobnom účte ho môže vymazať), preto je tlačidlo «Oplatit» skryté. Vložte kód späť do poľa odkazu «bind» — tlačidlo sa vráti pri ďalšej dennej kontrole."
   },
   "reauth": {
     "kicker": "Zabezpečenie",
@@ -14195,14 +14217,14 @@
     "stateHidden": "Nenašlo sa",
     "step1": {
       "title": "1. Získajte kód",
-      "hint": "Vložte tento kód do názvu odkazu v platobnom účte. Potvrdzuje, že odkaz je váš — nikto vám nemôže podstrčiť iný odkaz na vloženie.",
+      "hint": "Vložte tento kód do poľa bind kód («bind») vášho odkazu v platobnom účte. Potvrdzuje, že odkaz je váš — nikto vám nemôže podsunúť iný odkaz na vloženie. Nechajte ho tam: kontrolujeme ho každý deň.",
       "cta": "Získať kód",
       "again": "Získať nový kód",
       "until": "Platný do {when}"
     },
     "step2": {
       "title": "2. Vytvorte odkaz",
-      "hint": "Prihláste sa cez svoju peňaženku, vytvorte obchod a platobný odkaz a vložte kód do jeho názvu.",
+      "hint": "Prihláste sa pomocou vašej peňaženky, vytvorte obchod a platobný odkaz a vložte kód do jeho poľa «bind».",
       "cta": "Otvoriť môj platobný účet"
     },
     "step3": {
@@ -14253,10 +14275,13 @@
       "link_off": "Tento odkaz je v mojom platobnom účte vypnutý.",
       "link_later": "Platobná služba neodpovedala. Skúste znova o pár minút.",
       "stale_login": "Prihlásili ste sa pred dlhším časom — najprv potvrďte, že ste to vy.",
-      "code_required": "Zadajte kód do názvu odkazu v mojom platobnom účte a potom skontrolujte znova.",
-      "same_link": "Táto linka je už pripojená."
+      "code_required": "Vložte kód do poľa «bind» odkazu v platobnom účte a potom skontrolujte znova.",
+      "same_link": "Táto linka je už pripojená.",
+      "link_taken": "Tento platobný odkaz je už pripojený k inému účtu na Trientes. Vytvorte si nový odkaz."
     },
-    "notify": {}
+    "notify": {},
+    "hiddenBindLost": "Bind kód z tohto odkazu zmizol, preto sme ho prestali zobrazovať. Vložte kód späť do poľa odkazu «bind» — vráti sa pri ďalšej dennej kontrole.",
+    "hiddenMismatch": "Tento odkaz teraz hlási iný obchod, preto sme ho prestali zobrazovať. Pred ďalším použitím nás, prosím, kontaktujte."
   },
   "help": {
     "title": "Čo je to",
@@ -14347,7 +14372,7 @@
       "me-payments": {
         "why": "Prijíma platby priamo do vašej vlastnej peňaženky, bez firmy a bez kontroly: odkaz, QR kód a tlačidlo pre váš web.",
         "s1": "Prihláste sa do platobného môjho účtu pomocou peňaženky a vytvorte si tam obchod.",
-        "s2": "Vezmite kód z tejto stránky a vložte ho do názvu odkazu na obchod.",
+        "s2": "Vezmite kód z tejto stránky a vložte ho do poľa «bind» odkazu na obchod.",
         "s3": "Vložte sem číslo odkazu — službu sa opýtame a uložíme ho.",
         "s4": "Zdieľajte odkaz alebo QR; peniaze idú do vašej peňaženky, nejdú cez nás."
       },
@@ -14469,7 +14494,7 @@
         "why": "Pripája vašu vlastnú peňaženku, aby vám kupujúci mohli zaplatiť z karty obchodu, stránky produktu alebo widgetu. Peniaze idú do vašej peňaženky, nikdy cez nás.",
         "s1": "Najprv prejdite firemným overením — platby sa otvoria po ňom.",
         "s2": "Prihláste sa do platobného môjho účtu svojou peňaženkou a vytvorte obchod.",
-        "s3": "Vezmite kód z tejto stránky a vložte ho do názvu odkazu na obchod.",
+        "s3": "Vezmite kód z tejto stránky a vložte ho do poľa «bind» odkazu na obchod.",
         "s4": "Vložte sem číslo odkazu — službu sa opýtame a uložíme ho.",
         "s5": "Tlačidlo „Oplatíť“ sa na vašej karte zobrazí samo."
       },
@@ -14692,7 +14717,7 @@
         "why": "Zapína tlačidlo „Opłatiť“: vaša peňaženka, obchod v platobnom účte a číslo odkazu tu.",
         "s1": "Prejdite firemným overením — platby sa predtým neotvoria.",
         "s2": "Vytvorte obchod v platobnom účte s vašou peňaženkou.",
-        "s3": "Zoberte kód zo stránky platieb do názvu odkazu obchodu.",
+        "s3": "Vezmite kód z platobnej stránky a vložte ho do poľa «bind» odkazu na obchod.",
         "s4": "Vložte číslo odkazu do stránky platieb.",
         "s5": "Skontrolujte tlačidlo na vlastnej karte tak, ako by ho videl kupujúci."
       },
@@ -14717,7 +14742,7 @@
     "copied": "Skopírované",
     "step1": "V peňaženke: Obchod → Pripojiť stránku",
     "step2": "Naskenujte kód alebo vložte odkaz",
-    "step3": "Kód {code} sa zadáva do názvu platobného odkazu — tým sa preukazuje, že odkaz je váš",
+    "step3": "Kód {code} patrí do poľa «bind» platobného odkazu — to je to, čo dokazuje, že odkaz je váš",
     "waiting": "Čaká sa na peňaženku…",
     "until": "Kód platí do {time}",
     "warning": "Ukazujte tento kód iba z vlastnej obrazovky. Cudzí kód priraďuje vaše platby niekomu inému.",
@@ -14734,7 +14759,7 @@
       "codeLabel": "Váš kód",
       "copyCode": "Kopírovať kód",
       "step1": "Otvorte nástenku obchodu a prihláste sa so svojou peňaženkou",
-      "step2": "Vytvorte platobný odkaz a vložte tento kód do jeho názvu",
+      "step2": "Vytvorte platobný odkaz a vložte tento kód do jeho poľa «bind»",
       "step3": "Vložte číslo odkazu nižšie",
       "openCabinet": "Otvoriť nástenku obchodu",
       "linkLabel": "Číslo platobného odkazu",
@@ -14758,12 +14783,13 @@
       "link_missing": "Platobná služba tento odkaz nepozná.",
       "link_off": "Tento odkaz je v nástenke obchodu vypnutý.",
       "link_later": "Platobná služba neodpovedala. Skúste to o minútu znova.",
-      "code_required": "V názve odkazu nie je kód. Vložte ho tam a skúste to znova.",
+      "code_required": "Kód nie je v poli «bind» odkazu. Vložte ho tam a skúste to znova.",
       "same_link": "Tento odkaz je už pripojený.",
       "no_channel": "Najprv pridajte Telegram alebo potvrdený e-mail: zmenu príjemcu peňazí je potrebné zaznamenať.",
       "contact_frozen": "Váš kontakt sa zmenil pred menej ako dňom — zmeny čakajú deň.",
       "generic": "Toto nevyšlo. Skúste to znova.",
-      "no_proposal": "Peňaženka zatiaľ neposlala odkaz. Vložte nižšie číslo odkazu alebo znova naskenujte kód v peňaženke."
+      "no_proposal": "Peňaženka zatiaľ neposlala odkaz. Vložte nižšie číslo odkazu alebo znova naskenujte kód v peňaženke.",
+      "link_taken": "Tento platobný odkaz je už pripojený k inému účtu na Trientes. Vyberte si iný odkaz."
     },
     "proposal": {
       "title": "Peňaženka poslala odkaz",

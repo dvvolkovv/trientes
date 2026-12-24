@@ -16,33 +16,42 @@ const next = { linkId: "pl_8f2b19ac4de", merchantId: "m_a71" };
 describe("личный приём платежей — правило", () => {
   it("требует свежий вход раньше всего остального", () => {
     expect(
-      planPersonalPayLink({ current: null, next, now, freshLoginAt: stale, codeOk: true }),
+      planPersonalPayLink({ current: null, next, now, freshLoginAt: stale, codeOk: true, takenElsewhere: false }),
     ).toEqual({ kind: "deny", reason: "stale_login" });
   });
 
   it("требует код всегда, в том числе при первой установке", () => {
     expect(personalCodeRequired()).toBe(true);
     expect(
-      planPersonalPayLink({ current: null, next, now, freshLoginAt: fresh, codeOk: false }),
+      planPersonalPayLink({ current: null, next, now, freshLoginAt: fresh, codeOk: false, takenElsewhere: false }),
     ).toEqual({ kind: "deny", reason: "code_required" });
   });
 
   it("ставит первую ссылку", () => {
     expect(
-      planPersonalPayLink({ current: null, next, now, freshLoginAt: fresh, codeOk: true }),
+      planPersonalPayLink({ current: null, next, now, freshLoginAt: fresh, codeOk: true, takenElsewhere: false }),
     ).toEqual({ kind: "install" });
   });
 
   it("меняет ссылку сразу — отложенной смены у человека нет", () => {
     const current = { linkId: "pl_oooooooooo1", merchantId: "m_other" };
     expect(
-      planPersonalPayLink({ current, next, now, freshLoginAt: fresh, codeOk: true }),
+      planPersonalPayLink({ current, next, now, freshLoginAt: fresh, codeOk: true, takenElsewhere: false }),
     ).toEqual({ kind: "replace" });
+  });
+
+  it("номер чужой учётки не подключает, и только после кода (В-7)", () => {
+    expect(
+      planPersonalPayLink({ current: null, next, now, freshLoginAt: fresh, codeOk: true, takenElsewhere: true }),
+    ).toEqual({ kind: "deny", reason: "link_taken" });
+    expect(
+      planPersonalPayLink({ current: null, next, now, freshLoginAt: fresh, codeOk: false, takenElsewhere: true }),
+    ).toEqual({ kind: "deny", reason: "code_required" });
   });
 
   it("тот же номер сменой не считает", () => {
     expect(
-      planPersonalPayLink({ current: next, next, now, freshLoginAt: fresh, codeOk: true }),
+      planPersonalPayLink({ current: next, next, now, freshLoginAt: fresh, codeOk: true, takenElsewhere: false }),
     ).toEqual({ kind: "deny", reason: "same_link" });
   });
 });

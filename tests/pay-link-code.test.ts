@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { CODE_ALPHABET, CODE_LENGTH, codeUsable, newPairingCode, titleHasCode } from "@/lib/pay-link/code";
+import { CODE_ALPHABET, CODE_LENGTH, bindMatches, codeUsable, newPairingCode } from "@/lib/pay-link/code";
 
-describe("код в названии ссылки", () => {
+describe("код привязки ссылки", () => {
   it("длина и алфавит", () => {
     const code = newPairingCode();
     expect(code).toHaveLength(CODE_LENGTH);
@@ -18,30 +18,23 @@ describe("код в названии ссылки", () => {
     expect(newPairingCode(new Uint8Array([0, 1, 2, 3, 4, 5, 6, 7]))).toBe("ABCDEFGH");
   });
 
-  it("находится в названии", () => {
-    expect(titleHasCode("Оплата товара ABCD2345", "ABCD2345")).toBe(true);
+  it("код привязки совпадает с нашим кодом", () => {
+    expect(bindMatches("ABCD2345", "ABCD2345")).toBe(true);
   });
 
   it("без учёта регистра: код из заглавных, владелец набирает строчными", () => {
-    expect(titleHasCode("оплата abcd2345", "ABCD2345")).toBe(true);
+    expect(bindMatches("abcd2345", "ABCD2345")).toBe(true);
   });
 
-  it("находится сквозь знаки нулевой ширины", () => {
-    expect(titleHasCode("ABCD\u200b2345", "ABCD2345")).toBe(true);
+  it("полное равенство, а не «содержит»: лишние знаки — чужое значение", () => {
+    expect(bindMatches("shop-ABCD2345", "ABCD2345")).toBe(false);
   });
 
-  it("ищется в полном названии до 200 знаков, а не в обрезанном до 80", () => {
-    expect(titleHasCode(`${"товар ".repeat(15)}ABCD2345`, "ABCD2345")).toBe(true);
-  });
-
-  it("за 200 знаками не ищется: столько отдаёт служба", () => {
-    expect(titleHasCode(`${"x".repeat(200)}ABCD2345`, "ABCD2345")).toBe(false);
-  });
-
-  it("чужого кода в названии нет", () => {
-    expect(titleHasCode("Оплата товара ABCD2345", "WXYZ6789")).toBe(false);
-    expect(titleHasCode("", "ABCD2345")).toBe(false);
-    expect(titleHasCode(null, "ABCD2345")).toBe(false);
+  it("чужой код, пусто и отсутствие поля не доказывают ничего", () => {
+    expect(bindMatches("WXYZ6789", "ABCD2345")).toBe(false);
+    expect(bindMatches("", "ABCD2345")).toBe(false);
+    expect(bindMatches(null, "ABCD2345")).toBe(false);
+    expect(bindMatches("ABCD2345", null)).toBe(false);
   });
 });
 

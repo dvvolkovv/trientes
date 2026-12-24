@@ -10095,7 +10095,7 @@
     "step1Body": "Você registra a loja por conta própria no painel de pagamentos da Trientes: nome da loja, a moeda e o endereço em que quer receber, e a carteira com a qual você entra. Não participamos dessa etapa e nunca vemos suas chaves.",
     "connect": "Conectar pagamentos",
     "step2Title": "Etapa 2. Prove que o link é seu",
-    "step2Body": "No painel de pagamentos abra «Links» → seu link → «Nome» e adicione este código ao nome do link. O painel assina essa edição com a carteira da sua loja, então só você pode fazer isso. Depois de salvar você pode remover o código do nome novamente.",
+    "step2Body": "No painel de pagamentos, abra o seu link e coloque este código no campo de código de vinculação («bind»). O painel assina essa edição com a carteira da sua loja, então só você pode fazer isso. Mantenha o código lá: nós o verificamos todos os dias e, se ele desaparecer, o botão Pay ficará oculto até que você o coloque de volta.",
     "codeWarning": "Você mesmo digita esse código, no seu próprio painel. Nunca o conte a ninguém — a equipe da Trientes nunca o pedirá.",
     "getCode": "Obter um código",
     "codeExpires": "Válido até {when}",
@@ -10156,12 +10156,13 @@
       "link_off": "Este link está desativado no seu painel de pagamentos. Ative-o lá primeiro.",
       "link_later": "O serviço de pagamentos não respondeu. Tente novamente mais tarde.",
       "stale_login": "Você entrou há muito tempo.",
-      "code_required": "O código ainda não está no nome do link. Adicione-o no seu painel de pagamentos («Links» → seu link → «Nome») e verifique novamente.",
+      "code_required": "O código ainda não está no campo de código de vinculação do link. Adicione-o no seu painel de pagamentos (seu link → «bind») e verifique novamente.",
       "contact_frozen": "Você alterou o e-mail ou o Telegram da sua conta nas últimas 24 horas, então os links de pagamento ficam congelados até lá.",
       "no_channel": "Para alterar um link existente precisamos conseguir entrar em contato com você, e agora não conseguimos: conecte o Telegram à sua conta ou ative as notificações por email para seu endereço verificado (Painel → Alertas → canais de notificação).",
       "same_link": "Este link já está no seu cartão.",
       "no_pending": "Não há alteração pendente.",
-      "no_link": "Não há link de pagamento neste cartão."
+      "no_link": "Não há link de pagamento neste cartão.",
+      "link_taken": "Este link de pagamento já está conectado a outra conta na Trientes. Desconecte-o lá primeiro ou crie um novo link para este cartão."
     },
     "notify": {
       "installed": {
@@ -10223,7 +10224,27 @@
         "replace": {
           "subject": "Seu link de pagamento foi substituído",
           "body": "O link de pagamento na sua conta Trientes foi substituído; agora ele aponta para {merchant}. Se não foi você, acesse {url} e desconecte-o."
+        },
+        "missing": {
+          "subject": "Seu link de pagamento não funciona mais",
+          "body": "O serviço de pagamento não reconhece mais o seu link para {merchant}, então paramos de mostrá-lo. Crie um novo link e conecte-o novamente: {url}"
+        },
+        "disabled": {
+          "subject": "Seu link de pagamento está desativado",
+          "body": "Seu link para {merchant} está desativado no painel de pagamentos. Ative-o novamente lá ou conecte outro: {url}"
+        },
+        "mismatch": {
+          "subject": "Seu link de pagamento informa uma loja diferente",
+          "body": "Seu link agora informa uma loja diferente de {merchant}, então paramos de exibi-lo. Entre em contato conosco antes de usá-lo novamente: {url}"
+        },
+        "bindLost": {
+          "subject": "Seu link de pagamento perdeu o código de vinculação",
+          "body": "O código de vinculação do seu link para {merchant} desapareceu, então paramos de exibir o link. Defina o código novamente no campo «bind» do link no painel de pagamentos — ele volta na próxima verificação diária: {url}"
         }
+      },
+      "bindLost": {
+        "subject": "Seu link de pagamento Trientes perdeu o código de vinculação",
+        "body": "O código de vinculação do link de pagamento da loja {merchant} desapareceu, então o botão Pagar no seu cartão está oculto. Defina o código novamente no campo «bind» do link no seu painel de pagamentos — o botão volta na próxima verificação diária: {link}"
       }
     },
     "cardBlockOffer": "Permita que compradores paguem você em cripto direto deste cartão. O dinheiro vai para sua própria carteira; a Trientes nunca o guarda.",
@@ -10231,7 +10252,8 @@
     "cardBlockHidden": "O link de pagamento de {merchant} não está funcionando, então o botão Pagar está oculto no seu cartão.",
     "cardBlockManage": "Configurações de pagamento",
     "cardBlockHaveLink": "Já tem uma loja? Cole seu link de pagamento",
-    "noChannelHint": "No momento não conseguimos entrar em contato com você: conecte o Telegram ou ative as notificações por email para seu endereço verificado (Painel → Alertas → canais de notificação). Até lá um link de pagamento existente não pode ser alterado — uma mudança silenciosa é exatamente o que o atraso protege você contra."
+    "noChannelHint": "No momento não conseguimos entrar em contato com você: conecte o Telegram ou ative as notificações por email para seu endereço verificado (Painel → Alertas → canais de notificação). Até lá um link de pagamento existente não pode ser alterado — uma mudança silenciosa é exatamente o que o atraso protege você contra.",
+    "hiddenBindLost": "O código de vinculação desapareceu deste link (editar um link no painel de pagamentos pode apagá-lo), então o botão Pagar está oculto. Coloque o código de volta no campo «bind» do link — o botão volta na próxima verificação diária."
   },
   "reauth": {
     "kicker": "Segurança",
@@ -14195,14 +14217,14 @@
     "stateHidden": "Não encontrado",
     "step1": {
       "title": "1. Pegue o código",
-      "hint": "Cole este código no título do link no painel de pagamentos. Ele prova que o link é seu — ninguém pode lhe passar outro link para colar no lugar.",
+      "hint": "Coloque este código no campo de código de vinculação («bind») do seu link no painel de pagamentos. Ele prova que o link é seu — ninguém pode lhe entregar um link para colar no lugar. Mantenha-o lá: verificamos isso todos os dias.",
       "cta": "Pegar o código",
       "again": "Pegar um novo código",
       "until": "Válido até {when}"
     },
     "step2": {
       "title": "2. Crie o link",
-      "hint": "Entre com sua carteira, crie uma loja e um link de pagamento e coloque o código no título dela.",
+      "hint": "Conecte-se com sua carteira, crie uma loja e um link de pagamento, e coloque o código no campo «bind» dele.",
       "cta": "Abrir o painel de pagamentos"
     },
     "step3": {
@@ -14253,10 +14275,13 @@
       "link_off": "Este link está desativado no painel de pagamentos.",
       "link_later": "O serviço de pagamento não respondeu. Tente novamente em alguns minutos.",
       "stale_login": "Você entrou há algum tempo — confirme primeiro que é você.",
-      "code_required": "Coloque o código no título do link no painel de pagamentos e então verifique novamente.",
-      "same_link": "Este link já está conectado."
+      "code_required": "Coloque o código no campo «bind» do link no painel de pagamentos e verifique novamente.",
+      "same_link": "Este link já está conectado.",
+      "link_taken": "Este link de pagamento já está conectado a outra conta na Trientes. Crie um novo link para você."
     },
-    "notify": {}
+    "notify": {},
+    "hiddenBindLost": "O código de vinculação desapareceu deste link, então paramos de exibi-lo. Coloque o código de volta no campo «bind» do link — ele volta na próxima verificação diária.",
+    "hiddenMismatch": "Este link agora informa uma loja diferente, então paramos de exibi-lo. Entre em contato conosco antes de usá-lo novamente."
   },
   "help": {
     "title": "O que é isto?",
@@ -14347,7 +14372,7 @@
       "me-payments": {
         "why": "Aceita pagamentos direto na sua própria carteira, sem empresa e sem nota: um link, um QR code e um botão para o seu site.",
         "s1": "Entre no painel de pagamentos com a sua carteira e crie uma loja lá.",
-        "s2": "Pegue o código desta página e coloque no título do link da loja.",
+        "s2": "Pegue o código desta página e coloque-o no campo «bind» do link da loja.",
         "s3": "Cole o número do link aqui — nós consultamos o serviço e salvamos.",
         "s4": "Compartilhe o link ou o QR; o dinheiro vai para a sua carteira, não passa por nós."
       },
@@ -14469,7 +14494,7 @@
         "why": "Conecta sua própria carteira para que os compradores possam pagar a você pelo cartão da loja, pela página do produto ou por um widget. O dinheiro vai para a sua carteira, nunca passa por nós.",
         "s1": "Passe primeiro pela verificação da empresa — os pagamentos abrem depois disso.",
         "s2": "Acesse o painel de pagamentos com sua carteira e crie uma loja.",
-        "s3": "Pegue o código desta página e coloque-o no título do link da loja.",
+        "s3": "Pegue o código desta página e coloque-o no campo «bind» do link da loja.",
         "s4": "Cole o número do link aqui — nós consultamos o serviço e o salvamos.",
         "s5": "O botão 'Pagar' aparece no seu cartão automaticamente."
       },
@@ -14692,7 +14717,7 @@
         "why": "Liga o botão ‘Pagar’: sua carteira, uma loja no painel de pagamentos e o número do link aqui.",
         "s1": "Passe pela verificação da empresa — os pagamentos não abrem antes disso.",
         "s2": "Crie uma loja no painel de pagamentos com a sua carteira.",
-        "s3": "Leve o código da página de pagamentos para o título do link da loja.",
+        "s3": "Pegue o código da página de pagamentos e coloque-o no campo «bind» do link da loja.",
         "s4": "Cole o número do link na página de pagamentos.",
         "s5": "Verifique o botão no seu próprio cartão como um comprador veria."
       },
@@ -14717,7 +14742,7 @@
     "copied": "Copiado",
     "step1": "Na carteira: Loja → Conectar um site",
     "step2": "Escaneie o código ou cole o link",
-    "step3": "O código {code} vai no nome do link de pagamento — é isso que prova que o link é seu",
+    "step3": "O código {code} vai no campo «bind» do link de pagamento — é isso que prova que o link é seu",
     "waiting": "Aguardando a carteira…",
     "until": "O código funciona até {time}",
     "warning": "Mostre este código apenas a partir da sua própria tela. O código de outra pessoa envia os pagamentos para ela.",
@@ -14734,7 +14759,7 @@
       "codeLabel": "Seu código",
       "copyCode": "Copiar o código",
       "step1": "Abra o painel da loja e entre com a sua carteira",
-      "step2": "Crie um link de pagamento e coloque este código no nome dele",
+      "step2": "Crie um link de pagamento e coloque este código no campo «bind» dele",
       "step3": "Cole abaixo o número do link",
       "openCabinet": "Abrir painel da loja",
       "linkLabel": "Número do link de pagamento",
@@ -14758,12 +14783,13 @@
       "link_missing": "O serviço de pagamento não conhece esse link.",
       "link_off": "Esse link está desativado no painel da loja.",
       "link_later": "O serviço de pagamento não respondeu. Tente de novo em um minuto.",
-      "code_required": "O código não está no nome do link. Coloque-o lá e tente de novo.",
+      "code_required": "O código não está no campo «bind» do link. Coloque-o lá e tente novamente.",
       "same_link": "Esse link já está conectado.",
       "no_channel": "Adicione primeiro o Telegram ou um email confirmado: é preciso avisar sobre mudança no recebedor do dinheiro.",
       "contact_frozen": "Seu contato foi alterado há menos de um dia — mudanças esperam um dia.",
       "generic": "Não funcionou. Tente de novo.",
-      "no_proposal": "A carteira ainda não enviou um link. Cole o número do link abaixo ou escaneie o código novamente na carteira."
+      "no_proposal": "A carteira ainda não enviou um link. Cole o número do link abaixo ou escaneie o código novamente na carteira.",
+      "link_taken": "Este link de pagamento já está conectado a outra conta na Trientes. Use outro link."
     },
     "proposal": {
       "title": "A carteira enviou um link",

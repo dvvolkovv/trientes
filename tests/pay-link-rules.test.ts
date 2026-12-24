@@ -22,7 +22,21 @@ const base: PlanInput = {
   hasTelegram: true,
   hasEmail: true,
   codeOk: true,
+  takenElsewhere: false,
 };
+
+describe("номер ссылки один на платформу (В-7)", () => {
+  it("номер чужой учётки — отказ и при установке, и при смене", () => {
+    expect(planPayLinkChange({ ...base, takenElsewhere: true })).toEqual({ kind: "deny", reason: "link_taken" });
+    expect(planPayLinkChange({ ...base, current: A, next: B, takenElsewhere: true }))
+      .toEqual({ kind: "deny", reason: "link_taken" });
+  });
+
+  it("о занятости узнаёт только доказавший код — без кода отказ про код", () => {
+    expect(planPayLinkChange({ ...base, codeOk: false, takenElsewhere: true }))
+      .toEqual({ kind: "deny", reason: "code_required" });
+  });
+});
 
 describe("установка и смены ссылки оплаты", () => {
   it("первая установка с кодом и свежим входом — сразу", () => {

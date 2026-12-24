@@ -106,6 +106,7 @@ export default async function PersonalPaymentsPage({
                 checkedAt: link.checkedAt.toISOString(),
                 disabled: link.disabledAt !== null,
                 hidden: link.hiddenAt !== null,
+                hiddenReason: link.hiddenReason,
               }
             : null
         }

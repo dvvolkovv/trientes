@@ -33,8 +33,14 @@ export type PlanInput = {
   contactChangedAt: Date | null;
   hasTelegram: boolean;
   hasEmail: boolean;
-  /** Нашёлся ли наш код в названии ссылки. */
+  /** Совпал ли код привязки ссылки (`bind`) с нашим кодом. */
   codeOk: boolean;
+  /**
+   * Подключён ли этот номер к другой учётной записи или к другому предприятию (В-7).
+   * Номер один на всю платформу: два владельца у одной кнопки «Оплатить» — это чужая
+   * карточка, выдающая магазин за свой.
+   */
+  takenElsewhere: boolean;
 };
 
 export type PlanDenial =
@@ -42,7 +48,8 @@ export type PlanDenial =
   | "code_required"
   | "contact_frozen"
   | "no_channel"
-  | "same_link";
+  | "same_link"
+  | "link_taken";
 
 export type PayLinkPlan =
   /** Первая установка — сразу. Задержки нет: уводить пока нечего. */
@@ -80,6 +87,10 @@ export function planPayLinkChange(input: PlanInput): PayLinkPlan {
   if (codeRequired(current, next) && !input.codeOk) {
     return { kind: "deny", reason: "code_required" };
   }
+
+  // Занятость — после кода, а не до: о том, что номер у кого-то есть, узнаёт только
+  // доказавший, что управляет ссылкой, — иначе отказ служил бы справочной «чьё это».
+  if (input.takenElsewhere) return { kind: "deny", reason: "link_taken" };
 
   if (current === null) return { kind: "install" };
 

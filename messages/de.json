@@ -10095,7 +10095,7 @@
     "step1Body": "Du registrierst den Shop selbst im Trientes-Zahlungsportal: Shopname, die Coin und die Adresse, auf die du bezahlt werden willst, und die Wallet, mit der du dich anmeldest. Wir sind an diesem Schritt nicht beteiligt und sehen deine Keys nie.",
     "connect": "Zahlungen verbinden",
     "step2Title": "Schritt 2. Bestätigen Sie, dass der Link Ihnen gehört",
-    "step2Body": "Öffne im Zahlungsportal «Links» → deinen Link → «Name» und füge diesen Code zum Linknamen hinzu. Das Portal signiert diese Änderung mit der Wallet deines Shops, sodass nur du sie durchführen kannst. Nach dem Speichern kannst du den Code wieder aus dem Namen entfernen.",
+    "step2Body": "Im Zahlungsportal öffne deinen Link und füge diesen Code in das Feld „Bind-Code“ („bind“) ein. Das Portal signiert diese Änderung mit der Wallet deines Shops, sodass nur du sie vornehmen kannst. Lass den Code dort stehen: Wir prüfen ihn jeden Tag, und wenn er verschwindet, wird der Pay-Button ausgeblendet, bis du ihn wieder einträgst.",
     "codeWarning": "Du tippst diesen Code selbst in deinem eigenen Konto. Gib ihn niemals jemandem weiter – Trientes-Mitarbeiter werden nie danach fragen.",
     "getCode": "Code anfordern",
     "codeExpires": "Gültig bis {when}",
@@ -10156,12 +10156,13 @@
       "link_off": "Dieser Link ist in deinem Zahlungsportal ausgeschaltet. Schalte ihn dort zuerst ein.",
       "link_later": "Der Zahlungsdienst hat nicht geantwortet. Bitte versuchen Sie es später erneut.",
       "stale_login": "Ihre Anmeldung ist zu lange her.",
-      "code_required": "Der Code steht noch nicht im Linknamen. Füge ihn in deinem Zahlungsportal hinzu («Links» → dein Link → «Name») und prüfe dann erneut.",
+      "code_required": "Der Code befindet sich noch nicht im Bind-Code-Feld des Links. Füge ihn in deinem Zahlungsportal hinzu (dein Link → „bind“) und prüfe es dann erneut.",
       "contact_frozen": "Sie haben in den letzten 24 Stunden die E-Mail oder Telegram Ihres Kontos geändert, daher sind Zahlungslinks bis dahin eingefroren.",
       "no_channel": "Um einen bestehenden Link zu ändern, müssen wir dich erreichen können, und im Moment können wir das nicht: Verknüpfe Telegram mit deinem Konto oder schalte E-Mail-Benachrichtigungen für deine verifizierte Adresse ein (Konto → Alerts → Benachrichtigungskanäle).",
       "same_link": "Dieser Link ist bereits auf Ihrer Karte.",
       "no_pending": "Es gibt keine ausstehende Änderung.",
-      "no_link": "Auf dieser Karte gibt es keinen Zahlungslink."
+      "no_link": "Auf dieser Karte gibt es keinen Zahlungslink.",
+      "link_taken": "Dieser Zahlungslink ist bereits mit einem anderen Konto auf Trientes verbunden. Trenne ihn dort zuerst, oder erstelle einen neuen Link für diese Karte."
     },
     "notify": {
       "installed": {
@@ -10223,7 +10224,27 @@
         "replace": {
           "subject": "Ihr Zahlungslink wurde ersetzt",
           "body": "Der Zahlungslink in Ihrem Trientes-Konto wurde ersetzt; er verweist nun auf {merchant}. Falls das nicht Sie waren, öffnen Sie {url} und trennen Sie die Verbindung."
+        },
+        "missing": {
+          "subject": "Dein Zahlungslink funktioniert nicht mehr",
+          "body": "Der Zahlungsdienst kennt deinen Link für {merchant} nicht mehr, daher zeigen wir ihn nicht mehr an. Erstelle einen neuen Link und verbinde ihn erneut: {url}"
+        },
+        "disabled": {
+          "subject": "Dein Zahlungslink ist ausgeschaltet",
+          "body": "Dein Link für {merchant} ist im Zahlungsportal ausgeschaltet. Schalte ihn dort wieder ein oder verbinde einen anderen: {url}"
+        },
+        "mismatch": {
+          "subject": "Dein Zahlungslink meldet einen anderen Shop",
+          "body": "Dein Link meldet jetzt einen anderen Shop als {merchant}, daher zeigen wir ihn nicht mehr an. Bitte kontaktiere uns, bevor du ihn wieder verwendest: {url}"
+        },
+        "bindLost": {
+          "subject": "Dein Zahlungslink hat seinen Bindecode verloren",
+          "body": "Der Bindecode deines Links für {merchant} ist verschwunden, deshalb blenden wir den Link nicht mehr ein. Setze den Code wieder in das «bind»-Feld des Links im Zahlungsportal ein — er erscheint wieder bei der nächsten täglichen Prüfung: {url}"
         }
+      },
+      "bindLost": {
+        "subject": "Dein Trientes-Zahlungslink hat seinen Bindecode verloren",
+        "body": "Der Bindecode des Zahlungslinks des Shops {merchant} ist verschwunden, deshalb ist die Pay-Schaltfläche auf deiner Karte ausgeblendet. Setze den Code wieder in das «bind»-Feld des Links in deinem Zahlungsportal ein — die Schaltfläche erscheint wieder bei der nächsten täglichen Prüfung: {link}"
       }
     },
     "cardBlockOffer": "Lassen Sie Käufer direkt von dieser Karte in Krypto zahlen. Das Geld geht in Ihre eigene Wallet; Trientes verwahrt es niemals.",
@@ -10231,7 +10252,8 @@
     "cardBlockHidden": "Der Zahlungslink von {merchant} funktioniert nicht, daher ist der Pay-Button auf Ihrer Karte ausgeblendet.",
     "cardBlockManage": "Zahlungseinstellungen",
     "cardBlockHaveLink": "Sie haben bereits einen Shop? Fügen Sie Ihren Zahlungslink ein",
-    "noChannelHint": "Wir können dich im Moment nicht erreichen: Verknüpfe Telegram oder schalte E-Mail-Benachrichtigungen für deine verifizierte Adresse ein (Konto → Alerts → Benachrichtigungskanäle). Bis dahin kann ein bestehender Zahlungslink nicht geändert werden – genau vor einer stillen Änderung schützt dich diese Verzögerung."
+    "noChannelHint": "Wir können dich im Moment nicht erreichen: Verknüpfe Telegram oder schalte E-Mail-Benachrichtigungen für deine verifizierte Adresse ein (Konto → Alerts → Benachrichtigungskanäle). Bis dahin kann ein bestehender Zahlungslink nicht geändert werden – genau vor einer stillen Änderung schützt dich diese Verzögerung.",
+    "hiddenBindLost": "Aus diesem Link ist der Bindecode verschwunden (beim Bearbeiten eines Links im Zahlungsportal kann er gelöscht werden), deshalb ist die Pay-Schaltfläche ausgeblendet. Füge den Code wieder in das «bind»-Feld des Links ein — die Schaltfläche erscheint bei der nächsten täglichen Prüfung wieder."
   },
   "reauth": {
     "kicker": "Sicherheit",
@@ -14195,14 +14217,14 @@
     "stateHidden": "Nicht gefunden",
     "step1": {
       "title": "1. Code holen",
-      "hint": "Füge diesen Code im Zahlungsportal in den Linktitel ein. Er beweist, dass der Link dir gehört – niemand kann dir stattdessen einen anderen Link zum Einfügen geben.",
+      "hint": "Setze diesen Code in das Bindecode-Feld («bind») deines Links im Zahlungsportal ein. Er bestätigt, dass der Link dir gehört — niemand kann dir stattdessen einen anderen Link unterschieben. Lass ihn dort: Wir prüfen ihn jeden Tag.",
       "cta": "Code holen",
       "again": "Neuen Code holen",
       "until": "Gültig bis {when}"
     },
     "step2": {
       "title": "2. Link erstellen",
-      "hint": "Melde dich mit deiner Wallet an, erstelle einen Shop und einen Zahlungslink und trage den Code in dessen Titel ein.",
+      "hint": "Melde dich mit deiner Wallet an, erstelle einen Shop und einen Zahlungslink und setze den Code in dessen «bind»-Feld ein.",
       "cta": "Zahlungsportal öffnen"
     },
     "step3": {
@@ -14253,10 +14275,13 @@
       "link_off": "Dieser Link ist im Zahlungsportal deaktiviert.",
       "link_later": "Der Zahlungsdienst hat nicht geantwortet. Versuche es in ein paar Minuten erneut.",
       "stale_login": "Du hast dich vor einer Weile angemeldet – bestätige zuerst, dass du es bist.",
-      "code_required": "Füge den Code im Zahlungsportal in den Linktitel ein und prüfe dann erneut.",
-      "same_link": "Dieser Link ist bereits verbunden."
+      "code_required": "Füge den Code in das «bind»-Feld des Links im Zahlungsportal ein und prüfe dann erneut.",
+      "same_link": "Dieser Link ist bereits verbunden.",
+      "link_taken": "Dieser Zahlungslink ist bereits mit einem anderen Konto auf Trientes verbunden. Erstelle dir einen neuen Link."
     },
-    "notify": {}
+    "notify": {},
+    "hiddenBindLost": "Der Bind-Code ist aus diesem Link verschwunden, daher zeigen wir ihn nicht mehr an. Füge den Code wieder in das «bind»-Feld des Links ein – er erscheint bei der nächsten täglichen Prüfung wieder.",
+    "hiddenMismatch": "Dieser Link meldet jetzt einen anderen Shop, daher zeigen wir ihn nicht mehr an. Bitte kontaktiere uns, bevor du ihn wieder benutzt."
   },
   "help": {
     "title": "Was ist das?",
@@ -14347,7 +14372,7 @@
       "me-payments": {
         "why": "Nimmt Zahlungen direkt in deine eigene Wallet an, ohne Firma und ohne Beleg: ein Link, ein QR-Code und ein Button für deine Website.",
         "s1": "Melde dich mit deiner Wallet im Zahlungsportal an und lege dort einen Shop an.",
-        "s2": "Nimm den Code von dieser Seite und füge ihn in den Titel des Shop-Links ein.",
+        "s2": "Nimm den Code von dieser Seite und füge ihn in das «bind»-Feld des Shop-Links ein.",
         "s3": "Füge hier die Linknummer ein — wir fragen den Dienst ab und speichern sie.",
         "s4": "Teile den Link oder den QR; das Geld geht in deine Wallet, nicht über uns."
       },
@@ -14469,7 +14494,7 @@
         "why": "Verbindet deine eigene Wallet, damit Käufer dich von der Shop-Karte, der Produktseite oder einem Widget aus bezahlen können. Das Geld geht in deine Wallet, niemals über uns.",
         "s1": "Mach zuerst die Unternehmensverifizierung – Zahlungen öffnen sich danach.",
         "s2": "Melde dich mit deiner Wallet im Zahlungsportal an und erstelle einen Shop.",
-        "s3": "Nimm den Code von dieser Seite und füge ihn in den Titel des Shop-Links ein.",
+        "s3": "Nimm den Code von dieser Seite und füge ihn in das «bind»-Feld des Shop-Links ein.",
         "s4": "Füge hier die Linknummer ein – wir fragen den Dienst ab und speichern sie.",
         "s5": "Der Button „Bezahlen“ erscheint von selbst auf deiner Karte."
       },
@@ -14692,7 +14717,7 @@
         "why": "Schaltet den „Zahlen“-Button frei: deine Wallet, ein Shop im Zahlungsportal und die Verknüpfungsnummer hier.",
         "s1": "Bestehe die Unternehmensverifizierung – Zahlungen werden vorher nicht freigeschaltet.",
         "s2": "Erstelle einen Shop im Zahlungsportal mit deiner Wallet.",
-        "s3": "Übernimm den Code von der Zahlungsseite in den Linktitel deines Shops.",
+        "s3": "Nimm den Code von der Zahlungsseite und füge ihn in das «bind»-Feld des Shop-Links ein.",
         "s4": "Füge die Linknummer auf der Zahlungsseite ein.",
         "s5": "Teste den Button auf deiner eigenen Karte, so wie ein Käufer ihn sehen würde."
       },
@@ -14717,7 +14742,7 @@
     "copied": "Kopiert",
     "step1": "Im Wallet: Shop → Seite verbinden",
     "step2": "Code scannen oder Link einfügen",
-    "step3": "Der Code {code} kommt in den Namen des Zahlungslinks – damit wird bestätigt, dass der Link dir gehört",
+    "step3": "Der Code {code} gehört in das «bind»-Feld des Zahlungslinks – das weist nach, dass der Link dir gehört",
     "waiting": "Warte auf das Wallet…",
     "until": "Code gilt bis {time}",
     "warning": "Zeige diesen Code nur von deinem eigenen Bildschirm. Der Code von jemand anderem leitet deine Zahlungen an diese Person.",
@@ -14734,7 +14759,7 @@
       "codeLabel": "Dein Code",
       "copyCode": "Code kopieren",
       "step1": "Öffne das Shop-Dashboard und melde dich mit deiner Wallet an",
-      "step2": "Erstelle einen Zahlungslink und füge diesen Code in seinen Namen ein",
+      "step2": "Erstelle einen Zahlungslink und füge diesen Code in sein «bind»-Feld ein",
       "step3": "Füge unten die Nummer des Links ein",
       "openCabinet": "Shop-Dashboard öffnen",
       "linkLabel": "Nummer des Zahlungslinks",
@@ -14758,12 +14783,13 @@
       "link_missing": "Der Zahlungsdienst kennt diesen Link nicht.",
       "link_off": "Dieser Link ist im Shop-Dashboard deaktiviert.",
       "link_later": "Der Zahlungsdienst hat nicht geantwortet. Versuche es in einer Minute erneut.",
-      "code_required": "Der Code ist nicht im Namen des Links. Füge ihn dort ein und versuche es erneut.",
+      "code_required": "Der Code befindet sich nicht im «bind»-Feld des Links. Füge ihn dort ein und versuche es erneut.",
       "same_link": "Dieser Link ist bereits verbunden.",
       "no_channel": "Füge zuerst Telegram oder eine bestätigte E-Mail hinzu: Eine Änderung des Zahlungsempfängers muss bemerkt werden.",
       "contact_frozen": "Dein Kontakt wurde vor weniger als einem Tag geändert — Änderungen warten einen Tag.",
       "generic": "Das hat nicht geklappt. Versuche es erneut.",
-      "no_proposal": "Das Wallet hat noch keinen Link gesendet. Füge unten die Linknummer ein oder scanne den Code im Wallet noch einmal."
+      "no_proposal": "Das Wallet hat noch keinen Link gesendet. Füge unten die Linknummer ein oder scanne den Code im Wallet noch einmal.",
+      "link_taken": "Dieser Zahlungslink ist bereits mit einem anderen Konto auf Trientes verbunden. Nimm einen anderen Link."
     },
     "proposal": {
       "title": "Das Wallet hat einen Link gesendet",

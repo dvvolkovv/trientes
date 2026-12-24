@@ -10095,7 +10095,7 @@
     "step1Body": "Sam rejestrujesz sklep w panelu płatności Trientes: nazwa sklepu, moneta i adres, na który chcesz przyjmować płatności, oraz portfel, którym się logujesz. Nie bierzemy udziału w tym kroku i nigdy nie widzimy Twoich kluczy.",
     "connect": "Połącz płatności",
     "step2Title": "Krok 2. Udowodnij, że ten link jest Twój",
-    "step2Body": "W panelu płatności otwórz «Linki» → Twój link → «Nazwa» i dodaj ten kod do nazwy linku. Panel podpisuje tę edycję portfelem Twojego sklepu, więc tylko Ty możesz to zrobić. Po zapisaniu możesz z powrotem usunąć kod z nazwy.",
+    "step2Body": "W panelu płatności otwórz swój link i wstaw ten kod w pole bind code («bind»). Panel podpisuje tę edycję portfelem Twojego sklepu, więc tylko Ty możesz to zrobić. Zostaw tam ten kod: sprawdzamy go codziennie, a jeśli zniknie, przycisk Pay jest ukryty, dopóki go nie wstawisz z powrotem.",
     "codeWarning": "Wpisujesz ten kod samodzielnie, we własnym panelu. Nigdy nikomu go nie podawaj — zespół Trientes nigdy o niego nie prosi.",
     "getCode": "Pobierz kod",
     "codeExpires": "Ważny do {when}",
@@ -10156,12 +10156,13 @@
       "link_off": "Ten link jest wyłączony w Twoim panelu płatności. Najpierw włącz go tam.",
       "link_later": "Serwis płatności nie odpowiedział. Spróbuj ponownie później.",
       "stale_login": "Zalogowałeś się zbyt dawno temu.",
-      "code_required": "W nazwie linku nie ma jeszcze kodu. Dodaj go w swoim panelu płatności („Linki” → Twój link → „Nazwa”) i sprawdź ponownie.",
+      "code_required": "Kodu wciąż nie ma w polu bind code linku. Dodaj go w swoim panelu płatności (Twój link → «bind») i sprawdź ponownie.",
       "contact_frozen": "Zmieniłeś email lub Telegram swojego konta w ciągu ostatnich 24 godzin, więc linki do płatności są do tego czasu zablokowane.",
       "no_channel": "Aby zmienić istniejący link, musimy móc się z Tobą skontaktować, a teraz nie możemy: połącz Telegram z kontem albo włącz powiadomienia e‑mail dla swojego zweryfikowanego adresu (Panel → Alerty → kanały powiadomień).",
       "same_link": "Ten link jest już na Twojej karcie.",
       "no_pending": "Nie ma oczekującej zmiany.",
-      "no_link": "Na tej karcie nie ma linku do płatności."
+      "no_link": "Na tej karcie nie ma linku do płatności.",
+      "link_taken": "Ten link płatniczy jest już połączony z innym kontem na Trientes. Najpierw odłącz go tam, albo utwórz nowy link dla tej karty."
     },
     "notify": {
       "installed": {
@@ -10223,7 +10224,27 @@
         "replace": {
           "subject": "Twój link płatniczy został zmieniony",
           "body": "Link płatniczy na Twoim koncie Trientes został zmieniony; teraz prowadzi do {merchant}. Jeśli to nie Ty, wejdź na {url} i odłącz go."
+        },
+        "missing": {
+          "subject": "Twój link płatniczy już nie działa",
+          "body": "Usługa płatności nie zna już Twojego linku dla {merchant}, więc przestaliśmy go pokazywać. Utwórz nowy link i połącz go ponownie: {url}"
+        },
+        "disabled": {
+          "subject": "Twój link płatniczy jest wyłączony",
+          "body": "Twój link dla {merchant} jest wyłączony w panelu płatności. Włącz go tam ponownie albo podłącz inny: {url}"
+        },
+        "mismatch": {
+          "subject": "Twój link płatniczy wskazuje inny sklep",
+          "body": "Twój link wskazuje teraz sklep inny niż {merchant}, więc przestaliśmy go pokazywać. Skontaktuj się z nami, zanim użyjesz go ponownie: {url}"
+        },
+        "bindLost": {
+          "subject": "Twój link płatniczy stracił bind code",
+          "body": "Bind code Twojego linku dla {merchant} zniknął, więc przestaliśmy pokazywać ten link. Ustaw kod ponownie w polu «bind» linku w panelu płatności — wróci przy następnej codziennej kontroli: {url}"
         }
+      },
+      "bindLost": {
+        "subject": "Twój link płatniczy Trientes stracił bind code",
+        "body": "Bind code linku płatniczego sklepu {merchant} zniknął, więc przycisk Pay na Twojej karcie jest ukryty. Ustaw kod ponownie w polu «bind» linku w swoim panelu płatności — przycisk wróci przy następnej codziennej kontroli: {link}"
       }
     },
     "cardBlockOffer": "Pozwól kupującym płacić Ci w krypto bezpośrednio z tej karty. Pieniądze trafiają do Twojego własnego portfela; Trientes nigdy ich nie przechowuje.",
@@ -10231,7 +10252,8 @@
     "cardBlockHidden": "Link płatniczy {merchant} nie działa, więc przycisk „Zapłać” jest ukryty na Twojej karcie.",
     "cardBlockManage": "Ustawienia płatności",
     "cardBlockHaveLink": "Masz już sklep? Wklej swój link płatniczy",
-    "noChannelHint": "Nie możemy się teraz z Tobą skontaktować: połącz Telegram albo włącz powiadomienia e‑mail dla swojego zweryfikowanego adresu (Panel → Alerty → kanały powiadomień). Do tego czasu istniejący link płatności nie może zostać zmieniony — przed cichą zmianą właśnie chroni Cię to opóźnienie."
+    "noChannelHint": "Nie możemy się teraz z Tobą skontaktować: połącz Telegram albo włącz powiadomienia e‑mail dla swojego zweryfikowanego adresu (Panel → Alerty → kanały powiadomień). Do tego czasu istniejący link płatności nie może zostać zmieniony — przed cichą zmianą właśnie chroni Cię to opóźnienie.",
+    "hiddenBindLost": "Bind code zniknął z tego linku (edycja linku w panelu płatności może go usunąć), więc przycisk Pay jest ukryty. Wstaw kod z powrotem w pole «bind» linku — przycisk wróci przy następnej codziennej kontroli."
   },
   "reauth": {
     "kicker": "Bezpieczeństwo",
@@ -14195,14 +14217,14 @@
     "stateHidden": "Nie znaleziono",
     "step1": {
       "title": "1. Pobierz kod",
-      "hint": "Wklej ten kod w tytuł linku w panelu płatniczym. To dowód, że link jest Twój — nikt nie może podsunąć Ci innego linku do wklejenia.",
+      "hint": "Wstaw ten kod w pole bind („bind”) swojego linku w panelu płatności. Udowadnia on, że link jest Twój — nikt nie może podsunąć Ci innego linku do wklejenia. Zostaw go tam: sprawdzamy to codziennie.",
       "cta": "Pobierz kod",
       "again": "Pobierz nowy kod",
       "until": "Ważny do {when}"
     },
     "step2": {
       "title": "2. Utwórz link",
-      "hint": "Zaloguj się swoim portfelem, utwórz sklep i link do płatności, a kod wstaw w jego tytuł.",
+      "hint": "Zaloguj się swoim portfelem, utwórz sklep i link płatności, a następnie wstaw kod w jego pole „bind”.",
       "cta": "Otwórz panel płatniczy"
     },
     "step3": {
@@ -14253,10 +14275,13 @@
       "link_off": "Ten link jest wyłączony w panelu płatniczym.",
       "link_later": "Usługa płatności nie odpowiedziała. Spróbuj ponownie za kilka minut.",
       "stale_login": "Byłeś zalogowany już jakiś czas temu — najpierw potwierdź, że to Ty.",
-      "code_required": "Wstaw kod w tytuł linku w panelu płatniczym, a potem sprawdź ponownie.",
-      "same_link": "Ten link jest już podłączony."
+      "code_required": "Wstaw kod w pole „bind” linku w panelu płatności, a potem sprawdź ponownie.",
+      "same_link": "Ten link jest już podłączony.",
+      "link_taken": "Ten link płatności jest już połączony z innym kontem na Trientes. Utwórz dla siebie nowy link."
     },
-    "notify": {}
+    "notify": {},
+    "hiddenBindLost": "Kod bind zniknął z tego linku, więc przestaliśmy go pokazywać. Wstaw kod z powrotem w pole „bind” linku — wróci przy następnym codziennym sprawdzeniu.",
+    "hiddenMismatch": "Ten link zgłasza teraz inny sklep, więc przestaliśmy go pokazywać. Skontaktuj się z nami, zanim użyjesz go ponownie."
   },
   "help": {
     "title": "Co to jest",
@@ -14347,7 +14372,7 @@
       "me-payments": {
         "why": "Przyjmuje płatności prosto do Twojego własnego portfela, bez firmy i bez kasy: link, kod QR i przycisk na Twoją stronę.",
         "s1": "Zaloguj się do panelu płatności swoim portfelem i utwórz tam sklep.",
-        "s2": "Weź kod z tej strony i wstaw go w tytuł linku do sklepu.",
+        "s2": "Weź kod z tej strony i wstaw go w pole „bind” linku sklepu.",
         "s3": "Wklej tutaj numer linku – zapytamy usługę i zapiszemy go.",
         "s4": "Udostępnij link lub kod QR; pieniądze idą do Twojego portfela, nie przez nas."
       },
@@ -14469,7 +14494,7 @@
         "why": "Łączy Twój własny portfel, żeby kupujący mogli płacić Ci z karty sklepu, strony produktu lub widgetu. Pieniądze trafiają do Twojego portfela, nigdy przez nas.",
         "s1": "Najpierw przejdź weryfikację firmy — płatności otwierają się po niej.",
         "s2": "Zaloguj się do panelu płatności swoim portfelem i utwórz sklep.",
-        "s3": "Weź kod z tej strony i wstaw go w tytuł linku sklepu.",
+        "s3": "Weź kod z tej strony i wstaw go w pole „bind” linku sklepu.",
         "s4": "Wklej tutaj numer linku — zapytamy usługę i zapiszemy go.",
         "s5": "Przycisk „Zapłać” pojawi się na Twojej karcie sam."
       },
@@ -14692,7 +14717,7 @@
         "why": "Włącza przycisk „Zapłać”: Twój portfel, sklep w panelu płatności i numer linku tutaj.",
         "s1": "Przejdź weryfikację firmy — płatności nie uruchomią się przed nią.",
         "s2": "Utwórz sklep w panelu płatności, powiązany z Twoim portfelem.",
-        "s3": "Przepisz kod ze strony płatności do tytułu linku sklepu.",
+        "s3": "Weź kod ze strony płatności i wstaw go w pole „bind” linku sklepu.",
         "s4": "Wklej numer linku na stronę płatności.",
         "s5": "Sprawdź przycisk na własnej karcie tak, jak zobaczy go kupujący."
       },
@@ -14717,7 +14742,7 @@
     "copied": "Skopiowano",
     "step1": "W portfelu: Sklep → Połącz stronę",
     "step2": "Zeskanuj kod lub wklej link",
-    "step3": "Kod {code} wpisz w nazwę linku płatniczego — to dowód, że link jest Twój",
+    "step3": "Kod {code} trafia w pole „bind” linku płatności — to on potwierdza, że link jest Twój",
     "waiting": "Oczekiwanie na portfel…",
     "until": "Kod działa do {time}",
     "warning": "Pokazuj ten kod tylko z własnego ekranu. Cudzy kod przekieruje płatności do kogoś innego.",
@@ -14734,7 +14759,7 @@
       "codeLabel": "Twój kod",
       "copyCode": "Kopiuj kod",
       "step1": "Otwórz panel sklepu i zaloguj się portfelem",
-      "step2": "Utwórz link płatności i wpisz ten kod w jego nazwę",
+      "step2": "Utwórz link płatności i wstaw ten kod w jego pole „bind”",
       "step3": "Wklej poniżej numer linku",
       "openCabinet": "Otwórz panel sklepu",
       "linkLabel": "Numer linku płatności",
@@ -14758,12 +14783,13 @@
       "link_missing": "Usługa płatności nie zna tego linku.",
       "link_off": "Ten link jest wyłączony w panelu sklepu.",
       "link_later": "Usługa płatności nie odpowiedziała. Spróbuj ponownie za minutę.",
-      "code_required": "W nazwie linku nie ma kodu. Dodaj go tam i spróbuj ponownie.",
+      "code_required": "Kod nie znajduje się w polu „bind” linku. Wstaw go tam i spróbuj ponownie.",
       "same_link": "Ten link jest już podłączony.",
       "no_channel": "Najpierw dodaj Telegram lub potwierdzony e-mail: zmiana odbiorcy pieniędzy musi zostać zauważona.",
       "contact_frozen": "Twój kontakt zmienił się mniej niż dzień temu — zmiany czekają dzień.",
       "generic": "Nie udało się. Spróbuj ponownie.",
-      "no_proposal": "Portfel nie wysłał jeszcze linku. Wklej poniżej numer linku albo zeskanuj ponownie kod w portfelu."
+      "no_proposal": "Portfel nie wysłał jeszcze linku. Wklej poniżej numer linku albo zeskanuj ponownie kod w portfelu.",
+      "link_taken": "Ten link płatności jest już połączony z innym kontem na Trientes. Użyj innego linku."
     },
     "proposal": {
       "title": "Portfel wysłał link",

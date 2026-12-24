@@ -10095,7 +10095,7 @@
     "step1Body": "Mağazayı Trientes ödemeler panelinde kendiniz kaydedersiniz: mağaza adı, ödemeyi almak istediğiniz coin ve adres, ve oturum açtığınız cüzdan. Biz o adımın parçası değiliz ve anahtarlarınızı asla görmeyiz.",
     "connect": "Ödemeleri bağla",
     "step2Title": "Adım 2. Bağlantının size ait olduğunu kanıtlayın",
-    "step2Body": "Ödemeler panelinde «Bağlantılar» → kendi bağlantınız → «Ad»ı açın ve bu kodu bağlantı adına ekleyin. Panel bu düzenlemeyi mağaza cüzdanınızla imzalar, bu yüzden bunu yalnız siz yapabilirsiniz. Kaydettikten sonra kodu addan yine kaldırabilirsiniz.",
+    "step2Body": "Ödemeler panelinde bağlantınızı açın ve bu kodu bağlama kodu alanına («bind») koyun. Panel bu düzenlemeyi mağaza cüzdanınızla imzalar, böylece bunu yalnızca siz yapabilirsiniz. Kodu orada tutun: her gün kontrol ediyoruz ve eğer kaybolursa, tekrar ekleyene kadar Öde düğmesi gizlenir.",
     "codeWarning": "Bu kodu kendi panelinizde kendiniz yazarsınız. Bunu asla kimseyle paylaşmayın — Trientes ekibi bunu sizden asla istemez.",
     "getCode": "Kod al",
     "codeExpires": "{when} tarihine kadar geçerli",
@@ -10156,12 +10156,13 @@
       "link_off": "Bu link ödeme panelinizde kapalı. Önce orada açın.",
       "link_later": "Ödemeler servisi yanıt vermedi. Lütfen daha sonra tekrar deneyin.",
       "stale_login": "Oturumu çok uzun zaman önce açtınız.",
-      "code_required": "Kod henüz link adında değil. Ödeme panelinizde ekleyin («Linkler» → linkiniz → «Adı») ve tekrar kontrol edin.",
+      "code_required": "Kod henüz bağlantının bağlama kodu alanında değil. Onu ödemeler panelinizde ekleyin (bağlantınız → «bind») ve tekrar kontrol edin.",
       "contact_frozen": "Son 24 saat içinde hesabınızın e-postasını veya Telegram'ını değiştirdiniz, bu yüzden ödeme bağlantıları o zamana kadar donduruldu.",
       "no_channel": "Var olan bir linki değiştirmek için size ulaşabilmemiz gerekiyor, şu anda ulaşamıyoruz: Hesabınıza Telegram bağlayın veya doğrulanmış adresiniz için e‑posta bildirimlerini açın (Panel → Uyarılar → bildirim kanalları).",
       "same_link": "Bu bağlantı zaten kartınızda.",
       "no_pending": "Bekleyen bir değişiklik yok.",
-      "no_link": "Bu kartta ödeme bağlantısı yok."
+      "no_link": "Bu kartta ödeme bağlantısı yok.",
+      "link_taken": "Bu ödeme bağlantısı Trientes üzerinde zaten başka bir hesaba bağlı. Önce orada bağlantıyı kesin veya bu kart için yeni bir bağlantı oluşturun."
     },
     "notify": {
       "installed": {
@@ -10223,7 +10224,27 @@
         "replace": {
           "subject": "Ödeme bağlantınız değiştirildi",
           "body": "Trientes hesabınızdaki ödeme bağlantısı değiştirildi; artık {merchant} adresine yönlendiriyor. Bunu siz yapmadıysanız {url} adresini açın ve bağlantıyı kaldırın."
+        },
+        "missing": {
+          "subject": "Ödeme bağlantınız artık çalışmıyor",
+          "body": "Ödeme servisi artık {merchant} için bağlantınızı bilmiyor, bu yüzden onu göstermeyi durdurduk. Yeni bir bağlantı oluşturun ve tekrar bağlayın: {url}"
+        },
+        "disabled": {
+          "subject": "Ödeme bağlantınız kapatıldı",
+          "body": "{merchant} için bağlantınız ödeme panelinde kapatılmış. Orada tekrar açın veya başka bir bağlantı bağlayın: {url}"
+        },
+        "mismatch": {
+          "subject": "Ödeme bağlantınız farklı bir mağaza bildiriyor",
+          "body": "Bağlantınız artık {merchant} dışındaki bir mağazayı bildiriyor, bu yüzden onu göstermeyi durdurduk. Lütfen tekrar kullanmadan önce bizimle iletişime geçin: {url}"
+        },
+        "bindLost": {
+          "subject": "Ödeme bağlantınız bağlama kodunu kaybetti",
+          "body": "{merchant} için bağlantınızın bağlama kodu kayboldu, bu yüzden bağlantıyı göstermeyi durdurduk. Ödeme panelinde bağlantının «bind» alanına kodu tekrar ayarlayın — bir sonraki günlük kontrolde geri gelir: {url}"
         }
+      },
+      "bindLost": {
+        "subject": "Trientes ödeme bağlantınız bağlama kodunu kaybetti",
+        "body": "{merchant} mağazasının ödeme bağlantısının bağlama kodu kayboldu, bu yüzden kartınızdaki Öde düğmesi gizlendi. Ödemeler panelinizde bağlantının «bind» alanına kodu tekrar ayarlayın — düğme bir sonraki günlük kontrolde geri döner: {link}"
       }
     },
     "cardBlockOffer": "Alıcıların bu karttan doğrudan kriptoyla size ödeme yapmasına izin verin. Para kendi cüzdanınıza gider; Trientes asla tutmaz.",
@@ -10231,7 +10252,8 @@
     "cardBlockHidden": "{merchant} mağazasının ödeme bağlantısı çalışmıyor, bu yüzden kartınızdaki Öde düğmesi gizlendi.",
     "cardBlockManage": "Ödeme ayarları",
     "cardBlockHaveLink": "Zaten bir mağazanız var mı? Ödeme bağlantınızı yapıştırın",
-    "noChannelHint": "Şu anda size ulaşamıyoruz: Telegram bağlayın veya doğrulanmış adresiniz için e‑posta bildirimlerini açın (Panel → Uyarılar → bildirim kanalları). O zamana kadar var olan bir ödeme linki değiştirilemez — sessiz bir değişiklik tam olarak bu gecikmenin sizi koruduğu şeydir."
+    "noChannelHint": "Şu anda size ulaşamıyoruz: Telegram bağlayın veya doğrulanmış adresiniz için e‑posta bildirimlerini açın (Panel → Uyarılar → bildirim kanalları). O zamana kadar var olan bir ödeme linki değiştirilemez — sessiz bir değişiklik tam olarak bu gecikmenin sizi koruduğu şeydir.",
+    "hiddenBindLost": "Bu bağlantının bağlama kodu kayboldu (ödemeler panelinde bir bağlantıyı düzenlemek onu silebilir), bu yüzden Öde düğmesi gizlendi. Bağlantının «bind» alanına kodu tekrar koyun — düğme bir sonraki günlük kontrolde geri gelir."
   },
   "reauth": {
     "kicker": "Güvenlik",
@@ -14195,14 +14217,14 @@
     "stateHidden": "Bulunamadı",
     "step1": {
       "title": "1. Kodu al",
-      "hint": "Bu kodu ödeme panelindeki bağlantı başlığına yapıştırın. Bağlantının size ait olduğunu kanıtlar — kimse size yerine yapıştırmanız için başka bir bağlantı veremez.",
+      "hint": "Bu kodu ödeme panelindeki bağlantınızın bağlama kodu («bind») alanına yerleştirin. Bu, bağlantının size ait olduğunu kanıtlar — kimse size bunun yerine yapıştırmanız için bir bağlantı veremez. Orada kalsın: bunu her gün kontrol ediyoruz.",
       "cta": "Kodu al",
       "again": "Yeni kod al",
       "until": "{when} tarihine kadar geçerli"
     },
     "step2": {
       "title": "2. Bağlantıyı oluştur",
-      "hint": "Cüzdanınla giriş yap, bir mağaza ve ödeme bağlantısı oluştur, kodu da başlığına koy.",
+      "hint": "Cüzdanınızla giriş yapın, bir mağaza ve ödeme bağlantısı oluşturun ve kodu onun «bind» alanına yerleştirin.",
       "cta": "Ödeme panelini aç"
     },
     "step3": {
@@ -14253,10 +14275,13 @@
       "link_off": "Bu bağlantı ödeme panelinde kapatılmış.",
       "link_later": "Ödeme hizmeti yanıt vermedi. Birkaç dakika sonra tekrar deneyin.",
       "stale_login": "Oturum açmanızın üzerinden biraz zaman geçti — önce siz olduğunuzu onaylayın.",
-      "code_required": "Kodu ödeme panelindeki bağlantı başlığına koyun, sonra tekrar kontrol edin.",
-      "same_link": "Bu link zaten bağlı."
+      "code_required": "Kodu ödeme panelindeki bağlantının «bind» alanına yerleştirin, sonra tekrar kontrol edin.",
+      "same_link": "Bu link zaten bağlı.",
+      "link_taken": "Bu ödeme bağlantısı zaten Trientes’te başka bir hesaba bağlı. Kendiniz için yeni bir bağlantı oluşturun."
     },
-    "notify": {}
+    "notify": {},
+    "hiddenBindLost": "Bu bağlantıdan bağlama kodu kayboldu, bu yüzden göstermeyi durdurduk. Kodu bağlantının «bind» alanına geri yerleştirin — bir sonraki günlük kontrolde geri döner.",
+    "hiddenMismatch": "Bu bağlantı artık farklı bir mağaza bildiriyor, bu yüzden göstermeyi durdurduk. Lütfen tekrar kullanmadan önce bizimle iletişime geçin."
   },
   "help": {
     "title": "Bu nedir?",
@@ -14347,7 +14372,7 @@
       "me-payments": {
         "why": "Şirket ve yazar kasa olmadan, doğrudan kendi cüzdanınıza ödeme alır: bağlantı, QR kod ve siteniz için bir düğme.",
         "s1": "Cüzdanınızla ödeme paneline girin ve orada bir mağaza oluşturun.",
-        "s2": "Bu sayfadaki kodu alın ve mağaza bağlantısı başlığına koyun.",
+        "s2": "Bu sayfadaki kodu alın ve onu mağaza bağlantısının «bind» alanına yerleştirin.",
         "s3": "Bağlantı numarasını buraya yapıştırın — hizmete biz sorar ve kaydederiz.",
         "s4": "Bağlantıyı veya QR’yi paylaşın; para bizim üzerimizden geçmeden cüzdanınıza gider."
       },
@@ -14469,7 +14494,7 @@
         "why": "Kendi cüzdanınızı bağlayarak alıcıların dükkân kartından, ürün sayfasından veya bir widget’tan size ödeme yapmasını sağlar. Para sizin cüzdanınıza gider, asla bizim üzerimizden geçmez.",
         "s1": "Önce işletme doğrulamasını geçin — ödemeler bundan sonra açılır.",
         "s2": "Cüzdanınızla ödeme paneline giriş yapın ve bir dükkân oluşturun.",
-        "s3": "Bu sayfadaki kodu alın ve dükkân bağlantısı başlığına koyun.",
+        "s3": "Bu sayfadaki kodu alın ve onu mağaza bağlantısının «bind» alanına yerleştirin.",
         "s4": "Bağlantı numarasını buraya yapıştırın — hizmete sorup kaydediyoruz.",
         "s5": "'Öde' düğmesi kartınızda kendiliğinden görünür."
       },
@@ -14692,7 +14717,7 @@
         "why": "'Öde' düğmesini açar: cüzdanınız, ödeme panelinde bir mağaza ve buradaki bağlantı numarası.",
         "s1": "İşletme doğrulamasını geçin — ondan önce ödemeler açılmaz.",
         "s2": "Cüzdanınızla ödeme panelinde bir mağaza oluşturun.",
-        "s3": "Ödemeler sayfasından kodu mağaza bağlantı başlığına alın.",
+        "s3": "Ödemeler sayfasındaki kodu alın ve onu mağaza bağlantısının «bind» alanına yerleştirin.",
         "s4": "Bağlantı numarasını ödemeler sayfasına yapıştırın.",
         "s5": "Düğmeyi kendi kartınızda bir alıcı görüyormuş gibi kontrol edin."
       },
@@ -14717,7 +14742,7 @@
     "copied": "Kopyalandı",
     "step1": "Cüzdanda: Mağaza → Siteyi bağla",
     "step2": "Kodu tara veya bağlantıyı yapıştır",
-    "step3": "Kod {code}, ödeme bağlantısının adına yazılır — bağlantının size ait olduğunu bu kanıtlar",
+    "step3": "{code} kodu, ödeme bağlantısının «bind» alanına girilir — bağlantının size ait olduğunu kanıtlayan şey budur",
     "waiting": "Cüzdan bekleniyor…",
     "until": "Kod şu zamana kadar çalışır: {time}",
     "warning": "Bu kodu yalnızca kendi ekranınızdan gösterin. Başkasının kodu, ödemelerinizi ona verir.",
@@ -14734,7 +14759,7 @@
       "codeLabel": "Kodunuz",
       "copyCode": "Kodu kopyala",
       "step1": "Mağaza panelini açın ve cüzdanınızla oturum açın",
-      "step2": "Bir ödeme bağlantısı oluşturun ve bu kodu adına yazın",
+      "step2": "Bir ödeme bağlantısı oluşturun ve bu kodu onun «bind» alanına yerleştirin",
       "step3": "Bağlantının numarasını aşağıya yapıştırın",
       "openCabinet": "Mağaza panelini aç",
       "linkLabel": "Ödeme bağlantısı numarası",
@@ -14758,12 +14783,13 @@
       "link_missing": "Ödeme servisi bu bağlantıyı tanımıyor.",
       "link_off": "Bu bağlantı mağaza panelinde kapatılmış.",
       "link_later": "Ödeme servisi cevap vermedi. Bir dakika sonra tekrar deneyin.",
-      "code_required": "Kod, bağlantının adında değil. Oraya yazın ve tekrar deneyin.",
+      "code_required": "Kod bağlantının «bind» alanında değil. Oraya yerleştirin ve tekrar deneyin.",
       "same_link": "Bu bağlantı zaten bağlı.",
       "no_channel": "Önce Telegram veya doğrulanmış bir e‑posta ekleyin: paranın alıcısındaki değişiklik fark edilmelidir.",
       "contact_frozen": "Kişiniz bir günden daha kısa süre önce değişti — değişiklikler bir gün bekler.",
       "generic": "Bu işe yaramadı Deneyin tekrar.",
-      "no_proposal": "Cüzdan henüz bir bağlantı göndermedi. Aşağıya bağlantı numarasını yapıştırın veya kodu cüzdanda tekrar tarayın."
+      "no_proposal": "Cüzdan henüz bir bağlantı göndermedi. Aşağıya bağlantı numarasını yapıştırın veya kodu cüzdanda tekrar tarayın.",
+      "link_taken": "Bu ödeme bağlantısı zaten Trientes’te başka bir hesaba bağlı. Başka bir bağlantı alın."
     },
     "proposal": {
       "title": "Cüzdan bir bağlantı gönderdi",

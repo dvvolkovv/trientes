@@ -97,6 +97,7 @@ export async function sendMessage(
 
 export type StoredLink = {
   linkId: string;
+  bindCode: string | null;
   merchantId: string;
   merchantName: string;
   title: string | null;
@@ -133,6 +134,8 @@ export async function readPayLinkState(companyId: string): Promise<PayLinkState>
 function linkFields(linkId: string, info: PayLinkInfo, now: Date) {
   return {
     linkId,
+    // Код привязки ложится вместе со ссылкой: его и сверит суточная проверка (С-8).
+    bindCode: info.bind,
     merchantId: info.merchantId,
     merchantName: info.merchant,
     title: info.title === "" ? null : info.title,
@@ -189,6 +192,7 @@ export async function schedulePayLink(input: {
   const channels = input.actor.userId ? await readChannels(input.actor.userId) : null;
   const data = {
     linkId: input.linkId,
+    bindCode: input.info.bind,
     merchantId: input.info.merchantId,
     merchantName: input.info.merchant,
     title: input.info.title === "" ? null : input.info.title,

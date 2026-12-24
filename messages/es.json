@@ -10095,7 +10095,7 @@
     "step1Body": "Registras tú mismo la tienda en el panel de pagos de Trientes: nombre de la tienda, la moneda y la dirección en la que quieres que te paguen, y la cartera con la que inicias sesión. Nosotros no formamos parte de ese paso y nunca vemos tus llaves.",
     "connect": "Conectar pagos",
     "step2Title": "Paso 2. Demuestra que el enlace es tuyo",
-    "step2Body": "En el panel de pagos abre «Links» → tu link → «Name» y añade este código al nombre del link. El panel firma esa edición con la cartera de tu tienda, así que solo tú puedes hacerlo. Una vez guardado puedes quitar el código del nombre otra vez.",
+    "step2Body": "En el panel de pagos abre tu enlace y pon este código en el campo de código de vinculación («bind»). El panel firma esa edición con la cartera de tu tienda, así que solo tú puedes hacerlo. Mantén el código allí: lo comprobamos cada día y, si desaparece, el botón Pagar se oculta hasta que lo vuelvas a poner.",
     "codeWarning": "Tecleas este código tú mismo, en tu propio panel. No se lo digas nunca a nadie: el personal de Trientes nunca te lo pedirá.",
     "getCode": "Obtener un código",
     "codeExpires": "Válido hasta {when}",
@@ -10156,12 +10156,13 @@
       "link_off": "Este link está desactivado en tu panel de pagos. Actívalo allí primero.",
       "link_later": "El servicio de pagos no respondió. Inténtalo de nuevo más tarde.",
       "stale_login": "Iniciaste sesión hace demasiado tiempo.",
-      "code_required": "El código aún no está en el nombre del link. Añádelo en tu panel de pagos («Links» → tu link → «Name») y vuelve a comprobar.",
+      "code_required": "El código aún no está en el campo de código de vinculación del enlace. Añádelo en tu panel de pagos (tu enlace → «bind») y comprueba de nuevo.",
       "contact_frozen": "Cambiaste el email o Telegram de tu cuenta en las últimas 24 horas, así que los enlaces de pago están bloqueados hasta entonces.",
       "no_channel": "Para cambiar un link existente tenemos que poder contactar contigo, y ahora mismo no podemos: vincula Telegram a tu cuenta o activa las notificaciones por correo para tu dirección verificada (Panel → Alertas → canales de notificación).",
       "same_link": "Este enlace ya está en tu tarjeta de empresa.",
       "no_pending": "No hay ningún cambio en espera.",
-      "no_link": "No hay enlace de pago en esta tarjeta."
+      "no_link": "No hay enlace de pago en esta tarjeta.",
+      "link_taken": "Este enlace de pago ya está conectado a otra cuenta en Trientes. Desconéctalo allí primero, o crea un nuevo enlace para esta tarjeta."
     },
     "notify": {
       "installed": {
@@ -10223,7 +10224,27 @@
         "replace": {
           "subject": "Tu enlace de pago fue reemplazado",
           "body": "El enlace de pago de tu cuenta de Trientes fue reemplazado; ahora apunta a {merchant}. Si no fuiste tú, abre {url} y desconéctalo."
+        },
+        "missing": {
+          "subject": "Tu enlace de pago ya no funciona",
+          "body": "El servicio de pago ya no reconoce tu enlace para {merchant}, así que dejamos de mostrarlo. Crea un nuevo enlace y conéctalo de nuevo: {url}"
+        },
+        "disabled": {
+          "subject": "Tu enlace de pago está desactivado",
+          "body": "Tu enlace para {merchant} está desactivado en el panel de pagos. Actívalo allí de nuevo o conecta otro: {url}"
+        },
+        "mismatch": {
+          "subject": "Tu enlace de pago informa de otra tienda",
+          "body": "Tu enlace ahora informa de una tienda distinta de {merchant}, así que dejamos de mostrarlo. Ponte en contacto con nosotros antes de usarlo de nuevo: {url}"
+        },
+        "bindLost": {
+          "subject": "Tu enlace de pago ha perdido su código de vinculación",
+          "body": "El código de vinculación de tu enlace para {merchant} ha desaparecido, así que dejamos de mostrar el enlace. Configura de nuevo el código en el campo «bind» del enlace en el panel de pagos: volverá con la siguiente comprobación diaria: {url}"
         }
+      },
+      "bindLost": {
+        "subject": "Tu enlace de pago de Trientes ha perdido su código de vinculación",
+        "body": "El código de vinculación del enlace de pago de la tienda {merchant} ha desaparecido, así que el botón Pagar de tu tarjeta está oculto. Configura de nuevo el código en el campo «bind» del enlace en tu panel de pagos: el botón volverá con la siguiente comprobación diaria: {link}"
       }
     },
     "cardBlockOffer": "Permite que los compradores te paguen en cripto directamente desde esta tarjeta. El dinero va a tu propia billetera; Trientes nunca lo retiene.",
@@ -10231,7 +10252,8 @@
     "cardBlockHidden": "El enlace de pago de {merchant} no funciona, por lo que el botón Pagar está oculto en tu tarjeta.",
     "cardBlockManage": "Configuración de pagos",
     "cardBlockHaveLink": "¿Ya tienes una tienda? Pega tu enlace de pago",
-    "noChannelHint": "Ahora mismo no podemos contactar contigo: vincula Telegram o activa las notificaciones por correo para tu dirección verificada (Panel → Alertas → canales de notificación). Hasta entonces no se puede cambiar un link de pago existente: un cambio silencioso es precisamente de lo que te protege la demora."
+    "noChannelHint": "Ahora mismo no podemos contactar contigo: vincula Telegram o activa las notificaciones por correo para tu dirección verificada (Panel → Alertas → canales de notificación). Hasta entonces no se puede cambiar un link de pago existente: un cambio silencioso es precisamente de lo que te protege la demora.",
+    "hiddenBindLost": "El código de vinculación ha desaparecido de este enlace (editar un enlace en el panel de pagos puede borrarlo), así que el botón Pagar está oculto. Vuelve a poner el código en el campo «bind» del enlace: el botón volverá con la siguiente comprobación diaria."
   },
   "reauth": {
     "kicker": "Seguridad",
@@ -14195,14 +14217,14 @@
     "stateHidden": "No encontrado",
     "step1": {
       "title": "1. Obtén el código",
-      "hint": "Pega este código en el título del enlace en el panel de pagos. Prueba que el enlace es tuyo — nadie puede darte otro enlace para que lo pegues en su lugar.",
+      "hint": "Coloca este código en el campo de código de vinculación («bind») de tu enlace en el panel de pagos. Demuestra que el enlace es tuyo: nadie puede darte otro enlace para que lo pegues en su lugar. Déjalo allí: lo comprobamos todos los días.",
       "cta": "Obtener el código",
       "again": "Obtener un nuevo código",
       "until": "Válido hasta {when}"
     },
     "step2": {
       "title": "2. Crea el enlace",
-      "hint": "Inicia sesión con tu monedero, crea una tienda y un enlace de pago, y pon el código en su título.",
+      "hint": "Inicia sesión con tu monedero, crea una tienda y un enlace de pago, y coloca el código en su campo «bind».",
       "cta": "Abrir el panel de pagos"
     },
     "step3": {
@@ -14253,10 +14275,13 @@
       "link_off": "Este enlace está desactivado en el panel de pagos.",
       "link_later": "El servicio de pagos no respondió. Inténtalo de nuevo en unos minutos.",
       "stale_login": "Iniciaste sesión hace un rato: primero confirma que eres tú.",
-      "code_required": "Pon el código en el título del enlace en el panel de pagos, luego vuelve a comprobar.",
-      "same_link": "Este enlace ya está conectado."
+      "code_required": "Coloca el código en el campo «bind» del enlace en el panel de pagos y luego vuelve a comprobar.",
+      "same_link": "Este enlace ya está conectado.",
+      "link_taken": "Este enlace de pago ya está conectado a otra cuenta en Trientes. Crea un nuevo enlace para ti."
     },
-    "notify": {}
+    "notify": {},
+    "hiddenBindLost": "El código de vinculación ha desaparecido de este enlace, por lo que dejamos de mostrarlo. Vuelve a colocar el código en el campo «bind» del enlace: reaparecerá en la próxima comprobación diaria.",
+    "hiddenMismatch": "Este enlace ahora informa de una tienda diferente, por lo que dejamos de mostrarlo. Ponte en contacto con nosotros antes de volver a usarlo."
   },
   "help": {
     "title": "¿Qué es esto?",
@@ -14347,7 +14372,7 @@
       "me-payments": {
         "why": "Acepta pagos directamente en tu propia wallet, sin empresa y sin comprobante: un enlace, un código QR y un botón para tu sitio.",
         "s1": "Entra al panel de pagos con tu wallet y crea allí una tienda.",
-        "s2": "Toma el código de esta página y ponlo en el título del enlace de la tienda.",
+        "s2": "Toma el código de esta página y colócalo en el campo «bind» del enlace de la tienda.",
         "s3": "Pega aquí el número del enlace — preguntamos al servicio y lo guardamos.",
         "s4": "Comparte el enlace o el QR; el dinero va a tu wallet, no pasa por nosotros."
       },
@@ -14469,7 +14494,7 @@
         "why": "Conecta tu propio monedero para que los compradores puedan pagarte desde la ficha de la tienda, la página del producto o un widget. El dinero va a tu monedero, nunca pasa por nosotros.",
         "s1": "Pasa primero la verificación de empresa — los pagos se abren después de eso.",
         "s2": "Entra al panel de pagos con tu monedero y crea una tienda.",
-        "s3": "Toma el código de esta página y ponlo en el título del enlace de la tienda.",
+        "s3": "Toma el código de esta página y colócalo en el campo «bind» del enlace de la tienda.",
         "s4": "Pega aquí el número del enlace — preguntamos al servicio y lo guardamos.",
         "s5": "El botón «Pagar» aparece solo en tu ficha."
       },
@@ -14692,7 +14717,7 @@
         "why": "Activa el botón «Pagar»: tu monedero, una tienda en el panel de pagos y el número de enlace aquí.",
         "s1": "Pasa la verificación de empresa — los pagos no se abren antes de eso.",
         "s2": "Crea una tienda en el panel de pagos con tu monedero.",
-        "s3": "Toma el código de la página de pagos y ponlo en el título del enlace de la tienda.",
+        "s3": "Toma el código de la página de pagos y colócalo en el campo «bind» del enlace de la tienda.",
         "s4": "Pega el número de enlace en la página de pagos.",
         "s5": "Comprueba el botón en tu propia tarjeta tal como lo vería un comprador."
       },
@@ -14717,7 +14742,7 @@
     "copied": "Copiado",
     "step1": "En el monedero: Tienda → Conectar un sitio",
     "step2": "Escanea el código o pega el enlace",
-    "step3": "El código {code} va en el nombre del enlace de pago: eso es lo que demuestra que el enlace es tuyo",
+    "step3": "El código {code} va en el campo «bind» del enlace de pago: eso es lo que demuestra que el enlace es tuyo",
     "waiting": "Esperando a la wallet…",
     "until": "El código funciona hasta {time}",
     "warning": "Muestra este código solo desde tu propia pantalla. El código de otra persona les da tus pagos.",
@@ -14734,7 +14759,7 @@
       "codeLabel": "Tu código",
       "copyCode": "Copiar el código",
       "step1": "Abre el panel de la tienda e inicia sesión con tu wallet",
-      "step2": "Crea un enlace de pago y pon este código en su nombre",
+      "step2": "Crea un enlace de pago y coloca este código en su campo «bind»",
       "step3": "Pega abajo el número del enlace",
       "openCabinet": "Abrir el panel de la tienda",
       "linkLabel": "Número del enlace de pago",
@@ -14758,12 +14783,13 @@
       "link_missing": "El servicio de pagos no conoce este enlace.",
       "link_off": "Este enlace está desactivado en el panel de la tienda.",
       "link_later": "El servicio de pagos no respondió. Inténtalo de nuevo en un minuto.",
-      "code_required": "El código no está en el nombre del enlace. Ponlo allí e inténtalo de nuevo.",
+      "code_required": "El código no está en el campo «bind» del enlace. Ponlo allí e inténtalo de nuevo.",
       "same_link": "Este enlace ya está conectado.",
       "no_channel": "Añade primero Telegram o un correo electrónico confirmado: hay que notificar un cambio en el receptor del dinero.",
       "contact_frozen": "Tu contacto cambió hace menos de un día: los cambios esperan un día.",
       "generic": "Eso no funcionó. Inténtalo de nuevo.",
-      "no_proposal": "El monedero aún no ha enviado un enlace. Pega el número de enlace abajo o escanea el código de nuevo en el monedero."
+      "no_proposal": "El monedero aún no ha enviado un enlace. Pega el número de enlace abajo o escanea el código de nuevo en el monedero.",
+      "link_taken": "Este enlace de pago ya está conectado a otra cuenta en Trientes. Usa otro enlace."
     },
     "proposal": {
       "title": "El monedero envió un enlace",

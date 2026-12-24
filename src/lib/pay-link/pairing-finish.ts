@@ -12,7 +12,7 @@
  */
 import { parsePayLinkInput } from "@/lib/pay-link/parse";
 import { fetchPayLink } from "@/lib/pay-link/service";
-import { titleHasCode } from "@/lib/pay-link/code";
+import { bindMatches } from "@/lib/pay-link/code";
 import { normalizePairCode, pairingState, pairingTargetOf } from "@/lib/pay-link/pairing";
 import { consumePairing, readPairingByCode } from "@/lib/pay-link/pairing-store";
 import { applyPayLink } from "@/lib/pay-link/apply";
@@ -67,9 +67,9 @@ export async function finishPairing(input: {
     userId: row!.userId,
     linkId: parsed.linkId,
     info: outcome.info,
-    // Доказательство прежнее: наш код в названии ссылки — здесь это код сопряжения,
-    // тот самый, что человек видит на экране рядом с QR.
-    codeOk: titleHasCode(outcome.info.rawTitle, row!.code),
+    // Доказательство — наш код в поле привязки ссылки (`bind`, С-8): здесь это код
+    // сопряжения, тот самый, что человек видит на экране рядом с QR.
+    codeOk: bindMatches(outcome.info.bind, row!.code),
     // Личность подтверждена выдачей кода: он выдан этому же сеансу не больше десяти минут
     // назад, то есть свежее четверти часа (`FRESH_LOGIN_MS`).
     freshLoginAt: row!.createdAt,

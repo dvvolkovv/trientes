@@ -23,6 +23,11 @@ export const LINK_MAX_BYTES = 64 * 1024;
 
 /** Номер магазина, как его делает служба оплаты. */
 export const MERCHANT_ID = /^m_[0-9A-Za-z]+$/;
+/**
+ * Код привязки (`bind`) — его задаёт владелец ссылки в кабинете магазина. Формат назвала
+ * служба (письмо координатора DEX 24.12.2026): латиница, цифры, `_` и `-`, 1…64 знака.
+ */
+export const BIND_FORMAT = /^[A-Za-z0-9_-]{1,64}$/;
 
 export type PayUnit = "usd" | "coin";
 
@@ -30,10 +35,13 @@ export type PayLinkInfo = {
   merchantId: string;
   /** Имя магазина — слово владельца ссылки, уже очищенное. Защитой не является. */
   merchant: string;
-  /** Название ссылки для показа (до 80); код ищется в `rawTitle`. */
+  /** Название ссылки для показа (до 80). Кода в нём больше не ищем (С-8). */
   title: string;
-  /** Название как его отдала служба, до 200 знаков и без очистки длины. */
-  rawTitle: string;
+  /**
+   * Код привязки (`bind`). Не задан — поля в ответе нет вовсе, и это `null`; пустая строка
+   * или знаки вне формата ответом не считаются. Им владелец доказывает, что ссылка его.
+   */
+  bind: string | null;
   unit: PayUnit;
   coinSymbol: string | null;
   /** Сумма как строка; `null` — сумму выбирает покупатель. */
@@ -91,13 +99,21 @@ export function parseLinkPayload(raw: unknown): { accepting: false } | { accepti
   if (typeof merchant !== "string" || typeof title !== "string") return null;
   if (title.length > TITLE_MAX) return null;
 
+  // Поле не той формы делает ответ не ответом (правило `parseDonateTerms`): угадать
+  // за службу, что она имела в виду под пустым кодом, мы не вправе.
+  let bind: string | null = null;
+  if ("bind" in raw) {
+    if (typeof raw.bind !== "string" || !BIND_FORMAT.test(raw.bind)) return null;
+    bind = raw.bind;
+  }
+
   return {
     accepting: true,
     info: {
       merchantId,
       merchant: cleanDisplay(merchant),
       title: cleanDisplay(title),
-      rawTitle: title,
+      bind,
       unit,
       coinSymbol,
       amount: amount === null ? null : cleanDisplay(amount, 32),

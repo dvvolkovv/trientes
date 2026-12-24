@@ -5,7 +5,7 @@
  *
  * Калитка здесь — сам сеанс: это кошелёк самого человека, ни предприятия, ни роли, ни
  * верификации тут нет (разбор в `src/lib/pay-link/personal.ts`). Всё остальное — как в
- * CP: разбор ввода парсером адресов, код в названии, свежий вход, служба спрашивается
+ * CP: разбор ввода парсером адресов, код привязки, свежий вход, служба спрашивается
  * **заново** при сохранении, в базу идёт только её ответ.
  *
  * Проверки **на сервере**, а не скрытием кнопки: серверное действие вызывается прямым
@@ -21,7 +21,8 @@ import { clientIp } from "@/lib/client-ip";
 import { currentFreshLoginAt } from "@/lib/session-fresh";
 import { parsePayLinkInput } from "@/lib/pay-link/parse";
 import { fetchPayLink } from "@/lib/pay-link/service";
-import { codeUsable, CODE_TTL_MS, newPairingCode, titleHasCode } from "@/lib/pay-link/code";
+import { bindMatches, codeUsable, CODE_TTL_MS, newPairingCode } from "@/lib/pay-link/code";
+import { isLinkTakenError, linkTakenElsewhere } from "@/lib/pay-link/taken";
 import { checkLinkRateLimit, recordLinkCheck } from "@/lib/pay-link/limits";
 import {
   notifyPersonalLinkChanged,
@@ -65,7 +66,7 @@ async function liveCode(userId: string, now: Date) {
 }
 
 /**
- * Выдать одноразовый код для названия ссылки. Прежние невостребованные гасятся: просьба
+ * Выдать одноразовый код привязки ссылки. Прежние невостребованные гасятся: просьба
  * о новом коде отменяет прежнюю (прецедент — ссылка сброса пароля).
  */
 export async function issuePersonalPayCode(
@@ -84,19 +85,21 @@ export async function issuePersonalPayCode(
   return { ok: true, code, expiresAt: expiresAt.toISOString() };
 }
 
-async function planFor(userId: string, linkId: string, merchantId: string, rawTitle: string) {
+async function planFor(userId: string, linkId: string, merchantId: string, bind: string | null) {
   const now = new Date();
-  const [state, freshLoginAt, code] = await Promise.all([
+  const [state, freshLoginAt, code, takenElsewhere] = await Promise.all([
     readPersonalPayState(userId),
     currentFreshLoginAt(),
     liveCode(userId, now),
+    linkTakenElsewhere(linkId, { kind: "personal", userId }),
   ]);
   return planPersonalPayLink({
     current: state.link ? { linkId: state.link.linkId, merchantId: state.link.merchantId } : null,
     next: { linkId, merchantId },
     now,
     freshLoginAt,
-    codeOk: code !== null && titleHasCode(rawTitle, code.code),
+    codeOk: code !== null && bindMatches(bind, code.code),
+    takenElsewhere,
   });
 }
 
@@ -129,7 +132,7 @@ export async function checkPersonalPayLink(
   if (outcome.kind === "off") return { ok: false, reason: "link_off" };
   if (outcome.kind === "later") return { ok: false, reason: "link_later" };
 
-  const plan = await planFor(me.userId, parsed.linkId, outcome.info.merchantId, outcome.info.rawTitle);
+  const plan = await planFor(me.userId, parsed.linkId, outcome.info.merchantId, outcome.info.bind);
   return {
     ok: true,
     linkId: parsed.linkId,
@@ -162,7 +165,7 @@ export async function savePersonalPayLink(
   if (outcome.kind === "later") return { ok: false, reason: "link_later" };
 
   const now = new Date();
-  const plan = await planFor(me.userId, parsed.linkId, outcome.info.merchantId, outcome.info.rawTitle);
+  const plan = await planFor(me.userId, parsed.linkId, outcome.info.merchantId, outcome.info.bind);
   if (plan.kind === "deny") return { ok: false, reason: plan.reason };
 
   // Код гасится **после** решения, а не до: промахнувшийся мимо правила иначе остался
@@ -175,7 +178,12 @@ export async function savePersonalPayLink(
     });
   }
 
-  await savePersonalLink(me.userId, parsed.linkId, outcome.info);
+  try {
+    await savePersonalLink(me.userId, parsed.linkId, outcome.info);
+  } catch (err) {
+    if (isLinkTakenError(err)) return { ok: false, reason: "link_taken" };
+    throw err;
+  }
   await notifyPersonalLinkChanged(me.userId, plan.kind, outcome.info.merchant);
   revalidatePath("/", "layout");
   return { ok: true, kind: plan.kind };

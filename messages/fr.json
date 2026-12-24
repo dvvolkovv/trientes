@@ -10095,7 +10095,7 @@
     "step1Body": "Vous enregistrez vous-même la boutique dans l’espace de paiement Trientes : nom de la boutique, la pièce et l’adresse où vous souhaitez être payé, et le portefeuille avec lequel vous vous connectez. Nous ne participons pas à cette étape et ne voyons jamais vos clés.",
     "connect": "Connecter les paiements",
     "step2Title": "Étape 2. Prouvez que le lien est à vous",
-    "step2Body": "Dans l’espace de paiement ouvrez « Liens » → votre lien → « Nom » et ajoutez ce code au nom du lien. L’espace signe cette modification avec le portefeuille de votre boutique, donc vous seul pouvez le faire. Une fois enregistré, vous pouvez retirer le code du nom.",
+    "step2Body": "Dans l’espace de paiement, ouvrez votre lien et placez ce code dans le champ de code de liaison («bind»). L’espace signe cette modification avec le portefeuille de votre boutique, donc vous seul pouvez le faire. Gardez le code à cet endroit : nous le vérifions chaque jour, et s’il disparaît, le bouton Payer est masqué jusqu’à ce que vous le remettiez.",
     "codeWarning": "Vous saisissez vous-même ce code dans votre propre espace. Ne le communiquez jamais à personne — l’équipe Trientes ne vous le demandera jamais.",
     "getCode": "Obtenir un code",
     "codeExpires": "Valide jusqu’au {when}",
@@ -10156,12 +10156,13 @@
       "link_off": "Ce lien est désactivé dans votre espace de paiement. Réactivez-le là-bas d’abord.",
       "link_later": "Le service de paiements n’a pas répondu. Veuillez réessayer plus tard.",
       "stale_login": "Vous vous êtes connecté il y a trop longtemps.",
-      "code_required": "Le code n’est pas encore dans le nom du lien. Ajoutez-le dans votre espace de paiement (« Liens » → votre lien → « Nom ») et vérifiez de nouveau.",
+      "code_required": "Le code n’est pas encore dans le champ de code de liaison du lien. Ajoutez-le dans votre espace de paiement (votre lien → «bind») et vérifiez à nouveau.",
       "contact_frozen": "Vous avez changé l’email ou Telegram de votre compte au cours des 24 dernières heures, les liens de paiement sont donc gelés jusque-là.",
       "no_channel": "Pour modifier un lien existant nous devons pouvoir vous joindre, et pour l’instant nous ne le pouvons pas : liez Telegram à votre compte ou activez les notifications par email pour votre adresse vérifiée (Espace → Alertes → canaux de notification).",
       "same_link": "Ce lien est déjà sur votre carte.",
       "no_pending": "Il n’y a aucun changement en attente.",
-      "no_link": "Il n’y a pas de lien de paiement sur cette carte."
+      "no_link": "Il n’y a pas de lien de paiement sur cette carte.",
+      "link_taken": "Ce lien de paiement est déjà connecté à un autre compte sur Trientes. Déconnectez-le là-bas d’abord, ou créez un nouveau lien pour cette carte."
     },
     "notify": {
       "installed": {
@@ -10223,7 +10224,27 @@
         "replace": {
           "subject": "Votre lien de paiement a été remplacé",
           "body": "Le lien de paiement sur votre compte Trientes a été remplacé ; il pointe maintenant vers {merchant}. Si ce n’est pas vous, ouvrez {url} et déconnectez-le."
+        },
+        "missing": {
+          "subject": "Votre lien de paiement ne fonctionne plus",
+          "body": "Le service de paiement ne connaît plus votre lien pour {merchant}, nous avons donc arrêté de l’afficher. Créez un nouveau lien et connectez-le à nouveau : {url}"
+        },
+        "disabled": {
+          "subject": "Votre lien de paiement est désactivé",
+          "body": "Votre lien pour {merchant} est désactivé dans l’espace de paiement. Réactivez-le là-bas, ou connectez-en un autre : {url}"
+        },
+        "mismatch": {
+          "subject": "Votre lien de paiement indique une autre boutique",
+          "body": "Votre lien indique désormais une boutique autre que {merchant}, nous avons donc arrêté de l’afficher. Veuillez nous contacter avant de l’utiliser à nouveau : {url}"
+        },
+        "bindLost": {
+          "subject": "Votre lien de paiement a perdu son code de liaison",
+          "body": "Le code de liaison de votre lien pour {merchant} a disparu, nous avons donc arrêté d’afficher le lien. Définissez à nouveau le code dans le champ «bind» du lien dans l’espace de paiement — il reviendra lors du prochain contrôle quotidien : {url}"
         }
+      },
+      "bindLost": {
+        "subject": "Votre lien de paiement Trientes a perdu son code de liaison",
+        "body": "Le code de liaison du lien de paiement de la boutique {merchant} a disparu, le bouton Payer sur votre carte est donc masqué. Définissez à nouveau le code dans le champ «bind» du lien dans votre espace de paiement — le bouton reviendra lors du prochain contrôle quotidien : {link}"
       }
     },
     "cardBlockOffer": "Laissez les acheteurs vous payer en crypto directement depuis cette carte. L’argent va sur votre propre portefeuille ; Trientes ne le détient jamais.",
@@ -10231,7 +10252,8 @@
     "cardBlockHidden": "Le lien de paiement de {merchant} ne fonctionne pas, donc le bouton Payer est masqué sur votre carte.",
     "cardBlockManage": "Paramètres de paiement",
     "cardBlockHaveLink": "Vous avez déjà une boutique ? Collez votre lien de paiement",
-    "noChannelHint": "Nous ne pouvons pas vous joindre pour l’instant : liez Telegram ou activez les notifications par email pour votre adresse vérifiée (Espace → Alertes → canaux de notification). D’ici là, un lien de paiement existant ne peut pas être modifié — une modification silencieuse est précisément ce contre quoi le délai vous protège."
+    "noChannelHint": "Nous ne pouvons pas vous joindre pour l’instant : liez Telegram ou activez les notifications par email pour votre adresse vérifiée (Espace → Alertes → canaux de notification). D’ici là, un lien de paiement existant ne peut pas être modifié — une modification silencieuse est précisément ce contre quoi le délai vous protège.",
+    "hiddenBindLost": "Le code de liaison a disparu de ce lien (la modification d’un lien dans l’espace de paiement peut l’effacer), le bouton Payer est donc masqué. Remettez le code dans le champ «bind» du lien — le bouton reviendra lors du prochain contrôle quotidien."
   },
   "reauth": {
     "kicker": "Sécurité",
@@ -14195,14 +14217,14 @@
     "stateHidden": "Introuvable",
     "step1": {
       "title": "1. Obtenir le code",
-      "hint": "Collez ce code dans le titre du lien dans l’espace de paiement. Il prouve que le lien est à vous — personne ne peut vous donner un autre lien à coller à la place.",
+      "hint": "Placez ce code dans le champ de code de liaison («bind») de votre lien dans l’espace de paiement. Il prouve que le lien est bien à vous — personne ne peut vous donner un autre lien à coller à la place. Laissez-le là : nous le vérifions chaque jour.",
       "cta": "Obtenir le code",
       "again": "Obtenir un nouveau code",
       "until": "Valable jusqu’à {when}"
     },
     "step2": {
       "title": "2. Créer le lien",
-      "hint": "Connectez-vous avec votre portefeuille, créez une boutique et un lien de paiement, et mettez le code dans son titre.",
+      "hint": "Connectez-vous avec votre portefeuille, créez une boutique et un lien de paiement, et placez le code dans son champ «bind».",
       "cta": "Ouvrir l’espace de paiement"
     },
     "step3": {
@@ -14253,10 +14275,13 @@
       "link_off": "Ce lien est désactivé dans l’espace de paiement.",
       "link_later": "Le service de paiement n’a pas répondu. Réessayez dans quelques minutes.",
       "stale_login": "Vous vous êtes connecté il y a un moment — confirmez d’abord que c’est bien vous.",
-      "code_required": "Mettez le code dans le titre du lien dans l’espace de paiement, puis vérifiez de nouveau.",
-      "same_link": "Ce lien est déjà connecté."
+      "code_required": "Placez le code dans le champ «bind» du lien dans l’espace de paiement, puis vérifiez à nouveau.",
+      "same_link": "Ce lien est déjà connecté.",
+      "link_taken": "Ce lien de paiement est déjà connecté à un autre compte sur Trientes. Créez-vous un nouveau lien."
     },
-    "notify": {}
+    "notify": {},
+    "hiddenBindLost": "Le code de liaison a disparu de ce lien, nous avons donc cessé de l’afficher. Remettez le code dans le champ «bind» du lien — il réapparaîtra lors du prochain contrôle quotidien.",
+    "hiddenMismatch": "Ce lien indique maintenant une boutique différente, nous avons donc cessé de l’afficher. Veuillez nous contacter avant de l’utiliser à nouveau."
   },
   "help": {
     "title": "Qu’est-ce que c’est",
@@ -14347,7 +14372,7 @@
       "me-payments": {
         "why": "Accepte les paiements directement sur votre propre wallet, sans société et sans contrôle : un lien, un QR code et un bouton pour votre site.",
         "s1": "Connectez-vous à l’espace de paiement avec votre wallet et créez-y une boutique.",
-        "s2": "Prenez le code depuis cette page et mettez-le dans le titre du lien de la boutique.",
+        "s2": "Prenez le code de cette page et placez-le dans le champ «bind» du lien de la boutique.",
         "s3": "Collez ici le numéro du lien — nous interrogeons le service et l’enregistrons.",
         "s4": "Partagez le lien ou le QR ; l’argent va sur votre wallet, pas par nous."
       },
@@ -14469,7 +14494,7 @@
         "why": "Connecte votre propre portefeuille pour que les acheteurs puissent vous payer depuis la fiche boutique, la page produit ou un widget. L’argent va dans votre portefeuille, jamais par nous.",
         "s1": "Passez d’abord la vérification entreprise — les paiements s’ouvrent après.",
         "s2": "Connectez-vous à l’espace de paiement avec votre portefeuille et créez une boutique.",
-        "s3": "Prenez le code de cette page et mettez-le dans le titre du lien de la boutique.",
+        "s3": "Prenez le code de cette page et placez-le dans le champ «bind» du lien de la boutique.",
         "s4": "Collez ici le numéro du lien — nous interrogeons le service et l’enregistrons.",
         "s5": "Le bouton « Payer » apparaît tout seul sur votre fiche."
       },
@@ -14692,7 +14717,7 @@
         "why": "Active le bouton « Payer » : votre wallet, une boutique dans l’espace de paiement, et ici le numéro de lien.",
         "s1": "Passez la vérification d’entreprise — les paiements ne s’ouvrent pas avant.",
         "s2": "Créez une boutique dans l’espace de paiement avec votre wallet.",
-        "s3": "Prenez le code sur la page des paiements pour le titre du lien de la boutique.",
+        "s3": "Prenez le code depuis la page de paiements et placez-le dans le champ «bind» du lien de la boutique.",
         "s4": "Collez le numéro de lien dans la page des paiements.",
         "s5": "Testez le bouton sur votre propre fiche comme le verrait un acheteur."
       },
@@ -14717,7 +14742,7 @@
     "copied": "Copié",
     "step1": "Dans le portefeuille : Boutique → Connecter un site",
     "step2": "Scannez le code ou collez le lien",
-    "step3": "Le code {code} va dans le nom du lien de paiement — c’est ce qui prouve que le lien est à vous",
+    "step3": "Le code {code} va dans le champ «bind» du lien de paiement — c’est ce qui prouve que le lien est bien à vous",
     "waiting": "En attente du portefeuille…",
     "until": "Le code fonctionne jusqu’à {time}",
     "warning": "Montrez ce code uniquement depuis votre propre écran. Le code de quelqu’un d’autre lui donne vos paiements.",
@@ -14734,7 +14759,7 @@
       "codeLabel": "Votre code",
       "copyCode": "Copier le code",
       "step1": "Ouvrez le tableau de bord boutique et connectez-vous avec votre portefeuille",
-      "step2": "Créez un lien de paiement et mettez ce code dans son nom",
+      "step2": "Créez un lien de paiement et placez ce code dans son champ «bind»",
       "step3": "Collez le numéro du lien ci-dessous",
       "openCabinet": "Ouvrir le tableau de bord boutique",
       "linkLabel": "Numéro du lien de paiement",
@@ -14758,12 +14783,13 @@
       "link_missing": "Le service de paiement ne connaît pas ce lien.",
       "link_off": "Ce lien est désactivé dans le tableau de bord de la boutique.",
       "link_later": "Le service de paiement n’a pas répondu. Réessayez dans une minute.",
-      "code_required": "Le code n’est pas dans le nom du lien. Mettez-le et réessayez.",
+      "code_required": "Le code n’est pas dans le champ «bind» du lien. Placez-le là et réessayez.",
       "same_link": "Ce lien est déjà connecté.",
       "no_channel": "Ajoutez d’abord Telegram ou un e-mail confirmé : un changement de destinataire de l’argent doit être remarqué.",
       "contact_frozen": "Votre contact a changé il y a moins d’un jour — les changements attendent un jour.",
       "generic": "Cela n’a pas fonctionné. Réessayez.",
-      "no_proposal": "Le portefeuille n’a pas encore envoyé de lien. Collez le numéro du lien ci‑dessous ou rescanez le code dans le portefeuille."
+      "no_proposal": "Le portefeuille n’a pas encore envoyé de lien. Collez le numéro du lien ci‑dessous ou rescanez le code dans le portefeuille.",
+      "link_taken": "Ce lien de paiement est déjà connecté à un autre compte sur Trientes. Prenez un autre lien."
     },
     "proposal": {
       "title": "Le portefeuille a envoyé un lien",

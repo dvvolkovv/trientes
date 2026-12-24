@@ -44,7 +44,7 @@ import { sendHealthReport } from "../src/lib/health-report";
 import { runCaseDueSweep } from "../src/lib/cases/due-sweep";
 import { runClaimMailboxSweep } from "../src/lib/claims/sweep";
 import { runPointReportSweep } from "../src/lib/points/report-sweep";
-import { runPayLinkDueSweep, runPayLinkSweep } from "../src/lib/pay-link/sweep";
+import { runPayLinkDueSweep, runPayLinkSweep, runPersonalPayLinkSweep } from "../src/lib/pay-link/sweep";
 import { runShopOrderSweep } from "../src/lib/shop-orders/store";
 import { refreshAcquiringTerms } from "../src/lib/pay-link/terms-cache";
 import { runCompanyReviewSweep } from "../src/lib/cases/company-review-sweep";
@@ -742,11 +742,17 @@ async function runSanctionsJob() {
 async function runPayLinkJob() {
   const t0 = Date.now();
   try {
-    const stats = await runPayLinkSweep();
-    if (stats.hidden || stats.disabled || stats.mismatched || stats.later) {
-      console.log(
-        `[worker] pay links ok: ${stats.ok} live, ${stats.disabled} disabled, ${stats.hidden} hidden, ${stats.mismatched} mismatched, ${stats.later} unreachable of ${stats.checked} in ${Date.now() - t0}ms`,
-      );
+    // Предприятия и личные ссылки (С-8) — одно правило, два прогона подряд.
+    for (const [label, run] of [
+      ["pay links", runPayLinkSweep],
+      ["personal pay links", runPersonalPayLinkSweep],
+    ] as const) {
+      const stats = await run();
+      if (stats.hidden || stats.disabled || stats.mismatched || stats.bindLost || stats.later) {
+        console.log(
+          `[worker] ${label} ok: ${stats.ok} live, ${stats.disabled} disabled, ${stats.hidden} hidden, ${stats.mismatched} mismatched, ${stats.bindLost} bind lost, ${stats.later} unreachable of ${stats.checked} in ${Date.now() - t0}ms`,
+        );
+      }
     }
   } catch (err) {
     console.error("[worker] pay link sweep failed:", err);
