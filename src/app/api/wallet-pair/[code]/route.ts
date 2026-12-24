@@ -87,7 +87,9 @@ export async function POST(req: Request, ctx: { params: Promise<{ code: string }
   if (!pairingTargetOf(row!)) return fail("code_unknown", 404);
 
   const stored = await proposePairing(row!.id, { linkId: parsed.linkId });
-  if (!stored) return fail("code_used", 409);
+  // Второе, другое предложение по тому же коду гасит код (условие С-9): подсмотревший его
+  // кошелёк иначе подменил бы ссылку владельца своей. Повтор той же ссылки — та же удача.
+  if (stored === "conflict" || stored === "gone") return fail("code_used", 409);
 
   // Служба об этой ссылке не спрашивается вовсе: спрашивать её будет подтверждение
   // владельца. Иначе чужой код давал бы сканирующему бесплатный запрос к чужой службе.

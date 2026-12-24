@@ -14753,6 +14753,7 @@
       "code_unknown": "Ovaj kod nije poznat. Uzmite novi na stranici uplata.",
       "code_used": "Ovaj kod je već iskorišten. Uzmite novi.",
       "code_expired": "Kodu je istekao rok. Uzmite novi.",
+      "code_burned": "Za ovaj kod su stigle dvije različite poveznice, zato je iz sigurnosnih razloga poništen: ništa nije povezano. Uzmite novi kod i skenirajte ga ponovno.",
       "bad_link": "To nije Trientes poveznica za plaćanje.",
       "link_missing": "Servis za plaćanje ne poznaje ovu poveznicu.",
       "link_off": "Ova poveznica je isključena u nadzornoj ploči trgovine.",

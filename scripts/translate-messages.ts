@@ -887,7 +887,10 @@ async function translateBatch(
     "- Keep every placeholder exactly as written, including braces: {count}, {name}, {symbol}.",
     "- Keep technical tokens untranslated: WebGL2, API, URL, CSV, JSON, RPC, SS58, KYB, OSM, Telegram, Google, GitHub, coin tickers (BTC, ETH).",
     "- Keep the string's role: a button label stays short, a hint stays a hint. Do not add or drop sentences.",
-    "- No trailing punctuation that the source does not have.",
+    // Правило было однобоким («не ставь точку, которой нет в источнике»), и модель читала его
+    // как «точек не ставить»: починка IH дописывала концы 11 160 фразам по четырнадцати
+    // языкам, а прогон 24.12 снова срезал их у девяти локалей. Теперь сказано про обе стороны.
+    "- Mirror the source's FINAL punctuation exactly: if the English ends with a period, the translation ends with one too (。 in Chinese and Japanese); if it ends without one, add none. Same for ! and ?.",
     "- Output JSON only: the same keys, translated values.",
     "",
     "Glossary (use these equivalents consistently):",

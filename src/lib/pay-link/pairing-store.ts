@@ -13,7 +13,7 @@
  */
 import { prisma } from "@/lib/prisma";
 import { newPairingCode } from "@/lib/pay-link/code";
-import { PAIRING_TTL_MS, type PairingTarget } from "@/lib/pay-link/pairing";
+import { PAIRING_BURNED, PAIRING_TTL_MS, proposalVerdict, type PairingTarget } from "@/lib/pay-link/pairing";
 
 /** Больше двадцати кодов в час одному человеку не нужно ни при какой руке. */
 export const PAIRINGS_PER_HOUR = 20;
@@ -106,20 +106,47 @@ export async function readPairingByCode(code: string): Promise<PairingWithOwner 
  * учётной записи. Поэтому здесь остаётся только запись «кошелёк прислал вот это», а
  * применяет её владелец своим сеансом (`finishPairing`).
  *
- * Код при этом **не гасится**: гасит его подтверждение. Иначе чужое сканирование лишало бы
- * владельца кода, и он ждал бы новый (правило AR о задаче капчи).
+ * Код при первом предложении **не гасится**: гасит его подтверждение. Иначе чужое
+ * сканирование лишало бы владельца кода, и он ждал бы новый (правило AR о задаче капчи).
  *
- * Условный `updateMany` по `usedAt: null` — в потраченный код писать нечего.
+ * А вот **второе, другое** предложение по тому же коду гасит его (условие С-9 координатора
+ * DEX 23.12.2026, правило `proposalVerdict`): подсмотревший код кошелёк иначе подменил бы
+ * ссылку владельца своей, и тому осталось бы заметить подмену по номеру на экране. Повтор
+ * той же ссылки удачен по-прежнему — связь рвётся, и кошелёк шлёт заново (условие С-7).
+ *
+ * Оба `updateMany` условны по `usedAt: null`: в потраченный код писать нечего, а два
+ * одновременных предложения иначе разошлись бы с тем, что прочитал владелец.
  */
+export type ProposeResult = "stored" | "same" | "conflict" | "gone";
+
 export async function proposePairing(
   id: string,
   input: { linkId: string; now?: Date },
-): Promise<boolean> {
+): Promise<ProposeResult> {
+  const row = await prisma.walletPairing.findUnique({
+    where: { id },
+    select: { usedAt: true, proposedLinkId: true },
+  });
+  if (!row || row.usedAt !== null) return "gone";
+
+  const verdict = proposalVerdict(row.proposedLinkId, input.linkId);
+  if (verdict === "same") return "same";
+
+  if (verdict === "conflict") {
+    // Код сгорает, а ожидающее подтверждение отменяется: подтверждать нечего, и владельцу
+    // нужен новый код. Номер второй ссылки в строку не пишем — он не наш и ничего не доказал.
+    const burned = await prisma.walletPairing.updateMany({
+      where: { id, usedAt: null },
+      data: { usedAt: input.now ?? new Date(), outcome: PAIRING_BURNED, proposedLinkId: null, proposedAt: null },
+    });
+    return burned.count === 1 ? "conflict" : "gone";
+  }
+
   const done = await prisma.walletPairing.updateMany({
-    where: { id, usedAt: null },
+    where: { id, usedAt: null, proposedLinkId: null },
     data: { proposedLinkId: input.linkId, proposedAt: input.now ?? new Date() },
   });
-  return done.count === 1;
+  return done.count === 1 ? "stored" : "gone";
 }
 
 /**

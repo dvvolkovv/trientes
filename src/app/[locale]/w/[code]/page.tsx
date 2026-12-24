@@ -2,7 +2,7 @@ import { redirect } from "next/navigation";
 import { setRequestLocale, getTranslations } from "next-intl/server";
 import { auth } from "@/auth";
 import { csrfToken } from "@/lib/csrf";
-import { normalizePairCode, pairingState, pairingTargetOf } from "@/lib/pay-link/pairing";
+import { normalizePairCode, PAIRING_BURNED, pairingState, pairingTargetOf } from "@/lib/pay-link/pairing";
 import { readPairingByCode } from "@/lib/pay-link/pairing-store";
 import { payCabinetHref } from "@/lib/pay-link/parse";
 import { WalletPairFinish } from "@/components/cabinet/wallet-pair-finish";
@@ -48,7 +48,11 @@ export default async function WalletPairPage({
       {bad ? (
         <p className="mt-3 text-[14px] leading-snug text-muted">{t("error.code_unknown")}</p>
       ) : state === "used" ? (
-        <p className="mt-3 text-[14px] leading-snug text-muted">{t("error.code_used")}</p>
+        // Сгоревший от столкновения двух предложений код и использованный — разные вещи, и
+        // человеку нужны разные слова: во втором случае он подтверждал сам, в первом — нет.
+        <p className="mt-3 text-[14px] leading-snug text-muted">
+          {t(row!.outcome === PAIRING_BURNED ? "error.code_burned" : "error.code_used")}
+        </p>
       ) : state === "expired" ? (
         <p className="mt-3 text-[14px] leading-snug text-muted">{t("error.code_expired")}</p>
       ) : (

@@ -14753,6 +14753,7 @@
       "code_unknown": "Dieser Code ist unbekannt. Hole dir einen neuen auf der Zahlungsseite.",
       "code_used": "Dieser Code wurde bereits verwendet. Hole dir einen neuen.",
       "code_expired": "Die Zeit für diesen Code ist abgelaufen. Hole dir einen neuen.",
+      "code_burned": "Für diesen Code sind zwei unterschiedliche Links eingegangen, daher wurde er aus Sicherheitsgründen verbrannt: Es ist nichts verbunden. Nimm einen neuen Code und scanne ihn erneut.",
       "bad_link": "Das ist kein Trientes-Zahlungslink.",
       "link_missing": "Der Zahlungsdienst kennt diesen Link nicht.",
       "link_off": "Dieser Link ist im Shop-Dashboard deaktiviert.",

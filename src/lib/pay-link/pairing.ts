@@ -44,6 +44,31 @@ export function pairingState(row: PairingRow | null, now: Date): PairingState {
   return row.expiresAt.getTime() > now.getTime() ? "live" : "expired";
 }
 
+/**
+ * Что делать со **вторым** предложением по одному коду (условие С-9 координатора DEX,
+ * 23.12.2026).
+ *
+ * Код виден на экране, значит виден и чужому глазу. Подсмотревший его кошелёк предложил бы
+ * свою ссылку поверх ссылки владельца, и тому осталось бы заметить подмену по номеру `pl_…`
+ * на экране подтверждения. Правило надёжнее глаза: **две разные ссылки по одному коду гасят
+ * код**, и подтверждать становится нечего — владелец берёт новый.
+ *
+ * Повтор **той же** ссылки сгоранием не считается (условие С-7): связь рвётся, и кошелёк шлёт
+ * заново; отказ на честном повторе ронял бы работающее сопряжение.
+ *
+ * Номер сравнивается как есть: регистр в нём значим — `pl_Ab…` и `pl_ab…` принадлежат разным
+ * магазинам (правило `parsePayLinkInput`).
+ */
+export type ProposalVerdict = "store" | "same" | "conflict";
+
+export function proposalVerdict(current: string | null, incoming: string): ProposalVerdict {
+  if (current === null) return "store";
+  return current === incoming ? "same" : "conflict";
+}
+
+/** Исход кода, погашенного столкновением двух предложений: его читает экран владельца. */
+export const PAIRING_BURNED = "burned_conflict";
+
 /** Куда подключать. Незнакомая цель — `null`, а не догадка (правило BE). */
 export type PairingTarget = { kind: "personal" } | { kind: "company"; companyId: string };
 
@@ -93,7 +118,7 @@ export function pairUrl(code: string): string {
  */
 export const PAIR_REASONS = [
   "unauth", "csrf", "stale_login", "too_many", "not_found", "suspended",
-  "code_unknown", "code_used", "code_expired",
+  "code_unknown", "code_used", "code_expired", "code_burned",
   "bad_link", "link_missing", "link_off", "link_later",
   "code_required", "same_link", "no_channel", "contact_frozen",
   "generic",

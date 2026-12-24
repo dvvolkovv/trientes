@@ -14753,6 +14753,7 @@
       "code_unknown": "Tento kód nie je známy. Vezmite si nový na stránke platieb.",
       "code_used": "Tento kód už bol použitý. Vezmite si nový.",
       "code_expired": "Tomuto kódu vypršal čas. Vezmite si nový.",
+      "code_burned": "Pre tento kód prišli dva rôzne odkazy, takže bol kvôli bezpečnosti zneplatnený: nič nie je prepojené. Zoberte si nový kód a naskenujte ho znova.",
       "bad_link": "Toto nie je platobný odkaz Trientes.",
       "link_missing": "Platobná služba tento odkaz nepozná.",
       "link_off": "Tento odkaz je v nástenke obchodu vypnutý.",
