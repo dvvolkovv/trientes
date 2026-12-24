@@ -3256,7 +3256,7 @@
   "register": {
     "kicker": "Create account",
     "title": "Register",
-    "subtitle": "Pick a username and password. Email is optional for now.",
+    "subtitle": "Taler ID or your email — we send a code, no password needed.",
     "username": "Username",
     "password": "Password",
     "emailOptional": "Email (optional)",
@@ -3290,7 +3290,8 @@
       "captcha_invalid": "The check did not pass. Take another challenge and try again.",
       "captcha_expired": "The challenge expired. Take a new one.",
       "captcha_too_fast": "That was too fast. Please try again."
-    }
+    },
+    "passwordAlt": "Sign up with a username and password instead"
   },
   "reset": {
     "kicker": "Password reset",
@@ -14919,6 +14920,49 @@
         "permissions": "Set up notifications",
         "visibility": "Check how others see you"
       }
+    }
+  },
+  "emailCode": {
+    "emailLabel": "Email",
+    "usernameLabel": "Username",
+    "usernameHint": "We suggested one from your email — change it if you like. Others see you as @username.",
+    "getCode": "Get a code",
+    "sending": "Sending…",
+    "needEmail": "Enter your email.",
+    "needCaptcha": "Assemble the mark above to continue.",
+    "oneDoor": "No password needed. If this email already has an account, the code signs you in; if not, it creates one.",
+    "sentTo": "We sent a 6-digit code to:",
+    "validFor": "The code is valid for 10 minutes. Check spam if it does not arrive.",
+    "codeLabel": "Code from the email",
+    "confirm": "Confirm",
+    "checking": "Checking…",
+    "changeEmail": "Wrong email? Change it or request a new code",
+    "changeEmailWait": "Wrong email? Change it (new code in {seconds} s)",
+    "mail": {
+      "subject": "Your Trientes code: {code}",
+      "greeting": "Hello!",
+      "body": "Here is your code for signing in to Trientes. It is valid for {minutes} minutes and works once.",
+      "ignore": "If you did not ask for this code, just ignore this email — nobody can sign in without it."
+    },
+    "errors": {
+      "email_invalid": "This does not look like an email address.",
+      "username_too_short": "The username must be at least 3 characters.",
+      "username_too_long": "The username must be at most 32 characters.",
+      "username_invalid_chars": "Use only Latin letters, digits and underscores in the username.",
+      "username_reserved": "This username is reserved. Choose another one.",
+      "username_taken": "We could not find a free username. Choose another one.",
+      "rate_limited": "Too many attempts. Wait a little and try again.",
+      "captcha_required": "Assemble the mark to continue.",
+      "captcha_invalid": "The check did not pass. Try again with the new mark.",
+      "captcha_too_fast": "That was too fast. Try again with the new mark.",
+      "code_invalid": "This code does not match. Check the latest email.",
+      "code_missing": "There is no code for this email yet. Request a new one.",
+      "code_expired": "The code has expired. Request a new one.",
+      "code_burned": "Too many wrong codes. Request a new one.",
+      "code_used": "This code has already been used. Request a new one.",
+      "bad_json": "Something went wrong. Try again.",
+      "unknown_error": "Something went wrong. Try again.",
+      "captcha_expired": "The check has expired. Assemble the new mark."
     }
   }
 }

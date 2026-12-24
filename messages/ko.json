@@ -3256,7 +3256,7 @@
   "register": {
     "kicker": "계정 만들기",
     "title": "회원가입",
-    "subtitle": "사용자 이름과 비밀번호를 선택하세요. 이메일은 선택 사항입니다.",
+    "subtitle": "Taler ID 또는 이메일 주소를 입력하세요 — 코드는 저희가 보내드리며, 비밀번호는 필요 없습니다.",
     "username": "사용자 이름",
     "password": "비밀번호",
     "emailOptional": "이메일 (선택)",
@@ -3290,7 +3290,8 @@
       "captcha_invalid": "검사를 통과하지 못했습니다. 새 챌린지를 받아 다시 시도해 주세요.",
       "captcha_expired": "챌린지가 만료되었습니다. 새 챌린지를 받아 주세요.",
       "captcha_too_fast": "너무 빨랐습니다. 다시 시도해 주세요."
-    }
+    },
+    "passwordAlt": "대신 사용자 이름과 비밀번호로 가입하기"
   },
   "reset": {
     "kicker": "비밀번호 재설정",
@@ -14919,6 +14920,49 @@
         "permissions": "알림을 설정하세요",
         "visibility": "다른 사람에게 어떻게 보이는지 확인하세요"
       }
+    }
+  },
+  "emailCode": {
+    "emailLabel": "이메일",
+    "usernameLabel": "사용자 이름",
+    "usernameHint": "이메일을 바탕으로 하나를 제안했어요. 원하시면 바꿀 수 있어요. 다른 이용자들에게는 @username 으로 보여요.",
+    "getCode": "코드 받기",
+    "sending": "전송 중…",
+    "needEmail": "이메일을 입력하세요.",
+    "needCaptcha": "계속하려면 위의 마크를 완성하세요.",
+    "oneDoor": "비밀번호는 필요 없어요. 이 이메일로 이미 계정이 있으면 이 코드로 로그인되고, 없으면 새 계정이 만들어져요.",
+    "sentTo": "6자리 코드를 보낸 곳:",
+    "validFor": "코드는 10분 동안 유효해요. 도착하지 않으면 스팸함을 확인하세요.",
+    "codeLabel": "이메일에 온 코드",
+    "confirm": "확인",
+    "checking": "확인 중…",
+    "changeEmail": "이메일이 잘못되었나요? 수정하거나 새 코드를 요청하세요",
+    "changeEmailWait": "이메일이 잘못되었나요? 수정하세요 (새 코드는 {seconds}초 뒤 가능)",
+    "mail": {
+      "subject": "Trientes 인증 코드: {code}",
+      "greeting": "안녕하세요!",
+      "body": "Trientes에 로그인하기 위한 코드입니다. 이 코드는 {minutes}분 동안만 유효하며 한 번만 사용할 수 있어요.",
+      "ignore": "이 코드를 요청하지 않으셨다면 이 이메일을 무시하세요. 이 코드 없이는 아무도 로그인할 수 없어요."
+    },
+    "errors": {
+      "email_invalid": "이메일 주소 형식이 아닌 것 같아요.",
+      "username_too_short": "사용자 이름은 최소 3자 이상이어야 해요.",
+      "username_too_long": "사용자 이름은 최대 32자까지예요.",
+      "username_invalid_chars": "사용자 이름에는 라틴 문자, 숫자, 밑줄(_)만 사용할 수 있어요.",
+      "username_reserved": "예약된 사용자 이름이에요. 다른 이름을 선택하세요.",
+      "username_taken": "사용 가능한 사용자 이름을 찾지 못했어요. 다른 이름을 선택하세요.",
+      "rate_limited": "시도 횟수가 너무 많아요. 잠시 기다렸다가 다시 시도하세요.",
+      "captcha_required": "계속하려면 마크를 완성하세요.",
+      "captcha_invalid": "검증에 실패했어요. 새로운 마크로 다시 시도하세요.",
+      "captcha_too_fast": "너무 빨랐어요. 새로운 마크로 다시 시도하세요.",
+      "code_invalid": "코드가 일치하지 않아요. 가장 최근에 온 이메일을 확인하세요.",
+      "code_missing": "이 이메일에 대한 코드가 아직 없어요. 새 코드를 요청하세요.",
+      "code_expired": "코드가 만료되었어요. 새 코드를 요청하세요.",
+      "code_burned": "잘못된 코드를 너무 많이 입력했어요. 새 코드를 요청하세요.",
+      "code_used": "이미 사용된 코드예요. 새 코드를 요청하세요.",
+      "bad_json": "문제가 발생했어요. 다시 시도하세요.",
+      "unknown_error": "문제가 발생했어요. 다시 시도하세요.",
+      "captcha_expired": "검증이 만료되었습니다. 새 마크를 다시 맞춰 주세요."
     }
   }
 }

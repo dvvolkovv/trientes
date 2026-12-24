@@ -3256,7 +3256,7 @@
   "register": {
     "kicker": "Crea account",
     "title": "Registrati",
-    "subtitle": "Scegli un username e una password. L'email per ora è facoltativa.",
+    "subtitle": "Taler ID o la tua email — ti inviamo un codice, nessuna password necessaria.",
     "username": "Nome utente",
     "password": "Password",
     "emailOptional": "Email (facoltativa)",
@@ -3290,7 +3290,8 @@
       "captcha_invalid": "Il controllo non è andato a buon fine. Prendi un'altra sfida e riprova.",
       "captcha_expired": "La sfida è scaduta. Prendine una nuova.",
       "captcha_too_fast": "Sei stato troppo veloce. Riprova."
-    }
+    },
+    "passwordAlt": "Registrati con nome utente e password invece"
   },
   "reset": {
     "kicker": "Reimpostazione della password",
@@ -14919,6 +14920,49 @@
         "permissions": "Imposta le notifiche",
         "visibility": "Controlla come ti vedono gli altri"
       }
+    }
+  },
+  "emailCode": {
+    "emailLabel": "Email",
+    "usernameLabel": "Username",
+    "usernameHint": "Te ne abbiamo suggerito uno a partire dalla tua email — cambialo se vuoi. Gli altri ti vedono come @username.",
+    "getCode": "Ottieni un codice",
+    "sending": "Invio…",
+    "needEmail": "Inserisci la tua email.",
+    "needCaptcha": "Ricompone il simbolo qui sopra per continuare.",
+    "oneDoor": "Nessuna password necessaria. Se questa email ha già un account, il codice ti fa accedere; in caso contrario ne crea uno.",
+    "sentTo": "Abbiamo inviato un codice di 6 cifre a:",
+    "validFor": "Il codice è valido per 10 minuti. Controlla lo spam se non arriva.",
+    "codeLabel": "Codice dall'email",
+    "confirm": "Conferma",
+    "checking": "Verifica…",
+    "changeEmail": "Email sbagliata? Cambiala o richiedi un nuovo codice",
+    "changeEmailWait": "Email sbagliata? Cambiala (nuovo codice in {seconds} s)",
+    "mail": {
+      "subject": "Il tuo codice Trientes: {code}",
+      "greeting": "Ciao!",
+      "body": "Ecco il tuo codice per accedere a Trientes. È valido per {minutes} minuti e funziona una sola volta.",
+      "ignore": "Se non hai richiesto tu questo codice, ignora semplicemente questa email — nessuno può accedere senza di esso."
+    },
+    "errors": {
+      "email_invalid": "Non sembra un indirizzo email.",
+      "username_too_short": "Lo username deve contenere almeno 3 caratteri.",
+      "username_too_long": "Lo username deve contenere al massimo 32 caratteri.",
+      "username_invalid_chars": "Usa solo lettere latine, cifre e trattini bassi nel nome utente.",
+      "username_reserved": "Questo nome utente è riservato. Scegline un altro.",
+      "username_taken": "Non siamo riusciti a trovare un nome utente libero. Scegline un altro.",
+      "rate_limited": "Troppi tentativi. Aspetta un po' e riprova.",
+      "captcha_required": "Assembla il simbolo per continuare.",
+      "captcha_invalid": "Il controllo non è stato superato. Riprova con il nuovo simbolo.",
+      "captcha_too_fast": "È stato troppo veloce. Riprova con il nuovo simbolo.",
+      "code_invalid": "Questo codice non corrisponde. Controlla l'ultima email.",
+      "code_missing": "Non c'è ancora nessun codice per questa email. Richiedine uno nuovo.",
+      "code_expired": "Il codice è scaduto. Richiedine uno nuovo.",
+      "code_burned": "Troppi codici errati. Richiedine uno nuovo.",
+      "code_used": "Questo codice è già stato usato. Richiedine uno nuovo.",
+      "bad_json": "Qualcosa è andato storto. Riprova.",
+      "unknown_error": "Qualcosa è andato storto. Riprova.",
+      "captcha_expired": "Il controllo è scaduto. Crea un nuovo simbolo."
     }
   }
 }

@@ -3256,7 +3256,7 @@
   "register": {
     "kicker": "Vytvoriť účet",
     "title": "Registrácia",
-    "subtitle": "Zvoľte si používateľské meno a heslo. E-mail je zatiaľ voliteľný.",
+    "subtitle": "Taler ID alebo váš e-mail — pošleme vám kód, heslo nie je potrebné.",
     "username": "Používateľské meno",
     "password": "Heslo",
     "emailOptional": "E-mail (voliteľné)",
@@ -3290,7 +3290,8 @@
       "captcha_invalid": "Kontrola neprešla. Zvoľte novú úlohu a skúste znova.",
       "captcha_expired": "Úloha vypršala. Vezmite si novú.",
       "captcha_too_fast": "Bolo to príliš rýchle. Skúste to znova."
-    }
+    },
+    "passwordAlt": "Namiesto toho sa zaregistrujte pomocou používateľského mena a hesla"
   },
   "reset": {
     "kicker": "Obnovenie hesla",
@@ -14919,6 +14920,49 @@
         "permissions": "Nastavte upozornenia",
         "visibility": "Skontrolujte, ako vás vidia ostatní"
       }
+    }
+  },
+  "emailCode": {
+    "emailLabel": "Email",
+    "usernameLabel": "Používateľské meno",
+    "usernameHint": "Navrhli sme ho z vášho emailu — ak chcete, zmeňte si ho. Ostatní vás uvidia ako @username.",
+    "getCode": "Získať kód",
+    "sending": "Odosiela sa…",
+    "needEmail": "Zadajte svoj email.",
+    "needCaptcha": "Aby ste mohli pokračovať, zložte značku vyššie.",
+    "oneDoor": "Heslo nie je potrebné. Ak už má tento email účet, kód vás prihlási; ak nie, účet vytvorí.",
+    "sentTo": "Poslali sme 6-miestny kód na:",
+    "validFor": "Kód je platný 10 minút. Ak nepríde, skontrolujte spam.",
+    "codeLabel": "Kód z emailu",
+    "confirm": "Potvrdiť",
+    "checking": "Kontroluje sa…",
+    "changeEmail": "Nesprávny email? Zmeňte ho alebo vyžiadajte nový kód",
+    "changeEmailWait": "Nesprávny email? Zmeňte ho (nový kód za {seconds} s)",
+    "mail": {
+      "subject": "Váš Trientes kód: {code}",
+      "greeting": "Dobrý deň!",
+      "body": "Tu je váš kód na prihlásenie do Trientes. Platí {minutes} minút a dá sa použiť len raz.",
+      "ignore": "Ak ste o tento kód nepožiadali, jednoducho tento email ignorujte — nikto sa bez neho neprihlási."
+    },
+    "errors": {
+      "email_invalid": "Toto nevyzerá ako emailová adresa.",
+      "username_too_short": "Používateľské meno musí mať aspoň 3 znaky.",
+      "username_too_long": "Používateľské meno môže mať najviac 32 znakov.",
+      "username_invalid_chars": "V používateľskom mene používajte iba latinské písmená, číslice a podčiarkovníky.",
+      "username_reserved": "Toto používateľské meno je rezervované. Vyberte si iné.",
+      "username_taken": "Nenašli sme voľné používateľské meno. Vyberte si iné.",
+      "rate_limited": "Príliš veľa pokusov. Počkajte chvíľu a skúste znova.",
+      "captcha_required": "Zostavte značku, aby ste mohli pokračovať.",
+      "captcha_invalid": "Kontrola neprebehla úspešne. Skúste to znova s novou značkou.",
+      "captcha_too_fast": "Bolo to príliš rýchle. Skúste to znova s novou značkou.",
+      "code_invalid": "Tento kód sa nezhoduje. Skontrolujte posledný email.",
+      "code_missing": "Pre tento email zatiaľ nie je kód. Vyžiadajte si nový.",
+      "code_expired": "Kód vypršal. Vyžiadajte si nový.",
+      "code_burned": "Príliš veľa nesprávnych kódov. Vyžiadajte si nový.",
+      "code_used": "Tento kód už bol použitý. Vyžiadajte si nový.",
+      "bad_json": "Niečo sa pokazilo. Skúste to znova.",
+      "unknown_error": "Niečo sa pokazilo. Skúste to znova.",
+      "captcha_expired": "Overenie vypršalo. Zostavte novú značku."
     }
   }
 }

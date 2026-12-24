@@ -6,6 +6,7 @@ import { signInWithProvider } from "@/app/actions/auth";
 import { TelegramLogin } from "@/components/telegram-login";
 import { PasswordLoginForm } from "@/components/password-login-form";
 import { TalerIdButton } from "@/components/taler-id-button";
+import { EmailCodeForm } from "@/components/email-code-form";
 
 export function LoginButtons({
   locale,
@@ -22,13 +23,11 @@ export function LoginButtons({
   const t = useTranslations("register");
   return (
     <div className="flex flex-col gap-5">
-      <PasswordLoginForm locale={locale} next={next} />
-      <div className="relative flex items-center my-1">
-        <div className="flex-grow border-t border-hairline" />
-        <span className="px-3 text-[11px] uppercase tracking-[0.2em] text-muted">{t("orSeparator")}</span>
-        <div className="flex-grow border-t border-hairline" />
-      </div>
       {talerIdEnabled ? <TalerIdButton /> : null}
+      {talerIdEnabled ? <Separator label={t("orSeparator")} /> : null}
+      <EmailCodeForm mode="login" locale={locale} next={next} />
+      <Separator label={t("orSeparator")} />
+      <PasswordLoginForm locale={locale} next={next} />
       <button
         type="button"
         disabled={pending}
@@ -50,6 +49,16 @@ export function LoginButtons({
           <TelegramLogin botUsername={telegramBotUsername} />
         </div>
       ) : null}
+    </div>
+  );
+}
+
+function Separator({ label }: { label: string }) {
+  return (
+    <div className="relative flex items-center my-1">
+      <div className="flex-grow border-t border-hairline" />
+      <span className="px-3 text-[11px] uppercase tracking-[0.2em] text-muted">{label}</span>
+      <div className="flex-grow border-t border-hairline" />
     </div>
   );
 }

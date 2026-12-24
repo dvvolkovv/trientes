@@ -3256,7 +3256,7 @@
   "register": {
     "kicker": "Konto erstellen",
     "title": "Registrieren",
-    "subtitle": "Wählen Sie Benutzernamen und Passwort. E-Mail ist vorerst optional.",
+    "subtitle": "Taler-ID oder deine E-Mail – wir senden dir einen Code, kein Passwort nötig.",
     "username": "Benutzername",
     "password": "Passwort",
     "emailOptional": "E-Mail (optional)",
@@ -3290,7 +3290,8 @@
       "captcha_invalid": "Die Überprüfung ist fehlgeschlagen. Nehmen Sie eine neue Aufgabe und versuchen Sie es erneut.",
       "captcha_expired": "Die Aufgabe ist abgelaufen. Nehmen Sie eine neue.",
       "captcha_too_fast": "Das ging zu schnell. Bitte versuchen Sie es erneut."
-    }
+    },
+    "passwordAlt": "Stattdessen mit Benutzername und Passwort registrieren"
   },
   "reset": {
     "kicker": "Passwort zurücksetzen",
@@ -14919,6 +14920,49 @@
         "permissions": "Benachrichtigungen einrichten",
         "visibility": "Prüfe, wie andere dich sehen"
       }
+    }
+  },
+  "emailCode": {
+    "emailLabel": "E-Mail",
+    "usernameLabel": "Benutzername",
+    "usernameHint": "Wir haben aus deiner E-Mail einen vorgeschlagen – ändere ihn, wenn du magst. Andere sehen dich als @username.",
+    "getCode": "Code anfordern",
+    "sending": "Senden…",
+    "needEmail": "Gib deine E-Mail ein.",
+    "needCaptcha": "Setze die Markierung oben zusammen, um fortzufahren.",
+    "oneDoor": "Kein Passwort nötig. Falls diese E-Mail bereits ein Konto hat, meldet dich der Code an; falls nicht, erstellt er eines.",
+    "sentTo": "Wir haben einen 6-stelligen Code gesendet an:",
+    "validFor": "Der Code ist 10 Minuten gültig. Sieh im Spam nach, falls er nicht ankommt.",
+    "codeLabel": "Code aus der E-Mail",
+    "confirm": "Bestätigen",
+    "checking": "Prüfen…",
+    "changeEmail": "Falsche E-Mail? Ändere sie oder fordere einen neuen Code an",
+    "changeEmailWait": "Falsche E-Mail? Ändere sie (neuer Code in {seconds} s)",
+    "mail": {
+      "subject": "Dein Trientes-Code: {code}",
+      "greeting": "Hallo!",
+      "body": "Hier ist dein Code zum Anmelden bei Trientes. Er ist {minutes} Minuten gültig und funktioniert nur einmal.",
+      "ignore": "Wenn du diesen Code nicht angefordert hast, ignoriere diese E-Mail einfach — niemand kann sich ohne ihn anmelden."
+    },
+    "errors": {
+      "email_invalid": "Das sieht nicht wie eine E-Mail-Adresse aus.",
+      "username_too_short": "Der Benutzername muss mindestens 3 Zeichen lang sein.",
+      "username_too_long": "Der Benutzername darf höchstens 32 Zeichen lang sein.",
+      "username_invalid_chars": "Verwende im Benutzernamen nur lateinische Buchstaben, Ziffern und Unterstriche.",
+      "username_reserved": "Dieser Benutzername ist reserviert. Wähle einen anderen.",
+      "username_taken": "Wir konnten keinen freien Benutzernamen finden. Wähle einen anderen.",
+      "rate_limited": "Zu viele Versuche. Warte kurz und versuche es erneut.",
+      "captcha_required": "Setze die Markierung zusammen, um fortzufahren.",
+      "captcha_invalid": "Die Prüfung ist fehlgeschlagen. Versuche es mit der neuen Markierung erneut.",
+      "captcha_too_fast": "Das ging zu schnell. Versuche es mit der neuen Markierung erneut.",
+      "code_invalid": "Dieser Code stimmt nicht. Überprüfe die neueste E-Mail.",
+      "code_missing": "Für diese E-Mail gibt es noch keinen Code. Fordere einen neuen an.",
+      "code_expired": "Der Code ist abgelaufen. Fordere einen neuen an.",
+      "code_burned": "Zu viele falsche Codes. Fordere einen neuen an.",
+      "code_used": "Dieser Code wurde bereits verwendet. Fordere einen neuen an.",
+      "bad_json": "Etwas ist schiefgelaufen. Versuche es erneut.",
+      "unknown_error": "Etwas ist schiefgelaufen. Versuche es erneut.",
+      "captcha_expired": "Die Prüfung ist abgelaufen. Setze die neue Markierung zusammen."
     }
   }
 }

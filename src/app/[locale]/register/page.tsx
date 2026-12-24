@@ -3,6 +3,7 @@ import { setRequestLocale } from "next-intl/server";
 import { getTranslations } from "next-intl/server";
 import { auth } from "@/auth";
 import { RegisterForm } from "@/components/register-form";
+import { EmailCodeForm } from "@/components/email-code-form";
 import { TalerIdButton } from "@/components/taler-id-button";
 import { talerIdProvider } from "@/lib/taler-id";
 import { safeNext } from "@/lib/safe-next";
@@ -42,7 +43,14 @@ export default async function RegisterPage({
             </div>
           </div>
         ) : null}
-        <RegisterForm locale={locale} next={target} goal={parseCardGoal(goal)} />
+        <EmailCodeForm mode="register" locale={locale} next={target} goal={parseCardGoal(goal)} />
+        {/* Пароль — запасная дверь: код из письма проще и сразу доказывает ящик. */}
+        <details className="mt-6 border-t border-hairline pt-4">
+          <summary className="cursor-pointer text-sm text-muted min-h-11 flex items-center">{t("passwordAlt")}</summary>
+          <div className="pt-4">
+            <RegisterForm locale={locale} next={target} goal={parseCardGoal(goal)} />
+          </div>
+        </details>
       </div>
     </main>
   );

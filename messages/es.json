@@ -3256,7 +3256,7 @@
   "register": {
     "kicker": "Crear cuenta",
     "title": "Registro",
-    "subtitle": "Elige un nombre de usuario y una contraseña. El email es opcional por ahora.",
+    "subtitle": "Taler ID o tu correo electrónico: te enviamos un código, no necesitas contraseña.",
     "username": "Nombre de usuario",
     "password": "Contraseña",
     "emailOptional": "Email (opcional)",
@@ -3290,7 +3290,8 @@
       "captcha_invalid": "La verificación no se superó. Elige otro desafío e inténtalo de nuevo.",
       "captcha_expired": "El desafío expiró. Elige uno nuevo.",
       "captcha_too_fast": "Eso fue demasiado rápido. Por favor, inténtalo de nuevo."
-    }
+    },
+    "passwordAlt": "Regístrate con un nombre de usuario y contraseña en su lugar"
   },
   "reset": {
     "kicker": "Restablecer contraseña",
@@ -14919,6 +14920,49 @@
         "permissions": "Configura las notificaciones",
         "visibility": "Comprueba cómo te ven los demás"
       }
+    }
+  },
+  "emailCode": {
+    "emailLabel": "Email",
+    "usernameLabel": "Nombre de usuario",
+    "usernameHint": "Hemos sugerido uno a partir de tu email; cámbialo si quieres. Otros te verán como @username.",
+    "getCode": "Obtener un código",
+    "sending": "Enviando…",
+    "needEmail": "Introduce tu email.",
+    "needCaptcha": "Arma la marca de arriba para continuar.",
+    "oneDoor": "No necesitas contraseña. Si este email ya tiene una cuenta, el código te conecta; si no, crea una.",
+    "sentTo": "Hemos enviado un código de 6 dígitos a:",
+    "validFor": "El código es válido por 10 minutos. Revisa el spam si no llega.",
+    "codeLabel": "Código del correo electrónico",
+    "confirm": "Confirmar",
+    "checking": "Comprobando…",
+    "changeEmail": "¿Correo incorrecto? Cámbialo o solicita un código nuevo",
+    "changeEmailWait": "¿Correo incorrecto? Cámbialo (código nuevo en {seconds} s)",
+    "mail": {
+      "subject": "Tu código de Trientes: {code}",
+      "greeting": "¡Hola!",
+      "body": "Aquí está tu código para iniciar sesión en Trientes. Es válido por {minutes} minutos y funciona una sola vez.",
+      "ignore": "Si no pediste este código, simplemente ignora este correo: nadie puede iniciar sesión sin él."
+    },
+    "errors": {
+      "email_invalid": "Esto no parece una dirección de correo electrónico.",
+      "username_too_short": "El nombre de usuario debe tener al menos 3 caracteres.",
+      "username_too_long": "El nombre de usuario debe tener como máximo 32 caracteres.",
+      "username_invalid_chars": "Usa solo letras latinas, dígitos y guiones bajos en el nombre de usuario.",
+      "username_reserved": "Este nombre de usuario está reservado. Elige otro.",
+      "username_taken": "No pudimos encontrar un nombre de usuario libre. Elige otro.",
+      "rate_limited": "Demasiados intentos. Espera un poco y vuelve a intentarlo.",
+      "captcha_required": "Arma la marca para continuar.",
+      "captcha_invalid": "La verificación no se completó. Inténtalo de nuevo con la nueva marca.",
+      "captcha_too_fast": "Ha sido demasiado rápido. Inténtalo de nuevo con la nueva marca.",
+      "code_invalid": "Este código no coincide. Revisa el correo más reciente.",
+      "code_missing": "Todavía no hay un código para este correo. Solicita uno nuevo.",
+      "code_expired": "El código ha caducado. Solicita uno nuevo.",
+      "code_burned": "Demasiados códigos incorrectos. Solicita uno nuevo.",
+      "code_used": "Este código ya se ha utilizado. Solicita uno nuevo.",
+      "bad_json": "Algo salió mal. Inténtalo de nuevo.",
+      "unknown_error": "Algo salió mal. Inténtalo de nuevo.",
+      "captcha_expired": "La verificación ha caducado. Ensambla la nueva marca."
     }
   }
 }

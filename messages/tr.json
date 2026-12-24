@@ -3256,7 +3256,7 @@
   "register": {
     "kicker": "Hesap oluştur",
     "title": "Kayıt ol",
-    "subtitle": "Bir kullanıcı adı ve parola seçin. E-posta şimdilik isteğe bağlı.",
+    "subtitle": "Taler ID'niz veya e-postanız — bir kod gönderiyoruz, parolaya gerek yok.",
     "username": "Kullanıcı adı",
     "password": "Parola",
     "emailOptional": "E-posta (isteğe bağlı)",
@@ -3290,7 +3290,8 @@
       "captcha_invalid": "Doğrulama başarısız oldu. Başka bir doğrulama alıp tekrar deneyin.",
       "captcha_expired": "Doğrulamanın süresi doldu. Yenisini alın.",
       "captcha_too_fast": "Bu çok hızlıydı. Lütfen tekrar deneyin."
-    }
+    },
+    "passwordAlt": "Bunun yerine kullanıcı adı ve şifre ile kayıt ol"
   },
   "reset": {
     "kicker": "Şifre sıfırlama",
@@ -14919,6 +14920,49 @@
         "permissions": "Bildirimleri ayarlayın",
         "visibility": "Başkalarının sizi nasıl gördüğünü kontrol edin"
       }
+    }
+  },
+  "emailCode": {
+    "emailLabel": "E-posta",
+    "usernameLabel": "Kullanıcı adı",
+    "usernameHint": "E-postanızdan bir tane önerdik — isterseniz değiştirin. Diğerleri sizi @username olarak görür.",
+    "getCode": "Kod al",
+    "sending": "Gönderiliyor…",
+    "needEmail": "E-postanızı girin.",
+    "needCaptcha": "Devam etmek için yukarıdaki işareti birleştirin.",
+    "oneDoor": "Şifre gerekmez. Bu e-postanın zaten bir hesabı varsa kod sizi içeri alır; yoksa yeni bir hesap oluşturur.",
+    "sentTo": "6 haneli bir kod gönderdik:",
+    "validFor": "Kod 10 dakika geçerlidir. Gelmezse spam klasörünü kontrol edin.",
+    "codeLabel": "E-postadaki kod",
+    "confirm": "Onayla",
+    "checking": "Kontrol ediliyor…",
+    "changeEmail": "E-posta yanlış mı? Değiştirin veya yeni bir kod isteyin",
+    "changeEmailWait": "E-posta yanlış mı? Değiştirin (yeni kod {seconds} sn içinde)",
+    "mail": {
+      "subject": "Trientes kodunuz: {code}",
+      "greeting": "Merhaba!",
+      "body": "Bu, Trientes’e giriş yapmak için kodunuzdur. {minutes} dakika geçerlidir ve yalnızca bir kez kullanılabilir.",
+      "ignore": "Bu kodu siz istemediyseniz, bu e-postayı yok sayın — kimse bu kod olmadan giriş yapamaz."
+    },
+    "errors": {
+      "email_invalid": "Bu, bir e-posta adresine benzemiyor.",
+      "username_too_short": "Kullanıcı adı en az 3 karakter olmalıdır.",
+      "username_too_long": "Kullanıcı adı en fazla 32 karakter olmalıdır.",
+      "username_invalid_chars": "Kullanıcı adında yalnızca Latin harfleri, rakamlar ve alt çizgi kullanın.",
+      "username_reserved": "Bu kullanıcı adı ayrılmış. Başka bir tane seçin.",
+      "username_taken": "Boşta bir kullanıcı adı bulamadık. Başka bir tane seçin.",
+      "rate_limited": "Çok fazla deneme yapıldı. Biraz bekleyip tekrar deneyin.",
+      "captcha_required": "Devam etmek için işareti birleştirin.",
+      "captcha_invalid": "Doğrulama başarısız oldu. Yeni işaretle tekrar deneyin.",
+      "captcha_too_fast": "Bu çok hızlıydı. Yeni işaretle tekrar deneyin.",
+      "code_invalid": "Bu kod eşleşmiyor. En son e-postayı kontrol edin.",
+      "code_missing": "Bu e-posta için henüz bir kod yok. Yeni bir tane isteyin.",
+      "code_expired": "Kodun süresi dolmuş. Yeni bir tane isteyin.",
+      "code_burned": "Çok fazla yanlış kod girildi. Yeni bir tane isteyin.",
+      "code_used": "Bu kod zaten kullanılmış. Yeni bir tane isteyin.",
+      "bad_json": "Bir şeyler ters gitti. Tekrar deneyin.",
+      "unknown_error": "Bir şeyler ters gitti. Tekrar deneyin.",
+      "captcha_expired": "Kontrolün süresi doldu. Yeni işareti birleştirin."
     }
   }
 }

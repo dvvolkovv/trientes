@@ -1066,7 +1066,13 @@ async function translateOne(locale: string, flags: string[]): Promise<Set<string
   const sync = readSync();
   const translatedNow = (k: string, v: string) => {
     const prev = done.get(k);
-    return typeof prev === "string" && !!prev.trim() && prev !== v;
+    if (typeof prev !== "string" || !prev.trim()) return false;
+    if (prev !== v) return true;
+    // Равное английскому значение, уже отмеченное в снимке нынешним английским,
+    // — это решение, а не недоделка: короткие формы вкладок («DEX» у zh-CN, GW),
+    // аббревиатуры, имена собственные. Без этого каждый прогон их переводил бы
+    // заново (живой случай 24.12: «DEX» → «去中心化交易所», вкладка не влезла).
+    return sync[k] !== undefined && !isStale(k, v, sync);
   };
   const todo = enFlat.filter(([k, v]) => !translatedNow(k, v) || (isStale(k, v, sync) && !isIcu(v)));
   const staleCount = enFlat.filter(([k, v]) => translatedNow(k, v) && isStale(k, v, sync)).length;

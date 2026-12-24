@@ -3256,7 +3256,7 @@
   "register": {
     "kicker": "Stvorite račun",
     "title": "Registracija",
-    "subtitle": "Odaberite korisničko ime i lozinku. E-pošta je zasad neobavezna.",
+    "subtitle": "Taler ID ili vaša e-pošta — poslat ćemo vam kod, lozinka nije potrebna.",
     "username": "Korisničko ime",
     "password": "Lozinka",
     "emailOptional": "E-pošta (neobavezno)",
@@ -3290,7 +3290,8 @@
       "captcha_invalid": "Provjera nije uspjela. Uzmite novi zadatak i pokušajte ponovno.",
       "captcha_expired": "Zadatak je istekao. Uzmite novi.",
       "captcha_too_fast": "To je bilo prebrzo. Pokušajte ponovno."
-    }
+    },
+    "passwordAlt": "Registrirati se pomoću korisničkog imena i lozinke"
   },
   "reset": {
     "kicker": "Reset lozinke",
@@ -14919,6 +14920,49 @@
         "permissions": "Postavite obavijesti",
         "visibility": "Provjerite kako vas drugi vide"
       }
+    }
+  },
+  "emailCode": {
+    "emailLabel": "Email",
+    "usernameLabel": "Korisničko ime",
+    "usernameHint": "Predložili smo jedno iz vašeg emaila — promijenite ga ako želite. Drugi vas vide kao @username.",
+    "getCode": "Zatražiti kod",
+    "sending": "Slanje…",
+    "needEmail": "Unesite svoj email.",
+    "needCaptcha": "Sastavite gornju oznaku za nastavak.",
+    "oneDoor": "Nije potrebna lozinka. Ako ovaj email već ima račun, kod vas prijavljuje; ako nema, kreira ga.",
+    "sentTo": "Poslali smo 6-znamenkasti kod na:",
+    "validFor": "Kod vrijedi 10 minuta. Provjerite neželjenu poštu ako ne stigne.",
+    "codeLabel": "Kod iz e‑pošte",
+    "confirm": "Potvrditi",
+    "checking": "Provjera…",
+    "changeEmail": "Pogrešan e‑mail? Promijenite ga ili zatražite novi kod",
+    "changeEmailWait": "Pogrešan e‑mail? Promijenite ga (novi kod za {seconds} s)",
+    "mail": {
+      "subject": "Vaš Trientes kod: {code}",
+      "greeting": "Dobar dan!",
+      "body": "Ovo je vaš kod za prijavu u Trientes. Vrijedi {minutes} minuta i može se iskoristiti samo jednom.",
+      "ignore": "Ako niste zatražili ovaj kod, jednostavno zanemarite ovu poruku — nitko se ne može prijaviti bez njega."
+    },
+    "errors": {
+      "email_invalid": "Ovo ne izgleda kao adresa e‑pošte.",
+      "username_too_short": "Korisničko ime mora imati najmanje 3 znaka.",
+      "username_too_long": "Korisničko ime može imati najviše 32 znaka.",
+      "username_invalid_chars": "U korisničkom imenu koristite samo latinična slova, znamenke i donju crticu.",
+      "username_reserved": "Ovo korisničko ime je rezervirano. Odaberite neko drugo.",
+      "username_taken": "Nismo uspjeli pronaći slobodno korisničko ime. Odaberite neko drugo.",
+      "rate_limited": "Previše pokušaja. Pričekajte malo i pokušajte ponovno.",
+      "captcha_required": "Sastavite oznaku za nastavak.",
+      "captcha_invalid": "Provjera nije uspjela. Pokušajte ponovno s novom oznakom.",
+      "captcha_too_fast": "Bilo je prebrzo. Pokušajte ponovno s novom oznakom.",
+      "code_invalid": "Ovaj se kod ne podudara. Provjerite posljednju e‑poštu.",
+      "code_missing": "Za ovaj e‑mail još nema koda. Zatražite novi.",
+      "code_expired": "Kod je istekao. Zatražite novi.",
+      "code_burned": "Previše pogrešnih kodova. Zatražite novi.",
+      "code_used": "Ovaj je kod već iskorišten. Zatražite novi.",
+      "bad_json": "Nešto je pošlo po zlu. Pokušajte ponovno.",
+      "unknown_error": "Nešto je pošlo po zlu. Pokušajte ponovno.",
+      "captcha_expired": "Provjera je istekla. Sastavite novu oznaku."
     }
   }
 }

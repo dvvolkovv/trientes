@@ -1738,6 +1738,27 @@ model PasswordResetToken {
   @@index([expiresAt])
 }
 
+// Вход и регистрация кодом из письма (слайс IM). Строка привязана к ящику, а
+// не к учётной записи: у человека, который регистрируется, записи ещё нет.
+// В базе — только HMAC кода: шесть цифр перебираются за миллисекунды, и
+// голый sha256 дамп таблицы превратил бы в готовый ответ.
+model EmailLoginCode {
+  id        String    @id @default(cuid())
+  email     String
+  codeHash  String
+  // Ник, предложенный при заведении. Нужен, только если записи с этим
+  // ящиком нет; у существующей учётки он не читается.
+  username  String?
+  attempts  Int       @default(0)
+  expiresAt DateTime
+  usedAt    DateTime?
+  requestIp String?
+  createdAt DateTime  @default(now())
+
+  @@index([email, createdAt])
+  @@index([expiresAt])
+}
+
 enum ExchangeStatus {
   PENDING
   APPROVED

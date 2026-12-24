@@ -3256,7 +3256,7 @@
   "register": {
     "kicker": "Criar conta",
     "title": "Cadastro",
-    "subtitle": "Escolha um nome de usuário e uma senha. O e-mail é opcional por enquanto.",
+    "subtitle": "Taler ID ou seu e-mail — nós enviamos um código, nenhuma senha é necessária.",
     "username": "Nome de usuário",
     "password": "Senha",
     "emailOptional": "E-mail (opcional)",
@@ -3290,7 +3290,8 @@
       "captcha_invalid": "A verificação não foi aprovada. Pegue outro desafio e tente novamente.",
       "captcha_expired": "O desafio expirou. Pegue um novo.",
       "captcha_too_fast": "Isso foi rápido demais. Tente novamente."
-    }
+    },
+    "passwordAlt": "Cadastrar-se com nome de usuário e senha"
   },
   "reset": {
     "kicker": "Redefinição de senha",
@@ -14919,6 +14920,49 @@
         "permissions": "Configure as notificações",
         "visibility": "Veja como os outros veem você"
       }
+    }
+  },
+  "emailCode": {
+    "emailLabel": "Email",
+    "usernameLabel": "Nome de usuário",
+    "usernameHint": "Sugerimos um a partir do seu email — mude se quiser. Outras pessoas veem você como @username.",
+    "getCode": "Obter código",
+    "sending": "Enviando…",
+    "needEmail": "Digite seu email.",
+    "needCaptcha": "Monte a marca acima para continuar.",
+    "oneDoor": "Nenhuma senha é necessária. Se esse email já tiver uma conta, o código conecta você; se não tiver, cria uma.",
+    "sentTo": "Enviamos um código de 6 dígitos para:",
+    "validFor": "O código é válido por 10 minutos. Verifique o spam se ele não chegar.",
+    "codeLabel": "Código do email",
+    "confirm": "Confirmar",
+    "checking": "Verificando…",
+    "changeEmail": "Email errado? Altere-o ou solicite um novo código",
+    "changeEmailWait": "Email errado? Altere-o (novo código em {seconds} s)",
+    "mail": {
+      "subject": "Seu código Trientes: {code}",
+      "greeting": "Olá!",
+      "body": "Aqui está o seu código para entrar no Trientes. Ele é válido por {minutes} minutos e funciona apenas uma vez.",
+      "ignore": "Se você não pediu este código, apenas ignore este email — ninguém pode entrar sem ele."
+    },
+    "errors": {
+      "email_invalid": "Isso não parece um endereço de email.",
+      "username_too_short": "O nome de usuário deve ter pelo menos 3 caracteres.",
+      "username_too_long": "O nome de usuário deve ter no máximo 32 caracteres.",
+      "username_invalid_chars": "Use apenas letras latinas, dígitos e sublinhados no nome de usuário.",
+      "username_reserved": "Este nome de usuário está reservado. Escolha outro.",
+      "username_taken": "Não conseguimos encontrar um nome de usuário livre. Escolha outro.",
+      "rate_limited": "Muitas tentativas. Aguarde um pouco e tente novamente.",
+      "captcha_required": "Monte a marca para continuar.",
+      "captcha_invalid": "A verificação falhou. Tente novamente com a nova marca.",
+      "captcha_too_fast": "Foi rápido demais. Tente novamente com a nova marca.",
+      "code_invalid": "Esse código não confere. Verifique o email mais recente.",
+      "code_missing": "Ainda não há código para este email. Solicite um novo.",
+      "code_expired": "O código expirou. Solicite um novo.",
+      "code_burned": "Códigos errados demais. Solicite um novo.",
+      "code_used": "Este código já foi usado. Solicite um novo.",
+      "bad_json": "Algo deu errado. Tente novamente.",
+      "unknown_error": "Algo deu errado. Tente novamente.",
+      "captcha_expired": "A verificação expirou. Monte a nova marca."
     }
   }
 }

@@ -3256,7 +3256,7 @@
   "register": {
     "kicker": "创建账号",
     "title": "注册",
-    "subtitle": "选择一个用户名和密码。邮箱暂为可选。",
+    "subtitle": "Taler ID 或邮箱——我们会发送验证码，无需密码。",
     "username": "用户名",
     "password": "密码",
     "emailOptional": "邮箱(可选)",
@@ -3290,7 +3290,8 @@
       "captcha_invalid": "验证未通过。请重新挑战并重试。",
       "captcha_expired": "挑战已过期。请重新开始。",
       "captcha_too_fast": "操作过快。请重试。"
-    }
+    },
+    "passwordAlt": "改用用户名和密码注册"
   },
   "reset": {
     "kicker": "重置密码",
@@ -14919,6 +14920,49 @@
         "permissions": "设置通知",
         "visibility": "检查他人如何看到你"
       }
+    }
+  },
+  "emailCode": {
+    "emailLabel": "邮箱",
+    "usernameLabel": "用户名",
+    "usernameHint": "我们根据你的邮箱推荐了一个用户名——你也可以修改。其他人会看到你为 @username。",
+    "getCode": "获取验证码",
+    "sending": "发送中…",
+    "needEmail": "请输入你的邮箱。",
+    "needCaptcha": "请完成上方图形拼图以继续。",
+    "oneDoor": "无需密码。如果此邮箱已有账号，验证码将直接为你登录；如果没有，将为你创建一个新账号。",
+    "sentTo": "我们已发送 6 位验证码至：",
+    "validFor": "验证码在 10 分钟内有效。如果没有收到，请检查垃圾邮件文件夹。",
+    "codeLabel": "邮箱中的验证码",
+    "confirm": "确认",
+    "checking": "验证中…",
+    "changeEmail": "邮箱不对？修改它或重新获取验证码",
+    "changeEmailWait": "邮箱不对？修改它（新验证码将在 {seconds} 秒后可获取）",
+    "mail": {
+      "subject": "你的 Trientes 验证码：{code}",
+      "greeting": "你好！",
+      "body": "这是你登录 Trientes 的验证码。它在 {minutes} 分钟内有效且只能使用一次。",
+      "ignore": "如果你未请求此验证码，请忽略这封邮件——没有验证码，任何人都无法登录。"
+    },
+    "errors": {
+      "email_invalid": "这看起来不像一个邮箱地址。",
+      "username_too_short": "用户名至少需要 3 个字符。",
+      "username_too_long": "用户名最多只能有 32 个字符。",
+      "username_invalid_chars": "用户名中只能使用拉丁字母、数字和下划线。",
+      "username_reserved": "该用户名已被保留。请选择其他用户名。",
+      "username_taken": "我们找不到可用的用户名。请选择其他用户名。",
+      "rate_limited": "尝试次数过多。请稍后重试。",
+      "captcha_required": "请完成图形拼图以继续。",
+      "captcha_invalid": "验证未通过。请使用新的图形拼图重试。",
+      "captcha_too_fast": "操作过快。请使用新的图形拼图重试。",
+      "code_invalid": "验证码不匹配。请检查最新的一封邮件。",
+      "code_missing": "此邮箱还没有验证码。请重新获取。",
+      "code_expired": "验证码已过期。请重新获取。",
+      "code_burned": "错误次数过多。请重新获取验证码。",
+      "code_used": "此验证码已被使用。请重新获取。",
+      "bad_json": "出现了一些问题。请重试。",
+      "unknown_error": "出现了一些问题。请重试。",
+      "captcha_expired": "验证已过期。请重新完成验证。"
     }
   }
 }
