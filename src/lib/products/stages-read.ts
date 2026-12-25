@@ -32,7 +32,7 @@ export async function readProductStageFacts(
 ): Promise<Map<string, StageInput>> {
   const ids = rows.map((r) => r.id);
   if (ids.length === 0) return new Map();
-  const [offers, sellable, balances] = await Promise.all([
+  const [offers, sellable, balances, slots] = await Promise.all([
     prisma.productOffer.findMany({
       where: { companyId, productId: { in: ids } },
       select: { productId: true, stockLowQty: true },
@@ -47,7 +47,15 @@ export async function readProductStageFacts(
       where: { productId: { in: ids }, warehouse: { companyId, archivedAt: null } },
       select: { productId: true, qty: true, expiresAt: true, recalledAt: true, warehouse: { select: { kind: true } } },
     }),
+    // Будущие занятия (слайс IY) — тем же условием, что публичное расписание: живой слот
+    // в будущем. Один `groupBy` на страницу, а не запрос на строку.
+    prisma.classSlot.groupBy({
+      by: ["productId"],
+      where: { companyId, productId: { in: ids }, status: "SCHEDULED", startsAt: { gt: new Date() } },
+      _count: { _all: true },
+    }),
   ]);
+  const slotsBy = new Map(slots.map((s) => [s.productId, s._count._all]));
   const sellableIds = new Set(sellable.map((o) => o.productId));
   const offerBy = new Map(offers.map((o) => [o.productId, o]));
   const avail = availableStockWhere();
@@ -72,6 +80,7 @@ export async function readProductStageFacts(
       shelfQty: f.shelf,
       storeQty: f.store,
       everStocked: f.ever,
+      futureSlots: slotsBy.get(r.id) ?? 0,
     });
   }
   return out;

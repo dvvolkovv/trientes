@@ -2894,7 +2894,8 @@
     "logoFileLabel": "Choose a logo file",
     "logoUploading": "Uploading…",
     "kybFileLabel": "Choose a document",
-    "kybUploading": "Uploading…"
+    "kybUploading": "Uploading…",
+    "productsServicesTile": "Services and classes"
   },
   "cabinet": {
     "kicker": "Section · Cabinet",
@@ -7953,7 +7954,8 @@
       "shelf": "On the shelf",
       "low": "Running low",
       "out": "Out of stock",
-      "service": "On sale (no stock to count)"
+      "service": "On sale (no stock to count)",
+      "noSchedule": "Booking not open — no schedule"
     },
     "shelfOut": {
       "heading": "Put on the shelf",
@@ -7975,7 +7977,9 @@
         "payment": "Payment",
         "warehouse": "Warehouse",
         "shelf": "Shelf",
-        "live": "On sale"
+        "live": "On sale",
+        "schedule": "Schedule",
+        "liveBooking": "Booking open"
       },
       "hint": {
         "passport": "The passport is still a draft — only your team sees it. Publish it to the Trientes cloud.",
@@ -7983,7 +7987,8 @@
         "payment": "Accepting payments online is optional — you can also sell at your till. Connect it so buyers can pay on the product page.",
         "warehouse": "Record the first delivery to your warehouse: quantity, batch and purchase price.",
         "shelf": "The goods are in the warehouse but not on a sales shelf yet — buyers cannot see them in stock.",
-        "live": "Everything is set."
+        "live": "Everything is set.",
+        "schedule": "There are no upcoming classes yet — nobody can book. Add the days and times."
       },
       "action": {
         "passport": "Publish the passport",
@@ -7991,10 +7996,13 @@
         "payment": "Connect payments",
         "warehouse": "Record a delivery",
         "shelf": "Put on the shelf",
-        "live": "Open the product page"
+        "live": "Open the product page",
+        "schedule": "Add the schedule"
       },
       "stopped": "Your offer exists, but buyers do not see it: it is paused, recalled or awaiting the maker's permission. Details are in the price section.",
-      "allDone": "Everything is set: the product is on sale, and payments are connected."
+      "allDone": "Everything is set: the product is on sale, and payments are connected.",
+      "headingBooking": "Path to booking",
+      "allDoneBooking": "Everything is set: booking is open and payments are connected."
     },
     "cardTabs": {
       "label": "Product card sections",
@@ -8055,7 +8063,12 @@
         "ids_invalid": "the selection could not be read — reload the page",
         "failed": "could not be saved"
       }
-    }
+    },
+    "titleServices": "Services and classes",
+    "subtitleServices": "Classes, passes and services of your business.",
+    "createClass": "New class",
+    "createOther": "Another item: pass, service, goods",
+    "emptyServices": "No classes or services yet."
   },
   "scanner": {
     "open": "Scan",
@@ -11400,7 +11413,9 @@
       "shareName": "Show my name to whoever runs the class (instead of my @username)",
       "payOnline": "Book and pay {price}",
       "payCash": "Book, pay at the door",
-      "cashOnlyHint": "This studio does not take online payment yet — you pay at the door."
+      "cashOnlyHint": "This studio does not take online payment yet — you pay at the door.",
+      "onlineOnlyHint": "This studio takes payment online only, when you book.",
+      "noPayMethod": "Booking is paused: this studio takes online payment only, and it is not available right now."
     },
     "ticket": {
       "title": "Class ticket",
@@ -11630,7 +11645,8 @@
     "homework": {
       "pointer": "Assignments: {count} · marked done: {done}",
       "open": "Open the conversation with the teacher"
-    }
+    },
+    "weekTitle": "Class times"
   },
   "cabinetClasses": {
     "title": "Class schedule",
@@ -15336,5 +15352,147 @@
   },
   "offline": {
     "pending": "Saved without network: {count}. They will be sent as soon as the connection is back."
+  },
+  "serviceComposer": {
+    "crumb": "Services and classes",
+    "title": "New class",
+    "subtitle": "Section by section: fill one in and the next opens. The draft is saved after each section.",
+    "notListed": "Your business is still under review — you can add classes once it is approved.",
+    "edit": "Change",
+    "next": "Done — next",
+    "locked": "Opens after section {n}",
+    "autosave": "The draft is saved after each section. You can leave and come back at any time.",
+    "previewTitle": "How a student sees it",
+    "previewPhoto": "The photo will appear here",
+    "previewName": "Class name",
+    "previewPrice": "The price will appear here",
+    "previewSchedule": "Class times will appear here",
+    "path": {
+      "heading": "Path to booking",
+      "description": "Description",
+      "price": "Price",
+      "schedule": "Schedule",
+      "payment": "Payment",
+      "open": "Booking open"
+    },
+    "what": {
+      "title": "What it is",
+      "hint": "Type of service and direction",
+      "kindClass": "Group class",
+      "kindClassHint": "Places in a schedule: lesson, training, workshop",
+      "kindOther": "Something else",
+      "kindOtherHint": "Pass, one-to-one service or room rental — the general wizard",
+      "noOwnQuestion": "No “whose product” question: you provide the service yourselves.",
+      "needRubric": "Choose the direction and the style above."
+    },
+    "look": {
+      "title": "How it looks",
+      "hint": "Photos, name, description",
+      "summary": "{name} · photos: {photos}",
+      "needPhoto": "Add at least one photo — the first one becomes the cover.",
+      "needName": "Give the class a name."
+    },
+    "details": {
+      "title": "Details",
+      "hint": "Level, what to bring and other fields of this direction",
+      "durationNote": "Each class's length is set by its “from — to” time in the schedule.",
+      "summary": "Fields filled: {count}"
+    },
+    "price": {
+      "title": "Price and rules",
+      "hint": "Price per place and free cancellation",
+      "perPlace": "Price per place",
+      "currency": "Currency",
+      "cutoff": "Free cancellation before the start",
+      "hours": "{h} h",
+      "cutoffHint": "Leave none selected if you have no such rule.",
+      "needPrice": "Enter the price per place.",
+      "summary": "{price} per place · free cancellation up to {hours} h"
+    },
+    "when": {
+      "title": "Where and when",
+      "hint": "Room, class times by day, places, teacher",
+      "summary": "Upcoming classes: {count} · {week}",
+      "noHall": "To put classes on the schedule you need a room — a point of sale of your business.",
+      "addHall": "Add a room",
+      "hall": "Room",
+      "hours": "Open: {hours}",
+      "blocks": "Class times",
+      "blocksHint": "Mark the days and the “from — to” time. If weekdays have one time and weekends another, those are two blocks.",
+      "tplOne": "One time for all days",
+      "tplSplit": "Weekdays and weekends differ",
+      "block": "Block {n}",
+      "noDays": "no days chosen",
+      "minutes": "{m} min",
+      "remove": "Remove",
+      "quick": {
+        "weekdays": "Mon–Fri",
+        "weekend": "Sat–Sun",
+        "everyDay": "Every day"
+      },
+      "from": "From",
+      "to": "To",
+      "seats": "Places",
+      "addBlock": "Add another time (for example, a morning class)",
+      "weeks": "Repeat for, weeks",
+      "teacher": "Teacher",
+      "teacherLater": "Decide later",
+      "count": "Classes to be scheduled: {count}",
+      "save": "Put on the schedule",
+      "already": "Already on the schedule: {count}",
+      "alreadyHint": "You can add more times below, or go on."
+    },
+    "pay": {
+      "title": "Payment",
+      "hint": "At the entrance, online in advance, or both",
+      "intro": "You can turn on both — then the student chooses on the showcase.",
+      "cash": "Payment at the entrance",
+      "cashHint": "Cash or card at your studio. Nothing to connect.",
+      "online": "Online in advance",
+      "onlineOn": "The student pays when booking. The money goes to your wallet.",
+      "onlineOff": "Payments are not connected yet.",
+      "onlineUnit": "Your payment link takes {unit} — set the price in that currency.",
+      "connect": "Connect payments",
+      "ownerOnly": "Only the owner of the business can connect payments.",
+      "preview": "The buttons on the showcase",
+      "none": "Choose at least one way to pay — otherwise nobody can book.",
+      "cashShort": "at the entrance",
+      "onlineShort": "online in advance"
+    },
+    "publish": {
+      "title": "Check and open booking",
+      "hint": "How the student will see it",
+      "check": "Check before publishing",
+      "preview": "Open the page as a student sees it",
+      "done": "Published · booking open",
+      "doneLong": "The class is published and booking is open.",
+      "showcase": "Open on the showcase",
+      "card": "Open the class card"
+    },
+    "error": {
+      "generic": "Could not save ({code}).",
+      "blocks_empty": "Add at least one block of class times.",
+      "blocks_overlap": "Two blocks overlap on the same day — correct the “from — to”.",
+      "blocks_overlap_days": "Blocks overlap on: {days}. Correct the “from — to”.",
+      "place_invalid": "Choose the room.",
+      "pay_none": "Choose at least one way to pay.",
+      "block": {
+        "days_empty": "Choose the days of the block.",
+        "time_invalid": "Write the time as 18:30.",
+        "end_before_start": "“To” must be later than “from”.",
+        "seats_invalid": "Places: a whole number from 1 to 200."
+      },
+      "slots": {
+        "past": "That time has already passed.",
+        "series_empty": "All these classes would be in the past — check the days and the number of weeks.",
+        "too_many_slots": "Too many upcoming classes for one offer — shorten the period.",
+        "timezone_invalid": "The room has no time zone — set it in the point's card.",
+        "weeks_invalid": "Weeks: a whole number from 1 to 8.",
+        "duration_invalid": "The class is too short or too long.",
+        "capacity_invalid": "Places: a whole number from 1 to 200.",
+        "forbidden": "You have no right to manage the schedule.",
+        "offer_not_found": "Save the price first."
+      }
+    }
   }
 }

@@ -12,6 +12,7 @@ import { WaitlistEntryActions } from "@/components/classes/waitlist-entry";
 import { readUsablePassesForProduct } from "@/lib/passes/read";
 import { nameShareable } from "@/lib/classes/roster";
 import { intlLocale } from "@/lib/locales";
+import { weekSummary } from "@/lib/classes/time-blocks";
 
 /**
  * Раздел «Расписание и запись» на паспорте занятия (слайс DI, ТЗ WPP 11).
@@ -130,8 +131,32 @@ export async function ClassSchedule({
         : `#${p.number} ${p.productName} · ${p.visitsLeft}`,
   }));
 
+  // Неделя одной строкой (слайс IY): «Пн–Пт 18:30–19:30 · Сб–Вс 10:00–11:30» — так
+  // студия задаёт время и так его ищет глазами ученик, а не листая тридцать дат.
+  const tw = await getTranslations("cabinetClasses");
+  const week = weekSummary(slots);
+  const dayName = (d: string) => tw(`weekday.${d}` as never);
+
   return (
     <>
+      {week.length > 0 ? (
+        <div className="mb-3 rounded-[18px] border border-hairline bg-card p-4">
+          <p className="mb-2 text-[11px] uppercase tracking-[0.2em] text-muted">{t("weekTitle")}</p>
+          <ul className="grid gap-1.5">
+            {week.map((w) => (
+              <li key={`${w.from}-${w.to}-${w.runs.join()}`} className="flex items-baseline justify-between gap-3 text-[14px]">
+                <span className="font-semibold">
+                  {w.runs.map(([a, z]) => (a === z ? dayName(a) : `${dayName(a)}–${dayName(z)}`)).join(", ")}
+                </span>
+                <span className="num">
+                  {w.from}–{w.to}
+                </span>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-2 text-[12px] text-muted">{t("inTimezone", { tz: slots[0].timezone })}</p>
+        </div>
+      ) : null}
       {slots.length === 0 ? (
         <div className="rounded-lg border border-hairline p-4">
           <p className="text-sm text-muted">{t("empty")}</p>
@@ -279,6 +304,7 @@ export async function ClassSchedule({
                       passes={passOptions}
                       canShareName={canShareName}
                       canPayOnline={slot.canPayOnline}
+                      canPayCash={slot.canPayCash}
                       priceLabel={`${slot.price} ${slot.currency}`}
                     />
                   )}

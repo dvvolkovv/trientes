@@ -15,10 +15,10 @@
  * У услуги, занятия, брони и абонемента склада и полки нет (правило BC): эти шаги
  * выпадают, а не висят вечно невыполненными.
  */
-import { countsPieces } from "@/lib/products/kinds";
+import { countsPieces, kindSpec } from "@/lib/products/kinds";
 import type { StageInput } from "@/lib/products/stages";
 
-export const STRIP_STEPS = ["passport", "price", "payment", "warehouse", "shelf", "live"] as const;
+export const STRIP_STEPS = ["passport", "price", "schedule", "payment", "warehouse", "shelf", "live"] as const;
 export type StripStepKey = (typeof STRIP_STEPS)[number];
 
 /** `stopped` — предложение есть, но витрина его не показывает (пауза, отзыв, разрешение). */
@@ -35,6 +35,9 @@ export type Strip = { steps: StripStep[]; next: StripStepKey | null };
 
 export function stageStrip(i: StripInput): Strip {
   const goods = countsPieces(i.kind);
+  // У занятия наличие меряет расписание (слайс IY): «запись открыта» без единого будущего
+  // слота — неправда, и шаг «Расписание» стоит после цены.
+  const slots = kindSpec(i.kind).meter === "slots";
   const priceDone = Boolean(i.offer?.sellable);
   const facts: Record<StripStepKey, boolean> = {
     passport: i.published,
@@ -44,9 +47,12 @@ export function stageStrip(i: StripInput): Strip {
     // проданный до нуля товар склад уже прошёл.
     warehouse: i.everStocked || i.storeQty > 0 || i.shelfQty > 0,
     shelf: i.shelfQty > 0,
-    live: priceDone && (!goods || i.shelfQty > 0),
+    schedule: i.futureSlots > 0,
+    live: priceDone && (!goods || i.shelfQty > 0) && (!slots || i.futureSlots > 0),
   };
-  const steps: StripStep[] = STRIP_STEPS.filter((k) => goods || (k !== "warehouse" && k !== "shelf")).map(
+  const steps: StripStep[] = STRIP_STEPS.filter(
+    (k) => (goods || (k !== "warehouse" && k !== "shelf")) && (slots || k !== "schedule"),
+  ).map(
     (key) => ({
       key,
       optional: key === "payment",

@@ -1,0 +1,145 @@
+import Link from "next/link";
+import { notFound, redirect } from "next/navigation";
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import { prisma } from "@/lib/prisma";
+import { canEditSection, getViewerCompanyById } from "@/lib/business";
+import { readKindTaxRates } from "@/lib/tax/company-tax-read";
+import { payCurrencyOf } from "@/lib/products/pay-step";
+import { stewardCompanyId } from "@/lib/products/notify";
+import { emptyOfferInitial } from "@/lib/products/offer-defaults";
+import { offerInitialFromRow } from "@/lib/products/offer-initial";
+import { readOfferForCabinet } from "@/lib/products/offers-read";
+import { productFormValues } from "@/lib/products/form-values";
+import { readRubricTree } from "@/lib/rubrics/read";
+import { imageAiEnabled } from "@/lib/products/image-ai";
+import { imageUsage } from "@/lib/products/image-jobs";
+import { weekSummary } from "@/lib/classes/time-blocks";
+import { specialistDisplayName } from "@/lib/specialists/read";
+import { CabinetBackButton } from "@/components/cabinet/back-button";
+import { ServiceComposer } from "@/components/product/service-composer";
+
+export const dynamic = "force-dynamic";
+
+/**
+ * Новое занятие раздел за разделом (слайс IY). Адрес свой, а не ветка мастера: у
+ * занятия другой путь (время занятий, оплата на входе), и общий мастер позиции остаётся
+ * для товаров, абонементов и услуг. Возврат в черновик — `?draft=`, как у мастера (DK).
+ */
+export default async function NewServicePage({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ locale: string; id: string }>;
+  searchParams: Promise<{ draft?: string }>;
+}) {
+  const { locale, id } = await params;
+  const sp = await searchParams;
+  setRequestLocale(locale);
+  const t = await getTranslations("serviceComposer");
+  const { userId, company, permissions, role } = await getViewerCompanyById(id);
+  if (!userId) redirect(`/${locale}/login?next=/${locale}/cabinet/companies/${id}/services/new`);
+  if (!company) notFound();
+  // Занятие заводит тот, кто ведёт паспорта, цену и расписание: без любого из трёх путь
+  // встал бы на середине (правило BI — дверь, которая никуда не ведёт, хуже отказа).
+  if (
+    !canEditSection(permissions, "products") ||
+    !canEditSection(permissions, "pricing") ||
+    !canEditSection(permissions, "classes")
+  ) {
+    notFound();
+  }
+  const listed = company.status === "APPROVED" && !company.suspendedAt;
+  const companyBase = `/${locale}/cabinet/companies/${company.id}`;
+
+  const draftRow = sp.draft
+    ? await prisma.product.findFirst({ where: { id: sp.draft, deletedAt: null, kind: "CLASS" } })
+    : null;
+  const draft = draftRow && stewardCompanyId(draftRow) === company.id ? draftRow : null;
+
+  const [rubricTree, payLink, kindTaxRates, pointsRaw, membersRaw, cabinetOffer, payAtEntryRow, slots] =
+    await Promise.all([
+      readRubricTree(),
+      prisma.companyPayLink.findUnique({ where: { companyId: company.id }, select: { hiddenAt: true, unit: true } }),
+      readKindTaxRates(company),
+      prisma.companyPoint.findMany({
+        where: { companyId: company.id, status: "APPROVED", deletedAt: null, suspendedAt: null, type: { not: "ONLINE" } },
+        select: { id: true, name: true, city: true },
+        orderBy: { createdAt: "asc" },
+        take: 50,
+      }),
+      prisma.companyMember.findMany({
+        where: { companyId: company.id },
+        select: { userId: true, user: { select: { name: true, firstName: true, lastName: true, username: true } } },
+        take: 50,
+      }),
+      draft ? readOfferForCabinet(company.id, draft.id) : null,
+      draft
+        ? prisma.productOffer.findUnique({
+            where: { companyId_productId: { companyId: company.id, productId: draft.id } },
+            select: { payAtEntry: true },
+          })
+        : null,
+      draft
+        ? prisma.classSlot.findMany({
+            where: { companyId: company.id, productId: draft.id, status: "SCHEDULED", startsAt: { gt: new Date() } },
+            select: { startsAt: true, endsAt: true, timezone: true },
+            orderBy: { startsAt: "asc" },
+            take: 300,
+          })
+        : [],
+    ]);
+  const imageRemaining = imageAiEnabled() ? (await imageUsage(company.id)).remainingToday : 0;
+  const offerBase = cabinetOffer
+    ? offerInitialFromRow(cabinetOffer)
+    : emptyOfferInitial({
+        kind: "CLASS",
+        payCurrency: payCurrencyOf(payLink),
+        taxPercent: kindTaxRates.CLASS ?? null,
+      });
+
+  return (
+    <main className="mx-auto max-w-[1100px] px-4 py-10 md:px-12">
+      <div className="mb-4">
+        <CabinetBackButton locale={locale} />
+      </div>
+      <nav className="mb-6 text-xs text-muted">
+        <Link href={`${companyBase}/products`} className="hover:text-foreground">
+          {t("crumb")}
+        </Link>
+        <span className="mx-2">/</span>
+        <span>{draft ? draft.name : t("title")}</span>
+      </nav>
+      <header className="mb-6">
+        <div className="num mb-2 text-[11px] uppercase tracking-[0.3em] text-muted">{company.displayName}</div>
+        <h1 className="text-[26px] font-bold tracking-[-0.03em] sm:text-[32px]">{draft ? draft.name : t("title")}</h1>
+        <p className="mt-2 text-sm text-muted">{t("subtitle")}</p>
+      </header>
+      {listed ? (
+        <ServiceComposer
+          companyId={company.id}
+          locale={locale}
+          rubricTree={rubricTree}
+          points={pointsRaw.map((p) => ({ id: p.id, name: p.name, city: p.city, hours: null }))}
+          members={membersRaw.map((m) => ({
+            userId: m.userId,
+            label: specialistDisplayName(m.user) || (m.user.username ? `@${m.user.username}` : "—"),
+          }))}
+          pay={{ live: Boolean(payLink && payLink.hiddenAt === null), unit: payCurrencyOf(payLink) ?? payLink?.unit ?? null }}
+          isOwner={role === "OWNER"}
+          draft={
+            draft
+              ? { id: draft.id, slug: draft.slug, published: draft.publishedAt !== null, values: productFormValues(draft) }
+              : null
+          }
+          offerBase={offerBase}
+          payAtEntry={payAtEntryRow?.payAtEntry ?? true}
+          futureSlots={slots.length}
+          week={weekSummary(slots)}
+          imageAi={imageAiEnabled() ? { remaining: imageRemaining } : null}
+        />
+      ) : (
+        <p className="rounded-md border border-hairline p-3 text-sm text-muted">{t("notListed")}</p>
+      )}
+    </main>
+  );
+}

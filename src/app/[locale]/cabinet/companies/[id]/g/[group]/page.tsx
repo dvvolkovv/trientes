@@ -1,3 +1,4 @@
+import { tileLabelKey } from "@/lib/products/section-kind";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { setRequestLocale, getTranslations } from "next-intl/server";
@@ -86,9 +87,9 @@ export default async function CompanyGroupPage({
               key={tile.key}
               href={blockedHint ? null : `${base}/${tile.path}`}
               icon={tile.icon}
-              label={t(`tiles.${tile.key}`)}
+              label={t(tileLabelKey(tile.key, company.activities))}
               helpHref={`/${locale}/help/${helpKeyForCompanyTile(tile.key)}?company=${company.id}`}
-              helpLabel={`${tHelp("title")} ${t(`tiles.${tile.key}`)}`}
+              helpLabel={`${tHelp("title")} ${t(tileLabelKey(tile.key, company.activities))}`}
               value={blockedHint ? null : (counts[tile.key]?.value ?? null)}
               hint={
                 blockedHint

@@ -2894,7 +2894,8 @@
     "logoFileLabel": "Wybierz plik z logo",
     "logoUploading": "Wgrywanie…",
     "kybFileLabel": "Wybierz dokument",
-    "kybUploading": "Wgrywanie…"
+    "kybUploading": "Wgrywanie…",
+    "productsServicesTile": "Usługi i zajęcia"
   },
   "cabinet": {
     "kicker": "Sekcja · Panel",
@@ -7953,7 +7954,8 @@
       "shelf": "Na półce",
       "low": "Kończy się",
       "out": "Brak w magazynie",
-      "service": "W sprzedaży (bez stanu do liczenia)"
+      "service": "W sprzedaży (bez stanu do liczenia)",
+      "noSchedule": "Rezerwacja zamknięta — brak grafiku"
     },
     "shelfOut": {
       "heading": "Wyłóż na półkę",
@@ -7975,7 +7977,9 @@
         "payment": "Płatność",
         "warehouse": "Magazyn",
         "shelf": "Półka",
-        "live": "W sprzedaży"
+        "live": "W sprzedaży",
+        "schedule": "Grafik",
+        "liveBooking": "Rezerwacja otwarta"
       },
       "hint": {
         "passport": "Paszport jest wciąż szkicem — widzi go tylko Twój zespół. Opublikuj go w chmurze Trientes.",
@@ -7983,7 +7987,8 @@
         "payment": "Przyjmowanie płatności online jest opcjonalne — możesz też sprzedawać przy swojej kasie. Podłącz je, żeby kupujący mogli płacić na stronie produktu.",
         "warehouse": "Zarejestruj pierwszą dostawę do magazynu: ilość, partię i cenę zakupu.",
         "shelf": "Towar jest w magazynie, ale jeszcze nie na półce sprzedażowej — kupujący nie widzą go w stanie magazynowym.",
-        "live": "Wszystko ustawione."
+        "live": "Wszystko ustawione.",
+        "schedule": "Nie ma jeszcze nadchodzących zajęć — nikt nie może się zapisać. Dodaj dni i godziny."
       },
       "action": {
         "passport": "Opublikuj paszport",
@@ -7991,10 +7996,13 @@
         "payment": "Podłącz płatności",
         "warehouse": "Zarejestruj dostawę",
         "shelf": "Wyłóż na półkę",
-        "live": "Otwórz stronę produktu"
+        "live": "Otwórz stronę produktu",
+        "schedule": "Dodaj grafik"
       },
       "stopped": "Twoja oferta istnieje, ale kupujący jej nie widzą: jest wstrzymana, wycofana lub czeka na zgodę producenta. Szczegóły są w sekcji ceny.",
-      "allDone": "Wszystko ustawione: produkt jest w sprzedaży, a płatności są podłączone."
+      "allDone": "Wszystko ustawione: produkt jest w sprzedaży, a płatności są podłączone.",
+      "headingBooking": "Ścieżka do rezerwacji",
+      "allDoneBooking": "Wszystko gotowe: rezerwacja jest otwarta i płatności są podłączone."
     },
     "cardTabs": {
       "label": "Sekcje karty produktu",
@@ -8055,7 +8063,12 @@
         "ids_invalid": "nie udało się odczytać zaznaczenia — odśwież stronę",
         "failed": "nie można było zapisać"
       }
-    }
+    },
+    "titleServices": "Usługi i zajęcia",
+    "subtitleServices": "Zajęcia, karnety i usługi Twojego biznesu.",
+    "createClass": "Nowe zajęcia",
+    "createOther": "Inny element: karnet, usługa, towar",
+    "emptyServices": "Nie masz jeszcze żadnych zajęć ani usług."
   },
   "scanner": {
     "open": "Skanuj",
@@ -11400,7 +11413,9 @@
       "shareName": "Pokaż moje imię prowadzącemu zajęcia (zamiast mojego @username)",
       "payOnline": "Zarezerwuj i zapłać {price}",
       "payCash": "Zarezerwuj, zapłać na miejscu",
-      "cashOnlyHint": "To studio nie przyjmuje jeszcze płatności online — płacisz na miejscu."
+      "cashOnlyHint": "To studio nie przyjmuje jeszcze płatności online — płacisz na miejscu.",
+      "onlineOnlyHint": "To studio przyjmuje płatność tylko online, podczas rezerwacji.",
+      "noPayMethod": "Rezerwacja wstrzymana: to studio przyjmuje wyłącznie płatność online, a obecnie nie jest ona dostępna."
     },
     "ticket": {
       "title": "Bilet na zajęcia",
@@ -11630,7 +11645,8 @@
     "homework": {
       "pointer": "Zadania: {count} · oznaczone jako zrobione: {done}",
       "open": "Otwórz rozmowę z nauczycielem"
-    }
+    },
+    "weekTitle": "Godziny zajęć"
   },
   "cabinetClasses": {
     "title": "Grafik zajęć",
@@ -15336,5 +15352,147 @@
   },
   "offline": {
     "pending": "Zapisane bez sieci: {count}. Zostaną wysłane, jak tylko połączenie wróci."
+  },
+  "serviceComposer": {
+    "crumb": "Usługi i zajęcia",
+    "title": "Nowe zajęcia",
+    "subtitle": "Sekcja po sekcji: wypełnij jedną, a otworzy się następna. Szkic zapisuje się po każdej sekcji.",
+    "notListed": "Twój biznes jest nadal w trakcie weryfikacji — możesz dodać zajęcia, gdy zostanie zatwierdzony.",
+    "edit": "Zmień",
+    "next": "Gotowe — dalej",
+    "locked": "Otworzy się po sekcji {n}",
+    "autosave": "Szkic zapisuje się po każdej sekcji. Możesz wyjść i wrócić w dowolnym momencie.",
+    "previewTitle": "Jak widzi to uczestnik",
+    "previewPhoto": "Tutaj pojawi się zdjęcie",
+    "previewName": "Nazwa zajęć",
+    "previewPrice": "Tutaj pojawi się cena",
+    "previewSchedule": "Tutaj pojawią się godziny zajęć",
+    "path": {
+      "heading": "Ścieżka do rezerwacji",
+      "description": "Opis",
+      "price": "Cena",
+      "schedule": "Grafik",
+      "payment": "Płatność",
+      "open": "Rezerwacja otwarta"
+    },
+    "what": {
+      "title": "Czym to jest",
+      "hint": "Rodzaj usługi i kierunek",
+      "kindClass": "Zajęcia grupowe",
+      "kindClassHint": "Miejsca w grafiku: lekcja, trening, warsztat",
+      "kindOther": "Coś innego",
+      "kindOtherHint": "Karnet, usługa jeden na jeden lub wynajem sali — ogólny kreator",
+      "noOwnQuestion": "Brak pytania „czyj produkt”: usługi świadczycie sami.",
+      "needRubric": "Wybierz powyżej kierunek i styl."
+    },
+    "look": {
+      "title": "Jak to wygląda",
+      "hint": "Zdjęcia, nazwa, opis",
+      "summary": "{name} · zdjęcia: {photos}",
+      "needPhoto": "Dodaj przynajmniej jedno zdjęcie — pierwsze będzie okładką.",
+      "needName": "Nazwij te zajęcia."
+    },
+    "details": {
+      "title": "Szczegóły",
+      "hint": "Poziom, co przynieść i inne pola tego kierunku",
+      "durationNote": "Długość każdych zajęć jest określona przez czas „od — do” w grafiku.",
+      "summary": "Wypełnione pola: {count}"
+    },
+    "price": {
+      "title": "Cena i zasady",
+      "hint": "Cena za miejsce i bezpłatne odwołanie",
+      "perPlace": "Cena za miejsce",
+      "currency": "Waluta",
+      "cutoff": "Bezpłatne odwołanie przed rozpoczęciem",
+      "hours": "{h} godz.",
+      "cutoffHint": "Nie zaznaczaj nic, jeśli nie masz takiej zasady.",
+      "needPrice": "Podaj cenę za miejsce.",
+      "summary": "{price} za miejsce · bezpłatne odwołanie do {hours} godz."
+    },
+    "when": {
+      "title": "Gdzie i kiedy",
+      "hint": "Sala, godziny zajęć według dni, miejsca, prowadzący",
+      "summary": "Nadchodzące zajęcia: {count} · {week}",
+      "noHall": "Aby wpisać zajęcia w grafik, potrzebujesz sali — punktu sprzedaży Twojej firmy.",
+      "addHall": "Dodaj salę",
+      "hall": "Sala",
+      "hours": "Otwarte: {hours}",
+      "blocks": "Godziny zajęć",
+      "blocksHint": "Zaznacz dni i czas „od — do”. Jeśli w dni robocze jest jedna godzina, a w weekendy inna, to są dwa bloki.",
+      "tplOne": "Jedna godzina dla wszystkich dni",
+      "tplSplit": "Dni robocze i weekendy różnią się",
+      "block": "Blok {n}",
+      "noDays": "nie wybrano dni",
+      "minutes": "{m} min",
+      "remove": "Usuń",
+      "quick": {
+        "weekdays": "Pon–Pt",
+        "weekend": "Sob–Nd",
+        "everyDay": "Codziennie"
+      },
+      "from": "Od",
+      "to": "Do",
+      "seats": "Miejsca",
+      "addBlock": "Dodaj kolejną godzinę (np. poranne zajęcia)",
+      "weeks": "Powtarzaj przez, tygodnie",
+      "teacher": "Prowadzący",
+      "teacherLater": "Zdecyduję później",
+      "count": "Zajęcia do zaplanowania: {count}",
+      "save": "Dodaj do grafiku",
+      "already": "Już w grafiku: {count}",
+      "alreadyHint": "Możesz dodać więcej terminów poniżej albo przejść dalej."
+    },
+    "pay": {
+      "title": "Płatność",
+      "hint": "Przy wejściu, online z góry albo oba",
+      "intro": "Możesz włączyć oba — wtedy uczeń wybiera na karcie zajęć.",
+      "cash": "Płatność przy wejściu",
+      "cashHint": "Gotówka lub karta w Twoim studiu. Nic nie trzeba podłączać.",
+      "online": "Online z góry",
+      "onlineOn": "Uczeń płaci przy rezerwacji. Pieniądze trafiają do Twojego portfela.",
+      "onlineOff": "Płatności nie są jeszcze podłączone.",
+      "onlineUnit": "Twój link do płatności przyjmuje {unit} — ustaw cenę w tej walucie.",
+      "connect": "Podłącz płatności",
+      "ownerOnly": "Tylko właściciel firmy może podłączyć płatności.",
+      "preview": "Przyciski na karcie zajęć",
+      "none": "Wybierz przynajmniej jeden sposób płatności — inaczej nikt nie zarezerwuje.",
+      "cashShort": "przy wejściu",
+      "onlineShort": "online z góry"
+    },
+    "publish": {
+      "title": "Sprawdź i otwórz rezerwację",
+      "hint": "Jak zobaczy to uczeń",
+      "check": "Sprawdź przed publikacją",
+      "preview": "Otwórz stronę tak, jak widzi ją uczeń",
+      "done": "Opublikowano · rezerwacja otwarta",
+      "doneLong": "Zajęcia są opublikowane i rezerwacja jest otwarta.",
+      "showcase": "Otwórz w katalogu",
+      "card": "Otwórz kartę zajęć"
+    },
+    "error": {
+      "generic": "Nie udało się zapisać ({code}).",
+      "blocks_empty": "Dodaj przynajmniej jeden blok terminów zajęć.",
+      "blocks_overlap": "Dwa bloki nakładają się tego samego dnia — popraw „od — do”.",
+      "blocks_overlap_days": "Bloki nakładają się w dniach: {days}. Popraw „od — do”.",
+      "place_invalid": "Wybierz salę.",
+      "pay_none": "Wybierz przynajmniej jeden sposób płatności.",
+      "block": {
+        "days_empty": "Wybierz dni bloku.",
+        "time_invalid": "Zapisz godzinę jako 18:30.",
+        "end_before_start": "„Do” musi być później niż „od”.",
+        "seats_invalid": "Miejsca: liczba całkowita od 1 do 200."
+      },
+      "slots": {
+        "past": "Ten termin już minął.",
+        "series_empty": "Wszystkie te zajęcia byłyby w przeszłości — sprawdź dni i liczbę tygodni.",
+        "too_many_slots": "Za dużo nadchodzących zajęć dla jednej oferty — skróć okres.",
+        "timezone_invalid": "Sala nie ma strefy czasowej — ustaw ją w karcie miejsca.",
+        "weeks_invalid": "Tygodnie: liczba całkowita od 1 do 8.",
+        "duration_invalid": "Zajęcia są za krótkie lub za długie.",
+        "capacity_invalid": "Miejsca: liczba całkowita od 1 do 200.",
+        "forbidden": "Nie masz uprawnień do zarządzania grafikiem.",
+        "offer_not_found": "Najpierw zapisz cenę."
+      }
+    }
   }
 }

@@ -53,13 +53,18 @@ export function payMethodsFor(ctx: {
   price: ClassPrice;
   payLink: PayLinkRow;
   hasPass: boolean;
+  /**
+   * Принимает ли продавец оплату на входе (слайс IY, `ProductOffer.payAtEntry`). Не
+   * названо — принимает: так жили все предложения до слайса.
+   */
+  cashAllowed?: boolean;
 }): PayMethodsOffered {
   const priced = ctx.price !== null && ctx.price.amount > 0;
   const link = ctx.payLink;
   const unit = ctx.price ? offerUnit(ctx.price.currency) : null;
   const shopUnit = link && link.hiddenAt === null ? linkUnit(link) : null;
   const online = priced && Boolean(unit && shopUnit && sameUnit(unit, shopUnit));
-  return { cash: priced, online, pass: ctx.hasPass };
+  return { cash: priced && ctx.cashAllowed !== false, online, pass: ctx.hasPass };
 }
 
 /** Есть ли вообще что предложить. Ни одного способа — экран говорит это словами. */

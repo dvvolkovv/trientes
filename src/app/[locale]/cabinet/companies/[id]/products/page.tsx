@@ -8,7 +8,8 @@ import { CabinetBackButton } from "@/components/cabinet/back-button";
 import { readProductStages } from "@/lib/products/stages-read";
 import { PRODUCT_STAGES, isProductStage, stageCounts, type ProductStage } from "@/lib/products/stages";
 import { BulkProductList } from "@/components/product/bulk-list";
-import { ADMIN_FILTER_GRID, ADMIN_FILTER_TILE, adminChoiceLook } from "@/lib/admin-ui";
+import { ADMIN_BUTTON, ADMIN_BUTTON_SECONDARY, ADMIN_FILTER_GRID, ADMIN_FILTER_TILE, adminChoiceLook } from "@/lib/admin-ui";
+import { classesComposerOpen, servicesFirst } from "@/lib/products/section-kind";
 
 export const dynamic = "force-dynamic";
 
@@ -23,6 +24,7 @@ const STAGE_TONE: Record<ProductStage, string> = {
   shelf: "text-emerald-500",
   low: "text-accent",
   out: "text-danger",
+  noSchedule: "text-accent",
   service: "text-emerald-500",
 };
 
@@ -42,6 +44,12 @@ export default async function CompanyProductsPage({
   if (!company) notFound();
   if (!canSeeSection(permissions, "products")) notFound();
   const editable = canEditSection(permissions, "products");
+  // Раздел по роду занятий (слайс IY): у студии — «Услуги и занятия» и «Новое занятие».
+  const services = servicesFirst(company.activities);
+  const composer =
+    classesComposerOpen(company.activities) &&
+    canEditSection(permissions, "pricing") &&
+    canEditSection(permissions, "classes");
 
   const [rows, incoming] = await Promise.all([
     readCompanyProducts(company.id),
@@ -83,23 +91,30 @@ export default async function CompanyProductsPage({
           {company.displayName}
         </Link>
         <span className="mx-2">/</span>
-        <span>{t("title")}</span>
+        <span>{services ? t("titleServices") : t("title")}</span>
       </nav>
 
       <header className="mb-6">
-        <h1 className="text-[28px] font-bold tracking-[-0.02em] mb-1">{t("title")}</h1>
-        <p className="text-muted text-sm">{t("subtitle")}</p>
+        <h1 className="text-[28px] font-bold tracking-[-0.02em] mb-1">{services ? t("titleServices") : t("title")}</h1>
+        <p className="text-muted text-sm">{services ? t("subtitleServices") : t("subtitle")}</p>
       </header>
 
       {!listed ? (
         <p className="text-sm text-muted border border-hairline rounded-md p-3 mb-6">{t("notListed")}</p>
       ) : editable ? (
         <div className="grid gap-2 sm:grid-cols-2 mb-6">
+          {/* Новое занятие раздел за разделом (слайс IY): у студии это главная дверь, а
+              общий мастер остаётся для абонементов, услуг и товаров. */}
+          {composer ? (
+            <Link href={`/${locale}/cabinet/companies/${company.id}/services/new`} className={ADMIN_BUTTON}>
+              {t("createClass")}
+            </Link>
+          ) : null}
           <Link
             href={`/${locale}/cabinet/companies/${company.id}/products/new`}
-            className="inline-flex items-center justify-center h-12 px-4 rounded-md bg-accent text-accent-foreground text-sm font-medium"
+            className={composer ? ADMIN_BUTTON_SECONDARY : ADMIN_BUTTON}
           >
-            {t("create")}
+            {composer ? t("createOther") : t("create")}
           </Link>
           {/* Пачкой — вторая дверь к той же номенклатуре, и она нужна: триста раз пройти
               мастер нельзя (слайс DU, ТЗ WPP 12.2). */}
@@ -136,7 +151,7 @@ export default async function CompanyProductsPage({
       ) : null}
 
       {rows.length === 0 ? (
-        <p className="text-muted text-sm">{t("empty")}</p>
+        <p className="text-muted text-sm">{services ? t("emptyServices") : t("empty")}</p>
       ) : (
         <BulkProductList
           companyId={company.id}

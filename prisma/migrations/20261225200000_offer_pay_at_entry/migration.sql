@@ -1,0 +1,1 @@
+ALTER TABLE "ProductOffer" ADD COLUMN "payAtEntry" BOOLEAN NOT NULL DEFAULT true;

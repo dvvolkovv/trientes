@@ -2894,7 +2894,8 @@
     "logoFileLabel": "Odabrati datoteku logotipa",
     "logoUploading": "Učitavanje…",
     "kybFileLabel": "Odabrati dokument",
-    "kybUploading": "Učitavanje…"
+    "kybUploading": "Učitavanje…",
+    "productsServicesTile": "Usluge i satovi"
   },
   "cabinet": {
     "kicker": "Odjeljak · Moj račun",
@@ -7953,7 +7954,8 @@
       "shelf": "Na polici",
       "low": "Pri kraju",
       "out": "Nema na zalihi",
-      "service": "U prodaji (nema zalihe za brojanje)"
+      "service": "U prodaji (nema zalihe za brojanje)",
+      "noSchedule": "Rezervacije nisu otvorene — nema rasporeda"
     },
     "shelfOut": {
       "heading": "Staviti na policu",
@@ -7975,7 +7977,9 @@
         "payment": "Plaćanje",
         "warehouse": "Skladište",
         "shelf": "Polica",
-        "live": "U prodaji"
+        "live": "U prodaji",
+        "schedule": "Raspored",
+        "liveBooking": "Rezervacije otvorene"
       },
       "hint": {
         "passport": "Putovnica je još uvijek skica — vidi je samo vaš tim. Objavite je u Trientes oblaku.",
@@ -7983,7 +7987,8 @@
         "payment": "Prihvaćanje plaćanja putem interneta je po želji — možete prodavati i na svojoj blagajni. Povežite ga kako bi kupci mogli platiti na stranici proizvoda.",
         "warehouse": "Evidentirajte prvu isporuku u svoje skladište: količinu, partiju i nabavnu cijenu.",
         "shelf": "Roba je u skladištu, ali još nije na prodajnoj polici — kupci je ne vide na zalihi.",
-        "live": "Sve je postavljeno."
+        "live": "Sve je postavljeno.",
+        "schedule": "Još nema nadolazećih satova — nitko se ne može rezervirati. Dodajte dane i vremena."
       },
       "action": {
         "passport": "Objaviti putovnicu",
@@ -7991,10 +7996,13 @@
         "payment": "Povezati plaćanja",
         "warehouse": "Evidentirati isporuku",
         "shelf": "Staviti na policu",
-        "live": "Otvoriti stranicu proizvoda"
+        "live": "Otvoriti stranicu proizvoda",
+        "schedule": "Dodati raspored"
       },
       "stopped": "Vaša ponuda postoji, ali je kupci ne vide: pauzirana je, povučena ili čeka dopuštenje proizvođača. Pojedinosti su u odjeljku za cijenu.",
-      "allDone": "Sve je postavljeno: proizvod je u prodaji i plaćanja su povezana."
+      "allDone": "Sve je postavljeno: proizvod je u prodaji i plaćanja su povezana.",
+      "headingBooking": "Put do rezervacije",
+      "allDoneBooking": "Sve je postavljeno: rezervacije su otvorene i plaćanja su povezana."
     },
     "cardTabs": {
       "label": "Sekcije kartice proizvoda",
@@ -8055,7 +8063,12 @@
         "ids_invalid": "odabir se nije mogao učitati — ponovno učitati stranicu",
         "failed": "nije bilo moguće spremiti"
       }
-    }
+    },
+    "titleServices": "Usluge i satovi",
+    "subtitleServices": "Satovi, paketi i usluge vašeg poslovanja.",
+    "createClass": "Novi sat",
+    "createOther": "Još jedna stavka: paket, usluga, roba",
+    "emptyServices": "Još nema tečajeva ili usluga."
   },
   "scanner": {
     "open": "Skenirati",
@@ -11400,7 +11413,9 @@
       "shareName": "Prikazati moje ime onome tko vodi sat (umjesto mog @username)",
       "payOnline": "Rezervirati i platiti {price}",
       "payCash": "Rezervirati, platiti na ulazu",
-      "cashOnlyHint": "Ovaj studio još ne prihvaća online plaćanje — platit ćete na ulazu."
+      "cashOnlyHint": "Ovaj studio još ne prihvaća online plaćanje — platit ćete na ulazu.",
+      "onlineOnlyHint": "Ovaj studio prihvaća plaćanje samo online, prilikom rezervacije.",
+      "noPayMethod": "Rezervacije su pauzirane: ovaj studio prihvaća samo online plaćanje, a ono trenutno nije dostupno."
     },
     "ticket": {
       "title": "Ulaznica za termin",
@@ -11630,7 +11645,8 @@
     "homework": {
       "pointer": "Zadataka: {count} · označeno riješeno: {done}",
       "open": "Otvoriti razgovor s nastavnikom"
-    }
+    },
+    "weekTitle": "Termini nastave"
   },
   "cabinetClasses": {
     "title": "Raspored satova",
@@ -15336,5 +15352,147 @@
   },
   "offline": {
     "pending": "Spremljeno bez mreže: {count}. Bit će poslano čim se veza uspostavi."
+  },
+  "serviceComposer": {
+    "crumb": "Usluge i satovi",
+    "title": "Novi sat",
+    "subtitle": "Korak po korak: ispunite jedan odjeljak i sljedeći će se otvoriti. Nacrt se sprema nakon svakog odjeljka.",
+    "notListed": "Vaše poslovanje je još u provjeri — satove možete dodavati nakon odobrenja.",
+    "edit": "Promijeniti",
+    "next": "Gotovo — dalje",
+    "locked": "Otvara se nakon odjeljka {n}",
+    "autosave": "Nacrt se sprema nakon svakog odjeljka. Možete otići i vratiti se u bilo kojem trenutku.",
+    "previewTitle": "Kako to vidi polaznik",
+    "previewPhoto": "Ovdje će se pojaviti fotografija",
+    "previewName": "Naziv sata",
+    "previewPrice": "Ovdje će se pojaviti cijena",
+    "previewSchedule": "Ovdje će se pojaviti termini sata",
+    "path": {
+      "heading": "Put do rezervacije",
+      "description": "Opis",
+      "price": "Cijena",
+      "schedule": "Raspored",
+      "payment": "Plaćanje",
+      "open": "Rezervacije otvorene"
+    },
+    "what": {
+      "title": "Što je to",
+      "hint": "Vrsta usluge i usmjerenje",
+      "kindClass": "Grupni sat",
+      "kindClassHint": "Mjesta u rasporedu: lekcija, trening, radionica",
+      "kindOther": "Nešto drugo",
+      "kindOtherHint": "Paket, individualna usluga ili najam prostora — opći čarobnjak",
+      "noOwnQuestion": "Nema pitanja „čiji je proizvod“: uslugu pružate vi sami.",
+      "needRubric": "Odabrati smjer i stil iznad."
+    },
+    "look": {
+      "title": "Kako izgleda",
+      "hint": "Fotografije, naziv, opis",
+      "summary": "{name} · fotografije: {photos}",
+      "needPhoto": "Dodajte barem jednu fotografiju — prva postaje naslovna.",
+      "needName": "Dajte naziv ovoj radionici."
+    },
+    "details": {
+      "title": "Detalji",
+      "hint": "Razina, što ponijeti i ostala polja za ovaj smjer",
+      "durationNote": "Trajanje svakog tečaja određeno je vremenom „od — do” u rasporedu.",
+      "summary": "Popunjena polja: {count}"
+    },
+    "price": {
+      "title": "Cijena i pravila",
+      "hint": "Cijena po mjestu i besplatno otkazivanje",
+      "perPlace": "Cijena po mjestu",
+      "currency": "Valuta",
+      "cutoff": "Besplatno otkazivanje prije početka",
+      "hours": "{h} h",
+      "cutoffHint": "Ostavite bez odabira ako nemate takvo pravilo.",
+      "needPrice": "Unesite cijenu po mjestu.",
+      "summary": "{price} po mjestu · besplatno otkazivanje do {hours} h"
+    },
+    "when": {
+      "title": "Gdje i kada",
+      "hint": "Prostorija, termini po danima, mjesta, predavač",
+      "summary": "Nadolazeće radionice: {count} · {week}",
+      "noHall": "Da biste unijeli radionice u raspored, trebate prostoriju — prodajno mjesto vaše djelatnosti.",
+      "addHall": "Dodati prostoriju",
+      "hall": "Prostorija",
+      "hours": "Otvoreno: {hours}",
+      "blocks": "Termini radionice",
+      "blocksHint": "Označite dane i vrijeme „od — do”. Ako su radnim danom i vikendom različita vremena, to su dva bloka.",
+      "tplOne": "Jedno vrijeme za sve dane",
+      "tplSplit": "Radni dani i vikend se razlikuju",
+      "block": "Blok {n}",
+      "noDays": "nema odabranih dana",
+      "minutes": "{m} min",
+      "remove": "Ukloniti",
+      "quick": {
+        "weekdays": "Pon–Pet",
+        "weekend": "Sub–Ned",
+        "everyDay": "Svaki dan"
+      },
+      "from": "Od",
+      "to": "Do",
+      "seats": "Mjesta",
+      "addBlock": "Dodati još jedan termin (na primjer, jutarnju radionicu)",
+      "weeks": "Ponavljati, tjednima",
+      "teacher": "Predavač",
+      "teacherLater": "Odlučiti kasnije",
+      "count": "Nastava za rasporediti: {count}",
+      "save": "Staviti u raspored",
+      "already": "Već u rasporedu: {count}",
+      "alreadyHint": "Možete dodati još termina niže ili nastaviti dalje."
+    },
+    "pay": {
+      "title": "Plaćanje",
+      "hint": "Na ulazu, online unaprijed ili oboje",
+      "intro": "Možete uključiti oboje — tada student bira na izlogu.",
+      "cash": "Plaćanje na ulazu",
+      "cashHint": "Gotovina ili kartica u vašem studiju. Ništa nije potrebno povezati.",
+      "online": "Online unaprijed",
+      "onlineOn": "Student plaća pri rezervaciji. Novac ide u vaš novčanik.",
+      "onlineOff": "Plaćanja još nisu povezana.",
+      "onlineUnit": "Vaša poveznica za plaćanje prima {unit} — postavite cijenu u toj valuti.",
+      "connect": "Povezati plaćanja",
+      "ownerOnly": "Samo vlasnik poslovanja može povezati plaćanja.",
+      "preview": "Gumbi na izlogu",
+      "none": "Odaberite barem jedan način plaćanja — inače nitko ne može rezervirati.",
+      "cashShort": "na ulazu",
+      "onlineShort": "online unaprijed"
+    },
+    "publish": {
+      "title": "Provjeriti i otvoriti rezervacije",
+      "hint": "Kako će to vidjeti student",
+      "check": "Provjeriti prije objave",
+      "preview": "Otvoriti stranicu kako je vidi student",
+      "done": "Objavljeno · rezervacije otvorene",
+      "doneLong": "Nastava je objavljena i rezervacije su otvorene.",
+      "showcase": "Otvoriti na izlogu",
+      "card": "Otvoriti karticu nastave"
+    },
+    "error": {
+      "generic": "Nije moguće spremiti ({code}).",
+      "blocks_empty": "Dodajte barem jedan blok termina nastave.",
+      "blocks_overlap": "Dva se bloka preklapaju istog dana — ispravite „od — do”.",
+      "blocks_overlap_days": "Blokovi se preklapaju na: {days}. Ispravite „od — do”.",
+      "place_invalid": "Odaberite prostoriju.",
+      "pay_none": "Odaberite barem jedan način plaćanja.",
+      "block": {
+        "days_empty": "Odaberite dane bloka.",
+        "time_invalid": "Upišite vrijeme kao 18:30.",
+        "end_before_start": "„Do” mora biti kasnije od „od”.",
+        "seats_invalid": "Mjesta: cijeli broj od 1 do 200."
+      },
+      "slots": {
+        "past": "To je vrijeme već prošlo.",
+        "series_empty": "Svi bi ti termini bili u prošlosti — provjerite dane i broj tjedana.",
+        "too_many_slots": "Previše nadolazećih termina za jednu ponudu — skratite razdoblje.",
+        "timezone_invalid": "Soba nema vremensku zonu — postavite je u kartici lokacije.",
+        "weeks_invalid": "Tjedni: cijeli broj od 1 do 8.",
+        "duration_invalid": "Termin je prekratak ili predug.",
+        "capacity_invalid": "Mjesta: cijeli broj od 1 do 200.",
+        "forbidden": "Nemate pravo upravljati rasporedom.",
+        "offer_not_found": "Najprije spremite cijenu."
+      }
+    }
   }
 }

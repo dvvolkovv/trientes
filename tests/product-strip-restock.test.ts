@@ -11,6 +11,7 @@ const base = {
   shelfQty: 0,
   storeQty: 0,
   everStocked: false,
+  futureSlots: 0,
   payLive: false,
 };
 
@@ -18,7 +19,7 @@ describe("полоса стадий товара", () => {
   it("черновик зовёт опубликовать паспорт", () => {
     const s = stageStrip({ ...base, published: false, offer: null });
     expect(s.next).toBe("passport");
-    expect(s.steps.map((x) => x.key)).toEqual([...STRIP_STEPS]);
+    expect(s.steps.map((x) => x.key)).toEqual(STRIP_STEPS.filter((k) => k !== "schedule"));
   });
 
   it("без цены зовёт поставить цену, а остановленное предложение помечено", () => {
@@ -44,6 +45,16 @@ describe("полоса стадий товара", () => {
     const s = stageStrip({ ...base, kind: "SERVICE" });
     expect(s.steps.map((x) => x.key)).toEqual(["passport", "price", "payment", "live"]);
     expect(s.steps.find((x) => x.key === "live")?.state).toBe("done");
+  });
+
+  it("у занятия шаг «Расписание», и без занятий запись не открыта (слайс IY)", () => {
+    const none = stageStrip({ ...base, kind: "CLASS" });
+    expect(none.steps.map((x) => x.key)).toEqual(["passport", "price", "schedule", "payment", "live"]);
+    expect(none.next).toBe("schedule");
+    expect(none.steps.find((x) => x.key === "live")?.state).toBe("todo");
+    const some = stageStrip({ ...base, kind: "CLASS", futureSlots: 8 });
+    expect(some.steps.find((x) => x.key === "live")?.state).toBe("done");
+    expect(some.next).toBe("payment");
   });
 
   it("у каждого шага есть слова", () => {

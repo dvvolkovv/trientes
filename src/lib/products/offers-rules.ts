@@ -154,6 +154,10 @@ export type OfferInput = {
   /// Выключено по умолчанию: выручка продавца — его коммерческая тайна (прецеденты BC и
   /// CN), и хозяину паспорта её никто не обещал.
   shareSalesWithOwner?: boolean;
+  /// Принимает ли продавец оплату записи на входе (слайс IY). `undefined` — «не трогать»:
+  /// форма цены на странице паспорта о нём не знает, и умолчание не должно затирать
+  /// выбор, сделанный на экране создания занятия.
+  payAtEntry?: boolean;
   /// Режим цены и его поля (ТЗ WPP 19.1, слайс ER). Пусто — фиксированная цена: так жили
   /// все предложения до слайса, и объявить их договорными задним числом значило бы
   /// придумать факт. Поля, которые режиму не нужны, отвергаются вслух, а не обрезаются
@@ -204,6 +208,8 @@ export type OfferValue = {
   providerCancelTerms: string | null;
   /// Согласие на показ продаж производителю (слайс EL).
   shareSalesWithOwner: boolean;
+  /// Оплата на входе (слайс IY); `undefined` — поле не названо и не пишется.
+  payAtEntry: boolean | undefined;
   /// Режим цены (слайс ER) и его поля. Ступени пишутся заменой всего набора: «добавить
   /// одну» и «переписать все» это две двери к одному числу (правило BI).
   priceMode: PriceMode;
@@ -374,6 +380,7 @@ export function validateOffer(input: OfferInput): { ok: true; value: OfferValue 
       returnPolicy: returns.value.returnPolicy,
       providerCancelTerms: providerCancel ? providerCancel.slice(0, MAX_PROVIDER_CANCEL) : null,
       shareSalesWithOwner,
+      payAtEntry: typeof input.payAtEntry === "boolean" ? input.payAtEntry : undefined,
       priceMode: priceMode.value.mode,
       priceTiers: priceMode.value.tiers,
       negotiateMinPrice: priceMode.value.negotiateMinPrice,

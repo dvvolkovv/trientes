@@ -2894,7 +2894,8 @@
     "logoFileLabel": "选择一个徽标文件",
     "logoUploading": "正在上传…",
     "kybFileLabel": "选择一个文档",
-    "kybUploading": "正在上传…"
+    "kybUploading": "正在上传…",
+    "productsServicesTile": "服务和课程"
   },
   "cabinet": {
     "kicker": "版块 · 个人中心",
@@ -7953,7 +7954,8 @@
       "shelf": "已上架",
       "low": "库存紧张",
       "out": "缺货",
-      "service": "在售（无需库存）"
+      "service": "在售（无需库存）",
+      "noSchedule": "暂未开放预约 — 尚未设置时间表"
     },
     "shelfOut": {
       "heading": "上架",
@@ -7975,7 +7977,9 @@
         "payment": "收款",
         "warehouse": "仓库",
         "shelf": "货架",
-        "live": "在售中"
+        "live": "在售中",
+        "schedule": "时间表",
+        "liveBooking": "已开放预约"
       },
       "hint": {
         "passport": "产品护照仍是草稿——只有你的团队能看到。发布到 Trientes 云端。",
@@ -7983,7 +7987,8 @@
         "payment": "在线收款是可选的——你也可以在自己的收银台销售。连接收款后，买家就能在产品页面完成支付。",
         "warehouse": "记录首次入库：数量、批次和进货价。",
         "shelf": "商品已在仓库中，但尚未上架到销售货架——买家还看不到有库存。",
-        "live": "一切就绪。"
+        "live": "一切就绪。",
+        "schedule": "目前还没有即将开始的课程 — 还不能被预约。请添加日期和时间。"
       },
       "action": {
         "passport": "发布产品护照",
@@ -7991,10 +7996,13 @@
         "payment": "连接收款",
         "warehouse": "记录入库",
         "shelf": "上架",
-        "live": "打开产品页面"
+        "live": "打开产品页面",
+        "schedule": "添加时间表"
       },
       "stopped": "你的报价已存在，但买家看不到：当前已暂停、被撤回或正在等待生产方授权。详情见价格部分。",
-      "allDone": "一切就绪：商品已在售，收款也已连接。"
+      "allDone": "一切就绪：商品已在售，收款也已连接。",
+      "headingBooking": "预约路径",
+      "allDoneBooking": "一切就绪：预约已开放，支付已接入。"
     },
     "cardTabs": {
       "label": "产品卡片分区",
@@ -8055,7 +8063,12 @@
         "ids_invalid": "无法读取所选内容 — 请重新加载页面",
         "failed": "无法保存"
       }
-    }
+    },
+    "titleServices": "服务和课程",
+    "subtitleServices": "你的商家提供的课程、次卡和服务。",
+    "createClass": "新建课程",
+    "createOther": "新增其他项目：次卡、服务、商品",
+    "emptyServices": "还没有任何课程或服务。"
   },
   "scanner": {
     "open": "扫描",
@@ -11400,7 +11413,9 @@
       "shareName": "向开课者显示我的姓名（而不是我的@用户名）",
       "payOnline": "预订并支付 {price}",
       "payCash": "预订，现场付款",
-      "cashOnlyHint": "该工作室暂不支持在线支付 — 您需到店现场付款。"
+      "cashOnlyHint": "该工作室暂不支持在线支付 — 您需到店现场付款。",
+      "onlineOnlyHint": "此场馆仅支持在线支付，需在预约时支付。",
+      "noPayMethod": "预约已暂停：此场馆只接受在线支付，而该方式当前不可用。"
     },
     "ticket": {
       "title": "课程票",
@@ -11630,7 +11645,8 @@
     "homework": {
       "pointer": "作业：{count} · 标记完成：{done}",
       "open": "打开与老师的对话"
-    }
+    },
+    "weekTitle": "上课时间"
   },
   "cabinetClasses": {
     "title": "课程日程",
@@ -15336,5 +15352,147 @@
   },
   "offline": {
     "pending": "在无网络状态下已保存：{count}。连接一恢复，它们就会被发送。"
+  },
+  "serviceComposer": {
+    "crumb": "服务和课程",
+    "title": "新建课程",
+    "subtitle": "分步填写：完成一节，下一节自动打开。每一节完成后都会保存草稿。",
+    "notListed": "你的商家仍在审核中 — 审核通过后即可添加课程。",
+    "edit": "修改",
+    "next": "完成 — 下一步",
+    "locked": "在完成第 {n} 节后解锁",
+    "autosave": "每一节完成后都会保存草稿。你可以随时离开并回来继续。",
+    "previewTitle": "学员看到的效果",
+    "previewPhoto": "照片会显示在这里",
+    "previewName": "课程名称",
+    "previewPrice": "价格会显示在这里",
+    "previewSchedule": "上课时间会显示在这里",
+    "path": {
+      "heading": "预约路径",
+      "description": "介绍",
+      "price": "价格",
+      "schedule": "时间表",
+      "payment": "支付",
+      "open": "开放预约"
+    },
+    "what": {
+      "title": "这是什么",
+      "hint": "服务类型和方向",
+      "kindClass": "团体课",
+      "kindClassHint": "排进时间表的名额：课程、训练、工作坊",
+      "kindOther": "其他类型",
+      "kindOtherHint": "次卡、一对一服务或场地租赁 — 通用向导",
+      "noOwnQuestion": "没有“谁的产品”这一问：由你们自己提供服务。",
+      "needRubric": "请在上方选择方向和风格。"
+    },
+    "look": {
+      "title": "展示效果",
+      "hint": "照片、名称、描述",
+      "summary": "{name} · 照片：{photos}",
+      "needPhoto": "请至少添加一张照片——第一张将作为封面。",
+      "needName": "请为该课程起一个名称。"
+    },
+    "details": {
+      "title": "详细信息",
+      "hint": "等级、需携带物品以及该方向的其他字段",
+      "durationNote": "每节课的时长由日程表中的“开始—结束”时间决定。",
+      "summary": "已填写字段数：{count}"
+    },
+    "price": {
+      "title": "价格与规则",
+      "hint": "单个名额价格和免费取消规则",
+      "perPlace": "单个名额价格",
+      "currency": "货币",
+      "cutoff": "开始前可免费取消",
+      "hours": "{h} 小时",
+      "cutoffHint": "如果没有此类规则，请不要选择任何选项。",
+      "needPrice": "请输入单个名额价格。",
+      "summary": "每个名额 {price} · 最多可在开始前 {hours} 免费取消"
+    },
+    "when": {
+      "title": "地点与时间",
+      "hint": "教室、按日排课时间、名额、教师",
+      "summary": "即将开课：{count} · {week}",
+      "noHall": "要把课程排入课表，您需要先添加一个教室——也就是您业务的一个销售点。",
+      "addHall": "添加教室",
+      "hall": "教室",
+      "hours": "开放时间：{hours}",
+      "blocks": "上课时间段",
+      "blocksHint": "标出日期和“从—到”时间。如果工作日一个时间、周末另一个时间，那就是两个时间段。",
+      "tplOne": "所有日期使用同一时间",
+      "tplSplit": "工作日与周末不同",
+      "block": "时间段 {n}",
+      "noDays": "未选择日期",
+      "minutes": "{m} 分钟",
+      "remove": "移除",
+      "quick": {
+        "weekdays": "周一–周五",
+        "weekend": "周六–周日",
+        "everyDay": "每天"
+      },
+      "from": "从",
+      "to": "到",
+      "seats": "名额",
+      "addBlock": "添加另一段时间（例如早课）",
+      "weeks": "重复周数",
+      "teacher": "老师",
+      "teacherLater": "稍后决定",
+      "count": "待排课节数：{count}",
+      "save": "加入日程",
+      "already": "已在日程中：{count}",
+      "alreadyHint": "你可以在下方添加更多时间，或继续下一步。"
+    },
+    "pay": {
+      "title": "支付",
+      "hint": "到店支付、提前线上支付，或两者都开",
+      "intro": "你可以同时开启两种方式——学生会在展示页上自行选择。",
+      "cash": "到店支付",
+      "cashHint": "在你的教室用现金或银行卡支付。无需任何连接。",
+      "online": "提前线上支付",
+      "onlineOn": "学生在预约时付款。款项会进入你的钱包。",
+      "onlineOff": "线上支付尚未开通。",
+      "onlineUnit": "你的支付链接以 {unit} 计价——请用该货币设置价格。",
+      "connect": "开通支付",
+      "ownerOnly": "只有企业所有者可以开通支付功能。",
+      "preview": "展示页上的按钮",
+      "none": "至少选择一种支付方式——否则无人可以预约。",
+      "cashShort": "到店支付",
+      "onlineShort": "提前线上支付"
+    },
+    "publish": {
+      "title": "检查并开放预约",
+      "hint": "学生将看到的效果",
+      "check": "发布前检查",
+      "preview": "以学生视角打开页面",
+      "done": "已发布 · 已开放预约",
+      "doneLong": "该课程已发布，并已开放预约。",
+      "showcase": "在展示页打开",
+      "card": "打开课程卡片"
+    },
+    "error": {
+      "generic": "无法保存（{code}）。",
+      "blocks_empty": "请至少添加一个上课时间段。",
+      "blocks_overlap": "同一天内有两个时间段重叠——请更正“起—止”时间。",
+      "blocks_overlap_days": "以下日期的时间段重叠：{days}。请更正“起—止”时间。",
+      "place_invalid": "请选择教室。",
+      "pay_none": "请至少选择一种支付方式。",
+      "block": {
+        "days_empty": "请选择该时间段对应的上课日期。",
+        "time_invalid": "请按 18:30 的格式填写时间。",
+        "end_before_start": "“止”时间必须晚于“起”时间。",
+        "seats_invalid": "名额：1 到 200 之间的整数。"
+      },
+      "slots": {
+        "past": "该时间已过。",
+        "series_empty": "这些课程都会在过去发生——请检查日期和周数。",
+        "too_many_slots": "单个产品安排的即将开始课程过多——请缩短时间范围。",
+        "timezone_invalid": "该教室没有设置时区——请在场地卡片中进行设置。",
+        "weeks_invalid": "周数：1 到 8 的整数。",
+        "duration_invalid": "课程时长过短或过长。",
+        "capacity_invalid": "名额：1 到 200 的整数。",
+        "forbidden": "你无权管理该日程。",
+        "offer_not_found": "请先保存价格。"
+      }
+    }
   }
 }

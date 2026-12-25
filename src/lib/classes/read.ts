@@ -83,6 +83,8 @@ export type PublicSlot = {
   waiting: number;
   /** Принимает ли предприятие онлайн-оплату этой записи (слайс FZ). */
   canPayOnline: boolean;
+  /** Принимает ли продавец оплату на входе (слайс IY). */
+  canPayCash: boolean;
 };
 
 const SLOT_SELECT = {
@@ -129,6 +131,7 @@ const SLOT_SELECT = {
       providerCancelTerms: true,
       /** Режим цены (ER): у договорной платить по позиции нечего (слайс FZ). */
       priceMode: true,
+      payAtEntry: true,
       company: {
         select: {
           id: true,
@@ -266,14 +269,19 @@ export async function readProductSchedule(
         waiting: waitingOf.get(r.id) ?? 0,
         // Можно ли заплатить онлайн (слайс FZ). Правило одно (`payMethodsFor`) на экран и
         // на действие: вторая копия в браузере разошлась бы с первой.
-        canPayOnline: payMethodsFor({
-          price:
-            r.offer.priceMode === "NEGOTIABLE" || r.offer.priceMode === "ON_REQUEST"
-              ? null
-              : { amount: Number(r.offer.price), currency: r.offer.currency },
-          payLink: r.offer.company.payLink,
-          hasPass: false,
-        }).online,
+        ...(() => {
+          const m = payMethodsFor({
+            price:
+              r.offer.priceMode === "NEGOTIABLE" || r.offer.priceMode === "ON_REQUEST"
+                ? null
+                : { amount: Number(r.offer.price), currency: r.offer.currency },
+            payLink: r.offer.company.payLink,
+            hasPass: false,
+            cashAllowed: r.offer.payAtEntry,
+          });
+          // Оплата на входе (слайс IY): продавец вправе принимать только онлайн.
+          return { canPayOnline: m.online, canPayCash: m.cash };
+        })(),
       };
     });
 

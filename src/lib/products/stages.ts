@@ -10,7 +10,7 @@
  * Стадии идут в порядке пути товара, и стадия одна: позиция на полке не «ещё и на
  * складе», иначе плитки складывались бы в число больше числа товаров.
  */
-import { countsPieces } from "@/lib/products/kinds";
+import { countsPieces, kindSpec } from "@/lib/products/kinds";
 
 export const PRODUCT_STAGES = [
   "draft",
@@ -21,6 +21,7 @@ export const PRODUCT_STAGES = [
   "shelf",
   "low",
   "out",
+  "noSchedule",
   "service",
 ] as const;
 export type ProductStage = (typeof PRODUCT_STAGES)[number];
@@ -41,6 +42,12 @@ export type StageInput = {
   storeQty: number;
   /** Была ли когда-нибудь строка остатка: «кончилось» и «ещё не поступало» — разное. */
   everStocked: boolean;
+  /**
+   * Сколько будущих занятий в расписании этого предприятия (слайс IY). У занятия наличие
+   * меряет расписание (DG), и без единого слота записаться некуда — звать такую позицию
+   * «в продаже» было неправдой, которую нашёл разбор пути студии.
+   */
+  futureSlots: number;
 };
 
 export function productStage(i: StageInput): ProductStage {
@@ -51,6 +58,7 @@ export function productStage(i: StageInput): ProductStage {
   if (!i.offer.sellable) return "stopped";
   // У услуги, занятия, брони и абонемента наличия нет по построению (правило BC): их
   // стадия — «в продаже», и склад им не нужен вовсе.
+  if (kindSpec(i.kind).meter === "slots" && i.futureSlots === 0) return "noSchedule";
   if (!countsPieces(i.kind)) return "service";
   if (i.shelfQty > 0) {
     return i.offer.lowQty !== null && i.shelfQty <= i.offer.lowQty ? "low" : "shelf";

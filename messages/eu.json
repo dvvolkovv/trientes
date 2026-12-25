@@ -2894,7 +2894,8 @@
     "logoFileLabel": "Aukeratu logo fitxategi bat",
     "logoUploading": "Igotzen…",
     "kybFileLabel": "Aukeratu dokumentu bat",
-    "kybUploading": "Igotzen…"
+    "kybUploading": "Igotzen…",
+    "productsServicesTile": "Zerbitzuak eta eskolak"
   },
   "cabinet": {
     "kicker": "Atala · Nire kontua",
@@ -7953,7 +7954,8 @@
       "shelf": "Apalean",
       "low": "Gutxitzear",
       "out": "Stockarik gabe",
-      "service": "Salmentan (ez dago zenbatzeko stockik)"
+      "service": "Salmentan (ez dago zenbatzeko stockik)",
+      "noSchedule": "Erreserba itxita dago — ez dago ordutegirik"
     },
     "shelfOut": {
       "heading": "Jarri apalean",
@@ -7975,7 +7977,9 @@
         "payment": "Ordainketa",
         "warehouse": "Biltegia",
         "shelf": "Apala",
-        "live": "Salmentan"
+        "live": "Salmentan",
+        "schedule": "Ordutegia",
+        "liveBooking": "Erreserba irekita"
       },
       "hint": {
         "passport": "Pasaportea oraindik zirriborroa da — zure taldeak bakarrik ikusten du. Argitaratu Trientes hodeian.",
@@ -7983,7 +7987,8 @@
         "payment": "Ordainketak online onartzea aukerakoa da — zure kutxan ere sal dezakezu. Konektatu, erosleek produktuaren orrian ordaindu ahal izateko.",
         "warehouse": "Erregistratu zure biltegira egin den lehen entrega: kopurua, lotea eta erosketa-prezioa.",
         "shelf": "Ondasunak biltegian daude baina oraindik ez daude salmenta-apalean — erosleek ez dituzte stockean ikusiko.",
-        "live": "Dena prest dago."
+        "live": "Dena prest dago.",
+        "schedule": "Ez dago datozen eskolarik oraindik — inork ezin du erreserbatu. Gehitu egunak eta orduak."
       },
       "action": {
         "passport": "Argitaratu pasaportea",
@@ -7991,10 +7996,13 @@
         "payment": "Konektatu ordainketak",
         "warehouse": "Erregistratu entrega bat",
         "shelf": "Jarri apalean",
-        "live": "Ireki produktuaren orria"
+        "live": "Ireki produktuaren orria",
+        "schedule": "Gehitu ordutegia"
       },
       "stopped": "Zure eskaintza badago, baina erosleek ez dute ikusten: pausatuta dago, erretiratuta edo egilearen baimenaren zain. Xehetasunak prezio atalean daude.",
-      "allDone": "Dena prest dago: produktua salgai dago eta ordainketak konektatuta daude."
+      "allDone": "Dena prest dago: produktua salgai dago eta ordainketak konektatuta daude.",
+      "headingBooking": "Erreserbarako ibilbidea",
+      "allDoneBooking": "Dena prest dago: erreserba irekita dago eta ordainketak konektatuta daude."
     },
     "cardTabs": {
       "label": "Produktu-txartelaren atalak",
@@ -8055,7 +8063,12 @@
         "ids_invalid": "ezin izan da hautapena irakurri — kargatu orria berriro",
         "failed": "ezin izan da gorde"
       }
-    }
+    },
+    "titleServices": "Zerbitzuak eta eskolak",
+    "subtitleServices": "Zure negozioaren eskolak, bonuak eta zerbitzuak.",
+    "createClass": "Eskola berria",
+    "createOther": "Beste elementu bat: bonua, zerbitzua, produktu",
+    "emptyServices": "Oraindik ez dago eskolarik edo zerbitzurik."
   },
   "scanner": {
     "open": "Eskaneatu",
@@ -11400,7 +11413,9 @@
       "shareName": "Erakutsi nire izena eskola hau zuzentzen duenari (nire @erabiltzaile-izenaren ordez)",
       "payOnline": "Erreserbatu eta ordaindu {price}",
       "payCash": "Erreserbatu, ordaindu atean",
-      "cashOnlyHint": "Estudio honek oraindik ez du ordainketa online onartzen — atean ordainduko duzu."
+      "cashOnlyHint": "Estudio honek oraindik ez du ordainketa online onartzen — atean ordainduko duzu.",
+      "onlineOnlyHint": "Estudio honek lineako ordainketa bakarrik onartzen du, erreserba egitean.",
+      "noPayMethod": "Erreserba eten egin da: estudio honek lineako ordainketa bakarrik onartzen du, eta une honetan ez dago erabilgarri."
     },
     "ticket": {
       "title": "Eskola-txartela",
@@ -11630,7 +11645,8 @@
     "homework": {
       "pointer": "Atazak: {count} · egindakotzat markatuta: {done}",
       "open": "Ireki elkarrizketa irakaslearekin"
-    }
+    },
+    "weekTitle": "Eskola ordutegiak"
   },
   "cabinetClasses": {
     "title": "Eskola-ordutegia",
@@ -15336,5 +15352,147 @@
   },
   "offline": {
     "pending": "Sarearik gabe gordeta: {count}. Konexioa itzultzen bezain laster bidaliko dira."
+  },
+  "serviceComposer": {
+    "crumb": "Zerbitzuak eta eskolak",
+    "title": "Eskola berria",
+    "subtitle": "Atalez atal: bete bat eta hurrengoa irekiko da. Zirriborroa atal bakoitzaren ondoren gordeko da.",
+    "notListed": "Zure negozioa oraindik berrikusten ari dira — onartzen dutenean gehitu ahal izango dituzu eskolak.",
+    "edit": "Aldatu",
+    "next": "Eginda — hurrengoa",
+    "locked": "Irekiko da {n}. atalaren ondoren",
+    "autosave": "Zirriborroa atal bakoitzaren ondoren gordetzen da. Nahi duzunean irten eta itzul zaitezke.",
+    "previewTitle": "Ikasle batek nola ikusiko duen",
+    "previewPhoto": "Argazkia hemen agertuko da",
+    "previewName": "Eskolaren izena",
+    "previewPrice": "Prezioa hemen agertuko da",
+    "previewSchedule": "Eskolaren orduak hemen agertuko dira",
+    "path": {
+      "heading": "Erreserbarako ibilbidea",
+      "description": "Deskribapena",
+      "price": "Prezioa",
+      "schedule": "Ordutegia",
+      "payment": "Ordainketa",
+      "open": "Erreserba irekita"
+    },
+    "what": {
+      "title": "Zer den",
+      "hint": "Zerbitzu mota eta norabidea",
+      "kindClass": "Talde-eskola",
+      "kindClassHint": "Ordutegiko lekuak: eskola, entrenamendua, tailerra",
+      "kindOther": "Beste zerbait",
+      "kindOtherHint": "Bonua, banakako zerbitzua edo gela-alokairua — laguntzaile orokorra",
+      "noOwnQuestion": "Ez dago “noren produktua” galderarik: zerbitzua zuek ematen duzue.",
+      "needRubric": "Hautatu goian norabidea eta estiloa."
+    },
+    "look": {
+      "title": "Itxura",
+      "hint": "Argazkiak, izena, deskribapena",
+      "summary": "{name} · argazkiak: {photos}",
+      "needPhoto": "Gehitu gutxienez argazki bat — lehena azal bihurtuko da.",
+      "needName": "Eman izen bat eskolari."
+    },
+    "details": {
+      "title": "Xehetasunak",
+      "hint": "Maila, zer eraman eta norabide honetako beste eremu batzuk",
+      "durationNote": "Eskola bakoitzaren iraupena ordutegiko “noiztik — noiz arte” orduen arabera ezartzen da.",
+      "summary": "Bete diren eremuak: {count}"
+    },
+    "price": {
+      "title": "Prezioa eta arauak",
+      "hint": "Prezioa toki bakoitzeko eta doako bertan behera uztea",
+      "perPlace": "Prezioa toki bakoitzeko",
+      "currency": "Moneta",
+      "cutoff": "Doako bertan behera uztea hasiera baino lehen",
+      "hours": "{h} h",
+      "cutoffHint": "Utzi ezer aukeratu gabe horrelako arazorik ez baduzu.",
+      "needPrice": "Sartu toki bakoitzeko prezioa.",
+      "summary": "{price} toki bakoitzeko · doako bertan behera uztea {hours} h arte"
+    },
+    "when": {
+      "title": "Non eta noiz",
+      "hint": "Gela, egunez eguneko eskolen ordutegia, tokiak, irakaslea",
+      "summary": "Hurrengo eskolak: {count} · {week}",
+      "noHall": "Eskemari eskolak gehitzeko gela bat behar duzu — zure negozioaren salmenta-gunea.",
+      "addHall": "Gehitu gela bat",
+      "hall": "Gela",
+      "hours": "Irekita: {hours}",
+      "blocks": "Eskolen ordutegiak",
+      "blocksHint": "Markatu egunak eta “noiztik — noiz arte” ordua. Astegunetan ordutegi bat eta asteburuetan beste bat baduzu, bi bloke dira.",
+      "tplOne": "Ordutegi bakarra egun guztietarako",
+      "tplSplit": "Astegunak eta asteburuak desberdinak",
+      "block": "Blokea {n}",
+      "noDays": "ez da egunik aukeratu",
+      "minutes": "{m} min",
+      "remove": "Kendu",
+      "quick": {
+        "weekdays": "Al.–Ol.",
+        "weekend": "Lr.–Ig.",
+        "everyDay": "Egunero"
+      },
+      "from": "Noiztik",
+      "to": "Noiz arte",
+      "seats": "Tokiak",
+      "addBlock": "Gehitu beste ordutegi bat (adibidez, goizeko eskola bat)",
+      "weeks": "Errepikatu, asteetan",
+      "teacher": "Irakaslea",
+      "teacherLater": "Erabaki geroago",
+      "count": "Programatu beharreko eskolak: {count}",
+      "save": "Gehitu ordutegira",
+      "already": "Dagoeneko ordutegian: {count}",
+      "alreadyHint": "Behean beste ordutegi batzuk gehi ditzakezu, edo aurrera jarraitu."
+    },
+    "pay": {
+      "title": "Ordainketa",
+      "hint": "Sarreran, online aldez aurretik, edo biak",
+      "intro": "Biak aktiba ditzakezu — orduan ikasleak erakusleihoan aukeratuko du.",
+      "cash": "Ordainketa sarreran",
+      "cashHint": "Diruz edo txartelaz zure estudioan. Ez dago ezer konektatu beharrik.",
+      "online": "Online aldez aurretik",
+      "onlineOn": "Ikasleak erreserba egiterakoan ordaintzen du. Dirua zure zorroan sartzen da.",
+      "onlineOff": "Ordainketak oraindik ez daude konektatuta.",
+      "onlineUnit": "Zure ordainketa-estekak {unit} onartzen du — ezarri prezioa moneta horretan.",
+      "connect": "Konektatu ordainketak",
+      "ownerOnly": "Enpresaren jabeak bakarrik konekta ditzake ordainketak.",
+      "preview": "Erakusleihoan agertuko diren botoiak",
+      "none": "Aukeratu ordainketa-modu bat gutxienez — bestela inork ezin izango du erreserbatu.",
+      "cashShort": "sarreran",
+      "onlineShort": "online aldez aurretik"
+    },
+    "publish": {
+      "title": "Egiaztatu eta ireki erreserba",
+      "hint": "Ikasleak nola ikusiko duen",
+      "check": "Egiaztatu argitaratu aurretik",
+      "preview": "Ireki orria ikasleak ikusten duen bezala",
+      "done": "Argitaratuta · erreserba irekita",
+      "doneLong": "Eskola argitaratuta dago eta erreserba irekita.",
+      "showcase": "Ireki erakusleihoan",
+      "card": "Ireki eskolaren txartela"
+    },
+    "error": {
+      "generic": "Ezin izan da gorde ({code}).",
+      "blocks_empty": "Gehitu gutxienez eskolaren ordutegi-bloke bat.",
+      "blocks_overlap": "Bi blokek gainjartzen dira egun berean — zuzendu “from — to”.",
+      "blocks_overlap_days": "Blokeak gainjartzen dira hemen: {days}. Zuzendu “from — to”.",
+      "place_invalid": "Aukeratu gela.",
+      "pay_none": "Aukeratu ordainketa-modu bat gutxienez.",
+      "block": {
+        "days_empty": "Aukeratu blokearen egunak.",
+        "time_invalid": "Idatzi ordua 18:30 moduan.",
+        "end_before_start": "“To” “from” baino geroago izan behar da.",
+        "seats_invalid": "Lekuak: 1etik 200era arteko zenbaki osoa."
+      },
+      "slots": {
+        "past": "Ordu hori dagoeneko igaro da.",
+        "series_empty": "Eskola horiek guztiak iraganean egongo lirateke — egunak eta asteen kopurua egiaztatu.",
+        "too_many_slots": "Eskaintza bakarrarako etorkizuneko eskola gehiegi daude — laburtu epea.",
+        "timezone_invalid": "Gelak ez du ordu-eremurik — ezarri gune-txartelean.",
+        "weeks_invalid": "Asteak: 1etik 8ra arteko zenbaki osoa.",
+        "duration_invalid": "Eskola laburregia edo luzeegia da.",
+        "capacity_invalid": "Lekuak: 1etik 200era arteko zenbaki osoa.",
+        "forbidden": "Ez duzu egutegia kudeatzeko eskubiderik.",
+        "offer_not_found": "Gorde prezioa lehenik."
+      }
+    }
   }
 }

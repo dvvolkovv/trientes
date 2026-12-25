@@ -2894,7 +2894,8 @@
     "logoFileLabel": "Pilih berkas logo",
     "logoUploading": "Mengunggah…",
     "kybFileLabel": "Pilih dokumen",
-    "kybUploading": "Mengunggah…"
+    "kybUploading": "Mengunggah…",
+    "productsServicesTile": "Layanan dan kelas"
   },
   "cabinet": {
     "kicker": "Bagian · Akun Saya",
@@ -7953,7 +7954,8 @@
       "shelf": "Di rak",
       "low": "Stok menipis",
       "out": "Stok habis",
-      "service": "Sedang dijual (tidak ada stok untuk dihitung)"
+      "service": "Sedang dijual (tidak ada stok untuk dihitung)",
+      "noSchedule": "Pemesanan belum dibuka — belum ada jadwal"
     },
     "shelfOut": {
       "heading": "Taruh di rak",
@@ -7975,7 +7977,9 @@
         "payment": "Pembayaran",
         "warehouse": "Gudang",
         "shelf": "Rak",
-        "live": "Sedang dijual"
+        "live": "Sedang dijual",
+        "schedule": "Jadwal",
+        "liveBooking": "Pemesanan dibuka"
       },
       "hint": {
         "passport": "Paspor masih berupa draf — hanya tim Anda yang dapat melihatnya. Publikasikan ke cloud Trientes.",
@@ -7983,7 +7987,8 @@
         "payment": "Menerima pembayaran online bersifat opsional — Anda juga dapat berjualan di kasir Anda. Sambungkan agar pembeli bisa membayar di halaman produk.",
         "warehouse": "Catat pengiriman pertama ke gudang Anda: jumlah, batch dan harga beli.",
         "shelf": "Barang ada di gudang tetapi belum ada di rak penjualan — pembeli tidak dapat melihatnya sebagai stok.",
-        "live": "Semua sudah diatur."
+        "live": "Semua sudah diatur.",
+        "schedule": "Belum ada kelas mendatang — belum ada yang bisa memesan. Tambahkan hari dan waktunya."
       },
       "action": {
         "passport": "Terbitkan paspor",
@@ -7991,10 +7996,13 @@
         "payment": "Sambungkan pembayaran",
         "warehouse": "Catat pengiriman",
         "shelf": "Letakkan di rak",
-        "live": "Buka halaman produk"
+        "live": "Buka halaman produk",
+        "schedule": "Tambah jadwal"
       },
       "stopped": "Penawaran Anda ada, tetapi pembeli tidak melihatnya: penawaran dijeda, ditarik, atau menunggu izin dari pembuat. Rinciannya ada di bagian harga.",
-      "allDone": "Semua sudah diatur: produk dijual, dan pembayaran tersambung."
+      "allDone": "Semua sudah diatur: produk dijual, dan pembayaran tersambung.",
+      "headingBooking": "Jalur menuju pemesanan",
+      "allDoneBooking": "Semua sudah siap: pemesanan dibuka dan pembayaran sudah tersambung."
     },
     "cardTabs": {
       "label": "Bagian kartu produk",
@@ -8055,7 +8063,12 @@
         "ids_invalid": "pilihan tidak dapat dibaca — muat ulang halaman",
         "failed": "tidak dapat disimpan"
       }
-    }
+    },
+    "titleServices": "Layanan dan kelas",
+    "subtitleServices": "Kelas, paket kunjungan, dan layanan usaha Anda.",
+    "createClass": "Kelas baru",
+    "createOther": "Item lain: paket kunjungan, layanan, barang",
+    "emptyServices": "Belum ada kelas atau layanan."
   },
   "scanner": {
     "open": "Pindai",
@@ -11400,7 +11413,9 @@
       "shareName": "Tampilkan nama saya kepada pengelola kelas (bukan @username saya)",
       "payOnline": "Pesan dan bayar {price}",
       "payCash": "Pesan, bayar di lokasi",
-      "cashOnlyHint": "Studio ini belum menerima pembayaran online — Anda membayar di lokasi."
+      "cashOnlyHint": "Studio ini belum menerima pembayaran online — Anda membayar di lokasi.",
+      "onlineOnlyHint": "Studio ini hanya menerima pembayaran online, saat Anda memesan.",
+      "noPayMethod": "Pemesanan dijeda: studio ini hanya menerima pembayaran online, dan saat ini tidak tersedia."
     },
     "ticket": {
       "title": "Tiket kelas",
@@ -11630,7 +11645,8 @@
     "homework": {
       "pointer": "Tugas: {count} · ditandai selesai: {done}",
       "open": "Buka percakapan dengan pengajar"
-    }
+    },
+    "weekTitle": "Waktu kelas"
   },
   "cabinetClasses": {
     "title": "Jadwal kelas",
@@ -15336,5 +15352,147 @@
   },
   "offline": {
     "pending": "Disimpan tanpa jaringan: {count}. Data akan dikirim segera setelah koneksi kembali."
+  },
+  "serviceComposer": {
+    "crumb": "Layanan dan kelas",
+    "title": "Kelas baru",
+    "subtitle": "Bagian demi bagian: isi satu lalu bagian berikutnya akan terbuka. Draf disimpan setelah setiap bagian.",
+    "notListed": "Usaha Anda masih dalam peninjauan — Anda dapat menambahkan kelas setelah disetujui.",
+    "edit": "Ubah",
+    "next": "Selesai — lanjut",
+    "locked": "Terbuka setelah bagian {n}",
+    "autosave": "Draf disimpan setelah setiap bagian. Anda dapat keluar dan kembali kapan saja.",
+    "previewTitle": "Tampilan untuk murid",
+    "previewPhoto": "Foto akan muncul di sini",
+    "previewName": "Nama kelas",
+    "previewPrice": "Harga akan muncul di sini",
+    "previewSchedule": "Waktu kelas akan muncul di sini",
+    "path": {
+      "heading": "Jalur menuju pemesanan",
+      "description": "Deskripsi",
+      "price": "Harga",
+      "schedule": "Jadwal",
+      "payment": "Pembayaran",
+      "open": "Pemesanan dibuka"
+    },
+    "what": {
+      "title": "Apa ini",
+      "hint": "Jenis layanan dan arah",
+      "kindClass": "Kelas kelompok",
+      "kindClassHint": "Tempat dalam jadwal: pelajaran, latihan, lokakarya",
+      "kindOther": "Lainnya",
+      "kindOtherHint": "Paket kunjungan, layanan satu lawan satu, atau sewa ruangan — wizard umum",
+      "noOwnQuestion": "Tidak ada pertanyaan “produk siapa”: Anda menyediakan layanan ini sendiri.",
+      "needRubric": "Pilih arah dan gaya di atas."
+    },
+    "look": {
+      "title": "Seperti apa tampilannya",
+      "hint": "Foto, nama, deskripsi",
+      "summary": "{name} · foto: {photos}",
+      "needPhoto": "Tambahkan setidaknya satu foto — foto pertama akan menjadi sampul.",
+      "needName": "Beri nama untuk kelas."
+    },
+    "details": {
+      "title": "Detail",
+      "hint": "Tingkat, apa yang perlu dibawa dan kolom lain untuk arah ini",
+      "durationNote": "Durasi setiap kelas ditentukan oleh waktu “dari — sampai” pada jadwal.",
+      "summary": "Kolom terisi: {count}"
+    },
+    "price": {
+      "title": "Harga dan aturan",
+      "hint": "Harga per tempat dan pembatalan gratis",
+      "perPlace": "Harga per tempat",
+      "currency": "Mata uang",
+      "cutoff": "Pembatalan gratis sebelum mulai",
+      "hours": "{h} jam",
+      "cutoffHint": "Biarkan tidak ada yang dipilih jika Anda tidak memiliki aturan seperti itu.",
+      "needPrice": "Masukkan harga per tempat.",
+      "summary": "{price} per tempat · pembatalan gratis hingga {hours} jam"
+    },
+    "when": {
+      "title": "Di mana dan kapan",
+      "hint": "Ruangan, waktu kelas per hari, tempat, pengajar",
+      "summary": "Kelas mendatang: {count} · {week}",
+      "noHall": "Untuk menempatkan kelas di jadwal Anda memerlukan ruangan — sebuah titik penjualan usaha Anda.",
+      "addHall": "Tambah ruangan",
+      "hall": "Ruangan",
+      "hours": "Buka: {hours}",
+      "blocks": "Waktu kelas",
+      "blocksHint": "Tandai hari dan waktu “dari — sampai”. Jika hari kerja punya satu waktu dan akhir pekan waktu lain, itu adalah dua blok.",
+      "tplOne": "Satu waktu untuk semua hari",
+      "tplSplit": "Hari kerja dan akhir pekan berbeda",
+      "block": "Blok {n}",
+      "noDays": "tidak ada hari yang dipilih",
+      "minutes": "{m} menit",
+      "remove": "Hapus",
+      "quick": {
+        "weekdays": "Sen–Jum",
+        "weekend": "Sab–Min",
+        "everyDay": "Setiap hari"
+      },
+      "from": "Dari",
+      "to": "Sampai",
+      "seats": "Tempat",
+      "addBlock": "Tambah waktu lain (misalnya kelas pagi)",
+      "weeks": "Ulangi selama, minggu",
+      "teacher": "Pengajar",
+      "teacherLater": "Putuskan nanti",
+      "count": "Kelas yang akan dijadwalkan: {count}",
+      "save": "Masukkan ke jadwal",
+      "already": "Sudah ada di jadwal: {count}",
+      "alreadyHint": "Anda dapat menambahkan lebih banyak waktu di bawah, atau lanjut."
+    },
+    "pay": {
+      "title": "Pembayaran",
+      "hint": "Di pintu masuk, online sebelumnya, atau keduanya",
+      "intro": "Anda dapat menyalakan keduanya — lalu murid memilih di etalase.",
+      "cash": "Pembayaran di pintu masuk",
+      "cashHint": "Tunai atau kartu di studio Anda. Tidak perlu menyambungkan apa pun.",
+      "online": "Online sebelumnya",
+      "onlineOn": "Murid membayar saat pemesanan. Uang masuk ke dompet Anda.",
+      "onlineOff": "Pembayaran belum tersambung.",
+      "onlineUnit": "Tautan pembayaran Anda menggunakan {unit} — tetapkan harga dalam mata uang itu.",
+      "connect": "Sambungkan pembayaran",
+      "ownerOnly": "Hanya pemilik usaha yang dapat menyambungkan pembayaran.",
+      "preview": "Tombol di etalase",
+      "none": "Pilih setidaknya satu cara bayar — kalau tidak, tidak ada yang bisa memesan.",
+      "cashShort": "di pintu masuk",
+      "onlineShort": "online sebelumnya"
+    },
+    "publish": {
+      "title": "Periksa dan buka pemesanan",
+      "hint": "Cara murid melihatnya",
+      "check": "Periksa sebelum publikasi",
+      "preview": "Buka halaman seperti yang dilihat murid",
+      "done": "Dipublikasikan · pemesanan dibuka",
+      "doneLong": "Kelas telah dipublikasikan dan pemesanan dibuka.",
+      "showcase": "Buka di etalase",
+      "card": "Buka kartu kelas"
+    },
+    "error": {
+      "generic": "Tidak dapat menyimpan ({code}).",
+      "blocks_empty": "Tambahkan setidaknya satu blok waktu kelas.",
+      "blocks_overlap": "Dua blok saling tumpang tindih di hari yang sama — perbaiki “dari — sampai”.",
+      "blocks_overlap_days": "Blok saling tumpang tindih pada: {days}. Perbaiki “dari — sampai”.",
+      "place_invalid": "Pilih ruangan.",
+      "pay_none": "Pilih setidaknya satu cara bayar.",
+      "block": {
+        "days_empty": "Pilih hari-hari blok.",
+        "time_invalid": "Tulis waktu sebagai 18:30.",
+        "end_before_start": "“Sampai” harus lebih lambat daripada “dari”.",
+        "seats_invalid": "Tempat: angka bulat dari 1 sampai 200."
+      },
+      "slots": {
+        "past": "Waktu itu sudah lewat.",
+        "series_empty": "Semua kelas ini akan berada di masa lalu — periksa hari dan jumlah minggu.",
+        "too_many_slots": "Terlalu banyak kelas yang akan datang untuk satu penawaran — persingkat periodenya.",
+        "timezone_invalid": "Ruangan belum memiliki zona waktu — atur di kartu lokasi.",
+        "weeks_invalid": "Minggu: angka bulat dari 1 sampai 8.",
+        "duration_invalid": "Kelas ini terlalu singkat atau terlalu panjang.",
+        "capacity_invalid": "Tempat: angka bulat dari 1 sampai 200.",
+        "forbidden": "Anda tidak berhak mengelola jadwal.",
+        "offer_not_found": "Simpan harga terlebih dahulu."
+      }
+    }
   }
 }

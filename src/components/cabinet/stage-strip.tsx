@@ -21,9 +21,13 @@ export async function StageStrip({
   const t = await getTranslations("cabinetProducts.strip");
   const next = strip.next;
   const nextHref = next ? hrefs[next] : undefined;
+  // У занятия путь ведёт к записи, а не к продаже (слайс IY): шаг «Расписание» и есть
+  // признак, по которому полоса меняет слова, — второго входа не нужно.
+  const booking = strip.steps.some((s) => s.key === "schedule");
+  const label = (k: StripStepKey) => (booking && k === "live" ? t("step.liveBooking") : t(`step.${k}`));
   return (
-    <section className="mb-6 rounded-[22px] border border-hairline bg-card p-4" aria-label={t("heading")}>
-      <h2 className="text-xs uppercase tracking-[0.2em] text-muted mb-3">{t("heading")}</h2>
+    <section className="mb-6 rounded-[22px] border border-hairline bg-card p-4" aria-label={booking ? t("headingBooking") : t("heading")}>
+      <h2 className="text-xs uppercase tracking-[0.2em] text-muted mb-3">{booking ? t("headingBooking") : t("heading")}</h2>
       <ol className="grid grid-cols-3 sm:grid-cols-6 gap-2">
         {strip.steps.map((step, i) => {
           const done = step.state === "done";
@@ -42,7 +46,7 @@ export async function StageStrip({
               <span className={`num block text-sm ${done ? "text-emerald-500" : ""}`} aria-hidden>
                 {done ? "✓" : step.state === "stopped" ? "‖" : i + 1}
               </span>
-              <span className="block text-[12px] leading-tight break-words">{t(`step.${step.key}`)}</span>
+              <span className="block text-[12px] leading-tight break-words">{label(step.key)}</span>
               {step.optional && !done ? (
                 <span className="block text-[11px] text-muted leading-tight">{t("optional")}</span>
               ) : null}
@@ -70,7 +74,7 @@ export async function StageStrip({
           ) : null}
         </div>
       ) : (
-        <p className="text-[13px] text-muted mt-3">{t("allDone")}</p>
+        <p className="text-[13px] text-muted mt-3">{booking ? t("allDoneBooking") : t("allDone")}</p>
       )}
     </section>
   );

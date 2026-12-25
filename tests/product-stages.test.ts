@@ -4,7 +4,7 @@ import { defaultWarehousePlan, defaultWarehouseOverflow } from "@/lib/warehouse/
 import { MAX_WAREHOUSES } from "@/lib/warehouse/rules";
 import en from "../messages/en.json";
 
-const base = { published: true, kind: "GOODS", offer: { sellable: true, lowQty: null }, shelfQty: 0, storeQty: 0, everStocked: false };
+const base = { published: true, kind: "GOODS", offer: { sellable: true, lowQty: null }, shelfQty: 0, storeQty: 0, everStocked: false, futureSlots: 0 };
 
 describe("стадия позиции", () => {
   it("идёт по пути товара", () => {
@@ -23,7 +23,13 @@ describe("стадия позиции", () => {
   });
   it("у услуги склада нет", () => {
     expect(productStage({ ...base, kind: "SERVICE" })).toBe("service");
-    expect(productStage({ ...base, kind: "CLASS", everStocked: true })).toBe("service");
+    expect(productStage({ ...base, kind: "CLASS", everStocked: true, futureSlots: 3 })).toBe("service");
+  });
+  it("занятие без будущих занятий — «запись не открыта» (слайс IY)", () => {
+    expect(productStage({ ...base, kind: "CLASS" })).toBe("noSchedule");
+    expect(productStage({ ...base, kind: "CLASS", futureSlots: 1 })).toBe("service");
+    // Услуге расписание не нужно вовсе.
+    expect(productStage({ ...base, kind: "SERVICE" })).toBe("service");
   });
   it("плитки считают каждую позицию один раз", () => {
     expect(stageCounts(["draft", "shelf", "shelf"])).toEqual({ draft: 1, shelf: 2 });

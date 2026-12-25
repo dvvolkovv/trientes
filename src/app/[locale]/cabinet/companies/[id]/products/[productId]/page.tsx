@@ -37,6 +37,8 @@ import { policyForOffer } from "@/lib/policies/resolve";
 import { emptyOfferInitial } from "@/lib/products/offer-defaults";
 import { ProductForm } from "@/components/product/product-form";
 import { ProductWizard, type WizardTarget } from "@/components/product/wizard";
+import { offerInitialFromRow } from "@/lib/products/offer-initial";
+import { servicesFirst } from "@/lib/products/section-kind";
 import { imageAiEnabled } from "@/lib/products/image-ai";
 import { imageUsage } from "@/lib/products/image-jobs";
 import { readWarehouses } from "@/lib/warehouse/read";
@@ -484,6 +486,8 @@ export default async function CompanyProductEditor({
         : undefined,
     price: canEditSection(permissions, "pricing") && product ? cardTabHref(`${companyBase}/products/${product.id}`, "offer", "offer") : undefined,
     payment: role === "OWNER" ? `${companyBase}/payments` : undefined,
+    // Расписание (слайс IY) ставится в разделе занятий: тем же действием, что серии DI.
+    schedule: canEditSection(permissions, "classes") ? `${companyBase}/classes` : undefined,
     warehouse: canEditSection(permissions, "warehouses") ? `${companyBase}/warehouses` : undefined,
     shelf:
       // Форма «выложить на полку» стоит внутри блока цены: без права на цену якорь
@@ -647,7 +651,7 @@ export default async function CompanyProductEditor({
       </div>
       <nav className="text-xs text-muted mb-6">
         <Link href={`/${locale}/cabinet/companies/${company.id}/products`} className="hover:text-foreground">
-          {t("title")}
+          {servicesFirst(company.activities) ? t("titleServices") : t("title")}
         </Link>
         <span className="mx-2">/</span>
         <span>{product!.name}</span>
@@ -663,7 +667,15 @@ export default async function CompanyProductEditor({
             <div className="flex flex-wrap gap-2">
               {/* Черновик лежит в базе, поэтому «вернуться к нему с любого устройства»
                   (ТЗ 9) — это адрес, а не состояние браузера (слайс DK). */}
-              <Link href={`${companyBase}/products/new?draft=${product.id}`} className={ADMIN_BUTTON_SECONDARY}>
+              {/* Занятие продолжается своим экраном раздел за разделом (слайс IY). */}
+              <Link
+                href={
+                  product.kind === "CLASS" && !product.parentId
+                    ? `${companyBase}/services/new?draft=${product.id}`
+                    : `${companyBase}/products/new?draft=${product.id}`
+                }
+                className={ADMIN_BUTTON_SECONDARY}
+              >
                 {t("wizard.continue")}
               </Link>
               {/* Вариант своей подписи не требует: он уходит в облако вместе с моделью
@@ -1574,58 +1586,7 @@ async function ProductWizardScreen({
               : null
           }
           sell={sellRow && !draft ? asTarget(sellRow) : null}
-          offer={
-            offer
-              ? {
-                  price: String(offer.price),
-                  currency: offer.currency,
-                  unit: offer.unit,
-                  cashbackPercent: offer.cashbackPercent === null ? "" : String(offer.cashbackPercent),
-                  referralPercent: offer.referralPercent === null ? "" : String(offer.referralPercent),
-                  taxPercent: offer.taxPercent === null ? "" : String(offer.taxPercent),
-                  saleRules: offer.saleRules ?? "",
-                  shareSalesWithOwner: offer.shareSalesWithOwner,
-                  onlineUrl: offer.onlineUrl ?? "",
-                  passVisits: offer.passVisits === null ? "" : String(offer.passVisits),
-                  passValidDays: offer.passValidDays === null ? "" : String(offer.passValidDays),
-                  passAppliesToProductId: offer.passAppliesToProductId ?? "",
-                  livePlatform: offer.livePlatform ?? "",
-                  livePlatformCustom: offer.livePlatformCustom ?? "",
-                  liveUrl: offer.liveUrl ?? "",
-                  liveOpensMin: offer.liveOpensMin === null ? "" : String(offer.liveOpensMin),
-                  cancelCutoffHours: offer.cancelCutoffHours === null ? "" : String(offer.cancelCutoffHours),
-                  courseAccessDays: offer.courseAccessDays === null ? "" : String(offer.courseAccessDays),
-                  courseDeviceLimit: offer.courseDeviceLimit === null ? "" : String(offer.courseDeviceLimit),
-                  cancelPolicy: offer.cancelPolicy ?? "",
-                  warrantyMonths: offer.warrantyMonths ? String(offer.warrantyMonths) : "",
-                  warrantyTerms: offer.warrantyTerms ?? "",
-                  returnDays: offer.returnDays ? String(offer.returnDays) : "",
-                  returnPolicy: offer.returnPolicy ?? "",
-                  providerCancelTerms: offer.providerCancelTerms ?? "",
-                  status: offer.status,
-                  exists: true,
-                  // Мастер (слайс DK) правит страны той же формой предложения, а пустой
-                  // список читается как страна предприятия (слайс EG).
-                  sellCountries: offer.sellCountries,
-                  sellChannels: offer.sellChannels,
-                  // Режим цены (слайс ER): мастер правит его той же формой.
-                  priceMode: offer.priceMode,
-                  priceTiers: offer.priceTiers.map((tier) => ({
-                    minQty: String(tier.minQty),
-                    price: tier.price === null ? "" : String(tier.price),
-                    discountPercent: tier.discountPercent === null ? "" : String(tier.discountPercent),
-                  })),
-                  // Видимость остатка (слайс EX): мастер правит её той же формой.
-                  stockVisibility: offer.stockVisibility,
-                  lotTracking: offer.lotTracking,
-                  stockLowQty: offer.stockLowQty === null ? "" : String(offer.stockLowQty),
-                  negotiateMinPrice: offer.negotiateMinPrice === null ? "" : String(offer.negotiateMinPrice),
-                  negotiateReplyHours:
-                    offer.negotiateReplyHours === null ? "" : String(offer.negotiateReplyHours),
-                  negotiateFromQty: offer.negotiateFromQty === null ? "" : String(offer.negotiateFromQty),
-                }
-              : null
-          }
+          offer={offer ? offerInitialFromRow(offer) : null}
           classOffers={classOffers}
           payStep={payStepApplies(companyModules(company).modules)}
           payCurrency={payCurrencyOf(wizardPayLink)}

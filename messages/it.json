@@ -2894,7 +2894,8 @@
     "logoFileLabel": "Scegli un file logo",
     "logoUploading": "Caricamento…",
     "kybFileLabel": "Scegli un documento",
-    "kybUploading": "Caricamento…"
+    "kybUploading": "Caricamento…",
+    "productsServicesTile": "Servizi e lezioni"
   },
   "cabinet": {
     "kicker": "Sezione · Area personale",
@@ -7953,7 +7954,8 @@
       "shelf": "Sullo scaffale",
       "low": "Quasi esaurito",
       "out": "Esaurito",
-      "service": "In vendita (nessuna giacenza da conteggiare)"
+      "service": "In vendita (nessuna giacenza da conteggiare)",
+      "noSchedule": "Prenotazione non aperta — nessun programma"
     },
     "shelfOut": {
       "heading": "Metti sullo scaffale",
@@ -7975,7 +7977,9 @@
         "payment": "Pagamento",
         "warehouse": "Magazzino",
         "shelf": "Scaffale",
-        "live": "In vendita"
+        "live": "In vendita",
+        "schedule": "Programma",
+        "liveBooking": "Prenotazione aperta"
       },
       "hint": {
         "passport": "Il passaporto è ancora una bozza — lo vede solo il tuo team. Pubblicalo nel cloud di Trientes.",
@@ -7983,7 +7987,8 @@
         "payment": "Accettare pagamenti online è facoltativo — puoi anche vendere alla tua cassa. Collegali così gli acquirenti possono pagare dalla pagina del prodotto.",
         "warehouse": "Registra la prima consegna al tuo magazzino: quantità, lotto e prezzo di acquisto.",
         "shelf": "La merce è in magazzino ma non ancora su uno scaffale di vendita — gli acquirenti non possono vederla in giacenza.",
-        "live": "È tutto pronto."
+        "live": "È tutto pronto.",
+        "schedule": "Non ci sono ancora lezioni in programma — nessuno può prenotare. Aggiungi giorni e orari."
       },
       "action": {
         "passport": "Pubblica il passaporto",
@@ -7991,10 +7996,13 @@
         "payment": "Collega i pagamenti",
         "warehouse": "Registra una consegna",
         "shelf": "Metti sullo scaffale",
-        "live": "Apri la pagina del prodotto"
+        "live": "Apri la pagina del prodotto",
+        "schedule": "Aggiungi il programma"
       },
       "stopped": "La tua offerta esiste, ma gli acquirenti non la vedono: è in pausa, ritirata o in attesa dell'autorizzazione del produttore. I dettagli sono nella sezione del prezzo.",
-      "allDone": "È tutto pronto: il prodotto è in vendita e i pagamenti sono collegati."
+      "allDone": "È tutto pronto: il prodotto è in vendita e i pagamenti sono collegati.",
+      "headingBooking": "Percorso verso la prenotazione",
+      "allDoneBooking": "Tutto pronto: la prenotazione è aperta e i pagamenti sono collegati."
     },
     "cardTabs": {
       "label": "Sezioni della scheda prodotto",
@@ -8055,7 +8063,12 @@
         "ids_invalid": "impossibile leggere la selezione — ricarica la pagina",
         "failed": "impossibile salvare"
       }
-    }
+    },
+    "titleServices": "Servizi e lezioni",
+    "subtitleServices": "Lezioni, abbonamenti e servizi della tua attività.",
+    "createClass": "Nuova lezione",
+    "createOther": "Altro elemento: abbonamento, servizio, beni",
+    "emptyServices": "Nessuna lezione o servizio al momento."
   },
   "scanner": {
     "open": "Scansiona",
@@ -11400,7 +11413,9 @@
       "shareName": "Mostra il mio nome a chi tiene la lezione (invece del mio @username)",
       "payOnline": "Prenota e paga {price}",
       "payCash": "Prenota, paga all'ingresso",
-      "cashOnlyHint": "Questo studio non accetta ancora pagamenti online — paghi all'ingresso."
+      "cashOnlyHint": "Questo studio non accetta ancora pagamenti online — paghi all'ingresso.",
+      "onlineOnlyHint": "Questo studio accetta pagamenti solo online, al momento della prenotazione.",
+      "noPayMethod": "Prenotazione in pausa: questo studio accetta solo pagamenti online, e al momento non sono disponibili."
     },
     "ticket": {
       "title": "Biglietto lezione",
@@ -11630,7 +11645,8 @@
     "homework": {
       "pointer": "Assegnazioni: {count} · segnate come fatte: {done}",
       "open": "Apri la conversazione con l'insegnante"
-    }
+    },
+    "weekTitle": "Orari delle lezioni"
   },
   "cabinetClasses": {
     "title": "Calendario lezioni",
@@ -15336,5 +15352,147 @@
   },
   "offline": {
     "pending": "Salvati senza rete: {count}. Verranno inviati non appena la connessione tornerà."
+  },
+  "serviceComposer": {
+    "crumb": "Servizi e lezioni",
+    "title": "Nuova lezione",
+    "subtitle": "Sezione per sezione: compila una sezione e si aprirà la successiva. La bozza viene salvata dopo ogni sezione.",
+    "notListed": "La tua attività è ancora in revisione — potrai aggiungere lezioni una volta approvata.",
+    "edit": "Modifica",
+    "next": "Fatto — avanti",
+    "locked": "Si apre dopo la sezione {n}",
+    "autosave": "La bozza viene salvata dopo ogni sezione. Puoi uscire e tornare quando vuoi.",
+    "previewTitle": "Come la vede lo studente",
+    "previewPhoto": "La foto apparirà qui",
+    "previewName": "Nome della lezione",
+    "previewPrice": "Il prezzo apparirà qui",
+    "previewSchedule": "Gli orari della lezione appariranno qui",
+    "path": {
+      "heading": "Percorso verso la prenotazione",
+      "description": "Descrizione",
+      "price": "Prezzo",
+      "schedule": "Programma",
+      "payment": "Pagamento",
+      "open": "Prenotazione aperta"
+    },
+    "what": {
+      "title": "Che cos’è",
+      "hint": "Tipo di servizio e disciplina",
+      "kindClass": "Lezione di gruppo",
+      "kindClassHint": "Posti in un programma: lezione, allenamento, workshop",
+      "kindOther": "Altro",
+      "kindOtherHint": "Abbonamento, servizio one-to-one o affitto di sala — la procedura guidata generica",
+      "noOwnQuestion": "Nessuna domanda “di chi è il prodotto”: fornite il servizio direttamente voi.",
+      "needRubric": "Scegli sopra la direzione e lo stile."
+    },
+    "look": {
+      "title": "Come appare",
+      "hint": "Foto, nome, descrizione",
+      "summary": "{name} · foto: {photos}",
+      "needPhoto": "Aggiungi almeno una foto — la prima diventa la copertina.",
+      "needName": "Dai un nome alla lezione."
+    },
+    "details": {
+      "title": "Dettagli",
+      "hint": "Livello, cosa portare e altri campi di questo indirizzo",
+      "durationNote": "La durata di ogni lezione è determinata dal suo orario \"da — a\" nel calendario.",
+      "summary": "Campi compilati: {count}"
+    },
+    "price": {
+      "title": "Prezzo e regole",
+      "hint": "Prezzo per posto e cancellazione gratuita",
+      "perPlace": "Prezzo per posto",
+      "currency": "Valuta",
+      "cutoff": "Cancellazione gratuita prima dell'inizio",
+      "hours": "{h} h",
+      "cutoffHint": "Non selezionare nulla se non hai questa regola.",
+      "needPrice": "Inserisci il prezzo per posto.",
+      "summary": "{price} per posto · cancellazione gratuita fino a {hours} h"
+    },
+    "when": {
+      "title": "Dove e quando",
+      "hint": "Sala, orari delle lezioni per giorno, posti, insegnante",
+      "summary": "Prossime lezioni: {count} · {week}",
+      "noHall": "Per inserire le lezioni in calendario ti serve una sala — un punto vendita della tua attività.",
+      "addHall": "Aggiungi una sala",
+      "hall": "Sala",
+      "hours": "Aperto: {hours}",
+      "blocks": "Orari delle lezioni",
+      "blocksHint": "Segna i giorni e l'orario “da — a”. Se nei giorni feriali hai un orario e nel weekend un altro, questi sono due blocchi.",
+      "tplOne": "Un solo orario per tutti i giorni",
+      "tplSplit": "Giorni feriali e weekend diversi",
+      "block": "Blocco {n}",
+      "noDays": "nessun giorno selezionato",
+      "minutes": "{m} min",
+      "remove": "Rimuovi",
+      "quick": {
+        "weekdays": "Lun–Ven",
+        "weekend": "Sab–Dom",
+        "everyDay": "Ogni giorno"
+      },
+      "from": "Da",
+      "to": "A",
+      "seats": "Posti",
+      "addBlock": "Aggiungi un altro orario (per esempio, una lezione al mattino)",
+      "weeks": "Ripeti per, settimane",
+      "teacher": "Insegnante",
+      "teacherLater": "Decidi dopo",
+      "count": "Lezioni da programmare: {count}",
+      "save": "Metti in orario",
+      "already": "Già in orario: {count}",
+      "alreadyHint": "Puoi aggiungere altri orari qui sotto, oppure andare avanti."
+    },
+    "pay": {
+      "title": "Pagamento",
+      "hint": "All’ingresso, online in anticipo, o entrambi",
+      "intro": "Puoi attivare entrambi: lo studente sceglierà in vetrina.",
+      "cash": "Pagamento all’ingresso",
+      "cashHint": "Contanti o carta nel tuo studio. Nessun collegamento necessario.",
+      "online": "Online in anticipo",
+      "onlineOn": "Lo studente paga al momento della prenotazione. I soldi vanno nel tuo portafoglio.",
+      "onlineOff": "I pagamenti non sono ancora collegati.",
+      "onlineUnit": "Il tuo link di pagamento usa {unit}: imposta il prezzo in quella valuta.",
+      "connect": "Collega i pagamenti",
+      "ownerOnly": "Solo il proprietario dell’attività può collegare i pagamenti.",
+      "preview": "I pulsanti in vetrina",
+      "none": "Scegli almeno un modo di pagare, altrimenti nessuno potrà prenotare.",
+      "cashShort": "all’ingresso",
+      "onlineShort": "online in anticipo"
+    },
+    "publish": {
+      "title": "Controlla e apri le prenotazioni",
+      "hint": "Come lo vedrà lo studente",
+      "check": "Controlla prima di pubblicare",
+      "preview": "Apri la pagina come la vede lo studente",
+      "done": "Pubblicato · prenotazioni aperte",
+      "doneLong": "La lezione è pubblicata e le prenotazioni sono aperte.",
+      "showcase": "Apri in vetrina",
+      "card": "Apri la scheda della lezione"
+    },
+    "error": {
+      "generic": "Impossibile salvare ({code}).",
+      "blocks_empty": "Aggiungi almeno un blocco di orari di lezione.",
+      "blocks_overlap": "Due blocchi si sovrappongono nello stesso giorno: correggi “da — a”.",
+      "blocks_overlap_days": "I blocchi si sovrappongono in: {days}. Correggi “da — a”.",
+      "place_invalid": "Scegli l’aula.",
+      "pay_none": "Scegli almeno un modo di pagare.",
+      "block": {
+        "days_empty": "Scegli i giorni del blocco.",
+        "time_invalid": "Scrivi l’orario come 18:30.",
+        "end_before_start": "“A” deve essere successivo a “da”.",
+        "seats_invalid": "Posti: un numero intero da 1 a 200."
+      },
+      "slots": {
+        "past": "Quell'orario è già passato.",
+        "series_empty": "Tutte queste lezioni sarebbero nel passato — controlla i giorni e il numero di settimane.",
+        "too_many_slots": "Troppe lezioni in programma per un'unica offerta — riduci il periodo.",
+        "timezone_invalid": "La stanza non ha un fuso orario — impostalo nella scheda del luogo.",
+        "weeks_invalid": "Settimane: un numero intero da 1 a 8.",
+        "duration_invalid": "La lezione è troppo breve o troppo lunga.",
+        "capacity_invalid": "Posti: un numero intero da 1 a 200.",
+        "forbidden": "Non hai il permesso di gestire il calendario.",
+        "offer_not_found": "Prima salva il prezzo."
+      }
+    }
   }
 }

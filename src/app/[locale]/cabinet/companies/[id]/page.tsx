@@ -1,3 +1,4 @@
+import { tileLabelKey } from "@/lib/products/section-kind";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { setRequestLocale, getTranslations } from "next-intl/server";
@@ -420,7 +421,7 @@ export default async function CompanyManagementPage({
                       icon={GROUP_ICONS[group]}
                       label={t(`groups.${group}`)}
                       value={null}
-                      hint={tiles.map((tile) => t(`tiles.${tile.key}`)).join(" · ")}
+                      hint={tiles.map((tile) => t(tileLabelKey(tile.key, company.activities))).join(" · ")}
                       badge={group === "showcase" && counts.pendingPoints > 0
                         ? t("tileBadge.moderation", { count: counts.pendingPoints })
                         : null}

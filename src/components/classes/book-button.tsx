@@ -32,6 +32,7 @@ export function BookSlotButton({
   passes = [],
   canShareName = false,
   canPayOnline = false,
+  canPayCash = true,
   priceLabel = null,
 }: {
   slotId: string;
@@ -41,6 +42,8 @@ export function BookSlotButton({
   passes?: { id: string; label: string }[];
   /** Принимает ли предприятие онлайн-оплату этой позиции (слайс FZ). */
   canPayOnline?: boolean;
+  /** Принимает ли продавец оплату на входе (слайс IY). */
+  canPayCash?: boolean;
   /** Цена занятия словами — её же человек увидит на странице оплаты. */
   priceLabel?: string | null;
   /**
@@ -114,10 +117,18 @@ export function BookSlotButton({
           <button type="button" className={ADMIN_BUTTON} disabled={pending} onClick={() => book("online")}>
             {pending ? t("book.sending") : t("book.payOnline", { price: priceLabel ?? "" })}
           </button>
-          <button type="button" className={ADMIN_BUTTON_SECONDARY} disabled={pending} onClick={() => book("cash")}>
-            {pending ? t("book.sending") : t("book.payCash")}
-          </button>
+          {canPayCash ? (
+            <button type="button" className={ADMIN_BUTTON_SECONDARY} disabled={pending} onClick={() => book("cash")}>
+              {pending ? t("book.sending") : t("book.payCash")}
+            </button>
+          ) : (
+            <p className="text-[12px] text-muted">{t("book.onlineOnlyHint")}</p>
+          )}
         </>
+      ) : !canPayCash ? (
+        // Продавец принимает только онлайн, а онлайн сейчас не работает (ссылка снята):
+        // кнопки нет — и это сказано словами (правила BI и BG).
+        <p className="text-[12px] text-muted">{t("book.noPayMethod")}</p>
       ) : (
         <>
           <button type="button" className={ADMIN_BUTTON} disabled={pending} onClick={() => book("cash")}>

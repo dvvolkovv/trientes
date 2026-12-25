@@ -457,6 +457,7 @@ export async function bookClassSlot(input: {
           price: true,
           currency: true,
           priceMode: true,
+          payAtEntry: true,
           company: {
             select: {
               status: true,
@@ -539,6 +540,7 @@ export async function bookClassSlot(input: {
     price: priced,
     payLink: slot.offer.company.payLink,
     hasPass: Boolean(pass),
+    cashAllowed: slot.offer.payAtEntry,
   });
   let payMethod: ClassPayMethodValue | null = null;
   if (pass) {

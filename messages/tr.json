@@ -2894,7 +2894,8 @@
     "logoFileLabel": "Bir logo dosyası seç",
     "logoUploading": "Yükleniyor…",
     "kybFileLabel": "Bir belge seç",
-    "kybUploading": "Yükleniyor…"
+    "kybUploading": "Yükleniyor…",
+    "productsServicesTile": "Hizmetler ve dersler"
   },
   "cabinet": {
     "kicker": "Bölüm · Panel",
@@ -7953,7 +7954,8 @@
       "shelf": "Rafta",
       "low": "Stok azalıyor",
       "out": "Stokta yok",
-      "service": "Satışta (sayılacak stok yok)"
+      "service": "Satışta (sayılacak stok yok)",
+      "noSchedule": "Rezervasyon açık değil — program yok"
     },
     "shelfOut": {
       "heading": "Rafa koy",
@@ -7975,7 +7977,9 @@
         "payment": "Ödeme",
         "warehouse": "Depo",
         "shelf": "Raf",
-        "live": "Satışta"
+        "live": "Satışta",
+        "schedule": "Program",
+        "liveBooking": "Rezervasyon açık"
       },
       "hint": {
         "passport": "Pasaport hâlâ taslak — sadece ekibiniz görebilir. Trientes bulutunda yayınlayın.",
@@ -7983,7 +7987,8 @@
         "payment": "Çevrimiçi ödeme kabul etmek isteğe bağlıdır — kasanızdan da satış yapabilirsiniz. Ürün sayfasında alıcıların ödeme yapabilmesi için bağlayın.",
         "warehouse": "Deponuza yapılan ilk teslimatı kaydedin: miktar, parti ve alış fiyatı.",
         "shelf": "Ürünler depoda ama henüz satış rafında değil — alıcılar onları stokta göremez.",
-        "live": "Her şey ayarlandı."
+        "live": "Her şey ayarlandı.",
+        "schedule": "Henüz yaklaşan ders yok — kimse rezervasyon yapamaz. Günleri ve saatleri ekleyin."
       },
       "action": {
         "passport": "Pasaportu yayınla",
@@ -7991,10 +7996,13 @@
         "payment": "Ödemeleri bağla",
         "warehouse": "Teslimat kaydet",
         "shelf": "Rafa koy",
-        "live": "Ürün sayfasını aç"
+        "live": "Ürün sayfasını aç",
+        "schedule": "Program ekleyin"
       },
       "stopped": "Teklifiniz mevcut, ancak alıcılar görmüyor: duraklatıldı, geri çağrıldı veya üreticinin izni bekleniyor. Ayrıntılar fiyat bölümünde.",
-      "allDone": "Her şey ayarlandı: ürün satışta ve ödemeler bağlı."
+      "allDone": "Her şey ayarlandı: ürün satışta ve ödemeler bağlı.",
+      "headingBooking": "Rezervasyona giden yol",
+      "allDoneBooking": "Her şey hazır: rezervasyon açık ve ödemeler bağlı."
     },
     "cardTabs": {
       "label": "Ürün kartı bölümleri",
@@ -8055,7 +8063,12 @@
         "ids_invalid": "seçim okunamadı — sayfayı yeniden yükleyin",
         "failed": "kaydedilemedi"
       }
-    }
+    },
+    "titleServices": "Hizmetler ve dersler",
+    "subtitleServices": "İşletmenizin dersleri, paketleri ve hizmetleri.",
+    "createClass": "Yeni ders",
+    "createOther": "Başka öğe: paket, hizmet, ürün",
+    "emptyServices": "Henüz sınıf veya hizmet yok."
   },
   "scanner": {
     "open": "Tara",
@@ -11400,7 +11413,9 @@
       "shareName": "Sınıfı yöneten kişiye adımı göster (@kullanıcıadım yerine)",
       "payOnline": "Rezerve et ve öde {price}",
       "payCash": "Rezerve et, kapıda öde",
-      "cashOnlyHint": "Bu stüdyo henüz çevrim içi ödeme almıyor — ödemeyi kapıda yapacaksınız."
+      "cashOnlyHint": "Bu stüdyo henüz çevrim içi ödeme almıyor — ödemeyi kapıda yapacaksınız.",
+      "onlineOnlyHint": "Bu stüdyo yalnızca çevrim içi ödeme alır; ödemeyi rezervasyon sırasında yaparsınız.",
+      "noPayMethod": "Rezervasyon duraklatıldı: bu stüdyo yalnızca çevrim içi ödeme alıyor ve şu anda bu seçenek kullanılamıyor."
     },
     "ticket": {
       "title": "Ders bileti",
@@ -11630,7 +11645,8 @@
     "homework": {
       "pointer": "Görevler: {count} · tamamlandı işaretlenen: {done}",
       "open": "Öğretmenle konuşmayı aç"
-    }
+    },
+    "weekTitle": "Ders saatleri"
   },
   "cabinetClasses": {
     "title": "Ders programı",
@@ -15336,5 +15352,147 @@
   },
   "offline": {
     "pending": "Ağ olmadan kaydedildi: {count}. Bağlantı geri gelir gelmez gönderilecekler."
+  },
+  "serviceComposer": {
+    "crumb": "Hizmetler ve dersler",
+    "title": "Yeni ders",
+    "subtitle": "Bölüm bölüm: Bir bölümü doldurun, diğeri açılsın. Taslak her bölümden sonra kaydedilir.",
+    "notListed": "İşletmeniz hâlâ incelemede — onaylandıktan sonra ders ekleyebilirsiniz.",
+    "edit": "Değiştir",
+    "next": "Tamam — devam",
+    "locked": "{n}. bölümden sonra açılır",
+    "autosave": "Taslak her bölümden sonra kaydedilir. İstediğiniz zaman ayrılıp geri dönebilirsiniz.",
+    "previewTitle": "Bir öğrencinin gördüğü hâli",
+    "previewPhoto": "Fotoğraf burada görünecek",
+    "previewName": "Ders adı",
+    "previewPrice": "Fiyat burada görünecek",
+    "previewSchedule": "Ders saatleri burada görünecek",
+    "path": {
+      "heading": "Rezervasyona giden yol",
+      "description": "Açıklama",
+      "price": "Fiyat",
+      "schedule": "Program",
+      "payment": "Ödeme",
+      "open": "Rezervasyon açık"
+    },
+    "what": {
+      "title": "Bu nedir",
+      "hint": "Hizmet türü ve alanı",
+      "kindClass": "Grup dersi",
+      "kindClassHint": "Programa eklenen yerler: ders, antrenman, atölye",
+      "kindOther": "Başka bir şey",
+      "kindOtherHint": "Paket, bire bir hizmet veya oda kiralama — genel sihirbaz",
+      "noOwnQuestion": "“Kimin ürünü” sorusu yok: hizmeti siz kendiniz sunuyorsunuz.",
+      "needRubric": "Yukarıdan yönü ve stili seçin."
+    },
+    "look": {
+      "title": "Nasıl görünüyor",
+      "hint": "Fotoğraflar, ad, açıklama",
+      "summary": "{name} · fotoğraflar: {photos}",
+      "needPhoto": "En az bir fotoğraf ekleyin — ilki kapak olur.",
+      "needName": "Derse bir ad verin."
+    },
+    "details": {
+      "title": "Ayrıntılar",
+      "hint": "Seviye, ne getirileceği ve bu yönün diğer alanları",
+      "durationNote": "Her dersin süresi, programdaki “şu saatten — şu saate” zamanı ile belirlenir.",
+      "summary": "Doldurulan alan sayısı: {count}"
+    },
+    "price": {
+      "title": "Fiyat ve kurallar",
+      "hint": "Kişi başı fiyat ve ücretsiz iptal",
+      "perPlace": "Kişi başı fiyat",
+      "currency": "Para birimi",
+      "cutoff": "Başlangıçtan önce ücretsiz iptal",
+      "hours": "{h} sa",
+      "cutoffHint": "Böyle bir kuralınız yoksa hiçbirini seçmeyin.",
+      "needPrice": "Kişi başı fiyatı girin.",
+      "summary": "{price} kişi başı · {hours} saate kadar ücretsiz iptal"
+    },
+    "when": {
+      "title": "Nerede ve ne zaman",
+      "hint": "Oda, güne göre ders saatleri, kontenjanlar, eğitmen",
+      "summary": "Yaklaşan dersler: {count} · {week}",
+      "noHall": "Dersleri programa eklemek için bir oda — işletmenizin bir satış noktası — gerekir.",
+      "addHall": "Oda ekle",
+      "hall": "Oda",
+      "hours": "Açık: {hours}",
+      "blocks": "Ders saatleri",
+      "blocksHint": "Günleri ve “-den — -e” saatini işaretleyin. Hafta içi bir, hafta sonu başka saatiniz varsa bunlar iki bloktur.",
+      "tplOne": "Tüm günler için tek saat",
+      "tplSplit": "Hafta içi ve hafta sonu farklı",
+      "block": "Blok {n}",
+      "noDays": "hiç gün seçilmedi",
+      "minutes": "{m} dk",
+      "remove": "Kaldır",
+      "quick": {
+        "weekdays": "Pzt–Cum",
+        "weekend": "Cmt–Paz",
+        "everyDay": "Her gün"
+      },
+      "from": "Başlangıç",
+      "to": "Bitiş",
+      "seats": "Kontenjan",
+      "addBlock": "Başka bir saat ekle (örneğin sabah dersi için)",
+      "weeks": "Tekrarlama süresi, hafta",
+      "teacher": "Eğitmen",
+      "teacherLater": "Sonra karar ver",
+      "count": "Planlanacak ders sayısı: {count}",
+      "save": "Programa ekle",
+      "already": "Zaten programda: {count}",
+      "alreadyHint": "Aşağıya daha fazla saat ekleyebilir veya devam edebilirsiniz."
+    },
+    "pay": {
+      "title": "Ödeme",
+      "hint": "Girişte, önceden çevrimiçi veya her ikisi",
+      "intro": "Her ikisini de açabilirsiniz — sonra öğrenci vitrinde seçer.",
+      "cash": "Girişte ödeme",
+      "cashHint": "Stüdyonuzda nakit veya kartla. Bağlanacak bir şey yok.",
+      "online": "Önceden çevrimiçi",
+      "onlineOn": "Öğrenci rezervasyon sırasında öder. Para cüzdanınıza gider.",
+      "onlineOff": "Ödemeler henüz bağlanmadı.",
+      "onlineUnit": "Ödeme bağlantınız {unit} alıyor — fiyatı o para biriminde belirleyin.",
+      "connect": "Ödemeleri bağla",
+      "ownerOnly": "Yalnızca işletmenin sahibi ödemeleri bağlayabilir.",
+      "preview": "Vitrindeki düğmeler",
+      "none": "En az bir ödeme yöntemi seçin — yoksa kimse rezervasyon yapamaz.",
+      "cashShort": "girişte",
+      "onlineShort": "önceden çevrimiçi"
+    },
+    "publish": {
+      "title": "Kontrol et ve rezervasyonu aç",
+      "hint": "Öğrencinin nasıl göreceği",
+      "check": "Yayınlamadan önce kontrol et",
+      "preview": "Sayfayı bir öğrencinin gördüğü gibi aç",
+      "done": "Yayınlandı · rezervasyon açık",
+      "doneLong": "Ders yayınlandı ve rezervasyon açık.",
+      "showcase": "Vitrinde aç",
+      "card": "Ders kartını aç"
+    },
+    "error": {
+      "generic": "Kaydedilemedi ({code}).",
+      "blocks_empty": "En az bir ders saatleri bloğu ekleyin.",
+      "blocks_overlap": "Aynı gün iki blok çakışıyor — “başlangıç — bitiş”i düzeltin.",
+      "blocks_overlap_days": "Bloklar şu günlerde çakışıyor: {days}. “Başlangıç — bitiş”i düzeltin.",
+      "place_invalid": "Odayı seçin.",
+      "pay_none": "En az bir ödeme yöntemi seçin.",
+      "block": {
+        "days_empty": "Bloğun günlerini seçin.",
+        "time_invalid": "Saati 18:30 biçiminde yazın.",
+        "end_before_start": "“Bitiş” “başlangıç”tan sonra olmalı.",
+        "seats_invalid": "Yer sayısı: 1 ile 200 arasında tam sayı."
+      },
+      "slots": {
+        "past": "O zaman zaten geçti.",
+        "series_empty": "Bu derslerin hepsi geçmişte kalır — günleri ve hafta sayısını kontrol edin.",
+        "too_many_slots": "Tek bir teklif için çok fazla yaklaşan ders var — dönemi kısaltın.",
+        "timezone_invalid": "Odanın saat dilimi yok — noktanın kartında ayarlayın.",
+        "weeks_invalid": "Hafta: 1 ile 8 arasında tam sayı.",
+        "duration_invalid": "Ders çok kısa ya da çok uzun.",
+        "capacity_invalid": "Kişi sayısı: 1 ile 200 arasında tam sayı.",
+        "forbidden": "Programı yönetme yetkiniz yok.",
+        "offer_not_found": "Önce fiyatı kaydedin."
+      }
+    }
   }
 }

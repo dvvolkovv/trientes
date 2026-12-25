@@ -2894,7 +2894,8 @@
     "logoFileLabel": "Logodatei auswählen",
     "logoUploading": "Wird hochgeladen…",
     "kybFileLabel": "Dokument auswählen",
-    "kybUploading": "Wird hochgeladen…"
+    "kybUploading": "Wird hochgeladen…",
+    "productsServicesTile": "Services und Kurse"
   },
   "cabinet": {
     "kicker": "Bereich · Mein Konto",
@@ -7953,7 +7954,8 @@
       "shelf": "Im Regal",
       "low": "Fast ausverkauft",
       "out": "Ausverkauft",
-      "service": "Im Verkauf (kein Bestand zu zählen)"
+      "service": "Im Verkauf (kein Bestand zu zählen)",
+      "noSchedule": "Buchung nicht geöffnet — kein Stundenplan"
     },
     "shelfOut": {
       "heading": "Ins Regal legen",
@@ -7975,7 +7977,9 @@
         "payment": "Zahlung",
         "warehouse": "Lager",
         "shelf": "Regal",
-        "live": "Im Verkauf"
+        "live": "Im Verkauf",
+        "schedule": "Stundenplan",
+        "liveBooking": "Buchung geöffnet"
       },
       "hint": {
         "passport": "Der Pass ist noch ein Entwurf – nur dein Team sieht ihn. Veröffentliche ihn in der Trientes-Cloud.",
@@ -7983,7 +7987,8 @@
         "payment": "Online-Zahlungen zu akzeptieren ist optional – du kannst auch an deiner Kasse verkaufen. Verbinde sie, damit Käufer auf der Produktseite bezahlen können.",
         "warehouse": "Erfasse die erste Lieferung in dein Lager: Menge, Charge und Einkaufspreis.",
         "shelf": "Die Ware ist im Lager, aber noch nicht im Verkaufsregal – Käufer sehen sie nicht als vorrätig.",
-        "live": "Alles ist eingerichtet."
+        "live": "Alles ist eingerichtet.",
+        "schedule": "Es gibt noch keine bevorstehenden Kurse — niemand kann buchen. Füge Tage und Zeiten hinzu."
       },
       "action": {
         "passport": "Pass veröffentlichen",
@@ -7991,10 +7996,13 @@
         "payment": "Zahlungen verbinden",
         "warehouse": "Lieferung erfassen",
         "shelf": "Ins Regal legen",
-        "live": "Produktseite öffnen"
+        "live": "Produktseite öffnen",
+        "schedule": "Stundenplan hinzufügen"
       },
       "stopped": "Dein Angebot existiert, aber Käufer sehen es nicht: Es ist pausiert, zurückgerufen oder wartet auf die Freigabe des Herstellers. Details findest du im Preisabschnitt.",
-      "allDone": "Alles ist eingerichtet: Das Produkt ist im Verkauf und Zahlungen sind verbunden."
+      "allDone": "Alles ist eingerichtet: Das Produkt ist im Verkauf und Zahlungen sind verbunden.",
+      "headingBooking": "Weg zur Buchung",
+      "allDoneBooking": "Alles ist eingerichtet: Buchung ist geöffnet und Zahlungen sind verbunden."
     },
     "cardTabs": {
       "label": "Produktkartensektionen",
@@ -8055,7 +8063,12 @@
         "ids_invalid": "die Auswahl konnte nicht gelesen werden – lade die Seite neu",
         "failed": "konnte nicht gespeichert werden"
       }
-    }
+    },
+    "titleServices": "Services und Kurse",
+    "subtitleServices": "Kurse, Pässe und Services deines Unternehmens.",
+    "createClass": "Neuer Kurs",
+    "createOther": "Weiteres Produkt: Pass, Service, Waren",
+    "emptyServices": "Noch keine Kurse oder Services."
   },
   "scanner": {
     "open": "Scannen",
@@ -11400,7 +11413,9 @@
       "shareName": "Meinen Namen der Kursleitung anzeigen (statt meines @username)",
       "payOnline": "Buchen und zahlen {price}",
       "payCash": "Buchen, an der Tür zahlen",
-      "cashOnlyHint": "Dieses Studio nimmt noch keine Online-Zahlung an — du zahlst an der Tür."
+      "cashOnlyHint": "Dieses Studio nimmt noch keine Online-Zahlung an — du zahlst an der Tür.",
+      "onlineOnlyHint": "Dieses Studio akzeptiert nur Online-Zahlung, direkt bei der Buchung.",
+      "noPayMethod": "Buchung pausiert: Dieses Studio akzeptiert nur Online-Zahlung, und sie ist im Moment nicht verfügbar."
     },
     "ticket": {
       "title": "Kurs-Ticket",
@@ -11630,7 +11645,8 @@
     "homework": {
       "pointer": "Aufgaben: {count} · als erledigt markiert: {done}",
       "open": "Das Gespräch mit der Lehrkraft öffnen"
-    }
+    },
+    "weekTitle": "Kurszeiten"
   },
   "cabinetClasses": {
     "title": "Kursplan",
@@ -15336,5 +15352,147 @@
   },
   "offline": {
     "pending": "Ohne Netzwerk gespeichert: {count}. Sie werden gesendet, sobald die Verbindung wieder da ist."
+  },
+  "serviceComposer": {
+    "crumb": "Services und Kurse",
+    "title": "Neuer Kurs",
+    "subtitle": "Schritt für Schritt: Fülle einen Abschnitt aus, dann öffnet sich der nächste. Der Entwurf wird nach jedem Abschnitt gespeichert.",
+    "notListed": "Dein Unternehmen wird noch geprüft — du kannst Kurse hinzufügen, sobald es freigegeben ist.",
+    "edit": "Ändern",
+    "next": "Fertig — weiter",
+    "locked": "Öffnet nach Abschnitt {n}",
+    "autosave": "Der Entwurf wird nach jedem Abschnitt gespeichert. Du kannst jederzeit gehen und zurückkommen.",
+    "previewTitle": "So sieht ein Teilnehmer es",
+    "previewPhoto": "Das Foto erscheint hier",
+    "previewName": "Kursname",
+    "previewPrice": "Der Preis erscheint hier",
+    "previewSchedule": "Kurszeiten erscheinen hier",
+    "path": {
+      "heading": "Weg zur Buchung",
+      "description": "Beschreibung",
+      "price": "Preis",
+      "schedule": "Stundenplan",
+      "payment": "Zahlung",
+      "open": "Buchung geöffnet"
+    },
+    "what": {
+      "title": "Was es ist",
+      "hint": "Art des Services und Ausrichtung",
+      "kindClass": "Gruppenkurs",
+      "kindClassHint": "Plätze im Stundenplan: Unterricht, Training, Workshop",
+      "kindOther": "Etwas anderes",
+      "kindOtherHint": "Pass, 1:1-Service oder Raumvermietung — der allgemeine Assistent",
+      "noOwnQuestion": "Keine „Wem gehört das Produkt?“-Frage: Ihr bietet den Service selbst an.",
+      "needRubric": "Wähle oben die Richtung und den Stil."
+    },
+    "look": {
+      "title": "Wie es aussieht",
+      "hint": "Fotos, Name, Beschreibung",
+      "summary": "{name} · Fotos: {photos}",
+      "needPhoto": "Füge mindestens ein Foto hinzu – das erste wird zum Titelbild.",
+      "needName": "Gib der Klasse einen Namen."
+    },
+    "details": {
+      "title": "Details",
+      "hint": "Niveau, was mitzubringen ist und andere Felder dieser Richtung",
+      "durationNote": "Die Länge jeder Stunde wird durch ihre „von — bis“-Zeit im Stundenplan festgelegt.",
+      "summary": "Ausgefüllte Felder: {count}"
+    },
+    "price": {
+      "title": "Preis und Regeln",
+      "hint": "Preis pro Platz und kostenlose Stornierung",
+      "perPlace": "Preis pro Platz",
+      "currency": "Währung",
+      "cutoff": "Kostenlose Stornierung vor Beginn",
+      "hours": "{h} Std.",
+      "cutoffHint": "Lass nichts ausgewählt, wenn du keine solche Regel hast.",
+      "needPrice": "Gib den Preis pro Platz ein.",
+      "summary": "{price} pro Platz · kostenlose Stornierung bis {hours}"
+    },
+    "when": {
+      "title": "Wo und wann",
+      "hint": "Raum, Kurszeiten nach Tag, Plätze, Lehrer",
+      "summary": "Bevorstehende Kurse: {count} · {week}",
+      "noHall": "Um Kurse in den Stundenplan zu setzen, brauchst du einen Raum – einen Point of Sale deines Unternehmens.",
+      "addHall": "Raum hinzufügen",
+      "hall": "Raum",
+      "hours": "Geöffnet: {hours}",
+      "blocks": "Kurszeiten",
+      "blocksHint": "Markiere die Tage und die „von — bis“-Zeit. Wenn Wochentage eine Zeit und Wochenenden eine andere haben, sind das zwei Blöcke.",
+      "tplOne": "Eine Zeit für alle Tage",
+      "tplSplit": "Wochentage und Wochenenden unterscheiden sich",
+      "block": "Block {n}",
+      "noDays": "keine Tage ausgewählt",
+      "minutes": "{m} Min.",
+      "remove": "Entfernen",
+      "quick": {
+        "weekdays": "Mo–Fr",
+        "weekend": "Sa–So",
+        "everyDay": "Jeden Tag"
+      },
+      "from": "Von",
+      "to": "Bis",
+      "seats": "Plätze",
+      "addBlock": "Weitere Zeit hinzufügen (zum Beispiel einen Morgenskurs)",
+      "weeks": "Wiederholen für, Wochen",
+      "teacher": "Lehrer",
+      "teacherLater": "Später entscheiden",
+      "count": "Zu planende Stunden: {count}",
+      "save": "Zum Plan hinzufügen",
+      "already": "Bereits im Plan: {count}",
+      "alreadyHint": "Du kannst unten weitere Zeiten hinzufügen oder fortfahren."
+    },
+    "pay": {
+      "title": "Bezahlung",
+      "hint": "Am Eingang, online im Voraus oder beides",
+      "intro": "Du kannst beides aktivieren – dann wählt der Schüler auf der Angebotsseite.",
+      "cash": "Bezahlung am Eingang",
+      "cashHint": "Bar oder Karte in deinem Studio. Nichts zu verbinden.",
+      "online": "Online im Voraus",
+      "onlineOn": "Der Schüler zahlt bei der Buchung. Das Geld geht in deine Wallet.",
+      "onlineOff": "Zahlungen sind noch nicht verbunden.",
+      "onlineUnit": "Dein Zahlungslink nutzt {unit} – lege den Preis in dieser Währung fest.",
+      "connect": "Zahlungen verbinden",
+      "ownerOnly": "Nur der Inhaber des Unternehmens kann Zahlungen verbinden.",
+      "preview": "Die Buttons auf der Angebotsseite",
+      "none": "Wähle mindestens eine Bezahlmöglichkeit – sonst kann niemand buchen.",
+      "cashShort": "am Eingang",
+      "onlineShort": "online im Voraus"
+    },
+    "publish": {
+      "title": "Prüfen und Buchung öffnen",
+      "hint": "So sieht es der Schüler",
+      "check": "Vor dem Veröffentlichen prüfen",
+      "preview": "Die Seite so öffnen, wie der Schüler sie sieht",
+      "done": "Veröffentlicht · Buchung geöffnet",
+      "doneLong": "Die Stunde ist veröffentlicht und die Buchung ist geöffnet.",
+      "showcase": "Auf der Angebotsseite öffnen",
+      "card": "Die Stundenkarte öffnen"
+    },
+    "error": {
+      "generic": "Konnte nicht gespeichert werden ({code}).",
+      "blocks_empty": "Füge mindestens einen Block mit Zeiten für die Stunde hinzu.",
+      "blocks_overlap": "Zwei Blöcke überschneiden sich am selben Tag – korrigiere „von – bis“.",
+      "blocks_overlap_days": "Blöcke überschneiden sich an: {days}. Korrigiere „von – bis“.",
+      "place_invalid": "Wähle den Raum.",
+      "pay_none": "Wähle mindestens eine Bezahlmöglichkeit.",
+      "block": {
+        "days_empty": "Wähle die Tage des Blocks.",
+        "time_invalid": "Schreibe die Zeit als 18:30.",
+        "end_before_start": "„Bis“ muss später sein als „von“.",
+        "seats_invalid": "Plätze: eine ganze Zahl von 1 bis 200."
+      },
+      "slots": {
+        "past": "Diese Zeit ist bereits vergangen.",
+        "series_empty": "All diese Kurse lägen in der Vergangenheit – überprüfe die Tage und die Anzahl der Wochen.",
+        "too_many_slots": "Zu viele bevorstehende Kurse für ein Angebot – verkürze den Zeitraum.",
+        "timezone_invalid": "Der Raum hat keine Zeitzone – lege sie in der Standortkarte fest.",
+        "weeks_invalid": "Wochen: eine ganze Zahl von 1 bis 8.",
+        "duration_invalid": "Der Kurs ist zu kurz oder zu lang.",
+        "capacity_invalid": "Plätze: eine ganze Zahl von 1 bis 200.",
+        "forbidden": "Du hast kein Recht, den Zeitplan zu verwalten.",
+        "offer_not_found": "Speichere zuerst den Preis."
+      }
+    }
   }
 }

@@ -2894,7 +2894,8 @@
     "logoFileLabel": "로고 파일 선택",
     "logoUploading": "업로드 중…",
     "kybFileLabel": "문서 선택",
-    "kybUploading": "업로드 중…"
+    "kybUploading": "업로드 중…",
+    "productsServicesTile": "서비스 및 클래스"
   },
   "cabinet": {
     "kicker": "섹션 · 마이페이지",
@@ -7953,7 +7954,8 @@
       "shelf": "진열대에 있음",
       "low": "재고 부족",
       "out": "품절",
-      "service": "판매 중(집계할 재고 없음)"
+      "service": "판매 중(집계할 재고 없음)",
+      "noSchedule": "예약 미오픈 — 등록된 일정 없음"
     },
     "shelfOut": {
       "heading": "진열대에 올리기",
@@ -7975,7 +7977,9 @@
         "payment": "결제",
         "warehouse": "창고",
         "shelf": "진열대",
-        "live": "판매 중"
+        "live": "판매 중",
+        "schedule": "일정",
+        "liveBooking": "예약 오픈"
       },
       "hint": {
         "passport": "패스포트는 아직 초안 상태입니다 — 귀하의 팀만 볼 수 있습니다. Trientes 클라우드에 게시하세요.",
@@ -7983,7 +7987,8 @@
         "payment": "온라인 결제 수락은 선택 사항입니다 — 매장 계산대에서도 판매할 수 있습니다. 제품 페이지에서 구매자가 결제할 수 있도록 연결하세요.",
         "warehouse": "첫 입고를 창고에 기록하세요: 수량, 배치, 매입가.",
         "shelf": "상품은 창고에 있지만 아직 판매 진열대에 올라가지 않았습니다 — 구매자들은 재고를 볼 수 없습니다.",
-        "live": "모든 설정이 완료되었습니다."
+        "live": "모든 설정이 완료되었습니다.",
+        "schedule": "다가오는 클래스가 아직 없습니다 — 아무도 예약할 수 없습니다. 날짜와 시간을 추가하세요."
       },
       "action": {
         "passport": "패스포트 게시",
@@ -7991,10 +7996,13 @@
         "payment": "결제 연결",
         "warehouse": "입고 기록",
         "shelf": "진열대에 올리기",
-        "live": "제품 페이지 열기"
+        "live": "제품 페이지 열기",
+        "schedule": "일정 추가"
       },
       "stopped": "귀하의 오퍼는 존재하지만, 구매자들은 볼 수 없습니다: 일시 중지되었거나 회수되었거나 제조사의 승인을 기다리고 있습니다. 자세한 내용은 가격 섹션에서 확인할 수 있습니다.",
-      "allDone": "모든 설정이 완료되었습니다: 상품이 판매 중이며, 결제가 연결되어 있습니다."
+      "allDone": "모든 설정이 완료되었습니다: 상품이 판매 중이며, 결제가 연결되어 있습니다.",
+      "headingBooking": "예약까지의 단계",
+      "allDoneBooking": "모든 설정이 완료되었습니다: 예약이 오픈되었고 결제가 연결되었습니다."
     },
     "cardTabs": {
       "label": "상품 카드 섹션",
@@ -8055,7 +8063,12 @@
         "ids_invalid": "선택 항목을 읽을 수 없습니다 — 페이지를 새로고침하세요",
         "failed": "저장할 수 없습니다"
       }
-    }
+    },
+    "titleServices": "서비스 및 클래스",
+    "subtitleServices": "비즈니스의 클래스, 이용권 및 서비스.",
+    "createClass": "새 클래스",
+    "createOther": "다른 항목: 이용권, 서비스, 상품",
+    "emptyServices": "아직 등록된 수업이나 서비스가 없습니다."
   },
   "scanner": {
     "open": "스캔",
@@ -11400,7 +11413,9 @@
       "shareName": "이 수업 운영자에게 내 이름을 보여주기(@username 대신)",
       "payOnline": "예약 및 결제 {price}",
       "payCash": "예약 후 현장 결제",
-      "cashOnlyHint": "이 스튜디오는 아직 온라인 결제를 받지 않습니다 — 현장에서 결제하세요."
+      "cashOnlyHint": "이 스튜디오는 아직 온라인 결제를 받지 않습니다 — 현장에서 결제하세요.",
+      "onlineOnlyHint": "이 스튜디오는 예약 시 온라인 결제만 받습니다.",
+      "noPayMethod": "예약이 일시 중지되었습니다: 이 스튜디오는 온라인 결제만 받지만, 지금은 이용할 수 없습니다."
     },
     "ticket": {
       "title": "수업 티켓",
@@ -11630,7 +11645,8 @@
     "homework": {
       "pointer": "과제: {count} · 완료 표시: {done}",
       "open": "선생님과의 대화 열기"
-    }
+    },
+    "weekTitle": "수업 시간"
   },
   "cabinetClasses": {
     "title": "수업 일정",
@@ -15336,5 +15352,147 @@
   },
   "offline": {
     "pending": "네트워크 없이 저장됨: {count}. 연결이 복구되는 대로 전송됩니다."
+  },
+  "serviceComposer": {
+    "crumb": "서비스 및 클래스",
+    "title": "새 클래스",
+    "subtitle": "단계별로 진행됩니다: 한 섹션을 채우면 다음이 열립니다. 초안은 각 섹션 뒤에 저장됩니다.",
+    "notListed": "비즈니스가 아직 심사 중입니다 — 승인되면 클래스를 추가할 수 있습니다.",
+    "edit": "변경",
+    "next": "완료 — 다음",
+    "locked": "{n}번 섹션 이후에 열립니다",
+    "autosave": "초안은 각 섹션 뒤에 저장됩니다. 언제든지 나갔다가 다시 돌아올 수 있습니다.",
+    "previewTitle": "학생에게 이렇게 보입니다",
+    "previewPhoto": "여기에 사진이 표시됩니다",
+    "previewName": "클래스 이름",
+    "previewPrice": "여기에 가격이 표시됩니다",
+    "previewSchedule": "여기에 수업 시간이 표시됩니다",
+    "path": {
+      "heading": "예약까지의 단계",
+      "description": "설명",
+      "price": "가격",
+      "schedule": "일정",
+      "payment": "결제",
+      "open": "예약 오픈"
+    },
+    "what": {
+      "title": "무엇인지",
+      "hint": "서비스 유형과 방향",
+      "kindClass": "그룹 클래스",
+      "kindClassHint": "일정에 들어가는 자리: 레슨, 트레이닝, 워크숍",
+      "kindOther": "기타",
+      "kindOtherHint": "이용권, 1:1 서비스 또는 룸 대여 — 일반용 마법사",
+      "noOwnQuestion": "“누구의 상품인지” 질문이 없습니다: 귀하가 직접 서비스를 제공합니다.",
+      "needRubric": "위에서 분야와 스타일을 선택하세요."
+    },
+    "look": {
+      "title": "표시 형태",
+      "hint": "사진, 이름, 설명",
+      "summary": "{name} · 사진: {photos}",
+      "needPhoto": "사진을 최소 한 장 추가하세요 — 첫 번째 사진이 커버가 됩니다.",
+      "needName": "수업 이름을 입력하세요."
+    },
+    "details": {
+      "title": "세부정보",
+      "hint": "레벨, 준비물 및 이 방향의 다른 항목들",
+      "durationNote": "각 수업의 길이는 일정표의 “시작 — 종료” 시간으로 설정됩니다.",
+      "summary": "입력된 필드: {count}"
+    },
+    "price": {
+      "title": "가격 및 규정",
+      "hint": "인원당 가격과 무료 취소",
+      "perPlace": "인원당 가격",
+      "currency": "통화",
+      "cutoff": "시작 전 무료 취소",
+      "hours": "{h}시간",
+      "cutoffHint": "이런 규정이 없다면 선택하지 않고 두세요.",
+      "needPrice": "인원당 가격을 입력하세요.",
+      "summary": "인원당 {price} · 시작 {hours} 전까지 무료 취소"
+    },
+    "when": {
+      "title": "장소 및 시간",
+      "hint": "강의실, 요일별 수업 시간, 정원, 강사",
+      "summary": "예정된 수업: {count} · {week}",
+      "noHall": "일정에 수업을 넣으려면 강의실이 필요합니다 — 비즈니스의 판매 지점입니다.",
+      "addHall": "강의실 추가",
+      "hall": "강의실",
+      "hours": "영업시간: {hours}",
+      "blocks": "수업 시간대",
+      "blocksHint": "요일과 ‘시작 — 종료’ 시간을 표시하세요. 평일과 주말 시간이 다르면 두 개의 블록입니다.",
+      "tplOne": "모든 요일에 동일한 시간",
+      "tplSplit": "평일과 주말이 다름",
+      "block": "블록 {n}",
+      "noDays": "선택된 요일 없음",
+      "minutes": "{m}분",
+      "remove": "삭제",
+      "quick": {
+        "weekdays": "월–금",
+        "weekend": "토–일",
+        "everyDay": "매일"
+      },
+      "from": "시작",
+      "to": "종료",
+      "seats": "정원",
+      "addBlock": "다른 시간 추가 (예: 아침 수업)",
+      "weeks": "반복 기간, 주",
+      "teacher": "선생님",
+      "teacherLater": "나중에 정하기",
+      "count": "예약할 수업 수: {count}",
+      "save": "일정에 올리기",
+      "already": "이미 일정에 있음: {count}",
+      "alreadyHint": "아래에서 시간을 더 추가하거나, 계속 진행할 수 있어요."
+    },
+    "pay": {
+      "title": "결제",
+      "hint": "현장 결제, 사전 온라인 결제, 또는 둘 다",
+      "intro": "둘 다 켜면 학생이 쇼케이스에서 선택할 수 있어요.",
+      "cash": "현장 결제",
+      "cashHint": "당신의 스튜디오에서 현금이나 카드로 결제. 연결할 것은 없어요.",
+      "online": "사전 온라인 결제",
+      "onlineOn": "학생은 예약 시 결제합니다. 돈은 당신의 지갑으로 들어갑니다.",
+      "onlineOff": "아직 결제가 연결되지 않았어요.",
+      "onlineUnit": "당신의 결제 링크는 {unit} 단위로 받습니다 — 그 통화로 가격을 설정하세요.",
+      "connect": "결제 연결하기",
+      "ownerOnly": "비즈니스의 소유자만 결제를 연결할 수 있어요.",
+      "preview": "쇼케이스의 버튼",
+      "none": "최소 한 가지 결제 방식을 선택해야 해요 — 그렇지 않으면 아무도 예약할 수 없어요.",
+      "cashShort": "현장 결제",
+      "onlineShort": "사전 온라인 결제"
+    },
+    "publish": {
+      "title": "확인하고 예약 열기",
+      "hint": "학생에게 이렇게 보여요",
+      "check": "공개 전에 확인하기",
+      "preview": "학생에게 보이는 페이지 열기",
+      "done": "공개됨 · 예약 열림",
+      "doneLong": "수업이 공개되었고 예약이 열려 있어요.",
+      "showcase": "쇼케이스에서 열기",
+      "card": "수업 카드 열기"
+    },
+    "error": {
+      "generic": "저장할 수 없어요 ({code}).",
+      "blocks_empty": "수업 시간 블록을 최소 하나 추가하세요.",
+      "blocks_overlap": "같은 날에 두 블록이 겹쳐요 — “부터 — 까지”를 수정하세요.",
+      "blocks_overlap_days": "블록이 겹치는 요일: {days}. “부터 — 까지”를 수정하세요.",
+      "place_invalid": "강의실을 선택하세요.",
+      "pay_none": "결제 방식을 최소 하나 선택하세요.",
+      "block": {
+        "days_empty": "블록의 요일을 선택하세요.",
+        "time_invalid": "시간은 18:30 형태로 적어 주세요.",
+        "end_before_start": "“까지”는 “부터”보다 늦어야 해요.",
+        "seats_invalid": "정원: 1에서 200 사이의 정수여야 합니다."
+      },
+      "slots": {
+        "past": "이미 지난 시간입니다.",
+        "series_empty": "모든 수업이 과거에 있게 됩니다 — 요일과 주 수를 확인하세요.",
+        "too_many_slots": "하나의 상품에 예정된 수업이 너무 많습니다 — 기간을 줄이세요.",
+        "timezone_invalid": "이 방에는 시간대가 없습니다 — 지점 카드에서 설정하세요.",
+        "weeks_invalid": "주: 1에서 8까지의 정수여야 합니다.",
+        "duration_invalid": "수업 시간이 너무 짧거나 너무 깁니다.",
+        "capacity_invalid": "정원: 1에서 200까지의 정수여야 합니다.",
+        "forbidden": "일정을 관리할 권한이 없습니다.",
+        "offer_not_found": "먼저 가격을 저장하세요."
+      }
+    }
   }
 }

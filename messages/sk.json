@@ -2894,7 +2894,8 @@
     "logoFileLabel": "Vybrať súbor loga",
     "logoUploading": "Nahráva sa…",
     "kybFileLabel": "Vybrať dokument",
-    "kybUploading": "Nahráva sa…"
+    "kybUploading": "Nahráva sa…",
+    "productsServicesTile": "Služby a lekcie"
   },
   "cabinet": {
     "kicker": "Sekcia · Môj účet",
@@ -7953,7 +7954,8 @@
       "shelf": "Na polici",
       "low": "Dochádza",
       "out": "Vypredané",
-      "service": "V predaji (bez zásob na počítanie)"
+      "service": "V predaji (bez zásob na počítanie)",
+      "noSchedule": "Rezervácie nie sú otvorené — chýba rozvrh"
     },
     "shelfOut": {
       "heading": "Vyskladniť na policu",
@@ -7975,7 +7977,9 @@
         "payment": "Platba",
         "warehouse": "Sklad",
         "shelf": "Polica",
-        "live": "V predaji"
+        "live": "V predaji",
+        "schedule": "Rozvrh",
+        "liveBooking": "Rezervácie otvorené"
       },
       "hint": {
         "passport": "Pas je stále koncept — vidí ho iba váš tím. Publikujte ho do cloudu Trientes.",
@@ -7983,7 +7987,8 @@
         "payment": "Prijímanie platieb online je по желанию — môžete tiež predávať pri svojej pokladni. Pripojte ho, aby kupujúci mohli zaplatiť na stránke produktu.",
         "warehouse": "Zaevidujte prvú dodávku do svojho skladu: množstvo, šaržu a nákupnú cenu.",
         "shelf": "Tovar je v sklade, ale ešte nie na predajnej polici — kupujúci ho nevidia ako dostupný na sklade.",
-        "live": "Všetko je nastavené."
+        "live": "Všetko je nastavené.",
+        "schedule": "Zatiaľ nemáte žiadne nadchádzajúce lekcie — nikto si nemôže rezervovať. Pridajte dni a časy."
       },
       "action": {
         "passport": "Publikovať pas",
@@ -7991,10 +7996,13 @@
         "payment": "Pripojiť platby",
         "warehouse": "Zaevidovať dodávku",
         "shelf": "Vyskladniť na policu",
-        "live": "Otvoriť stránku produktu"
+        "live": "Otvoriť stránku produktu",
+        "schedule": "Pridať rozvrh"
       },
       "stopped": "Vaša ponuka existuje, ale kupujúci ju nevidia: je pozastavená, stiahnutá alebo čaká na povolenie od výrobcu. Podrobnosti sú v sekcii cena.",
-      "allDone": "Všetko je nastavené: produkt je v predaji a platby sú pripojené."
+      "allDone": "Všetko je nastavené: produkt je v predaji a platby sú pripojené.",
+      "headingBooking": "Cesta k rezervácii",
+      "allDoneBooking": "Všetko je nastavené: rezervácie sú otvorené a platby sú pripojené."
     },
     "cardTabs": {
       "label": "Sekcie karty produktu",
@@ -8055,7 +8063,12 @@
         "ids_invalid": "výber sa nepodarilo načítať — obnovte stránku",
         "failed": "nepodarilo sa uložiť"
       }
-    }
+    },
+    "titleServices": "Služby a lekcie",
+    "subtitleServices": "Lekcie, permanentky a služby vášho biznisu.",
+    "createClass": "Nová lekcia",
+    "createOther": "Iná položka: permanentka, služba, tovar",
+    "emptyServices": "Zatiaľ nemáte žiadne hodiny ani služby."
   },
   "scanner": {
     "open": "Skenovať",
@@ -11400,7 +11413,9 @@
       "shareName": "Zobraziť moje meno tomu, kto vedie hodinu (namiesto môjho @username)",
       "payOnline": "Rezervovať a zaplatiť {price}",
       "payCash": "Rezervovať, zaplatiť pri vstupe",
-      "cashOnlyHint": "Toto štúdio zatiaľ neponúka online platbu — zaplatíte pri vstupe."
+      "cashOnlyHint": "Toto štúdio zatiaľ neponúka online platbu — zaplatíte pri vstupe.",
+      "onlineOnlyHint": "Toto štúdio prijíma platbu iba online, pri rezervácii.",
+      "noPayMethod": "Rezervácie sú pozastavené: toto štúdio prijíma iba online platby a tie teraz nie sú dostupné."
     },
     "ticket": {
       "title": "Lístok na hodinu",
@@ -11630,7 +11645,8 @@
     "homework": {
       "pointer": "Úlohy: {count} · označené ako splnené: {done}",
       "open": "Otvoriť konverzáciu s učiteľom"
-    }
+    },
+    "weekTitle": "Časy lekcií"
   },
   "cabinetClasses": {
     "title": "Rozvrh hodín",
@@ -15336,5 +15352,147 @@
   },
   "offline": {
     "pending": "Uložené bez siete: {count}. Odošlú sa hneď, ako bude pripojenie obnovené."
+  },
+  "serviceComposer": {
+    "crumb": "Služby a lekcie",
+    "title": "Nová lekcia",
+    "subtitle": "Krok za krokom: vyplňte jednu sekciu a ďalšia sa otvorí. Koncept sa ukladá po každej sekcii.",
+    "notListed": "Váš biznis je ešte v procese schvaľovania — lekcie môžete pridať, keď bude schválený.",
+    "edit": "Zmeniť",
+    "next": "Hotovo — ďalej",
+    "locked": "Otvorí sa po sekcii {n}",
+    "autosave": "Koncept sa ukladá po každej sekcii. Môžete odísť a vrátiť sa kedykoľvek.",
+    "previewTitle": "Ako to vidí študent",
+    "previewPhoto": "Tu sa zobrazí fotka",
+    "previewName": "Názov lekcie",
+    "previewPrice": "Tu sa zobrazí cena",
+    "previewSchedule": "Tu sa zobrazia časy lekcie",
+    "path": {
+      "heading": "Cesta k rezervácii",
+      "description": "Popis",
+      "price": "Cena",
+      "schedule": "Rozvrh",
+      "payment": "Platba",
+      "open": "Rezervácie otvorené"
+    },
+    "what": {
+      "title": "Čo to je",
+      "hint": "Typ služby a zameranie",
+      "kindClass": "Skupinová lekcia",
+      "kindClassHint": "Miesta v rozvrhu: hodina, tréning, workshop",
+      "kindOther": "Niečo iné",
+      "kindOtherHint": "Permanentka, individuálna služba alebo prenájom miestnosti — všeobecný sprievodca",
+      "noOwnQuestion": "Žiadna otázka „koho produkt“: službu poskytujete vy sami.",
+      "needRubric": "Vyššie zvoľte smer a štýl."
+    },
+    "look": {
+      "title": "Ako to vyzerá",
+      "hint": "Fotky, názov, popis",
+      "summary": "{name} · fotky: {photos}",
+      "needPhoto": "Pridajte aspoň jednu fotku — prvá sa stane titulnou.",
+      "needName": "Pomenujte túto hodinu."
+    },
+    "details": {
+      "title": "Podrobnosti",
+      "hint": "Úroveň, čo si priniesť a ďalšie polia tohto smerovania",
+      "durationNote": "Dĺžka každej hodiny sa určuje časom „od — do“ v rozvrhu.",
+      "summary": "Vyplnené polia: {count}"
+    },
+    "price": {
+      "title": "Cena a pravidlá",
+      "hint": "Cena za miesto a bezplatné zrušenie",
+      "perPlace": "Cena za miesto",
+      "currency": "Mena",
+      "cutoff": "Bezplatné zrušenie pred začiatkom",
+      "hours": "{h} h",
+      "cutoffHint": "Nevyberajte nič, ak takéto pravidlo nemáte.",
+      "needPrice": "Zadajte cenu za miesto.",
+      "summary": "{price} za miesto · bezplatné zrušenie až do {hours} h"
+    },
+    "when": {
+      "title": "Kde a kedy",
+      "hint": "Miestnosť, časy hodín podľa dní, miesta, lektor",
+      "summary": "Nadchádzajúce hodiny: {count} · {week}",
+      "noHall": "Aby ste mohli zaradiť hodiny do rozvrhu, potrebujete miestnosť — predajné miesto vášho podniku.",
+      "addHall": "Pridať miestnosť",
+      "hall": "Miestnosť",
+      "hours": "Otvorené: {hours}",
+      "blocks": "Časy hodín",
+      "blocksHint": "Označte dni a čas „od — do“. Ak majú pracovné dni jeden čas a víkendy iný, sú to dva bloky.",
+      "tplOne": "Jeden čas pre všetky dni",
+      "tplSplit": "Pracovné dni a víkendy sa líšia",
+      "block": "Blok {n}",
+      "noDays": "nie sú vybraté žiadne dni",
+      "minutes": "{m} min",
+      "remove": "Odstrániť",
+      "quick": {
+        "weekdays": "Po–Pi",
+        "weekend": "So–Ne",
+        "everyDay": "Každý deň"
+      },
+      "from": "Od",
+      "to": "Do",
+      "seats": "Miesta",
+      "addBlock": "Pridať ďalší čas (napríklad rannú hodinu)",
+      "weeks": "Opakovať počas, týždňov",
+      "teacher": "Lektor",
+      "teacherLater": "Rozhodnúť sa neskôr",
+      "count": "Hodiny na naplánovanie: {count}",
+      "save": "Zaradiť do rozvrhu",
+      "already": "Už v rozvrhu: {count}",
+      "alreadyHint": "Nižšie môžete pridať ďalšie termíny alebo pokračovať."
+    },
+    "pay": {
+      "title": "Platba",
+      "hint": "Pri vstupe, online vopred alebo oboje",
+      "intro": "Môžete zapnúť oboje — potom si študent vyberie vo výpise.",
+      "cash": "Platba pri vstupe",
+      "cashHint": "V hotovosti alebo kartou u vás v štúdiu. Netreba nič pripájať.",
+      "online": "Online vopred",
+      "onlineOn": "Študent platí pri rezervácii. Peniaze idú do vašej peňaženky.",
+      "onlineOff": "Platby ešte nie sú pripojené.",
+      "onlineUnit": "Váš platobný odkaz prijíma {unit} — cenu nastavte v tejto mene.",
+      "connect": "Pripojiť platby",
+      "ownerOnly": "Platby môže pripojiť iba majiteľ firmy.",
+      "preview": "Tlačidlá vo výpise",
+      "none": "Vyberte aspoň jeden spôsob platby — inak si nikto nebude môcť rezervovať.",
+      "cashShort": "pri vstupe",
+      "onlineShort": "online vopred"
+    },
+    "publish": {
+      "title": "Skontrolovať a otvoriť rezervácie",
+      "hint": "Ako to uvidí študent",
+      "check": "Skontrolovať pred zverejnením",
+      "preview": "Otvoriť stránku tak, ako ju vidí študent",
+      "done": "Zverejnené · rezervácie otvorené",
+      "doneLong": "Hodina je zverejnená a rezervácie sú otvorené.",
+      "showcase": "Otvoriť vo výpise",
+      "card": "Otvoriť kartu hodiny"
+    },
+    "error": {
+      "generic": "Uloženie zlyhalo ({code}).",
+      "blocks_empty": "Pridajte aspoň jeden blok časov hodín.",
+      "blocks_overlap": "Dva bloky sa prekrývajú v ten istý deň — opravte „od — do“.",
+      "blocks_overlap_days": "Bloky sa prekrývajú v dňoch: {days}. Opravte „od — do“.",
+      "place_invalid": "Vyberte miestnosť.",
+      "pay_none": "Vyberte aspoň jeden spôsob platby.",
+      "block": {
+        "days_empty": "Vyberte dni bloku.",
+        "time_invalid": "Zadajte čas ako 18:30.",
+        "end_before_start": "„Do“ musí byť neskôr ako „od“。",
+        "seats_invalid": "Miesta: celé číslo od 1 do 200."
+      },
+      "slots": {
+        "past": "Tento čas už uplynul.",
+        "series_empty": "Všetky tieto lekcie by boli v minulosti — skontrolujte dni a počet týždňov.",
+        "too_many_slots": "Príliš veľa nadchádzajúcich lekcií pre jednu ponuku — skráťte obdobie.",
+        "timezone_invalid": "Miestnosť nemá nastavené časové pásmo — nastavte ho v karte miesta.",
+        "weeks_invalid": "Týždne: celé číslo od 1 do 8.",
+        "duration_invalid": "Lekcia je príliš krátka alebo príliš dlhá.",
+        "capacity_invalid": "Miesta: celé číslo od 1 do 200.",
+        "forbidden": "Nemáte oprávnenie spravovať rozvrh.",
+        "offer_not_found": "Najprv uložte cenu."
+      }
+    }
   }
 }
