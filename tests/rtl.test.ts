@@ -69,6 +69,8 @@ const PHYSICAL =
 describe("направление письма", () => {
   it("локаль знает своё направление, и `ar` пишется справа налево", () => {
     expect(localeDir("ar")).toBe("rtl");
+    expect(localeDir("he")).toBe("rtl");
+    expect(intlLocale("he")).toBe("he");
     expect(localeDir("ru")).toBe("ltr");
     expect(localeDir("en")).toBe("ltr");
     // Незнакомое значение (из базы, из адреса) читается как обычное письмо.

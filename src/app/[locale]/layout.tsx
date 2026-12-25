@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import { headers } from "next/headers";
 import type { Metadata } from "next";
-import { Inter, JetBrains_Mono, Noto_Sans_Arabic } from "next/font/google";
+import { Inter, JetBrains_Mono, Noto_Sans_Arabic, Noto_Sans_Hebrew } from "next/font/google";
 import { hasLocale } from "next-intl";
 import { setRequestLocale, getMessages, getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
@@ -47,6 +47,18 @@ const notoArabic = Noto_Sans_Arabic({
   subsets: ["arabic"],
   weight: ["400", "500", "600", "700"],
   variable: "--font-arabic",
+  display: "swap",
+});
+
+/**
+ * Еврейская графика (слайс IX): та же беда, что у арабского, — Inter еврейских букв не
+ * знает. Применяется своей цепочкой по языку (`html[lang="he"]` в globals.css), а не общей
+ * цепочкой правого письма: буквы берутся отсюда, цифры и латиница — из Inter.
+ */
+const notoHebrew = Noto_Sans_Hebrew({
+  subsets: ["hebrew"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-hebrew",
   display: "swap",
 });
 
@@ -149,7 +161,7 @@ export default async function LocaleLayout({
       lang={locale}
       dir={dir}
       suppressHydrationWarning
-      className={`${inter.variable} ${jetbrains.variable} ${notoArabic.variable}`}
+      className={`${inter.variable} ${jetbrains.variable} ${notoArabic.variable} ${notoHebrew.variable}`}
     >
       <body className="font-sans antialiased">
         <ThemeProvider

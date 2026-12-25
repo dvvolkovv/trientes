@@ -14,6 +14,9 @@ export const SUPPORTED_LOCALES = [
   "ar",
   "pl",
   "it",
+  "he",
+  "id",
+  "eu",
 ] as const;
 
 export type Locale = (typeof SUPPORTED_LOCALES)[number];
@@ -36,6 +39,9 @@ export const LOCALE_LABELS: Record<Locale, string> = {
   ar: "العربية",
   pl: "Polski",
   it: "Italiano",
+  he: "עברית",
+  id: "Bahasa Indonesia",
+  eu: "Euskara",
 };
 
 /**
@@ -45,7 +51,7 @@ export const LOCALE_LABELS: Record<Locale, string> = {
  * налево» нет и быть не должно. Список живёт рядом с локалями по той же причине, что и
  * голоса: своя копия списка в коде уже однажды отставала на язык (уборка AU).
  */
-export const RTL_LOCALES: readonly Locale[] = ["ar"];
+export const RTL_LOCALES: readonly Locale[] = ["ar", "he"];
 
 export type TextDir = "ltr" | "rtl";
 
@@ -93,6 +99,9 @@ export const SPEECH_LANG: Record<Locale, string> = {
   ar: "ar-SA",
   pl: "pl-PL",
   it: "it-IT",
+  he: "he-IL",
+  id: "id-ID",
+  eu: "eu-ES",
 };
 
 export function speechLang(locale: string): string {

@@ -98,6 +98,16 @@ body {
 }
 
 /*
+ * Иврит (слайс IX): цепочка своя, по языку, а не по направлению. У `next/font` за
+ * каждым шрифтом идёт его запасной («Noto Sans Arabic Fallback» — это системный Arial
+ * с подогнанными метриками), а Arial знает еврейские буквы, — то есть в общей цепочке
+ * правого письма иврит брал бы Arial раньше, чем дошёл до Noto Sans Hebrew.
+ */
+html[lang="he"] body {
+  font-family: var(--font-hebrew), var(--font-sans);
+}
+
+/*
  * Разрядка рвёт арабское слово на части (найдено живым прогоном FH): буквы в вязи
  * соединяются, и `tracking-[0.18em]` на кикере превращал «المستكشف» в «ا لمستكشف».
  * Утилит разрядки в проекте сотни — поэтому правило одно и отменяет их все там, где
@@ -119,6 +129,11 @@ body {
 [dir="rtl"] .num,
 [dir="rtl"] .font-mono {
   font-family: var(--font-jetbrains), var(--font-arabic), ui-monospace, monospace;
+}
+
+html[lang="he"] .num,
+html[lang="he"] .font-mono {
+  font-family: var(--font-jetbrains), var(--font-hebrew), ui-monospace, monospace;
 }
 
 /* Subtle hairline divider — use for table rows, section breaks. */
