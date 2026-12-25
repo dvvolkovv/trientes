@@ -6745,6 +6745,7 @@
         "formats": "Formati",
         "place": "Gdje se prodaje",
         "offer": "Moja ponuda",
+        "pay": "Plaćanje",
         "check": "Pregled",
         "finish": "Pregled i objava"
       },
@@ -6867,6 +6868,25 @@
         "slotsHint": "Dostupnost razreda je njegov raspored: mjesta se broje po terminu.",
         "slotCount": "Termini u rasporedu: {count}",
         "toSchedule": "Otvoriti raspored"
+      },
+      "pay": {
+        "loading": "Provjera kako će kupci platiti…",
+        "hint": "Kako kupci plaćaju ovaj artikl. Uplate idu izravno u poslovni novčanik, ne preko Trientes.",
+        "readyTitle": "Plaćanja su povezana",
+        "ready": "Trgovina „{merchant}” prihvaća plaćanje u {unit}. Gumb „Kupi” pojavit će se na kartici automatski čim je artikl na zalihi.",
+        "noOffer": "Trgovina „{merchant}” prihvaća plaćanje u {unit}. Preskočili ste cijenu — gumb „Kupi” pojavit će se čim postavite cijenu u {unit}.",
+        "noPublicPrice": "Za cijenu po dogovoru ili cijenu na upit nema gumba „Kupi”: nema što platiti dok se cijena ne dogovori.",
+        "mismatch": "Cijena je u {offer}, ali vaša poveznica za plaćanje prihvaća {unit} — gumb „Kupi” se neće prikazati. Promijenite valutu cijene u {unit}.",
+        "toPrice": "Promijeniti cijenu",
+        "none": "Plaćanja još nisu povezana. Povežite ih kako biste dobili gumb „Kupi” ili nastavite bez plaćanja.",
+        "connect": "Povezati plaćanja",
+        "ownerOnly": "Samo vlasnik poduzeća može povezati plaćanja.",
+        "hidden": "Poveznica za plaćanje trgovine „{merchant}” je isključena, pa nema gumba „Kupi”.",
+        "check": "Provjeriti poveznicu za plaćanje",
+        "blockedKyb": "Plaćanja se otvaraju nakon što vaše poduzeće prođe verifikaciju (KYB).",
+        "toKyb": "Prijeći na verifikaciju",
+        "cashNote": "I bez plaćanja i dalje možete prodavati na blagajni: prodaja ide na račun, a kupac plaća izravno vama.",
+        "without": "Nastaviti bez plaćanja"
       }
     },
     "audio": {
@@ -8279,7 +8299,8 @@
     "lots": {
       "label": "Pratiti šarže ovog proizvoda",
       "hint": "Uključeno: ulazna zaliha označuje seriju svojom šifrom i rokom trajanja, a blagajna prodaje iz odabrane serije. Istekle serije se ne prodaju i ne uračunavaju u dostupnost."
-    }
+    },
+    "taxFromProfile": "Stopa {percent}% preuzeta je iz poreznog profila vaše države — provjerite primjenjuje li se na ovaj artikl."
   },
   "warehouses": {
     "title": "Skladišta",

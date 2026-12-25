@@ -6745,6 +6745,7 @@
         "formats": "Formati",
         "place": "Dove si vende",
         "offer": "La mia offerta",
+        "pay": "Pagamento",
         "check": "Anteprima",
         "finish": "Pubblica"
       },
@@ -6867,6 +6868,25 @@
         "slotsHint": "La disponibilità di una lezione è il suo orario: i posti si contano per singola sessione.",
         "slotCount": "Sessioni in orario: {count}",
         "toSchedule": "Apri l’orario"
+      },
+      "pay": {
+        "loading": "Verifica di come pagheranno gli acquirenti…",
+        "hint": "Come gli acquirenti pagano questo articolo. I pagamenti vanno direttamente al tuo portafoglio aziendale, non tramite Trientes.",
+        "readyTitle": "I pagamenti sono collegati",
+        "ready": "Il negozio “{merchant}” accetta pagamenti in {unit}. Il pulsante Acquista appare automaticamente sulla scheda non appena l’articolo è in giacenza.",
+        "noOffer": "Il negozio “{merchant}” accetta pagamenti in {unit}. Hai saltato il prezzo — il pulsante Acquista appare non appena il prezzo è impostato in {unit}.",
+        "noPublicPrice": "Un prezzo trattabile o su richiesta non ha il pulsante Acquista: non c’è niente da pagare finché il prezzo non è concordato.",
+        "mismatch": "Il prezzo è in {offer}, ma il tuo link di pagamento accetta {unit} — non ci sarà il pulsante Acquista. Cambia la valuta del prezzo in {unit}.",
+        "toPrice": "Modifica il prezzo",
+        "none": "I pagamenti non sono ancora collegati. Collegali per ottenere un pulsante Acquista oppure continua senza pagamento.",
+        "connect": "Collega i pagamenti",
+        "ownerOnly": "Solo il proprietario dell’azienda può collegare i pagamenti.",
+        "hidden": "Il link di pagamento del negozio “{merchant}” è disattivato, quindi non c’è il pulsante Acquista.",
+        "check": "Controlla il link di pagamento",
+        "blockedKyb": "I pagamenti si attivano quando la tua azienda supera la verifica (KYB).",
+        "toKyb": "Vai alla verifica",
+        "cashNote": "Senza pagamento puoi comunque vendere alla cassa: la vendita viene registrata su uno scontrino e l’acquirente ti paga direttamente.",
+        "without": "Continua senza pagamento"
       }
     },
     "audio": {
@@ -8279,7 +8299,8 @@
     "lots": {
       "label": "Tieni traccia dei lotti di questo prodotto",
       "hint": "Attivo: la giacenza in entrata indica il codice lotto e la data di scadenza, e il registratore vende da un lotto scelto. I lotti scaduti non vengono venduti e non sono conteggiati come disponibilità."
-    }
+    },
+    "taxFromProfile": "L’aliquota del {percent}% è compilata dal profilo fiscale del tuo paese — verifica che sia applicabile a questo articolo."
   },
   "warehouses": {
     "title": "Magazzini",

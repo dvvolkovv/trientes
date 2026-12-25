@@ -3,7 +3,9 @@ import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { setRequestLocale, getTranslations } from "next-intl/server";
 import { getViewerCompanyById, canSeeSection, canEditSection } from "@/lib/business";
-import { readRateHint, readRateHints } from "@/lib/tax/company-tax-read";
+import { readKindTaxRates, readRateHint, readRateHints } from "@/lib/tax/company-tax-read";
+import { payCurrencyOf, payStepApplies } from "@/lib/products/pay-step";
+import { companyModules } from "@/lib/modules/company";
 import { prisma } from "@/lib/prisma";
 import { editKind } from "@/lib/products/rules";
 import { stewardCompanyId } from "@/lib/products/notify";
@@ -468,10 +470,12 @@ export default async function CompanyProductEditor({
   const [stripFacts, payLink] = product
     ? await Promise.all([
         readProductStageFacts(company.id, [product]),
-        prisma.companyPayLink.findUnique({ where: { companyId: company.id }, select: { hiddenAt: true } }),
+        prisma.companyPayLink.findUnique({ where: { companyId: company.id }, select: { hiddenAt: true, unit: true } }),
       ])
     : [null, null];
   const stripInput = product ? stripFacts?.get(product.id) : undefined;
+  // Ставка нового предложения из профиля страны (слайс IT): только однозначная.
+  const newOfferTax = product ? ((await readKindTaxRates(company))[product.kind] ?? null) : null;
   const strip = stripInput ? stageStrip({ ...stripInput, payLive: Boolean(payLink && payLink.hiddenAt === null) }) : null;
   const stripHrefs = {
     passport:
@@ -852,6 +856,7 @@ export default async function CompanyProductEditor({
             taxRegime={company.taxRegime}
             countryCode={company.countryCode}
             rateHint={await readRateHint(company.countryCode)}
+            taxSuggested={offer ? null : newOfferTax}
             initial={
               offer
                 ? {
@@ -919,7 +924,12 @@ export default async function CompanyProductEditor({
                 : // Нового предложения ещё нет: умолчания даёт политика (слайс ES), и набор
                   // один на мастер и эту страницу — вторая сборка разошлась бы с первой
                   // (урок BX о двух сборках одной витрины).
-                  emptyOfferInitial({ kind: product.kind, policy: offerPolicy?.settings })
+                  emptyOfferInitial({
+                    kind: product.kind,
+                    policy: offerPolicy?.settings,
+                    payCurrency: payCurrencyOf(payLink),
+                    taxPercent: newOfferTax,
+                  })
             }
             scope={offerScope}
             licenseHold={licenseHold}
@@ -1471,6 +1481,14 @@ async function ProductWizardScreen({
 
   const current = draft ?? sellRow;
   const rubricTree = await readRubricTree();
+  // Шаг «Оплата» (слайс IT): есть, когда модуль приёма платежей включён (GS). Валюта ссылки
+  // и ставка из профиля страны подставляются **новому** предложению — одним набором
+  // умолчаний на мастер и страницу паспорта (`emptyOfferInitial`).
+  const [wizardPayLink, kindTaxRates, wizardRateHint] = await Promise.all([
+    prisma.companyPayLink.findUnique({ where: { companyId: company.id }, select: { hiddenAt: true, unit: true } }),
+    readKindTaxRates(company),
+    readRateHint(company.countryCode),
+  ]);
   const wizardImageRemaining = imageAiEnabled() ? (await imageUsage(company.id)).remainingToday : 0;
   // Живые шаблоны политик (слайс ES): выбор из них — первый шаг создания (ТЗ 19.3).
   const policies = (await readPolicyRows(company.id)).filter((r) => r.archivedAt === null);
@@ -1609,6 +1627,12 @@ async function ProductWizardScreen({
               : null
           }
           classOffers={classOffers}
+          payStep={payStepApplies(companyModules(company).modules)}
+          payCurrency={payCurrencyOf(wizardPayLink)}
+          kindTaxRates={kindTaxRates}
+          taxRegime={company.taxRegime}
+          countryCode={company.countryCode}
+          rateHint={wizardRateHint}
           slotCount={slotCount}
           stockQty={stock?.byWarehouse.reduce((sum, row) => sum + row.qty, 0) ?? 0}
         />

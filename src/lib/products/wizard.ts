@@ -38,6 +38,7 @@ export const WIZARD_STEPS = [
   "formats",
   "place",
   "offer",
+  "pay",
   "check",
   "finish",
 ] as const;
@@ -61,6 +62,7 @@ const PHASE_OF: Record<WizardStep, WizardPhase> = {
   formats: "sell",
   place: "sell",
   offer: "sell",
+  pay: "sell",
   check: "publish",
   finish: "publish",
 };
@@ -95,6 +97,11 @@ export type WizardContext = {
    * (правило DY): цепочку тогда считает сервер, а человеку об этом говорит строка.
    */
   policyChoices?: number;
+  /**
+   * Включён ли у предприятия модуль приёма платежей (GS). Выключенный — это решение
+   * владельца (режим «только реклама», GT), а не вопрос, и шага «Оплата» тогда нет.
+   */
+  payStep?: boolean;
 };
 
 /**
@@ -135,6 +142,10 @@ export function wizardSteps(ctx: WizardContext): WizardStep[] {
   } else {
     if (stockStepApplies(ctx)) out.push("place");
     if (ctx.canPrice) out.push("offer");
+    // Оплата (слайс IT, ТЗ «Путь продавца», шаг 4) — после цены: только зная цену, шаг
+    // может сказать, встанет ли кнопка «Купить». У видов цена живёт у каждого вида, и
+    // сверять её тут не с чем — поэтому в ветке видов шага нет.
+    if (ctx.payStep) out.push("pay");
   }
   out.push("check", "finish");
   return out;
@@ -148,6 +159,7 @@ const NEEDS_PASSPORT: ReadonlySet<WizardStep> = new Set<WizardStep>([
   "formats",
   "place",
   "offer",
+  "pay",
   "check",
   "finish",
 ]);

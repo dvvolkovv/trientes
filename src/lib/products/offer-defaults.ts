@@ -15,16 +15,27 @@ import type { PolicySettings } from "@/lib/policies/settings";
 
 const num = (v: number | undefined) => (v === undefined ? "" : String(v));
 
-export function emptyOfferInitial(args: { kind: string; policy?: PolicySettings | null }): OfferInitial {
+export function emptyOfferInitial(args: {
+  kind: string;
+  policy?: PolicySettings | null;
+  /**
+   * Валюта, в которой ссылка оплаты предприятия примет платёж (слайс IT, ТЗ «цена в
+   * валюте отображения из админ-панели эквайринга»). Политика старше: её валюту назвал
+   * владелец явно, а несовпадение с ссылкой называет шаг «Оплата» словами.
+   */
+  payCurrency?: string | null;
+  /** Ставка налога из проверенного профиля страны, только однозначная (`rateForKind`). */
+  taxPercent?: number | null;
+}): OfferInitial {
   const p = args.policy ?? {};
   return {
     price: "",
-    currency: p.currency ?? "EUR",
+    currency: p.currency ?? args.payCurrency ?? "EUR",
     // Умолчание единицы — из типа позиции: у занятия это место, не штука.
     unit: unitsForKind(args.kind)[0],
     cashbackPercent: num(p.cashbackPercent),
     referralPercent: "",
-    taxPercent: "",
+    taxPercent: num(args.taxPercent ?? undefined),
     saleRules: "",
     shareSalesWithOwner: false,
     // Партии (слайс EY) по умолчанию не ведутся: большинству товаров они не нужны, а

@@ -6745,6 +6745,7 @@
         "formats": "Formáty",
         "place": "Kde sa predáva",
         "offer": "Moja ponuka",
+        "pay": "Platba",
         "check": "Náhľad",
         "finish": "Náhľad a publikovanie"
       },
@@ -6867,6 +6868,25 @@
         "slotsHint": "Dostupnosť kurzu je jeho rozvrh: miesta sa rátajú na každé stretnutie.",
         "slotCount": "Stretnutia v rozvrhu: {count}",
         "toSchedule": "Otvoriť harmonogram"
+      },
+      "pay": {
+        "loading": "Kontrolujeme, ako budú kupujúci platiť…",
+        "hint": "Ako kupujúci platia za túto položku. Platby idú priamo do vašej firemnej peňaženky, nie cez Trientes.",
+        "readyTitle": "Platby sú pripojené",
+        "ready": "Obchod „{merchant}“ prijíma platbu v {unit}. Tlačidlo „Kúpiť“ sa na karte zobrazí automaticky, keď je položka na sklade.",
+        "noOffer": "Obchod „{merchant}“ prijíma platbu v {unit}. Vynechali ste cenu — tlačidlo „Kúpiť“ sa zobrazí, keď bude cena nastavená v {unit}.",
+        "noPublicPrice": "Dohodou alebo cena na požiadanie nemá tlačidlo „Kúpiť“: nie je čo zaplatiť, kým sa na cene nedohodnete.",
+        "mismatch": "Cena je v {offer}, ale váš platobný odkaz prijíma {unit} — tlačidlo „Kúpiť“ nebude. Zmeňte menu ceny na {unit}.",
+        "toPrice": "Zmeniť cenu",
+        "none": "Platby ešte nie sú pripojené. Pripojte ich, aby ste získali tlačidlo „Kúpiť“, alebo pokračujte bez platby.",
+        "connect": "Pripojiť platby",
+        "ownerOnly": "Platby môže pripojiť iba majiteľ firmy.",
+        "hidden": "Platobný odkaz obchodu „{merchant}“ je vypnutý, preto nie je tlačidlo „Kúpiť“.",
+        "check": "Skontrolovať platobný odkaz",
+        "blockedKyb": "Platby sa otvoria, keď vaša firma prejde overením (KYB).",
+        "toKyb": "Prejsť na overenie",
+        "cashNote": "Aj bez platby môžete predávať pri pokladni: predaj ide na účtenku a kupujúci vám zaplatí priamo.",
+        "without": "Pokračovať bez platby"
       }
     },
     "audio": {
@@ -8279,7 +8299,8 @@
     "lots": {
       "label": "Sledovať šarže tohto produktu",
       "hint": "Zapnuté: pri príjme zásob sa uvedie kód dávky a dátum minimálnej trvanlivosti a pokladňa predáva z vybranej dávky. Expirované dávky sa nepredávajú a nezapočítavajú do dostupnosti."
-    }
+    },
+    "taxFromProfile": "Sadzba {percent}% je prevzatá z daňového profilu vašej krajiny — skontrolujte, či platí pre túto položku."
   },
   "warehouses": {
     "title": "Sklady",

@@ -6745,6 +6745,7 @@
         "formats": "Formats",
         "place": "Où il est vendu",
         "offer": "Mon offre",
+        "pay": "Paiement",
         "check": "Aperçu",
         "finish": "Aperçu et publication"
       },
@@ -6867,6 +6868,25 @@
         "slotsHint": "La disponibilité d'une catégorie, c'est son planning : les places sont comptées par session.",
         "slotCount": "Sessions au planning : {count}",
         "toSchedule": "Ouvrir le planning"
+      },
+      "pay": {
+        "loading": "Vérification des moyens de paiement des acheteurs…",
+        "hint": "Comment les acheteurs paient cet article. Les paiements vont directement sur le portefeuille de votre entreprise, sans passer par Trientes.",
+        "readyTitle": "Les paiements sont connectés",
+        "ready": "La boutique « {merchant} » accepte les paiements en {unit}. Le bouton Acheter apparaît sur la fiche automatiquement dès que l’article est en stock.",
+        "noOffer": "La boutique « {merchant} » accepte les paiements en {unit}. Vous avez passé le prix — le bouton Acheter apparaît dès que le prix est défini en {unit}.",
+        "noPublicPrice": "Un prix négociable ou un prix sur demande n’a pas de bouton Acheter : il n’y a rien à payer tant que le prix n’est pas convenu.",
+        "mismatch": "Le prix est en {offer}, mais votre lien de paiement accepte {unit} — il n’y aura pas de bouton Acheter. Changez la devise du prix en {unit}.",
+        "toPrice": "Modifier le prix",
+        "none": "Les paiements ne sont pas encore connectés. Connectez-les pour obtenir un bouton Acheter, ou continuez sans paiement.",
+        "connect": "Connecter les paiements",
+        "ownerOnly": "Seul le propriétaire de l’entreprise peut connecter les paiements.",
+        "hidden": "Le lien de paiement de la boutique « {merchant} » est désactivé, il n’y a donc pas de bouton Acheter.",
+        "check": "Vérifier le lien de paiement",
+        "blockedKyb": "Les paiements s’ouvriront une fois que votre entreprise aura passé la vérification (KYB).",
+        "toKyb": "Aller à la vérification",
+        "cashNote": "Sans paiement, vous pouvez quand même vendre en caisse : la vente apparaît sur un reçu, et l’acheteur vous paie directement.",
+        "without": "Continuer sans paiement"
       }
     },
     "audio": {
@@ -8279,7 +8299,8 @@
     "lots": {
       "label": "Suivre les lots de ce produit",
       "hint": "Activé : le stock entrant indique le code de lot et la date de péremption, et la caisse vend à partir d’un lot choisi. Les lots expirés ne sont pas vendus et ne sont pas comptés comme disponibles."
-    }
+    },
+    "taxFromProfile": "Le taux de {percent}% est renseigné à partir du profil fiscal de votre pays — vérifiez qu’il s’applique à cet article."
   },
   "warehouses": {
     "title": "Entrepôts",

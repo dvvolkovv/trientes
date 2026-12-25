@@ -103,6 +103,7 @@ export function OfferForm({
   taxRegime = "UNSPECIFIED",
   countryCode = null,
   rateHint = null,
+  taxSuggested = null,
   onSaved,
   scope = null,
   licenseHold = null,
@@ -116,6 +117,11 @@ export function OfferForm({
   countryCode?: string | null;
   /** Подсказка ставок страны продавца: её считает сервер (`taxRateHints`, слайс HA). */
   rateHint?: CountryTaxView["rateHint"];
+  /**
+   * Ставка, подставленная новому предложению из профиля страны (слайс IT). Подстановка —
+   * подсказка, а не решение: рядом стоит строка, и продавец вправе её поменять (DR).
+   */
+  taxSuggested?: number | null;
   /** Тип позиции паспорта (слайс DG): он решает, какие единицы предлагать первыми. */
   productKind?: string;
   /** Занятия этого же предприятия: к одному из них абонемент можно сузить (ТЗ 11). */
@@ -454,6 +460,9 @@ export function OfferForm({
           {/* Ставка вне набора страны — названная нестыковка из ТЗ: она ничего не
               запрещает (решение HA), а говорит словами, что это стоит проверить. */}
           {taxReview ? <p className="text-[11.5px] leading-snug text-danger">{t("taxNeedsReview")}</p> : null}
+          {!initial.exists && taxSuggested !== null && tax.trim() === String(taxSuggested) ? (
+            <p className="text-[11.5px] leading-snug text-muted">{t("taxFromProfile", { percent: taxSuggested })}</p>
+          ) : null}
           <p className="text-[11px] leading-snug text-muted">{t("taxNote")}</p>
         </div>
       ) : (

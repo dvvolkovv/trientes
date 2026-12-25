@@ -6745,6 +6745,7 @@
         "formats": "Formaty",
         "place": "Gdzie jest sprzedawany",
         "offer": "Moja oferta",
+        "pay": "Płatność",
         "check": "Podgląd",
         "finish": "Opublikuj"
       },
@@ -6867,6 +6868,25 @@
         "slotsHint": "Dostępność zajęć to ich grafik: miejsca liczą się na każdą sesję osobno.",
         "slotCount": "Sesje w grafiku: {count}",
         "toSchedule": "Otwórz grafik"
+      },
+      "pay": {
+        "loading": "Sprawdzamy, jak kupujący będą płacić…",
+        "hint": "Jak kupujący płacą za ten produkt. Płatności trafiają bezpośrednio do Twojego firmowego portfela, z pominięciem Trientes.",
+        "readyTitle": "Płatności są podłączone",
+        "ready": "Sklep „{merchant}” przyjmuje płatności w {unit}. Przycisk Kup pojawia się na karcie sam, gdy towar jest na stanie.",
+        "noOffer": "Sklep „{merchant}” przyjmuje płatności w {unit}. Pominąłeś cenę — przycisk Kup pojawi się, gdy cena zostanie ustawiona w {unit}.",
+        "noPublicPrice": "Cena do negocjacji lub cena na zapytanie nie ma przycisku Kup: nie ma za co zapłacić, dopóki cena nie zostanie ustalona.",
+        "mismatch": "Cena jest w {offer}, ale Twój link do płatności przyjmuje {unit} — przycisku Kup nie będzie. Zmień walutę ceny na {unit}.",
+        "toPrice": "Zmień cenę",
+        "none": "Płatności nie są jeszcze podłączone. Podłącz je, aby mieć przycisk Kup, albo kontynuuj bez płatności.",
+        "connect": "Podłącz płatności",
+        "ownerOnly": "Tylko właściciel firmy może podłączyć płatności.",
+        "hidden": "Link do płatności sklepu „{merchant}” jest wyłączony, więc nie ma przycisku Kup.",
+        "check": "Sprawdź link do płatności",
+        "blockedKyb": "Płatności włączą się po pomyślnej weryfikacji firmy (KYB).",
+        "toKyb": "Przejdź do weryfikacji",
+        "cashNote": "Bez płatności nadal możesz sprzedawać przy kasie: sprzedaż trafia na paragon, a kupujący płaci Ci bezpośrednio.",
+        "without": "Kontynuuj bez płatności"
       }
     },
     "audio": {
@@ -8279,7 +8299,8 @@
     "lots": {
       "label": "Śledź partie tego produktu",
       "hint": "Włączone: przy przyjęciu towaru podajesz kod partii i datę ważności, a kasa sprzedaje z wybranej partii. Przeterminowane partie nie są sprzedawane i nie liczą się do dostępności."
-    }
+    },
+    "taxFromProfile": "Stawka {percent}% została pobrana z profilu podatkowego Twojego kraju — sprawdź, czy ma zastosowanie do tego produktu."
   },
   "warehouses": {
     "title": "Magazyny",

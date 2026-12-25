@@ -6745,6 +6745,7 @@
         "formats": "Formate",
         "place": "Wo es verkauft wird",
         "offer": "Mein Angebot",
+        "pay": "Zahlung",
         "check": "Vorschau",
         "finish": "Vorschau und veröffentlichen"
       },
@@ -6867,6 +6868,25 @@
         "slotsHint": "Die Verfügbarkeit einer Klasse ist ihr Zeitplan: Plätze werden pro Termin gezählt.",
         "slotCount": "Termine im Zeitplan: {count}",
         "toSchedule": "Zeitplan öffnen"
+      },
+      "pay": {
+        "loading": "Prüfe, wie Käufer bezahlen werden…",
+        "hint": "Wie Käufer für diesen Artikel bezahlen. Zahlungen gehen direkt in deine Unternehmenswallet, nicht über Trientes.",
+        "readyTitle": "Zahlungen sind verbunden",
+        "ready": "Shop „{merchant}“ akzeptiert Zahlungen in {unit}. Der Kaufen-Button erscheint auf der Karte automatisch, sobald der Artikel auf Lager ist.",
+        "noOffer": "Shop „{merchant}“ akzeptiert Zahlungen in {unit}. Du hast den Preis übersprungen – der Kaufen-Button erscheint, sobald der Preis in {unit} festgelegt ist.",
+        "noPublicPrice": "Ein verhandelbarer Preis oder Preis auf Anfrage hat keinen Kaufen-Button: Es gibt nichts zu bezahlen, bis der Preis vereinbart ist.",
+        "mismatch": "Der Preis ist in {offer}, aber dein Zahlungslink akzeptiert {unit} – es wird keinen Kaufen-Button geben. Ändere die Preiswährung auf {unit}.",
+        "toPrice": "Preis ändern",
+        "none": "Zahlungen sind noch nicht verbunden. Verbinde sie, um einen Kaufen-Button zu bekommen, oder mach ohne Zahlung weiter.",
+        "connect": "Zahlungen verbinden",
+        "ownerOnly": "Nur der Inhaber des Unternehmens kann Zahlungen verbinden.",
+        "hidden": "Der Zahlungslink des Shops „{merchant}“ ist ausgeschaltet, daher gibt es keinen Kaufen-Button.",
+        "check": "Zahlungslink prüfen",
+        "blockedKyb": "Zahlungen werden freigeschaltet, sobald dein Unternehmen die Verifizierung (KYB) bestanden hat.",
+        "toKyb": "Zur Verifizierung gehen",
+        "cashNote": "Ohne verbundene Zahlung kannst du trotzdem an der Kasse verkaufen: Der Verkauf kommt auf einen Beleg, und der Käufer zahlt dich direkt.",
+        "without": "Ohne Zahlung fortfahren"
       }
     },
     "audio": {
@@ -8279,7 +8299,8 @@
     "lots": {
       "label": "Chargen dieses Produkts verfolgen",
       "hint": "An: Eingehender Bestand erhält Chargencode und Mindesthaltbarkeitsdatum; die Kasse verkauft aus der gewählten Charge. Abgelaufene Chargen werden nicht verkauft und nicht als Verfügbarkeit gezählt."
-    }
+    },
+    "taxFromProfile": "Der Satz von {percent}% wird aus dem Steuerprofil deines Landes übernommen – prüfe, ob er für diesen Artikel gilt."
   },
   "warehouses": {
     "title": "Lager",

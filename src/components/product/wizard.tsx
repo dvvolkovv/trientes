@@ -28,6 +28,10 @@ import { PublishPanel, type SimilarRow } from "@/components/product/publish-pane
 import { hasBanned } from "@/lib/products/restrictions";
 import { OfferForm, type OfferInitial } from "@/components/offers/offer-form";
 import { emptyOfferInitial } from "@/lib/products/offer-defaults";
+import { wizardPayState } from "@/app/actions/product-pay-step";
+import type { PayStepState } from "@/lib/products/pay-step";
+import type { TaxRegime } from "@/lib/tax/vat";
+import type { CountryTaxView } from "@/lib/tax/company-tax-read";
 import { PolicySummary } from "@/components/policies/summary";
 import { POLICY_PRESETS } from "@/lib/policies/presets";
 import { policyForNewPassport, policyFromChoice, type PolicyRow } from "@/lib/policies/resolve";
@@ -120,6 +124,12 @@ export function ProductWizard({
   policies = [],
   imageAiReady = false,
   imageAiRemaining = 0,
+  payStep = false,
+  payCurrency = null,
+  kindTaxRates = {},
+  taxRegime = "UNSPECIFIED",
+  countryCode = null,
+  rateHint = null,
 }: {
   companyId: string;
   locale: string;
@@ -147,6 +157,16 @@ export function ProductWizard({
    */
   imageAiReady?: boolean;
   imageAiRemaining?: number;
+  /** Модуль приёма платежей включён (GS) — у мастера есть шаг «Оплата» (слайс IT). */
+  payStep?: boolean;
+  /** Валюта, в которой ссылка оплаты предприятия примет платёж: умолчание новой цены. */
+  payCurrency?: string | null;
+  /** Ставка налога из профиля страны по типу позиции; тип у мастера меняется на ходу. */
+  kindTaxRates?: Record<string, number | null>;
+  /** Те же налоговые входы, что у формы цены на странице паспорта (слайс DR, HA). */
+  taxRegime?: TaxRegime;
+  countryCode?: string | null;
+  rateHint?: CountryTaxView["rateHint"];
 }) {
   const t = useTranslations("cabinetProducts");
   const tp = useTranslations("products");
@@ -174,6 +194,8 @@ export function ProductWizard({
   const [savedMark, setSavedMark] = useState(false);
   const [info, setInfo] = useState<string | null>(null);
   const [offerDone, setOfferDone] = useState(Boolean(offer?.exists));
+  /** Состояние приёма платежей (слайс IT): спрашиваем при входе на шаг, после цены. */
+  const [payState, setPayState] = useState<PayStepState | null>(null);
   const [pending, start] = useTransition();
   const [showPreview, setShowPreview] = useState(false);
   // Виды занятия (слайс DY): плитки выбора и уже заведённые виды этого паспорта.
@@ -230,6 +252,7 @@ export function ProductWizard({
     // Шаг политики — только когда есть из чего выбирать: один шаблон переключать
     // нечем (правило DY), и цепочку тогда считает сервер.
     policyChoices: policies.length,
+    payStep,
   });
   const phases = phaseProgress(steps, step);
   // Студия картинок — только у заведённого черновика: до него паспорта ещё нет, и
@@ -350,6 +373,22 @@ export function ProductWizard({
         setAudio([]);
         setError(r && "reason" in r ? String(r.reason) : "not_found");
       }
+    });
+    return () => {
+      alive = false;
+    };
+  }, [step, passport, companyId]);
+
+  // Шаг «Оплата»: состояние считает сервер тем же правилом `buyable`, что карточка товара
+  // (FU), — уже зная сохранённую цену. Спрашиваем при каждом входе: цену могли поменять.
+  useEffect(() => {
+    if (step !== "pay" || !passport) return;
+    let alive = true;
+    setPayState(null);
+    void wizardPayState(companyId, passport.id).then((r) => {
+      if (!alive) return;
+      if (r.ok) setPayState(r.state);
+      else setError(r.reason);
     });
     return () => {
       alive = false;
@@ -531,7 +570,13 @@ export function ProductWizard({
   // Умолчания нового предложения — один набор на мастер и страницу паспорта
   // (`emptyOfferInitial`), и политика заполняет его названными значениями.
   const offerInitial: OfferInitial =
-    offer ?? emptyOfferInitial({ kind: shownKind, policy: resolvedPolicy.settings });
+    offer ??
+    emptyOfferInitial({
+      kind: shownKind,
+      policy: resolvedPolicy.settings,
+      payCurrency,
+      taxPercent: kindTaxRates[shownKind] ?? null,
+    });
 
   const previewName = mode === "sell" ? sellRow?.name ?? "" : v.name;
   const previewKind = shownKind;
@@ -952,6 +997,10 @@ export function ProductWizard({
                 productId={passport.id}
                 productKind={shownKind}
                 classOffers={classOffers}
+                taxRegime={taxRegime}
+                countryCode={countryCode}
+                rateHint={rateHint}
+                taxSuggested={offer ? null : (kindTaxRates[shownKind] ?? null)}
                 initial={offerInitial}
                 onSaved={() => {
                   setOfferDone(true);
@@ -959,6 +1008,14 @@ export function ProductWizard({
                 }}
               />
             </div>
+          ) : null}
+
+          {step === "pay" && passport ? (
+            <PayStepView
+              state={payState}
+              companyBase={companyBase}
+              onBackToPrice={() => go("offer")}
+            />
           ) : null}
 
           {step === "place" && passport ? (
@@ -1085,7 +1142,13 @@ export function ProductWizard({
               >
                 {pending
                   ? t("saving")
-                  : step === "offer"
+                  : step === "pay"
+                    ? // «Без оплаты» — та самая вторая кнопка выбора из ТЗ: «Подключить»
+                      // ведёт на экран приёма платежей, эта — дальше, ничего не записав.
+                      payState && (payState.kind === "none" || payState.kind === "hidden" || payState.kind === "blocked")
+                      ? t("wizard.pay.without")
+                      : t("wizard.next")
+                    : step === "offer"
                     ? // «Пропустить» у шага, где цена уже сохранена, было бы подписью-ложью
                       // (находка живого прогона BF у кнопки возврата задачи).
                       offerDone
@@ -1131,5 +1194,88 @@ export function ProductWizard({
       <p className="text-[11px] text-muted">{t("wizard.companyNote", { company: companyName })}</p>
     </div>
     </AiFindingsProvider>
+  );
+}
+
+/**
+ * Шаг «Оплата» (слайс IT, ТЗ «Путь продавца», шаг 4). Показывает, что будет с кнопкой
+ * «Купить», и ведёт туда, где это решается: ссылку ставит владелец на экране приёма
+ * платежей (CP), валюту цены — шаг цены. Своих полей у шага нет.
+ */
+function PayStepView({
+  state,
+  companyBase,
+  onBackToPrice,
+}: {
+  state: PayStepState | null;
+  companyBase: string;
+  onBackToPrice: () => void;
+}) {
+  const t = useTranslations("cabinetProducts");
+  if (state === null) return <p className="text-[13px] text-muted">{t("wizard.pay.loading")}</p>;
+  const connect = (
+    <Link href={`${companyBase}/payments`} className={`${ADMIN_BUTTON} block`}>
+      {t("wizard.pay.connect")}
+    </Link>
+  );
+  return (
+    <div className="space-y-3">
+      <p className="text-[13px] text-muted">{t("wizard.pay.hint")}</p>
+      {state.kind === "ready" ? (
+        <div className="rounded-[18px] border border-hairline p-3 space-y-1">
+          <p className="text-sm font-semibold">{t("wizard.pay.readyTitle")}</p>
+          <p className="text-[13px]">{t("wizard.pay.ready", { merchant: state.merchant, unit: state.linkUnit })}</p>
+        </div>
+      ) : null}
+      {state.kind === "no_offer" ? (
+        <div className="rounded-[18px] border border-hairline p-3 space-y-1">
+          <p className="text-sm font-semibold">{t("wizard.pay.readyTitle")}</p>
+          <p className="text-[13px]">{t("wizard.pay.noOffer", { merchant: state.merchant, unit: state.linkUnit })}</p>
+        </div>
+      ) : null}
+      {state.kind === "no_public_price" ? (
+        <div className="rounded-[18px] border border-hairline p-3 space-y-1">
+          <p className="text-sm font-semibold">{t("wizard.pay.readyTitle")}</p>
+          <p className="text-[13px]">{t("wizard.pay.noPublicPrice")}</p>
+        </div>
+      ) : null}
+      {state.kind === "mismatch" ? (
+        <div className="rounded-[18px] border border-danger/40 p-3 space-y-2">
+          <p className="text-[13px]">
+            {t("wizard.pay.mismatch", { offer: state.offerUnit, unit: state.linkUnit })}
+          </p>
+          <button type="button" onClick={onBackToPrice} className={`${ADMIN_BUTTON_SECONDARY} block w-full`}>
+            {t("wizard.pay.toPrice")}
+          </button>
+        </div>
+      ) : null}
+      {state.kind === "none" ? (
+        <div className="rounded-[18px] border border-hairline p-3 space-y-2">
+          <p className="text-[13px]">{t("wizard.pay.none")}</p>
+          {state.canConnect ? connect : <p className="text-[12px] text-muted">{t("wizard.pay.ownerOnly")}</p>}
+        </div>
+      ) : null}
+      {state.kind === "hidden" ? (
+        <div className="rounded-[18px] border border-hairline p-3 space-y-2">
+          <p className="text-[13px]">{t("wizard.pay.hidden", { merchant: state.merchant })}</p>
+          {state.canConnect ? (
+            <Link href={`${companyBase}/payments`} className={`${ADMIN_BUTTON} block`}>
+              {t("wizard.pay.check")}
+            </Link>
+          ) : (
+            <p className="text-[12px] text-muted">{t("wizard.pay.ownerOnly")}</p>
+          )}
+        </div>
+      ) : null}
+      {state.kind === "blocked" ? (
+        <div className="rounded-[18px] border border-hairline p-3 space-y-2">
+          <p className="text-[13px]">{t("wizard.pay.blockedKyb")}</p>
+          <Link href={companyBase} className={`${ADMIN_BUTTON_SECONDARY} block`}>
+            {t("wizard.pay.toKyb")}
+          </Link>
+        </div>
+      ) : null}
+      <p className="text-[11.5px] text-muted">{t("wizard.pay.cashNote")}</p>
+    </div>
   );
 }

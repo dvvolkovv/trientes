@@ -271,6 +271,51 @@ export function rateForActivity(profile: CountryTaxProfile | null, activity: Bus
   return general ? general.percent : null;
 }
 
+/**
+ * Виды деятельности, к которым относится тип позиции (слайс IT). Товар бывает и у лавки,
+ * и у пекарни, и у производства — поэтому кандидатов несколько, и выбирает их
+ * пересечение с тем, что владелец назвал сам (GS).
+ */
+const KIND_ACTIVITIES: Record<string, readonly BusinessActivity[]> = {
+  GOODS: ["goods", "food", "manufacturing"],
+  DIGITAL: ["goods"],
+  SERVICE: ["services", "lodging"],
+  BOOKING: ["lodging", "services"],
+  CLASS: ["classes"],
+  PASS: ["classes"],
+};
+
+/**
+ * Ставка, которую профиль страны предлагает **этой позиции** (ТЗ: «НДС подставляется из
+ * налогового профиля»). Подставляется только однозначное: у лавки, торгующей и едой, и
+ * вещами, ставки разные — и тогда числа нет вовсе, остаются плитки подсказки (выбор за
+ * продавцом, решение DR). Реестр в коде (DR) не подставляет: он подсказка, а не
+ * проверенный профиль. Режим не плательщика — ставки нет.
+ */
+export function rateForKind(
+  profile: CountryTaxProfile | null,
+  activities: readonly string[],
+  kind: string,
+  regime: TaxRegime,
+): number | null {
+  if (regime !== "VAT") return null;
+  if (!profile || profile.active === false || profile.taxRates.length === 0) return null;
+  const candidates = KIND_ACTIVITIES[kind] ?? [];
+  const named = activities.filter((a) => (candidates as readonly string[]).includes(a)) as BusinessActivity[];
+  const pool = named.length > 0 ? named : activities.length === 0 ? [...candidates] : [];
+  const rates = new Set<number>();
+  for (const a of pool) {
+    const r = rateForActivity(profile, a);
+    if (r !== null) rates.add(r);
+  }
+  if (rates.size === 1) return [...rates][0];
+  if (rates.size === 0) {
+    const general = profile.taxRates.find((r) => r.activities.length === 0);
+    return general ? general.percent : null;
+  }
+  return null;
+}
+
 export type ActivitySuggestion = { activity: BusinessActivity; percent: number | null };
 
 export type CompanyTaxSuggestion = {

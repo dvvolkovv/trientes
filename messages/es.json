@@ -6745,6 +6745,7 @@
         "formats": "Formatos",
         "place": "Dónde se vende",
         "offer": "Mi oferta",
+        "pay": "Pago",
         "check": "Vista previa",
         "finish": "Previsualizar y publicar"
       },
@@ -6867,6 +6868,25 @@
         "slotsHint": "La disponibilidad de una clase es su horario: las plazas se cuentan por sesión.",
         "slotCount": "Sesiones en el horario: {count}",
         "toSchedule": "Abrir el horario"
+      },
+      "pay": {
+        "loading": "Comprobando cómo pagarán los compradores…",
+        "hint": "Cómo pagan los compradores por este artículo. Los pagos van directamente a la wallet de tu empresa, no pasan por Trientes.",
+        "readyTitle": "Los pagos están conectados",
+        "ready": "La tienda «{merchant}» acepta pagos en {unit}. El botón Comprar aparece en la tarjeta automáticamente cuando el artículo está en stock.",
+        "noOffer": "La tienda «{merchant}» acepta pagos en {unit}. Saltaste el precio: el botón Comprar aparece cuando se establezca el precio en {unit}.",
+        "noPublicPrice": "Un precio negociable o precio bajo petición no tiene botón Comprar: no hay nada que pagar hasta que se acuerde el precio.",
+        "mismatch": "El precio está en {offer}, pero tu enlace de pago acepta {unit}: no habrá botón Comprar. Cambia la divisa del precio a {unit}.",
+        "toPrice": "Cambiar el precio",
+        "none": "Los pagos aún no están conectados. Conéctalos para obtener un botón Comprar, o continúa sin pago.",
+        "connect": "Conectar pagos",
+        "ownerOnly": "Solo el propietario de la empresa puede conectar los pagos.",
+        "hidden": "El enlace de pago de la tienda «{merchant}» está desactivado, por lo que no hay botón Comprar.",
+        "check": "Comprobar el enlace de pago",
+        "blockedKyb": "Los pagos se abrirán una vez que tu empresa pase la verificación (KYB).",
+        "toKyb": "Ir a la verificación",
+        "cashNote": "Sin pago conectado aún puedes vender en caja: la venta va en un recibo y el comprador te paga directamente.",
+        "without": "Continuar sin pago"
       }
     },
     "audio": {
@@ -8279,7 +8299,8 @@
     "lots": {
       "label": "Rastrear lotes de este producto",
       "hint": "Activado: el stock entrante indica su código de lote y fecha de consumo preferente, y la caja vende desde un lote elegido. Los lotes vencidos no se venden y no se contabilizan como disponibilidad."
-    }
+    },
+    "taxFromProfile": "El tipo {percent}% se rellena a partir del perfil fiscal de tu país; comprueba que se aplica a este artículo."
   },
   "warehouses": {
     "title": "Almacenes",

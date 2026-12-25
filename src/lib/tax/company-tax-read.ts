@@ -4,6 +4,7 @@
  */
 import { prisma } from "@/lib/prisma";
 import {
+  rateForKind,
   suggestForCompany,
   taxProfileFromRow,
   taxRateHints,
@@ -13,6 +14,7 @@ import {
   type VatFiling,
 } from "@/lib/tax/country-tax";
 import type { TaxRegime } from "@/lib/tax/vat";
+import { PRODUCT_KINDS } from "@/lib/products/kinds";
 
 /** Вид для клиентского компонента: даты строками, лишних полей нет. */
 export type CountryTaxView = {
@@ -94,6 +96,26 @@ export async function readRateHint(countryCode: string | null | undefined): Prom
   if (!/^[A-Z]{2}$/.test(code)) return null;
   const row = await prisma.countryProfile.findUnique({ where: { country: code }, select: SELECT });
   return taxRateHints(taxProfileFromRow(row), code);
+}
+
+/**
+ * Ставка, которую подставить **новому** предложению этой позиции (слайс IT): из
+ * проверенного профиля страны и только однозначная. Читают обе двери заведения цены —
+ * мастер и страница паспорта, — правило одно (`rateForKind`).
+ */
+export async function readKindTaxRates(company: {
+  countryCode: string | null;
+  taxRegime: TaxRegime;
+  activities: readonly string[];
+}): Promise<Record<string, number | null>> {
+  const out: Record<string, number | null> = {};
+  const code = (company.countryCode ?? "").trim().toUpperCase();
+  if (company.taxRegime !== "VAT" || !/^[A-Z]{2}$/.test(code)) return out;
+  const row = await prisma.countryProfile.findUnique({ where: { country: code }, select: SELECT });
+  const profile = taxProfileFromRow(row);
+  // Тип позиции у мастера меняется на ходу, поэтому считаем все шесть одним чтением.
+  for (const kind of PRODUCT_KINDS) out[kind] = rateForKind(profile, company.activities, kind, company.taxRegime);
+  return out;
 }
 
 /**

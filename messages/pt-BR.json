@@ -6745,6 +6745,7 @@
         "formats": "Formatos",
         "place": "Onde é vendido",
         "offer": "Minha oferta",
+        "pay": "Pagamento",
         "check": "Pré‑visualização",
         "finish": "Pré-visualizar e publicar"
       },
@@ -6867,6 +6868,25 @@
         "slotsHint": "A disponibilidade de uma turma é o seu cronograma: as vagas são contadas por sessão.",
         "slotCount": "Sessões no cronograma: {count}",
         "toSchedule": "Abrir cronograma"
+      },
+      "pay": {
+        "loading": "Verificando como os compradores vão pagar…",
+        "hint": "Como os compradores pagam por este item. Os pagamentos vão direto para a sua carteira empresarial, não passam pela Trientes.",
+        "readyTitle": "Pagamentos conectados",
+        "ready": "A loja “{merchant}” aceita pagamento em {unit}. O botão Comprar aparece no cartão automaticamente assim que o item estiver em estoque.",
+        "noOffer": "A loja “{merchant}” aceita pagamento em {unit}. Você pulou o preço — o botão Comprar aparece assim que o preço for definido em {unit}.",
+        "noPublicPrice": "Um preço negociável ou preço sob consulta não tem botão Comprar: não há nada a pagar até que o preço seja acordado.",
+        "mismatch": "O preço está em {offer}, mas o seu link de pagamento aceita {unit} — não haverá botão Comprar. Altere a moeda do preço para {unit}.",
+        "toPrice": "Alterar o preço",
+        "none": "Os pagamentos ainda não estão conectados. Conecte-os para ter um botão Comprar ou continue sem pagamento.",
+        "connect": "Conectar pagamentos",
+        "ownerOnly": "Somente o proprietário da empresa pode conectar pagamentos.",
+        "hidden": "O link de pagamento da loja “{merchant}” está desativado, então não há botão Comprar.",
+        "check": "Verificar o link de pagamento",
+        "blockedKyb": "Os pagamentos serão abertos assim que a sua empresa passar na verificação (KYB).",
+        "toKyb": "Ir para verificação",
+        "cashNote": "Sem pagamento conectado, você ainda pode vender no caixa: a venda sai em um comprovante e o comprador paga diretamente a você.",
+        "without": "Continuar sem pagamento"
       }
     },
     "audio": {
@@ -8279,7 +8299,8 @@
     "lots": {
       "label": "Controlar lotes deste produto",
       "hint": "Ligado: o estoque de entrada informa o código do lote e a data de validade, e o caixa vende de um lote escolhido. Lotes vencidos não são vendidos e não contam como disponibilidade."
-    }
+    },
+    "taxFromProfile": "A alíquota de {percent}% é preenchida a partir do perfil fiscal do seu país — verifique se ela se aplica a este item."
   },
   "warehouses": {
     "title": "Armazéns",

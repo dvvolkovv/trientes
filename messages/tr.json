@@ -6745,6 +6745,7 @@
         "formats": "Biçimler",
         "place": "Nerede satıldığı",
         "offer": "Teklifim",
+        "pay": "Ödeme",
         "check": "Önizleme",
         "finish": "Önizle ve yayımla"
       },
@@ -6867,6 +6868,25 @@
         "slotsHint": "Bir sınıfın kullanılabilirliği, programıdır: koltuklar oturum başına sayılır.",
         "slotCount": "Programdaki oturum sayısı: {count}",
         "toSchedule": "Programı aç"
+      },
+      "pay": {
+        "loading": "Alıcıların nasıl ödeme yapacağını kontrol ediyor…",
+        "hint": "Alıcıların bu ürün için nasıl ödeme yaptığı. Ödemeler Trientes üzerinden değil, doğrudan işletme cüzdanınıza gider.",
+        "readyTitle": "Ödemeler bağlandı",
+        "ready": "“{merchant}” mağazası {unit} ile ödeme kabul ediyor. Ürün stokta olduğunda Satın Al düğmesi kartta kendiliğinden görünür.",
+        "noOffer": "“{merchant}” mağazası {unit} ile ödeme kabul ediyor. Fiyatı atladınız — {unit} cinsinden fiyat belirlendiğinde Satın Al düğmesi görünür.",
+        "noPublicPrice": "Pazarlığa açık fiyat veya talep üzerine fiyat için Satın Al düğmesi yoktur: fiyat üzerinde anlaşılana kadar ödenecek bir şey yoktur.",
+        "mismatch": "Fiyat {offer} cinsinden, ancak ödeme bağlantınız {unit} kabul ediyor — Satın Al düğmesi olmayacak. Fiyat para birimini {unit} olarak değiştirin.",
+        "toPrice": "Fiyatı değiştir",
+        "none": "Ödemeler henüz bağlanmadı. Satın Al düğmesi almak için bağlayın veya ödemesiz devam edin.",
+        "connect": "Ödemeleri bağla",
+        "ownerOnly": "Yalnızca işletme sahibi ödemeleri bağlayabilir.",
+        "hidden": "“{merchant}” mağazasının ödeme bağlantısı kapalı, bu yüzden Satın Al düğmesi yok.",
+        "check": "Ödeme bağlantısını kontrol et",
+        "blockedKyb": "İşletmeniz doğrulamayı (KYB) geçtikten sonra ödemeler açılır.",
+        "toKyb": "Doğrulamaya git",
+        "cashNote": "Ödeme olmadan da kasadan satış yapabilirsiniz: satış fişe geçer ve alıcı size doğrudan ödeme yapar.",
+        "without": "Ödemesiz devam et"
       }
     },
     "audio": {
@@ -8279,7 +8299,8 @@
     "lots": {
       "label": "Bu ürünün partilerini takip et",
       "hint": "Açık: Gelen stok, parti kodu ve son tüketim tarihiyle etiketlenir ve kasa seçilen partiden satış yapar. Süresi dolmuş partiler satılmaz ve mevcut sayılmaz."
-    }
+    },
+    "taxFromProfile": "{percent}% oranı ülkenizin vergi profilinden doldurulmuştur — bu ürün için geçerli olduğunu kontrol edin."
   },
   "warehouses": {
     "title": "Depolar",

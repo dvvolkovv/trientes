@@ -6745,6 +6745,7 @@
         "formats": "Formats",
         "place": "Where it is sold",
         "offer": "My offer",
+        "pay": "Payment",
         "check": "Preview",
         "finish": "Publish"
       },
@@ -6867,6 +6868,25 @@
         "slotsHint": "Availability of a class is its schedule: seats are counted per session.",
         "slotCount": "Sessions in the schedule: {count}",
         "toSchedule": "Open the schedule"
+      },
+      "pay": {
+        "loading": "Checking how buyers will pay…",
+        "hint": "How buyers pay for this item. Payments go straight to your business wallet, not through Trientes.",
+        "readyTitle": "Payments are connected",
+        "ready": "Shop “{merchant}” accepts payment in {unit}. The Buy button appears on the card by itself once the item is in stock.",
+        "noOffer": "Shop “{merchant}” accepts payment in {unit}. You skipped the price — the Buy button appears once the price is set in {unit}.",
+        "noPublicPrice": "A negotiable price or price on request has no Buy button: there is nothing to pay until the price is agreed.",
+        "mismatch": "The price is in {offer}, but your payment link accepts {unit} — there will be no Buy button. Change the price currency to {unit}.",
+        "toPrice": "Change the price",
+        "none": "Payments are not connected yet. Connect them to get a Buy button, or continue without payment.",
+        "connect": "Connect payments",
+        "ownerOnly": "Only the owner of the business can connect payments.",
+        "hidden": "The payment link of shop “{merchant}” is switched off, so there is no Buy button.",
+        "check": "Check the payment link",
+        "blockedKyb": "Payments open once your business passes verification (KYB).",
+        "toKyb": "Go to verification",
+        "cashNote": "Without payment you can still sell at the till: the sale goes on a receipt, and the buyer pays you directly.",
+        "without": "Continue without payment"
       }
     },
     "audio": {
@@ -8279,7 +8299,8 @@
     "lots": {
       "label": "Track batches of this product",
       "hint": "On: incoming stock names its batch code and best-before date, and the till sells from a chosen batch. Expired batches are not sold and are not counted as availability."
-    }
+    },
+    "taxFromProfile": "Rate {percent}% is filled in from your country’s tax profile — check that it applies to this item."
   },
   "warehouses": {
     "title": "Warehouses",
