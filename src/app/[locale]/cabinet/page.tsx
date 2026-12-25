@@ -61,7 +61,7 @@ export default async function CabinetPage({
   const isStaff = isStaffRole(user.role as ViewerRole);
   const userId = user.id;
 
-  const [feedUnread, feedTotal, cases, companies, coins, exchanges, messages, unread, subscriptions, priceAlerts, geoAlerts, receipts, proChats, orders, classes, passes, courses, minis, companyInvites, productInvites, priceRequests, offers, offerUnread, referrals, support, selfEmployedDocs, advisorClients] =
+  const [feedUnread, feedTotal, cases, companies, coins, exchanges, messages, unread, subscriptions, priceAlerts, geoAlerts, receipts, proChats, orders, classes, passes, courses, minis, companyInvites, productInvites, priceRequests, offers, offerUnread, referrals, support, selfEmployedDocs, advisorClients, certificates] =
     await Promise.all([
       // Общий поток (слайс GH): число на плитке — непрочитанное, значок — оно же.
       prisma.userNotification.count({ where: { userId, readAt: null } }),
@@ -143,6 +143,9 @@ export default async function CabinetPage({
       // человека есть право `tax`. Считается без профилей стран и закрытых месяцев —
       // плитка рисуется на каждом показе хаба (дефект производительности AD).
       countAdvisorClients(userId),
+      // Подарочные сертификаты (слайс IU): все добавленные, включая потраченные — это
+      // история владельца, как абонементы.
+      prisma.giftCertificate.count({ where: { holderUserId: userId } }),
     ]);
 
   // Контекст специалиста появляется вместе со строкой профиля, а не с его
@@ -187,6 +190,7 @@ export default async function CabinetPage({
     support,
     selfEmployedDocs,
     advisorClients,
+    certificates,
   };
 
   // Хаб клиента (слайс IO): около восьми основных плиток, остальное — под раскрытием.

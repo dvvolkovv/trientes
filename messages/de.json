@@ -2459,7 +2459,8 @@
       "accounting": "Buchhaltung",
       "staff": "Mitarbeitende und Verträge",
       "timesheet": "Stundenzettel und Abrechnungen",
-      "returns": "Rendite"
+      "returns": "Rendite",
+      "certificates": "Geschenkgutscheine"
     },
     "tileUnit": {
       "points": "{count} auf der Karte",
@@ -2493,7 +2494,8 @@
       "accounting": "Dokumente in 30 Tagen",
       "staff": "laufende Verträge",
       "timesheet": "Personen in diesem Monat",
-      "returns": "wartet auf Antwort"
+      "returns": "wartet auf Antwort",
+      "certificates": "aktiv"
     },
     "tileEmpty": "noch nichts",
     "tileBadge": {
@@ -3160,7 +3162,8 @@
         "referrals": "Von dir erstellte Links und was daraus geworden ist",
         "selfEmployed": "Rechnungen, Belege, Ausgaben und ein Bericht für deinen Berater",
         "advisorClients": "Unternehmen, für die Sie die Buchführung übernehmen: Einreichungsfristen und abgeschlossene Monate",
-        "payments": "Wallet, Link, QR und Widget — kein Unternehmen nötig"
+        "payments": "Wallet, Link, QR und Widget — kein Unternehmen nötig",
+        "certificates": "Kontostand und Verlauf deiner Gutscheine"
       },
       "ctx": {
         "client": "Ich bin Kunde",
@@ -5453,6 +5456,12 @@
       "accepted": {
         "subject": "Dein Geschenk wurde angenommen",
         "text": "«{title}» ist jetzt bei {who}."
+      }
+    },
+    "certificates": {
+      "issued": {
+        "subject": "Dein Geschenkgutschein von {company}",
+        "body": "Ein Geschenkgutschein von {company} über {amount}.\n\nCode: {code}\n\nNenne den Code an der Kasse, um damit zu bezahlen – er kann teilweise eingelöst werden. Gültig bis {until}. Füge ihn deinem Trientes Konto hinzu, um zu sehen, wie viel übrig ist."
       }
     }
   },
@@ -8811,7 +8820,9 @@
       "TIMESHEET_EXPORTED": "Stundenzettel exportiert",
       "RETURN_DISPUTE_SETTLED": "Trientes hat den Streit beigelegt — Beleg storniert",
       "ACCOUNTING_PERIOD_CLOSED": "Buchungsmonat geschlossen",
-      "ACCOUNTING_PERIOD_REOPENED": "Buchungsmonat wieder geöffnet"
+      "ACCOUNTING_PERIOD_REOPENED": "Buchungsmonat wieder geöffnet",
+      "CERTIFICATE_ISSUED": "Geschenkgutschein ausgestellt",
+      "CERTIFICATE_CANCELLED": "Geschenkgutschein storniert"
     },
     "platformActor": "Entscheidung von Trientes"
   },
@@ -9809,7 +9820,8 @@
       "CARD": "Karte",
       "TRANSFER": "Überweisung",
       "CRYPTO": "Krypto",
-      "OTHER": "Sonstiges"
+      "OTHER": "Sonstiges",
+      "CERTIFICATE": "Geschenkgutschein"
     },
     "coin": "Coin",
     "coinAmount": "Betrag in Coin",
@@ -9873,7 +9885,14 @@
       "unauth": "Bitte melde dich erneut an.",
       "warehouse_unknown": "Dieses Regal ist nicht verfügbar.",
       "lot_recalled": "Diese Charge wurde vom Hersteller zurückgerufen und darf nicht verkauft werden. Wähle eine andere Charge.",
-      "period_closed": "Der Monat dieser Quittung ist vom Buchhalter geschlossen – öffnen Sie den Monat wieder, um sie zu stornieren."
+      "period_closed": "Der Monat dieser Quittung ist vom Buchhalter geschlossen – öffnen Sie den Monat wieder, um sie zu stornieren.",
+      "certificate_code_invalid": "Das sieht nicht wie ein Gutscheincode aus. Er hat das Format TRN-XXXX-XXXX.",
+      "certificate_unknown": "Kein Gutschein dieses Unternehmens hat diesen Code.",
+      "certificate_spent": "Auf diesem Gutschein ist nichts mehr drauf.",
+      "certificate_expired": "Dieser Gutschein ist abgelaufen und kann nicht mehr verwendet werden.",
+      "certificate_cancelled": "Dieser Gutschein wurde vom Unternehmen storniert.",
+      "certificate_currency": "Der Gutschein ist in einer anderen Währung als dieser Beleg – Währungen werden niemals umgerechnet.",
+      "certificate_changed": "Der Gutschein hat sich geändert, während der Beleg erfasst wurde – prüfe ihn noch einmal."
     },
     "openCustomer": "Kundenkarte",
     "payAddress": "Empfangsadresse",
@@ -9891,7 +9910,26 @@
     "lotExpires": "mindestens haltbar bis {date}",
     "lotExpired": "abgelaufen am {date}",
     "lotNone": "Von diesem Produkt liegen noch keine Chargen im Regal. Erfasse zuerst einen Wareneingang mit Charge auf der Seite Lager.",
-    "lotRecalled": "zurückgerufen"
+    "lotRecalled": "zurückgerufen",
+    "certificate": {
+      "heading": "Geschenkgutschein",
+      "check": "Prüfen",
+      "addLinesFirst": "Füge zuerst Positionen zum Beleg hinzu – dann kann der Code mit der Gesamtsumme abgeglichen werden.",
+      "applied": "Gutschein-Nr. {number}: {amount} wird belastet, {balance} bleibt darauf.",
+      "covers": "Der Gutschein deckt den gesamten Beleg ab.",
+      "rest": "Noch zu zahlen: {rest} – wähle unten, wie.",
+      "line": "Gutschein-Nr. {number}",
+      "error": {
+        "certificate_code_invalid": "Das sieht nicht wie ein Gutscheincode aus. Er hat das Format TRN-XXXX-XXXX.",
+        "certificate_unknown": "Kein Gutschein dieses Unternehmens hat diesen Code.",
+        "certificate_spent": "Auf diesem Gutschein ist nichts mehr drauf.",
+        "certificate_expired": "Dieser Gutschein ist abgelaufen und kann nicht mehr verwendet werden.",
+        "certificate_cancelled": "Dieser Gutschein wurde vom Unternehmen storniert.",
+        "certificate_currency": "Der Gutschein ist in einer anderen Währung als dieser Beleg – Währungen werden niemals umgerechnet.",
+        "forbidden": "Du hast keinen Zugriff auf die Kasse.",
+        "unauth": "Melde dich erneut an."
+      }
+    }
   },
   "receipt": {
     "title": "Beleg",
@@ -9916,7 +9954,8 @@
       "CARD": "Karte",
       "TRANSFER": "Überweisung",
       "CRYPTO": "Krypto",
-      "OTHER": "Sonstiges"
+      "OTHER": "Sonstiges",
+      "CERTIFICATE": "Geschenkgutschein"
     },
     "inCoin": "In Coin",
     "payAddress": "Empfangsadresse",
@@ -9944,7 +9983,9 @@
       "link_expired": "Der Link ist abgelaufen. Bitte den Verkäufer, den QR-Code erneut zu zeigen."
     },
     "lotLine": "Charge {code}",
-    "lotExpires": "mindestens haltbar bis {date}"
+    "lotExpires": "mindestens haltbar bis {date}",
+    "certificatePaid": "Mit Geschenkgutschein Nr. {number} bezahlt",
+    "certificateReturned": "Auf Geschenkgutschein Nr. {number} zurückgebucht"
   },
   "cabinetReports": {
     "title": "Berichte",
@@ -9993,7 +10034,8 @@
       "CARD": "Karte",
       "TRANSFER": "Überweisung",
       "CRYPTO": "Krypto",
-      "OTHER": "Sonstiges"
+      "OTHER": "Sonstiges",
+      "CERTIFICATE": "Geschenkgutschein"
     },
     "exportHeading": "Exportieren",
     "exportHint": "Zwei Dateien für den gewählten Zeitraum: eine Zeile pro Beleg oder eine Zeile pro Belegposition. CSV, UTF-8, Spaltennamen auf Englisch, damit jedes Buchhaltungstool sie lesen kann.",
@@ -10206,7 +10248,8 @@
       "CARD": "Karte",
       "TRANSFER": "Banküberweisung",
       "CRYPTO": "Krypto",
-      "OTHER": "Sonstiges"
+      "OTHER": "Sonstiges",
+      "CERTIFICATE": "Geschenkgutschein"
     },
     "priority": {
       "LOW": "Niedrig",
@@ -13690,7 +13733,8 @@
       "payable": "Abrechnung mit Lieferanten",
       "cryptoAssets": "Krypto-Assets",
       "cash": "Kasse und Bank",
-      "inventoryDiff": "Bestandsdifferenzen"
+      "inventoryDiff": "Bestandsdifferenzen",
+      "giftCertificates": "Verbindlichkeiten aus Geschenkgutscheinen"
     },
     "docKind": {
       "SALE": "Kassenbon",
@@ -13701,7 +13745,9 @@
       "STOCK_TRANSFER": "Umlagerung",
       "CRYPTO_RECEIPT": "Coin eingegangen",
       "CRYPTO_CONVERSION": "Coin umgetauscht",
-      "CRYPTO_WITHDRAWAL": "Coin abgehoben"
+      "CRYPTO_WITHDRAWAL": "Coin abgehoben",
+      "CERT_ISSUE": "Geschenkgutschein ausgestellt",
+      "CERT_CANCEL": "Geschenkgutschein storniert"
     },
     "reason": {
       "revenue": "Umsatz",
@@ -13711,7 +13757,10 @@
       "stock_out": "abgeschrieben",
       "stock_adjust": "Korrektur",
       "crypto_in": "Coin eingegangen",
-      "crypto_out": "Coin abgegangen"
+      "crypto_out": "Coin abgegangen",
+      "cert_issue": "Gutschein verkauft",
+      "cert_redeem": "mit Gutschein bezahlt",
+      "cert_cancel": "Zertifikatsguthaben zurückgegeben"
     },
     "posting": {
       "line": "{debit} ← {credit}"
@@ -14938,6 +14987,18 @@
         "s2": "Warte auf die Entscheidungsfreigabe — sie wird von einer Person getroffen.",
         "s3": "Lies den Grund, falls sie abgelehnt wird, und schick sie erneut ab.",
         "s4": "Sieh zu, wie die Karte im Showcase und auf der Karte live geht."
+      },
+      "co-certificates": {
+        "why": "Zertifikate über einen Betrag, den der Inhaber bei deiner Kasse in Teilen ausgibt.",
+        "s1": "Zertifikat ausstellen: Betrag, Währung, Gültigkeit und wie es bezahlt wurde.",
+        "s2": "Gib den Code dem Käufer – oder gib eine E-Mail ein und wir senden ihn.",
+        "s3": "An der Kasse den Code eingeben: Das Zertifikat zahlt den Beleg ganz oder teilweise."
+      },
+      "me-certificates": {
+        "why": "Geschenkgutscheine, die du erhalten hast: was übrig ist und bis wann.",
+        "s1": "Füge das Zertifikat mit dem Code aus dem Schreiben hinzu.",
+        "s2": "Nenne den Code an der Kasse – er zahlt den Beleg ganz oder teilweise.",
+        "s3": "Beobachte hier Guthaben und Ablaufdatum."
       }
     }
   },
@@ -15181,5 +15242,85 @@
     "register": "Konto erstellen",
     "signIn": "Anmelden",
     "notNow": "Nicht jetzt"
+  },
+  "cabinetCertificates": {
+    "title": "Geschenkgutscheine",
+    "subtitle": "Verkaufe Gutscheine über einen Betrag. Der Inhaber gibt sie bis zum Ablaufdatum in Teilen an deiner Kasse aus.",
+    "liability": "Noch offen auf laufenden Zertifikaten: {amounts}. Das ist eine Verbindlichkeit des Unternehmens, kein Umsatz – Umsatz entsteht durch die Belege, die sie bezahlen.",
+    "viewOnly": "Du kannst Zertifikate ansehen, aber Ausstellen und Stornieren erfordert Zugriff auf die Kasse.",
+    "empty": "Noch keine Zertifikate ausgestellt.",
+    "accountingNote": "Ein verkauftes Zertifikat wird als Verpflichtung verbucht, und Umsatz entsteht erst, wenn es ausgegeben wird. Wie die Umsatzsteuer auf Zertifikate in deinem Land angewendet wird, ist eine Frage für deinen Steuerberater.",
+    "form": {
+      "heading": "Zertifikat ausstellen",
+      "amount": "Betrag",
+      "currency": "Währung",
+      "months": "Gültig für, Monate",
+      "payment": "Wie es bezahlt wurde",
+      "email": "E-Mail des Empfängers (optional)",
+      "name": "Name des Empfängers (optional)",
+      "hint": "Der Code wird einmal angezeigt. Wenn du eine E-Mail angibst, senden wir den Code dorthin; ohne musst du ihn dem Käufer selbst mitteilen.",
+      "submit": "Zertifikat ausstellen",
+      "saving": "Wird ausgestellt…"
+    },
+    "issued": {
+      "heading": "Zertifikat Nr. {number} ausgestellt",
+      "once": "Schreibe den Code auf oder gib ihn jetzt weiter – wir zeigen ihn nicht noch einmal an.",
+      "until": "Gültig bis {until}.",
+      "emailed": "Der Code wurde per E-Mail an den Empfänger gesendet.",
+      "notEmailed": "Es wurde keine E-Mail gesendet – gib den Code dem Käufer selbst weiter.",
+      "another": "Weiteres Zertifikat ausstellen"
+    },
+    "cancel": {
+      "open": "Zertifikat stornieren",
+      "reason": "Grund",
+      "hint": "Stornieren schließt das Zertifikat endgültig. Erstatte den Restbetrag selbst an den Inhaber – die Plattform bewegt kein Geld.",
+      "confirm": "Stornierung bestätigen"
+    },
+    "error": {
+      "amount_invalid": "Gib einen Betrag bis 10.000 mit höchstens zwei Dezimalstellen ein.",
+      "currency_invalid": "Wähle eine Währung aus der Liste.",
+      "months_invalid": "Gib eine ganze Monatszahl von 1 bis 60 ein.",
+      "payment_invalid": "Wähle, wie das Zertifikat bezahlt wurde.",
+      "email_invalid": "Diese E-Mail-Adresse sieht nicht richtig aus.",
+      "daily_limit": "Zu viele Zertifikate heute – versuch es morgen noch einmal.",
+      "reason_required": "Sag kurz, warum das Zertifikat storniert wird.",
+      "already_cancelled": "Dieses Zertifikat ist bereits storniert.",
+      "not_found": "Zertifikat nicht gefunden.",
+      "forbidden": "Du hast keinen Zugriff auf die Kasse.",
+      "unauth": "Melde dich erneut an."
+    },
+    "state": {
+      "active": "Aktiv",
+      "spent": "Verbraucht",
+      "expired": "Abgelaufen",
+      "cancelled": "Storniert"
+    },
+    "row": {
+      "title": "Zertifikat Nr. {number}",
+      "of": "über {amount}",
+      "until": "gültig bis {until}",
+      "issuedTo": "Ausgestellt für: {who}",
+      "cancelReason": "Storniert: {reason}",
+      "history": "Belastungen: {count}",
+      "receipt": "Beleg Nr. {number}",
+      "reversed": "zurückgebucht"
+    }
+  },
+  "myCertificates": {
+    "title": "Meine Geschenkgutscheine",
+    "subtitle": "Was auf jedem Gutschein übrig ist, bis wann er gültig ist und wo er ausgegeben wurde.",
+    "addTitle": "Gutschein per Code hinzufügen",
+    "add": "Gutschein hinzufügen",
+    "added": "Der Gutschein ist in deinem Konto.",
+    "empty": "Du hast noch keine Gutscheine hinzugefügt.",
+    "note": "Der Code ist das, womit an der Kasse bezahlt wird: Sag ihn der Kassiererin oder dem Kassierer. Ihn hier hinzuzufügen zeigt dir nur das Guthaben – jeder, der den Code kennt, kann ihn weiterhin ausgeben, also halte ihn geheim.",
+    "rowTitle": "{company} · Nr. {number}",
+    "error": {
+      "certificate_code_invalid": "Das sieht nicht wie ein Gutscheincode aus. Er hat das Format TRN-XXXX-XXXX.",
+      "certificate_unknown": "Kein Gutschein hat diesen Code.",
+      "already_yours": "Dieser Gutschein ist bereits in deinem Konto.",
+      "already_held": "Jemand hat diesen Gutschein bereits zu seinem Konto hinzugefügt.",
+      "unauth": "Melde dich erneut an."
+    }
   }
 }

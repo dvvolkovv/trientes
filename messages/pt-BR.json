@@ -2459,7 +2459,8 @@
       "accounting": "Contabilidade",
       "staff": "Equipe e contratos",
       "timesheet": "Folha de ponto e lançamentos",
-      "returns": "Devoluções"
+      "returns": "Devoluções",
+      "certificates": "Vales-presente"
     },
     "tileUnit": {
       "points": "{count} no mapa",
@@ -2493,7 +2494,8 @@
       "accounting": "documentos em 30 dias",
       "staff": "contratos em vigor",
       "timesheet": "pessoas neste mês",
-      "returns": "aguardando resposta"
+      "returns": "aguardando resposta",
+      "certificates": "ativos"
     },
     "tileEmpty": "ainda nada",
     "tileBadge": {
@@ -3160,7 +3162,8 @@
         "referrals": "Links que você criou e o que veio deles",
         "selfEmployed": "Faturas, recibos, despesas e um relatório para o seu consultor",
         "advisorClients": "Empresas cuja contabilidade você faz: prazos de entrega e meses encerrados",
-        "payments": "Carteira, link, QR e widget — sem empresa necessária"
+        "payments": "Carteira, link, QR e widget — sem empresa necessária",
+        "certificates": "Saldo e histórico dos seus vales-presente"
       },
       "ctx": {
         "client": "Sou cliente",
@@ -5453,6 +5456,12 @@
       "accepted": {
         "subject": "Seu presente foi aceito",
         "text": "«{title}» agora está com {who}."
+      }
+    },
+    "certificates": {
+      "issued": {
+        "subject": "Seu vale-presente de {company}",
+        "body": "Um vale-presente de {company} no valor de {amount}.\n\nCódigo: {code}\n\nInforme o código no caixa para pagar com ele — pode ser usado em partes. Válido até {until}. Adicione-o ao seu painel Trientes para ver o saldo restante."
       }
     }
   },
@@ -8811,7 +8820,9 @@
       "TIMESHEET_EXPORTED": "Planilha de horas exportada",
       "RETURN_DISPUTE_SETTLED": "A Trientes resolveu a disputa — recibo cancelado",
       "ACCOUNTING_PERIOD_CLOSED": "Mês contábil fechado",
-      "ACCOUNTING_PERIOD_REOPENED": "Mês contábil reaberto"
+      "ACCOUNTING_PERIOD_REOPENED": "Mês contábil reaberto",
+      "CERTIFICATE_ISSUED": "Vale-presente emitido",
+      "CERTIFICATE_CANCELLED": "Vale-presente cancelado"
     },
     "platformActor": "Decisão da Trientes"
   },
@@ -9809,7 +9820,8 @@
       "CARD": "Cartão",
       "TRANSFER": "Transferência",
       "CRYPTO": "Cripto",
-      "OTHER": "Outro"
+      "OTHER": "Outro",
+      "CERTIFICATE": "Vale-presente"
     },
     "coin": "Moeda",
     "coinAmount": "Quantidade na moeda",
@@ -9873,7 +9885,14 @@
       "unauth": "Por favor, faça login novamente.",
       "warehouse_unknown": "Essa prateleira não está disponível.",
       "lot_recalled": "Este lote foi recolhido pelo fabricante e não pode ser vendido. Escolha outro lote.",
-      "period_closed": "O mês deste comprovante está fechado pelo contador — reabra o mês para poder cancelá-lo."
+      "period_closed": "O mês deste comprovante está fechado pelo contador — reabra o mês para poder cancelá-lo.",
+      "certificate_code_invalid": "Isso não parece um código de vale-presente. Ele tem o formato TRN-XXXX-XXXX.",
+      "certificate_unknown": "Nenhum vale-presente dessa empresa tem esse código.",
+      "certificate_spent": "Este vale-presente não tem mais saldo.",
+      "certificate_expired": "Este vale-presente expirou e não pode mais ser usado.",
+      "certificate_cancelled": "Este vale-presente foi cancelado pela empresa.",
+      "certificate_currency": "O vale-presente está em uma moeda diferente deste recibo — moedas nunca são convertidas.",
+      "certificate_changed": "O vale-presente foi alterado enquanto o recibo estava sendo registrado — verifique novamente."
     },
     "openCustomer": "Ficha do cliente",
     "payAddress": "Endereço de recebimento",
@@ -9891,7 +9910,26 @@
     "lotExpires": "válido até {date}",
     "lotExpired": "vencido em {date}",
     "lotNone": "Ainda não há lotes deste produto na prateleira. Registre uma entrada com lote primeiro na página Armazéns.",
-    "lotRecalled": "recolhido"
+    "lotRecalled": "recolhido",
+    "certificate": {
+      "heading": "Vale-presente",
+      "check": "Verificar",
+      "addLinesFirst": "Adicione itens ao recibo primeiro — depois o código poderá ser verificado em relação ao total.",
+      "applied": "Vale-presente nº {number}: {amount} será debitado, {balance} continuará nele.",
+      "covers": "O vale-presente cobre o recibo inteiro.",
+      "rest": "Restante a pagar: {rest} — escolha abaixo como pagar.",
+      "line": "Vale-presente nº {number}",
+      "error": {
+        "certificate_code_invalid": "Isso não parece um código de vale-presente. Ele tem o formato TRN-XXXX-XXXX.",
+        "certificate_unknown": "Nenhum vale-presente dessa empresa tem esse código.",
+        "certificate_spent": "Este vale-presente não tem mais saldo.",
+        "certificate_expired": "Este vale-presente expirou e não pode mais ser usado.",
+        "certificate_cancelled": "Este vale-presente foi cancelado pela empresa.",
+        "certificate_currency": "O vale-presente está em uma moeda diferente deste recibo — moedas nunca são convertidas.",
+        "forbidden": "Você não tem acesso ao caixa.",
+        "unauth": "Entre novamente."
+      }
+    }
   },
   "receipt": {
     "title": "Recibo",
@@ -9916,7 +9954,8 @@
       "CARD": "Cartão",
       "TRANSFER": "Transferência",
       "CRYPTO": "Cripto",
-      "OTHER": "Outro"
+      "OTHER": "Outro",
+      "CERTIFICATE": "Vale-presente"
     },
     "inCoin": "Em moeda",
     "payAddress": "Endereço de recebimento",
@@ -9944,7 +9983,9 @@
       "link_expired": "O link expirou. Peça ao vendedor para mostrar o código QR novamente."
     },
     "lotLine": "Lote {code}",
-    "lotExpires": "melhor antes de {date}"
+    "lotExpires": "melhor antes de {date}",
+    "certificatePaid": "Pago com vale-presente nº {number}",
+    "certificateReturned": "Devolvido para o vale-presente nº {number}"
   },
   "cabinetReports": {
     "title": "Relatórios",
@@ -9993,7 +10034,8 @@
       "CARD": "Cartão",
       "TRANSFER": "Transferência",
       "CRYPTO": "Cripto",
-      "OTHER": "Outro"
+      "OTHER": "Outro",
+      "CERTIFICATE": "Vale-presente"
     },
     "exportHeading": "Exportar",
     "exportHint": "Dois arquivos para o período selecionado: uma linha por recibo, ou uma linha por item do recibo. CSV, UTF-8, nomes de colunas em inglês para que qualquer ferramenta contábil possa lê-los.",
@@ -10206,7 +10248,8 @@
       "CARD": "Cartão",
       "TRANSFER": "Transferência bancária",
       "CRYPTO": "Cripto",
-      "OTHER": "Outro"
+      "OTHER": "Outro",
+      "CERTIFICATE": "Vale-presente"
     },
     "priority": {
       "LOW": "Baixa",
@@ -13690,7 +13733,8 @@
       "payable": "Acertos com fornecedores",
       "cryptoAssets": "Criptoativos",
       "cash": "Caixa e bancos",
-      "inventoryDiff": "Falta e sobra de estoque"
+      "inventoryDiff": "Falta e sobra de estoque",
+      "giftCertificates": "Obrigações de vales-presente"
     },
     "docKind": {
       "SALE": "Cupom de venda",
@@ -13701,7 +13745,9 @@
       "STOCK_TRANSFER": "Transferência de estoque",
       "CRYPTO_RECEIPT": "Moeda recebida",
       "CRYPTO_CONVERSION": "Moeda convertida",
-      "CRYPTO_WITHDRAWAL": "Moeda retirada"
+      "CRYPTO_WITHDRAWAL": "Moeda retirada",
+      "CERT_ISSUE": "Vale-presente emitido",
+      "CERT_CANCEL": "Vale-presente cancelado"
     },
     "reason": {
       "revenue": "receita",
@@ -13711,7 +13757,10 @@
       "stock_out": "baixado",
       "stock_adjust": "correção",
       "crypto_in": "moeda recebida",
-      "crypto_out": "moeda enviada"
+      "crypto_out": "moeda enviada",
+      "cert_issue": "vale-presente vendido",
+      "cert_redeem": "pago com certificado",
+      "cert_cancel": "saldo do certificado devolvido"
     },
     "posting": {
       "line": "{debit} ← {credit}"
@@ -14938,6 +14987,18 @@
         "s2": "Aguarde a decisão sobre a listagem — ela é tomada por uma pessoa.",
         "s3": "Leia o motivo se for recusado e envie novamente.",
         "s4": "Veja o card entrar no ar na vitrine e no mapa."
+      },
+      "co-certificates": {
+        "why": "Certificados por um valor que o portador gasta no seu caixa em partes.",
+        "s1": "Emita um certificado: valor, moeda, validade e como foi pago.",
+        "s2": "Entregue o código ao comprador — ou informe um e-mail e nós o enviaremos.",
+        "s3": "No caixa, informe o código: o certificado paga todo o recibo ou parte dele."
+      },
+      "me-certificates": {
+        "why": "Vales-presente que você recebeu: o que resta e até quando.",
+        "s1": "Adicione o certificado com o código da mensagem.",
+        "s2": "Informe o código no caixa — ele paga todo o recibo ou parte dele.",
+        "s3": "Acompanhe aqui o saldo e a data de validade."
       }
     }
   },
@@ -15181,5 +15242,85 @@
     "register": "Criar uma conta",
     "signIn": "Entrar",
     "notNow": "Agora não"
+  },
+  "cabinetCertificates": {
+    "title": "Vales-presente",
+    "subtitle": "Venda certificados por um valor. O portador os gasta no seu caixa em partes até a data de validade.",
+    "liability": "Ainda devido em certificados ativos: {amounts}. Isso é uma dívida da empresa, não receita — a receita vem dos recibos que eles pagam.",
+    "viewOnly": "Você pode ver os certificados, mas a emissão e o cancelamento exigem acesso ao caixa.",
+    "empty": "Nenhum certificado emitido ainda.",
+    "accountingNote": "Um certificado vendido é contabilizado como uma obrigação, e a receita aparece somente quando ele é gasto. Como o ICMS/IVA se aplica a certificados no seu país é uma questão para o seu contador.",
+    "form": {
+      "heading": "Emitir certificado",
+      "amount": "Valor",
+      "currency": "Moeda",
+      "months": "Validade, em meses",
+      "payment": "Como foi pago",
+      "email": "E-mail do destinatário (opcional)",
+      "name": "Nome do destinatário (opcional)",
+      "hint": "O código é exibido uma vez só. Se você informar um e-mail, nós enviaremos o código para lá; sem e-mail, informe o código ao comprador você mesmo.",
+      "submit": "Emitir certificado",
+      "saving": "Emitindo…"
+    },
+    "issued": {
+      "heading": "Certificado nº {number} emitido",
+      "once": "Anote o código ou entregue-o agora — nós não o exibiremos novamente.",
+      "until": "Válido até {until}.",
+      "emailed": "O código foi enviado ao destinatário por e-mail.",
+      "notEmailed": "Nenhum e-mail foi enviado — informe o código ao comprador você mesmo.",
+      "another": "Emitir outro certificado"
+    },
+    "cancel": {
+      "open": "Cancelar certificado",
+      "reason": "Motivo",
+      "hint": "O cancelamento encerra o certificado em definitivo. Devolva você mesmo ao portador o que restar nele — a plataforma não movimenta dinheiro.",
+      "confirm": "Confirmar cancelamento"
+    },
+    "error": {
+      "amount_invalid": "Informe um valor de até 10.000 com no máximo duas casas decimais.",
+      "currency_invalid": "Escolha uma moeda da lista.",
+      "months_invalid": "Informe um número inteiro de meses de 1 a 60.",
+      "payment_invalid": "Escolha como o certificado foi pago.",
+      "email_invalid": "Este endereço de e-mail não parece correto.",
+      "daily_limit": "Certos demais hoje — tente novamente amanhã.",
+      "reason_required": "Diga brevemente por que o certificado está sendo cancelado.",
+      "already_cancelled": "Este certificado já foi cancelado.",
+      "not_found": "Certificado não encontrado.",
+      "forbidden": "Você não tem acesso ao caixa.",
+      "unauth": "Entre novamente."
+    },
+    "state": {
+      "active": "Ativo",
+      "spent": "Gasto",
+      "expired": "Expirado",
+      "cancelled": "Cancelado"
+    },
+    "row": {
+      "title": "Certificado nº {number}",
+      "of": "de {amount}",
+      "until": "válido até {until}",
+      "issuedTo": "Emitido para: {who}",
+      "cancelReason": "Cancelado: {reason}",
+      "history": "Cobranças: {count}",
+      "receipt": "recibo nº {number}",
+      "reversed": "devolvido"
+    }
+  },
+  "myCertificates": {
+    "title": "Meus vales-presente",
+    "subtitle": "O que resta em cada certificado, até quando é válido e onde foi usado.",
+    "addTitle": "Adicionar certificado por código",
+    "add": "Adicionar certificado",
+    "added": "O certificado está no seu painel.",
+    "empty": "Você ainda não adicionou nenhum certificado.",
+    "note": "O código é o que paga no caixa: informe-o ao caixa. Adicioná-lo aqui apenas mostra o saldo — qualquer pessoa que souber o código ainda pode usá-lo, então mantenha-o em sigilo.",
+    "rowTitle": "{company} · nº {number}",
+    "error": {
+      "certificate_code_invalid": "Isso não parece um código de certificado. Ele é assim: TRN-XXXX-XXXX.",
+      "certificate_unknown": "Nenhum certificado tem esse código.",
+      "already_yours": "Este certificado já está no seu painel.",
+      "already_held": "Alguém já adicionou este certificado ao painel.",
+      "unauth": "Entre novamente."
+    }
   }
 }

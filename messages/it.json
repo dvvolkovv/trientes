@@ -2459,7 +2459,8 @@
       "accounting": "Contabilità",
       "staff": "Staff e contratti",
       "timesheet": "Timesheet e maturazione",
-      "returns": "Resi"
+      "returns": "Resi",
+      "certificates": "Buoni regalo"
     },
     "tileUnit": {
       "points": "{count} sulla mappa",
@@ -2493,7 +2494,8 @@
       "accounting": "documenti in 30 giorni",
       "staff": "contratti in vigore",
       "timesheet": "persone questo mese",
-      "returns": "in attesa di risposta"
+      "returns": "in attesa di risposta",
+      "certificates": "attivi"
     },
     "tileEmpty": "ancora niente",
     "tileBadge": {
@@ -3160,7 +3162,8 @@
         "referrals": "Link che hai creato e cosa ne è derivato",
         "selfEmployed": "Fatture, scontrini, spese e un report per il tuo consulente",
         "advisorClients": "Aziende per cui gestisci la contabilità: scadenze fiscali e mesi chiusi",
-        "payments": "Portafoglio, link, QR e widget — nessuna azienda necessaria"
+        "payments": "Portafoglio, link, QR e widget — nessuna azienda necessaria",
+        "certificates": "Saldo e cronologia dei tuoi buoni regalo"
       },
       "ctx": {
         "client": "Sono un acquirente",
@@ -5453,6 +5456,12 @@
       "accepted": {
         "subject": "Il tuo regalo è stato accettato",
         "text": "«{title}» è ora con {who}."
+      }
+    },
+    "certificates": {
+      "issued": {
+        "subject": "Il tuo buono regalo da {company}",
+        "body": "Un buono regalo da {company} per {amount}.\n\nCodice: {code}\n\nDì il codice alla cassa per pagare con il buono — può essere speso a più riprese. Valido fino al {until}. Aggiungilo alla tua area personale Trientes per vedere quanto rimane."
       }
     }
   },
@@ -8811,7 +8820,9 @@
       "TIMESHEET_EXPORTED": "Foglio presenze esportato",
       "RETURN_DISPUTE_SETTLED": "Trientes ha risolto la controversia — scontrino annullato",
       "ACCOUNTING_PERIOD_CLOSED": "Mese contabile chiuso",
-      "ACCOUNTING_PERIOD_REOPENED": "Mese contabile riaperto"
+      "ACCOUNTING_PERIOD_REOPENED": "Mese contabile riaperto",
+      "CERTIFICATE_ISSUED": "Buono regalo emesso",
+      "CERTIFICATE_CANCELLED": "Buono regalo annullato"
     },
     "platformActor": "Decisione di Trientes"
   },
@@ -9809,7 +9820,8 @@
       "CARD": "Carta",
       "TRANSFER": "Bonifico",
       "CRYPTO": "Crypto",
-      "OTHER": "Altro"
+      "OTHER": "Altro",
+      "CERTIFICATE": "Buono regalo"
     },
     "coin": "Moneta",
     "coinAmount": "Importo in moneta",
@@ -9873,7 +9885,14 @@
       "unauth": "Per favore accedi di nuovo",
       "warehouse_unknown": "Quello scaffale non è disponibile.",
       "lot_recalled": "Questo lotto è stato ritirato dal produttore e non può essere venduto. Scegli un altro lotto.",
-      "period_closed": "Il mese di questo scontrino è chiuso dal commercialista — riapri il mese per annullarlo."
+      "period_closed": "Il mese di questo scontrino è chiuso dal commercialista — riapri il mese per annullarlo.",
+      "certificate_code_invalid": "Non sembra un codice di buono regalo. Dovrebbe essere del tipo TRN-XXXX-XXXX.",
+      "certificate_unknown": "Nessun buono regalo di questa azienda ha quel codice.",
+      "certificate_spent": "Su questo buono non rimane più nulla.",
+      "certificate_expired": "Questo buono è scaduto e non può più essere usato.",
+      "certificate_cancelled": "Questo buono è stato annullato dall'azienda.",
+      "certificate_currency": "Il buono è in una valuta diversa da questo scontrino — le valute non vengono mai convertite.",
+      "certificate_changed": "Il buono è cambiato mentre lo scontrino veniva registrato — controllalo di nuovo."
     },
     "openCustomer": "Scheda acquirente",
     "payAddress": "Indirizzo di ricezione",
@@ -9891,7 +9910,26 @@
     "lotExpires": "da consumarsi preferibilmente entro il {date}",
     "lotExpired": "scaduto il {date}",
     "lotNone": "Nessun lotto di questo prodotto ancora a scaffale. Registra prima uno scontrino di carico con un lotto nella pagina Magazzini.",
-    "lotRecalled": "ritirato"
+    "lotRecalled": "ritirato",
+    "certificate": {
+      "heading": "Buono regalo",
+      "check": "Verifica",
+      "addLinesFirst": "Aggiungi prima le voci allo scontrino — poi il codice potrà essere verificato rispetto al totale.",
+      "applied": "Buono N. {number}: verranno addebitati {amount}, {balance} resterà sul buono.",
+      "covers": "Il buono copre l'intero scontrino.",
+      "rest": "Ancora da pagare: {rest} — scegli come qui sotto.",
+      "line": "Buono N. {number}",
+      "error": {
+        "certificate_code_invalid": "Non sembra un codice di buono regalo. Dovrebbe essere del tipo TRN-XXXX-XXXX.",
+        "certificate_unknown": "Nessun buono regalo di questa azienda ha quel codice.",
+        "certificate_spent": "Su questo buono non rimane più nulla.",
+        "certificate_expired": "Questo buono è scaduto e non può più essere usato.",
+        "certificate_cancelled": "Questo buono è stato annullato dall'azienda.",
+        "certificate_currency": "Il buono è in una valuta diversa da questo scontrino — le valute non vengono mai convertite.",
+        "forbidden": "Non hai accesso alla cassa.",
+        "unauth": "Accedi di nuovo."
+      }
+    }
   },
   "receipt": {
     "title": "Scontrino",
@@ -9916,7 +9954,8 @@
       "CARD": "Carta",
       "TRANSFER": "Bonifico",
       "CRYPTO": "Crypto",
-      "OTHER": "Altro"
+      "OTHER": "Altro",
+      "CERTIFICATE": "Buono regalo"
     },
     "inCoin": "In moneta",
     "payAddress": "Indirizzo di ricezione",
@@ -9944,7 +9983,9 @@
       "link_expired": "Il link è scaduto. Chiedi al venditore di mostrare di nuovo il QR code."
     },
     "lotLine": "Lotto {code}",
-    "lotExpires": "da consumarsi preferibilmente entro il {date}"
+    "lotExpires": "da consumarsi preferibilmente entro il {date}",
+    "certificatePaid": "Pagato con buono regalo N. {number}",
+    "certificateReturned": "Reso al buono regalo N. {number}"
   },
   "cabinetReports": {
     "title": "Report",
@@ -9993,7 +10034,8 @@
       "CARD": "Carta",
       "TRANSFER": "Bonifico",
       "CRYPTO": "Crypto",
-      "OTHER": "Altro"
+      "OTHER": "Altro",
+      "CERTIFICATE": "Buono regalo"
     },
     "exportHeading": "Esporta",
     "exportHint": "Due file per il periodo selezionato: una riga per scontrino oppure una riga per riga di scontrino. CSV, UTF-8, nomi delle colonne in inglese così qualsiasi strumento contabile può leggerli.",
@@ -10206,7 +10248,8 @@
       "CARD": "Carta",
       "TRANSFER": "Bonifico bancario",
       "CRYPTO": "Crypto",
-      "OTHER": "Altro"
+      "OTHER": "Altro",
+      "CERTIFICATE": "Buono regalo"
     },
     "priority": {
       "LOW": "Bassa",
@@ -13690,7 +13733,8 @@
       "payable": "Debiti verso fornitori",
       "cryptoAssets": "Attività in cripto",
       "cash": "Cassa e banca",
-      "inventoryDiff": "Mancanze ed eccedenze di magazzino"
+      "inventoryDiff": "Mancanze ed eccedenze di magazzino",
+      "giftCertificates": "Obbligazioni per buoni regalo"
     },
     "docKind": {
       "SALE": "Scontrino di vendita",
@@ -13701,7 +13745,9 @@
       "STOCK_TRANSFER": "Trasferimento di giacenza",
       "CRYPTO_RECEIPT": "Moneta ricevuta",
       "CRYPTO_CONVERSION": "Moneta convertita",
-      "CRYPTO_WITHDRAWAL": "Moneta prelevata"
+      "CRYPTO_WITHDRAWAL": "Moneta prelevata",
+      "CERT_ISSUE": "Buono regalo emesso",
+      "CERT_CANCEL": "Buono regalo annullato"
     },
     "reason": {
       "revenue": "ricavo",
@@ -13711,7 +13757,10 @@
       "stock_out": "storno di magazzino",
       "stock_adjust": "rettifica",
       "crypto_in": "moneta ricevuta",
-      "crypto_out": "moneta uscita"
+      "crypto_out": "moneta uscita",
+      "cert_issue": "buono venduto",
+      "cert_redeem": "pagato con un certificato",
+      "cert_cancel": "saldo del certificato restituito"
     },
     "posting": {
       "line": "{debit} ← {credit}"
@@ -14938,6 +14987,18 @@
         "s2": "Attendi la decisione di quotazione — viene presa da una persona.",
         "s3": "Leggi il motivo in caso di rifiuto e invia di nuovo.",
         "s4": "Guarda la scheda andare online sulla vetrina e sulla mappa."
+      },
+      "co-certificates": {
+        "why": "Certificati per un importo che il titolare spende a più riprese alla tua cassa.",
+        "s1": "Emetti un certificato: importo, valuta, validità e come è stato pagato.",
+        "s2": "Dai il codice all’acquirente — oppure inserisci un’email e lo inviamo noi.",
+        "s3": "Alla cassa inserisci il codice: il certificato paga tutto o parte dello scontrino."
+      },
+      "me-certificates": {
+        "why": "Buoni regalo che hai ricevuto: quanto resta e fino a quando.",
+        "s1": "Aggiungi il certificato con il codice dalla lettera.",
+        "s2": "Di’ il codice alla cassa — paga tutto o parte dello scontrino.",
+        "s3": "Controlla qui il saldo e la data di scadenza."
       }
     }
   },
@@ -15181,5 +15242,85 @@
     "register": "Crea un account",
     "signIn": "Accedi",
     "notNow": "Non ora"
+  },
+  "cabinetCertificates": {
+    "title": "Buoni regalo",
+    "subtitle": "Vendi buoni per un importo. Il titolare li spende alla tua cassa a più riprese fino alla data di scadenza.",
+    "liability": "Ancora dovuto sui certificati attivi: {amounts}. Questo è un debito dell’attività, non un ricavo — il ricavo deriva dagli scontrini che pagano.",
+    "viewOnly": "Puoi vedere i certificati, ma l’emissione e l’annullamento richiedono l’accesso alla cassa.",
+    "empty": "Nessun certificato emesso finora.",
+    "accountingNote": "Un certificato venduto è registrato come obbligazione e il ricavo compare solo quando viene speso. Come si applica l’IVA ai certificati nel tuo paese è una domanda per il tuo consulente fiscale.",
+    "form": {
+      "heading": "Emetti un certificato",
+      "amount": "Importo",
+      "currency": "Valuta",
+      "months": "Valido per, mesi",
+      "payment": "Come è stato pagato",
+      "email": "Email del destinatario (facoltativa)",
+      "name": "Nome del destinatario (facoltativo)",
+      "hint": "Il codice viene mostrato una sola volta. Se inserisci un’email, inviamo lì il codice; senza, comunicalo tu stesso all’acquirente.",
+      "submit": "Emetti certificato",
+      "saving": "Emissione in corso…"
+    },
+    "issued": {
+      "heading": "Certificato n. {number} emesso",
+      "once": "Annota il codice o consegnalo subito — non lo mostriamo di nuovo.",
+      "until": "Valido fino al {until}.",
+      "emailed": "Il codice è stato inviato al destinatario via email.",
+      "notEmailed": "Nessuna email è stata inviata — dai tu stesso il codice all’acquirente.",
+      "another": "Emetti un altro certificato"
+    },
+    "cancel": {
+      "open": "Annulla certificato",
+      "reason": "Motivo",
+      "hint": "L’annullamento chiude definitivamente il certificato. Restituisci tu stesso al titolare ciò che ne rimane — la piattaforma non muove denaro.",
+      "confirm": "Conferma annullamento"
+    },
+    "error": {
+      "amount_invalid": "Inserisci un importo fino a 10.000 con al massimo due decimali.",
+      "currency_invalid": "Scegli una valuta dall’elenco.",
+      "months_invalid": "Inserisci un numero intero di mesi da 1 a 60.",
+      "payment_invalid": "Scegli come è stato pagato il certificato.",
+      "email_invalid": "Questo indirizzo email non sembra corretto.",
+      "daily_limit": "Troppi certificati per oggi — riprova domani.",
+      "reason_required": "Scrivi brevemente perché il certificato viene annullato.",
+      "already_cancelled": "Questo certificato è già annullato.",
+      "not_found": "Certificato non trovato.",
+      "forbidden": "Non hai accesso alla cassa.",
+      "unauth": "Accedi di nuovo."
+    },
+    "state": {
+      "active": "Attivo",
+      "spent": "Utilizzato",
+      "expired": "Scaduto",
+      "cancelled": "Annullato"
+    },
+    "row": {
+      "title": "Certificato n. {number}",
+      "of": "di {amount}",
+      "until": "valido fino al {until}",
+      "issuedTo": "Emesso per: {who}",
+      "cancelReason": "Annullato: {reason}",
+      "history": "Addebiti: {count}",
+      "receipt": "scontrino n. {number}",
+      "reversed": "reso"
+    }
+  },
+  "myCertificates": {
+    "title": "I miei buoni regalo",
+    "subtitle": "Quanto rimane su ogni certificato, fino a quando è valido e dove è stato speso.",
+    "addTitle": "Aggiungi un certificato tramite codice",
+    "add": "Aggiungi certificato",
+    "added": "Il certificato è nella tua area personale.",
+    "empty": "Non hai ancora aggiunto alcun certificato.",
+    "note": "Il codice è ciò che paga alla cassa: dillo al cassiere. Aggiungerlo qui ti mostra solo il saldo — chiunque conosca il codice può comunque spenderlo, quindi tienilo riservato.",
+    "rowTitle": "{company} · n. {number}",
+    "error": {
+      "certificate_code_invalid": "Questo non sembra un codice di certificato. Dovrebbe essere del tipo TRN-XXXX-XXXX.",
+      "certificate_unknown": "Nessun certificato ha questo codice.",
+      "already_yours": "Questo certificato è già nella tua area personale.",
+      "already_held": "Qualcun altro ha già aggiunto questo certificato alla propria area personale.",
+      "unauth": "Accedi di nuovo."
+    }
   }
 }

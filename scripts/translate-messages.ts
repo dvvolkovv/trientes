@@ -575,6 +575,7 @@ const GLOSSARY: Record<string, string> = {
     // Чек в проекте **отменяют** (`SALE_CANCELLED` — «Чек отменён»); «аннулировать»
     // развело бы одно действие по двум словам (болезнь BQ).
     "cancel a receipt → отменить чек (never «аннулировать»)",
+    "gift certificate → подарочный сертификат; cancel a certificate → отменить сертификат (never «аннулировать»); issue a certificate → выпустить/выписать сертификат",
     "dispute → спор (never «диспут»); to uphold a refusal → оставить отказ в силе",
     "return period / return window → срок возврата (never «окно возврата»)",
     "receipt (sale document) → чек (never «квитанция»); to cancel a receipt → отменить чек",

@@ -25,7 +25,18 @@ export type JournalPosting = {
   amount: number;
   currency: string;
   /** Чем проводка вызвана — подписывает строку на экране и в выгрузке. */
-  reason: "revenue" | "tax" | "cogs" | "stock_in" | "stock_out" | "stock_adjust" | "crypto_in" | "crypto_out";
+  reason:
+    | "revenue"
+    | "tax"
+    | "cogs"
+    | "stock_in"
+    | "stock_out"
+    | "stock_adjust"
+    | "crypto_in"
+    | "crypto_out"
+    | "cert_issue"
+    | "cert_redeem"
+    | "cert_cancel";
 };
 
 export type JournalRef = {
@@ -33,6 +44,8 @@ export type JournalRef = {
   saleNumber?: number;
   movementId?: string;
   cryptoOpId?: string;
+  certificateId?: string;
+  certificateNumber?: number;
   productId?: string;
   productName?: string;
   txHash?: string;
@@ -86,6 +99,23 @@ export type JournalSale = {
   status: "COMPLETED" | "CANCELLED";
   pointName: string | null;
   lines: readonly (CostedLine & { productId: string | null; name: string })[];
+  /**
+   * Сколько этого чека погашено подарочным сертификатом (слайс IU): расчёт с покупателем
+   * закрыт обязательством магазина, а не деньгами.
+   */
+  certificateAmount?: number;
+};
+
+/** Подарочный сертификат в журнале (слайс IU). */
+export type JournalCertificate = {
+  id: string;
+  number: number;
+  createdAt: Date;
+  currency: string;
+  amount: number;
+  /** Отмена в этом периоде: дата и остаток, который магазин вернул вне платформы. */
+  cancelledAt: Date | null;
+  cancelledBalance: number | null;
 };
 
 /** Движение склада с себестоимостью партии. */
@@ -126,8 +156,17 @@ function round2(value: number): number {
   return Math.round((value + Number.EPSILON) * 100) / 100;
 }
 
-function saleDoc(sale: JournalSale): JournalDoc {
-  const cancelled = sale.status === "CANCELLED";
+/**
+ * Отменённый чек — **два** документа: сама продажа своей датой и её сторно. Одно сторно
+ * без продажи (как было до слайса IU) давало чеку выручку со знаком минус вместо нуля:
+ * исходной проводки в журнале не было, а обратная была. Найдено живым прогоном IU.
+ */
+function saleDocs(sale: JournalSale): JournalDoc[] {
+  if (sale.status !== "CANCELLED") return [saleDoc(sale, false)];
+  return [saleDoc(sale, false), saleDoc(sale, true)];
+}
+
+function saleDoc(sale: JournalSale, cancelled: boolean): JournalDoc {
   // Сторно отменённого чека — те же проводки с обратным знаком: возврата денег в
   // проекте нет (CK), и единственный возврат, который у нас записан, — отмена целиком.
   const sign = cancelled ? -1 : 1;
@@ -179,10 +218,24 @@ function saleDoc(sale: JournalSale): JournalDoc {
   // Списали часть — своё слово: у чека себестоимость есть, просто неполная.
   if (unknown > 0) gaps.push(cost !== 0 ? "cost_unknown_lines" : "cost_unknown");
 
+  // Часть чека погашена сертификатом (слайс IU): обязательство магазина гасит расчёт с
+  // покупателем на эту сумму. Сторно отменённого чека возвращает её туда же.
+  const cert = round2(sale.certificateAmount ?? 0);
+  if (cert !== 0) {
+    postings.push({
+      debit: "giftCertificates",
+      credit: "receivable",
+      amount: round2(cert * sign),
+      currency: sale.currency,
+      reason: "cert_redeem",
+    });
+  }
+
   return {
-    id: `sale:${sale.id}`,
+    id: cancelled ? `sale:${sale.id}:cancel` : `sale:${sale.id}`,
     kind: cancelled ? "SALE_CANCEL" : "SALE",
     number: `№ ${sale.number}`,
+    // Сторно — датой самого чека: так его держит охранник закрытого месяца (HO).
     at: sale.createdAt,
     currency: sale.currency,
     amount: round2(sale.total * sign),
@@ -330,6 +383,50 @@ function cryptoDoc(op: JournalCryptoOp): JournalDoc {
 }
 
 /**
+ * Выпуск сертификата: деньги получены (расчёт с покупателем), выручки нет — есть
+ * обязательство. Отмена — отдельный документ своей датой: остаток вернули вне платформы.
+ * НДС при выпуске не выделяем: как облагается сертификат, решает консультант страны.
+ */
+function certificateDocs(c: JournalCertificate, from: Date, to: Date): JournalDoc[] {
+  const out: JournalDoc[] = [];
+  const ref = { certificateId: c.id, certificateNumber: c.number };
+  if (c.createdAt >= from && c.createdAt < to) {
+    out.push({
+      id: `cert:${c.id}`,
+      kind: "CERT_ISSUE",
+      number: `№ ${c.number}`,
+      at: c.createdAt,
+      currency: c.currency,
+      amount: round2(c.amount),
+      party: null,
+      ref,
+      postings: [
+        { debit: "receivable", credit: "giftCertificates", amount: round2(c.amount), currency: c.currency, reason: "cert_issue" },
+      ],
+      gaps: [],
+    });
+  }
+  if (c.cancelledAt && c.cancelledAt >= from && c.cancelledAt < to && (c.cancelledBalance ?? 0) > 0) {
+    const value = round2(c.cancelledBalance ?? 0);
+    out.push({
+      id: `cert-cancel:${c.id}`,
+      kind: "CERT_CANCEL",
+      number: `№ ${c.number}`,
+      at: c.cancelledAt,
+      currency: c.currency,
+      amount: value,
+      party: null,
+      ref,
+      postings: [
+        { debit: "giftCertificates", credit: "receivable", amount: value, currency: c.currency, reason: "cert_cancel" },
+      ],
+      gaps: [],
+    });
+  }
+  return out;
+}
+
+/**
  * Собрать журнал за период. Порядок — по времени документа, новые первыми: так его
  * читает человек на экране; выгрузка переворачивает порядок сама.
  */
@@ -338,13 +435,17 @@ export function buildJournal(
     sales: readonly JournalSale[];
     movements: readonly JournalMovement[];
     cryptoOps: readonly JournalCryptoOp[];
+    certificates?: readonly JournalCertificate[];
   },
-  opts: { accountingCurrency: string | null; truncated?: boolean },
+  opts: { accountingCurrency: string | null; truncated?: boolean; from?: Date; to?: Date },
 ): JournalSummary {
   const docs: JournalDoc[] = [
-    ...input.sales.map(saleDoc),
+    ...input.sales.flatMap(saleDocs),
     ...input.movements.map(movementDoc),
     ...input.cryptoOps.map(cryptoDoc),
+    ...(input.certificates ?? []).flatMap((c) =>
+      certificateDocs(c, opts.from ?? new Date(0), opts.to ?? new Date(8.64e15)),
+    ),
   ].sort((a, b) => b.at.getTime() - a.at.getTime() || a.id.localeCompare(b.id));
 
   const currency = opts.accountingCurrency;

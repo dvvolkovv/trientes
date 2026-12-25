@@ -149,6 +149,7 @@ export async function collectMyData(userId: string, now: Date): Promise<MyData> 
     selfEmployedDocs,
     selfEmployedExpenses,
     personalPayLink,
+    certificates,
   ] = await Promise.all([
     prisma.user.findUnique({ where: { id: userId } }),
     prisma.account.findMany({ where: { userId }, take }),
@@ -268,6 +269,13 @@ export async function collectMyData(userId: string, now: Date): Promise<MyData> 
     }),
     // Личный приём платежей (слайс IA): номер ссылки и имя магазина — его настройка.
     prisma.personalPayLink.findUnique({ where: { userId } }),
+    // Подарочные сертификаты (слайс IU), добавленные в кабинет: номинал, остаток и срок —
+    // его деньги у магазина. Код в базе хеширован и в файл не идёт.
+    prisma.giftCertificate.findMany({
+      where: { holderUserId: userId },
+      take,
+      include: { redemptions: { select: { amount: true, createdAt: true, reversedAt: true } } },
+    }),
   ]);
 
   // Реплик второй стороны в нитке человек↔человек мы не выгружаем — её слова её, — но
@@ -401,6 +409,8 @@ export async function collectMyData(userId: string, now: Date): Promise<MyData> 
     classBookings: section(bookings, ["markedById", "paidById"]),
     classWaitlist: section(waitlist),
     passes: section(passes),
+    /** Мои подарочные сертификаты; код — средство доступа, а не сведение. */
+    giftCertificates: section(certificates, ["codeHash", "issuedById", "cancelledById", "issuedToEmail"]),
     /** Подарки, которые я отправил; личность получателя вырезана. */
     giftsGiven: section(giftsGiven, ["recipientUserId", "acceptedByUserId", "tokenHash"]),
     /** Подарки, которые я принял; личность дарителя вырезана. */

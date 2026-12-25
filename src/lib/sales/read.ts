@@ -386,7 +386,7 @@ export type Receipt = {
   taxNumber: string | null;
   /** Разбивка по ставкам — её требует документ с НДС в ЕС; считается из строк. */
   taxByRate: { percent: number; gross: number; net: number; tax: number }[];
-  payment: "CASH" | "CARD" | "TRANSFER" | "CRYPTO" | "OTHER";
+  payment: "CASH" | "CARD" | "TRANSFER" | "CRYPTO" | "OTHER" | "CERTIFICATE";
   payCoin: string | null;
   payRate: number | null;
   payCoinAmount: number | null;
@@ -397,6 +397,8 @@ export type Receipt = {
   payNote: string | null;
   /** Счёт службы оплаты, подтвердившей платёж (слайс FZ). */
   serviceInvoice: string | null;
+  /** Часть чека, погашенная подарочным сертификатом (слайс IU). */
+  certificate: { number: number; amount: number; reversed: boolean } | null;
   status: "COMPLETED" | "CANCELLED";
   cancelledAt: Date | null;
   cancelReason: string | null;
@@ -432,6 +434,7 @@ const RECEIPT_SELECT = {
   payTxHash: true,
   payNote: true,
   serviceInvoice: true,
+  certificateRedemption: { select: { amount: true, reversedAt: true, certificate: { select: { number: true } } } },
   status: true,
   cancelledAt: true,
   cancelReason: true,
@@ -471,7 +474,7 @@ type Row = {
   taxTotal: unknown;
   taxRegime: TaxRegime;
   taxNumber: string | null;
-  payment: "CASH" | "CARD" | "TRANSFER" | "CRYPTO" | "OTHER";
+  payment: "CASH" | "CARD" | "TRANSFER" | "CRYPTO" | "OTHER" | "CERTIFICATE";
   payCoin: string | null;
   payRate: unknown;
   payCoinAmount: unknown;
@@ -479,6 +482,7 @@ type Row = {
   payTxHash: string | null;
   payNote: string | null;
   serviceInvoice: string | null;
+  certificateRedemption: { amount: unknown; reversedAt: Date | null; certificate: { number: number } } | null;
   status: "COMPLETED" | "CANCELLED";
   cancelledAt: Date | null;
   cancelReason: string | null;
@@ -540,6 +544,13 @@ function shape(row: Row): Receipt {
     payTxHash: row.payTxHash,
     payNote: row.payNote,
     serviceInvoice: row.serviceInvoice,
+    certificate: row.certificateRedemption
+      ? {
+          number: row.certificateRedemption.certificate.number,
+          amount: Number(row.certificateRedemption.amount),
+          reversed: Boolean(row.certificateRedemption.reversedAt),
+        }
+      : null,
     status: row.status,
     cancelledAt: row.cancelledAt,
     cancelReason: row.cancelReason,
@@ -594,7 +605,7 @@ export type SaleRow = {
   currency: string;
   total: number;
   cashbackTotal: number;
-  payment: "CASH" | "CARD" | "TRANSFER" | "CRYPTO" | "OTHER";
+  payment: "CASH" | "CARD" | "TRANSFER" | "CRYPTO" | "OTHER" | "CERTIFICATE";
   status: "COMPLETED" | "CANCELLED";
   lineCount: number;
   pointName: string | null;

@@ -2459,7 +2459,8 @@
       "accounting": "Účtovníctvo",
       "staff": "Zamestnanci a zmluvy",
       "timesheet": "Dochádzka a mzdy",
-      "returns": "Vrátenia"
+      "returns": "Vrátenia",
+      "certificates": "Darčekové poukazy"
     },
     "tileUnit": {
       "points": "{count} na mape",
@@ -2493,7 +2494,8 @@
       "accounting": "dokumentov za 30 dní",
       "staff": "platných zmlúv",
       "timesheet": "ľudí tento mesiac",
-      "returns": "čaká sa na odpoveď"
+      "returns": "čaká sa na odpoveď",
+      "certificates": "aktívny"
     },
     "tileEmpty": "zatiaľ nič",
     "tileBadge": {
@@ -3160,7 +3162,8 @@
         "referrals": "Odkazy, ktoré ste vytvorili, a čo z nich vzišlo",
         "selfEmployed": "Faktúry, účtenky, výdavky a report pre vášho konzultanta",
         "advisorClients": "Firmy, ktorým vediete účtovníctvo: termíny podania a uzavreté mesiace",
-        "payments": "Peňaženka, odkaz, QR a widget — bez potreby spoločnosti"
+        "payments": "Peňaženka, odkaz, QR a widget — bez potreby spoločnosti",
+        "certificates": "Zostatok a história vašich darčekových poukazov"
       },
       "ctx": {
         "client": "Som zákazník",
@@ -5453,6 +5456,12 @@
       "accepted": {
         "subject": "Váš darček bol prijatý",
         "text": "«{title}» je teraz u používateľa {who}."
+      }
+    },
+    "certificates": {
+      "issued": {
+        "subject": "Váš darčekový poukaz od {company}",
+        "body": "Darčekový poukaz od {company} v hodnote {amount}.\n\nKód: {code}\n\nPri platení ho nadiktujte pri pokladnici — môže sa čerpať po častiach. Platí do {until}. Pridajte si ho do svojho Môjho účtu Trientes, aby ste videli zostávajúci zostatok."
       }
     }
   },
@@ -8811,7 +8820,9 @@
       "TIMESHEET_EXPORTED": "Výkaz pracovného času exportovaný",
       "RETURN_DISPUTE_SETTLED": "Trientes vyriešil spor – pokladničný doklad zrušený",
       "ACCOUNTING_PERIOD_CLOSED": "Účtovný mesiac uzavretý",
-      "ACCOUNTING_PERIOD_REOPENED": "Účtovný mesiac znovu otvorený"
+      "ACCOUNTING_PERIOD_REOPENED": "Účtovný mesiac znovu otvorený",
+      "CERTIFICATE_ISSUED": "Vydaný darčekový poukaz",
+      "CERTIFICATE_CANCELLED": "Zrušený darčekový poukaz"
     },
     "platformActor": "Rozhodnutie Trientes"
   },
@@ -9809,7 +9820,8 @@
       "CARD": "Karta",
       "TRANSFER": "Prevod",
       "CRYPTO": "Krypto",
-      "OTHER": "Iné"
+      "OTHER": "Iné",
+      "CERTIFICATE": "Darčekový poukaz"
     },
     "coin": "Minca",
     "coinAmount": "Suma v minci",
@@ -9873,7 +9885,14 @@
       "unauth": "Prosím, prihláste sa znova.",
       "warehouse_unknown": "Táto polica nie je dostupná.",
       "lot_recalled": "Táto šarža bola stiahnutá výrobcom a nemožno ju predať. Vyberte inú šaržu.",
-      "period_closed": "Mesiac tejto účtenky je uzavretý účtovníkom — na jej zrušenie mesiac znovu otvorte."
+      "period_closed": "Mesiac tejto účtenky je uzavretý účtovníkom — na jej zrušenie mesiac znovu otvorte.",
+      "certificate_code_invalid": "To nevyzerá ako kód poukazu. Vyzerá ako TRN-XXXX-XXXX.",
+      "certificate_unknown": "Žiadny darčekový poukaz tohto podniku nemá tento kód.",
+      "certificate_spent": "Na tomto poukaze už nič nezostalo.",
+      "certificate_expired": "Tomuto poukazu skončila platnosť a už sa nedá použiť.",
+      "certificate_cancelled": "Tento poukaz bol podnikom zrušený.",
+      "certificate_currency": "Poukaz je v inej mene ako táto účtenka — meny sa nikdy neprevádzajú.",
+      "certificate_changed": "Poukaz sa zmenil počas zaznamenávania účtenky — skontrolujte ho znova."
     },
     "openCustomer": "Karta zákazníka",
     "payAddress": "Prijímacia adresa",
@@ -9891,7 +9910,26 @@
     "lotExpires": "minimálna trvanlivosť do {date}",
     "lotExpired": "po minimálnej trvanlivosti od {date}",
     "lotNone": "Na poličke zatiaľ nie sú žiadne šarže tohto produktu. Najprv zaevidujte príjem so šaržou na stránke Sklady.",
-    "lotRecalled": "stiahnutá"
+    "lotRecalled": "stiahnutá",
+    "certificate": {
+      "heading": "Darčekový poukaz",
+      "check": "Skontrolovať",
+      "addLinesFirst": "Najprv pridajte položky na účtenku — potom možno kód overiť voči jej súčtu.",
+      "applied": "Poukaz č. {number}: odpíše sa {amount}, na ňom zostane {balance}.",
+      "covers": "Poukaz pokrýva celú účtenku.",
+      "rest": "Ostáva zaplatiť: {rest} — nižšie si zvoľte spôsob.",
+      "line": "Poukaz č. {number}",
+      "error": {
+        "certificate_code_invalid": "To nevyzerá ako kód poukazu. Vyzerá ako TRN-XXXX-XXXX.",
+        "certificate_unknown": "Žiadny darčekový poukaz tohto podniku nemá tento kód.",
+        "certificate_spent": "Na tomto poukaze už nič nezostalo.",
+        "certificate_expired": "Tomuto poukazu skončila platnosť a už sa nedá použiť.",
+        "certificate_cancelled": "Tento poukaz bol podnikom zrušený.",
+        "certificate_currency": "Poukaz je v inej mene ako táto účtenka — meny sa nikdy neprevádzajú.",
+        "forbidden": "Nemáte prístup k pokladnici.",
+        "unauth": "Prihláste sa znova."
+      }
+    }
   },
   "receipt": {
     "title": "Účtenka",
@@ -9916,7 +9954,8 @@
       "CARD": "Karta",
       "TRANSFER": "Prevod",
       "CRYPTO": "Krypto",
-      "OTHER": "Iné"
+      "OTHER": "Iné",
+      "CERTIFICATE": "Darčekový poukaz"
     },
     "inCoin": "V minci",
     "payAddress": "Prijímacia adresa",
@@ -9944,7 +9983,9 @@
       "link_expired": "Platnosť odkazu vypršala. Požiadajte predajcu, aby znova ukázal QR kód."
     },
     "lotLine": "Šarža {code}",
-    "lotExpires": "minimálna trvanlivosť do {date}"
+    "lotExpires": "minimálna trvanlivosť do {date}",
+    "certificatePaid": "Zaplatené darčekovým poukazom č. {number}",
+    "certificateReturned": "Vrátené na darčekový poukaz č. {number}"
   },
   "cabinetReports": {
     "title": "Prehľady",
@@ -9993,7 +10034,8 @@
       "CARD": "Karta",
       "TRANSFER": "Prevod",
       "CRYPTO": "Krypto",
-      "OTHER": "Iné"
+      "OTHER": "Iné",
+      "CERTIFICATE": "Darčekový poukaz"
     },
     "exportHeading": "Export",
     "exportHint": "Dva súbory za vybrané obdobie: jeden riadok na účtenku alebo jeden riadok na položku účtenky. CSV, UTF-8, názvy stĺpcov v angličtine, aby ich vedel prečítať každý účtovný nástroj.",
@@ -10206,7 +10248,8 @@
       "CARD": "Karta",
       "TRANSFER": "Bankový prevod",
       "CRYPTO": "Krypto",
-      "OTHER": "Iné"
+      "OTHER": "Iné",
+      "CERTIFICATE": "Darčekový poukaz"
     },
     "priority": {
       "LOW": "Nízka",
@@ -13690,7 +13733,8 @@
       "payable": "Vysporiadanie s dodávateľmi",
       "cryptoAssets": "Kryptoaktíva",
       "cash": "Hotovosť a bankové účty",
-      "inventoryDiff": "Manká a prebytky zásob"
+      "inventoryDiff": "Manká a prebytky zásob",
+      "giftCertificates": "Záväzky z darčekových poukazov"
     },
     "docKind": {
       "SALE": "Pokladničný doklad",
@@ -13701,7 +13745,9 @@
       "STOCK_TRANSFER": "Presun zásob",
       "CRYPTO_RECEIPT": "Minca prijatá",
       "CRYPTO_CONVERSION": "Minca zamenená",
-      "CRYPTO_WITHDRAWAL": "Minca odoslaná"
+      "CRYPTO_WITHDRAWAL": "Minca odoslaná",
+      "CERT_ISSUE": "Vydaný darčekový poukaz",
+      "CERT_CANCEL": "Zrušený darčekový poukaz"
     },
     "reason": {
       "revenue": "tržby",
@@ -13711,7 +13757,10 @@
       "stock_out": "vyradené",
       "stock_adjust": "oprava",
       "crypto_in": "minca prijatá",
-      "crypto_out": "minca odoslaná"
+      "crypto_out": "minca odoslaná",
+      "cert_issue": "poukaz predaný",
+      "cert_redeem": "uhradené certifikátom",
+      "cert_cancel": "zostatok certifikátu vrátený"
     },
     "posting": {
       "line": "{debit} ← {credit}"
@@ -14938,6 +14987,18 @@
         "s2": "Počkajte na rozhodnutie o zaradení — robí ho človek.",
         "s3": "Ak je žiadosť zamietnutá, prečítajte si dôvod a odošlite ju znova.",
         "s4": "Sledujte, ako sa karta zobrazí vo vitríne a na mape."
+      },
+      "co-certificates": {
+        "why": "Certifikáty na sumu, ktorú držiteľ míňa pri vašej pokladni po častiach.",
+        "s1": "Vystavte certifikát: suma, mena, platnosť a ako bol uhradený.",
+        "s2": "Dajte kód kupujúcemu — alebo zadajte e-mail a my ho pošleme.",
+        "s3": "Pri pokladni zadajte kód: certifikát uhradí celý alebo časť účtenky."
+      },
+      "me-certificates": {
+        "why": "Darčekové certifikáty, ktoré ste dostali: čo zostáva a dokedy.",
+        "s1": "Pridajte certifikát pomocou kódu z listu.",
+        "s2": "Povedzte kód pri pokladni — uhradí celú alebo časť účtenky.",
+        "s3": "Sledujte tu zostatok a dátum skončenia platnosti."
       }
     }
   },
@@ -15181,5 +15242,85 @@
     "register": "Vytvoriť účet",
     "signIn": "Prihlásenie",
     "notNow": "Teraz nie"
+  },
+  "cabinetCertificates": {
+    "title": "Darčekové certifikáty",
+    "subtitle": "Predávajte certifikáty na určitú sumu. Držiteľ ich míňa pri vašej pokladni po častiach až do skončenia platnosti.",
+    "liability": "Stále dlžné na aktívnych certifikátoch: {amounts}. Toto je dlh podniku, nie výnos — výnos vzniká z účteniek, ktoré uhradia.",
+    "viewOnly": "Certifikáty si môžete pozerať, ale vystavovanie a rušenie vyžaduje prístup k pokladni.",
+    "empty": "Zatiaľ neboli vystavené žiadne certifikáty.",
+    "accountingNote": "Predaný certifikát sa účtuje ako záväzok a výnos sa objaví až pri jeho čerpaní. Ako sa DPH uplatňuje na certifikáty vo vašej krajine, je otázka na vášho daňového poradcu.",
+    "form": {
+      "heading": "Vystaviť certifikát",
+      "amount": "Suma",
+      "currency": "Mena",
+      "months": "Platný, v mesiacoch",
+      "payment": "Ako bol uhradený",
+      "email": "E-mail príjemcu (nepovinné)",
+      "name": "Meno príjemcu (nepovinné)",
+      "hint": "Kód sa zobrazí len raz. Ak zadáte e-mail, pošleme kód tam; bez neho ho oznámite kupujúcemu sami.",
+      "submit": "Vystaviť certifikát",
+      "saving": "Vystavuje sa…"
+    },
+    "issued": {
+      "heading": "Certifikát č. {number} vystavený",
+      "once": "Zapíšte si kód alebo ho hneď odovzdajte — znova ho už nezobrazíme.",
+      "until": "Platný do {until}.",
+      "emailed": "Kód bol odoslaný príjemcovi e-mailom.",
+      "notEmailed": "E-mail nebol odoslaný — dajte kód kupujúcemu sami.",
+      "another": "Vystaviť ďalší certifikát"
+    },
+    "cancel": {
+      "open": "Zrušiť certifikát",
+      "reason": "Dôvod",
+      "hint": "Zrušenie certifikát definitívne uzavrie. Zvyšok na ňom vráťte držiteľovi sami — platforma s peniazmi nemanipuluje.",
+      "confirm": "Potvrdiť zrušenie"
+    },
+    "error": {
+      "amount_invalid": "Zadajte sumu do 10 000 s najviac dvomi desatinnými miestami.",
+      "currency_invalid": "Vyberte menu zo zoznamu.",
+      "months_invalid": "Zadajte celé číslo mesiacov od 1 do 60.",
+      "payment_invalid": "Vyberte, ako bol certifikát uhradený.",
+      "email_invalid": "Táto e‑mailová adresa nevyzerá správne.",
+      "daily_limit": "Príliš veľa certifikátov za dnešok — skúste znova zajtra.",
+      "reason_required": "Stručne uveďte, prečo sa certifikát ruší.",
+      "already_cancelled": "Tento certifikát je už zrušený.",
+      "not_found": "Certifikát nenájdený.",
+      "forbidden": "Nemáte prístup k pokladni.",
+      "unauth": "Prihláste sa znova."
+    },
+    "state": {
+      "active": "Aktívny",
+      "spent": "Vyčerpaný",
+      "expired": "Exspirovaný",
+      "cancelled": "Zrušený"
+    },
+    "row": {
+      "title": "Certifikát č. {number}",
+      "of": "v hodnote {amount}",
+      "until": "platný do {until}",
+      "issuedTo": "Vydaný pre: {who}",
+      "cancelReason": "Zrušený: {reason}",
+      "history": "Čerpania: {count}",
+      "receipt": "bloček č. {number}",
+      "reversed": "vrátené"
+    }
+  },
+  "myCertificates": {
+    "title": "Moje darčekové certifikáty",
+    "subtitle": "Koľko ostáva na každom certifikáte, dokedy platí a kde bol minutý.",
+    "addTitle": "Pridať certifikát podľa kódu",
+    "add": "Pridať certifikát",
+    "added": "Certifikát je vo vašom účte.",
+    "empty": "Zatiaľ ste nepridali žiadne certifikáty.",
+    "note": "Kód je to, čím sa platí pri pokladni: povedzte ho pokladníkovi. Pridanie sem vám len ukáže zostatok — minúť ho stále môže ktokoľvek, kto kód pozná, preto ho nikomu nehovorte.",
+    "rowTitle": "{company} · č. {number}",
+    "error": {
+      "certificate_code_invalid": "Toto nevyzerá ako kód certifikátu. Vyzerá napríklad takto: TRN-XXXX-XXXX.",
+      "certificate_unknown": "Žiadny certifikát nemá tento kód.",
+      "already_yours": "Tento certifikát je už vo vašom účte.",
+      "already_held": "Niekto si tento certifikát už pridal do svojho účtu.",
+      "unauth": "Prihláste sa znova."
+    }
   }
 }

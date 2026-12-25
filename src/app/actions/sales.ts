@@ -24,6 +24,10 @@ import { notifyPassIssued } from "@/lib/passes/notify";
 import { activationExpiry } from "@/lib/passes/rules";
 import { rawMessage } from "@/lib/messages-raw";
 import { pickLocale } from "@/lib/locales";
+import { findCompanyCertificateByCode } from "@/lib/certificates/read";
+import { redeemPlan } from "@/lib/certificates/rules";
+import { CertificateChanged, redeemCertificateTx } from "@/lib/certificates/redeem";
+import { normalizeCertificateCode } from "@/lib/certificates/code";
 
 type Fail = { ok: false; reason: string };
 const fail = (reason: string): Fail => ({ ok: false, reason });
@@ -51,6 +55,11 @@ export type SaleFormInput = {
   payTxHash: string | null;
   payNote: string | null;
   note: string | null;
+  /**
+   * Код подарочного сертификата (слайс IU): гасит чек целиком или частью, остаток
+   * доплачивается выбранным способом.
+   */
+  certificateCode?: string | null;
 };
 
 /**
@@ -111,6 +120,28 @@ export async function recordSale(companyId: string, locale: string, input: SaleF
   if (!parsed.ok) return fail(parsed.reason);
   const sale = parsed.value;
 
+  // Подарочный сертификат (слайс IU): сколько спишется, считает то же правило, что
+  // проверка кассы, а решает условное списание внутри транзакции чека.
+  let certificate: { id: string; number: number; amount: number } | null = null;
+  const certCode = input.certificateCode?.trim() || "";
+  if (certCode) {
+    if (!normalizeCertificateCode(certCode)) return fail("certificate_code_invalid");
+    const cert = await findCompanyCertificateByCode(companyId, certCode);
+    const plan = redeemPlan(cert, { total: sale.totals.total, currency: sale.totals.currency }, new Date());
+    if (!plan.ok) return fail(plan.reason);
+    if (plan.amount > 0) certificate = { id: cert!.id, number: cert!.number, amount: plan.amount };
+    if (plan.rest === 0) {
+      // Покрыл целиком — способ оплаты ставит сервер: выбранный кассиром способ тут
+      // ничего не оплатил, и чек говорил бы неправду.
+      sale.payment = "CERTIFICATE";
+      sale.payCoin = null;
+      sale.payRate = null;
+      sale.payCoinAmount = null;
+      sale.payAddress = null;
+      sale.payTxHash = null;
+    }
+  }
+
   const deltas = stockDeltas(sale.lines);
   // Ранняя проверка остатка — чтобы отказать словами, ничего не записав. Решающей она
   // быть не может: настоящий охранник — получившееся число внутри транзакции.
@@ -145,8 +176,15 @@ export async function recordSale(companyId: string, locale: string, input: SaleF
       note: input.note,
       passName: input.passName,
       passEmail: input.passEmail,
+      inTransaction: certificate
+        ? (tx, saleId) => redeemCertificateTx(tx, { certificateId: certificate!.id, saleId, amount: certificate!.amount })
+        : undefined,
     });
     const created = { id, number };
+    if (certificate) {
+      revalidatePath(`/[locale]/cabinet/companies/${companyId}/certificates`, "page");
+      revalidatePath("/[locale]/cabinet/certificates", "page");
+    }
 
 
     // Письма — **после коммита**: откатившаяся продажа не должна рассылать коды к
@@ -202,6 +240,7 @@ export async function recordSale(companyId: string, locale: string, input: SaleF
     };
   } catch (err) {
     if (err instanceof NegativeBalance) return fail("insufficient_stock");
+    if (err instanceof CertificateChanged) return fail("certificate_changed");
     throw err;
   }
 }

@@ -2459,7 +2459,8 @@
       "accounting": "Księgowość",
       "staff": "Zespół i umowy",
       "timesheet": "Grafik i naliczenia",
-      "returns": "Zwroty"
+      "returns": "Zwroty",
+      "certificates": "Bony podarunkowe"
     },
     "tileUnit": {
       "points": "{count} na mapie",
@@ -2493,7 +2494,8 @@
       "accounting": "dokumentów w 30 dni",
       "staff": "umowy w mocy",
       "timesheet": "osób w tym miesiącu",
-      "returns": "oczekiwanie na odpowiedź"
+      "returns": "oczekiwanie na odpowiedź",
+      "certificates": "aktywne"
     },
     "tileEmpty": "jeszcze nic nie ma",
     "tileBadge": {
@@ -3160,7 +3162,8 @@
         "referrals": "Linki, które stworzyłeś, i co z nich wynikło",
         "selfEmployed": "Faktury, paragony, wydatki i raport dla Twojego doradcy",
         "advisorClients": "Firmy, którym prowadzisz księgowość: terminy rozliczeń i zamknięte miesiące",
-        "payments": "Portfel, link, QR i widget — firma nie jest potrzebna"
+        "payments": "Portfel, link, QR i widget — firma nie jest potrzebna",
+        "certificates": "Saldo i historia Twoich bonów"
       },
       "ctx": {
         "client": "Jestem kupującym",
@@ -5453,6 +5456,12 @@
       "accepted": {
         "subject": "Twój prezent został odebrany",
         "text": "«{title}» jest teraz u {who}."
+      }
+    },
+    "certificates": {
+      "issued": {
+        "subject": "Twój bon podarunkowy od {company}",
+        "body": "Bon podarunkowy od {company} na {amount}.\n\nKod: {code}\n\nPodaj kod przy kasie, aby nim zapłacić — można go wykorzystać na raty. Ważny do {until}. Dodaj go do swojego panelu Trientes, aby widzieć, ile jeszcze zostało."
       }
     }
   },
@@ -8811,7 +8820,9 @@
       "TIMESHEET_EXPORTED": "Karta pracy wyeksportowana",
       "RETURN_DISPUTE_SETTLED": "Trientes rozstrzygnęło spór — paragon anulowany",
       "ACCOUNTING_PERIOD_CLOSED": "Miesiąc księgowy zamknięty",
-      "ACCOUNTING_PERIOD_REOPENED": "Miesiąc księgowy ponownie otwarty"
+      "ACCOUNTING_PERIOD_REOPENED": "Miesiąc księgowy ponownie otwarty",
+      "CERTIFICATE_ISSUED": "Wystawiono bon podarunkowy",
+      "CERTIFICATE_CANCELLED": "Anulowano bon podarunkowy"
     },
     "platformActor": "Decyzja Trientes"
   },
@@ -9809,7 +9820,8 @@
       "CARD": "Karta",
       "TRANSFER": "Przelew",
       "CRYPTO": "Kryptowaluta",
-      "OTHER": "Inne"
+      "OTHER": "Inne",
+      "CERTIFICATE": "Bon podarunkowy"
     },
     "coin": "Moneta",
     "coinAmount": "Ilość w monecie",
@@ -9873,7 +9885,14 @@
       "unauth": "Zaloguj się ponownie",
       "warehouse_unknown": "Ta półka jest niedostępna.",
       "lot_recalled": "Ta partia została wycofana przez producenta i nie może być sprzedana. Wybierz inną partię.",
-      "period_closed": "Miesiąc tego paragonu jest zamknięty przez księgowego — otwórz miesiąc ponownie, aby go anulować."
+      "period_closed": "Miesiąc tego paragonu jest zamknięty przez księgowego — otwórz miesiąc ponownie, aby go anulować.",
+      "certificate_code_invalid": "To nie wygląda na kod bonu. Ma format TRN-XXXX-XXXX.",
+      "certificate_unknown": "Żaden bon tej firmy nie ma takiego kodu.",
+      "certificate_spent": "Na tym bonie nic już nie zostało.",
+      "certificate_expired": "Ten bon stracił ważność i nie można go już użyć.",
+      "certificate_cancelled": "Ten bon został anulowany przez firmę.",
+      "certificate_currency": "Bon jest w innej walucie niż ten paragon — walut nigdy nie przeliczamy.",
+      "certificate_changed": "Bon zmienił się w trakcie zapisywania paragonu — sprawdź go ponownie."
     },
     "openCustomer": "Karta kupującego",
     "payAddress": "Adres do otrzymania",
@@ -9891,7 +9910,26 @@
     "lotExpires": "najlepiej zużyć przed {date}",
     "lotExpired": "przeterminowane {date}",
     "lotNone": "Na półce nie ma jeszcze żadnych partii tego produktu. Najpierw zarejestruj przyjęcie partii na stronie Magazyny.",
-    "lotRecalled": "wycofana partia"
+    "lotRecalled": "wycofana partia",
+    "certificate": {
+      "heading": "Bon podarunkowy",
+      "check": "Sprawdź",
+      "addLinesFirst": "Najpierw dodaj pozycje do paragonu — wtedy kod można sprawdzić względem jego sumy.",
+      "applied": "Bon nr {number}: {amount} zostanie pobrane, {balance} pozostanie na nim.",
+      "covers": "Bon pokrywa cały paragon.",
+      "rest": "Do zapłaty zostaje: {rest} — wybierz sposób poniżej.",
+      "line": "Bon nr {number}",
+      "error": {
+        "certificate_code_invalid": "To nie wygląda na kod bonu. Ma format TRN-XXXX-XXXX.",
+        "certificate_unknown": "Żaden bon tej firmy nie ma takiego kodu.",
+        "certificate_spent": "Na tym bonie nic już nie zostało.",
+        "certificate_expired": "Ten bon stracił ważność i nie można go już użyć.",
+        "certificate_cancelled": "Ten bon został anulowany przez firmę.",
+        "certificate_currency": "Bon jest w innej walucie niż ten paragon — walut nigdy nie przeliczamy.",
+        "forbidden": "Nie masz dostępu do kasy.",
+        "unauth": "Zaloguj się ponownie."
+      }
+    }
   },
   "receipt": {
     "title": "Paragon",
@@ -9916,7 +9954,8 @@
       "CARD": "Karta",
       "TRANSFER": "Przelew",
       "CRYPTO": "Krypto",
-      "OTHER": "Inne"
+      "OTHER": "Inne",
+      "CERTIFICATE": "Bon podarunkowy"
     },
     "inCoin": "W monecie",
     "payAddress": "Adres odbiorczy",
@@ -9944,7 +9983,9 @@
       "link_expired": "Link wygasł. Poproś sprzedawcę o ponowne pokazanie firmowego kodu QR."
     },
     "lotLine": "Partia {code}",
-    "lotExpires": "najlepiej spożyć przed {date}"
+    "lotExpires": "najlepiej spożyć przed {date}",
+    "certificatePaid": "Zapłacono bonem podarunkowym nr {number}",
+    "certificateReturned": "Zwrócono na bon podarunkowy nr {number}"
   },
   "cabinetReports": {
     "title": "Raporty",
@@ -9993,7 +10034,8 @@
       "CARD": "Karta",
       "TRANSFER": "Przelew",
       "CRYPTO": "Krypto",
-      "OTHER": "Inne"
+      "OTHER": "Inne",
+      "CERTIFICATE": "Bon podarunkowy"
     },
     "exportHeading": "Eksport",
     "exportHint": "Dwa pliki za wybrany okres: jeden wiersz na paragon albo jeden wiersz na pozycję paragonu. CSV, UTF-8, nazwy kolumn po angielsku, żeby każde narzędzie księgowe mogło je odczytać.",
@@ -10206,7 +10248,8 @@
       "CARD": "Karta",
       "TRANSFER": "Przelew bankowy",
       "CRYPTO": "Krypto",
-      "OTHER": "Inne"
+      "OTHER": "Inne",
+      "CERTIFICATE": "Bon podarunkowy"
     },
     "priority": {
       "LOW": "Niski",
@@ -13690,7 +13733,8 @@
       "payable": "Rozliczenia z dostawcami",
       "cryptoAssets": "Aktywa kryptowalutowe",
       "cash": "Środki pieniężne i bank",
-      "inventoryDiff": "Niedobory i nadwyżki magazynowe"
+      "inventoryDiff": "Niedobory i nadwyżki magazynowe",
+      "giftCertificates": "Zobowiązania z tytułu bonów podarunkowych"
     },
     "docKind": {
       "SALE": "Paragon sprzedaży",
@@ -13701,7 +13745,9 @@
       "STOCK_TRANSFER": "Przesunięcie magazynowe",
       "CRYPTO_RECEIPT": "Moneta otrzymana",
       "CRYPTO_CONVERSION": "Moneta wymieniona",
-      "CRYPTO_WITHDRAWAL": "Moneta wypłacona"
+      "CRYPTO_WITHDRAWAL": "Moneta wypłacona",
+      "CERT_ISSUE": "Wystawiono bon podarunkowy",
+      "CERT_CANCEL": "Anulowano bon podarunkowy"
     },
     "reason": {
       "revenue": "przychód",
@@ -13711,7 +13757,10 @@
       "stock_out": "rozchód",
       "stock_adjust": "korekta",
       "crypto_in": "moneta otrzymana",
-      "crypto_out": "moneta wyszła"
+      "crypto_out": "moneta wyszła",
+      "cert_issue": "sprzedano bon",
+      "cert_redeem": "zapłacono bonem",
+      "cert_cancel": "zwrócono saldo certyfikatu"
     },
     "posting": {
       "line": "{debit} ← {credit}"
@@ -14938,6 +14987,18 @@
         "s2": "Poczekaj na decyzję o notowaniu — podejmuje ją człowiek.",
         "s3": "Przeczytaj powód odmowy, jeśli się pojawi, i wyślij zgłoszenie ponownie.",
         "s4": "Obserwuj, jak karta pojawia się na witrynie i na mapie."
+      },
+      "co-certificates": {
+        "why": "Certyfikaty na kwotę, którą posiadacz wydaje przy Twojej kasie częściami.",
+        "s1": "Wystaw certyfikat: kwota, waluta, ważność i sposób zapłaty.",
+        "s2": "Przekaż kod kupującemu — albo wpisz email i my go wyślemy.",
+        "s3": "Przy kasie wpisz kod: certyfikat opłaca całość lub część paragonu."
+      },
+      "me-certificates": {
+        "why": "Otrzymane certyfikaty podarunkowe: ile zostało i do kiedy są ważne.",
+        "s1": "Dodaj certyfikat kodem z listu.",
+        "s2": "Podaj kod przy kasie — opłaca całość lub część paragonu.",
+        "s3": "Tutaj sprawdzisz saldo i datę ważności."
       }
     }
   },
@@ -15181,5 +15242,85 @@
     "register": "Utwórz konto",
     "signIn": "Logowanie",
     "notNow": "Nie teraz"
+  },
+  "cabinetCertificates": {
+    "title": "Certyfikaty podarunkowe",
+    "subtitle": "Sprzedawaj certyfikaty na kwotę. Posiadacz wydaje je przy Twojej kasie częściami aż do końca ważności.",
+    "liability": "Pozostało do wykorzystania na aktywnych certyfikatach: {amounts}. To jest zobowiązanie firmy, nie przychód — przychód pochodzi z paragonów, które opłacają.",
+    "viewOnly": "Możesz tylko przeglądać certyfikaty, a do wystawiania i anulowania potrzebny jest dostęp do kasy.",
+    "empty": "Nie wystawiono jeszcze żadnych certyfikatów.",
+    "accountingNote": "Sprzedany certyfikat księguje się jako zobowiązanie, a przychód pojawia się dopiero, gdy zostanie wydany. Zastosowanie VAT do certyfikatów w Twoim kraju omów z doradcą podatkowym.",
+    "form": {
+      "heading": "Wystaw certyfikat",
+      "amount": "Kwota",
+      "currency": "Waluta",
+      "months": "Ważny przez (miesiące)",
+      "payment": "Sposób zapłaty",
+      "email": "Email odbiorcy (opcjonalnie)",
+      "name": "Imię odbiorcy (opcjonalnie)",
+      "hint": "Kod jest wyświetlany tylko raz. Jeśli podasz email, wyślemy tam kod; bez niego sam przekaż go kupującemu.",
+      "submit": "Wystaw certyfikat",
+      "saving": "Wystawianie…"
+    },
+    "issued": {
+      "heading": "Wystawiono certyfikat nr {number}",
+      "once": "Zapisz kod lub przekaż go teraz — później nie będzie już widoczny.",
+      "until": "Ważny do {until}.",
+      "emailed": "Kod został wysłany odbiorcy emailem.",
+      "notEmailed": "Email nie został wysłany — sam przekaż kod kupującemu.",
+      "another": "Wystaw kolejny certyfikat"
+    },
+    "cancel": {
+      "open": "Anuluj certyfikat",
+      "reason": "Powód",
+      "hint": "Anulowanie na stałe zamyka certyfikat. Zwróć samodzielnie to, co na nim pozostało — platforma nie przesuwa pieniędzy.",
+      "confirm": "Potwierdź anulowanie"
+    },
+    "error": {
+      "amount_invalid": "Wpisz kwotę do 10 000 z maksymalnie dwoma miejscami po przecinku.",
+      "currency_invalid": "Wybierz walutę z listy.",
+      "months_invalid": "Wpisz pełną liczbę miesięcy od 1 do 60.",
+      "payment_invalid": "Wybierz sposób zapłaty za certyfikat.",
+      "email_invalid": "Ten adres email wygląda nieprawidłowo.",
+      "daily_limit": "Za dużo certyfikatów dzisiaj — spróbuj jutro.",
+      "reason_required": "Krótko napisz, dlaczego certyfikat jest anulowany.",
+      "already_cancelled": "Ten certyfikat jest już anulowany.",
+      "not_found": "Nie znaleziono certyfikatu.",
+      "forbidden": "Nie masz dostępu do kasy.",
+      "unauth": "Zaloguj się ponownie."
+    },
+    "state": {
+      "active": "Aktywny",
+      "spent": "Wykorzystany",
+      "expired": "Wygasł",
+      "cancelled": "Anulowany"
+    },
+    "row": {
+      "title": "Certyfikat nr {number}",
+      "of": "na {amount}",
+      "until": "ważny do {until}",
+      "issuedTo": "Wydany dla: {who}",
+      "cancelReason": "Anulowany: {reason}",
+      "history": "Obciążenia: {count}",
+      "receipt": "paragon nr {number}",
+      "reversed": "zwrócono"
+    }
+  },
+  "myCertificates": {
+    "title": "Moje karty podarunkowe",
+    "subtitle": "Co zostało na każdym certyfikacie, do kiedy jest ważny i gdzie został wykorzystany.",
+    "addTitle": "Dodaj certyfikat kodem",
+    "add": "Dodaj certyfikat",
+    "added": "Certyfikat jest w Twoim panelu.",
+    "empty": "Nie dodałeś jeszcze żadnych certyfikatów.",
+    "note": "Kod służy do płatności przy kasie: podaj go kasjerowi. Dodanie go tutaj pokazuje tylko saldo — każdy, kto zna kod, nadal może go wydać, więc zachowaj go dla siebie.",
+    "rowTitle": "{company} · nr {number}",
+    "error": {
+      "certificate_code_invalid": "To nie wygląda na kod certyfikatu. Powinien być w formacie TRN-XXXX-XXXX.",
+      "certificate_unknown": "Żaden certyfikat nie ma takiego kodu.",
+      "already_yours": "Ten certyfikat jest już w Twoim panelu.",
+      "already_held": "Ktoś już dodał ten certyfikat do swojego panelu.",
+      "unauth": "Zaloguj się ponownie."
+    }
   }
 }

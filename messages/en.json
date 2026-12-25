@@ -2459,7 +2459,8 @@
       "accounting": "Accounting",
       "staff": "Staff and contracts",
       "timesheet": "Timesheet and accruals",
-      "returns": "Returns"
+      "returns": "Returns",
+      "certificates": "Gift certificates"
     },
     "tileUnit": {
       "points": "{count} on the map",
@@ -2493,7 +2494,8 @@
       "accounting": "documents in 30 days",
       "staff": "contracts in force",
       "timesheet": "people this month",
-      "returns": "waiting for an answer"
+      "returns": "waiting for an answer",
+      "certificates": "active"
     },
     "tileEmpty": "nothing yet",
     "tileBadge": {
@@ -3160,7 +3162,8 @@
         "referrals": "Links you created and what came of them",
         "selfEmployed": "Invoices, receipts, expenses and a report for your consultant",
         "advisorClients": "Businesses whose books you keep: filing deadlines and closed months",
-        "payments": "Wallet, link, QR and widget — no company needed"
+        "payments": "Wallet, link, QR and widget — no company needed",
+        "certificates": "Balance and history of your certificates"
       },
       "ctx": {
         "client": "I'm a customer",
@@ -5453,6 +5456,12 @@
       "accepted": {
         "subject": "Your gift has been accepted",
         "text": "«{title}» is now with {who}."
+      }
+    },
+    "certificates": {
+      "issued": {
+        "subject": "Your gift certificate from {company}",
+        "body": "A gift certificate from {company} for {amount}.\n\nCode: {code}\n\nTell the code at the till to pay with it — it can be spent in parts. Valid until {until}. Add it to your Trientes cabinet to see what is left."
       }
     }
   },
@@ -8811,7 +8820,9 @@
       "TIMESHEET_EXPORTED": "Timesheet exported",
       "RETURN_DISPUTE_SETTLED": "Trientes settled the dispute — receipt cancelled",
       "ACCOUNTING_PERIOD_CLOSED": "Accounting month closed",
-      "ACCOUNTING_PERIOD_REOPENED": "Accounting month opened back"
+      "ACCOUNTING_PERIOD_REOPENED": "Accounting month opened back",
+      "CERTIFICATE_ISSUED": "Gift certificate issued",
+      "CERTIFICATE_CANCELLED": "Gift certificate cancelled"
     },
     "platformActor": "Trientes decision"
   },
@@ -9809,7 +9820,8 @@
       "CARD": "Card",
       "TRANSFER": "Transfer",
       "CRYPTO": "Crypto",
-      "OTHER": "Other"
+      "OTHER": "Other",
+      "CERTIFICATE": "Gift certificate"
     },
     "coin": "Coin",
     "coinAmount": "Amount in coin",
@@ -9873,7 +9885,14 @@
       "unauth": "Please sign in again.",
       "warehouse_unknown": "That shelf is not available.",
       "lot_recalled": "This batch was recalled by the manufacturer and cannot be sold. Pick another batch.",
-      "period_closed": "The month of this receipt is closed by the accountant — open the month back to cancel it."
+      "period_closed": "The month of this receipt is closed by the accountant — open the month back to cancel it.",
+      "certificate_code_invalid": "That does not look like a certificate code. It reads like TRN-XXXX-XXXX.",
+      "certificate_unknown": "No certificate of this business has that code.",
+      "certificate_spent": "This certificate has nothing left on it.",
+      "certificate_expired": "This certificate has expired and can no longer be used.",
+      "certificate_cancelled": "This certificate was cancelled by the business.",
+      "certificate_currency": "The certificate is in a different currency from this receipt — currencies are never converted.",
+      "certificate_changed": "The certificate changed while the receipt was being recorded — check it again."
     },
     "openCustomer": "Customer card",
     "payAddress": "Receiving address",
@@ -9891,7 +9910,26 @@
     "lotExpires": "best before {date}",
     "lotExpired": "expired {date}",
     "lotNone": "No batches of this product on the shelf yet. Record a receipt with a batch on the Warehouses page first.",
-    "lotRecalled": "recalled"
+    "lotRecalled": "recalled",
+    "certificate": {
+      "heading": "Gift certificate",
+      "check": "Check",
+      "addLinesFirst": "Add items to the receipt first — then the code can be checked against its total.",
+      "applied": "Certificate No. {number}: {amount} will be charged, {balance} will stay on it.",
+      "covers": "The certificate covers the whole receipt.",
+      "rest": "Still to pay: {rest} — choose how below.",
+      "line": "Certificate No. {number}",
+      "error": {
+        "certificate_code_invalid": "That does not look like a certificate code. It reads like TRN-XXXX-XXXX.",
+        "certificate_unknown": "No certificate of this business has that code.",
+        "certificate_spent": "This certificate has nothing left on it.",
+        "certificate_expired": "This certificate has expired and can no longer be used.",
+        "certificate_cancelled": "This certificate was cancelled by the business.",
+        "certificate_currency": "The certificate is in a different currency from this receipt — currencies are never converted.",
+        "forbidden": "You do not have access to the till.",
+        "unauth": "Sign in again."
+      }
+    }
   },
   "receipt": {
     "title": "Receipt",
@@ -9916,7 +9954,8 @@
       "CARD": "Card",
       "TRANSFER": "Transfer",
       "CRYPTO": "Crypto",
-      "OTHER": "Other"
+      "OTHER": "Other",
+      "CERTIFICATE": "Gift certificate"
     },
     "inCoin": "In coin",
     "payAddress": "Receiving address",
@@ -9944,7 +9983,9 @@
       "link_expired": "The link has expired. Ask the seller to show the QR code again."
     },
     "lotLine": "Batch {code}",
-    "lotExpires": "best before {date}"
+    "lotExpires": "best before {date}",
+    "certificatePaid": "Paid with gift certificate No. {number}",
+    "certificateReturned": "Returned to gift certificate No. {number}"
   },
   "cabinetReports": {
     "title": "Reports",
@@ -9993,7 +10034,8 @@
       "CARD": "Card",
       "TRANSFER": "Transfer",
       "CRYPTO": "Crypto",
-      "OTHER": "Other"
+      "OTHER": "Other",
+      "CERTIFICATE": "Gift certificate"
     },
     "exportHeading": "Export",
     "exportHint": "Two files for the selected period: one row per receipt, or one row per receipt line. CSV, UTF-8, column names in English so any accounting tool can read them.",
@@ -10206,7 +10248,8 @@
       "CARD": "Card",
       "TRANSFER": "Bank transfer",
       "CRYPTO": "Crypto",
-      "OTHER": "Other"
+      "OTHER": "Other",
+      "CERTIFICATE": "Gift certificate"
     },
     "priority": {
       "LOW": "Low",
@@ -13690,7 +13733,8 @@
       "payable": "Settlements with suppliers",
       "cryptoAssets": "Crypto assets",
       "cash": "Cash and bank",
-      "inventoryDiff": "Stock shortage and surplus"
+      "inventoryDiff": "Stock shortage and surplus",
+      "giftCertificates": "Gift certificate obligations"
     },
     "docKind": {
       "SALE": "Sales receipt",
@@ -13701,7 +13745,9 @@
       "STOCK_TRANSFER": "Stock transfer",
       "CRYPTO_RECEIPT": "Coin received",
       "CRYPTO_CONVERSION": "Coin converted",
-      "CRYPTO_WITHDRAWAL": "Coin withdrawn"
+      "CRYPTO_WITHDRAWAL": "Coin withdrawn",
+      "CERT_ISSUE": "Gift certificate issued",
+      "CERT_CANCEL": "Gift certificate cancelled"
     },
     "reason": {
       "revenue": "revenue",
@@ -13711,7 +13757,10 @@
       "stock_out": "written off",
       "stock_adjust": "correction",
       "crypto_in": "coin received",
-      "crypto_out": "coin moved out"
+      "crypto_out": "coin moved out",
+      "cert_issue": "certificate sold",
+      "cert_redeem": "paid with a certificate",
+      "cert_cancel": "certificate balance returned"
     },
     "posting": {
       "line": "{debit} ← {credit}"
@@ -14938,6 +14987,18 @@
         "s2": "Wait for the listing decision — it is made by a person.",
         "s3": "Read the reason if it is refused, and submit again.",
         "s4": "Watch the card go live on the showcase and on the map."
+      },
+      "co-certificates": {
+        "why": "Certificates for an amount that the holder spends at your till in parts.",
+        "s1": "Issue a certificate: amount, currency, validity and how it was paid.",
+        "s2": "Give the code to the buyer — or enter an email and we send it.",
+        "s3": "At the till, enter the code: the certificate pays all or part of the receipt."
+      },
+      "me-certificates": {
+        "why": "Gift certificates you received: what is left and until when.",
+        "s1": "Add the certificate with the code from the letter.",
+        "s2": "Tell the code at the till — it pays all or part of the receipt.",
+        "s3": "Watch the balance and the expiry date here."
       }
     }
   },
@@ -15181,5 +15242,85 @@
     "register": "Create an account",
     "signIn": "Sign in",
     "notNow": "Not now"
+  },
+  "cabinetCertificates": {
+    "title": "Gift certificates",
+    "subtitle": "Sell certificates for an amount. The holder spends them at your till in parts until the expiry date.",
+    "liability": "Still owed on live certificates: {amounts}. This is a debt of the business, not revenue — revenue comes from the receipts they pay.",
+    "viewOnly": "You can view certificates, but issuing and cancelling needs access to the till.",
+    "empty": "No certificates issued yet.",
+    "accountingNote": "A sold certificate is booked as an obligation, and revenue appears only when it is spent. How VAT applies to certificates in your country is a question for your tax advisor.",
+    "form": {
+      "heading": "Issue a certificate",
+      "amount": "Amount",
+      "currency": "Currency",
+      "months": "Valid for, months",
+      "payment": "How it was paid",
+      "email": "Recipient email (optional)",
+      "name": "Recipient name (optional)",
+      "hint": "The code is shown once. If you give an email, we send the code there; without one, tell it to the buyer yourself.",
+      "submit": "Issue certificate",
+      "saving": "Issuing…"
+    },
+    "issued": {
+      "heading": "Certificate No. {number} issued",
+      "once": "Write the code down or hand it over now — we do not show it again.",
+      "until": "Valid until {until}.",
+      "emailed": "The code was sent to the recipient by email.",
+      "notEmailed": "No email was sent — give the code to the buyer yourself.",
+      "another": "Issue another certificate"
+    },
+    "cancel": {
+      "open": "Cancel certificate",
+      "reason": "Reason",
+      "hint": "Cancelling closes the certificate for good. Return what is left on it to the holder yourself — the platform does not move money.",
+      "confirm": "Confirm cancellation"
+    },
+    "error": {
+      "amount_invalid": "Enter an amount up to 10,000 with at most two decimals.",
+      "currency_invalid": "Choose a currency from the list.",
+      "months_invalid": "Enter a whole number of months from 1 to 60.",
+      "payment_invalid": "Choose how the certificate was paid.",
+      "email_invalid": "This email address does not look right.",
+      "daily_limit": "Too many certificates today — try again tomorrow.",
+      "reason_required": "Say briefly why the certificate is being cancelled.",
+      "already_cancelled": "This certificate is already cancelled.",
+      "not_found": "Certificate not found.",
+      "forbidden": "You do not have access to the till.",
+      "unauth": "Sign in again."
+    },
+    "state": {
+      "active": "Active",
+      "spent": "Spent",
+      "expired": "Expired",
+      "cancelled": "Cancelled"
+    },
+    "row": {
+      "title": "Certificate No. {number}",
+      "of": "of {amount}",
+      "until": "valid until {until}",
+      "issuedTo": "Issued to: {who}",
+      "cancelReason": "Cancelled: {reason}",
+      "history": "Charges: {count}",
+      "receipt": "receipt No. {number}",
+      "reversed": "returned"
+    }
+  },
+  "myCertificates": {
+    "title": "My gift certificates",
+    "subtitle": "What is left on each certificate, until when it is valid and where it was spent.",
+    "addTitle": "Add a certificate by code",
+    "add": "Add certificate",
+    "added": "The certificate is in your cabinet.",
+    "empty": "You have not added any certificates yet.",
+    "note": "The code is what pays at the till: tell it to the cashier. Adding it here only shows you the balance — anyone who knows the code can still spend it, so keep it private.",
+    "rowTitle": "{company} · No. {number}",
+    "error": {
+      "certificate_code_invalid": "That does not look like a certificate code. It reads like TRN-XXXX-XXXX.",
+      "certificate_unknown": "No certificate has that code.",
+      "already_yours": "This certificate is already in your cabinet.",
+      "already_held": "Someone has already added this certificate to their cabinet.",
+      "unauth": "Sign in again."
+    }
   }
 }

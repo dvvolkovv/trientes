@@ -2459,7 +2459,8 @@
       "accounting": "Muhasebe",
       "staff": "Personel ve sözleşmeler",
       "timesheet": "Puantaj ve tahakkuklar",
-      "returns": "İadeler"
+      "returns": "İadeler",
+      "certificates": "Hediye sertifikaları"
     },
     "tileUnit": {
       "points": "{count} haritada",
@@ -2493,7 +2494,8 @@
       "accounting": "30 gündeki belgeler",
       "staff": "yürürlükteki sözleşmeler",
       "timesheet": "kişi bu ay",
-      "returns": "cevap bekleniyor"
+      "returns": "cevap bekleniyor",
+      "certificates": "aktif"
     },
     "tileEmpty": "henüz bir şey yok",
     "tileBadge": {
@@ -3160,7 +3162,8 @@
         "referrals": "Oluşturduğunuz bağlantılar ve bunların sonuçları",
         "selfEmployed": "Serbest çalışanlar için faturalar, makbuzlar, giderler ve danışmanınız için bir rapor",
         "advisorClients": "Defterlerini tuttuğunuz işletmeler: beyan tarihler ve kapanmış aylar",
-        "payments": "Cüzdan, bağlantı, QR ve widget — şirkete gerek yok"
+        "payments": "Cüzdan, bağlantı, QR ve widget — şirkete gerek yok",
+        "certificates": "Sertifikalarınızın bakiyesi ve geçmişi"
       },
       "ctx": {
         "client": "Müşteriyim",
@@ -5453,6 +5456,12 @@
       "accepted": {
         "subject": "Hediyeniz kabul edildi",
         "text": "«{title}» artık {who} ile."
+      }
+    },
+    "certificates": {
+      "issued": {
+        "subject": "{company} tarafından hediye sertifikanız",
+        "body": "{company} tarafından {amount} tutarında hediye sertifikası.\n\nKod: {code}\n\nÖdemek için kasada bu kodu söyleyin — kısım kısım harcanabilir. {until} tarihine kadar geçerlidir. Kalan bakiyeyi görmek için Trientes panelinize ekleyin."
       }
     }
   },
@@ -8811,7 +8820,9 @@
       "TIMESHEET_EXPORTED": "Çalışma çizelgesi dışa aktarıldı",
       "RETURN_DISPUTE_SETTLED": "Trientes anlaşmazlığı çözdü — fiş iptal edildi",
       "ACCOUNTING_PERIOD_CLOSED": "Muhasebe ayı kapatıldı",
-      "ACCOUNTING_PERIOD_REOPENED": "Muhasebe ayı yeniden açıldı"
+      "ACCOUNTING_PERIOD_REOPENED": "Muhasebe ayı yeniden açıldı",
+      "CERTIFICATE_ISSUED": "Hediye sertifikası verildi",
+      "CERTIFICATE_CANCELLED": "Hediye sertifikası iptal edildi"
     },
     "platformActor": "Trientes kararı"
   },
@@ -9809,7 +9820,8 @@
       "CARD": "Kart",
       "TRANSFER": "Banka transferi",
       "CRYPTO": "Kripto",
-      "OTHER": "Diğer"
+      "OTHER": "Diğer",
+      "CERTIFICATE": "Hediye sertifikası"
     },
     "coin": "Coin",
     "coinAmount": "Coin cinsinden tutar",
@@ -9873,7 +9885,14 @@
       "unauth": "Lütfen yeniden oturum açın.",
       "warehouse_unknown": "O raf kullanılamıyor.",
       "lot_recalled": "Bu parti üretici tarafından geri çağrıldı ve satılamaz. Başka bir parti seçin.",
-      "period_closed": "Bu fişin ait olduğu ay muhasebeci tarafından kapatıldı — iptal edebilmek için ayı yeniden açın."
+      "period_closed": "Bu fişin ait olduğu ay muhasebeci tarafından kapatıldı — iptal edebilmek için ayı yeniden açın.",
+      "certificate_code_invalid": "Bu bir sertifika koduna benzemiyor. TRN-XXXX-XXXX şeklinde olmalı.",
+      "certificate_unknown": "Bu işletmenin bu koda sahip bir sertifikası yok.",
+      "certificate_spent": "Bu sertifikada hiç bakiye kalmamış.",
+      "certificate_expired": "Bu sertifikanın süresi dolmuş ve artık kullanılamaz.",
+      "certificate_cancelled": "Bu sertifika işletme tarafından iptal edilmiş.",
+      "certificate_currency": "Sertifikanın para birimi bu fişten farklı — para birimleri asla çevrilmez.",
+      "certificate_changed": "Fiş kaydedilirken sertifika değişti — tekrar kontrol edin."
     },
     "openCustomer": "Müşteri kartı",
     "payAddress": "Alıcı adresi",
@@ -9891,7 +9910,26 @@
     "lotExpires": "son kullanma tarihi {date}",
     "lotExpired": "süresi doldu {date}",
     "lotNone": "Bu ürünün rafta henüz partisi yok. Önce Depolar sayfasında partili bir alım kaydı oluşturun.",
-    "lotRecalled": "geri çağrıldı"
+    "lotRecalled": "geri çağrıldı",
+    "certificate": {
+      "heading": "Hediye sertifikası",
+      "check": "Kontrol et",
+      "addLinesFirst": "Önce fişe kalemler ekleyin — sonra kod toplam tutara göre kontrol edilebilir.",
+      "applied": "Sertifika No. {number}: {amount} tahsil edilecek, {balance} üzerinde kalacak.",
+      "covers": "Sertifika fişin tamamını karşılıyor.",
+      "rest": "Ödenecek kalan: {rest} — aşağıdan nasıl ödeyeceğinizi seçin.",
+      "line": "Sertifika No. {number}",
+      "error": {
+        "certificate_code_invalid": "Bu bir sertifika koduna benzemiyor. TRN-XXXX-XXXX şeklinde olmalı.",
+        "certificate_unknown": "Bu işletmenin bu koda sahip bir sertifikası yok.",
+        "certificate_spent": "Bu sertifikada hiç bakiye kalmamış.",
+        "certificate_expired": "Bu sertifikanın süresi dolmuş ve artık kullanılamaz.",
+        "certificate_cancelled": "Bu sertifika işletme tarafından iptal edilmiş.",
+        "certificate_currency": "Sertifikanın para birimi bu fişten farklı — para birimleri asla çevrilmez.",
+        "forbidden": "Kasaya erişiminiz yok.",
+        "unauth": "Tekrar oturum açın."
+      }
+    }
   },
   "receipt": {
     "title": "Fiş",
@@ -9916,7 +9954,8 @@
       "CARD": "Kart",
       "TRANSFER": "Havale",
       "CRYPTO": "Kripto",
-      "OTHER": "Diğer"
+      "OTHER": "Diğer",
+      "CERTIFICATE": "Hediye sertifikası"
     },
     "inCoin": "Coin cinsinden",
     "payAddress": "Alıcı adresi",
@@ -9944,7 +9983,9 @@
       "link_expired": "Bağlantının süresi dolmuş. Satıcıdan QR kodunu yeniden göstermesini isteyin."
     },
     "lotLine": "Parti {code}",
-    "lotExpires": "tavsiye edilen tüketim tarihi {date}"
+    "lotExpires": "tavsiye edilen tüketim tarihi {date}",
+    "certificatePaid": "Hediye sertifikası No. {number} ile ödendi",
+    "certificateReturned": "Hediye sertifikası No. {number} bakiyesine iade edildi"
   },
   "cabinetReports": {
     "title": "Raporlar",
@@ -9993,7 +10034,8 @@
       "CARD": "Kart",
       "TRANSFER": "Havale",
       "CRYPTO": "Kripto",
-      "OTHER": "Diğer"
+      "OTHER": "Diğer",
+      "CERTIFICATE": "Hediye sertifikası"
     },
     "exportHeading": "Dışa aktar",
     "exportHint": "Seçilen dönem için iki dosya: fiş başına bir satır veya fiş satırı başına bir satır. CSV, UTF-8, sütun adları İngilizce, böylece herhangi bir muhasebe aracı bunları okuyabilir.",
@@ -10206,7 +10248,8 @@
       "CARD": "Kart",
       "TRANSFER": "Banka havalesi",
       "CRYPTO": "Kripto",
-      "OTHER": "Diğer"
+      "OTHER": "Diğer",
+      "CERTIFICATE": "Hediye sertifikası"
     },
     "priority": {
       "LOW": "Düşük",
@@ -13690,7 +13733,8 @@
       "payable": "Tedarikçilerle mutabakatlar",
       "cryptoAssets": "Kripto varlıklar",
       "cash": "Nakit ve banka",
-      "inventoryDiff": "Stok noksanı ve fazlası"
+      "inventoryDiff": "Stok noksanı ve fazlası",
+      "giftCertificates": "Hediye sertifikası yükümlülükleri"
     },
     "docKind": {
       "SALE": "Satış fişi",
@@ -13701,7 +13745,9 @@
       "STOCK_TRANSFER": "Stok transferi",
       "CRYPTO_RECEIPT": "Coin alındı",
       "CRYPTO_CONVERSION": "Coin dönüştürüldü",
-      "CRYPTO_WITHDRAWAL": "Coin çekildi"
+      "CRYPTO_WITHDRAWAL": "Coin çekildi",
+      "CERT_ISSUE": "Hediye sertifikası verildi",
+      "CERT_CANCEL": "Hediye sertifikası iptal edildi"
     },
     "reason": {
       "revenue": "gelir",
@@ -13711,7 +13757,10 @@
       "stock_out": "stoktan düşüldü",
       "stock_adjust": "düzeltme",
       "crypto_in": "coin girişi",
-      "crypto_out": "coin çıkışı"
+      "crypto_out": "coin çıkışı",
+      "cert_issue": "sertifika satıldı",
+      "cert_redeem": "sertifika ile ödendi",
+      "cert_cancel": "sertifika bakiyesi iade edildi"
     },
     "posting": {
       "line": "{debit} ← {credit}"
@@ -14938,6 +14987,18 @@
         "s2": "Listeleme kararını bekleyin — bunu bir kişi verir.",
         "s3": "Reddedilirse nedeni okuyun ve tekrar gönderin.",
         "s4": "Kartın vitrine ve haritaya canlı çıkışını izleyin."
+      },
+      "co-certificates": {
+        "why": "Tutarı kasanızda parça parça harcanan sertifikalar.",
+        "s1": "Bir sertifika düzenleyin: tutar, para birimi, geçerlilik süresi ve nasıl ödendiği.",
+        "s2": "Kodu alıcıya verin — veya bir e‑posta girin, biz gönderelim.",
+        "s3": "Kasada kodu girin: sertifika fişin tamamını ya da bir kısmını öder."
+      },
+      "me-certificates": {
+        "why": "Aldığınız hediye sertifikaları: ne kadar kaldı ve ne zamana kadar.",
+        "s1": "Mektuptaki kodla sertifikayı ekleyin.",
+        "s2": "Kasada kodu söyleyin — fişin tamamını ya da bir kısmını öder.",
+        "s3": "Bakiyeyi ve son kullanma tarihini burada takip edin."
       }
     }
   },
@@ -15181,5 +15242,85 @@
     "register": "Hesap oluştur",
     "signIn": "Giriş yap",
     "notNow": "Şimdi değil"
+  },
+  "cabinetCertificates": {
+    "title": "Hediye sertifikaları",
+    "subtitle": "Belirli bir tutar için sertifika satın. Sahibi, son kullanma tarihine kadar kasanızda bunları parça parça harcar.",
+    "liability": "Aktif sertifikalarda hâlâ borçlu olunan tutar: {amounts}. Bu işletmenin borcudur, gelir değildir — gelir, bunların ödediği fişlerden oluşur.",
+    "viewOnly": "Sertifikaları görüntüleyebilirsiniz, ancak düzenleme ve iptal için kasaya erişim gerekir.",
+    "empty": "Henüz sertifika düzenlenmedi.",
+    "accountingNote": "Satılan bir sertifika yükümlülük olarak kaydedilir ve gelir yalnızca harcandığında ortaya çıkar. Sertifikalara KDV’nin nasıl uygulandığı, ülkenizdeki vergi danışmanınıza sorulması gereken bir konudur.",
+    "form": {
+      "heading": "Sertifika düzenle",
+      "amount": "Tutar",
+      "currency": "Para birimi",
+      "months": "Geçerlilik süresi (ay)",
+      "payment": "Nasıl ödendi",
+      "email": "Alıcının e‑postası (zorunlu değil)",
+      "name": "Alıcının adı (zorunlu değil)",
+      "hint": "Kod yalnızca bir kez gösterilir. E‑posta girerseniz kodu oraya göndeririz; e‑posta yoksa kodu alıcıya kendiniz iletin.",
+      "submit": "Sertifika düzenle",
+      "saving": "Düzenleniyor…"
+    },
+    "issued": {
+      "heading": "{number} numaralı sertifika düzenlendi",
+      "once": "Kodu not edin veya şimdi teslim edin — tekrar göstermiyoruz.",
+      "until": "{until} tarihine kadar geçerli.",
+      "emailed": "Kod alıcıya e‑posta ile gönderildi.",
+      "notEmailed": "E‑posta gönderilmedi — kodu alıcıya kendiniz verin.",
+      "another": "Başka bir sertifika düzenle"
+    },
+    "cancel": {
+      "open": "Sertifikayı iptal et",
+      "reason": "Neden",
+      "hint": "İptal, sertifikayı kalıcı olarak kapatır. Üzerinde kalan tutarı alıcıya kendiniz iade edin — platform para transferi yapmaz.",
+      "confirm": "İptali onayla"
+    },
+    "error": {
+      "amount_invalid": "İki ondalığa kadar, 10.000’e kadar bir tutar girin.",
+      "currency_invalid": "Listeden bir para birimi seçin.",
+      "months_invalid": "1 ila 60 arasında tam ay sayısı girin.",
+      "payment_invalid": "Sertifikanın nasıl ödendiğini seçin.",
+      "email_invalid": "Bu e‑posta adresi doğru görünmüyor.",
+      "daily_limit": "Bugün çok fazla sertifika var — yarın tekrar deneyin.",
+      "reason_required": "Sertifikanın neden iptal edildiğini kısaca söyleyin.",
+      "already_cancelled": "Bu sertifika zaten iptal edilmiş.",
+      "not_found": "Sertifika bulunamadı.",
+      "forbidden": "Kasaya erişiminiz yok.",
+      "unauth": "Yeniden oturum açın."
+    },
+    "state": {
+      "active": "Aktif",
+      "spent": "Harcanmış",
+      "expired": "Süresi dolmuş",
+      "cancelled": "İptal edilmiş"
+    },
+    "row": {
+      "title": "Sertifika No. {number}",
+      "of": "{amount} tutarında",
+      "until": "{until} tarihine kadar geçerli",
+      "issuedTo": "Düzenlenen: {who}",
+      "cancelReason": "İptal edildi: {reason}",
+      "history": "Tahsilatlar: {count}",
+      "receipt": "fiş No. {number}",
+      "reversed": "iade edildi"
+    }
+  },
+  "myCertificates": {
+    "title": "Hediye sertifikalarım",
+    "subtitle": "Her sertifikada ne kaldığı, ne zamana kadar geçerli olduğu ve nerede harcandığı.",
+    "addTitle": "Koda göre sertifika ekle",
+    "add": "Sertifika ekle",
+    "added": "Sertifika panelinizde.",
+    "empty": "Henüz hiç sertifika eklemediniz.",
+    "note": "Ödemeyi kasada yapan şey koddur: kasiyere söyleyin. Buraya eklemek yalnızca bakiyenizi gösterir — kodu bilen herkes hâlâ harcayabilir, bu yüzden gizli tutun.",
+    "rowTitle": "{company} · No. {number}",
+    "error": {
+      "certificate_code_invalid": "Bu sertifika koduna benzemiyor. TRN-XXXX-XXXX gibi okunur.",
+      "certificate_unknown": "Bu koda sahip bir sertifika yok.",
+      "already_yours": "Bu sertifika zaten panelinizde.",
+      "already_held": "Birisi bu sertifikayı zaten paneline eklemiş.",
+      "unauth": "Yeniden oturum açın."
+    }
   }
 }

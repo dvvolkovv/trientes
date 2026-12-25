@@ -2459,7 +2459,8 @@
       "accounting": "会计",
       "staff": "员工和合同",
       "timesheet": "工时表和应计项目",
-      "returns": "退货"
+      "returns": "退货",
+      "certificates": "礼品券"
     },
     "tileUnit": {
       "points": "地图上{count}个",
@@ -2493,7 +2494,8 @@
       "accounting": "30天内的文件",
       "staff": "有效合同",
       "timesheet": "本月人数",
-      "returns": "等待回复"
+      "returns": "等待回复",
+      "certificates": "张在用"
     },
     "tileEmpty": "尚无内容",
     "tileBadge": {
@@ -3160,7 +3162,8 @@
         "referrals": "你创建的链接及其带来的结果",
         "selfEmployed": "发票、收据、支出以及给顾问的报告",
         "advisorClients": "你负责记账的企业：申报截止日期和已结账月份",
-        "payments": "钱包、链接、二维码和小组件 — 无需公司"
+        "payments": "钱包、链接、二维码和小组件 — 无需公司",
+        "certificates": "您的礼品券余额及历史记录"
       },
       "ctx": {
         "client": "我是客户",
@@ -5453,6 +5456,12 @@
       "accepted": {
         "subject": "你的礼物已被接受",
         "text": "「{title}」现在属于 {who}。"
+      }
+    },
+    "certificates": {
+      "issued": {
+        "subject": "您收到来自 {company} 的礼品券",
+        "body": "来自 {company} 的礼品券，金额为 {amount}。\n\n兑换码：{code}\n\n在收银台出示此兑换码即可使用——可分次消费。有效期至 {until}。将其添加到您的 Trientes 个人中心即可查看剩余金额。"
       }
     }
   },
@@ -8811,7 +8820,9 @@
       "TIMESHEET_EXPORTED": "工时表已导出",
       "RETURN_DISPUTE_SETTLED": "Trientes 已解决争议 — 收据已取消",
       "ACCOUNTING_PERIOD_CLOSED": "会计月份已关闭",
-      "ACCOUNTING_PERIOD_REOPENED": "会计月份已重新开启"
+      "ACCOUNTING_PERIOD_REOPENED": "会计月份已重新开启",
+      "CERTIFICATE_ISSUED": "已发放礼品券",
+      "CERTIFICATE_CANCELLED": "已取消礼品券"
     },
     "platformActor": "Trientes 决策"
   },
@@ -9809,7 +9820,8 @@
       "CARD": "卡",
       "TRANSFER": "转账",
       "CRYPTO": "加密货币",
-      "OTHER": "其他"
+      "OTHER": "其他",
+      "CERTIFICATE": "礼品券"
     },
     "coin": "币种",
     "coinAmount": "以币计金额",
@@ -9873,7 +9885,14 @@
       "unauth": "请重新登录。",
       "warehouse_unknown": "该货架不可用。",
       "lot_recalled": "该批次已被制造商召回，无法销售。请选择其他批次。",
-      "period_closed": "该收据所属的月份已被会计关闭——请先重新开启该月份，再作废此收据。"
+      "period_closed": "该收据所属的月份已被会计关闭——请先重新开启该月份，再作废此收据。",
+      "certificate_code_invalid": "看起来不像礼品券兑换码。格式类似 TRN-XXXX-XXXX。",
+      "certificate_unknown": "本商家的礼品券中没有使用该兑换码的。",
+      "certificate_spent": "这张礼品券已无余额。",
+      "certificate_expired": "这张礼品券已过期，无法再使用。",
+      "certificate_cancelled": "这张礼品券已被商家取消。",
+      "certificate_currency": "这张礼品券的币种与本小票不同——币种之间不会进行兑换。",
+      "certificate_changed": "在记录小票时，这张礼品券发生了变动——请重新检查。"
     },
     "openCustomer": "客户卡片",
     "payAddress": "收款地址",
@@ -9891,7 +9910,26 @@
     "lotExpires": "保质期至 {date}",
     "lotExpired": "已过期 {date}",
     "lotNone": "该产品在货架上尚无批次。请先在“仓库”页面录入带批次的收货。",
-    "lotRecalled": "已召回"
+    "lotRecalled": "已召回",
+    "certificate": {
+      "heading": "礼品券",
+      "check": "检查",
+      "addLinesFirst": "请先向小票中添加商品——然后才能根据合计金额校验兑换码。",
+      "applied": "礼品券号 {number}：将扣除 {amount}，剩余 {balance}。",
+      "covers": "这张礼品券可支付整张小票。",
+      "rest": "仍需支付：{rest}——请在下方选择支付方式。",
+      "line": "礼品券号 {number}",
+      "error": {
+        "certificate_code_invalid": "看起来不像礼品券兑换码。格式类似 TRN-XXXX-XXXX。",
+        "certificate_unknown": "本商家的礼品券中没有使用该兑换码的。",
+        "certificate_spent": "这张礼品券已无余额。",
+        "certificate_expired": "这张礼品券已过期，无法再使用。",
+        "certificate_cancelled": "这张礼品券已被商家取消。",
+        "certificate_currency": "这张礼品券的币种与本小票不同——币种之间不会进行兑换。",
+        "forbidden": "您无权使用此收银台。",
+        "unauth": "请重新登录。"
+      }
+    }
   },
   "receipt": {
     "title": "收据",
@@ -9916,7 +9954,8 @@
       "CARD": "银行卡",
       "TRANSFER": "转账",
       "CRYPTO": "加密货币",
-      "OTHER": "其他"
+      "OTHER": "其他",
+      "CERTIFICATE": "礼品券"
     },
     "inCoin": "以币",
     "payAddress": "收款地址",
@@ -9944,7 +9983,9 @@
       "link_expired": "链接已过期。请让卖家重新出示二维码。"
     },
     "lotLine": "批次 {code}",
-    "lotExpires": "最佳食用期至 {date}"
+    "lotExpires": "最佳食用期至 {date}",
+    "certificatePaid": "使用礼品券号 {number} 支付",
+    "certificateReturned": "退回至礼品券号 {number}"
   },
   "cabinetReports": {
     "title": "报表",
@@ -9993,7 +10034,8 @@
       "CARD": "银行卡",
       "TRANSFER": "转账",
       "CRYPTO": "加密货币",
-      "OTHER": "其他"
+      "OTHER": "其他",
+      "CERTIFICATE": "礼品券"
     },
     "exportHeading": "导出",
     "exportHint": "选定期间提供两个文件：每张收据一行，或每条收据明细一行。CSV、UTF-8，列名为英文，方便任何财务工具读取。",
@@ -10206,7 +10248,8 @@
       "CARD": "银行卡",
       "TRANSFER": "银行转账",
       "CRYPTO": "加密货币",
-      "OTHER": "其他"
+      "OTHER": "其他",
+      "CERTIFICATE": "礼品券"
     },
     "priority": {
       "LOW": "低",
@@ -13690,7 +13733,8 @@
       "payable": "应付账款（与供应商结算）",
       "cryptoAssets": "加密资产",
       "cash": "现金及银行存款",
-      "inventoryDiff": "存货盘亏及盘盈"
+      "inventoryDiff": "存货盘亏及盘盈",
+      "giftCertificates": "礼品券负债"
     },
     "docKind": {
       "SALE": "销售小票",
@@ -13701,7 +13745,9 @@
       "STOCK_TRANSFER": "库存调拨",
       "CRYPTO_RECEIPT": "币已入账",
       "CRYPTO_CONVERSION": "币已兑换",
-      "CRYPTO_WITHDRAWAL": "币已提走"
+      "CRYPTO_WITHDRAWAL": "币已提走",
+      "CERT_ISSUE": "已发放礼品券",
+      "CERT_CANCEL": "已取消礼品券"
     },
     "reason": {
       "revenue": "收入",
@@ -13711,7 +13757,10 @@
       "stock_out": "已核销",
       "stock_adjust": "调整",
       "crypto_in": "币已入账",
-      "crypto_out": "币转出"
+      "crypto_out": "币转出",
+      "cert_issue": "售出礼品券",
+      "cert_redeem": "使用礼品券支付",
+      "cert_cancel": "礼品券余额已退回"
     },
     "posting": {
       "line": "{debit} ← {credit}"
@@ -14938,6 +14987,18 @@
         "s2": "等待上架决定 — 由人工审核作出。",
         "s3": "如果被拒绝，阅读原因后重新提交。",
         "s4": "在展示区和地图上观看卡片上线。"
+      },
+      "co-certificates": {
+        "why": "礼品券按面额发行，持有人可在你的收银台分次使用。",
+        "s1": "发行礼品券：填写金额、币种、有效期以及其支付方式。",
+        "s2": "把礼品券代码给买家，或输入邮箱地址让我们发送给对方。",
+        "s3": "在收银台输入礼品券代码：礼品券可全额或部分支付小票金额。"
+      },
+      "me-certificates": {
+        "why": "你收到的礼品券：还剩多少余额、有效期到什么时候。",
+        "s1": "用邮件中的代码添加礼品券。",
+        "s2": "在收银台告知该代码——可全额或部分支付小票金额。",
+        "s3": "在这里查看余额和到期日期。"
       }
     }
   },
@@ -15181,5 +15242,85 @@
     "register": "创建账户",
     "signIn": "登录",
     "notNow": "暂不"
+  },
+  "cabinetCertificates": {
+    "title": "礼品券",
+    "subtitle": "出售一定金额的礼品券。持有人可在有效期内于你的收银台分次使用。",
+    "liability": "尚未使用完的在有效期礼品券应付金额：{amounts}。这是商家的负债而非收入——收入来自它们所支付的小票。",
+    "viewOnly": "你可以查看礼品券，但发行和作废需要收银台权限。",
+    "empty": "尚未发行任何礼品券。",
+    "accountingNote": "已售出的礼品券记为一项负债，只有在被使用时才确认为收入。礼品券在你所在国家的增值税适用方式，请咨询你的税务顾问。",
+    "form": {
+      "heading": "发行礼品券",
+      "amount": "金额",
+      "currency": "币种",
+      "months": "有效期（月）",
+      "payment": "支付方式",
+      "email": "收件人邮箱（可选）",
+      "name": "收件人姓名（可选）",
+      "hint": "礼品券代码只显示一次。如果填写邮箱，我们会把代码发到该邮箱；如果不填，你需要自行把代码告知买家。",
+      "submit": "发行礼品券",
+      "saving": "正在发行…"
+    },
+    "issued": {
+      "heading": "礼品券编号 {number} 已发行",
+      "once": "请现在记下或交付礼品券代码——之后将不再显示。",
+      "until": "有效期至 {until}。",
+      "emailed": "礼品券代码已通过电子邮件发送给收件人。",
+      "notEmailed": "未发送电子邮件——请自行把礼品券代码告知买家。",
+      "another": "再发行一张礼品券"
+    },
+    "cancel": {
+      "open": "作废礼品券",
+      "reason": "原因",
+      "hint": "作废操作会永久关闭该礼品券。请你自行将其剩余金额退还给持有人——平台不会划转资金。",
+      "confirm": "确认作废"
+    },
+    "error": {
+      "amount_invalid": "请输入不超过 10,000、且最多两位小数的金额。",
+      "currency_invalid": "请从列表中选择一种币种。",
+      "months_invalid": "请输入 1 到 60 之间的整数月数。",
+      "payment_invalid": "请选择礼品券的支付方式。",
+      "email_invalid": "这个邮箱地址看起来不正确。",
+      "daily_limit": "今天的凭证数量已达上限——请明天再试。",
+      "reason_required": "请简要说明取消该凭证的原因。",
+      "already_cancelled": "该凭证已经被取消。",
+      "not_found": "未找到该凭证。",
+      "forbidden": "你无权访问此收银台。",
+      "unauth": "请重新登录。"
+    },
+    "state": {
+      "active": "有效",
+      "spent": "已使用",
+      "expired": "已过期",
+      "cancelled": "已取消"
+    },
+    "row": {
+      "title": "凭证编号 {number}",
+      "of": "面值 {amount}",
+      "until": "有效期至 {until}",
+      "issuedTo": "签发给：{who}",
+      "cancelReason": "已取消：{reason}",
+      "history": "扣款次数：{count}",
+      "receipt": "小票号 {number}",
+      "reversed": "已退回"
+    }
+  },
+  "myCertificates": {
+    "title": "我的礼品凭证",
+    "subtitle": "每张凭证的剩余额度、有效期以及消费地点。",
+    "addTitle": "通过代码添加凭证",
+    "add": "添加凭证",
+    "added": "该凭证已加入你的个人中心。",
+    "empty": "你还没有添加任何凭证。",
+    "note": "在收银台实际支付的是代码本身：请将代码告知收银员。把它添加到这里只用于查看余额——任何知道该代码的人都可以使用它支付，所以请务必妥善保管。",
+    "rowTitle": "{company} · 编号 {number}",
+    "error": {
+      "certificate_code_invalid": "这看起来不是有效的凭证代码。正确格式类似 TRN-XXXX-XXXX。",
+      "certificate_unknown": "没有凭证对应这个代码。",
+      "already_yours": "该凭证已经在你的个人中心中。",
+      "already_held": "已有其他人将该凭证添加到他们的个人中心。",
+      "unauth": "请重新登录。"
+    }
   }
 }

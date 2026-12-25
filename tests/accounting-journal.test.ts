@@ -105,8 +105,10 @@ describe("журнал проводок: продажа", () => {
 
   it("отменённый чек даёт сторно теми же счетами", () => {
     const j = buildJournal({ ...EMPTY, sales: [sale({ status: "CANCELLED" })] }, { accountingCurrency: "EUR" });
-    const doc = j.docs[0]!;
-    expect(doc.kind).toBe("SALE_CANCEL");
+    // Отменённый чек — продажа и её сторно: выручка чека в сумме ноль, а не минус.
+    expect(j.docs.map((d) => d.kind).sort()).toEqual(["SALE", "SALE_CANCEL"]);
+    expect(j.totals!.find((r) => r.account === "revenue")).toBeUndefined();
+    const doc = j.docs.find((d) => d.kind === "SALE_CANCEL")!;
     expect(doc.postings.find((p) => p.reason === "revenue")!.amount).toBe(-100);
     expect(doc.postings.find((p) => p.reason === "cogs")!.amount).toBe(-60);
   });
@@ -312,10 +314,9 @@ describe("возврат по отменённому чеку", () => {
     const cancelled = sale({ status: "CANCELLED" });
     const back = movement({ id: "m9", kind: "RECEIPT", saleId: "s1", saleNumber: 1, qty: 2, unitCost: 30 });
     const j = buildJournal({ ...EMPTY, sales: [cancelled], movements: [back] }, { accountingCurrency: "EUR" });
-    const inventory = j.totals!.find((r) => r.account === "inventory")!;
-    // Сторно вернуло ровно то, что списала продажа: −60 кредитом и ни копейки дебетом.
-    expect(inventory.credit).toBe(-60);
-    expect(inventory.debit).toBe(0);
+    // Сторно вернуло ровно то, что списала продажа: 60 и −60 кредитом, в сумме ноль —
+    // строки запасов в итогах нет вовсе, а возврат на полку второй проводки не дал.
+    expect(j.totals!.find((r) => r.account === "inventory")).toBeUndefined();
     expect(sold.total).toBe(120);
   });
 });

@@ -33,7 +33,39 @@ export async function readJournal(
     readLedgerOps(companyId, { from: opts.from, to: opts.to }),
   ]);
 
+  // Подарочные сертификаты (слайс IU): погашенное чеками и выпуски с отменами периода.
+  const saleIds = salesRes.sales.map((s) => s.id);
+  const [redemptions, certificates] = await Promise.all([
+    saleIds.length
+      ? prisma.giftCertificateRedemption.findMany({
+          where: { saleId: { in: saleIds } },
+          select: { saleId: true, amount: true },
+        })
+      : Promise.resolve([]),
+    prisma.giftCertificate.findMany({
+      where: {
+        companyId,
+        OR: [
+          { createdAt: { gte: opts.from, lt: opts.to } },
+          { cancelledAt: { gte: opts.from, lt: opts.to } },
+        ],
+      },
+      take: 2000,
+      select: {
+        id: true,
+        number: true,
+        createdAt: true,
+        currency: true,
+        amount: true,
+        cancelledAt: true,
+        cancelledBalance: true,
+      },
+    }),
+  ]);
+  const redeemed = new Map(redemptions.map((r) => [r.saleId, Number(r.amount)]));
+
   const sales: JournalSale[] = salesRes.sales.map((s) => ({
+    certificateAmount: redeemed.get(s.id) ?? 0,
     id: s.id,
     number: s.number,
     createdAt: s.createdAt,
@@ -73,8 +105,23 @@ export async function readJournal(
   }));
 
   return buildJournal(
-    { sales, movements: moves, cryptoOps: cryptoRes.ops },
     {
+      sales,
+      movements: moves,
+      cryptoOps: cryptoRes.ops,
+      certificates: certificates.map((c) => ({
+        id: c.id,
+        number: c.number,
+        createdAt: c.createdAt,
+        currency: c.currency,
+        amount: Number(c.amount),
+        cancelledAt: c.cancelledAt,
+        cancelledBalance: c.cancelledBalance === null ? null : Number(c.cancelledBalance),
+      })),
+    },
+    {
+      from: opts.from,
+      to: opts.to,
       accountingCurrency: opts.accountingCurrency,
       truncated: salesRes.truncated || movesTruncated || cryptoRes.truncated,
     },

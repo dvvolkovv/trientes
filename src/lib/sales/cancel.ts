@@ -21,6 +21,7 @@ import { emitCompanyEvent } from "@/lib/automation/emit";
 import { revokeCourseAccessForSaleTx } from "@/lib/courses/access";
 import { closedMonthAt } from "@/lib/accounting/period-guard";
 import { cancelAllowed } from "./rules";
+import { reverseCertificateRedemptionTx } from "@/lib/certificates/redeem";
 
 export type CancelSaleFail = "not_found" | "already_cancelled" | "reason_required" | "period_closed";
 
@@ -111,6 +112,9 @@ export async function cancelSaleCore(input: {
     // Отмена чека отзывает доступы к видеокурсам этой продажи (слайс EC): продажа
     // отменена — значит обещание снято. Выданное рукой не трогаем: оно не от этого чека.
     await revokeCourseAccessForSaleTx(tx, sale.id, note);
+    // Списанное с подарочного сертификата возвращается на него (слайс IU): отмена чека
+    // не должна съесть деньги владельца сертификата.
+    await reverseCertificateRedemptionTx(tx, sale.id);
     return true;
   });
   if (!applied) return { ok: false, reason: "already_cancelled" };

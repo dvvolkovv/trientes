@@ -183,7 +183,8 @@ export type SaleInput = {
 export type SaleValue = {
   lines: SaleLineValue[];
   totals: SaleTotals;
-  payment: SalePayment;
+  /** `CERTIFICATE` ставит сервер, когда подарочный сертификат покрыл весь чек (IU). */
+  payment: SalePayment | "CERTIFICATE";
   payCoin: string | null;
   payRate: number | null;
   payCoinAmount: number | null;

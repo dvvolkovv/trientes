@@ -2459,7 +2459,8 @@
       "accounting": "회계",
       "staff": "직원 및 계약",
       "timesheet": "근태표 및 누적액",
-      "returns": "반품"
+      "returns": "반품",
+      "certificates": "상품권"
     },
     "tileUnit": {
       "points": "지도에 {count}개",
@@ -2493,7 +2494,8 @@
       "accounting": "30일간 문서 수",
       "staff": "유효 계약",
       "timesheet": "이번 달 인원",
-      "returns": "답변 대기 중"
+      "returns": "답변 대기 중",
+      "certificates": "사용 중"
     },
     "tileEmpty": "아직 없음",
     "tileBadge": {
@@ -3160,7 +3162,8 @@
         "referrals": "생성한 링크와 그 결과",
         "selfEmployed": "프리랜서를 위한 인보이스, 영수증, 지출 내역 및 상담 보고서",
         "advisorClients": "장부를 관리하는 기업: 신고 마감일과 마감된 월",
-        "payments": "지갑, 링크, QR 및 위젯 — 회사가 필요 없음"
+        "payments": "지갑, 링크, QR 및 위젯 — 회사가 필요 없음",
+        "certificates": "보유 상품권과 사용 내역"
       },
       "ctx": {
         "client": "나는 고객입니다",
@@ -5453,6 +5456,12 @@
       "accepted": {
         "subject": "선물이 수락되었습니다",
         "text": "«{title}» 선물이 이제 {who}에게 있습니다."
+      }
+    },
+    "certificates": {
+      "issued": {
+        "subject": "{company}에서 보내온 상품권",
+        "body": "{company}에서 {amount} 상품권이 발급되었습니다.\n\n코드: {code}\n\n계산대에서 이 코드로 결제하세요 — 여러 번 나누어 사용할 수 있습니다. {until}까지 유효합니다. 남은 금액을 보려면 Trientes 마이페이지에 추가하세요."
       }
     }
   },
@@ -8811,7 +8820,9 @@
       "TIMESHEET_EXPORTED": "타임시트가 내보내졌습니다",
       "RETURN_DISPUTE_SETTLED": "Trientes가 분쟁을 해결했습니다 — 영수증이 취소되었습니다",
       "ACCOUNTING_PERIOD_CLOSED": "회계 월 마감됨",
-      "ACCOUNTING_PERIOD_REOPENED": "회계 월 재오픈됨"
+      "ACCOUNTING_PERIOD_REOPENED": "회계 월 재오픈됨",
+      "CERTIFICATE_ISSUED": "상품권 발급",
+      "CERTIFICATE_CANCELLED": "상품권 취소"
     },
     "platformActor": "Trientes 결정"
   },
@@ -9809,7 +9820,8 @@
       "CARD": "카드",
       "TRANSFER": "이체",
       "CRYPTO": "암호화폐",
-      "OTHER": "기타"
+      "OTHER": "기타",
+      "CERTIFICATE": "상품권"
     },
     "coin": "코인",
     "coinAmount": "코인 수량",
@@ -9873,7 +9885,14 @@
       "unauth": "다시 로그인하세요.",
       "warehouse_unknown": "해당 선반을 사용할 수 없습니다.",
       "lot_recalled": "이 배치는 제조업체에 의해 리콜되어 판매할 수 없습니다. 다른 배치를 선택하세요.",
-      "period_closed": "이 영수증이 속한 월은 회계 담당자가 마감했습니다 — 취소하려면 먼저 해당 월을 다시 여세요."
+      "period_closed": "이 영수증이 속한 월은 회계 담당자가 마감했습니다 — 취소하려면 먼저 해당 월을 다시 여세요.",
+      "certificate_code_invalid": "상품권 코드로 보이지 않습니다. TRN-XXXX-XXXX 형태입니다.",
+      "certificate_unknown": "이 비즈니스에서 발급한 상품권 중 해당 코드가 없습니다.",
+      "certificate_spent": "이 상품권에는 남은 금액이 없습니다.",
+      "certificate_expired": "이 상품권은 만료되어 더 이상 사용할 수 없습니다.",
+      "certificate_cancelled": "이 상품권은 비즈니스에 의해 취소되었습니다.",
+      "certificate_currency": "이 상품권은 이 영수증과 다른 통화로 발행되었습니다 — 통화는 절대 환전되지 않습니다.",
+      "certificate_changed": "영수증을 기록하는 동안 상품권 정보가 변경되었습니다 — 다시 확인하세요."
     },
     "openCustomer": "고객 카드",
     "payAddress": "수신 주소",
@@ -9891,7 +9910,26 @@
     "lotExpires": "품질유지기한 {date}",
     "lotExpired": "만료 {date}",
     "lotNone": "이 상품의 배치가 아직 선반에 없습니다. 먼저 창고 페이지에서 배치가 있는 입고를 기록하세요.",
-    "lotRecalled": "리콜됨"
+    "lotRecalled": "리콜됨",
+    "certificate": {
+      "heading": "상품권",
+      "check": "확인",
+      "addLinesFirst": "먼저 영수증에 품목을 추가하세요 — 그래야 합계에 맞춰 코드를 확인할 수 있습니다.",
+      "applied": "상품권 번호 {number}: {amount}가 결제에 사용되고, {balance}가 남습니다.",
+      "covers": "이 상품권으로 영수증 전체 금액이 결제됩니다.",
+      "rest": "추가 결제 금액: {rest} — 아래에서 방법을 선택하세요.",
+      "line": "상품권 번호 {number}",
+      "error": {
+        "certificate_code_invalid": "상품권 코드로 보이지 않습니다. TRN-XXXX-XXXX 형태입니다.",
+        "certificate_unknown": "이 비즈니스에서 발급한 상품권 중 해당 코드가 없습니다.",
+        "certificate_spent": "이 상품권에는 남은 금액이 없습니다.",
+        "certificate_expired": "이 상품권은 만료되어 더 이상 사용할 수 없습니다.",
+        "certificate_cancelled": "이 상품권은 비즈니스에 의해 취소되었습니다.",
+        "certificate_currency": "이 상품권은 이 영수증과 다른 통화로 발행되었습니다 — 통화는 절대 환전되지 않습니다.",
+        "forbidden": "이 계산대에 접근할 수 없습니다.",
+        "unauth": "다시 로그인하세요."
+      }
+    }
   },
   "receipt": {
     "title": "영수증",
@@ -9916,7 +9954,8 @@
       "CARD": "카드",
       "TRANSFER": "이체",
       "CRYPTO": "암호화폐",
-      "OTHER": "기타"
+      "OTHER": "기타",
+      "CERTIFICATE": "상품권"
     },
     "inCoin": "코인 단위",
     "payAddress": "수신 주소",
@@ -9944,7 +9983,9 @@
       "link_expired": "링크가 만료되었습니다. 판매자에게 QR 코드를 다시 보여 달라고 요청하세요."
     },
     "lotLine": "로트 {code}",
-    "lotExpires": "품질유지기한 {date}"
+    "lotExpires": "품질유지기한 {date}",
+    "certificatePaid": "상품권 번호 {number}로 결제함",
+    "certificateReturned": "상품권 번호 {number}로 반환됨"
   },
   "cabinetReports": {
     "title": "보고서",
@@ -9993,7 +10034,8 @@
       "CARD": "카드",
       "TRANSFER": "이체",
       "CRYPTO": "암호화폐",
-      "OTHER": "기타"
+      "OTHER": "기타",
+      "CERTIFICATE": "상품권"
     },
     "exportHeading": "내보내기",
     "exportHint": "선택한 기간에 대한 두 파일: 영수증당 1행, 또는 영수증 항목당 1행. CSV, UTF-8, 열 이름은 회계 도구가 읽을 수 있도록 영어로 제공됩니다.",
@@ -10206,7 +10248,8 @@
       "CARD": "카드",
       "TRANSFER": "은행 이체",
       "CRYPTO": "암호화폐",
-      "OTHER": "기타"
+      "OTHER": "기타",
+      "CERTIFICATE": "상품권"
     },
     "priority": {
       "LOW": "낮음",
@@ -13690,7 +13733,8 @@
       "payable": "매입채무",
       "cryptoAssets": "암호화폐 자산",
       "cash": "현금 및 예금",
-      "inventoryDiff": "재고 과부족"
+      "inventoryDiff": "재고 과부족",
+      "giftCertificates": "상품권 미이행 의무"
     },
     "docKind": {
       "SALE": "매출 영수증",
@@ -13701,7 +13745,9 @@
       "STOCK_TRANSFER": "재고 이동",
       "CRYPTO_RECEIPT": "코인 입금",
       "CRYPTO_CONVERSION": "코인 전환",
-      "CRYPTO_WITHDRAWAL": "코인 출금"
+      "CRYPTO_WITHDRAWAL": "코인 출금",
+      "CERT_ISSUE": "상품권 발급",
+      "CERT_CANCEL": "상품권 취소"
     },
     "reason": {
       "revenue": "매출",
@@ -13711,7 +13757,10 @@
       "stock_out": "재고 차감",
       "stock_adjust": "조정",
       "crypto_in": "코인 입금",
-      "crypto_out": "코인 출고"
+      "crypto_out": "코인 출고",
+      "cert_issue": "상품권 판매",
+      "cert_redeem": "상품권으로 결제",
+      "cert_cancel": "증서 잔액 반환"
     },
     "posting": {
       "line": "{debit} ← {credit}"
@@ -14938,6 +14987,18 @@
         "s2": "상장 결정 결과를 기다립니다 — 사람이 직접 판단합니다.",
         "s3": "거절된 경우 사유를 읽고 다시 제출합니다.",
         "s4": "카드가 쇼케이스와 지도에 실시간으로 노출되는 것을 지켜보세요."
+      },
+      "co-certificates": {
+        "why": "보유자가 계산대에서 나누어 사용할 수 있는 금액권 증서입니다.",
+        "s1": "증서를 발급합니다: 금액, 통화, 유효기간과 결제 방식을 지정하세요.",
+        "s2": "구매자에게 코드를 알려 주거나 이메일을 입력하면 저희가 발송해 드립니다.",
+        "s3": "계산대에서 코드를 입력하면 증서로 영수증 전액 또는 일부를 결제합니다."
+      },
+      "me-certificates": {
+        "why": "받은 기프트 증서: 남은 금액과 사용 기한을 확인합니다.",
+        "s1": "메일에 있는 코드를 입력해 증서를 추가하세요.",
+        "s2": "계산대에서 코드를 알려 주면 영수증 전액 또는 일부를 결제합니다.",
+        "s3": "여기에서 잔액과 만료일을 확인하세요."
       }
     }
   },
@@ -15181,5 +15242,85 @@
     "register": "계정 만들기",
     "signIn": "로그인",
     "notNow": "나중에 할게요"
+  },
+  "cabinetCertificates": {
+    "title": "기프트 증서",
+    "subtitle": "정해진 금액의 증서를 판매하세요. 보유자는 만료일까지 계산대에서 나누어 사용할 수 있습니다.",
+    "liability": "현재 유효한 증서에 남은 채무: {amounts}. 이는 매출이 아니라 사업체의 부채이며 — 매출은 증서로 결제된 영수증에서 발생합니다.",
+    "viewOnly": "증서를 조회할 수는 있지만, 발급과 취소는 계산대 접근 권한이 있어야 합니다.",
+    "empty": "발급된 증서가 아직 없습니다.",
+    "accountingNote": "판매된 증서는 부채로 회계 처리되며, 실제 매출은 사용될 때에만 발생합니다. 귀하의 국가에서 증서에 대한 부가가치세(VAT) 적용 방식은 세무 전문가와 상의하세요.",
+    "form": {
+      "heading": "증서 발급",
+      "amount": "금액",
+      "currency": "통화",
+      "months": "유효기간(개월)",
+      "payment": "결제 방식",
+      "email": "수령인 이메일(선택 사항)",
+      "name": "수령인 이름(선택 사항)",
+      "hint": "코드는 한 번만 표시됩니다. 이메일을 적으면 그 주소로 코드를 보내 드리고, 이메일이 없으면 직접 구매자에게 알려 주세요.",
+      "submit": "증서 발급",
+      "saving": "발급 중…"
+    },
+    "issued": {
+      "heading": "증서 번호 {number} 발급됨",
+      "once": "코드를 적어 두거나 지금 전달하세요 — 다시는 표시되지 않습니다.",
+      "until": "{until}까지 유효합니다.",
+      "emailed": "코드가 수령인 이메일로 발송되었습니다.",
+      "notEmailed": "이메일을 보내지 않았습니다 — 직접 구매자에게 코드를 알려 주세요.",
+      "another": "다른 증서 발급"
+    },
+    "cancel": {
+      "open": "증서 취소",
+      "reason": "사유",
+      "hint": "취소하면 해당 증서는 완전히 종료됩니다. 남은 금액은 직접 보유자에게 돌려주셔야 하며 — 플랫폼은 자금을 이동시키지 않습니다.",
+      "confirm": "취소 확정"
+    },
+    "error": {
+      "amount_invalid": "최대 10,000까지, 소수 둘째 자리까지 입력하세요.",
+      "currency_invalid": "목록에서 통화를 선택하세요.",
+      "months_invalid": "1에서 60 사이의 정수 개월을 입력하세요.",
+      "payment_invalid": "증서의 결제 방식을 선택하세요.",
+      "email_invalid": "이메일 주소 형식이 올바르지 않습니다.",
+      "daily_limit": "오늘은 인증서 발급이 너무 많았습니다 — 내일 다시 시도하세요.",
+      "reason_required": "인증서를 취소하는 이유를 간단히 적어주세요.",
+      "already_cancelled": "이 인증서는 이미 취소되었습니다.",
+      "not_found": "인증서를 찾을 수 없습니다.",
+      "forbidden": "포스에 접근할 권한이 없습니다.",
+      "unauth": "다시 로그인하세요."
+    },
+    "state": {
+      "active": "사용 가능",
+      "spent": "사용됨",
+      "expired": "만료됨",
+      "cancelled": "취소됨"
+    },
+    "row": {
+      "title": "인증서 번호 {number}",
+      "of": "총 {amount}",
+      "until": "{until}까지 유효",
+      "issuedTo": "발급 대상: {who}",
+      "cancelReason": "취소 사유: {reason}",
+      "history": "사용 횟수: {count}",
+      "receipt": "영수증 번호 {number}",
+      "reversed": "반품됨"
+    }
+  },
+  "myCertificates": {
+    "title": "내 기프트 인증서",
+    "subtitle": "각 인증서에 얼마가 남았는지, 언제까지 유효한지, 어디에서 사용했는지.",
+    "addTitle": "코드로 인증서 추가",
+    "add": "인증서 추가",
+    "added": "해당 인증서는 마이페이지에 있습니다.",
+    "empty": "아직 추가한 인증서가 없습니다.",
+    "note": "코드가 바로 결제용입니다: 계산원에게 이 코드를 알려주세요. 여기 추가하면 잔액만 볼 수 있을 뿐이고, 코드를 아는 사람은 누구나 여전히 사용할 수 있으니, 코드는 비밀로 보관하세요.",
+    "rowTitle": "{company} · 번호 {number}",
+    "error": {
+      "certificate_code_invalid": "인증서 코드로 보이지 않습니다. TRN-XXXX-XXXX 형식입니다.",
+      "certificate_unknown": "해당 코드의 인증서를 찾을 수 없습니다.",
+      "already_yours": "이 인증서는 이미 마이페이지에 있습니다.",
+      "already_held": "이미 다른 사용자가 이 인증서를 자신의 마이페이지에 추가했습니다.",
+      "unauth": "다시 로그인하세요."
+    }
   }
 }

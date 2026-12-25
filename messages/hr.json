@@ -2459,7 +2459,8 @@
       "accounting": "Računovodstvo",
       "staff": "Osoblje i ugovori",
       "timesheet": "Evidencija radnog vremena i obračuni",
-      "returns": "Povrati"
+      "returns": "Povrati",
+      "certificates": "Poklon bonovi"
     },
     "tileUnit": {
       "points": "{count} na karti",
@@ -2493,7 +2494,8 @@
       "accounting": "dokumentacija za 30 dana",
       "staff": "ugovori na snazi",
       "timesheet": "osoba ovaj mjesec",
-      "returns": "čeka se odgovor"
+      "returns": "čeka se odgovor",
+      "certificates": "aktivnih"
     },
     "tileEmpty": "još ništa",
     "tileBadge": {
@@ -3160,7 +3162,8 @@
         "referrals": "Poveznice koje ste izradili i što je iz njih proizašlo",
         "selfEmployed": "Računi, potvrde, troškovi i izvješće za vašeg savjetnika",
         "advisorClients": "Poduzeća za koja vodite knjige: rokovi za predaju i zatvoreni mjeseci",
-        "payments": "Novčanik, poveznica, QR i widget — bez potrebe za tvrtkom"
+        "payments": "Novčanik, poveznica, QR i widget — bez potrebe za tvrtkom",
+        "certificates": "Stanje i povijest vaših bonova"
       },
       "ctx": {
         "client": "Ja sam korisnik",
@@ -5453,6 +5456,12 @@
       "accepted": {
         "subject": "Vaš dar je prihvaćen",
         "text": "«{title}» je sada kod {who}."
+      }
+    },
+    "certificates": {
+      "issued": {
+        "subject": "Vaš poklon bon od {company}",
+        "body": "Poklon bon od {company} u iznosu {amount}.\n\nKod: {code}\n\nRecite kod na blagajni kako biste platili njime — može se trošiti djelomično. Vrijedi do {until}. Dodajte ga u svoj Trientes moj račun kako biste vidjeli preostali iznos."
       }
     }
   },
@@ -8811,7 +8820,9 @@
       "TIMESHEET_EXPORTED": "Kontrolna kartica je izvezena",
       "RETURN_DISPUTE_SETTLED": "Trientes je riješio spor — račun je otkazan",
       "ACCOUNTING_PERIOD_CLOSED": "Računovodstveni mjesec zatvoren",
-      "ACCOUNTING_PERIOD_REOPENED": "Računovodstveni mjesec ponovno otvoren"
+      "ACCOUNTING_PERIOD_REOPENED": "Računovodstveni mjesec ponovno otvoren",
+      "CERTIFICATE_ISSUED": "Izdavanje poklon bona",
+      "CERTIFICATE_CANCELLED": "Poništavanje poklon bona"
     },
     "platformActor": "Odluka Trientesa"
   },
@@ -9809,7 +9820,8 @@
       "CARD": "Kartica",
       "TRANSFER": "Prijenos",
       "CRYPTO": "Kripto",
-      "OTHER": "Drugo"
+      "OTHER": "Drugo",
+      "CERTIFICATE": "Poklon bon"
     },
     "coin": "Kovanica",
     "coinAmount": "Iznos u kovanici",
@@ -9873,7 +9885,14 @@
       "unauth": "Prijavite se ponovno.",
       "warehouse_unknown": "Ta polica nije dostupna.",
       "lot_recalled": "Ova serija je povučena od strane proizvođača i ne može se prodavati. Odaberite drugu seriju.",
-      "period_closed": "Mjesec ovog računa zatvoren je od strane računovođe — ponovno otvorite mjesec kako biste ga mogli stornirati."
+      "period_closed": "Mjesec ovog računa zatvoren je od strane računovođe — ponovno otvorite mjesec kako biste ga mogli stornirati.",
+      "certificate_code_invalid": "To ne izgleda kao kod bona. Trebao bi biti formata TRN-XXXX-XXXX.",
+      "certificate_unknown": "Nijedan bon ovog poslovnog subjekta nema taj kod.",
+      "certificate_spent": "Na ovom bonu više nema sredstava.",
+      "certificate_expired": "Ovom bonu je istekao rok i više se ne može koristiti.",
+      "certificate_cancelled": "Ovaj bon je poslovni subjekt poništio.",
+      "certificate_currency": "Bon je u drugoj valuti od ove na računu — valute se nikada ne konvertiraju.",
+      "certificate_changed": "Bon se promijenio dok se račun knjižio — provjeriti ponovno."
     },
     "openCustomer": "Kartica kupca",
     "payAddress": "Adresa za primanje",
@@ -9891,7 +9910,26 @@
     "lotExpires": "najbolje upotrijebiti do {date}",
     "lotExpired": "isteklo {date}",
     "lotNone": "Na polici još nema šarži ovog proizvoda. Najprije zabilježite primitak sa šaržom na stranici Skladišta.",
-    "lotRecalled": "povučeno"
+    "lotRecalled": "povučeno",
+    "certificate": {
+      "heading": "Poklon bon",
+      "check": "Provjeriti",
+      "addLinesFirst": "Najprije dodati stavke na račun — zatim se kod može provjeriti u odnosu na ukupni iznos.",
+      "applied": "Bon br. {number}: {amount} će biti terećen, {balance} će ostati na njemu.",
+      "covers": "Bon pokriva cijeli račun.",
+      "rest": "Preostalo za platiti: {rest} — odabrati način plaćanja u nastavku.",
+      "line": "Bon br. {number}",
+      "error": {
+        "certificate_code_invalid": "To ne izgleda kao kod bona. Trebao bi biti formata TRN-XXXX-XXXX.",
+        "certificate_unknown": "Nijedan bon ovog poslovnog subjekta nema taj kod.",
+        "certificate_spent": "Na ovom bonu više nema sredstava.",
+        "certificate_expired": "Ovom bonu je istekao rok i više se ne može koristiti.",
+        "certificate_cancelled": "Ovaj bon je poslovni subjekt poništio.",
+        "certificate_currency": "Bon je u drugoj valuti od ove na računu — valute se nikada ne konvertiraju.",
+        "forbidden": "Nemate pristup blagajni.",
+        "unauth": "Prijavite se ponovno."
+      }
+    }
   },
   "receipt": {
     "title": "Račun",
@@ -9916,7 +9954,8 @@
       "CARD": "Kartica",
       "TRANSFER": "Prijenos",
       "CRYPTO": "Kripto",
-      "OTHER": "Drugo"
+      "OTHER": "Drugo",
+      "CERTIFICATE": "Poklon bon"
     },
     "inCoin": "U kovanici",
     "payAddress": "Adresa primatelja",
@@ -9944,7 +9983,9 @@
       "link_expired": "Poveznica je istekla. Zamolite prodavatelja da ponovno pokaže QR kod."
     },
     "lotLine": "Serija {code}",
-    "lotExpires": "najbolje upotrijebiti do {date}"
+    "lotExpires": "najbolje upotrijebiti do {date}",
+    "certificatePaid": "Plaćeno poklon bonom br. {number}",
+    "certificateReturned": "Vraćeno na poklon bon br. {number}"
   },
   "cabinetReports": {
     "title": "Izvješća",
@@ -9993,7 +10034,8 @@
       "CARD": "Kartica",
       "TRANSFER": "Bankovni prijenos",
       "CRYPTO": "Kripto",
-      "OTHER": "Ostalo"
+      "OTHER": "Ostalo",
+      "CERTIFICATE": "Poklon bon"
     },
     "exportHeading": "Izvoz",
     "exportHint": "Dvije datoteke za odabrano razdoblje: po jedan redak po računu ili po jedan redak po stavci računa. CSV, UTF-8, nazivi stupaca na engleskom kako bi ih svaki računovodstveni alat mogao čitati.",
@@ -10206,7 +10248,8 @@
       "CARD": "Kartica",
       "TRANSFER": "Bankovni prijenos",
       "CRYPTO": "Kripto",
-      "OTHER": "Ostalo"
+      "OTHER": "Ostalo",
+      "CERTIFICATE": "Poklon bon"
     },
     "priority": {
       "LOW": "Niska",
@@ -13690,7 +13733,8 @@
       "payable": "Obračuni s dobavljačima",
       "cryptoAssets": "Kripto imovina",
       "cash": "Novac i bankovni računi",
-      "inventoryDiff": "Manjkovi i viškovi zaliha"
+      "inventoryDiff": "Manjkovi i viškovi zaliha",
+      "giftCertificates": "Obveze po poklon bonovima"
     },
     "docKind": {
       "SALE": "Račun za prodaju",
@@ -13701,7 +13745,9 @@
       "STOCK_TRANSFER": "Prijenos zaliha",
       "CRYPTO_RECEIPT": "Primljena kovanica",
       "CRYPTO_CONVERSION": "Konvertirana kovanica",
-      "CRYPTO_WITHDRAWAL": "Povučena kovanica"
+      "CRYPTO_WITHDRAWAL": "Povučena kovanica",
+      "CERT_ISSUE": "Izdavanje poklon bona",
+      "CERT_CANCEL": "Poništavanje poklon bona"
     },
     "reason": {
       "revenue": "prihod",
@@ -13711,7 +13757,10 @@
       "stock_out": "otpis",
       "stock_adjust": "popravak",
       "crypto_in": "kovanica primljena",
-      "crypto_out": "kovanica izdana"
+      "crypto_out": "kovanica izdana",
+      "cert_issue": "bon prodan",
+      "cert_redeem": "plaćeno bonom",
+      "cert_cancel": "povrat stanja certifikata"
     },
     "posting": {
       "line": "{debit} ← {credit}"
@@ -14938,6 +14987,18 @@
         "s2": "Pričekati odluku o uvrštenju — donosi je osoba.",
         "s3": "Pročitati razlog ako je odbijena i poslati ponovo.",
         "s4": "Pratiti kako kartica izlazi na izlog i na kartu."
+      },
+      "co-certificates": {
+        "why": "Certifikati na iznos koji nositelj troši na vašoj blagajni u dijelovima.",
+        "s1": "Izdati certifikat: iznos, valuta, valjanost i način plaćanja.",
+        "s2": "Dati kod kupcu — ili unijeti email pa ga mi pošaljemo.",
+        "s3": "Na blagajni unijeti kod: certifikat plaća cijeli ili dio računa."
+      },
+      "me-certificates": {
+        "why": "Poklon certifikati koje ste primili: što je ostalo i do kada vrijede.",
+        "s1": "Dodati certifikat s kodom iz pisma.",
+        "s2": "Reći kod na blagajni — plaća cijeli ili dio računa.",
+        "s3": "Ovdje pratiti stanje i datum isteka."
       }
     }
   },
@@ -15181,5 +15242,85 @@
     "register": "Stvoriti račun",
     "signIn": "Prijava",
     "notNow": "Ne sada"
+  },
+  "cabinetCertificates": {
+    "title": "Poklon certifikati",
+    "subtitle": "Prodati certifikate na određeni iznos. Nositelj ih troši na vašoj blagajni u dijelovima do datuma isteka.",
+    "liability": "Još uvijek dugujete po aktivnim certifikatima: {amounts}. To je dug poduzeća, a ne prihod — prihod dolazi od računa koje oni plate.",
+    "viewOnly": "Možete pregledavati certifikate, ali izdavanje i otkazivanje zahtijeva pristup blagajni.",
+    "empty": "Još nema izdanih certifikata.",
+    "accountingNote": "Prodani certifikat knjiži se kao obveza, a prihod nastaje tek kad se potroši. Kako se PDV primjenjuje na certifikate u vašoj zemlji pitanje je za vašeg poreznog savjetnika.",
+    "form": {
+      "heading": "Izdati certifikat",
+      "amount": "Iznos",
+      "currency": "Valuta",
+      "months": "Vrijedi (u mjesecima)",
+      "payment": "Način plaćanja",
+      "email": "Email primatelja (neobavezno)",
+      "name": "Ime primatelja (neobavezno)",
+      "hint": "Kod se prikazuje samo jednom. Ako unesete email, šaljemo kod tamo; bez emaila ga prenesite kupcu sami.",
+      "submit": "Izdati certifikat",
+      "saving": "Izdavanje…"
+    },
+    "issued": {
+      "heading": "Certifikat br. {number} izdan",
+      "once": "Zapišite kod ili ga odmah predajte — ne prikazujemo ga ponovno.",
+      "until": "Vrijedi do {until}.",
+      "emailed": "Kod je poslan primatelju emailom.",
+      "notEmailed": "Email nije poslan — kod prenesite kupcu sami.",
+      "another": "Izdati još jedan certifikat"
+    },
+    "cancel": {
+      "open": "Otkazati certifikat",
+      "reason": "Razlog",
+      "hint": "Otkazivanje trajno zatvara certifikat. Vratite preostali iznos nositelju sami — platforma ne prebacuje novac.",
+      "confirm": "Potvrditi otkazivanje"
+    },
+    "error": {
+      "amount_invalid": "Unijeti iznos do 10.000 s najviše dvije decimale.",
+      "currency_invalid": "Odabrati valutu s popisa.",
+      "months_invalid": "Unijeti cijeli broj mjeseci od 1 do 60.",
+      "payment_invalid": "Odabrati način na koji je certifikat plaćen.",
+      "email_invalid": "Ova email adresa ne izgleda ispravno.",
+      "daily_limit": "Previše certifikata danas — pokušajte ponovno sutra.",
+      "reason_required": "Ukratko navedite zašto se certifikat otkazuje.",
+      "already_cancelled": "Ovaj je certifikat već otkazan.",
+      "not_found": "Certifikat nije pronađen.",
+      "forbidden": "Nemate pristup blagajni.",
+      "unauth": "Prijavite se ponovno."
+    },
+    "state": {
+      "active": "Aktivan",
+      "spent": "Potrošen",
+      "expired": "Istekao",
+      "cancelled": "Otkazan"
+    },
+    "row": {
+      "title": "Certifikat br. {number}",
+      "of": "u iznosu {amount}",
+      "until": "vrijedi do {until}",
+      "issuedTo": "Izdano za: {who}",
+      "cancelReason": "Otkazano: {reason}",
+      "history": "Zaduženja: {count}",
+      "receipt": "račun br. {number}",
+      "reversed": "vraćeno"
+    }
+  },
+  "myCertificates": {
+    "title": "Moji poklon-certifikati",
+    "subtitle": "Što je preostalo na svakom certifikatu, do kada vrijedi i gdje je potrošen.",
+    "addTitle": "Dodati certifikat pomoću koda",
+    "add": "Dodati certifikat",
+    "added": "Certifikat je u vašem računu.",
+    "empty": "Još niste dodali nijedan certifikat.",
+    "note": "Kod je ono čime se plaća na blagajni: recite ga blagajniku. Dodavanje ovdje samo prikazuje stanje — svatko tko zna kod i dalje ga može potrošiti, stoga ga čuvajte privatnim.",
+    "rowTitle": "{company} · br. {number}",
+    "error": {
+      "certificate_code_invalid": "To ne izgleda kao kod certifikata. Trebao bi izgledati kao TRN-XXXX-XXXX.",
+      "certificate_unknown": "Nijedan certifikat nema taj kod.",
+      "already_yours": "Ovaj je certifikat već u vašem računu.",
+      "already_held": "Netko je već dodao ovaj certifikat u svoj račun.",
+      "unauth": "Prijavite se ponovno."
+    }
   }
 }

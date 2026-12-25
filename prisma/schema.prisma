@@ -190,6 +190,8 @@ model User {
   homeworkAuthored         ClassHomework[]          @relation("HomeworkAuthor")
   homeworkTasks            ClassHomeworkTask[]      @relation("HomeworkTaskStudent")
   passesHeld               Pass[]                   @relation("PassHolder")
+  certificatesHeld         GiftCertificate[]        @relation("CertificateHolder")
+  certificatesIssued       GiftCertificate[]        @relation("CertificateIssuer")
   passesIssued             Pass[]                   @relation("PassIssuedBy")
   /// Подарки билетов и абонементов (слайс HR): что я подарил, что мне адресовано, что я принял.
   giftsGiven               Gift[]                   @relation("GiftGiver")
@@ -296,13 +298,13 @@ model User {
   cryptoOperations         CompanyCryptoOperation[] @relation("CryptoOpAuthor")
   countryProfiles          CountryProfile[]         @relation("CountryProfileEditor")
   supportTickets           SupportTicket[]
-  personalPayLink  PersonalPayLink? @relation("PersonalPayLinkOwner")
-  personalPayCodes PersonalPayCode[] @relation("PersonalPayCodeOwner")
-  walletPairings   WalletPairing[]  @relation("WalletPairingOwner")
+  personalPayLink          PersonalPayLink?         @relation("PersonalPayLinkOwner")
+  personalPayCodes         PersonalPayCode[]        @relation("PersonalPayCodeOwner")
+  walletPairings           WalletPairing[]          @relation("WalletPairingOwner")
   selfEmployed             SelfEmployedAccount?
   accountingCloses         AccountingPeriodClose[]  @relation("AccountingPeriodCloser")
   accountingReopens        AccountingPeriodClose[]  @relation("AccountingPeriodReopener")
-  loyaltyProgramEdits LoyaltyProgram[] @relation("LoyaltyProgramEditor")
+  loyaltyProgramEdits      LoyaltyProgram[]         @relation("LoyaltyProgramEditor")
 }
 
 model PushSubscription {
@@ -1426,10 +1428,13 @@ model Company {
 
   /// Абонементы, выпущенные предприятием (слайс DJ). Счётчик номеров — сквозной, как
   /// `saleSeq` у чеков: растёт `increment`-ом внутри транзакции выпуска.
-  passSeq         Int                     @default(0)
-  passes          Pass[]                  @relation("PassIssuer")
-  reviews         ProductReview[]         @relation("CompanyReviews")
-  questionAnswers ProductQuestionAnswer[] @relation("CompanyQuestionAnswers")
+  passSeq          Int                     @default(0)
+  /// Сквозная нумерация подарочных сертификатов (слайс IU).
+  certSeq          Int                     @default(0)
+  giftCertificates GiftCertificate[]
+  passes           Pass[]                  @relation("PassIssuer")
+  reviews          ProductReview[]         @relation("CompanyReviews")
+  questionAnswers  ProductQuestionAnswer[] @relation("CompanyQuestionAnswers")
 
   // Поставки (BI). «Заказы нам» читаются через `Supplier.supplierCompany`: заказ
   // принадлежит покупателю, а поставщик — его адресат, а не второй владелец.
@@ -1470,7 +1475,7 @@ model Company {
   /// Приём платежей Trientes в карточке (слайс CP). Деньги идут прямо на кошелёк
   /// владельца, минуя сайт; у сайта лежит только номер ссылки оплаты.
   payLink        CompanyPayLink?
-  walletPairings WalletPairing[] @relation("WalletPairingCompany")
+  walletPairings WalletPairing[]        @relation("WalletPairingCompany")
   shopOrders     ShopOrder[]
   payLinkPending CompanyPayLinkPending?
   payLinkChanges CompanyPayLinkChange[]
@@ -4975,6 +4980,9 @@ enum SalePayment {
   TRANSFER
   CRYPTO
   OTHER
+  /// Чек целиком оплачен подарочным сертификатом (слайс IU). Кассир этот способ не
+  /// выбирает: его ставит сервер, когда сертификат покрыл всю сумму.
+  CERTIFICATE
 }
 
 enum SaleStatus {
@@ -5077,6 +5085,9 @@ model Sale {
   /// Заявка покупателя на возврат (слайс HN). Одна на чек: после отказа путь дальше —
   /// спор, а не вторая заявка (дословно ТЗ).
   returnRequest ReturnRequest?
+
+  /// Списание с подарочного сертификата этим чеком (слайс IU). Одно на чек.
+  certificateRedemption GiftCertificateRedemption?
 
   @@unique([companyId, number])
   @@index([companyId, createdAt])
@@ -5397,7 +5408,7 @@ model PersonalPayCode {
   code      String
   expiresAt DateTime
   usedAt    DateTime?
-  createdAt DateTime @default(now())
+  createdAt DateTime  @default(now())
 
   @@index([userId, usedAt])
 }
@@ -8991,7 +9002,7 @@ model LoyaltyLevel {
   title String?
 
   /// Порог оборота в валюте программы.
-  minTurnover Decimal @db.Decimal(18, 2)
+  minTurnover  Decimal @db.Decimal(18, 2)
   /// Надбавка платформы к ставке продавца, в процентных пунктах.
   bonusPercent Decimal @db.Decimal(5, 2)
 
@@ -8999,4 +9010,80 @@ model LoyaltyLevel {
   updatedAt DateTime @updatedAt
 
   @@index([minTurnover])
+}
+
+enum GiftCertificateStatus {
+  ACTIVE
+  CANCELLED
+}
+
+/// Подарочный сертификат на сумму (слайс IU, ТЗ аналитика «Подарки … и сертификаты»).
+///
+/// **Не чек:** проданный сертификат — обязательство магазина, а не выручка. Выручку даёт
+/// чек, которым сертификат гасят; иначе одна и та же сумма стала бы выручкой дважды.
+/// Код — предъявитель, как код абонемента DJ: в базе только sha256 и первые знаки.
+model GiftCertificate {
+  id        String  @id @default(cuid())
+  companyId String
+  company   Company @relation(fields: [companyId], references: [id], onDelete: Cascade)
+
+  /// Номер в сквозной нумерации предприятия (`Company.certSeq`).
+  number Int
+
+  currency String
+  /// Номинал и остаток. Остаток меняет только списание чеком и отмена этого чека.
+  amount   Decimal @db.Decimal(18, 2)
+  balance  Decimal @db.Decimal(18, 2)
+
+  /// Срок действия называет продавец. После него сертификат кассой не принимается.
+  expiresAt DateTime
+
+  codeHash   String @unique
+  codePrefix String
+
+  /// Кому выписан со слов продавца — для письма и опознания.
+  issuedToName  String?
+  issuedToEmail String?
+
+  /// Владелец, добавивший сертификат в свой кабинет кодом. Предъявитель — код, а не
+  /// запись: кабинет только показывает остаток и историю.
+  holderUserId String?
+  holder       User?     @relation("CertificateHolder", fields: [holderUserId], references: [id], onDelete: SetNull)
+  heldAt       DateTime?
+
+  /// Как заплатили за сертификат — со слов кассира (правило CK).
+  payment SalePayment
+  payNote String?
+
+  status           GiftCertificateStatus @default(ACTIVE)
+  cancelledAt      DateTime?
+  cancelReason     String?
+  /// Остаток в момент отмены: столько магазин вернул вне платформы (бухгалтерия HJ).
+  cancelledBalance Decimal?              @db.Decimal(18, 2)
+  cancelledById    String?
+
+  issuedById String?
+  issuedBy   User?   @relation("CertificateIssuer", fields: [issuedById], references: [id], onDelete: SetNull)
+
+  createdAt   DateTime                    @default(now())
+  redemptions GiftCertificateRedemption[]
+
+  @@unique([companyId, number])
+  @@index([companyId, createdAt])
+  @@index([holderUserId])
+}
+
+/// Списание с сертификата чеком кассы. Отмена чека возвращает сумму (`reversedAt`), а
+/// строка остаётся — история сертификата неизменяема.
+model GiftCertificateRedemption {
+  id            String          @id @default(cuid())
+  certificateId String
+  certificate   GiftCertificate @relation(fields: [certificateId], references: [id], onDelete: Cascade)
+  saleId        String          @unique
+  sale          Sale            @relation(fields: [saleId], references: [id], onDelete: Cascade)
+  amount        Decimal         @db.Decimal(18, 2)
+  reversedAt    DateTime?
+  createdAt     DateTime        @default(now())
+
+  @@index([certificateId, createdAt])
 }

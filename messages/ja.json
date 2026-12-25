@@ -2459,7 +2459,8 @@
       "accounting": "会計",
       "staff": "スタッフと契約",
       "timesheet": "タイムシートと累積",
-      "returns": "返品"
+      "returns": "返品",
+      "certificates": "ギフト券"
     },
     "tileUnit": {
       "points": "{count}件（地図上）",
@@ -2493,7 +2494,8 @@
       "accounting": "過去30日間の書類",
       "staff": "有効な契約",
       "timesheet": "今月の人数",
-      "returns": "回答待ち"
+      "returns": "回答待ち",
+      "certificates": "有効"
     },
     "tileEmpty": "まだありません",
     "tileBadge": {
@@ -3160,7 +3162,8 @@
         "referrals": "作成したリンクと、その結果",
         "selfEmployed": "請求書、領収書、経費、およびコンサルタント向けレポート",
         "advisorClients": "あなたが帳簿を管理している事業者: 申告期限と締め済み月",
-        "payments": "ウォレット、リンク、QR、ウィジェット — 企業は不要"
+        "payments": "ウォレット、リンク、QR、ウィジェット — 企業は不要",
+        "certificates": "保有ギフト券の残高と履歴"
       },
       "ctx": {
         "client": "利用者です",
@@ -5453,6 +5456,12 @@
       "accepted": {
         "subject": "あなたのギフトが受け取られました",
         "text": "«{title}» は現在 {who} のものです。"
+      }
+    },
+    "certificates": {
+      "issued": {
+        "subject": "{company} からのギフト券",
+        "body": "{company} から {amount} のギフト券です。\n\nコード: {code}\n\nコードをレジで伝えると支払いに使えます — 分割して利用できます。有効期限は {until} までです。Trientes のマイページに追加すると残高を確認できます。"
       }
     }
   },
@@ -8811,7 +8820,9 @@
       "TIMESHEET_EXPORTED": "タイムシートをエクスポートしました",
       "RETURN_DISPUTE_SETTLED": "Trientes が紛争を解決 — レシートはキャンセルされました",
       "ACCOUNTING_PERIOD_CLOSED": "会計月を締めました",
-      "ACCOUNTING_PERIOD_REOPENED": "会計月の締めを解除しました"
+      "ACCOUNTING_PERIOD_REOPENED": "会計月の締めを解除しました",
+      "CERTIFICATE_ISSUED": "ギフト券を発行",
+      "CERTIFICATE_CANCELLED": "ギフト券を取消"
     },
     "platformActor": "Trientes の決定"
   },
@@ -9809,7 +9820,8 @@
       "CARD": "カード",
       "TRANSFER": "振込",
       "CRYPTO": "暗号資産",
-      "OTHER": "その他"
+      "OTHER": "その他",
+      "CERTIFICATE": "ギフト券"
     },
     "coin": "コイン",
     "coinAmount": "コイン建て金額",
@@ -9873,7 +9885,14 @@
       "unauth": "もう一度サインインしてください。",
       "warehouse_unknown": "その棚は利用できません。",
       "lot_recalled": "このロットはメーカーによりリコールされており販売できません。別のロットを選択してください。",
-      "period_closed": "このレシートの月は経理担当者によって締められています — 取り消すには、その月の締めをいったん解除してください。"
+      "period_closed": "このレシートの月は経理担当者によって締められています — 取り消すには、その月の締めをいったん解除してください。",
+      "certificate_code_invalid": "ギフト券コードの形式ではありません。TRN-XXXX-XXXX のような形式です。",
+      "certificate_unknown": "このビジネスのギフト券で、そのコードのものはありません。",
+      "certificate_spent": "このギフト券は残高がありません。",
+      "certificate_expired": "このギフト券は有効期限切れのため、もう利用できません。",
+      "certificate_cancelled": "このギフト券はビジネス側で取消されています。",
+      "certificate_currency": "このギフト券の通貨はこのレシートとは異なります — 通貨の両替は一切行われません。",
+      "certificate_changed": "レシート記録中にギフト券が変更されました — もう一度確認してください。"
     },
     "openCustomer": "顧客カード",
     "payAddress": "受取用アドレス",
@@ -9891,7 +9910,26 @@
     "lotExpires": "賞味期限 {date}",
     "lotExpired": "期限切れ {date}",
     "lotNone": "この商品のロットはまだ棚にありません。先に倉庫ページでロット付きの入庫を記録してください。",
-    "lotRecalled": "リコール済み"
+    "lotRecalled": "リコール済み",
+    "certificate": {
+      "heading": "ギフト券",
+      "check": "照会",
+      "addLinesFirst": "先にレシートに品目を追加してください — その合計に対してコードを照会できます。",
+      "applied": "ギフト券番号 {number}: {amount} を引き落とし、{balance} が残ります。",
+      "covers": "ギフト券でレシート全額を支払えます。",
+      "rest": "残額: {rest} — 下から支払い方法を選んでください。",
+      "line": "ギフト券番号 {number}",
+      "error": {
+        "certificate_code_invalid": "ギフト券コードの形式ではありません。TRN-XXXX-XXXX のような形式です。",
+        "certificate_unknown": "このビジネスのギフト券で、そのコードのものはありません。",
+        "certificate_spent": "このギフト券は残高がありません。",
+        "certificate_expired": "このギフト券は有効期限切れのため、もう利用できません。",
+        "certificate_cancelled": "このギフト券はビジネス側で取消されています。",
+        "certificate_currency": "このギフト券の通貨はこのレシートとは異なります — 通貨の両替は一切行われません。",
+        "forbidden": "このレジへのアクセス権がありません。",
+        "unauth": "もう一度サインインしてください。"
+      }
+    }
   },
   "receipt": {
     "title": "レシート",
@@ -9916,7 +9954,8 @@
       "CARD": "カード",
       "TRANSFER": "振込",
       "CRYPTO": "暗号資産",
-      "OTHER": "その他"
+      "OTHER": "その他",
+      "CERTIFICATE": "ギフト券"
     },
     "inCoin": "コイン建て",
     "payAddress": "受取用アドレス",
@@ -9944,7 +9983,9 @@
       "link_expired": "リンクの有効期限が切れました。販売者にQRコードの提示をもう一度依頼してください."
     },
     "lotLine": "ロット {code}",
-    "lotExpires": "賞味期限 {date}"
+    "lotExpires": "賞味期限 {date}",
+    "certificatePaid": "ギフト券番号 {number} で支払済み",
+    "certificateReturned": "ギフト券番号 {number} に返金"
   },
   "cabinetReports": {
     "title": "レポート",
@@ -9993,7 +10034,8 @@
       "CARD": "カード",
       "TRANSFER": "振込",
       "CRYPTO": "暗号資産",
-      "OTHER": "その他"
+      "OTHER": "その他",
+      "CERTIFICATE": "ギフト券"
     },
     "exportHeading": "エクスポート",
     "exportHint": "選択期間用に2つのファイル：レシートごとに1行、またはレシート行ごとに1行。CSV、UTF-8、列名は英語なので、どの会計ツールでも読み取れます。",
@@ -10206,7 +10248,8 @@
       "CARD": "カード",
       "TRANSFER": "銀行振込",
       "CRYPTO": "暗号資産",
-      "OTHER": "その他"
+      "OTHER": "その他",
+      "CERTIFICATE": "ギフト券"
     },
     "priority": {
       "LOW": "低",
@@ -13690,7 +13733,8 @@
       "payable": "仕入先勘定",
       "cryptoAssets": "暗号資産",
       "cash": "現金および預金",
-      "inventoryDiff": "棚差損益"
+      "inventoryDiff": "棚差損益",
+      "giftCertificates": "ギフト券未履行債務"
     },
     "docKind": {
       "SALE": "売上レシート",
@@ -13701,7 +13745,9 @@
       "STOCK_TRANSFER": "在庫移動",
       "CRYPTO_RECEIPT": "コイン受け取り",
       "CRYPTO_CONVERSION": "コイン両替",
-      "CRYPTO_WITHDRAWAL": "コイン出金"
+      "CRYPTO_WITHDRAWAL": "コイン出金",
+      "CERT_ISSUE": "ギフト券を発行",
+      "CERT_CANCEL": "ギフト券を取消"
     },
     "reason": {
       "revenue": "売上",
@@ -13711,7 +13757,10 @@
       "stock_out": "在庫除却",
       "stock_adjust": "在庫修正",
       "crypto_in": "コイン受け取り",
-      "crypto_out": "コイン払出し"
+      "crypto_out": "コイン払出し",
+      "cert_issue": "ギフト券を販売",
+      "cert_redeem": "ギフト券で支払済み",
+      "cert_cancel": "証書残高の返金"
     },
     "posting": {
       "line": "{debit} ← {credit}"
@@ -14938,6 +14987,18 @@
         "s2": "掲載可否の決定を待ちます — 人が判断します。",
         "s3": "却下された場合は理由を読み、再提出。",
         "s4": "カードがショーケースと地図上で公開される様子を確認。"
+      },
+      "co-certificates": {
+        "why": "レジで部分的に支払うことができる金額のギフト証書です。",
+        "s1": "証書を発行します：金額、通貨、有効期間、および支払方法を設定します。",
+        "s2": "購入者にコードを渡すか、メールアドレスを入力すると当社から送信します。",
+        "s3": "レジでコードを入力すると、その証書で伝票の全額または一部が支払われます。"
+      },
+      "me-certificates": {
+        "why": "受け取ったギフト証書：残高と有効期限が確認できます。",
+        "s1": "メールに記載されたコードで証書を追加します。",
+        "s2": "レジでコードを伝えると、伝票の全額または一部が支払われます。",
+        "s3": "残高と有効期限はここで確認できます。"
       }
     }
   },
@@ -15181,5 +15242,85 @@
     "register": "アカウントを作成",
     "signIn": "ログイン",
     "notNow": "後で"
+  },
+  "cabinetCertificates": {
+    "title": "ギフト証書",
+    "subtitle": "一定額の証書を販売できます。保有者は有効期限まで、レジで何度かに分けて使用できます。",
+    "liability": "有効な証書に対してまだ支払うべき金額: {amounts}。これは売上ではなく事業の負債です — 売上は証書で支払われた伝票から発生します。",
+    "viewOnly": "証書の閲覧はできますが、発行と取り消しにはレジへのアクセスが必要です。",
+    "empty": "まだ証書は発行されていません。",
+    "accountingNote": "販売した証書は負債として計上され、実際に使用されたときにのみ売上として計上されます。証書への付加価値税（VAT）の適用方法は、国ごとに異なるため税理士にご相談ください。",
+    "form": {
+      "heading": "証書を発行",
+      "amount": "金額",
+      "currency": "通貨",
+      "months": "有効期間（月）",
+      "payment": "支払方法",
+      "email": "受取人のメールアドレス（任意）",
+      "name": "受取人名（任意）",
+      "hint": "コードは一度だけ表示されます。メールアドレスを入力するとコードをそこへ送信します。入力しない場合は、購入者に直接お伝えください。",
+      "submit": "証書を発行",
+      "saving": "発行中…"
+    },
+    "issued": {
+      "heading": "証書番号 {number} を発行しました",
+      "once": "コードを書き留めるか、今すぐお渡しください — これ以降は表示されません。",
+      "until": "{until} まで有効です。",
+      "emailed": "コードは受取人のメールアドレスへ送信されました。",
+      "notEmailed": "メールは送信されていません — コードは購入者に直接お伝えください。",
+      "another": "別の証書を発行"
+    },
+    "cancel": {
+      "open": "証書を取り消す",
+      "reason": "理由",
+      "hint": "取り消すと、その証書は完全に無効になります。残っている金額の返金は、ご自身で保有者に行ってください — プラットフォームは資金を移動しません。",
+      "confirm": "取り消しを確定"
+    },
+    "error": {
+      "amount_invalid": "10,000以下で小数点以下2桁までの金額を入力してください。",
+      "currency_invalid": "リストから通貨を選択してください。",
+      "months_invalid": "1〜60の範囲で、整数の月数を入力してください。",
+      "payment_invalid": "証書の支払方法を選択してください。",
+      "email_invalid": "メールアドレスの形式が正しくありません。",
+      "daily_limit": "今日は証明書の上限数に達しました — 明日もう一度お試しください。",
+      "reason_required": "証明書を取り消す理由を簡潔に入力してください。",
+      "already_cancelled": "この証明書はすでに取り消されています。",
+      "not_found": "証明書が見つかりません。",
+      "forbidden": "レジへのアクセス権がありません。",
+      "unauth": "もう一度サインインしてください。"
+    },
+    "state": {
+      "active": "有効",
+      "spent": "使用済み",
+      "expired": "期限切れ",
+      "cancelled": "取り消し済み"
+    },
+    "row": {
+      "title": "証明書番号 {number}",
+      "of": "{amount} 分",
+      "until": "{until} まで有効",
+      "issuedTo": "発行先: {who}",
+      "cancelReason": "取り消し理由: {reason}",
+      "history": "利用回数: {count}",
+      "receipt": "領収書番号 {number}",
+      "reversed": "返品済み"
+    }
+  },
+  "myCertificates": {
+    "title": "自分のギフト証明書",
+    "subtitle": "各証明書の残高、有効期限、利用先を確認できます。",
+    "addTitle": "コードで証明書を追加",
+    "add": "証明書を追加",
+    "added": "証明書はあなたのマイページにあります。",
+    "empty": "まだ証明書を追加していません。",
+    "note": "レジで支払いに使うのはコードです。レジ係にコードを伝えてください。ここに追加すると残高が見えるだけで、コードを知っている人なら誰でも使用できてしまうため、他人に知られないよう管理してください。",
+    "rowTitle": "{company} · 番号 {number}",
+    "error": {
+      "certificate_code_invalid": "証明書コードの形式ではないようです。TRN-XXXX-XXXX の形式です。",
+      "certificate_unknown": "そのコードの証明書はありません。",
+      "already_yours": "この証明書はすでにあなたのマイページにあります。",
+      "already_held": "この証明書はすでに誰かのマイページに追加されています。",
+      "unauth": "もう一度サインインしてください."
+    }
   }
 }

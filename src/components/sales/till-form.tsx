@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { recordSale } from "@/app/actions/sales";
+import { checkCertificateAtTill } from "@/app/actions/certificates";
 import { QrButton } from "@/components/qr-button";
 import type { BrandQr } from "@/lib/brand-qr";
 import { ShareButton } from "@/components/share-button";
@@ -125,6 +126,11 @@ export function TillForm({
   const [passEmail, setPassEmail] = useState("");
   const [passName, setPassName] = useState("");
   const [error, setError] = useState<string | null>(null);
+  // Подарочный сертификат (слайс IU): код, проверенный остаток и отказ проверки.
+  const [certCode, setCertCode] = useState("");
+  const [cert, setCert] = useState<{ number: number; balance: number; currency: string } | null>(null);
+  const [certError, setCertError] = useState<string | null>(null);
+  const [certPending, startCert] = useTransition();
   const [done, setDone] = useState<{
     number: number;
     url: string;
@@ -230,6 +236,26 @@ export function TillForm({
   const money = (value: number) =>
     new Intl.NumberFormat(intlLocale(locale), { style: "currency", currency: preview.currency }).format(value);
 
+  // Сколько спишется — считается здесь заново от остатка: строки чека могли поменяться
+  // после проверки. Решает всё равно сервер при записи.
+  const certApplied =
+    cert && cert.currency === preview.currency ? Math.round(Math.min(cert.balance, preview.total) * 100) / 100 : 0;
+  const certRest = Math.round((preview.total - certApplied) * 100) / 100;
+  const certCovers = Boolean(cert) && certApplied > 0 && certRest <= 0;
+
+  function checkCert() {
+    setCertError(null);
+    setCert(null);
+    startCert(async () => {
+      const res = await checkCertificateAtTill(companyId, certCode, preview.total, preview.currency);
+      if (!res.ok) {
+        setCertError(res.reason);
+        return;
+      }
+      setCert({ number: res.number, balance: res.balance, currency: res.currency });
+    });
+  }
+
   const field =
     "w-full rounded-[10px] border border-hairline bg-card px-3 py-2 text-[16px] md:text-[14px]";
   const label = "text-[12px] uppercase tracking-[0.14em] text-muted";
@@ -261,7 +287,8 @@ export function TillForm({
       const res = await recordSale(companyId, locale, {
         warehouseId: shelfId || null,
         lines: lines.map((l) => ({ productId: l.productId, qty: l.qty, price: l.price, lotId: l.lotId || null })),
-        payment,
+        payment: certCovers ? "CASH" : payment,
+        certificateCode: cert ? certCode : null,
         payCoin: payment === "CRYPTO" ? coin : null,
         payRate: payment === "CRYPTO" ? rate : null,
         payCoinAmount: payment === "CRYPTO" ? coinAmount : null,
@@ -281,6 +308,8 @@ export function TillForm({
       setNote("");
       setPassEmail("");
       setPassName("");
+      setCertCode("");
+      setCert(null);
       setCoin("");
       setRate("");
       setCoinAmount("");
@@ -495,6 +524,53 @@ export function TillForm({
         </ul>
       ) : null}
 
+      <div className="mt-4 space-y-2 border-t border-hairline pt-3">
+        <span className={label}>{t("certificate.heading")}</span>
+        <div className="flex gap-2">
+          <input
+            value={certCode}
+            onChange={(e) => {
+              setCertCode(e.target.value);
+              setCert(null);
+              setCertError(null);
+            }}
+            placeholder="TRN-XXXX-XXXX"
+            autoCapitalize="characters"
+            spellCheck={false}
+            className={`${field} min-w-0 flex-1`}
+          />
+          <button
+            type="button"
+            onClick={checkCert}
+            disabled={certPending || certCode.trim() === "" || lines.length === 0}
+            className="min-h-12 shrink-0 rounded-[10px] border border-hairline px-3 text-[13px] hover:border-accent disabled:opacity-50"
+          >
+            {t("certificate.check")}
+          </button>
+        </div>
+        {lines.length === 0 && certCode.trim() !== "" ? (
+          <p className="text-[11.5px] leading-snug text-muted">{t("certificate.addLinesFirst")}</p>
+        ) : null}
+        {certError ? (
+          <p className="text-[12.5px] leading-snug text-danger">{t(`certificate.error.${certError}`)}</p>
+        ) : null}
+        {cert ? (
+          cert.currency !== preview.currency ? (
+            <p className="text-[12.5px] leading-snug text-danger">{t("certificate.error.certificate_currency")}</p>
+          ) : (
+            <p className="text-[12.5px] leading-snug">
+              {t("certificate.applied", {
+                number: cert.number,
+                amount: money(certApplied),
+                balance: money(Math.round((cert.balance - certApplied) * 100) / 100),
+              })}
+              {certCovers ? ` ${t("certificate.covers")}` : ` ${t("certificate.rest", { rest: money(certRest) })}`}
+            </p>
+          )
+        ) : null}
+      </div>
+
+      {certCovers ? null : (
       <fieldset className="mt-4 border-t border-hairline pt-3">
         <legend className={label}>{t("payment")}</legend>
         <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-3">
@@ -513,8 +589,9 @@ export function TillForm({
           ))}
         </div>
       </fieldset>
+      )}
 
-      {payment === "CRYPTO" ? (
+      {payment === "CRYPTO" && !certCovers ? (
         <div className="mt-3 space-y-2">
           <div className="grid grid-cols-2 gap-2">
             <label className="block space-y-1">
@@ -587,6 +664,12 @@ export function TillForm({
       </label>
 
       <dl className="mt-4 space-y-1 border-t border-hairline pt-3 text-[13px]">
+        {certApplied > 0 ? (
+          <div className="flex justify-between gap-3">
+            <dt className="text-muted">{t("certificate.line", { number: cert!.number })}</dt>
+            <dd className="num">−{money(certApplied)}</dd>
+          </div>
+        ) : null}
         {preview.discount > 0 ? (
           <div className="flex justify-between gap-3">
             <dt className="text-muted">{t("discount")}</dt>

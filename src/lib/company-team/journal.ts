@@ -270,6 +270,9 @@ export const COMPANY_ACTIONS = [
   // изменение состояния его обязательства, и продавцу надо видеть, когда абонемент ушёл
   // в руки.
   "PASS_ISSUED",
+  // Подарочные сертификаты (слайс IU): выпуск и отмена — обязательство магазина.
+  "CERTIFICATE_ISSUED",
+  "CERTIFICATE_CANCELLED",
   "PASS_CODE_REISSUED",
   "PASS_ACTIVATED",
   "PASS_VISIT_MARKED",

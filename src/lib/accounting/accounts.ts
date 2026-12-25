@@ -27,6 +27,11 @@ export const LEDGER_ACCOUNTS = [
   "cash",
   /** Недостачи и излишки: поправки склада и расход не по чеку. */
   "inventoryDiff",
+  /**
+   * Обязательства по подарочным сертификатам (слайс IU): проданный, но не погашенный
+   * сертификат — долг магазина, а не выручка.
+   */
+  "giftCertificates",
 ] as const;
 
 export type LedgerAccount = (typeof LEDGER_ACCOUNTS)[number];
@@ -47,6 +52,10 @@ export const LEDGER_DOC_KINDS = [
   "CRYPTO_RECEIPT",
   "CRYPTO_CONVERSION",
   "CRYPTO_WITHDRAWAL",
+  /** Выпуск подарочного сертификата: деньги получены, выручки ещё нет (слайс IU). */
+  "CERT_ISSUE",
+  /** Отмена сертификата: остаток возвращён вне платформы, обязательство погашено. */
+  "CERT_CANCEL",
 ] as const;
 
 export type LedgerDocKind = (typeof LEDGER_DOC_KINDS)[number];

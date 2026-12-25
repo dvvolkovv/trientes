@@ -95,6 +95,7 @@ export type CabinetCounter =
   | "orders"
   | "classes"
   | "passes"
+  | "certificates"
   | "courses"
   | "minis"
   | "priceRequests"
@@ -379,6 +380,17 @@ export const CABINET_TILES: CabinetTileDef[] = [
     labelKey: "passes.mine.title",
     hintKey: "cabinet.hub.hint.passes",
     counter: "passes",
+  },
+  // Подарочные сертификаты (слайс IU): остаток и история списаний. Рядом с абонементами —
+  // это тоже купленное вперёд, только деньгами, а не посещениями.
+  {
+    key: "certificates",
+    at: { client: "buy" },
+    path: "certificates",
+    icon: "voucher",
+    labelKey: "myCertificates.title",
+    hintKey: "cabinet.hub.hint.certificates",
+    counter: "certificates",
   },
   // Видеокурсы (слайс EC): доступ рождается из привязанного чека или руки продавца.
   // Плитка рядом с абонементами — это та же купленная услуга, только смотреть её можно

@@ -137,6 +137,16 @@ export function ReceiptView({
             <dd className="num text-muted">{t("taxNetAndAmount", { net: money(receipt.net), amount: money(receipt.taxTotal) })}</dd>
           </div>
         ) : null}
+        {receipt.certificate ? (
+          <div className="flex justify-between gap-3">
+            <dt className="text-muted">
+              {t(receipt.certificate.reversed ? "certificateReturned" : "certificatePaid", {
+                number: receipt.certificate.number,
+              })}
+            </dt>
+            <dd className="num">−{money(receipt.certificate.amount)}</dd>
+          </div>
+        ) : null}
         <div className="flex justify-between gap-3">
           <dt className="text-muted">{t("payment")}</dt>
           <dd>{t(`paymentKind.${receipt.payment}`)}</dd>

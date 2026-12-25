@@ -300,6 +300,17 @@ async function countTiles(
       })(),
     );
   }
+  if (want.has("certificates")) {
+    jobs.push(
+      (async () => {
+        // Число — живые сертификаты с остатком: это и есть долг магазина сегодня.
+        const value = await prisma.giftCertificate.count({
+          where: { companyId, status: "ACTIVE", balance: { gt: 0 }, expiresAt: { gt: new Date() } },
+        });
+        out.certificates = { value };
+      })(),
+    );
+  }
   if (want.has("passes")) {
     jobs.push(
       (async () => {
