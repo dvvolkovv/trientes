@@ -3174,7 +3174,8 @@
         "market": "Piyasa",
         "work": "Çalışmalarım",
         "service": "Araçlar"
-      }
+      },
+      "allSections": "Tüm bölümler: {count}"
     },
     "appearance": {
       "title": "Bölüm renkleri",

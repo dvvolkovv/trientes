@@ -3174,7 +3174,8 @@
         "market": "السوق",
         "work": "عملي",
         "service": "الأدوات"
-      }
+      },
+      "allSections": "كل الأقسام: {count}"
     },
     "appearance": {
       "title": "ألوان الأقسام",

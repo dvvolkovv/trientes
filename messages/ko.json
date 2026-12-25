@@ -3174,7 +3174,8 @@
         "market": "마켓",
         "work": "내 작업",
         "service": "도구"
-      }
+      },
+      "allSections": "전체 섹션: {count}"
     },
     "appearance": {
       "title": "섹션 색상",

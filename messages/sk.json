@@ -3174,7 +3174,8 @@
         "market": "Trh",
         "work": "Moja práca",
         "service": "Nástroje"
-      }
+      },
+      "allSections": "Všetky sekcie: {count}"
     },
     "appearance": {
       "title": "Farby sekcií",

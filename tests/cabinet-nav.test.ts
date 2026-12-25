@@ -179,3 +179,26 @@ describe("ключи цвета кабинета", () => {
     );
   });
 });
+
+describe("хаб клиента: основное и «Все разделы» (слайс IO)", () => {
+  it("основных плиток около восьми, остальное не теряется", async () => {
+    const { cabinetGroups, splitClientHub } = await import("@/lib/cabinet/personal-nav");
+    const groups = cabinetGroups("client", { isStaff: false, hasPro: false, counts: {} });
+    const all = groups.flatMap((g) => g.tiles.map((t) => t.key)).sort();
+    const { primary, rest } = splitClientHub(groups, {});
+    expect(primary.length).toBeGreaterThanOrEqual(6);
+    expect(primary.length).toBeLessThanOrEqual(9);
+    const after = [...primary.map((t) => t.key), ...rest.flatMap((g) => g.tiles.map((t) => t.key))].sort();
+    expect(after).toEqual(all);
+  });
+
+  it("раздел с записями поднимается в основные сам", async () => {
+    const { cabinetGroups, splitClientHub } = await import("@/lib/cabinet/personal-nav");
+    const groups = cabinetGroups("client", { isStaff: false, hasPro: false, counts: {} });
+    const before = splitClientHub(groups, {}).primary.map((t) => t.key);
+    expect(before).not.toContain("receipts");
+    const after = splitClientHub(groups, { receipts: 2, classes: 1 }).primary.map((t) => t.key);
+    expect(after).toContain("receipts");
+    expect(after).toContain("classes");
+  });
+});

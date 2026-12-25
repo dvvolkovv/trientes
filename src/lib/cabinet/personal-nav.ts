@@ -70,6 +70,14 @@ export type CabinetTileDef = {
    * после активации на его месте появлялся переключатель контекста.
    */
   hideInClientWhenPro?: true;
+  /**
+   * Основная плитка хаба клиента (ТЗ аналитика, этап 2: «около 8 плиток вместо
+   * двадцати шести»). Остальные разделы не прячутся, а уезжают под раскрытие
+   * «Все разделы» — дверь к ним остаётся, просто не на первом экране. Раздел с
+   * записями (счётчик больше нуля) поднимается в основные сам: «Мои чеки» и
+   * «Мои занятия» появляются после первой покупки или записи (прототип 24.12).
+   */
+  core?: true;
 };
 
 export type CabinetCounter =
@@ -102,6 +110,7 @@ export const CABINET_TILES: CabinetTileDef[] = [
   // клиента. Стоит в обоих контекстах — поток общий по построению.
   {
     key: "notifications",
+    core: true,
     at: { client: "me", pro: "work" },
     path: "notifications",
     icon: "bell",
@@ -131,6 +140,7 @@ export const CABINET_TILES: CabinetTileDef[] = [
   // Ведёт наружу кабинета: каталог публичный, его читают и без входа.
   {
     key: "findPro",
+    core: true,
     at: { client: "buy" },
     path: "pro",
     icon: "search",
@@ -143,6 +153,7 @@ export const CABINET_TILES: CabinetTileDef[] = [
   // ведут.
   {
     key: "specialist",
+    core: true,
     at: { client: "earn", pro: "work" },
     hideInClientWhenPro: true,
     path: "specialist",
@@ -293,6 +304,7 @@ export const CABINET_TILES: CabinetTileDef[] = [
   },
   {
     key: "companies",
+    core: true,
     at: { client: "market" },
     path: "companies",
     icon: "building",
@@ -301,6 +313,7 @@ export const CABINET_TILES: CabinetTileDef[] = [
   },
   {
     key: "coins",
+    core: true,
     path: "coins",
     icon: "crypto",
     labelKey: "cabinet.coins.title",
@@ -321,6 +334,7 @@ export const CABINET_TILES: CabinetTileDef[] = [
   // человеку, а не организации).
   {
     key: "support",
+    core: true,
     at: { client: "talk", pro: "work" },
     path: "support",
     icon: "lifebuoy",
@@ -329,6 +343,7 @@ export const CABINET_TILES: CabinetTileDef[] = [
   },
   {
     key: "messages",
+    core: true,
     at: { client: "talk" },
     path: "messages",
     icon: "mail",
@@ -390,6 +405,7 @@ export const CABINET_TILES: CabinetTileDef[] = [
   },
   {
     key: "loyalty",
+    core: true,
     at: { client: "buy" },
     path: "loyalty",
     icon: "percent",
@@ -398,6 +414,7 @@ export const CABINET_TILES: CabinetTileDef[] = [
   },
   {
     key: "admin",
+    core: true,
     at: { client: "service" },
     path: "admin",
     icon: "shield",
@@ -507,3 +524,24 @@ export const CABINET_HASH_ALIASES: Record<string, string> = {
   mfa: "profile#security",
   notifications: "notifications",
 };
+
+/**
+ * Разделение хаба клиента на основное и «Все разделы» (слайс IO). Правило чистое:
+ * основная — помеченная `core` или раздел, где уже есть записи. Остальное остаётся
+ * сгруппированным, как прежде, и рисуется под раскрытием.
+ *
+ * Счётчика нет — «не знаем», и раздел в основные не поднимаем: «записей ноль» и «не
+ * считали» разные вещи, но для отбора на первый экран важна только уверенность.
+ */
+export function splitClientHub(
+  groups: { group: CabinetGroup; tiles: CabinetTileDef[] }[],
+  counts: Partial<Record<CabinetCounter, number>>,
+): { primary: CabinetTileDef[]; rest: { group: CabinetGroup; tiles: CabinetTileDef[] }[] } {
+  const isPrimary = (t: CabinetTileDef) =>
+    Boolean(t.core) || Boolean(t.counter && (counts[t.counter] ?? 0) > 0);
+  const primary = groups.flatMap((g) => g.tiles).filter(isPrimary);
+  const rest = groups
+    .map((g) => ({ group: g.group, tiles: g.tiles.filter((t) => !isPrimary(t)) }))
+    .filter((g) => g.tiles.length > 0);
+  return { primary, rest };
+}

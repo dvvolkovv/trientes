@@ -3174,7 +3174,8 @@
         "market": "Tržište",
         "work": "Moj rad",
         "service": "Alati"
-      }
+      },
+      "allSections": "Svi odjeljci: {count}"
     },
     "appearance": {
       "title": "Boje odjeljaka",

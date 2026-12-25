@@ -3174,7 +3174,8 @@
         "market": "マーケット",
         "work": "自分の作業",
         "service": "ツール"
-      }
+      },
+      "allSections": "すべてのセクション: {count}"
     },
     "appearance": {
       "title": "セクションの色",

@@ -3174,7 +3174,8 @@
         "market": "Mercado",
         "work": "Mi trabajo",
         "service": "Herramientas"
-      }
+      },
+      "allSections": "Todas las secciones: {count}"
     },
     "appearance": {
       "title": "Colores de sección",

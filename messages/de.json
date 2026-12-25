@@ -3174,7 +3174,8 @@
         "market": "Markt",
         "work": "Meine Arbeit",
         "service": "Werkzeuge"
-      }
+      },
+      "allSections": "Alle Bereiche: {count}"
     },
     "appearance": {
       "title": "Bereichsfarben",

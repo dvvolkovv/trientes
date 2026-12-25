@@ -3174,7 +3174,8 @@
         "market": "市场",
         "work": "我的工作",
         "service": "工具"
-      }
+      },
+      "allSections": "所有板块：{count}"
     },
     "appearance": {
       "title": "分区颜色",

@@ -16,7 +16,10 @@ import {
   cabinetGroupKey,
   cabinetGroups,
   parseCabinetContext,
+  splitClientHub,
   type CabinetCounter,
+  type CabinetGroup,
+  type CabinetTileDef,
 } from "@/lib/cabinet/personal-nav";
 import { CabinetTile, TILE_GRID } from "@/components/cabinet/cabinet-tile";
 import { helpKeyForPersonalTile } from "@/lib/help/registry";
@@ -186,6 +189,50 @@ export default async function CabinetPage({
     advisorClients,
   };
 
+  // Хаб клиента (слайс IO): около восьми основных плиток, остальное — под раскрытием.
+  // У специалиста разделов и так немного, и делить их незачем.
+  const split =
+    ctx === "client" ? splitClientHub(groups, counts) : { primary: [], rest: groups };
+  const { primary, rest } = split;
+  const renderTile = (tile: CabinetTileDef) => (
+              <CabinetTile
+      key={tile.key}
+      href={tile.external ? `/${locale}/${tile.path}` : `/${locale}/cabinet/${tile.path}`}
+      icon={tile.icon}
+      label={t(tile.labelKey)}
+      helpHref={`/${locale}/help/${helpKeyForPersonalTile(tile.key)}`}
+      helpLabel={`${tHelp("title")} ${t(tile.labelKey)}`}
+      value={tile.counter ? counts[tile.counter] : null}
+      hint={tile.hintKey ? t(tile.hintKey) : null}
+      badge={
+        // У ленты знак плитки — сам колокольчик, и значок с вторым
+        // колокольчиком читался бы как «🔔 🔔»: тут хватает числа.
+        tile.key === "notifications" && feedUnread > 0
+          ? String(feedUnread)
+          : tile.key === "messages" && unread > 0
+          ? `🔔 ${unread}`
+          : tile.key === "companies" && companyInvites > 0
+            ? `🔔 ${companyInvites}`
+            : tile.key === "productInvites" && productInvites > 0
+              ? `🔔 ${productInvites}`
+              : tile.key === "offers" && offerUnread > 0
+                ? `🔔 ${offerUnread}`
+                : null
+      }
+      colorHex={sectionColorHex(colors, cabinetColorKey(tile.key))}
+    />
+  );
+  const renderGroup = ({ group, tiles }: { group: CabinetGroup; tiles: CabinetTileDef[] }) => (
+    <section key={group} className="mb-8 last:mb-0">
+      {rest.length > 1 || primary.length > 0 ? (
+        <h2 className="mb-3 text-[11px] font-semibold uppercase tracking-[0.2em] text-muted">
+          {t(cabinetGroupKey(group))}
+        </h2>
+      ) : null}
+      <div className={TILE_GRID}>{tiles.map(renderTile)}</div>
+    </section>
+  );
+
   // Полоса заполненности карточки (слайс IL): шаги считаются по фактам, своей
   // отметки «пройдено» нет — правило то же, что у мастера.
   const [cardPerson, cardInterests, cardPush] = await Promise.all([
@@ -324,45 +371,23 @@ export default async function CabinetPage({
         </nav>
       ) : null}
 
-      {groups.map(({ group, tiles }) => (
-        <section key={group} className="mb-8 last:mb-0">
-          {groups.length > 1 ? (
-            <h2 className="mb-3 text-[11px] font-semibold uppercase tracking-[0.2em] text-muted">
-              {t(cabinetGroupKey(group))}
-            </h2>
-          ) : null}
-          <div className={TILE_GRID}>
-            {tiles.map((tile) => (
-              <CabinetTile
-                key={tile.key}
-                href={tile.external ? `/${locale}/${tile.path}` : `/${locale}/cabinet/${tile.path}`}
-                icon={tile.icon}
-                label={t(tile.labelKey)}
-                helpHref={`/${locale}/help/${helpKeyForPersonalTile(tile.key)}`}
-                helpLabel={`${tHelp("title")} ${t(tile.labelKey)}`}
-                value={tile.counter ? counts[tile.counter] : null}
-                hint={tile.hintKey ? t(tile.hintKey) : null}
-                badge={
-                  // У ленты знак плитки — сам колокольчик, и значок с вторым
-                  // колокольчиком читался бы как «🔔 🔔»: тут хватает числа.
-                  tile.key === "notifications" && feedUnread > 0
-                    ? String(feedUnread)
-                    : tile.key === "messages" && unread > 0
-                    ? `🔔 ${unread}`
-                    : tile.key === "companies" && companyInvites > 0
-                      ? `🔔 ${companyInvites}`
-                      : tile.key === "productInvites" && productInvites > 0
-                        ? `🔔 ${productInvites}`
-                        : tile.key === "offers" && offerUnread > 0
-                          ? `🔔 ${offerUnread}`
-                          : null
-                }
-                colorHex={sectionColorHex(colors, cabinetColorKey(tile.key))}
-              />
-            ))}
-          </div>
+      {primary.length > 0 ? (
+        <section className="mb-8">
+          <div className={TILE_GRID}>{primary.map(renderTile)}</div>
         </section>
-      ))}
+      ) : null}
+      {rest.length > 0 ? (
+        primary.length > 0 ? (
+          <details className="mb-8 group/all">
+            <summary className={`${ADMIN_BUTTON_SECONDARY} cursor-pointer list-none`}>
+              {t("cabinet.hub.allSections", { count: rest.reduce((n, g) => n + g.tiles.length, 0) })}
+            </summary>
+            <div className="mt-6">{rest.map(renderGroup)}</div>
+          </details>
+        ) : (
+          rest.map(renderGroup)
+        )
+      ) : null}
       {/* Установка приложением (слайс GW): компонент сам решает, есть ли что
           предлагать — у установленного и у настольного браузера он пуст. */}
       <InstallApp />
