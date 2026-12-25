@@ -7968,6 +7968,55 @@
       "compliance": "Compliance",
       "analytics": "Analysen",
       "history": "Verlauf"
+    },
+    "bulk": {
+      "start": "Mehrere auswählen",
+      "stop": "Auswahl beenden",
+      "all": "Alle auf dem Bildschirm auswählen",
+      "none": "Auswahl aufheben",
+      "chosen": "Ausgewählt: {count}",
+      "pick": "{name} auswählen",
+      "actionsLabel": "Was mit den ausgewählten Produkten tun",
+      "action": {
+        "price": "Preis ändern",
+        "cashback": "Cashback festlegen",
+        "receive": "Warenbestand erhalten",
+        "shelf": "Ins Regal legen"
+      },
+      "priceMode": {
+        "percent": "Prozentual",
+        "set": "Einen Preis festlegen"
+      },
+      "percentLabel": "Um wie viele Prozent (Minus senkt ihn)",
+      "priceLabel": "Neuer Preis",
+      "percentHint": "Jedes Produkt ändert sich von seinem eigenen Preis aus, auf den Cent gerundet. Währung und Einheit bleiben gleich.",
+      "priceHint": "Für jedes ausgewählte Produkt wird derselbe Preis festgelegt, jeweils in der eigenen Währung des Produkts.",
+      "cashbackLabel": "Cashback-Satz, %",
+      "cashbackHint": "Ein leeres Feld entfernt den Satz von den ausgewählten Produkten – dann gilt ihr Kategorie- oder Unternehmenssatz.",
+      "warehouseLabel": "In welches Lager",
+      "qtyLabel": "Wie viele von jedem",
+      "receiveHint": "Für jedes ausgewählte Produkt wird dieselbe Menge eingebucht. Produkte mit Chargenverfolgung werden übersprungen: Benenne die Charge auf der Produktseite.",
+      "shelfLabel": "In welches Regal",
+      "shelfHint": "Alles, was in deinen Lagern liegt (nicht in Regalen), wird chargenweise in dieses Regal verschoben.",
+      "apply": "Auf ausgewählte anwenden: {count}",
+      "working": "Wird ausgeführt…",
+      "needRows": "Markiere die Produkte, die du ändern möchtest.",
+      "needAction": "Wähle, was du damit tun möchtest.",
+      "needValue": "Gib einen Wert ein.",
+      "result": "Fertig: {done} · übersprungen: {skipped}",
+      "skippedRow": "{name} — {reason}",
+      "reason": {
+        "no_offer": "noch kein Preis – lege ihn zuerst auf der Produktseite fest",
+        "price_unchangeable": "es gibt keinen Preis, der prozentual geändert werden kann",
+        "nothing_to_move": "nichts in den Lagern, das ins Regal gelegt werden kann",
+        "shelf_invalid": "dieses Regal ist nicht mehr verfügbar",
+        "percent_range": "der Prozentsatz muss zwischen −90 und +500 liegen",
+        "value_invalid": "gib eine Zahl größer als Null ein",
+        "empty": "keine Produkte ausgewählt",
+        "too_many": "zu viele Produkte auf einmal – bis zu 100",
+        "ids_invalid": "die Auswahl konnte nicht gelesen werden – lade die Seite neu",
+        "failed": "konnte nicht gespeichert werden"
+      }
     }
   },
   "scanner": {

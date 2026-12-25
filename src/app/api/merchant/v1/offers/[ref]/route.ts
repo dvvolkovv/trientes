@@ -1,5 +1,6 @@
 import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/prisma";
+import { OFFER_SELECT } from "@/lib/products/offer-select";
 import { apiError, apiJson, authenticateApi } from "@/lib/merchant-api/auth";
 import { resolveWriteProduct } from "@/lib/merchant-api/resolve";
 import {
@@ -15,55 +16,7 @@ import { offerVisible } from "@/lib/products/offers-rules";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-/** Поля, которыми отвечают оба маршрута: состояние предложения после записи. */
-const OFFER_SELECT = {
-  id: true,
-  sku: true,
-  price: true,
-  currency: true,
-  unit: true,
-  cashbackPercent: true,
-  taxPercent: true,
-  saleRules: true,
-  onlineUrl: true,
-  status: true,
-  sellCountries: true,
-  sellChannels: true,
-  shareSalesWithOwner: true,
-  recallHoldAt: true,
-  accessRevokedAt: true,
-  exportHoldAt: true,
-  exportHoldReason: true,
-  licenseHoldAt: true,
-  passVisits: true,
-  passValidDays: true,
-  passAppliesToProductId: true,
-  livePlatform: true,
-  livePlatformCustom: true,
-  liveUrl: true,
-  liveOpensMin: true,
-  cancelCutoffHours: true,
-  cancelPolicy: true,
-  courseAccessDays: true,
-  courseDeviceLimit: true,
-  warrantyMonths: true,
-  warrantyTerms: true,
-  returnDays: true,
-  returnPolicy: true,
-  providerCancelTerms: true,
-  // Режим цены и ступени (слайс ER): API их не меняет, но частичная запись обязана их
-  // сохранить — иначе первый же `PUT` сбросил бы режим и стёр ступени молча.
-  priceMode: true,
-  negotiateMinPrice: true,
-  negotiateReplyHours: true,
-  negotiateFromQty: true,
-  priceTiers: { select: { minQty: true, price: true, discountPercent: true } },
-  // Видимость остатка (слайс EX): её API меняет, и прежнее значение обязано дойти до
-  // проверки — `PUT` без этих полей уровень не сбрасывает.
-  stockVisibility: true,
-  lotTracking: true,
-  stockLowQty: true,
-} as const;
+
 
 const BODY_MAX = 64 * 1024;
 

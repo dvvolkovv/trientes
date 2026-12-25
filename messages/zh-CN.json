@@ -7968,6 +7968,55 @@
       "compliance": "合规",
       "analytics": "分析",
       "history": "历史记录"
+    },
+    "bulk": {
+      "start": "选择多个",
+      "stop": "结束选择",
+      "all": "选择屏幕上的全部",
+      "none": "清除选择",
+      "chosen": "已选择：{count}",
+      "pick": "选择{name}",
+      "actionsLabel": "对已选择商品执行的操作",
+      "action": {
+        "price": "修改价格",
+        "cashback": "设置返现",
+        "receive": "收货入库",
+        "shelf": "上架到货架"
+      },
+      "priceMode": {
+        "percent": "按百分比",
+        "set": "设置统一价格"
+      },
+      "percentLabel": "变动百分比（负数为降价）",
+      "priceLabel": "新价格",
+      "percentHint": "每个商品都按各自价格变动，并四舍五入到分位。币种和计量单位保持不变。",
+      "priceHint": "为每个已选择商品设置相同价格，使用各自的币种。",
+      "cashbackLabel": "返现比例，%",
+      "cashbackHint": "留空则从所选商品中移除返现比例——将改用其品类或企业返现比例。",
+      "warehouseLabel": "入到哪个仓库",
+      "qtyLabel": "每个商品的数量",
+      "receiveHint": "每个已选择商品收货相同数量。有批次追踪的商品会被跳过：请在商品卡片中填写批次信息。",
+      "shelfLabel": "上到哪个货架",
+      "shelfHint": "所有当前在仓库中（不在货架上）的库存都会按批次移动到该货架。",
+      "apply": "应用到已选择：{count}",
+      "working": "处理中…",
+      "needRows": "勾选你想修改的商品。",
+      "needAction": "选择要对它们执行的操作。",
+      "needValue": "请输入数值。",
+      "result": "完成：{done} · 跳过：{skipped}",
+      "skippedRow": "{name} — {reason}",
+      "reason": {
+        "no_offer": "还没有价格——请先在商品卡片中设置",
+        "price_unchangeable": "没有可按百分比调整的价格",
+        "nothing_to_move": "仓库里没有可上架到货架的库存",
+        "shelf_invalid": "该货架已不可用",
+        "percent_range": "百分比必须在 −90 到 +500 之间",
+        "value_invalid": "请输入大于零的数字",
+        "empty": "未选择任何商品",
+        "too_many": "一次选择的商品过多——最多 100 个",
+        "ids_invalid": "无法读取所选内容 — 请重新加载页面",
+        "failed": "无法保存"
+      }
     }
   },
   "scanner": {

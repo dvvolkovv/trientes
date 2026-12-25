@@ -7968,6 +7968,55 @@
       "compliance": "Uyumluluk",
       "analytics": "Analitik",
       "history": "Geçmiş"
+    },
+    "bulk": {
+      "start": "Birkaçını seç",
+      "stop": "Seçimi bitir",
+      "all": "Ekrandaki tümünü seç",
+      "none": "Seçimi temizle",
+      "chosen": "Seçildi: {count}",
+      "pick": "{name} seç",
+      "actionsLabel": "Seçili ürünlerle ne yapılacak",
+      "action": {
+        "price": "Fiyatı değiştir",
+        "cashback": "Cashback ayarla",
+        "receive": "Stok al",
+        "shelf": "Rafa koy"
+      },
+      "priceMode": {
+        "percent": "Yüzde ile",
+        "set": "Tek fiyat belirle"
+      },
+      "percentLabel": "Yüzde kaç (eksi düşürür)",
+      "priceLabel": "Yeni fiyat",
+      "percentHint": "Her ürün kendi fiyatından değişir, kuruşa yuvarlanır. Para birimi ve birim olduğu gibi kalır.",
+      "priceHint": "Her seçili ürün için, her ürünün kendi para biriminde aynı fiyat ayarlanır.",
+      "cashbackLabel": "Cashback oranı, %",
+      "cashbackHint": "Boş alan, seçili ürünlerden oranı kaldırır — sonra kategori veya işletme oranı geçerli olur.",
+      "warehouseLabel": "Hangi depoya",
+      "qtyLabel": "Her birinden kaç adet",
+      "receiveHint": "Her seçili ürün için aynı miktar alınır. Parti takibi olan ürünler atlanır: partiyi ürün kartında adlandırın.",
+      "shelfLabel": "Hangi rafa",
+      "shelfHint": "Depolarınızda duran her şey (raflarda olmayanlar) parti parti bu rafa taşınır.",
+      "apply": "Seçilene uygula: {count}",
+      "working": "Çalışıyor…",
+      "needRows": "Değiştirmek istediğiniz ürünleri işaretleyin.",
+      "needAction": "Onlarla ne yapacağınızı seçin.",
+      "needValue": "Bir değer girin.",
+      "result": "Tamamlandı: {done} · atlandı: {skipped}",
+      "skippedRow": "{name} — {reason}",
+      "reason": {
+        "no_offer": "henüz fiyat yok — önce ürün kartında ayarlayın",
+        "price_unchangeable": "yüzdeyle değiştirilecek bir fiyat yok",
+        "nothing_to_move": "rafa koymak için depolarda hiçbir şey yok",
+        "shelf_invalid": "bu raf artık kullanılamıyor",
+        "percent_range": "yüzde −90 ile +500 arasında olmalı",
+        "value_invalid": "sıfırdan büyük bir sayı girin",
+        "empty": "ürün seçilmedi",
+        "too_many": "aynı anda çok fazla ürün — en fazla 100",
+        "ids_invalid": "seçim okunamadı — sayfayı yeniden yükleyin",
+        "failed": "kaydedilemedi"
+      }
     }
   },
   "scanner": {

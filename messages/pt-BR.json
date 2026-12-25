@@ -7968,6 +7968,55 @@
       "compliance": "Conformidade",
       "analytics": "Analytics",
       "history": "Histórico"
+    },
+    "bulk": {
+      "start": "Selecionar vários",
+      "stop": "Concluir seleção",
+      "all": "Selecionar tudo na tela",
+      "none": "Limpar seleção",
+      "chosen": "Selecionados: {count}",
+      "pick": "Selecionar {name}",
+      "actionsLabel": "O que fazer com os produtos selecionados",
+      "action": {
+        "price": "Alterar o preço",
+        "cashback": "Definir cashback",
+        "receive": "Dar entrada no estoque",
+        "shelf": "Colocar na prateleira"
+      },
+      "priceMode": {
+        "percent": "Por porcentagem",
+        "set": "Definir um preço único"
+      },
+      "percentLabel": "Quantos por cento (valor negativo reduz o preço)",
+      "priceLabel": "Novo preço",
+      "percentHint": "Cada produto é alterado a partir do seu próprio preço, arredondado ao centavo. A moeda e a unidade permanecem as mesmas.",
+      "priceHint": "O mesmo preço é definido para cada produto selecionado, na moeda própria de cada produto.",
+      "cashbackLabel": "Taxa de cashback, %",
+      "cashbackHint": "Um campo vazio remove a taxa dos produtos selecionados — passa a valer a taxa da categoria ou da empresa.",
+      "warehouseLabel": "Para qual depósito",
+      "qtyLabel": "Quantos de cada",
+      "receiveHint": "A mesma quantidade é recebida para cada produto selecionado. Produtos com rastreamento por lote são ignorados: informe o lote no cartão do produto.",
+      "shelfLabel": "Para qual prateleira",
+      "shelfHint": "Tudo que estiver nos seus depósitos (fora das prateleiras) é movido para esta prateleira, lote a lote.",
+      "apply": "Aplicar aos selecionados: {count}",
+      "working": "Processando…",
+      "needRows": "Marque os produtos que deseja alterar.",
+      "needAction": "Escolha o que fazer com eles.",
+      "needValue": "Informe um valor.",
+      "result": "Concluído: {done} · ignorados: {skipped}",
+      "skippedRow": "{name} — {reason}",
+      "reason": {
+        "no_offer": "ainda não há preço — defina-o primeiro no cartão do produto",
+        "price_unchangeable": "não há preço para alterar por porcentagem",
+        "nothing_to_move": "não há nada nos depósitos para colocar na prateleira",
+        "shelf_invalid": "esta prateleira não está mais disponível",
+        "percent_range": "a porcentagem deve estar entre −90 e +500",
+        "value_invalid": "informe um número maior que zero",
+        "empty": "nenhum produto selecionado",
+        "too_many": "produtos demais de uma vez — no máximo 100",
+        "ids_invalid": "não foi possível ler a seleção — recarregue a página",
+        "failed": "não pôde ser salvo"
+      }
     }
   },
   "scanner": {

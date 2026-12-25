@@ -7,6 +7,7 @@ import { prisma } from "@/lib/prisma";
 import { CabinetBackButton } from "@/components/cabinet/back-button";
 import { readProductStages } from "@/lib/products/stages-read";
 import { PRODUCT_STAGES, isProductStage, stageCounts, type ProductStage } from "@/lib/products/stages";
+import { BulkProductList } from "@/components/product/bulk-list";
 import { ADMIN_FILTER_GRID, ADMIN_FILTER_TILE, adminChoiceLook } from "@/lib/admin-ui";
 
 export const dynamic = "force-dynamic";
@@ -56,6 +57,21 @@ export default async function CompanyProductsPage({
   const stage = isProductStage(sp.stage) && counts[sp.stage] ? sp.stage : null;
   const shown = stage ? rows.filter((r) => stages.get(r.id) === stage) : rows;
   const base = `/${locale}/cabinet/companies/${company.id}/products`;
+  // Склады для действий пачкой (слайс IS): приход — на любой склад, «выложить» — на полку.
+  // Спрашиваем только тому, кто вправе вести склады всего предприятия.
+  const stockPlaces =
+    listed && canEditSection(permissions, "warehouses") && pointScope.length === 0
+      ? await prisma.warehouse
+          .findMany({
+            where: { companyId: company.id, archivedAt: null },
+            orderBy: { name: "asc" },
+            select: { id: true, name: true, kind: true },
+          })
+          .then((ws) => ({
+            warehouses: ws.map((w) => ({ id: w.id, name: w.name })),
+            shelves: ws.filter((w) => w.kind === "SHELF").map((w) => ({ id: w.id, name: w.name })),
+          }))
+      : { warehouses: [], shelves: [] };
 
   return (
     <main className="max-w-[900px] mx-auto px-4 md:px-12 py-10">
@@ -122,9 +138,16 @@ export default async function CompanyProductsPage({
       {rows.length === 0 ? (
         <p className="text-muted text-sm">{t("empty")}</p>
       ) : (
-        <ul className="flex flex-col gap-2">
+        <BulkProductList
+          companyId={company.id}
+          items={shown.map((r) => ({ id: r.id, name: r.name }))}
+          canPricing={listed && canEditSection(permissions, "pricing")}
+          canStock={listed && canEditSection(permissions, "warehouses") && pointScope.length === 0}
+          warehouses={stockPlaces.warehouses}
+          shelves={stockPlaces.shelves}
+        >
           {shown.map((r) => (
-            <li key={r.id} className="border border-hairline rounded-lg p-3 flex items-center gap-3">
+            <div key={r.id} className="border border-hairline rounded-lg p-3 flex items-center gap-3">
               <div className="w-12 h-12 rounded-md bg-hairline/30 overflow-hidden flex items-center justify-center shrink-0">
                 {r.photoUrl ? (
                   // eslint-disable-next-line @next/next/no-img-element
@@ -159,9 +182,9 @@ export default async function CompanyProductsPage({
               >
                 {editable ? t("edit") : t("open")}
               </Link>
-            </li>
+            </div>
           ))}
-        </ul>
+        </BulkProductList>
       )}
     </main>
   );

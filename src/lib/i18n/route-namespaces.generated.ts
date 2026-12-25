@@ -71,7 +71,7 @@ export const ROUTE_NAMESPACES: Readonly<Record<string, readonly string[]>> = {
   "cabinet/companies/[id]/points": ["business","business.delete","business.hours"],
   "cabinet/companies/[id]/policies": ["cabinetPolicies","cabinetPolicies.field","cabinetProducts.access.mode","offers.mode","offers.stock","products.category"],
   "cabinet/companies/[id]/price-requests": ["priceRequests.tools"],
-  "cabinet/companies/[id]/products": [],
+  "cabinet/companies/[id]/products": ["cabinetProducts.bulk","offers","warehouses"],
   "cabinet/companies/[id]/products/[productId]": ["attest","cabinetCourses.studio","cabinetPolicies","cabinetPolicies.field","cabinetProducts","cabinetProducts.access","cabinetProducts.access.mode","cabinetProducts.attest","cabinetProducts.audio","cabinetProducts.blocks","cabinetProducts.countryTerms","cabinetProducts.exportControl","cabinetProducts.image","cabinetProducts.lifecycle","cabinetProducts.members","cabinetProducts.recallNotice","cabinetProducts.sale","cabinetProducts.wholesale","dictation","mediaRights","offers","offers.mode","offers.stock","offers.units","products","scanner","voiceInput","warehouses"],
   "cabinet/companies/[id]/products/[productId]/analytics": [],
   "cabinet/companies/[id]/products/[productId]/approval": ["cabinetProducts.approval","cabinetProducts.blocks","cabinetProducts.field"],

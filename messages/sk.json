@@ -7968,6 +7968,55 @@
       "compliance": "Súlad",
       "analytics": "Analytika",
       "history": "História"
+    },
+    "bulk": {
+      "start": "Vybrať viaceré",
+      "stop": "Ukončiť výber",
+      "all": "Vybrať všetko na obrazovke",
+      "none": "Zrušiť výber",
+      "chosen": "Vybrané: {count}",
+      "pick": "Vybrať {name}",
+      "actionsLabel": "Čo urobiť s vybranými produktmi",
+      "action": {
+        "price": "Zmeniť cenu",
+        "cashback": "Nastaviť cashback",
+        "receive": "Prijať zásobu",
+        "shelf": "Umiestniť na policu"
+      },
+      "priceMode": {
+        "percent": "O percentá",
+        "set": "Nastaviť jednu cenu"
+      },
+      "percentLabel": "O koľko percent (mínus ju znižuje)",
+      "priceLabel": "Nová cena",
+      "percentHint": "Každému produktu sa cena mení z jeho vlastnej ceny, zaokrúhlenej na cent. Mena a jednotka zostávajú rovnaké.",
+      "priceHint": "Pre každý vybraný produkt sa nastaví rovnaká cena, v jeho vlastnej mene.",
+      "cashbackLabel": "Sadzba cashbacku, %",
+      "cashbackHint": "Prázdne pole odstráni sadzbu z vybraných produktov — potom sa použije sadzba kategórie alebo firmy.",
+      "warehouseLabel": "Do ktorého skladu",
+      "qtyLabel": "Koľko z každého",
+      "receiveHint": "Pre každý vybraný produkt sa prijme rovnaké množstvo. Produkty so sledovaním šarží sa preskočia: pomenujte šaržu na karte produktu.",
+      "shelfLabel": "Na ktorú policu",
+      "shelfHint": "Všetko, čo leží vo vašich skladoch (nie na policiach), sa presunie na túto policu, šaržu po šarži.",
+      "apply": "Použiť na vybrané: {count}",
+      "working": "Pracujem…",
+      "needRows": "Zaškrtnite produkty, ktoré chcete zmeniť.",
+      "needAction": "Vyberte, čo s nimi urobiť.",
+      "needValue": "Zadajte hodnotu.",
+      "result": "Hotovo: {done} · preskočené: {skipped}",
+      "skippedRow": "{name} — {reason}",
+      "reason": {
+        "no_offer": "zatiaľ žiadna cena — najprv ju nastavte na karte produktu",
+        "price_unchangeable": "nie je žiadna cena, ktorú by bolo možné meniť o percento",
+        "nothing_to_move": "v skladoch nie je nič, čo by sa dalo dať na policu",
+        "shelf_invalid": "táto polica už nie je dostupná",
+        "percent_range": "percento musí byť medzi −90 a +500",
+        "value_invalid": "zadajte číslo väčšie ako nula",
+        "empty": "nie sú vybraté žiadne produkty",
+        "too_many": "príliš veľa produktov naraz — najviac 100",
+        "ids_invalid": "výber sa nepodarilo načítať — obnovte stránku",
+        "failed": "nepodarilo sa uložiť"
+      }
     }
   },
   "scanner": {

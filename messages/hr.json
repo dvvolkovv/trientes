@@ -7968,6 +7968,55 @@
       "compliance": "Usklađenost",
       "analytics": "Analitika",
       "history": "Povijest"
+    },
+    "bulk": {
+      "start": "Odabrati više",
+      "stop": "Završiti odabir",
+      "all": "Odabrati sve na zaslonu",
+      "none": "Očistiti odabir",
+      "chosen": "Odabrano: {count}",
+      "pick": "Odabrati {name}",
+      "actionsLabel": "Što učiniti s odabranim proizvodima",
+      "action": {
+        "price": "Promijeniti cijenu",
+        "cashback": "Postaviti cashback",
+        "receive": "Zaprimiti zalihu",
+        "shelf": "Staviti na policu"
+      },
+      "priceMode": {
+        "percent": "Za postotak",
+        "set": "Postaviti jednu cijenu"
+      },
+      "percentLabel": "Za koliko posto (minus ju smanjuje)",
+      "priceLabel": "Nova cijena",
+      "percentHint": "Svaki se proizvod mijenja sa svoje vlastite cijene, zaokruženo na cent. Valuta i jedinica ostaju iste.",
+      "priceHint": "Ista cijena postavlja se za svaki odabrani proizvod, u vlastitoj valuti proizvoda.",
+      "cashbackLabel": "Stopa cashbacka, %",
+      "cashbackHint": "Prazno polje uklanja stopu s odabranih proizvoda — primjenjuje se zatim stopa kategorije ili poslovanja.",
+      "warehouseLabel": "U koje skladište",
+      "qtyLabel": "Koliko svakog",
+      "receiveHint": "Ista količina zaprima se za svaki odabrani proizvod. Proizvodi s praćenjem po partijama preskaču se: naznačiti partijу na kartici proizvoda.",
+      "shelfLabel": "Na koju policu",
+      "shelfHint": "Sve što leži u vašim skladištima (nije na policama) premješta se na ovu policu, partiju po partijу.",
+      "apply": "Primijeniti na odabrano: {count}",
+      "working": "Obrada…",
+      "needRows": "Označiti proizvode koje želite promijeniti.",
+      "needAction": "Odabrati što učiniti s njima.",
+      "needValue": "Unijeti vrijednost.",
+      "result": "Dovršeno: {done} · preskočeno: {skipped}",
+      "skippedRow": "{name} — {reason}",
+      "reason": {
+        "no_offer": "još nema cijene — najprije je postaviti na kartici proizvoda",
+        "price_unchangeable": "nema cijene koju bi se moglo mijenjati za postotak",
+        "nothing_to_move": "nema ništa u skladištima za staviti na policu",
+        "shelf_invalid": "ova polica više nije dostupna",
+        "percent_range": "postotak mora biti između −90 i +500",
+        "value_invalid": "unesite broj veći od nule",
+        "empty": "nema odabranih proizvoda",
+        "too_many": "previše proizvoda odjednom — do 100",
+        "ids_invalid": "odabir se nije mogao učitati — ponovno učitati stranicu",
+        "failed": "nije bilo moguće spremiti"
+      }
     }
   },
   "scanner": {

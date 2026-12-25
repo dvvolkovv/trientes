@@ -7968,6 +7968,55 @@
       "compliance": "Compliance",
       "analytics": "Analytics",
       "history": "History"
+    },
+    "bulk": {
+      "start": "Select several",
+      "stop": "Finish selecting",
+      "all": "Select all on the screen",
+      "none": "Clear selection",
+      "chosen": "Selected: {count}",
+      "pick": "Select {name}",
+      "actionsLabel": "What to do with the selected products",
+      "action": {
+        "price": "Change the price",
+        "cashback": "Set cashback",
+        "receive": "Receive stock",
+        "shelf": "Put on the shelf"
+      },
+      "priceMode": {
+        "percent": "By a percentage",
+        "set": "Set one price"
+      },
+      "percentLabel": "By how many percent (minus lowers it)",
+      "priceLabel": "New price",
+      "percentHint": "Each product changes from its own price, rounded to the cent. The currency and unit stay as they are.",
+      "priceHint": "The same price is set for every selected product, in each product's own currency.",
+      "cashbackLabel": "Cashback rate, %",
+      "cashbackHint": "An empty field removes the rate from the selected products — their category or business rate then applies.",
+      "warehouseLabel": "To which warehouse",
+      "qtyLabel": "How many of each",
+      "receiveHint": "The same quantity is received for every selected product. Products with batch tracking are skipped: name the batch on the product card.",
+      "shelfLabel": "To which shelf",
+      "shelfHint": "Everything lying in your warehouses (not on shelves) moves to this shelf, batch by batch.",
+      "apply": "Apply to selected: {count}",
+      "working": "Working…",
+      "needRows": "Tick the products you want to change.",
+      "needAction": "Choose what to do with them.",
+      "needValue": "Enter a value.",
+      "result": "Done: {done} · skipped: {skipped}",
+      "skippedRow": "{name} — {reason}",
+      "reason": {
+        "no_offer": "no price yet — set it on the product card first",
+        "price_unchangeable": "there is no price to change by a percentage",
+        "nothing_to_move": "nothing in the warehouses to put on the shelf",
+        "shelf_invalid": "this shelf is no longer available",
+        "percent_range": "the percentage must be between −90 and +500",
+        "value_invalid": "enter a number greater than zero",
+        "empty": "no products selected",
+        "too_many": "too many products at once — up to 100",
+        "ids_invalid": "the selection could not be read — reload the page",
+        "failed": "could not be saved"
+      }
     }
   },
   "scanner": {

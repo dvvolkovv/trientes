@@ -7968,6 +7968,55 @@
       "compliance": "Conformité",
       "analytics": "Analytique",
       "history": "Historique"
+    },
+    "bulk": {
+      "start": "Sélectionner plusieurs",
+      "stop": "Terminer la sélection",
+      "all": "Tout sélectionner à l’écran",
+      "none": "Effacer la sélection",
+      "chosen": "Sélectionnés : {count}",
+      "pick": "Sélectionner {name}",
+      "actionsLabel": "Que faire avec les produits sélectionnés",
+      "action": {
+        "price": "Modifier le prix",
+        "cashback": "Définir le cashback",
+        "receive": "Réceptionner le stock",
+        "shelf": "Mettre en rayon"
+      },
+      "priceMode": {
+        "percent": "Par pourcentage",
+        "set": "Définir un prix unique"
+      },
+      "percentLabel": "De combien de pour cent (un signe moins le diminue)",
+      "priceLabel": "Nouveau prix",
+      "percentHint": "Chaque produit change à partir de son propre prix, arrondi au centime. La devise et l’unité restent inchangées.",
+      "priceHint": "Le même prix est défini pour chaque produit sélectionné, dans la devise propre à chaque produit.",
+      "cashbackLabel": "Taux de cashback, %",
+      "cashbackHint": "Un champ vide supprime le taux des produits sélectionnés — leur taux de catégorie ou d’entreprise s’applique alors.",
+      "warehouseLabel": "Vers quel entrepôt",
+      "qtyLabel": "Combien de chaque",
+      "receiveHint": "La même quantité est réceptionnée pour chaque produit sélectionné. Les produits avec suivi par lot sont ignorés : nommez le lot sur la fiche produit.",
+      "shelfLabel": "Vers quel rayon",
+      "shelfHint": "Tout ce qui se trouve dans vos entrepôts (pas en rayon) est déplacé vers ce rayon, lot par lot.",
+      "apply": "Appliquer aux sélectionnés : {count}",
+      "working": "Traitement en cours…",
+      "needRows": "Cochez les produits que vous voulez modifier.",
+      "needAction": "Choisissez ce que vous voulez en faire.",
+      "needValue": "Saisissez une valeur.",
+      "result": "Terminé : {done} · ignorés : {skipped}",
+      "skippedRow": "{name} — {reason}",
+      "reason": {
+        "no_offer": "pas encore de prix — définissez-le d’abord sur la fiche produit",
+        "price_unchangeable": "il n’y a pas de prix à modifier par pourcentage",
+        "nothing_to_move": "rien dans les entrepôts à mettre en rayon",
+        "shelf_invalid": "ce rayon n’est plus disponible",
+        "percent_range": "le pourcentage doit être compris entre −90 et +500",
+        "value_invalid": "saisissez un nombre supérieur à zéro",
+        "empty": "aucun produit sélectionné",
+        "too_many": "trop de produits à la fois — jusqu’à 100",
+        "ids_invalid": "la sélection n’a pas pu être lue — rechargez la page",
+        "failed": "n’a pas pu être enregistré"
+      }
     }
   },
   "scanner": {

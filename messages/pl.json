@@ -7968,6 +7968,55 @@
       "compliance": "Zgodność",
       "analytics": "Analityka",
       "history": "Historia"
+    },
+    "bulk": {
+      "start": "Zaznacz kilka",
+      "stop": "Zakończ zaznaczanie",
+      "all": "Zaznacz wszystko na ekranie",
+      "none": "Wyczyść zaznaczenie",
+      "chosen": "Zaznaczono: {count}",
+      "pick": "Zaznacz {name}",
+      "actionsLabel": "Co zrobić z zaznaczonymi produktami",
+      "action": {
+        "price": "Zmień cenę",
+        "cashback": "Ustaw cashback",
+        "receive": "Przyjmij na stan",
+        "shelf": "Odłóż na półkę"
+      },
+      "priceMode": {
+        "percent": "O procent",
+        "set": "Ustaw jedną cenę"
+      },
+      "percentLabel": "O ile procent (minus obniża)",
+      "priceLabel": "Nowa cena",
+      "percentHint": "Każdy produkt zmienia się ze swojej ceny, zaokrąglonej do grosza. Waluta i jednostka pozostają bez zmian.",
+      "priceHint": "Taka sama cena jest ustawiana dla każdego zaznaczonego produktu, w własnej walucie danego produktu.",
+      "cashbackLabel": "Stawka cashbacku, %",
+      "cashbackHint": "Puste pole usuwa stawkę z zaznaczonych produktów — wtedy obowiązuje stawka kategorii lub firmy.",
+      "warehouseLabel": "Do którego magazynu",
+      "qtyLabel": "Po ile z każdego",
+      "receiveHint": "Taka sama ilość jest przyjmowana dla każdego zaznaczonego produktu. Produkty ze śledzeniem partii są pomijane: nazwij partię na karcie produktu.",
+      "shelfLabel": "Na którą półkę",
+      "shelfHint": "Wszystko leżące w Twoich magazynach (nie na półkach) trafia na tę półkę, partia po partii.",
+      "apply": "Zastosuj do zaznaczonych: {count}",
+      "working": "Trwa działanie…",
+      "needRows": "Zaznacz produkty, które chcesz zmienić.",
+      "needAction": "Wybierz, co z nimi zrobić.",
+      "needValue": "Wpisz wartość.",
+      "result": "Gotowe: {done} · pominięto: {skipped}",
+      "skippedRow": "{name} — {reason}",
+      "reason": {
+        "no_offer": "brak ceny — ustaw ją najpierw na karcie produktu",
+        "price_unchangeable": "brak ceny, którą można zmienić o procent",
+        "nothing_to_move": "brak towaru w magazynach do odłożenia na półkę",
+        "shelf_invalid": "ta półka nie jest już dostępna",
+        "percent_range": "procent musi być między −90 a +500",
+        "value_invalid": "wpisz liczbę większą od zera",
+        "empty": "nie wybrano produktów",
+        "too_many": "zbyt wiele produktów naraz — maksymalnie 100",
+        "ids_invalid": "nie udało się odczytać zaznaczenia — odśwież stronę",
+        "failed": "nie można było zapisać"
+      }
     }
   },
   "scanner": {

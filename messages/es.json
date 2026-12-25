@@ -7968,6 +7968,55 @@
       "compliance": "Cumplimiento normativo",
       "analytics": "Analítica",
       "history": "Historial"
+    },
+    "bulk": {
+      "start": "Seleccionar varios",
+      "stop": "Terminar selección",
+      "all": "Seleccionar todo en la pantalla",
+      "none": "Borrar selección",
+      "chosen": "Seleccionados: {count}",
+      "pick": "Seleccionar {name}",
+      "actionsLabel": "Qué hacer con los productos seleccionados",
+      "action": {
+        "price": "Cambiar el precio",
+        "cashback": "Establecer cashback",
+        "receive": "Recibir existencias",
+        "shelf": "Poner en la estantería"
+      },
+      "priceMode": {
+        "percent": "Por porcentaje",
+        "set": "Establecer un precio"
+      },
+      "percentLabel": "En cuántos porcento (un valor negativo lo baja)",
+      "priceLabel": "Precio nuevo",
+      "percentHint": "Cada producto cambia a partir de su propio precio, redondeado al céntimo. La divisa y la unidad se mantienen.",
+      "priceHint": "Se establece el mismo precio para cada producto seleccionado, en la divisa propia de cada producto.",
+      "cashbackLabel": "Tasa de cashback, %",
+      "cashbackHint": "Un campo vacío elimina la tasa de los productos seleccionados — entonces se aplica la tasa de su categoría o de la empresa.",
+      "warehouseLabel": "A qué almacén",
+      "qtyLabel": "Cuántas unidades de cada uno",
+      "receiveHint": "Se recibe la misma cantidad para cada producto seleccionado. Los productos con seguimiento por lotes se omiten: indica el lote en la ficha del producto.",
+      "shelfLabel": "A qué estantería",
+      "shelfHint": "Todo lo que esté en tus almacenes (no en estanterías) se mueve a esta estantería, lote por lote.",
+      "apply": "Aplicar a los seleccionados: {count}",
+      "working": "Trabajando…",
+      "needRows": "Marca los productos que quieres cambiar.",
+      "needAction": "Elige qué hacer con ellos.",
+      "needValue": "Introduce un valor.",
+      "result": "Hecho: {done} · omitidos: {skipped}",
+      "skippedRow": "{name} — {reason}",
+      "reason": {
+        "no_offer": "aún no hay precio — primero establécelo en la ficha del producto",
+        "price_unchangeable": "no hay un precio que se pueda cambiar por porcentaje",
+        "nothing_to_move": "no hay nada en los almacenes para poner en la estantería",
+        "shelf_invalid": "esta estantería ya no está disponible",
+        "percent_range": "el porcentaje debe estar entre −90 y +500",
+        "value_invalid": "introduce un número mayor que cero",
+        "empty": "no hay productos seleccionados",
+        "too_many": "demasiados productos a la vez — hasta 100",
+        "ids_invalid": "no se pudo leer la selección — vuelve a cargar la página",
+        "failed": "no se pudo guardar"
+      }
     }
   },
   "scanner": {

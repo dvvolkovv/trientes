@@ -7968,6 +7968,55 @@
       "compliance": "Compliance",
       "analytics": "Analisi",
       "history": "Cronologia"
+    },
+    "bulk": {
+      "start": "Seleziona più elementi",
+      "stop": "Fine selezione",
+      "all": "Seleziona tutto sullo schermo",
+      "none": "Pulisci selezione",
+      "chosen": "Selezionati: {count}",
+      "pick": "Seleziona {name}",
+      "actionsLabel": "Cosa fare con i prodotti selezionati",
+      "action": {
+        "price": "Modifica il prezzo",
+        "cashback": "Imposta il cashback",
+        "receive": "Ricevi giacenza",
+        "shelf": "Metti sullo scaffale"
+      },
+      "priceMode": {
+        "percent": "In percentuale",
+        "set": "Imposta un solo prezzo"
+      },
+      "percentLabel": "Di quanti punti percentuali (il segno meno lo abbassa)",
+      "priceLabel": "Nuovo prezzo",
+      "percentHint": "Ogni prodotto cambia a partire dal proprio prezzo, arrotondato al centesimo. Valuta e unità restano le stesse.",
+      "priceHint": "Lo stesso prezzo viene impostato per ogni prodotto selezionato, nella valuta propria di ciascun prodotto.",
+      "cashbackLabel": "Aliquota cashback, %",
+      "cashbackHint": "Un campo vuoto rimuove l’aliquota dai prodotti selezionati — si applicherà quella della categoria o dell’attività.",
+      "warehouseLabel": "A quale magazzino",
+      "qtyLabel": "Quanti per ciascuno",
+      "receiveHint": "La stessa quantità viene ricevuta per ogni prodotto selezionato. I prodotti con tracciamento per lotto vengono saltati: indica il lotto nella scheda prodotto.",
+      "shelfLabel": "A quale scaffale",
+      "shelfHint": "Tutto ciò che si trova nei tuoi magazzini (non sugli scaffali) viene spostato su questo scaffale, lotto per lotto.",
+      "apply": "Applica ai selezionati: {count}",
+      "working": "Operazione in corso…",
+      "needRows": "Spunta i prodotti che vuoi modificare.",
+      "needAction": "Scegli cosa farne.",
+      "needValue": "Inserisci un valore.",
+      "result": "Fatto: {done} · saltati: {skipped}",
+      "skippedRow": "{name} — {reason}",
+      "reason": {
+        "no_offer": "nessun prezzo ancora — impostalo prima nella scheda prodotto",
+        "price_unchangeable": "non c’è un prezzo da modificare in percentuale",
+        "nothing_to_move": "nessun articolo nei magazzini da mettere sullo scaffale",
+        "shelf_invalid": "questo scaffale non è più disponibile",
+        "percent_range": "la percentuale deve essere tra −90 e +500",
+        "value_invalid": "inserisci un numero maggiore di zero",
+        "empty": "nessun prodotto selezionato",
+        "too_many": "troppi prodotti in una volta sola — massimo 100",
+        "ids_invalid": "impossibile leggere la selezione — ricarica la pagina",
+        "failed": "impossibile salvare"
+      }
     }
   },
   "scanner": {
