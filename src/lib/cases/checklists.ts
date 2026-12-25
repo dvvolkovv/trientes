@@ -140,6 +140,14 @@ export const CHECKLISTS: Record<CaseSubjectType, CheckDef[]> = {
     { key: "evidenceSeen", required: true },
     { key: "sellerAnswerRead", required: false },
   ],
+  // Сигнал AML (слайс IV): проверяющий обязан прочесть числа сигнала и посмотреть само
+  // предприятие (KYB, возраст, род занятий) — без этого «риска нет» и «риск» одинаково
+  // пусты. Связь с владельцем не обязательна: спрашивать его бывает рано.
+  AML_SIGNAL: [
+    { key: "signalFactsRead", required: true },
+    { key: "companyContextChecked", required: true },
+    { key: "ownerContacted", required: false },
+  ],
 };
 
 export function checklistFor(subjectType: CaseSubjectType): CheckDef[] {

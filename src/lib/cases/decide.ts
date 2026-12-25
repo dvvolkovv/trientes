@@ -13,6 +13,7 @@ import { approveDomainClaim, rejectDomainClaim } from "@/app/actions/domain-clai
 import { approveMediaClaim, rejectMediaClaimCase } from "@/app/actions/media-claims";
 import { settleSupportTicket } from "@/app/actions/support-decision";
 import { decideReturnDispute } from "@/app/actions/return-disputes";
+import { decideAmlSignal } from "@/app/actions/aml-decision";
 import {
   approveProductClaim,
   rejectProductClaim,
@@ -150,6 +151,10 @@ export async function applyDecision(input: {
       // кнопок свои (`admin.case.decision.dispute.*`): «одобрить» тут читалось бы как
       // «одобрить продажу» (прецедент AQ).
       return normalize(await decideReturnDispute(subjectId, approve, reason));
+    case "AML_SIGNAL":
+      // «Одобрено» значит «риск подтверждён», «отклонено» — «риска нет». Ни то, ни другое
+      // ничего не блокирует само: снимает предприятие человек на экране надзора (AR).
+      return normalize(await decideAmlSignal(subjectId, approve, reason));
     case "PRODUCT_REPORT":
       // «Одобрено» значит «жалоба подтверждена»: паспорт уходит из каталога.
       // «Отклонено» — жалоба не подтвердилась, паспорт возвращается.

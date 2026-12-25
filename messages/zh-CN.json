@@ -735,7 +735,8 @@
         "domainClaims": "域名认领",
         "mediaClaims": "媒体权利",
         "support": "客服",
-        "disputes": "退货和争议"
+        "disputes": "退货和争议",
+        "aml": "反洗钱信号"
       },
       "unread": "未读: {count}",
       "spam": {
@@ -907,7 +908,10 @@
         "termsRead": "已阅读本次购买的销售规则",
         "windowChecked": "已根据这些规则核对退货期限",
         "evidenceSeen": "已查看买家的照片和说明",
-        "sellerAnswerRead": "已阅读卖家的答复"
+        "sellerAnswerRead": "已阅读卖家的答复",
+        "signalFactsRead": "已阅读该信号的数值",
+        "companyContextChecked": "已核查企业信息：KYB、成立时间、经营内容",
+        "ownerContacted": "已联系企业所有者"
       },
       "checklist": {
         "title": "检查",
@@ -1042,7 +1046,11 @@
           "approve": "确认退货",
           "reject": "维持卖家的拒绝决定"
         },
-        "reasonBoth": "无论结果如何都必须填写原因：双方都会看到。"
+        "reasonBoth": "无论结果如何都必须填写原因：双方都会看到。",
+        "aml": {
+          "approve": "确认存在风险",
+          "reject": "无风险 — 结案"
+        }
       },
       "reports": {
         "title": "举报",
@@ -1307,7 +1315,8 @@
           "kybOfficer": "KYB 专员",
           "hint": "职位只用于预填矩阵——之后请手动勾选。",
           "support": "客服",
-          "disputeOfficer": "争议专员"
+          "disputeOfficer": "争议专员",
+          "amlOfficer": "反洗钱专员"
         },
         "save": "保存访问权限",
         "saved": "已保存访问权限.",
@@ -6397,7 +6406,7 @@
     "moreWorld": "全球范围内还有 {count} 个",
     "saved": {
       "remember": "记住此搜索",
-      "none": "",
+      "none": "无",
       "title": "已保存的搜索",
       "remove": "移除"
     },

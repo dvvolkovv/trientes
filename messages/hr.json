@@ -735,7 +735,8 @@
         "domainClaims": "Zahtjevi za domenu",
         "mediaClaims": "Autorska prava",
         "support": "Podrška",
-        "disputes": "Povrati i sporovi"
+        "disputes": "Povrati i sporovi",
+        "aml": "AML signali"
       },
       "unread": "Nepročitano: {count}",
       "spam": {
@@ -907,7 +908,10 @@
         "termsRead": "Pročitati pravila prodaje za ovu kupnju",
         "windowChecked": "Provjeriti rok povrata prema tim pravilima",
         "evidenceSeen": "Pregledati fotografije i izjave kupca",
-        "sellerAnswerRead": "Pročitati odgovor prodavatelja"
+        "sellerAnswerRead": "Pročitati odgovor prodavatelja",
+        "signalFactsRead": "Pročitani brojevi signala",
+        "companyContextChecked": "Provjeren posao: KYB, starost, što prodaje",
+        "ownerContacted": "Kontaktiran vlasnik posla"
       },
       "checklist": {
         "title": "Provjere",
@@ -1042,7 +1046,11 @@
           "approve": "Potvrditi povrat",
           "reject": "Potvrditi prodavačevu odluku o odbijanju"
         },
-        "reasonBoth": "Razlog je obavezan za bilo koji ishod: obje strane ga čitaju."
+        "reasonBoth": "Razlog je obavezan za bilo koji ishod: obje strane ga čitaju.",
+        "aml": {
+          "approve": "Potvrditi rizik",
+          "reject": "Nema rizika — zatvoriti"
+        }
       },
       "reports": {
         "title": "Prijave",
@@ -1307,7 +1315,8 @@
           "kybOfficer": "KYB službenik",
           "hint": "Pozicija samo popunjava matricu — kućice zatim označite ručno.",
           "support": "Podrška",
-          "disputeOfficer": "Službenik za sporove"
+          "disputeOfficer": "Službenik za sporove",
+          "amlOfficer": "AML službenik"
         },
         "save": "Spremiti pristup",
         "saved": "Pristup spremljen.",

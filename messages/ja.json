@@ -735,7 +735,8 @@
         "domainClaims": "ドメイン申請",
         "mediaClaims": "メディア権利",
         "support": "サポート",
-        "disputes": "返品および紛争"
+        "disputes": "返品および紛争",
+        "aml": "AMLシグナル"
       },
       "unread": "未読: {count}",
       "spam": {
@@ -907,7 +908,10 @@
         "termsRead": "この購入の販売ルールを読んだ",
         "windowChecked": "そのルールに照らして返品期間を確認した",
         "evidenceSeen": "購入者の写真とコメントを確認した",
-        "sellerAnswerRead": "販売者の回答を読んだ"
+        "sellerAnswerRead": "販売者の回答を読んだ",
+        "signalFactsRead": "シグナルの数値を確認した",
+        "companyContextChecked": "事業を確認した：KYB、設立年、提供サービス",
+        "ownerContacted": "事業オーナーに連絡した"
       },
       "checklist": {
         "title": "チェック",
@@ -1042,7 +1046,11 @@
           "approve": "返品を承認する",
           "reject": "販売者の拒否を支持する"
         },
-        "reasonBoth": "どちらの結果でも理由は必須です: 両者が目を通します。"
+        "reasonBoth": "どちらの結果でも理由は必須です: 両者が目を通します。",
+        "aml": {
+          "approve": "リスクを確定する",
+          "reject": "リスクなし — クローズする"
+        }
       },
       "reports": {
         "title": "報告",
@@ -1307,7 +1315,8 @@
           "kybOfficer": "KYB 担当者",
           "hint": "役職はマトリクスを埋めるだけです—後で手動でチェックを付けてください.",
           "support": "サポート",
-          "disputeOfficer": "紛争担当官"
+          "disputeOfficer": "紛争担当官",
+          "amlOfficer": "AML担当者"
         },
         "save": "アクセスを保存",
         "saved": "アクセスを保存しました.",

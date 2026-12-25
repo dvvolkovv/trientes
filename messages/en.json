@@ -735,7 +735,8 @@
         "domainClaims": "Domain claims",
         "mediaClaims": "Media rights",
         "support": "Support",
-        "disputes": "Returns and disputes"
+        "disputes": "Returns and disputes",
+        "aml": "AML signals"
       },
       "unread": "Unread: {count}",
       "spam": {
@@ -907,7 +908,10 @@
         "termsRead": "Read the sale rules of this purchase",
         "windowChecked": "Checked the return period against those rules",
         "evidenceSeen": "Looked at the buyer's photos and words",
-        "sellerAnswerRead": "Read the seller's answer"
+        "sellerAnswerRead": "Read the seller's answer",
+        "signalFactsRead": "Read the signal's numbers",
+        "companyContextChecked": "Checked the business: KYB, age, what it sells",
+        "ownerContacted": "Asked the business owner"
       },
       "checklist": {
         "title": "Checks",
@@ -1042,7 +1046,11 @@
           "approve": "Confirm the return",
           "reject": "Uphold the seller's refusal"
         },
-        "reasonBoth": "The reason is required for either outcome: both sides read it."
+        "reasonBoth": "The reason is required for either outcome: both sides read it.",
+        "aml": {
+          "approve": "Confirm the risk",
+          "reject": "No risk — close"
+        }
       },
       "reports": {
         "title": "Reports",
@@ -1307,7 +1315,8 @@
           "kybOfficer": "KYB officer",
           "hint": "A position only fills the matrix in — tick the boxes by hand afterwards.",
           "support": "Support",
-          "disputeOfficer": "Dispute officer"
+          "disputeOfficer": "Dispute officer",
+          "amlOfficer": "AML officer"
         },
         "save": "Save access",
         "saved": "Access saved.",

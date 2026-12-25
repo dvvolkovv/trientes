@@ -735,7 +735,8 @@
         "domainClaims": "Contestazioni di dominio",
         "mediaClaims": "Diritti sui media",
         "support": "Supporto",
-        "disputes": "Resi e controversie"
+        "disputes": "Resi e controversie",
+        "aml": "Segnali AML"
       },
       "unread": "Non lette: {count}",
       "spam": {
@@ -907,7 +908,10 @@
         "termsRead": "Hai letto le condizioni di vendita di questo acquisto",
         "windowChecked": "Hai verificato il periodo di reso rispetto a tali condizioni",
         "evidenceSeen": "Hai esaminato le foto e le parole dell'acquirente",
-        "sellerAnswerRead": "Hai letto la risposta del venditore"
+        "sellerAnswerRead": "Hai letto la risposta del venditore",
+        "signalFactsRead": "Letti i numeri del segnale",
+        "companyContextChecked": "Verificata l’attività: KYB, anzianità, cosa vende",
+        "ownerContacted": "Sentito il titolare dell’attività"
       },
       "checklist": {
         "title": "Verifiche",
@@ -1042,7 +1046,11 @@
           "approve": "Conferma il reso",
           "reject": "Conferma il rifiuto del venditore"
         },
-        "reasonBoth": "Il motivo è obbligatorio in entrambi i casi: entrambe le parti lo leggono."
+        "reasonBoth": "Il motivo è obbligatorio in entrambi i casi: entrambe le parti lo leggono.",
+        "aml": {
+          "approve": "Conferma il rischio",
+          "reject": "Nessun rischio — chiudi"
+        }
       },
       "reports": {
         "title": "Segnalazioni",
@@ -1307,7 +1315,8 @@
           "kybOfficer": "Responsabile KYB",
           "hint": "Una posizione compila solo la matrice — spunta a mano le caselle in seguito.",
           "support": "Supporto",
-          "disputeOfficer": "Responsabile controversie"
+          "disputeOfficer": "Responsabile controversie",
+          "amlOfficer": "Responsabile AML"
         },
         "save": "Salva accesso",
         "saved": "Accesso salvato.",
@@ -6397,7 +6406,7 @@
     "moreWorld": "{count} in più in tutto il mondo",
     "saved": {
       "remember": "Ricorda questa ricerca",
-      "none": "",
+      "none": "Nessun prodotto salvato",
       "title": "Ricerche salvate",
       "remove": "rimuovi"
     },

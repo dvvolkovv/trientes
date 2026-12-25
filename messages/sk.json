@@ -735,7 +735,8 @@
         "domainClaims": "Nároky na doménu",
         "mediaClaims": "Mediálne práva",
         "support": "Podpora",
-        "disputes": "Vrátenia a spory"
+        "disputes": "Vrátenia a spory",
+        "aml": "Signály AML"
       },
       "unread": "Neprečítané: {count}",
       "spam": {
@@ -907,7 +908,10 @@
         "termsRead": "Prečítať si pravidlá predaja pre tento nákup",
         "windowChecked": "Skontrolovať lehotu na vrátenie podľa týchto pravidiel",
         "evidenceSeen": "Prezrieť si fotografie a vyjadrenia kupujúceho",
-        "sellerAnswerRead": "Prečítať si odpoveď predajcu"
+        "sellerAnswerRead": "Prečítať si odpoveď predajcu",
+        "signalFactsRead": "Prečítali ste si čísla signálu",
+        "companyContextChecked": "Skontrolovali ste podnik: KYB, vek, čo predáva",
+        "ownerContacted": "Oslovili ste vlastníka podniku"
       },
       "checklist": {
         "title": "Kontroly",
@@ -1042,7 +1046,11 @@
           "approve": "Potvrdiť vrátenie",
           "reject": "Potvrdiť odmietnutie predajcu"
         },
-        "reasonBoth": "Dôvod je povinný pri akomkoľvek výsledku: obe strany si ho prečítajú."
+        "reasonBoth": "Dôvod je povinný pri akomkoľvek výsledku: obe strany si ho prečítajú.",
+        "aml": {
+          "approve": "Potvrdiť riziko",
+          "reject": "Žiadne riziko — zatvoriť"
+        }
       },
       "reports": {
         "title": "Nahlásenia",
@@ -1307,7 +1315,8 @@
           "kybOfficer": "KYB pracovník",
           "hint": "Pozícia len vyplní maticu — políčka potom zaškrtnite ručne.",
           "support": "Podpora",
-          "disputeOfficer": "Riešiteľ sporov"
+          "disputeOfficer": "Riešiteľ sporov",
+          "amlOfficer": "AML pracovník"
         },
         "save": "Uložiť prístup",
         "saved": "Prístup uložený.",
@@ -6397,7 +6406,7 @@
     "moreWorld": "ďalších {count} po celom svete",
     "saved": {
       "remember": "Zapamätať toto vyhľadávanie",
-      "none": "",
+      "none": "Nemáte uložené žiadne produkty",
       "title": "Uložené vyhľadávania",
       "remove": "odstrániť"
     },

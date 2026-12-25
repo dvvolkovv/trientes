@@ -735,7 +735,8 @@
         "domainClaims": "Alan adı talepleri",
         "mediaClaims": "Medya hakları",
         "support": "Destek",
-        "disputes": "İadeler ve itirazlar"
+        "disputes": "İadeler ve itirazlar",
+        "aml": "AML sinyalleri"
       },
       "unread": "Okunmamış: {count}",
       "spam": {
@@ -907,7 +908,10 @@
         "termsRead": "Bu alışverişin satış kurallarını okudum",
         "windowChecked": "İade süresini bu kurallara göre kontrol ettim",
         "evidenceSeen": "Alıcının fotoğraflarına ve sözlerine baktım",
-        "sellerAnswerRead": "Satıcının cevabını okudum"
+        "sellerAnswerRead": "Satıcının cevabını okudum",
+        "signalFactsRead": "Sinyalin rakamlarını okudum",
+        "companyContextChecked": "İşletmeyi kontrol ettim: KYB, yaşı, ne sattığı",
+        "ownerContacted": "İşletme sahibiyle görüştüm"
       },
       "checklist": {
         "title": "Kontroller",
@@ -1042,7 +1046,11 @@
           "approve": "İadeyi onayla",
           "reject": "Satıcının reddini sürdür"
         },
-        "reasonBoth": "Gerekçe her iki sonuç için de zorunludur: her iki taraf da bunu okur."
+        "reasonBoth": "Gerekçe her iki sonuç için de zorunludur: her iki taraf da bunu okur.",
+        "aml": {
+          "approve": "Riski onayla",
+          "reject": "Risk yok — kapat"
+        }
       },
       "reports": {
         "title": "Raporlar",
@@ -1307,7 +1315,8 @@
           "kybOfficer": "KYB görevlisi",
           "hint": "Bir pozisyon yalnızca matrisi doldurur — sonrasında kutucukları elle işaretleyin.",
           "support": "Destek",
-          "disputeOfficer": "Uyuşmazlık görevlisi"
+          "disputeOfficer": "Uyuşmazlık görevlisi",
+          "amlOfficer": "AML görevlisi"
         },
         "save": "Erişimi kaydet",
         "saved": "Erişim kaydedildi.",

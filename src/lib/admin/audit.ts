@@ -28,6 +28,7 @@ export async function logAdminAction(input: {
     | "CountryProfile"
     | "ReturnRequest"
     | "LoyaltyLevel"
+    | "AmlSignal"
     | "LoyaltyProgram";
   targetId: string;
   details?: Record<string, unknown>;

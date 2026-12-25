@@ -735,7 +735,8 @@
         "domainClaims": "Roszczenia do domen",
         "mediaClaims": "Prawa do mediów",
         "support": "Wsparcie",
-        "disputes": "Zwroty i spory"
+        "disputes": "Zwroty i spory",
+        "aml": "Sygnały AML"
       },
       "unread": "Nieprzeczytane: {count}",
       "spam": {
@@ -907,7 +908,10 @@
         "termsRead": "Przeczytał zasady sprzedaży dla tego zakupu",
         "windowChecked": "Sprawdził okres zwrotu względem tych zasad",
         "evidenceSeen": "Obejrzał zdjęcia i opis kupującego",
-        "sellerAnswerRead": "Przeczytał odpowiedź sprzedawcy"
+        "sellerAnswerRead": "Przeczytał odpowiedź sprzedawcy",
+        "signalFactsRead": "Przeczytano liczby z sygnału",
+        "companyContextChecked": "Sprawdzono firmę: KYB, wiek, co sprzedaje",
+        "ownerContacted": "Skontaktowano się z właścicielem firmy"
       },
       "checklist": {
         "title": "Kontrole",
@@ -1042,7 +1046,11 @@
           "approve": "Potwierdź zwrot",
           "reject": "Podtrzymaj odmowę sprzedawcy"
         },
-        "reasonBoth": "Powód jest wymagany przy każdym wyniku: obie strony go czytają."
+        "reasonBoth": "Powód jest wymagany przy każdym wyniku: obie strony go czytają.",
+        "aml": {
+          "approve": "Potwierdź ryzyko",
+          "reject": "Brak ryzyka — zamknij"
+        }
       },
       "reports": {
         "title": "Zgłoszenia",
@@ -1307,7 +1315,8 @@
           "kybOfficer": "Pracownik KYB",
           "hint": "Stanowisko tylko wypełnia macierz — odhacz potem pola ręcznie.",
           "support": "Wsparcie",
-          "disputeOfficer": "Specjalista ds. sporów"
+          "disputeOfficer": "Specjalista ds. sporów",
+          "amlOfficer": "Specjalista AML"
         },
         "save": "Zapisz dostęp",
         "saved": "Dostęp zapisany.",

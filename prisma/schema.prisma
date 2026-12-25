@@ -1056,6 +1056,9 @@ enum AdminAction {
   /// «одобрить продажу» (прецедент AQ).
   APPROVE_RETURN_DISPUTE
   REJECT_RETURN_DISPUTE
+  /// Решение по сигналу AML (слайс IV): «риск подтверждён» и «риска нет».
+  CONFIRM_AML_SIGNAL
+  DISMISS_AML_SIGNAL
   // Слайс FD: признак эксперта выдаёт владелец платформы — это выдача права, видимого
   // каждому покупателю, то есть то же, что выдача прав сотруднику (AS).
   GRANT_COMPANY_EXPERT
@@ -1515,6 +1518,7 @@ model Company {
   /// живой компании (критерий приёмки 6 ТЗ).
   moduleOverrides     Json?
   supportTickets      SupportTicket[]
+  AmlSignal           AmlSignal[]
 
   @@index([ownerUserId])
   @@index([status, createdAt])
@@ -2461,6 +2465,9 @@ enum CaseSubjectType {
   /// Спор по возврату (слайс HN). Объект дела — сама заявка на возврат: решение
   /// отменяет чужую продажу, и смотреть в нём нужно чек, правила и доказательства.
   RETURN_DISPUTE
+  /// Сигнал AML (слайс IV): подозрительный рисунок платежей. Объект дела — сам сигнал;
+  /// решение принимает человек, всё в журнале (ТЗ «Безопасность, AML»).
+  AML_SIGNAL
 }
 
 enum CaseStatus {
@@ -9086,4 +9093,38 @@ model GiftCertificateRedemption {
   createdAt     DateTime        @default(now())
 
   @@index([certificateId, createdAt])
+}
+
+enum AmlSignalKind {
+  /// Резкий рост оборота у новой компании.
+  TURNOVER_SPIKE
+  /// Дробление: много мелких платежей одного покупателя одной компании за сутки.
+  STRUCTURING
+  /// Адрес получения предприятия есть в санкционном списке.
+  SANCTIONED_ADDRESS
+}
+
+enum AmlSignalOutcome {
+  CONFIRMED
+  DISMISSED
+}
+
+/// Сигнал AML (слайс IV). Его заводит ночной прогон по фактам базы, а решает человек в
+/// очереди комплаенса. Один сигнал на (вид, предприятие, окно): повторный прогон того же
+/// окна второго дела не заводит.
+model AmlSignal {
+  id        String            @id @default(cuid())
+  kind      AmlSignalKind
+  companyId String
+  company   Company           @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  /// Окно сигнала: неделя у роста оборота, сутки и покупатель у дробления, адрес у санкций.
+  windowKey String
+  /// Числа, по которым сигнал заведён, — их читает проверяющий.
+  facts     Json
+  outcome   AmlSignalOutcome?
+  decidedAt DateTime?
+  createdAt DateTime          @default(now())
+
+  @@unique([kind, companyId, windowKey])
+  @@index([companyId, createdAt])
 }

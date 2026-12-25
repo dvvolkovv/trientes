@@ -431,6 +431,13 @@ export default async function AdminCasePage({
                 approve: t("case.decision.dispute.approve"),
                 reject: t("case.decision.dispute.reject"),
               }
+          : c.subjectType === "AML_SIGNAL"
+            ? {
+                // «Одобрить» значит «риск подтверждён»; безымянное «одобрить» читалось бы
+                // как «одобрить платежи» (прецедент AQ, слайс IV).
+                approve: t("case.decision.aml.approve"),
+                reject: t("case.decision.aml.reject"),
+              }
             : { approve: t("case.decision.approve"), reject: t("case.decision.reject") };
 
   let sectionNo = 0;

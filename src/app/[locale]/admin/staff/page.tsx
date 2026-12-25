@@ -206,6 +206,7 @@ export default async function AdminStaffPage({
       kybOfficer: t("staff.access.presets.kybOfficer"),
       support: t("staff.access.presets.support"),
       disputeOfficer: t("staff.access.presets.disputeOfficer"),
+      amlOfficer: t("staff.access.presets.amlOfficer"),
     },
     presetsHint: t("staff.access.presets.hint"),
   };

@@ -5,7 +5,7 @@
 import type { StaffLevel } from "@/lib/authz/policy";
 import { QUEUES, type QueueKey } from "@/lib/cases/queues";
 
-export type PresetKey = "readOnly" | "reviewer" | "senior" | "kybOfficer" | "support" | "disputeOfficer";
+export type PresetKey = "readOnly" | "reviewer" | "senior" | "kybOfficer" | "support" | "disputeOfficer" | "amlOfficer";
 
 export const STAFF_PRESETS: { key: PresetKey }[] = [
   { key: "readOnly" },
@@ -14,6 +14,7 @@ export const STAFF_PRESETS: { key: PresetKey }[] = [
   { key: "kybOfficer" },
   { key: "support" },
   { key: "disputeOfficer" },
+  { key: "amlOfficer" },
 ];
 
 export function presetGrants(key: PresetKey): Record<QueueKey, StaffLevel> {
@@ -45,5 +46,9 @@ export function presetGrants(key: PresetKey): Record<QueueKey, StaffLevel> {
     // ему нужна, поэтому `APPROVE` даётся, а `SINGLE_SIGN_OFF` — нет.
     case "disputeOfficer":
       return { ...all("VIEW"), disputes: "APPROVE" };
+    // Офицер AML (слайс IV): своя очередь целиком, остальное — только смотреть.
+    // «Риск подтверждён» — тяжёлое слово о предприятии, поэтому вторая подпись остаётся.
+    case "amlOfficer":
+      return { ...all("VIEW"), aml: "APPROVE" };
   }
 }

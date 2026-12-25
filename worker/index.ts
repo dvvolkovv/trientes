@@ -51,6 +51,7 @@ import { refreshAcquiringTerms } from "../src/lib/pay-link/terms-cache";
 import { runCompanyReviewSweep } from "../src/lib/cases/company-review-sweep";
 import { runReorderSweep } from "../src/lib/supply/reorder-sweep";
 import { runLotExpirySweep } from "../src/lib/warehouse/lot-expiry-sweep";
+import { runAmlSweep } from "../src/lib/aml/sweep";
 import { runStaffAccessReviewSweep } from "../src/lib/staff-access-sweep";
 import { runMiniExpirySweep } from "../src/lib/mini/expiry";
 import { runImageDraftSweep } from "../src/lib/products/image-sweep";
@@ -635,6 +636,22 @@ async function runCountryRulesJob() {
  * когда сказать нечего (правило AA): просроченное исчезает из наличия само, а прогон
  * нужен затем, чтобы оно не исчезало **молча**.
  */
+// Сигналы AML (слайс IV): раз в сутки, по фактам двух недель. Молчит, когда сигналов нет
+// (правило AA): строка «0 найдено» каждую ночь приучила бы не читать лог.
+async function runAmlJob() {
+  const t0 = Date.now();
+  try {
+    const stats = await runAmlSweep();
+    if (stats.findings > 0) {
+      console.log(
+        `[worker] aml ok: ${stats.created} new, ${stats.findings} found, ${stats.payments} payments in ${Date.now() - t0}ms`,
+      );
+    }
+  } catch (err) {
+    console.error("[worker] aml sweep failed:", err);
+  }
+}
+
 async function runLotExpiryJob() {
   const t0 = Date.now();
   try {
@@ -1273,6 +1290,7 @@ async function main() {
   cron.schedule("35 * * * *", () => void runChainFactsSweep());
   cron.schedule("45 * * * *", () => void runSupplySweep());
   cron.schedule("25 4 * * *", () => void runListingSweepJob());
+  cron.schedule("15 4 * * *", () => void runAmlJob());
   // Посев рынков — после конвейера листинга: карточка, открытая им сегодня,
   // получает рынки тем же утром.
   // Цена монетам с карточкой — до посева рынков: посев сверяет найденную цену

@@ -735,7 +735,8 @@
         "domainClaims": "Reivindicações de domínio",
         "mediaClaims": "Direitos de mídia",
         "support": "Suporte",
-        "disputes": "Devoluções e disputas"
+        "disputes": "Devoluções e disputas",
+        "aml": "Sinais de AML"
       },
       "unread": "Não lidos: {count}",
       "spam": {
@@ -907,7 +908,10 @@
         "termsRead": "Leu as regras de venda desta compra",
         "windowChecked": "Verificou o prazo de devolução de acordo com essas regras",
         "evidenceSeen": "Analisou as fotos e as palavras do comprador",
-        "sellerAnswerRead": "Leu a resposta do vendedor"
+        "sellerAnswerRead": "Leu a resposta do vendedor",
+        "signalFactsRead": "Ler os números do sinal",
+        "companyContextChecked": "Verificar a empresa: KYB, idade, o que vende",
+        "ownerContacted": "Perguntar ao proprietário da empresa"
       },
       "checklist": {
         "title": "Verificações",
@@ -1042,7 +1046,11 @@
           "approve": "Confirmar a devolução",
           "reject": "Manter a recusa do vendedor"
         },
-        "reasonBoth": "O motivo é obrigatório em qualquer resultado: ambos os lados o leem."
+        "reasonBoth": "O motivo é obrigatório em qualquer resultado: ambos os lados o leem.",
+        "aml": {
+          "approve": "Confirmar o risco",
+          "reject": "Sem risco — encerrar"
+        }
       },
       "reports": {
         "title": "Relatos",
@@ -1307,7 +1315,8 @@
           "kybOfficer": "Oficial de KYB",
           "hint": "Um cargo apenas preenche a matriz — marque as caixas manualmente depois.",
           "support": "Suporte",
-          "disputeOfficer": "Agente de disputas"
+          "disputeOfficer": "Agente de disputas",
+          "amlOfficer": "Responsável de AML"
         },
         "save": "Salvar acesso",
         "saved": "Acesso salvo.",
@@ -6397,7 +6406,7 @@
     "moreWorld": "{count} a mais no mundo todo",
     "saved": {
       "remember": "Lembrar esta busca",
-      "none": "",
+      "none": "Nenhum produto salvo",
       "title": "Buscas salvas",
       "remove": "remover"
     },

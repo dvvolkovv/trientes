@@ -735,7 +735,8 @@
         "domainClaims": "도메인 클레임",
         "mediaClaims": "미디어 권리",
         "support": "지원",
-        "disputes": "반품 및 분쟁"
+        "disputes": "반품 및 분쟁",
+        "aml": "AML 신호"
       },
       "unread": "읽지 않음: {count}",
       "spam": {
@@ -907,7 +908,10 @@
         "termsRead": "이 구매의 판매 규칙을 읽음",
         "windowChecked": "그 규칙에 따른 반품 기간을 확인함",
         "evidenceSeen": "구매자의 사진과 내용을 확인함",
-        "sellerAnswerRead": "판매자의 답변을 읽음"
+        "sellerAnswerRead": "판매자의 답변을 읽음",
+        "signalFactsRead": "신호의 수치를 확인함",
+        "companyContextChecked": "비즈니스를 확인함: KYB, 설립 연수, 판매 품목",
+        "ownerContacted": "비즈니스 소유자에게 문의함"
       },
       "checklist": {
         "title": "검토",
@@ -1042,7 +1046,11 @@
           "approve": "반품을 확정",
           "reject": "판매자의 거절을 유지"
         },
-        "reasonBoth": "사유는 어느 결과든 필수입니다: 양쪽 모두가 이를 읽습니다."
+        "reasonBoth": "사유는 어느 결과든 필수입니다: 양쪽 모두가 이를 읽습니다.",
+        "aml": {
+          "approve": "위험을 확정",
+          "reject": "위험 없음 — 종료"
+        }
       },
       "reports": {
         "title": "신고",
@@ -1307,7 +1315,8 @@
           "kybOfficer": "KYB 담당자",
           "hint": "직책은 매트릭스만 채웁니다 — 이후에는 직접 체크박스를 선택하세요.",
           "support": "지원",
-          "disputeOfficer": "분쟁 담당자"
+          "disputeOfficer": "분쟁 담당자",
+          "amlOfficer": "AML 담당자"
         },
         "save": "접근 권한 저장",
         "saved": "접근 권한이 저장되었습니다.",

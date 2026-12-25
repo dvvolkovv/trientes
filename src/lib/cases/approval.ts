@@ -137,5 +137,5 @@ export function rejectBlockers(reason: string): "reason_too_short"[] {
  * действие его потребует, иначе нажатие упирается в тупик (правила BI и BG).
  */
 export function approveNeedsReason(subjectType: CaseSubjectType): boolean {
-  return subjectType === "RETURN_DISPUTE";
+  return subjectType === "RETURN_DISPUTE" || subjectType === "AML_SIGNAL";
 }

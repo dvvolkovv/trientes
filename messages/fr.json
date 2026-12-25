@@ -735,7 +735,8 @@
         "domainClaims": "Revandications de domaine",
         "mediaClaims": "Droits des médias",
         "support": "Support",
-        "disputes": "Retours et litiges"
+        "disputes": "Retours et litiges",
+        "aml": "Signaux AML"
       },
       "unread": "Non lus : {count}",
       "spam": {
@@ -907,7 +908,10 @@
         "termsRead": "Lu les règles de vente de cet achat",
         "windowChecked": "Vérifié la période de retour par rapport à ces règles",
         "evidenceSeen": "Examiné les photos et les commentaires de l’acheteur",
-        "sellerAnswerRead": "Lu la réponse du vendeur"
+        "sellerAnswerRead": "Lu la réponse du vendeur",
+        "signalFactsRead": "Lire les chiffres du signal",
+        "companyContextChecked": "Vérifier l'entreprise : KYB, ancienneté, ce qu'elle vend",
+        "ownerContacted": "Contacter le propriétaire de l'entreprise"
       },
       "checklist": {
         "title": "Vérifications",
@@ -1042,7 +1046,11 @@
           "approve": "Confirmer le retour",
           "reject": "Confirmer le refus du vendeur"
         },
-        "reasonBoth": "Le motif est obligatoire quel que soit le résultat : les deux parties le liront."
+        "reasonBoth": "Le motif est obligatoire quel que soit le résultat : les deux parties le liront.",
+        "aml": {
+          "approve": "Confirmer le risque",
+          "reject": "Aucun risque — fermer"
+        }
       },
       "reports": {
         "title": "Signalements",
@@ -1307,7 +1315,8 @@
           "kybOfficer": "Responsable KYB",
           "hint": "Un poste ne fait que préremplir la matrice — cochez ensuite les cases manuellement.",
           "support": "Assistance",
-          "disputeOfficer": "Responsable des litiges"
+          "disputeOfficer": "Responsable des litiges",
+          "amlOfficer": "Responsable AML"
         },
         "save": "Enregistrer les accès",
         "saved": "Accès enregistré.",

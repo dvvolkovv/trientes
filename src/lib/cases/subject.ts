@@ -518,5 +518,39 @@ export async function loadSubject(
         ],
       };
     }
+    // Сигнал AML (слайс IV): «объект» — сам сигнал, а смотреть в нём нужно его числа и
+    // предприятие. Ссылка ведёт на экран надзора, где снимают предприятие (AR).
+    case "AML_SIGNAL": {
+      const sig = await prisma.amlSignal.findUnique({
+        where: { id: subjectId },
+        select: {
+          kind: true,
+          facts: true,
+          windowKey: true,
+          outcome: true,
+          createdAt: true,
+          company: {
+            select: { id: true, displayName: true, legalName: true, createdAt: true, kybStatus: true, countryCode: true, status: true },
+          },
+        },
+      });
+      if (!sig) return null;
+      const facts = (sig.facts ?? {}) as Record<string, unknown>;
+      return {
+        title: `${sig.kind}: ${sig.company.displayName}`,
+        applicantUserId: null,
+        href: `/en/admin/companies/${sig.company.id}`,
+        fields: [
+          { label: "signal", value: sig.kind },
+          { label: "company", value: `${sig.company.displayName} (${sig.company.legalName})` },
+          { label: "companySince", value: day(sig.company.createdAt) },
+          { label: "kyb", value: String(sig.company.kybStatus ?? "—") },
+          { label: "country", value: text(sig.company.countryCode) },
+          ...Object.entries(facts).map(([label, value]) => ({ label, value: value === null ? "—" : String(value) })),
+          { label: "raised", value: day(sig.createdAt) },
+          { label: "outcome", value: sig.outcome ?? "—" },
+        ],
+      };
+    }
   }
 }

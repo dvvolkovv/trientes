@@ -735,7 +735,8 @@
         "domainClaims": "Domain-Ansprüche",
         "mediaClaims": "Medienrechte",
         "support": "Support",
-        "disputes": "Rückgaben und Streitfälle"
+        "disputes": "Rückgaben und Streitfälle",
+        "aml": "AML-Signale"
       },
       "unread": "Ungelesen: {count}",
       "spam": {
@@ -907,7 +908,10 @@
         "termsRead": "Die Verkaufsregeln für diesen Kauf gelesen",
         "windowChecked": "Die Rückgabefrist anhand dieser Regeln geprüft",
         "evidenceSeen": "Die Fotos und Aussagen des Käufers angesehen",
-        "sellerAnswerRead": "Die Antwort des Verkäufers gelesen"
+        "sellerAnswerRead": "Die Antwort des Verkäufers gelesen",
+        "signalFactsRead": "Die Kennzahlen des Signals gelesen",
+        "companyContextChecked": "Das Unternehmen geprüft: KYB, Alter, was es verkauft",
+        "ownerContacted": "Den Geschäftsinhaber kontaktiert"
       },
       "checklist": {
         "title": "Prüfungen",
@@ -1042,7 +1046,11 @@
           "approve": "Rückgabe bestätigen",
           "reject": "Ablehnung des Verkäufers bestätigen"
         },
-        "reasonBoth": "Die Begründung wird für beide Ausgänge benötigt: Beide Seiten lesen sie."
+        "reasonBoth": "Die Begründung wird für beide Ausgänge benötigt: Beide Seiten lesen sie.",
+        "aml": {
+          "approve": "Risiko bestätigen",
+          "reject": "Kein Risiko – schließen"
+        }
       },
       "reports": {
         "title": "Meldungen",
@@ -1307,7 +1315,8 @@
           "kybOfficer": "KYB-Beauftragter",
           "hint": "Eine Position füllt nur die Matrix aus — die Kästchen danach manuell ankreuzen.",
           "support": "Support",
-          "disputeOfficer": "Beschwerdebeauftragter"
+          "disputeOfficer": "Beschwerdebeauftragter",
+          "amlOfficer": "AML-Beauftragter"
         },
         "save": "Zugriff speichern",
         "saved": "Zugriff gespeichert.",
