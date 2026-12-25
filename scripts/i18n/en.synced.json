@@ -9260,6 +9260,7 @@
 "classes.mark.error.not_found":"587914bb98dd",
 "classes.mark.error.too_early":"8a54abe8350a",
 "classes.mark.error.cancelled":"a78a38ea269c",
+"classes.mark.queuedOffline":"1d7966820dc7",
 "classes.myBookings.kicker":"4295f6e42f3f",
 "classes.myBookings.title":"a5930208a03e",
 "classes.myBookings.back":"4295f6e42f3f",
@@ -9392,6 +9393,7 @@
 "classes.pay.error.not_cash":"a84bfdd53d43",
 "classes.pay.error.price_not_public":"2d30abb4aadb",
 "classes.pay.error.sale_failed":"4de498f84c64",
+"classes.pay.queuedOffline":"060cab4674b3",
 "classes.shareContacts.on":"fd64ca14939e",
 "classes.shareContacts.off":"233c1a31ef91",
 "classes.shareContacts.asked":"a1074d040f80",
@@ -12363,5 +12365,6 @@
 "myCertificates.error.certificate_unknown":"32a08d870c51",
 "myCertificates.error.already_yours":"657f09b8e1b3",
 "myCertificates.error.already_held":"72c54d89b71d",
-"myCertificates.error.unauth":"e30c2ec3ce01"
+"myCertificates.error.unauth":"e30c2ec3ce01",
+"offline.pending":"a8544ee4d29d"
 }

@@ -11440,7 +11440,8 @@
         "not_found": "Prenotazione non trovata",
         "too_early": "Troppo presto: la registrazione delle presenze apre un'ora prima dell'inizio della lezione",
         "cancelled": "Questa prenotazione è stata annullata"
-      }
+      },
+      "queuedOffline": "Nessuna rete: il simbolo è salvato su questo dispositivo e verrà inviato quando la connessione tornerà."
     },
     "myBookings": {
       "kicker": "Area personale",
@@ -11606,7 +11607,8 @@
         "not_cash": "Questa prenotazione non si paga in contanti: un pagamento online viene confermato dal servizio di pagamento, un abbonamento dalla visita stessa",
         "price_not_public": "Questa offerta non ha un prezzo pubblico — concordalo prima",
         "sale_failed": "Non è stato possibile emettere lo scontrino — controlla il prezzo dell’offerta"
-      }
+      },
+      "queuedOffline": "Nessuna rete: il pagamento in contanti è salvato su questo dispositivo. Lo scontrino verrà emesso quando la connessione tornerà."
     },
     "shareContacts": {
       "on": "{company} può vedere il tuo telefono e la tua email.",
@@ -15331,5 +15333,8 @@
       "already_held": "Qualcun altro ha già aggiunto questo certificato alla propria area personale.",
       "unauth": "Accedi di nuovo."
     }
+  },
+  "offline": {
+    "pending": "Salvati senza rete: {count}. Verranno inviati non appena la connessione tornerà."
   }
 }

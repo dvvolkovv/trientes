@@ -11440,7 +11440,8 @@
         "not_found": "Rezerwacja nie została znaleziona",
         "too_early": "Za wcześnie: potwierdzenie obecności otwiera się godzinę przed rozpoczęciem zajęć",
         "cancelled": "Ta rezerwacja została anulowana"
-      }
+      },
+      "queuedOffline": "Brak sieci: znak jest zapisany na tym urządzeniu i zostanie wysłany, gdy połączenie wróci."
     },
     "myBookings": {
       "kicker": "Panel",
@@ -11606,7 +11607,8 @@
         "not_cash": "Ta rezerwacja nie jest opłacana gotówką: płatność online potwierdza operator płatności, a karnet — samą wizytą",
         "price_not_public": "Ta oferta nie ma publicznej ceny — ustal ją najpierw",
         "sale_failed": "Nie udało się zapisać paragonu — sprawdź cenę oferty"
-      }
+      },
+      "queuedOffline": "Brak sieci: płatność gotówką jest zapisana na tym urządzeniu. Paragon zostanie wystawiony, gdy połączenie wróci."
     },
     "shareContacts": {
       "on": "{company} widzi Twój telefon i e-mail.",
@@ -15331,5 +15333,8 @@
       "already_held": "Ktoś już dodał ten certyfikat do swojego panelu.",
       "unauth": "Zaloguj się ponownie."
     }
+  },
+  "offline": {
+    "pending": "Zapisane bez sieci: {count}. Zostaną wysłane, jak tylko połączenie wróci."
   }
 }

@@ -10,6 +10,8 @@ import { namespacesForPathname, pickNamespaces } from "@/lib/i18n/client-message
 import { clientDictionaryUrl } from "@/lib/i18n/client-dictionary";
 import { MessagesProvider } from "@/components/i18n/messages-provider";
 import { PendingFavorite } from "@/components/pending-favorite";
+import { OfflineQueueFlusher } from "@/components/offline/queue-flusher";
+import { ServiceWorkerRegistrar } from "@/components/offline/sw-registrar";
 import { ThemeProvider } from "@/components/theme-provider";
 import { CountryNamesProvider } from "@/components/common/country-names";
 import { countryNames } from "@/lib/country-label";
@@ -183,6 +185,8 @@ export default async function LocaleLayout({
               exchangeHref={dexHref(locale)}
             />
             {signedIn ? <PendingFavorite /> : null}
+            {signedIn ? <OfflineQueueFlusher /> : null}
+            <ServiceWorkerRegistrar />
             <Suspense fallback={null}>
               <AnalyticsTracker locale={locale} />
             </Suspense>

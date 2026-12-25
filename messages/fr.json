@@ -11440,7 +11440,8 @@
         "not_found": "Réservation introuvable",
         "too_early": "Trop tôt : l'enregistrement des présences ouvre une heure avant le début du cours",
         "cancelled": "Cette réservation a été annulée"
-      }
+      },
+      "queuedOffline": "Pas de réseau : la marque est enregistrée sur cet appareil et sera envoyée lorsque la connexion sera rétablie."
     },
     "myBookings": {
       "kicker": "Espace personnel",
@@ -11606,7 +11607,8 @@
         "not_cash": "Cette réservation n’est pas payée en espèces : un paiement en ligne est confirmé par le service de paiement, un pass par la visite elle-même",
         "price_not_public": "Cette offre n’a pas de prix public — mettez-vous d’accord d’abord",
         "sale_failed": "Le reçu n’a pas pu être enregistré — vérifiez le prix de l’offre"
-      }
+      },
+      "queuedOffline": "Pas de réseau : le paiement en espèces est enregistré sur cet appareil. Le reçu sera émis lorsque la connexion sera rétablie."
     },
     "shareContacts": {
       "on": "{company} peut voir votre téléphone et votre e-mail.",
@@ -15331,5 +15333,8 @@
       "already_held": "Quelqu’un a déjà ajouté ce certificat à son espace.",
       "unauth": "Reconnectez-vous."
     }
+  },
+  "offline": {
+    "pending": "Enregistrés sans réseau : {count}. Ils seront envoyés dès que la connexion sera rétablie."
   }
 }

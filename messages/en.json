@@ -11440,7 +11440,8 @@
         "not_found": "Booking not found",
         "too_early": "Too early: attendance opens an hour before the class starts",
         "cancelled": "This booking was cancelled"
-      }
+      },
+      "queuedOffline": "No network: the mark is saved on this device and will be sent when the connection is back."
     },
     "myBookings": {
       "kicker": "Cabinet",
@@ -11606,7 +11607,8 @@
         "not_cash": "This booking is not paid in cash: an online payment is confirmed by the payment service, a pass by the visit itself",
         "price_not_public": "This offer has no public price — agree it first",
         "sale_failed": "The receipt could not be written — check the offer price"
-      }
+      },
+      "queuedOffline": "No network: the cash payment is saved on this device. The receipt will be issued when the connection is back."
     },
     "shareContacts": {
       "on": "{company} can see your phone and email.",
@@ -15331,5 +15333,8 @@
       "already_held": "Someone has already added this certificate to their cabinet.",
       "unauth": "Sign in again."
     }
+  },
+  "offline": {
+    "pending": "Saved without network: {count}. They will be sent as soon as the connection is back."
   }
 }

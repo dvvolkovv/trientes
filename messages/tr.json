@@ -11440,7 +11440,8 @@
         "not_found": "Rezervasyon bulunamadı",
         "too_early": "Çok erken: yoklama dersten bir saat önce açılır",
         "cancelled": "Bu rezervasyon iptal edildi"
-      }
+      },
+      "queuedOffline": "Ağ yok: işaret bu cihazda kaydedildi ve bağlantı geri geldiğinde gönderilecek."
     },
     "myBookings": {
       "kicker": "Panel",
@@ -11606,7 +11607,8 @@
         "not_cash": "Bu rezervasyon nakit ödenmedi: çevrimiçi ödeme, ödeme servisi tarafından doğrulandı, geçiş ise ziyaretin kendisiyle doğrulandı",
         "price_not_public": "Bu teklifin herkese açık bir fiyatı yok — önce anlaşın",
         "sale_failed": "Fiş yazılamadı — teklif fiyatını kontrol edin"
-      }
+      },
+      "queuedOffline": "Ağ yok: nakit ödeme bu cihazda kaydedildi. Bağlantı geri geldiğinde makbuz düzenlenecek."
     },
     "shareContacts": {
       "on": "{company} telefon numaranızı ve e-posta adresinizi görebilir.",
@@ -15331,5 +15333,8 @@
       "already_held": "Birisi bu sertifikayı zaten paneline eklemiş.",
       "unauth": "Yeniden oturum açın."
     }
+  },
+  "offline": {
+    "pending": "Ağ olmadan kaydedildi: {count}. Bağlantı geri gelir gelmez gönderilecekler."
   }
 }

@@ -11440,7 +11440,8 @@
         "not_found": "Buchung nicht gefunden",
         "too_early": "Zu früh: Die Anwesenheitserfassung öffnet eine Stunde vor Kursbeginn",
         "cancelled": "Diese Buchung wurde storniert"
-      }
+      },
+      "queuedOffline": "Kein Netzwerk: Die Markierung wird auf diesem Gerät gespeichert und gesendet, sobald die Verbindung wieder da ist."
     },
     "myBookings": {
       "kicker": "Konto",
@@ -11606,7 +11607,8 @@
         "not_cash": "Diese Buchung wird nicht in bar bezahlt: Eine Online-Zahlung wird vom Zahlungsdienst bestätigt, ein Pass durch den eigentlichen Besuch",
         "price_not_public": "Dieses Angebot hat keinen öffentlichen Preis — vereinbart ihn zuerst",
         "sale_failed": "Der Beleg konnte nicht geschrieben werden — prüfe den Angebotspreis"
-      }
+      },
+      "queuedOffline": "Kein Netzwerk: Die Barzahlung wird auf diesem Gerät gespeichert. Die Quittung wird ausgestellt, sobald die Verbindung wieder da ist."
     },
     "shareContacts": {
       "on": "{company} kann Ihre Telefonnummer und E-Mail sehen.",
@@ -15331,5 +15333,8 @@
       "already_held": "Jemand hat diesen Gutschein bereits zu seinem Konto hinzugefügt.",
       "unauth": "Melde dich erneut an."
     }
+  },
+  "offline": {
+    "pending": "Ohne Netzwerk gespeichert: {count}. Sie werden gesendet, sobald die Verbindung wieder da ist."
   }
 }

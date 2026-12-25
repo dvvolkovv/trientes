@@ -11440,7 +11440,8 @@
         "not_found": "Rezervácia nebola nájdená",
         "too_early": "Príliš skoro: zaznamenanie účasti sa otvorí hodinu pred začiatkom lekcie",
         "cancelled": "Táto rezervácia bola zrušená"
-      }
+      },
+      "queuedOffline": "Žiadna sieť: označenie je uložené v tomto zariadení a odošle sa, keď bude pripojenie obnovené."
     },
     "myBookings": {
       "kicker": "Môj účet",
@@ -11606,7 +11607,8 @@
         "not_cash": "Táto rezervácia nie je platená v hotovosti: online platba sa potvrdzuje platobnou službou, vstup samotnou návštevou",
         "price_not_public": "Táto ponuka nemá verejnú cenu — najprv sa na nej dohodnite",
         "sale_failed": "Účtenku sa nepodarilo vystaviť — skontrolujte cenu ponuky"
-      }
+      },
+      "queuedOffline": "Žiadna sieť: platba v hotovosti je uložená v tomto zariadení. Blok bude vystavený, keď bude pripojenie obnovené."
     },
     "shareContacts": {
       "on": "{company} vidí váš telefón a e‑mail.",
@@ -15331,5 +15333,8 @@
       "already_held": "Niekto si tento certifikát už pridal do svojho účtu.",
       "unauth": "Prihláste sa znova."
     }
+  },
+  "offline": {
+    "pending": "Uložené bez siete: {count}. Odošlú sa hneď, ako bude pripojenie obnovené."
   }
 }

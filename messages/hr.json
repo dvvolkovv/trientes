@@ -11440,7 +11440,8 @@
         "not_found": "Rezervacija nije pronađena",
         "too_early": "Preuranjeno: evidencija prisustva otvara se sat vremena prije početka radionice",
         "cancelled": "Ova je rezervacija otkazana"
-      }
+      },
+      "queuedOffline": "Nema mreže: oznaka je spremljena na ovom uređaju i bit će poslana kada se veza uspostavi."
     },
     "myBookings": {
       "kicker": "Moj račun",
@@ -11606,7 +11607,8 @@
         "not_cash": "Ova rezervacija nije plaćena gotovinom: online plaćanje potvrđuje platni servis, a propusnicu sama posjeta",
         "price_not_public": "Ova ponuda nema javnu cijenu — prvo je dogovoriti",
         "sale_failed": "Račun nije moguće zapisati — provjeriti cijenu ponude"
-      }
+      },
+      "queuedOffline": "Nema mreže: gotovinsko plaćanje je spremljeno na ovom uređaju. Račun će biti izdan kada se veza uspostavi."
     },
     "shareContacts": {
       "on": "{company} može vidjeti vaš telefon i e-mail.",
@@ -15331,5 +15333,8 @@
       "already_held": "Netko je već dodao ovaj certifikat u svoj račun.",
       "unauth": "Prijavite se ponovno."
     }
+  },
+  "offline": {
+    "pending": "Spremljeno bez mreže: {count}. Bit će poslano čim se veza uspostavi."
   }
 }

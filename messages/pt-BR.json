@@ -11440,7 +11440,8 @@
         "not_found": "Reserva não encontrada",
         "too_early": "Cedo demais: a marcação de presença abre uma hora antes do início da aula",
         "cancelled": "Esta reserva foi cancelada"
-      }
+      },
+      "queuedOffline": "Sem rede: a marcação é salva neste dispositivo e será enviada quando a conexão voltar."
     },
     "myBookings": {
       "kicker": "Painel",
@@ -11606,7 +11607,8 @@
         "not_cash": "Esta reserva não é paga em dinheiro: um pagamento online é confirmado pelo serviço de pagamento, um passe pela própria visita",
         "price_not_public": "Esta oferta não tem preço público — combine antes",
         "sale_failed": "Não foi possível registrar o recibo — verifique o preço da oferta"
-      }
+      },
+      "queuedOffline": "Sem rede: o pagamento em dinheiro é salvo neste dispositivo. O recibo será emitido quando a conexão voltar."
     },
     "shareContacts": {
       "on": "{company} pode ver seu telefone e e-mail.",
@@ -15331,5 +15333,8 @@
       "already_held": "Alguém já adicionou este certificado ao painel.",
       "unauth": "Entre novamente."
     }
+  },
+  "offline": {
+    "pending": "Salvos sem rede: {count}. Eles serão enviados assim que a conexão voltar."
   }
 }

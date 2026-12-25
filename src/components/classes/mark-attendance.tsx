@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { markClassAttendance } from "@/app/actions/classes";
 import { ADMIN_BUTTON, ADMIN_BUTTON_SECONDARY } from "@/lib/admin-ui";
+import { OFFLINE_QUEUE_EVENT, enqueue, isNetworkFailure } from "@/lib/offline/queue";
 
 /**
  * «Пришёл» / «Не пришёл» — две кнопки под палец, а не подчёркнутые слова (правило AN).
@@ -21,14 +22,25 @@ export function MarkAttendance({
   const t = useTranslations("classes");
   const router = useRouter();
   const [error, setError] = useState<string | null>(null);
+  const [queued, setQueued] = useState<"ATTENDED" | "NO_SHOW" | null>(null);
   const [pending, start] = useTransition();
 
   function run(status: "ATTENDED" | "NO_SHOW") {
     setError(null);
     start(async () => {
-      const r = await markClassAttendance({ bookingId, status });
-      if (r.ok) router.refresh();
-      else setError(r.reason);
+      try {
+        if (!navigator.onLine) throw new TypeError("offline");
+        const r = await markClassAttendance({ bookingId, status });
+        setQueued(null);
+        if (r.ok) router.refresh();
+        else setError(r.reason);
+      } catch (e) {
+        // Нет сети — отметка ложится в очередь устройства и уйдёт сама (слайс IW).
+        if (!isNetworkFailure(e, navigator.onLine)) throw e;
+        enqueue(window.localStorage, { id: `${bookingId}:att`, kind: "attendance", bookingId, status, at: Date.now() });
+        window.dispatchEvent(new Event(OFFLINE_QUEUE_EVENT));
+        setQueued(status);
+      }
     });
   }
 
@@ -42,6 +54,7 @@ export function MarkAttendance({
           {current === "NO_SHOW" ? t("mark.noShowDone") : t("mark.noShow")}
         </button>
       </div>
+      {queued ? <p className="text-[12px] text-muted">{t("mark.queuedOffline")}</p> : null}
       {error ? <p className="text-[12px] text-down">{t(`mark.error.${error}`)}</p> : null}
     </div>
   );
