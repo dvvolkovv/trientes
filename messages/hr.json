@@ -7927,6 +7927,36 @@
       "button": "Staviti na policu",
       "done": "Premješteno na policu. Kupci ga sada vide kao dostupno.",
       "noShelves": "Imate zalihe u skladištu, ali još nemate policu. Otvorite Skladišta i izradite ih — policu za svaku vašu lokaciju možete postaviti jednim dodirom."
+    },
+    "strip": {
+      "heading": "Put do prodaje",
+      "optional": "po želji",
+      "step": {
+        "passport": "Putovnica",
+        "price": "Cijena",
+        "payment": "Plaćanje",
+        "warehouse": "Skladište",
+        "shelf": "Polica",
+        "live": "U prodaji"
+      },
+      "hint": {
+        "passport": "Putovnica je još uvijek skica — vidi je samo vaš tim. Objavite je u Trientes oblaku.",
+        "price": "Postavite cijenu: bez nje kupci ne vide što mogu kupiti.",
+        "payment": "Prihvaćanje plaćanja putem interneta je po želji — možete prodavati i na svojoj blagajni. Povežite ga kako bi kupci mogli platiti na stranici proizvoda.",
+        "warehouse": "Evidentirajte prvu isporuku u svoje skladište: količinu, partiju i nabavnu cijenu.",
+        "shelf": "Roba je u skladištu, ali još nije na prodajnoj polici — kupci je ne vide na zalihi.",
+        "live": "Sve je postavljeno."
+      },
+      "action": {
+        "passport": "Objaviti putovnicu",
+        "price": "Postaviti cijenu",
+        "payment": "Povezati plaćanja",
+        "warehouse": "Evidentirati isporuku",
+        "shelf": "Staviti na policu",
+        "live": "Otvoriti stranicu proizvoda"
+      },
+      "stopped": "Vaša ponuda postoji, ali je kupci ne vide: pauzirana je, povučena ili čeka dopuštenje proizvođača. Pojedinosti su u odjeljku za cijenu.",
+      "allDone": "Sve je postavljeno: proizvod je u prodaji i plaćanja su povezana."
     }
   },
   "scanner": {
@@ -8811,6 +8841,10 @@
       "body_too_long": "Zadržite poruku ispod 2000 znakova.",
       "too_many_comments": "Ovaj zadatak već ima 100 poruka.",
       "nothing_to_save": "Ništa se nije promijenilo."
+    },
+    "restock": {
+      "title": "Nadopuniti s robom iz skladišta: {product} na {shelf}",
+      "details": "{shelf} ima preostalo {qty} — na ili ispod vašeg praga „mali zalihama” od {low}. Vaša skladišta drže {store}: premjestite dio na policu putem „Staviti na policu” na stranici proizvoda."
     }
   },
   "promos": {

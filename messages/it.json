@@ -7927,6 +7927,36 @@
       "button": "Metti sullo scaffale",
       "done": "Spostato sullo scaffale. Gli acquirenti ora lo vedono disponibile.",
       "noShelves": "Hai giacenza in magazzino ma non ancora scaffali. Apri Magazzini e creali — uno scaffale per ognuno dei tuoi luoghi può essere impostato con un solo tap."
+    },
+    "strip": {
+      "heading": "Percorso verso la vendita",
+      "optional": "facoltativo",
+      "step": {
+        "passport": "Passaporto",
+        "price": "Prezzo",
+        "payment": "Pagamento",
+        "warehouse": "Magazzino",
+        "shelf": "Scaffale",
+        "live": "In vendita"
+      },
+      "hint": {
+        "passport": "Il passaporto è ancora una bozza — lo vede solo il tuo team. Pubblicalo nel cloud di Trientes.",
+        "price": "Imposta il tuo prezzo: senza di esso gli acquirenti non vedono nulla da comprare.",
+        "payment": "Accettare pagamenti online è facoltativo — puoi anche vendere alla tua cassa. Collegali così gli acquirenti possono pagare dalla pagina del prodotto.",
+        "warehouse": "Registra la prima consegna al tuo magazzino: quantità, lotto e prezzo di acquisto.",
+        "shelf": "La merce è in magazzino ma non ancora su uno scaffale di vendita — gli acquirenti non possono vederla in giacenza.",
+        "live": "È tutto pronto."
+      },
+      "action": {
+        "passport": "Pubblica il passaporto",
+        "price": "Imposta il prezzo",
+        "payment": "Collega i pagamenti",
+        "warehouse": "Registra una consegna",
+        "shelf": "Metti sullo scaffale",
+        "live": "Apri la pagina del prodotto"
+      },
+      "stopped": "La tua offerta esiste, ma gli acquirenti non la vedono: è in pausa, ritirata o in attesa dell'autorizzazione del produttore. I dettagli sono nella sezione del prezzo.",
+      "allDone": "È tutto pronto: il prodotto è in vendita e i pagamenti sono collegati."
     }
   },
   "scanner": {
@@ -8811,6 +8841,10 @@
       "body_too_long": "Mantieni il messaggio sotto i 2000 caratteri.",
       "too_many_comments": "Questa attività ha già 100 messaggi.",
       "nothing_to_save": "Non è cambiato nulla."
+    },
+    "restock": {
+      "title": "Rifornisci dallo scaffale: {product} su {shelf}",
+      "details": "{shelf} ha {qty} rimasti — al livello o al di sotto della tua soglia di “bassa giacenza” di {low}. I tuoi magazzini hanno {store}: spostane un po' sullo scaffale con “Metti sullo scaffale” dalla pagina del prodotto."
     }
   },
   "promos": {

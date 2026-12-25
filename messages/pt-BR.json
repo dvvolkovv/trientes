@@ -7927,6 +7927,36 @@
       "button": "Colocar na prateleira",
       "done": "Movido para a prateleira. Clientes agora o veem em estoque.",
       "noShelves": "Você tem estoque no depósito, mas ainda não tem prateleira. Abra Depósitos e crie — uma prateleira para cada um dos seus pontos pode ser configurada com um toque."
+    },
+    "strip": {
+      "heading": "Caminho até a venda",
+      "optional": "opcional",
+      "step": {
+        "passport": "Passaporte",
+        "price": "Preço",
+        "payment": "Pagamento",
+        "warehouse": "Depósito",
+        "shelf": "Prateleira",
+        "live": "À venda"
+      },
+      "hint": {
+        "passport": "O passaporte ainda é um rascunho — só a sua equipe o vê. Publique-o na nuvem da Trientes.",
+        "price": "Defina o seu preço: sem ele os compradores não veem nada para comprar.",
+        "payment": "Aceitar pagamentos online é opcional — você também pode vender no seu caixa. Conecte-o para que os compradores possam pagar na página do produto.",
+        "warehouse": "Registre a primeira entrega ao seu depósito: quantidade, lote e preço de compra.",
+        "shelf": "Os produtos estão no depósito, mas ainda não em uma prateleira de vendas — os compradores não conseguem vê-los em estoque.",
+        "live": "Tudo está configurado."
+      },
+      "action": {
+        "passport": "Publicar o passaporte",
+        "price": "Definir o preço",
+        "payment": "Conectar pagamentos",
+        "warehouse": "Registrar uma entrega",
+        "shelf": "Colocar na prateleira",
+        "live": "Abrir a página do produto"
+      },
+      "stopped": "Sua oferta existe, mas os compradores não a veem: ela está pausada, foi retirada ou está aguardando a permissão do fabricante. Os detalhes estão na seção de preço.",
+      "allDone": "Tudo está configurado: o produto está à venda e os pagamentos estão conectados."
     }
   },
   "scanner": {
@@ -8811,6 +8841,10 @@
       "body_too_long": "Mantenha a mensagem com menos de 2000 caracteres.",
       "too_many_comments": "Esta tarefa já tem 100 mensagens.",
       "nothing_to_save": "Nada mudou."
+    },
+    "restock": {
+      "title": "Repor do depósito: {product} em {shelf}",
+      "details": "{shelf} tem {qty} restantes — no ou abaixo do seu limite de “estoque baixo” de {low}. Seus depósitos têm {store}: mova uma parte para a prateleira com “Colocar na prateleira” na página do produto."
     }
   },
   "promos": {

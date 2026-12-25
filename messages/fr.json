@@ -7927,6 +7927,36 @@
       "button": "Mettre sur l’étagère",
       "done": "Déplacé sur l’étagère. Les clients le voient maintenant en stock.",
       "noShelves": "Vous avez du stock en entrepôt mais pas encore d’étagère. Ouvrez Entrepôts et créez-les — une étagère pour chacun de vos points peut être configurée en un seul geste."
+    },
+    "strip": {
+      "heading": "Parcours vers la vente",
+      "optional": "facultatif",
+      "step": {
+        "passport": "Passeport",
+        "price": "Prix",
+        "payment": "Paiement",
+        "warehouse": "Entrepôt",
+        "shelf": "Rayon",
+        "live": "En vente"
+      },
+      "hint": {
+        "passport": "Le passeport est encore un brouillon — seule votre équipe le voit. Publiez-le dans le cloud Trientes.",
+        "price": "Définissez votre prix : sans cela, les acheteurs ne voient rien à acheter.",
+        "payment": "Accepter les paiements en ligne est facultatif — vous pouvez aussi vendre à votre caisse. Connectez-le pour que les acheteurs puissent payer sur la page du produit.",
+        "warehouse": "Enregistrez la première livraison à votre entrepôt : quantité, lot et prix d'achat.",
+        "shelf": "Les marchandises sont à l'entrepôt mais pas encore en rayon — les acheteurs ne peuvent pas les voir en stock.",
+        "live": "Tout est prêt."
+      },
+      "action": {
+        "passport": "Publier le passeport",
+        "price": "Définir le prix",
+        "payment": "Connecter les paiements",
+        "warehouse": "Enregistrer une livraison",
+        "shelf": "Mettre sur l’étagère",
+        "live": "Ouvrir la page du produit"
+      },
+      "stopped": "Votre offre existe, mais les acheteurs ne la voient pas : elle est en pause, rappelée ou en attente de l'autorisation du fabricant. Les détails se trouvent dans la section prix.",
+      "allDone": "Tout est prêt : le produit est en vente et les paiements sont connectés."
     }
   },
   "scanner": {
@@ -8811,6 +8841,10 @@
       "body_too_long": "Limitez le message à moins de 2000 caractères.",
       "too_many_comments": "Cette tâche a déjà 100 messages.",
       "nothing_to_save": "Rien n’a changé."
+    },
+    "restock": {
+      "title": "Réassort depuis l'entrepôt : {product} sur {shelf}",
+      "details": "{shelf} a {qty} restant — au niveau ou en dessous de votre seuil de « stock faible » de {low}. Vos entrepôts détiennent {store} : déplacez-en une partie vers le rayon avec « Mettre sur l’étagère » sur la page du produit."
     }
   },
   "promos": {

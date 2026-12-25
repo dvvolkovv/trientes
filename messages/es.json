@@ -7927,6 +7927,36 @@
       "button": "Poner en la estantería",
       "done": "Movido a la estantería. Los compradores ahora lo ven en stock.",
       "noShelves": "Tienes stock en el almacén pero aún no una estantería. Abre Almacenes y créalas: se puede configurar una estantería para cada uno de tus puntos con un solo toque."
+    },
+    "strip": {
+      "heading": "Camino hacia la venta",
+      "optional": "opcional",
+      "step": {
+        "passport": "Pasaporte",
+        "price": "Precio",
+        "payment": "Pago",
+        "warehouse": "Almacén",
+        "shelf": "Estante",
+        "live": "En venta"
+      },
+      "hint": {
+        "passport": "El pasaporte sigue siendo un borrador — solo tu equipo lo ve. Publícalo en la nube de Trientes.",
+        "price": "Configura tu precio: sin él los compradores no ven nada que puedan comprar.",
+        "payment": "Aceptar pagos en línea es opcional — también puedes vender en tu caja. Conéctalo para que los compradores puedan pagar en la página del producto.",
+        "warehouse": "Registra el primer suministro en tu almacén: cantidad, lote y precio de compra.",
+        "shelf": "Los productos están en el almacén pero aún no en un estante de venta — los compradores no pueden verlos en existencias.",
+        "live": "Todo está listo."
+      },
+      "action": {
+        "passport": "Publicar el pasaporte",
+        "price": "Configurar el precio",
+        "payment": "Conectar pagos",
+        "warehouse": "Registrar un suministro",
+        "shelf": "Poner en la estantería",
+        "live": "Abrir la página del producto"
+      },
+      "stopped": "Tu oferta existe, pero los compradores no la ven: está en pausa, retirada o a la espera del permiso del fabricante. Los detalles están en la sección de precio.",
+      "allDone": "Todo está listo: el producto está en venta y los pagos están conectados."
     }
   },
   "scanner": {
@@ -8811,6 +8841,10 @@
       "body_too_long": "Mantén el mensaje por debajo de 2000 caracteres.",
       "too_many_comments": "Esta tarea ya tiene 100 mensajes.",
       "nothing_to_save": "Nada cambió."
+    },
+    "restock": {
+      "title": "Reabastecer desde el almacén: {product} en {shelf}",
+      "details": "{shelf} tiene {qty} restantes — en o por debajo de tu umbral de “pocas existencias” de {low}. Tus almacenes tienen {store}: mueve algo al estante con “Poner en la estantería” en la página del producto."
     }
   },
   "promos": {

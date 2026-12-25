@@ -7927,6 +7927,36 @@
       "button": "Ins Regal legen",
       "done": "Ins Regal verschoben. Käufer sehen es jetzt als vorrätig.",
       "noShelves": "Du hast Bestand im Lager, aber noch kein Regal. Öffne Lager und erstelle sie – ein Regal für jeden deiner Standorte lässt sich mit einem Tipp einrichten."
+    },
+    "strip": {
+      "heading": "Weg zum Verkauf",
+      "optional": "optional",
+      "step": {
+        "passport": "Pass",
+        "price": "Preis",
+        "payment": "Zahlung",
+        "warehouse": "Lager",
+        "shelf": "Regal",
+        "live": "Im Verkauf"
+      },
+      "hint": {
+        "passport": "Der Pass ist noch ein Entwurf – nur dein Team sieht ihn. Veröffentliche ihn in der Trientes-Cloud.",
+        "price": "Lege deinen Preis fest: Ohne ihn sehen Käufer nichts zum Kaufen.",
+        "payment": "Online-Zahlungen zu akzeptieren ist optional – du kannst auch an deiner Kasse verkaufen. Verbinde sie, damit Käufer auf der Produktseite bezahlen können.",
+        "warehouse": "Erfasse die erste Lieferung in dein Lager: Menge, Charge und Einkaufspreis.",
+        "shelf": "Die Ware ist im Lager, aber noch nicht im Verkaufsregal – Käufer sehen sie nicht als vorrätig.",
+        "live": "Alles ist eingerichtet."
+      },
+      "action": {
+        "passport": "Pass veröffentlichen",
+        "price": "Preis festlegen",
+        "payment": "Zahlungen verbinden",
+        "warehouse": "Lieferung erfassen",
+        "shelf": "Ins Regal legen",
+        "live": "Produktseite öffnen"
+      },
+      "stopped": "Dein Angebot existiert, aber Käufer sehen es nicht: Es ist pausiert, zurückgerufen oder wartet auf die Freigabe des Herstellers. Details findest du im Preisabschnitt.",
+      "allDone": "Alles ist eingerichtet: Das Produkt ist im Verkauf und Zahlungen sind verbunden."
     }
   },
   "scanner": {
@@ -8811,6 +8841,10 @@
       "body_too_long": "Halten Sie die Nachricht unter 2000 Zeichen.",
       "too_many_comments": "Diese Aufgabe hat bereits 100 Nachrichten.",
       "nothing_to_save": "Nichts geändert."
+    },
+    "restock": {
+      "title": "Vom Lager ins Regal auffüllen: {product} auf {shelf}",
+      "details": "{shelf} hat noch {qty} – auf oder unter deiner „Niedriger Bestand“-Schwelle von {low}. Deine Lager halten {store}: Verschiebe etwas ins Regal mit „Ins Regal legen“ auf der Produktseite."
     }
   },
   "promos": {

@@ -64,6 +64,9 @@ import { effectiveCashback } from "@/lib/loyalty/rates";
 import { productLadder, ladderProgress } from "@/lib/products/ladder";
 import { unitsForKind } from "@/lib/products/kinds";
 import { ProductLadder } from "@/components/cabinet/product-ladder";
+import { StageStrip } from "@/components/cabinet/stage-strip";
+import { stageStrip } from "@/lib/products/stage-strip";
+import { readProductStageFacts } from "@/lib/products/stages-read";
 import { ProductAudioStudio } from "@/components/product/audio-studio";
 import { readAudioState } from "@/lib/products/audio-read";
 import { readStoredCheck } from "@/lib/products/ai-check-run";
@@ -129,7 +132,7 @@ export default async function CompanyProductEditor({
   const t = await getTranslations("cabinetProducts");
   const tc = await getTranslations("cabinetCourses.studio");
   const tSale = await getTranslations("cabinetProducts.sale");
-  const { userId, company, permissions, pointScope } = await getViewerCompanyById(id);
+  const { userId, company, permissions, pointScope, role } = await getViewerCompanyById(id);
   if (!userId) redirect(`/${locale}/login`);
   if (!company) notFound();
 
@@ -459,6 +462,34 @@ export default async function CompanyProductEditor({
     : null;
   const companyBase = `/${locale}/cabinet/companies/${company.id}`;
 
+  // Полоса стадий (слайс IQ): те же факты, что стадия в списке товаров (IP), плюс
+  // подключён ли приём платежей. Своих правил «на полке» здесь нет.
+  const [stripFacts, payLink] = product
+    ? await Promise.all([
+        readProductStageFacts(company.id, [product]),
+        prisma.companyPayLink.findUnique({ where: { companyId: company.id }, select: { hiddenAt: true } }),
+      ])
+    : [null, null];
+  const stripInput = product ? stripFacts?.get(product.id) : undefined;
+  const strip = stripInput ? stageStrip({ ...stripInput, payLive: Boolean(payLink && payLink.hiddenAt === null) }) : null;
+  const stripHrefs = {
+    passport:
+      product && product.publishedAt === null && !product.parentId && gate === "direct" && product.createdByCompanyId === company.id
+        ? `${companyBase}/products/${product.id}/publish`
+        : undefined,
+    price: canEditSection(permissions, "pricing") ? "#offer" : undefined,
+    payment: role === "OWNER" ? `${companyBase}/payments` : undefined,
+    warehouse: canEditSection(permissions, "warehouses") ? `${companyBase}/warehouses` : undefined,
+    shelf:
+      // Форма «выложить на полку» стоит внутри блока цены: без права на цену якорь
+      // вёл бы в пустоту, и тогда шаг ведёт в склады.
+      shelfOut && shelfOut.sources.length > 0 && shelfOut.shelves.length > 0 && canEditSection(permissions, "pricing")
+        ? "#stock"
+        : canEditSection(permissions, "warehouses")
+          ? `${companyBase}/warehouses`
+          : undefined,
+  };
+
   // Варианты модели (ТЗ WPP 12.1, слайс DT). Подписи осей — из шаблона, то есть из
   // области `products`: ключ `netWeight` продавцу говорит не больше, чем покупателю.
   const tp = await getTranslations("products");
@@ -610,6 +641,8 @@ export default async function CompanyProductEditor({
         </section>
       ) : null}
 
+      {strip ? <StageStrip strip={strip} hrefs={stripHrefs} /> : null}
+
       {gate === "forbidden" ? (
         <p className="text-sm text-muted border border-hairline rounded-md p-3">{t(`error.forbidden`)}</p>
       ) : (
@@ -756,7 +789,7 @@ export default async function CompanyProductEditor({
       {/* Предложение охраняется разделом «цена и кэшбэк», а не правом на паспорт:
           маркетолог правит цену, не правя свойств вещи, и наоборот (слайс BE). */}
       {product && canEditSection(permissions, "pricing") && (accessView === null || accessView.state === "allow" || offer !== null) ? (
-        <section className="mt-10 border border-hairline rounded-lg p-4">
+        <section id="offer" className="mt-10 scroll-mt-20 border border-hairline rounded-lg p-4">
           <h2 className="text-xs uppercase tracking-[0.2em] text-muted mb-3">{t("offerHeading")}</h2>
           {/* Цена и ставка — свойства продавца, а не паспорта: правятся там же, где товар. */}
           <OfferForm
@@ -910,7 +943,7 @@ export default async function CompanyProductEditor({
             />
           </div>
 
-          <div className="mt-4 pt-4 border-t border-hairline">
+          <div id="stock" className="mt-4 pt-4 scroll-mt-20 border-t border-hairline">
             <h3 className="text-xs uppercase tracking-[0.2em] text-muted mb-2">{t("stockHeading")}</h3>
             {stock && stock.byWarehouse.length > 0 ? (
               <ul className="text-[13px] flex flex-col gap-1">

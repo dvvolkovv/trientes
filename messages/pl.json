@@ -7927,6 +7927,36 @@
       "button": "Wyłóż na półkę",
       "done": "Przeniesiono na półkę. Kupujący widzą teraz stan w magazynie.",
       "noShelves": "Masz stan magazynowy w magazynie, ale nie masz jeszcze półki. Otwórz Magazyny i je utwórz — półkę dla każdego z Twoich miejsc można ustawić jednym stuknięciem."
+    },
+    "strip": {
+      "heading": "Droga do sprzedaży",
+      "optional": "opcjonalne",
+      "step": {
+        "passport": "Paszport",
+        "price": "Cena",
+        "payment": "Płatność",
+        "warehouse": "Magazyn",
+        "shelf": "Półka",
+        "live": "W sprzedaży"
+      },
+      "hint": {
+        "passport": "Paszport jest wciąż szkicem — widzi go tylko Twój zespół. Opublikuj go w chmurze Trientes.",
+        "price": "Ustaw swoją cenę: bez niej kupujący nie widzą niczego do kupienia.",
+        "payment": "Przyjmowanie płatności online jest opcjonalne — możesz też sprzedawać przy swojej kasie. Podłącz je, żeby kupujący mogli płacić na stronie produktu.",
+        "warehouse": "Zarejestruj pierwszą dostawę do magazynu: ilość, partię i cenę zakupu.",
+        "shelf": "Towar jest w magazynie, ale jeszcze nie na półce sprzedażowej — kupujący nie widzą go w stanie magazynowym.",
+        "live": "Wszystko ustawione."
+      },
+      "action": {
+        "passport": "Opublikuj paszport",
+        "price": "Ustaw cenę",
+        "payment": "Podłącz płatności",
+        "warehouse": "Zarejestruj dostawę",
+        "shelf": "Wyłóż na półkę",
+        "live": "Otwórz stronę produktu"
+      },
+      "stopped": "Twoja oferta istnieje, ale kupujący jej nie widzą: jest wstrzymana, wycofana lub czeka na zgodę producenta. Szczegóły są w sekcji ceny.",
+      "allDone": "Wszystko ustawione: produkt jest w sprzedaży, a płatności są podłączone."
     }
   },
   "scanner": {
@@ -8811,6 +8841,10 @@
       "body_too_long": "Wiadomość musi mieć mniej niż 2000 znaków.",
       "too_many_comments": "To zadanie ma już 100 wiadomości.",
       "nothing_to_save": "Nic się nie zmieniło"
+    },
+    "restock": {
+      "title": "Uzupełnij z magazynu: {product} na {shelf}",
+      "details": "{shelf} ma {qty} w zapasie — na lub poniżej Twojego progu „niski stan” wynoszącego {low}. Twoje magazyny mają {store}: przenieś część na półkę przyciskiem „Wyłóż na półkę” na stronie produktu."
     }
   },
   "promos": {

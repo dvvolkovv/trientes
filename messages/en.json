@@ -7927,6 +7927,36 @@
       "button": "Put on the shelf",
       "done": "Moved to the shelf. Shoppers now see it in stock.",
       "noShelves": "You have stock in the warehouse but no shelf yet. Open Warehouses and create them — a shelf for each of your points can be set up in one tap."
+    },
+    "strip": {
+      "heading": "Path to sale",
+      "optional": "optional",
+      "step": {
+        "passport": "Passport",
+        "price": "Price",
+        "payment": "Payment",
+        "warehouse": "Warehouse",
+        "shelf": "Shelf",
+        "live": "On sale"
+      },
+      "hint": {
+        "passport": "The passport is still a draft — only your team sees it. Publish it to the Trientes cloud.",
+        "price": "Set your price: without it buyers see nothing to buy.",
+        "payment": "Accepting payments online is optional — you can also sell at your till. Connect it so buyers can pay on the product page.",
+        "warehouse": "Record the first delivery to your warehouse: quantity, batch and purchase price.",
+        "shelf": "The goods are in the warehouse but not on a sales shelf yet — buyers cannot see them in stock.",
+        "live": "Everything is set."
+      },
+      "action": {
+        "passport": "Publish the passport",
+        "price": "Set the price",
+        "payment": "Connect payments",
+        "warehouse": "Record a delivery",
+        "shelf": "Put on the shelf",
+        "live": "Open the product page"
+      },
+      "stopped": "Your offer exists, but buyers do not see it: it is paused, recalled or awaiting the maker's permission. Details are in the price section.",
+      "allDone": "Everything is set: the product is on sale, and payments are connected."
     }
   },
   "scanner": {
@@ -8811,6 +8841,10 @@
       "body_too_long": "Keep the message under 2000 characters.",
       "too_many_comments": "This task already has 100 messages.",
       "nothing_to_save": "Nothing changed."
+    },
+    "restock": {
+      "title": "Restock from the warehouse: {product} on {shelf}",
+      "details": "{shelf} has {qty} left — at or below your “low stock” threshold of {low}. Your warehouses hold {store}: move some to the shelf with “Put on the shelf” on the product page."
     }
   },
   "promos": {

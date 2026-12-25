@@ -7,12 +7,29 @@
 import { prisma } from "@/lib/prisma";
 import { SELLABLE_OFFER } from "@/lib/products/offers-rules";
 import { availableStockWhere } from "@/lib/warehouse/lots";
-import { productStage, type ProductStage } from "@/lib/products/stages";
+import { productStage, type ProductStage, type StageInput } from "@/lib/products/stages";
+
+type StageRow = { id: string; kind: string; publishedAt: Date | null };
 
 export async function readProductStages(
   companyId: string,
-  rows: ReadonlyArray<{ id: string; kind: string; publishedAt: Date | null }>,
+  rows: ReadonlyArray<StageRow>,
 ): Promise<Map<string, ProductStage>> {
+  const facts = await readProductStageFacts(companyId, rows);
+  const out = new Map<string, ProductStage>();
+  for (const [id, f] of facts) out.set(id, productStage(f));
+  return out;
+}
+
+/**
+ * Факты стадии по каждой позиции. Их читает и список (плитки), и карточка товара
+ * (полоса стадий, слайс IQ): одна выборка на оба места, иначе «на полке» в списке и
+ * «на полке» в карточке разошлись бы.
+ */
+export async function readProductStageFacts(
+  companyId: string,
+  rows: ReadonlyArray<StageRow>,
+): Promise<Map<string, StageInput>> {
   const ids = rows.map((r) => r.id);
   if (ids.length === 0) return new Map();
   const [offers, sellable, balances] = await Promise.all([
@@ -44,21 +61,18 @@ export async function readProductStages(
     else f.store += qty;
     facts.set(b.productId, f);
   }
-  const out = new Map<string, ProductStage>();
+  const out = new Map<string, StageInput>();
   for (const r of rows) {
     const o = offerBy.get(r.id);
     const f = facts.get(r.id) ?? { shelf: 0, store: 0, ever: false };
-    out.set(
-      r.id,
-      productStage({
-        published: r.publishedAt !== null,
-        kind: r.kind,
-        offer: o ? { sellable: sellableIds.has(r.id), lowQty: o.stockLowQty === null ? null : Number(o.stockLowQty) } : null,
-        shelfQty: f.shelf,
-        storeQty: f.store,
-        everStocked: f.ever,
-      }),
-    );
+    out.set(r.id, {
+      published: r.publishedAt !== null,
+      kind: r.kind,
+      offer: o ? { sellable: sellableIds.has(r.id), lowQty: o.stockLowQty === null ? null : Number(o.stockLowQty) } : null,
+      shelfQty: f.shelf,
+      storeQty: f.store,
+      everStocked: f.ever,
+    });
   }
   return out;
 }

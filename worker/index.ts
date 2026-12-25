@@ -4,6 +4,7 @@ config({ path: ".env.local" });
 import cron from "node-cron";
 import { prisma } from "../src/lib/prisma";
 import { redis } from "../src/lib/redis";
+import { runRestockSweep } from "../src/lib/warehouse/restock-sweep";
 import { fetchTop100L1, fetchGlobalSnap, fetchExchangeRates, fetchCoinDetail, fetchExchanges, fetchMarketsByIds } from "../src/lib/coingecko";
 import { fetchNews } from "../src/lib/news";
 import { fetchFearGreed } from "../src/lib/fear-greed";
@@ -786,6 +787,25 @@ async function runAcquiringTermsJob() {
  * Исполнение отложенных смен ссылки. Каждые десять минут: срок считается сутками, и
  * часовой прогон растянул бы «через 24 часа» до двадцати пяти.
  */
+/**
+ * «Доложить со склада» (слайс IQ): полка на пороге «мало», а на своём складе товар есть.
+ * Раз в четверть часа: продажа опустошает полку днём, а не ночью. Молчит, когда делать
+ * нечего (правило AA).
+ */
+async function runRestockJob() {
+  const t0 = Date.now();
+  try {
+    const stats = await runRestockSweep();
+    if (stats.created > 0 || stats.skippedLimit > 0) {
+      console.log(
+        `[worker] restock: ${stats.created} task(s), ${stats.skippedLimit} over task limits, ${stats.offers} offer(s) checked in ${Date.now() - t0}ms`,
+      );
+    }
+  } catch (err) {
+    console.error("[worker] restock sweep failed:", err);
+  }
+}
+
 async function runPayLinkDueJob() {
   const t0 = Date.now();
   try {
@@ -1267,6 +1287,7 @@ async function main() {
   // Приём платежей (слайс CP): суточная проверка ссылок и исполнение отложенных смен.
   cron.schedule("40 5 * * *", () => void runPayLinkJob());
   cron.schedule("*/10 * * * *", () => void runPayLinkDueJob());
+  cron.schedule("3,18,33,48 * * * *", () => void runRestockJob());
   cron.schedule("*/2 * * * *", () => void runShopOrderJob());
   cron.schedule("7,37 * * * *", () => void runAcquiringTermsJob());
   // И сразу при старте: воркер перезапускается по нескольку раз в день, а пустой

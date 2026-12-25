@@ -7927,6 +7927,36 @@
       "button": "Rafa koy",
       "done": "Rafa taşındı. Artık müşteriler bunu stokta görüyor.",
       "noShelves": "Depoda stoklarınız var ama henüz rafınız yok. Depoları açın ve oluşturun — her noktanız için bir raf tek dokunuşla ayarlanabilir."
+    },
+    "strip": {
+      "heading": "Satışa giden yol",
+      "optional": "isteğe bağlı",
+      "step": {
+        "passport": "Pasaport",
+        "price": "Fiyat",
+        "payment": "Ödeme",
+        "warehouse": "Depo",
+        "shelf": "Raf",
+        "live": "Satışta"
+      },
+      "hint": {
+        "passport": "Pasaport hâlâ taslak — sadece ekibiniz görebilir. Trientes bulutunda yayınlayın.",
+        "price": "Fiyatınızı belirleyin: olmadan alıcılar satın alacak bir şey göremez.",
+        "payment": "Çevrimiçi ödeme kabul etmek isteğe bağlıdır — kasanızdan da satış yapabilirsiniz. Ürün sayfasında alıcıların ödeme yapabilmesi için bağlayın.",
+        "warehouse": "Deponuza yapılan ilk teslimatı kaydedin: miktar, parti ve alış fiyatı.",
+        "shelf": "Ürünler depoda ama henüz satış rafında değil — alıcılar onları stokta göremez.",
+        "live": "Her şey ayarlandı."
+      },
+      "action": {
+        "passport": "Pasaportu yayınla",
+        "price": "Fiyatı ayarla",
+        "payment": "Ödemeleri bağla",
+        "warehouse": "Teslimat kaydet",
+        "shelf": "Rafa koy",
+        "live": "Ürün sayfasını aç"
+      },
+      "stopped": "Teklifiniz mevcut, ancak alıcılar görmüyor: duraklatıldı, geri çağrıldı veya üreticinin izni bekleniyor. Ayrıntılar fiyat bölümünde.",
+      "allDone": "Her şey ayarlandı: ürün satışta ve ödemeler bağlı."
     }
   },
   "scanner": {
@@ -8811,6 +8841,10 @@
       "body_too_long": "Mesajı 2000 karakterin altında tutun.",
       "too_many_comments": "Bu görevde zaten 100 mesaj var.",
       "nothing_to_save": "Hiçbir şey değişmedi."
+    },
+    "restock": {
+      "title": "Depodan yeniden stokla: {shelf} üzerindeki {product}",
+      "details": "{shelf} üzerinde {qty} kaldı — “düşük stok” eşik değeri olan {low} seviyesinde veya altında. Depolarınızda {store} var: ürün sayfasındaki “Rafa koy” ile bir kısmını rafa taşıyın."
     }
   },
   "promos": {

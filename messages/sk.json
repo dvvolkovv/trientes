@@ -7927,6 +7927,36 @@
       "button": "Vyskladniť na policu",
       "done": "Presunuté na policu. Zákazníci to teraz vidia ako skladom.",
       "noShelves": "Máte zásoby v sklade, ale ešte žiadnu policu. Otvorte Sklady a vytvorte ich — policu pre každé z vašich miest nastavíte jedným ťuknutím."
+    },
+    "strip": {
+      "heading": "Cesta k predaju",
+      "optional": "по желанию",
+      "step": {
+        "passport": "Pas",
+        "price": "Cena",
+        "payment": "Platba",
+        "warehouse": "Sklad",
+        "shelf": "Polica",
+        "live": "V predaji"
+      },
+      "hint": {
+        "passport": "Pas je stále koncept — vidí ho iba váš tím. Publikujte ho do cloudu Trientes.",
+        "price": "Nastavte svoju cenu: bez nej kupujúci neuvidia nič na kúpu.",
+        "payment": "Prijímanie platieb online je по желанию — môžete tiež predávať pri svojej pokladni. Pripojte ho, aby kupujúci mohli zaplatiť na stránke produktu.",
+        "warehouse": "Zaevidujte prvú dodávku do svojho skladu: množstvo, šaržu a nákupnú cenu.",
+        "shelf": "Tovar je v sklade, ale ešte nie na predajnej polici — kupujúci ho nevidia ako dostupný na sklade.",
+        "live": "Všetko je nastavené."
+      },
+      "action": {
+        "passport": "Publikovať pas",
+        "price": "Nastaviť cenu",
+        "payment": "Pripojiť platby",
+        "warehouse": "Zaevidovať dodávku",
+        "shelf": "Vyskladniť na policu",
+        "live": "Otvoriť stránku produktu"
+      },
+      "stopped": "Vaša ponuka existuje, ale kupujúci ju nevidia: je pozastavená, stiahnutá alebo čaká na povolenie od výrobcu. Podrobnosti sú v sekcii cena.",
+      "allDone": "Všetko je nastavené: produkt je v predaji a platby sú pripojené."
     }
   },
   "scanner": {
@@ -8811,6 +8841,10 @@
       "body_too_long": "Nech je správa kratšia ako 2000 znakov.",
       "too_many_comments": "Táto úloha už má 100 správ.",
       "nothing_to_save": "Nič sa nezmenilo."
+    },
+    "restock": {
+      "title": "Doplniť zo skladu: {product} na {shelf}",
+      "details": "{shelf} má zostávajúce množstvo {qty} — na alebo pod vašou hranicou „nízke zásoby“ {low}. Vaše sklady držia {store}: presuňte časť na policu pomocou „Vyskladniť na policu“ na stránke produktu."
     }
   },
   "promos": {
