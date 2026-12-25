@@ -57,7 +57,8 @@ import { RecallSellerNotice } from "@/components/product/recall-seller-notice";
 import { canSellerClearHold } from "@/lib/products/lifecycle";
 import { readOwnLots, readRecalledLots } from "@/lib/products/recall-read";
 import { readOfferForCabinet, readOfferCountryTerms } from "@/lib/products/offers-read";
-import { readStockByProduct } from "@/lib/warehouse/read";
+import { readStockByProduct, readShelfOutOptions } from "@/lib/warehouse/read";
+import { ShelfOutForm } from "@/components/warehouse/shelf-out-form";
 import { readCompanyRates } from "@/lib/loyalty/read";
 import { effectiveCashback } from "@/lib/loyalty/rates";
 import { productLadder, ladderProgress } from "@/lib/products/ladder";
@@ -237,6 +238,13 @@ export default async function CompanyProductEditor({
         readCompanyRates(company.id),
       ])
     : [[], [], null, null, null];
+  // «Выложить на полку» (слайс IP): только тому, кто вправе вести склады всего
+  // предприятия. Участок сужает склады по точкам, а оптовый склад точки не имеет —
+  // сотруднику участка перемещение с него и так запрещено (`movementScopeAllows`).
+  const shelfOut =
+    product && canEditSection(permissions, "warehouses") && pointScope.length === 0
+      ? await readShelfOutOptions(company.id, product.id)
+      : null;
 
   // Политика, из которой берутся умолчания **нового** предложения (слайс ES). Своя
   // политика паспорта сильнее категории, но только своя: чужой стюард не вправе
@@ -923,6 +931,18 @@ export default async function CompanyProductEditor({
             )}
             {stock && stock.inTransit !== 0 ? (
               <p className="text-[13px] text-muted mt-1 num">{t("inTransit", { qty: stock.inTransit })}</p>
+            ) : null}
+            {shelfOut && shelfOut.sources.length > 0 ? (
+              shelfOut.shelves.length > 0 ? (
+                <ShelfOutForm
+                  companyId={company.id}
+                  productId={product!.id}
+                  sources={shelfOut.sources}
+                  shelves={shelfOut.shelves}
+                />
+              ) : (
+                <p className="text-[13px] text-muted mt-3">{t("shelfOut.noShelves")}</p>
+              )
             ) : null}
             <Link
               href={`/${locale}/cabinet/companies/${company.id}/warehouses`}

@@ -5,16 +5,35 @@ import { getViewerCompanyById, canEditSection, canSeeSection } from "@/lib/busin
 import { readCompanyProducts } from "@/lib/products/read";
 import { prisma } from "@/lib/prisma";
 import { CabinetBackButton } from "@/components/cabinet/back-button";
+import { readProductStages } from "@/lib/products/stages-read";
+import { PRODUCT_STAGES, isProductStage, stageCounts, type ProductStage } from "@/lib/products/stages";
+import { ADMIN_FILTER_GRID, ADMIN_FILTER_TILE, adminChoiceLook } from "@/lib/admin-ui";
 
 export const dynamic = "force-dynamic";
 
 /** Раздел «Товары» кабинета предприятия: паспорта, к которым оно прикасалось. */
+/** Тон стадии: красным то, что ждёт действия и теряет покупателя, остальное спокойно. */
+const STAGE_TONE: Record<ProductStage, string> = {
+  draft: "text-accent",
+  noOffer: "text-muted",
+  stopped: "text-danger",
+  noStock: "text-muted",
+  warehouse: "text-accent",
+  shelf: "text-emerald-500",
+  low: "text-accent",
+  out: "text-danger",
+  service: "text-emerald-500",
+};
+
 export default async function CompanyProductsPage({
   params,
+  searchParams,
 }: {
   params: Promise<{ locale: string; id: string }>;
+  searchParams: Promise<{ stage?: string }>;
 }) {
   const { locale, id } = await params;
+  const sp = await searchParams;
   setRequestLocale(locale);
   const t = await getTranslations("cabinetProducts");
   const { userId, company, permissions, pointScope } = await getViewerCompanyById(id);
@@ -30,6 +49,13 @@ export default async function CompanyProductsPage({
   ]);
 
   const listed = company.status === "APPROVED" && !company.suspendedAt;
+  // Стадии (слайс IP): выводятся из фактов, а не хранятся. Выдуманный `?stage=` отбором
+  // не считается — это «без отбора», а не пустой список (правило DC).
+  const stages = await readProductStages(company.id, rows);
+  const counts = stageCounts([...stages.values()]);
+  const stage = isProductStage(sp.stage) && counts[sp.stage] ? sp.stage : null;
+  const shown = stage ? rows.filter((r) => stages.get(r.id) === stage) : rows;
+  const base = `/${locale}/cabinet/companies/${company.id}/products`;
 
   return (
     <main className="max-w-[900px] mx-auto px-4 md:px-12 py-10">
@@ -74,11 +100,30 @@ export default async function CompanyProductsPage({
         <p className="text-sm text-accent mb-4">{t("incomingRevisions", { count: incoming })}</p>
       ) : null}
 
+      {rows.length > 1 && Object.keys(counts).length > 1 ? (
+        <nav aria-label={t("stage.heading")} className={`${ADMIN_FILTER_GRID} mb-5`}>
+          <Link href={base} className={`${ADMIN_FILTER_TILE} ${adminChoiceLook(null, stage === null).className}`}>
+            <span className="text-[13px] font-semibold">{t("stage.all")}</span>
+            <span className="num text-[12px] text-muted">{rows.length}</span>
+          </Link>
+          {PRODUCT_STAGES.filter((s) => counts[s]).map((s) => (
+            <Link
+              key={s}
+              href={`${base}?stage=${s}`}
+              className={`${ADMIN_FILTER_TILE} ${adminChoiceLook(null, stage === s).className}`}
+            >
+              <span className={`text-[13px] font-semibold ${STAGE_TONE[s]}`}>{t(`stage.${s}`)}</span>
+              <span className="num text-[12px] text-muted">{counts[s]}</span>
+            </Link>
+          ))}
+        </nav>
+      ) : null}
+
       {rows.length === 0 ? (
         <p className="text-muted text-sm">{t("empty")}</p>
       ) : (
         <ul className="flex flex-col gap-2">
-          {rows.map((r) => (
+          {shown.map((r) => (
             <li key={r.id} className="border border-hairline rounded-lg p-3 flex items-center gap-3">
               <div className="w-12 h-12 rounded-md bg-hairline/30 overflow-hidden flex items-center justify-center shrink-0">
                 {r.photoUrl ? (
@@ -90,12 +135,16 @@ export default async function CompanyProductsPage({
               </div>
               <div className="min-w-0 flex-1">
                 <div className="text-sm font-medium truncate">{r.name}</div>
+                {stages.get(r.id) ? (
+                  <div className={`text-[11px] font-semibold ${STAGE_TONE[stages.get(r.id)!]}`}>
+                    {t(`stage.${stages.get(r.id)!}`)}
+                  </div>
+                ) : null}
                 <div className="text-[11px] text-muted">
                   {r.gtin ? <span className="num">{r.gtin} · </span> : null}
                   {t(`category.${r.category}`)}
                   {r.ownerCompanyId === company.id ? <span className="text-accent"> · {t("yours")}</span> : null}
                   {/* Черновик виден только команде: снаружи такого паспорта нет нигде. */}
-                  {r.publishedAt === null ? <span className="text-accent"> · {t("draft")}</span> : null}
                   {r.suspendedAt ? <span className="text-red-500"> · {t("suspended")}</span> : null}
                   {/* Отзыв партии гасит торговлю — молчать о нём в списке нельзя (слайс DV). */}
                   {r.recallActiveAt ? <span className="text-danger"> · {t("lifecycle.activeWithdraw")}</span> : null}

@@ -7903,7 +7903,31 @@
     },
     "photosPick": "Choisir des photos",
     "videoPick": "Choisir une vidéo",
-    "documentPick": "Choisir un document"
+    "documentPick": "Choisir un document",
+    "stage": {
+      "heading": "Produits par étape",
+      "all": "Tous les produits",
+      "draft": "Brouillon",
+      "noOffer": "Publié, sans votre prix",
+      "stopped": "Vente arrêtée",
+      "noStock": "Publié, jamais approvisionné",
+      "warehouse": "En entrepôt, pas sur une étagère",
+      "shelf": "Sur l’étagère",
+      "low": "Presque épuisé",
+      "out": "Rupture de stock",
+      "service": "En vente (pas de stock à compter)"
+    },
+    "shelfOut": {
+      "heading": "Mettre sur l’étagère",
+      "from": "Depuis",
+      "to": "Vers l’étagère",
+      "qty": "Quantité",
+      "source": "{name} · {qty}",
+      "sourceLot": "{name} · lot {lot} · {qty}",
+      "button": "Mettre sur l’étagère",
+      "done": "Déplacé sur l’étagère. Les clients le voient maintenant en stock.",
+      "noShelves": "Vous avez du stock en entrepôt mais pas encore d’étagère. Ouvrez Entrepôts et créez-les — une étagère pour chacun de vos points peut être configurée en un seul geste."
+    }
   },
   "scanner": {
     "open": "Scanner",
@@ -8177,9 +8201,9 @@
     "create": "Créer",
     "kind": "Type",
     "kinds": {
-      "WHOLESALE": "Magasin de gros",
+      "WHOLESALE": "Entrepôt de gros",
       "SHELF": "Étagère (ventes)",
-      "THIRD_PARTY": "Magasin tiers"
+      "THIRD_PARTY": "Entrepôt tiers"
     },
     "name": "Nom",
     "point": "Point de vente",
@@ -8302,7 +8326,16 @@
     "stockValue": "Stock au coût : {amount}",
     "stockValueUnknown": "aucun prix d’achat : {qty}",
     "stockValueNone": "Aucun lot ici n’a de prix d’achat, donc la marge n’est pas calculée pour ces ventes.",
-    "lotCost": "achat {amount}/unité"
+    "lotCost": "achat {amount}/unité",
+    "defaults": {
+      "heading": "Configurer les entrepôts pour moi",
+      "hint": "Nous créerons ce qui manque : un entrepôt principal et une étagère pour chacun de vos points approuvés ({count} au total). Tout ce que vous avez créé vous-même reste tel quel.",
+      "button": "Créer les entrepôts",
+      "created": "Entrepôts créés : {created}.",
+      "createdOverflow": "Entrepôts créés : {created}. Non créés en raison de la limite : {overflow}.",
+      "main": "Entrepôt principal",
+      "shelf": "Étagère · {point}"
+    }
   },
   "loyalty": {
     "heading": "Cashback",

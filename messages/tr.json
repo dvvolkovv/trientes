@@ -7903,7 +7903,31 @@
     },
     "photosPick": "Fotoğrafları seç",
     "videoPick": "Bir video seç",
-    "documentPick": "Bir belge seç"
+    "documentPick": "Bir belge seç",
+    "stage": {
+      "heading": "Aşamaya göre ürünler",
+      "all": "Tüm ürünler",
+      "draft": "Taslak",
+      "noOffer": "Yayınlandı, sizin fiyatınız yok",
+      "stopped": "Satış durduruldu",
+      "noStock": "Yayınlandı, hiç stoklanmadı",
+      "warehouse": "Depoda, rafta değil",
+      "shelf": "Rafta",
+      "low": "Stok azalıyor",
+      "out": "Stokta yok",
+      "service": "Satışta (sayılacak stok yok)"
+    },
+    "shelfOut": {
+      "heading": "Rafa koy",
+      "from": "Nereden",
+      "to": "Hangi raf",
+      "qty": "Kaç adet",
+      "source": "{name} · {qty}",
+      "sourceLot": "{name} · parti {lot} · {qty}",
+      "button": "Rafa koy",
+      "done": "Rafa taşındı. Artık müşteriler bunu stokta görüyor.",
+      "noShelves": "Depoda stoklarınız var ama henüz rafınız yok. Depoları açın ve oluşturun — her noktanız için bir raf tek dokunuşla ayarlanabilir."
+    }
   },
   "scanner": {
     "open": "Tara",
@@ -8177,9 +8201,9 @@
     "create": "Oluştur",
     "kind": "Tür",
     "kinds": {
-      "WHOLESALE": "Toptan mağaza",
+      "WHOLESALE": "Toptan depo",
       "SHELF": "Raf (satış)",
-      "THIRD_PARTY": "Üçüncü taraf mağaza"
+      "THIRD_PARTY": "Üçüncü taraf depo"
     },
     "name": "Ad",
     "point": "Satış noktası",
@@ -8302,7 +8326,16 @@
     "stockValue": "Maliyet üzerinden stok: {amount}",
     "stockValueUnknown": "alış fiyatı yok: {qty}",
     "stockValueNone": "Buradaki hiçbir lotun alış fiyatı yok, bu yüzden bu satışlar için marj hesaplanmaz.",
-    "lotCost": "alış {amount}/birim"
+    "lotCost": "alış {amount}/birim",
+    "defaults": {
+      "heading": "Depoları benim için ayarla",
+      "hint": "Eksik olanları oluşturacağız: ana depo ve onaylı her noktanız için bir raf (toplam {count}). Sizin oluşturduklarınız olduğu gibi kalır.",
+      "button": "Depolar oluştur",
+      "created": "Oluşturulan depolar: {created}.",
+      "createdOverflow": "Oluşturulan depolar: {created}. Sınır nedeniyle oluşturulamayanlar: {overflow}.",
+      "main": "Ana depo",
+      "shelf": "Raf · {point}"
+    }
   },
   "loyalty": {
     "heading": "Nakit İade",

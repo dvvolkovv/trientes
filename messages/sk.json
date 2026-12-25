@@ -7903,7 +7903,31 @@
     },
     "photosPick": "Vyberte fotografie",
     "videoPick": "Vyberte video",
-    "documentPick": "Vyberte dokument"
+    "documentPick": "Vyberte dokument",
+    "stage": {
+      "heading": "Produkty podľa stavu",
+      "all": "Všetky produkty",
+      "draft": "Koncept",
+      "noOffer": "Publikované, bez vašej ceny",
+      "stopped": "Predaj zastavený",
+      "noStock": "Publikované, nikdy neskladnené",
+      "warehouse": "V sklade, nie na polici",
+      "shelf": "Na polici",
+      "low": "Dochádza",
+      "out": "Vypredané",
+      "service": "V predaji (bez zásob na počítanie)"
+    },
+    "shelfOut": {
+      "heading": "Vyskladniť na policu",
+      "from": "Zo",
+      "to": "Na policu",
+      "qty": "Koľko",
+      "source": "{name} · {qty}",
+      "sourceLot": "{name} · šarža {lot} · {qty}",
+      "button": "Vyskladniť na policu",
+      "done": "Presunuté na policu. Zákazníci to teraz vidia ako skladom.",
+      "noShelves": "Máte zásoby v sklade, ale ešte žiadnu policu. Otvorte Sklady a vytvorte ich — policu pre každé z vašich miest nastavíte jedným ťuknutím."
+    }
   },
   "scanner": {
     "open": "Skenovať",
@@ -8177,9 +8201,9 @@
     "create": "Vytvoriť",
     "kind": "Typ",
     "kinds": {
-      "WHOLESALE": "Veľkoobchodný obchod",
+      "WHOLESALE": "Veľkoobchodný sklad",
       "SHELF": "Polica (predaj)",
-      "THIRD_PARTY": "Obchod tretej strany"
+      "THIRD_PARTY": "Sklad tretej strany"
     },
     "name": "Názov",
     "point": "Predajné miesto",
@@ -8302,7 +8326,16 @@
     "stockValue": "Sklad v nákupných cenách: {amount}",
     "stockValueUnknown": "bez nákupnej ceny: {qty}",
     "stockValueNone": "Žiadna šarža tu nemá nákupnú cenu, preto sa marža pri týchto predajoch nepočítá.",
-    "lotCost": "nákup {amount}/jednotku"
+    "lotCost": "nákup {amount}/jednotku",
+    "defaults": {
+      "heading": "Nastaviť sklady za mňa",
+      "hint": "Vytvoríme to, čo chýba: hlavný sklad a policu pre každé z vašich schválených miest (spolu {count}). Všetko, čo ste vytvorili sami, zostane bez zmeny.",
+      "button": "Vytvoriť sklady",
+      "created": "Vytvorené sklady: {created}.",
+      "createdOverflow": "Vytvorené sklady: {created}. Nevytvorené kvôli limitu: {overflow}.",
+      "main": "Hlavný sklad",
+      "shelf": "Polica · {point}"
+    }
   },
   "loyalty": {
     "heading": "Cashback",

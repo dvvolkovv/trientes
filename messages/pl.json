@@ -7903,7 +7903,31 @@
     },
     "photosPick": "Wybierz zdjęcia",
     "videoPick": "Wybierz wideo",
-    "documentPick": "Wybierz dokument"
+    "documentPick": "Wybierz dokument",
+    "stage": {
+      "heading": "Produkty według etapu",
+      "all": "Wszystkie produkty",
+      "draft": "Szkic",
+      "noOffer": "Opublikowany, bez Twojej ceny",
+      "stopped": "Sprzedaż zatrzymana",
+      "noStock": "Opublikowany, nigdy nie było stanu magazynowego",
+      "warehouse": "W magazynie, nie na półce",
+      "shelf": "Na półce",
+      "low": "Kończy się",
+      "out": "Brak w magazynie",
+      "service": "W sprzedaży (bez stanu do liczenia)"
+    },
+    "shelfOut": {
+      "heading": "Wyłóż na półkę",
+      "from": "Z",
+      "to": "Na półkę",
+      "qty": "Ile",
+      "source": "{name} · {qty}",
+      "sourceLot": "{name} · partia {lot} · {qty}",
+      "button": "Wyłóż na półkę",
+      "done": "Przeniesiono na półkę. Kupujący widzą teraz stan w magazynie.",
+      "noShelves": "Masz stan magazynowy w magazynie, ale nie masz jeszcze półki. Otwórz Magazyny i je utwórz — półkę dla każdego z Twoich miejsc można ustawić jednym stuknięciem."
+    }
   },
   "scanner": {
     "open": "Skanuj",
@@ -8177,9 +8201,9 @@
     "create": "Utwórz",
     "kind": "Rodzaj",
     "kinds": {
-      "WHOLESALE": "Sklep hurtowy",
+      "WHOLESALE": "Magazyn hurtowy",
       "SHELF": "Półka (sprzedaż)",
-      "THIRD_PARTY": "Sklep zewnętrzny"
+      "THIRD_PARTY": "Magazyn zewnętrzny"
     },
     "name": "Nazwa",
     "point": "Miejsce sprzedaży",
@@ -8302,7 +8326,16 @@
     "stockValue": "Stan magazynowy w cenie zakupu: {amount}",
     "stockValueUnknown": "brak ceny zakupu: {qty}",
     "stockValueNone": "Żadna partia tutaj nie ma ceny zakupu, więc dla tych sprzedaży marża nie jest liczona.",
-    "lotCost": "zakup {amount}/jednostkę"
+    "lotCost": "zakup {amount}/jednostkę",
+    "defaults": {
+      "heading": "Skonfiguruj magazyny za mnie",
+      "hint": "Utworzymy to, czego brakuje: główny magazyn i półkę dla każdego z Twoich zatwierdzonych miejsc (łącznie {count}). Wszystko, co utworzyłeś sam, pozostanie bez zmian.",
+      "button": "Utwórz magazyny",
+      "created": "Utworzone magazyny: {created}.",
+      "createdOverflow": "Utworzone magazyny: {created}. Nie utworzono z powodu limitu: {overflow}.",
+      "main": "Główny magazyn",
+      "shelf": "Półka · {point}"
+    }
   },
   "loyalty": {
     "heading": "Cashback",

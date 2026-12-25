@@ -7903,7 +7903,31 @@
     },
     "photosPick": "Scegli foto",
     "videoPick": "Scegli un video",
-    "documentPick": "Scegli un documento"
+    "documentPick": "Scegli un documento",
+    "stage": {
+      "heading": "Prodotti per fase",
+      "all": "Tutti i prodotti",
+      "draft": "Bozza",
+      "noOffer": "Pubblicato, senza un tuo prezzo",
+      "stopped": "Vendita interrotta",
+      "noStock": "Pubblicato, mai in giacenza",
+      "warehouse": "In magazzino, non su uno scaffale",
+      "shelf": "Sullo scaffale",
+      "low": "Quasi esaurito",
+      "out": "Esaurito",
+      "service": "In vendita (nessuna giacenza da conteggiare)"
+    },
+    "shelfOut": {
+      "heading": "Metti sullo scaffale",
+      "from": "Da",
+      "to": "A scaffale",
+      "qty": "Quanti",
+      "source": "{name} · {qty}",
+      "sourceLot": "{name} · lotto {lot} · {qty}",
+      "button": "Metti sullo scaffale",
+      "done": "Spostato sullo scaffale. Gli acquirenti ora lo vedono disponibile.",
+      "noShelves": "Hai giacenza in magazzino ma non ancora scaffali. Apri Magazzini e creali — uno scaffale per ognuno dei tuoi luoghi può essere impostato con un solo tap."
+    }
   },
   "scanner": {
     "open": "Scansiona",
@@ -8177,9 +8201,9 @@
     "create": "Crea",
     "kind": "Tipo",
     "kinds": {
-      "WHOLESALE": "Negozio all'ingrosso",
+      "WHOLESALE": "Magazzino all'ingrosso",
       "SHELF": "Scaffale (vendite)",
-      "THIRD_PARTY": "Negozio di terzi"
+      "THIRD_PARTY": "Magazzino di terzi"
     },
     "name": "Nome",
     "point": "Punto vendita",
@@ -8302,7 +8326,16 @@
     "stockValue": "Giacenza al costo: {amount}",
     "stockValueUnknown": "nessun prezzo di acquisto: {qty}",
     "stockValueNone": "Qui nessun lotto ha un prezzo di acquisto, quindi il margine non è calcolato per queste vendite.",
-    "lotCost": "acquisto {amount}/unità"
+    "lotCost": "acquisto {amount}/unità",
+    "defaults": {
+      "heading": "Configura i magazzini per me",
+      "hint": "Creeremo ciò che manca: un magazzino principale e uno scaffale per ognuno dei tuoi luoghi approvati ({count} in totale). Tutto ciò che hai creato tu rimarrà com'è.",
+      "button": "Crea magazzini",
+      "created": "Magazzini creati: {created}.",
+      "createdOverflow": "Magazzini creati: {created}. Non creati a causa del limite: {overflow}.",
+      "main": "Magazzino principale",
+      "shelf": "Scaffale · {point}"
+    }
   },
   "loyalty": {
     "heading": "Cashback",

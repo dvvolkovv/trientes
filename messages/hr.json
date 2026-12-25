@@ -7903,7 +7903,31 @@
     },
     "photosPick": "Odabrati fotografije",
     "videoPick": "Odabrati video",
-    "documentPick": "Odabrati dokument"
+    "documentPick": "Odabrati dokument",
+    "stage": {
+      "heading": "Proizvodi po fazama",
+      "all": "Svi proizvodi",
+      "draft": "Nacrt",
+      "noOffer": "Objavljeno, bez vaše cijene",
+      "stopped": "Prodaja zaustavljena",
+      "noStock": "Objavljeno, nikad na zalihi",
+      "warehouse": "U skladištu, ne na polici",
+      "shelf": "Na polici",
+      "low": "Pri kraju",
+      "out": "Nema na zalihi",
+      "service": "U prodaji (nema zalihe za brojanje)"
+    },
+    "shelfOut": {
+      "heading": "Staviti na policu",
+      "from": "Iz",
+      "to": "Na policu",
+      "qty": "Koliko komada",
+      "source": "{name} · {qty}",
+      "sourceLot": "{name} · partija {lot} · {qty}",
+      "button": "Staviti na policu",
+      "done": "Premješteno na policu. Kupci ga sada vide kao dostupno.",
+      "noShelves": "Imate zalihe u skladištu, ali još nemate policu. Otvorite Skladišta i izradite ih — policu za svaku vašu lokaciju možete postaviti jednim dodirom."
+    }
   },
   "scanner": {
     "open": "Skenirati",
@@ -8177,9 +8201,9 @@
     "create": "Stvori",
     "kind": "Vrsta",
     "kinds": {
-      "WHOLESALE": "Veleprodajna trgovina",
+      "WHOLESALE": "Veleprodajno skladište",
       "SHELF": "Polica (prodaja)",
-      "THIRD_PARTY": "Trgovina treće strane"
+      "THIRD_PARTY": "Skladište treće strane"
     },
     "name": "Naziv",
     "point": "Prodajna lokacija",
@@ -8302,7 +8326,16 @@
     "stockValue": "Zaliha po nabavnoj cijeni: {amount}",
     "stockValueUnknown": "nema nabavne cijene: {qty}",
     "stockValueNone": "Nijedan lot ovdje nema zakupovnu cijenu, pa se marža za ove prodaje ne računa.",
-    "lotCost": "zakupovna cijena {amount}/jedinica"
+    "lotCost": "zakupovna cijena {amount}/jedinica",
+    "defaults": {
+      "heading": "Postaviti skladišta umjesto mene",
+      "hint": "Izradit ćemo što nedostaje: glavno skladište i policu za svaku vašu odobrenu lokaciju (ukupno {count}). Sve što ste sami izradili ostaje nepromijenjeno.",
+      "button": "Izraditi skladišta",
+      "created": "Skladišta izrađena: {created}.",
+      "createdOverflow": "Skladišta izrađena: {created}. Nije izrađeno zbog ograničenja: {overflow}.",
+      "main": "Glavno skladište",
+      "shelf": "Polica · {point}"
+    }
   },
   "loyalty": {
     "heading": "Povrat novca",

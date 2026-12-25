@@ -9,6 +9,7 @@ import { movementScopeAllows, pointScopeAllows } from "@/lib/company-team/permis
 import { logCompanyAction } from "@/lib/company-team/journal";
 import { NegativeBalance, applyDeltas } from "@/lib/warehouse/apply";
 import { writeMovement } from "@/lib/warehouse/movement-write";
+import { ensureDefaultWarehouses } from "@/lib/warehouse/defaults-write";
 import {
   DAILY_MOVEMENTS,
   canArchiveWarehouse,
@@ -374,4 +375,21 @@ export async function cancelMovement(companyId: string, movementId: string, reas
   await logCompanyAction({ companyId, actorUserId: userId, action: "MOVEMENT_CANCELLED", subject: movementId, meta: { reason: note } });
   revalidatePath(`/[locale]/cabinet/companies/${companyId}/warehouses`, "page");
   return { ok: true as const };
+}
+
+/**
+ * «Завести склады сами» (слайс IP): основной склад и полка на каждую одобренную точку.
+ * Заводится только недостающее, поэтому повторное нажатие безвредно. Право то же, что у
+ * ручного заведения; сотрудник участка этой кнопкой не пользуется — она заводит склады на
+ * все точки сразу, а его участок уже всех.
+ */
+export async function createDefaultWarehouses(companyId: string, locale: string) {
+  const userId = await requireUser();
+  if (!userId) return fail("unauth");
+  const gate = await editorCompany(companyId, userId);
+  if (!canWrite(gate, "warehouses")) return fail("forbidden");
+  if (gate!.pointScope.length > 0) return fail("point_forbidden");
+  const r = await ensureDefaultWarehouses({ companyId, actorUserId: userId, locale });
+  revalidatePath(`/[locale]/cabinet/companies/${companyId}/warehouses`, "page");
+  return { ok: true as const, created: r.created, overflow: r.overflow };
 }

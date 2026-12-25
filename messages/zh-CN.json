@@ -7903,7 +7903,31 @@
     },
     "photosPick": "选择照片",
     "videoPick": "选择视频",
-    "documentPick": "选择文档"
+    "documentPick": "选择文档",
+    "stage": {
+      "heading": "按阶段查看商品",
+      "all": "所有商品",
+      "draft": "草稿",
+      "noOffer": "已发布，但你未设置价格",
+      "stopped": "已停止销售",
+      "noStock": "已发布，从未入库",
+      "warehouse": "在仓库中，未上架",
+      "shelf": "已上架",
+      "low": "库存紧张",
+      "out": "缺货",
+      "service": "在售（无需库存）"
+    },
+    "shelfOut": {
+      "heading": "上架",
+      "from": "来源",
+      "to": "目标货架",
+      "qty": "数量",
+      "source": "{name} · {qty}",
+      "sourceLot": "{name} · 批次 {lot} · {qty}",
+      "button": "上架",
+      "done": "已移至货架。买家现在会看到有货。",
+      "noShelves": "你在仓库中有库存，但还没有货架。打开仓库并创建它们——每个网点都可以一键设置一个货架。"
+    }
   },
   "scanner": {
     "open": "扫描",
@@ -8177,9 +8201,9 @@
     "create": "创建",
     "kind": "类型",
     "kinds": {
-      "WHOLESALE": "批发店",
+      "WHOLESALE": "批发仓库",
       "SHELF": "货架（销售）",
-      "THIRD_PARTY": "第三方店"
+      "THIRD_PARTY": "第三方仓库"
     },
     "name": "名称",
     "point": "销售点",
@@ -8302,7 +8326,16 @@
     "stockValue": "按成本计库存：{amount}",
     "stockValueUnknown": "无进价：{qty}",
     "stockValueNone": "此处没有任何批次带有采购价格，因此未计算这些销售的毛利。",
-    "lotCost": "采购 {amount}/单位"
+    "lotCost": "采购 {amount}/单位",
+    "defaults": {
+      "heading": "为我设置仓库",
+      "hint": "我们将创建缺少的部分：一个主仓库，以及为你每个已审核的网点（共 {count} 个）创建一个货架。你自己创建的内容将保持不变。",
+      "button": "创建仓库",
+      "created": "已创建仓库：{created}。",
+      "createdOverflow": "已创建仓库：{created}。因数量上限未创建：{overflow}。",
+      "main": "主仓库",
+      "shelf": "货架 · {point}"
+    }
   },
   "loyalty": {
     "heading": "返现",

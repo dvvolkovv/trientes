@@ -6,6 +6,9 @@ import { readMovements, readShelfPoints, readWarehouses } from "@/lib/warehouse/
 import { WarehouseCreateForm } from "@/components/warehouse/warehouse-create-form";
 import { TransitList } from "@/components/warehouse/transit-list";
 import { CabinetBackButton } from "@/components/cabinet/back-button";
+import { DefaultWarehousesButton } from "@/components/warehouse/default-warehouses-button";
+import { defaultWarehousePlan } from "@/lib/warehouse/defaults";
+import { prisma } from "@/lib/prisma";
 
 export const dynamic = "force-dynamic";
 
@@ -29,6 +32,19 @@ export default async function CompanyWarehousesPage({
     readShelfPoints(company.id, pointScope),
     readMovements(company.id, { status: "IN_TRANSIT", take: 50, scope: pointScope }),
   ]);
+  // Сколько складов предприятие получило бы само (слайс IP). Считается по всему
+  // предприятию, а не по участку: кнопка заводит склады на все точки сразу, и сотруднику
+  // участка её не показываем.
+  const planned =
+    editable && pointScope.length === 0
+      ? defaultWarehousePlan(
+          rows.map((w) => ({ kind: w.kind, pointId: w.pointId, online: w.online, archivedAt: w.archivedAt })),
+          await prisma.companyPoint.findMany({
+            where: { companyId: company.id, status: "APPROVED", deletedAt: null, suspendedAt: null },
+            select: { id: true, name: true, type: true },
+          }),
+        ).length
+      : 0;
   const listed = company.status === "APPROVED" && !company.suspendedAt;
 
   return (
@@ -83,6 +99,12 @@ export default async function CompanyWarehousesPage({
           ))}
         </ul>
       )}
+
+      {planned > 0 ? (
+        <div className="mb-6">
+          <DefaultWarehousesButton companyId={company.id} locale={locale} planned={planned} />
+        </div>
+      ) : null}
 
       {editable && listed ? (
         <div className="mb-8">

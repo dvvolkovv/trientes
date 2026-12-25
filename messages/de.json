@@ -7903,7 +7903,31 @@
     },
     "photosPick": "Fotos auswählen",
     "videoPick": "Video auswählen",
-    "documentPick": "Dokument auswählen"
+    "documentPick": "Dokument auswählen",
+    "stage": {
+      "heading": "Produkte nach Status",
+      "all": "Alle Produkte",
+      "draft": "Entwurf",
+      "noOffer": "Veröffentlicht, kein eigener Preis",
+      "stopped": "Verkauf gestoppt",
+      "noStock": "Veröffentlicht, nie auf Lager gewesen",
+      "warehouse": "Im Lager, nicht im Regal",
+      "shelf": "Im Regal",
+      "low": "Fast ausverkauft",
+      "out": "Ausverkauft",
+      "service": "Im Verkauf (kein Bestand zu zählen)"
+    },
+    "shelfOut": {
+      "heading": "Ins Regal legen",
+      "from": "Von",
+      "to": "Ins Regal",
+      "qty": "Wie viele",
+      "source": "{name} · {qty}",
+      "sourceLot": "{name} · Charge {lot} · {qty}",
+      "button": "Ins Regal legen",
+      "done": "Ins Regal verschoben. Käufer sehen es jetzt als vorrätig.",
+      "noShelves": "Du hast Bestand im Lager, aber noch kein Regal. Öffne Lager und erstelle sie – ein Regal für jeden deiner Standorte lässt sich mit einem Tipp einrichten."
+    }
   },
   "scanner": {
     "open": "Scannen",
@@ -8179,7 +8203,7 @@
     "kinds": {
       "WHOLESALE": "Großhandelslager",
       "SHELF": "Regal (Verkauf)",
-      "THIRD_PARTY": "Drittanbieterlager"
+      "THIRD_PARTY": "Fremdlager"
     },
     "name": "Name",
     "point": "Verkaufsstelle",
@@ -8302,7 +8326,16 @@
     "stockValue": "Bestand zum Einstandspreis: {amount}",
     "stockValueUnknown": "kein Einkaufspreis: {qty}",
     "stockValueNone": "Keine Charge hier hat einen Einkaufspreis, daher wird für diese Verkäufe keine Marge berechnet.",
-    "lotCost": "Einkauf {amount}/Einheit"
+    "lotCost": "Einkauf {amount}/Einheit",
+    "defaults": {
+      "heading": "Lager für mich einrichten",
+      "hint": "Wir erstellen, was fehlt: ein Hauptlager und ein Regal für jeden deiner genehmigten Standorte ({count} insgesamt). Alles, was du selbst erstellt hast, bleibt wie es ist.",
+      "button": "Lager erstellen",
+      "created": "Lager erstellt: {created}.",
+      "createdOverflow": "Lager erstellt: {created}. Wegen des Limits nicht erstellt: {overflow}.",
+      "main": "Hauptlager",
+      "shelf": "Regal · {point}"
+    }
   },
   "loyalty": {
     "heading": "Cashback",

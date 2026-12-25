@@ -7903,7 +7903,31 @@
     },
     "photosPick": "写真を選択",
     "videoPick": "動画を選択",
-    "documentPick": "書類を選択"
+    "documentPick": "書類を選択",
+    "stage": {
+      "heading": "段階別の商品",
+      "all": "すべての商品",
+      "draft": "下書き",
+      "noOffer": "公開済み（あなたの価格が未設定）",
+      "stopped": "販売停止中",
+      "noStock": "公開済み（在庫登録なし）",
+      "warehouse": "倉庫にあり、棚には未配置",
+      "shelf": "棚にあり",
+      "low": "在庫わずか",
+      "out": "在庫切れ",
+      "service": "販売中（在庫数の管理なし）"
+    },
+    "shelfOut": {
+      "heading": "棚に出す",
+      "from": "出庫元",
+      "to": "出庫先の棚",
+      "qty": "数量",
+      "source": "{name} · {qty}",
+      "sourceLot": "{name} · ロット {lot} · {qty}",
+      "button": "棚に出す",
+      "done": "棚に移動しました。購入者には在庫ありとして表示されます。",
+      "noShelves": "倉庫には在庫がありますが、まだ棚がありません。「倉庫」を開いて作成してください — 各拠点ごとに、1回のタップで棚を設定できます。"
+    }
   },
   "scanner": {
     "open": "スキャン",
@@ -8177,9 +8201,9 @@
     "create": "作成",
     "kind": "種類",
     "kinds": {
-      "WHOLESALE": "卸売店",
+      "WHOLESALE": "卸売倉庫",
       "SHELF": "棚（販売）",
-      "THIRD_PARTY": "サードパーティ店舗"
+      "THIRD_PARTY": "サードパーティ倉庫"
     },
     "name": "名称",
     "point": "販売拠点",
@@ -8302,7 +8326,16 @@
     "stockValue": "原価在庫: {amount}",
     "stockValueUnknown": "仕入価格なし: {qty}",
     "stockValueNone": "この場所のいずれのロットにも仕入価格がないため、これらの販売について利益率は計算されません。",
-    "lotCost": "仕入 {amount}/単位"
+    "lotCost": "仕入 {amount}/単位",
+    "defaults": {
+      "heading": "倉庫を自動設定する",
+      "hint": "不足しているものを作成します：メイン倉庫と、承認済み拠点それぞれの棚（合計 {count}）。ご自身で作成したものはそのまま残ります。",
+      "button": "倉庫を作成",
+      "created": "作成された倉庫: {created}。",
+      "createdOverflow": "作成された倉庫: {created}。上限により作成されなかった数: {overflow}。",
+      "main": "メイン倉庫",
+      "shelf": "棚 · {point}"
+    }
   },
   "loyalty": {
     "heading": "キャッシュバック",

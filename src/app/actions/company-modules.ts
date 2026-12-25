@@ -16,6 +16,7 @@ import {
   type ModuleKey,
 } from "@/lib/modules/registry";
 import { isLaunchMode, modeOverrides } from "@/lib/modules/mode";
+import { ensureDefaultWarehouses } from "@/lib/warehouse/defaults-write";
 import type { Prisma } from "@prisma/client";
 
 /**
@@ -47,11 +48,27 @@ export async function setCompanyActivities(companyId: string, values: string[]) 
 
   const company = await prisma.company.findFirst({
     where: { id: companyId, ...NOT_DELETED },
-    select: { id: true, displayName: true },
+    select: { id: true, displayName: true, activities: true },
   });
   if (!company) return { ok: false as const, reason: "not_found" as const };
 
   await prisma.company.update({ where: { id: company.id }, data: { activities } });
+  // Склады создаются сами (слайс IP, ТЗ «Путь продавца», шаг 1): в момент, когда
+  // предприятие **впервые** назвало торговлю. Повторное сохранение того же выбора их не
+  // трогает, а склад, удалённый в архив, не воскрешается — заводим только недостающее.
+  const goodsActivities = moduleDef("goods").activities ?? [];
+  const before = parseActivities(company.activities);
+  const startsGoods =
+    activities.some((a) => goodsActivities.includes(a)) && !before.some((a) => goodsActivities.includes(a));
+  if (startsGoods) {
+    const me = await prisma.user.findUnique({ where: { id: gate.userId }, select: { preferredLocale: true } });
+    try {
+      await ensureDefaultWarehouses({ companyId, actorUserId: gate.userId, locale: me?.preferredLocale ?? "en" });
+    } catch (e) {
+      // Склады — удобство, а не условие: сбой не должен ронять выбор вида деятельности.
+      console.error("[company-modules] default warehouses", companyId, e);
+    }
+  }
   await logCompanyAction({
     companyId,
     actorUserId: gate.userId,

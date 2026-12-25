@@ -7903,7 +7903,31 @@
     },
     "photosPick": "Elegir fotos",
     "videoPick": "Elegir un video",
-    "documentPick": "Elegir un documento"
+    "documentPick": "Elegir un documento",
+    "stage": {
+      "heading": "Productos por etapa",
+      "all": "Todos los productos",
+      "draft": "Borrador",
+      "noOffer": "Publicado, sin tu precio",
+      "stopped": "Venta detenida",
+      "noStock": "Publicado, nunca con stock",
+      "warehouse": "En el almacén, no en una estantería",
+      "shelf": "En la estantería",
+      "low": "Poco stock",
+      "out": "Agotado",
+      "service": "En venta (sin stock que contar)"
+    },
+    "shelfOut": {
+      "heading": "Poner en la estantería",
+      "from": "Desde",
+      "to": "A la estantería",
+      "qty": "Cuántos",
+      "source": "{name} · {qty}",
+      "sourceLot": "{name} · lote {lot} · {qty}",
+      "button": "Poner en la estantería",
+      "done": "Movido a la estantería. Los compradores ahora lo ven en stock.",
+      "noShelves": "Tienes stock en el almacén pero aún no una estantería. Abre Almacenes y créalas: se puede configurar una estantería para cada uno de tus puntos con un solo toque."
+    }
   },
   "scanner": {
     "open": "Escanear",
@@ -8177,9 +8201,9 @@
     "create": "Crear",
     "kind": "Tipo",
     "kinds": {
-      "WHOLESALE": "Tienda mayorista",
+      "WHOLESALE": "Almacén mayorista",
       "SHELF": "Estantería (ventas)",
-      "THIRD_PARTY": "Tienda de terceros"
+      "THIRD_PARTY": "Almacén de terceros"
     },
     "name": "Nombre",
     "point": "Punto de venta",
@@ -8302,7 +8326,16 @@
     "stockValue": "Existencias a coste: {amount}",
     "stockValueUnknown": "sin precio de compra: {qty}",
     "stockValueNone": "Ningún lote aquí tiene un precio de compra, por lo que el margen no se calcula para estas ventas.",
-    "lotCost": "compra {amount}/unidad"
+    "lotCost": "compra {amount}/unidad",
+    "defaults": {
+      "heading": "Configurar almacenes por mí",
+      "hint": "Crearemos lo que falte: un almacén principal y una estantería para cada uno de tus puntos aprobados ({count} en total). Todo lo que hayas creado tú se queda como está.",
+      "button": "Crear almacenes",
+      "created": "Almacenes creados: {created}.",
+      "createdOverflow": "Almacenes creados: {created}. No creados por el límite: {overflow}.",
+      "main": "Almacén principal",
+      "shelf": "Estantería · {point}"
+    }
   },
   "loyalty": {
     "heading": "Reembolso",

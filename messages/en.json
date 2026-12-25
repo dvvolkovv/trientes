@@ -7903,7 +7903,31 @@
     },
     "photosPick": "Choose photos",
     "videoPick": "Choose a video",
-    "documentPick": "Choose a document"
+    "documentPick": "Choose a document",
+    "stage": {
+      "heading": "Products by stage",
+      "all": "All products",
+      "draft": "Draft",
+      "noOffer": "Published, no price of yours",
+      "stopped": "Sale stopped",
+      "noStock": "Published, never stocked",
+      "warehouse": "In the warehouse, not on a shelf",
+      "shelf": "On the shelf",
+      "low": "Running low",
+      "out": "Out of stock",
+      "service": "On sale (no stock to count)"
+    },
+    "shelfOut": {
+      "heading": "Put on the shelf",
+      "from": "From",
+      "to": "To shelf",
+      "qty": "How many",
+      "source": "{name} · {qty}",
+      "sourceLot": "{name} · batch {lot} · {qty}",
+      "button": "Put on the shelf",
+      "done": "Moved to the shelf. Shoppers now see it in stock.",
+      "noShelves": "You have stock in the warehouse but no shelf yet. Open Warehouses and create them — a shelf for each of your points can be set up in one tap."
+    }
   },
   "scanner": {
     "open": "Scan",
@@ -8177,9 +8201,9 @@
     "create": "Create",
     "kind": "Kind",
     "kinds": {
-      "WHOLESALE": "Wholesale store",
+      "WHOLESALE": "Wholesale warehouse",
       "SHELF": "Shelf (sales)",
-      "THIRD_PARTY": "Third-party store"
+      "THIRD_PARTY": "Third-party warehouse"
     },
     "name": "Name",
     "point": "Sales point",
@@ -8302,7 +8326,16 @@
     "stockValue": "Stock at cost: {amount}",
     "stockValueUnknown": "no purchase price: {qty}",
     "stockValueNone": "No lot here has a purchase price, so margin is not calculated for these sales.",
-    "lotCost": "purchase {amount}/unit"
+    "lotCost": "purchase {amount}/unit",
+    "defaults": {
+      "heading": "Set up warehouses for me",
+      "hint": "We will create what is missing: a main warehouse and a shelf for each of your approved points ({count} in total). Anything you created yourself stays as it is.",
+      "button": "Create warehouses",
+      "created": "Warehouses created: {created}.",
+      "createdOverflow": "Warehouses created: {created}. Not created because of the limit: {overflow}.",
+      "main": "Main warehouse",
+      "shelf": "Shelf · {point}"
+    }
   },
   "loyalty": {
     "heading": "Cashback",

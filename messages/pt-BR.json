@@ -7903,7 +7903,31 @@
     },
     "photosPick": "Escolher fotos",
     "videoPick": "Escolher um vídeo",
-    "documentPick": "Escolher um documento"
+    "documentPick": "Escolher um documento",
+    "stage": {
+      "heading": "Produtos por estágio",
+      "all": "Todos os produtos",
+      "draft": "Rascunho",
+      "noOffer": "Publicado, sem o seu preço",
+      "stopped": "Venda interrompida",
+      "noStock": "Publicado, nunca teve estoque",
+      "warehouse": "No depósito, fora da prateleira",
+      "shelf": "Na prateleira",
+      "low": "Acabando",
+      "out": "Sem estoque",
+      "service": "À venda (sem estoque para contar)"
+    },
+    "shelfOut": {
+      "heading": "Colocar na prateleira",
+      "from": "De",
+      "to": "Para a prateleira",
+      "qty": "Quantidade",
+      "source": "{name} · {qty}",
+      "sourceLot": "{name} · lote {lot} · {qty}",
+      "button": "Colocar na prateleira",
+      "done": "Movido para a prateleira. Clientes agora o veem em estoque.",
+      "noShelves": "Você tem estoque no depósito, mas ainda não tem prateleira. Abra Depósitos e crie — uma prateleira para cada um dos seus pontos pode ser configurada com um toque."
+    }
   },
   "scanner": {
     "open": "Escanear",
@@ -8177,9 +8201,9 @@
     "create": "Criar",
     "kind": "Tipo",
     "kinds": {
-      "WHOLESALE": "Loja de atacado",
+      "WHOLESALE": "Armazém atacadista",
       "SHELF": "Prateleira (vendas)",
-      "THIRD_PARTY": "Loja de terceiros"
+      "THIRD_PARTY": "Armazém de terceiros"
     },
     "name": "Nome",
     "point": "Ponto de venda",
@@ -8302,7 +8326,16 @@
     "stockValue": "Estoque ao custo: {amount}",
     "stockValueUnknown": "sem preço de compra: {qty}",
     "stockValueNone": "Nenhum lote aqui possui preço de compra, então a margem não é calculada para essas vendas.",
-    "lotCost": "compra {amount}/unidade"
+    "lotCost": "compra {amount}/unidade",
+    "defaults": {
+      "heading": "Configurar depósitos para mim",
+      "hint": "Vamos criar o que estiver faltando: um depósito principal e uma prateleira para cada um dos seus pontos aprovados ({count} no total). Tudo o que você criou por conta própria permanece como está.",
+      "button": "Criar depósitos",
+      "created": "Depósitos criados: {created}.",
+      "createdOverflow": "Depósitos criados: {created}. Não criados por causa do limite: {overflow}.",
+      "main": "Depósito principal",
+      "shelf": "Prateleira · {point}"
+    }
   },
   "loyalty": {
     "heading": "Cashback",

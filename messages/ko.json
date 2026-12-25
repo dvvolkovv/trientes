@@ -7903,7 +7903,31 @@
     },
     "photosPick": "사진 선택",
     "videoPick": "동영상 선택",
-    "documentPick": "문서 선택"
+    "documentPick": "문서 선택",
+    "stage": {
+      "heading": "단계별 상품",
+      "all": "전체 상품",
+      "draft": "임시 보관",
+      "noOffer": "공개됨, 내 가격 없음",
+      "stopped": "판매 중단",
+      "noStock": "공개됨, 한 번도 재고 없음",
+      "warehouse": "창고에 있음, 진열대에는 없음",
+      "shelf": "진열대에 있음",
+      "low": "재고 부족",
+      "out": "품절",
+      "service": "판매 중(집계할 재고 없음)"
+    },
+    "shelfOut": {
+      "heading": "진열대에 올리기",
+      "from": "출고 창고",
+      "to": "입고 진열대",
+      "qty": "수량",
+      "source": "{name} · {qty}",
+      "sourceLot": "{name} · 배치 {lot} · {qty}",
+      "button": "진열대에 올리기",
+      "done": "진열대로 이동했습니다. 이제 쇼핑客들에게 재고가 있는 것으로 보입니다.",
+      "noShelves": "창고에는 재고가 있지만 아직 진열대가 없습니다. 창고 메뉴를 열어 생성해 주세요 — 승인된 각 지점마다 한 번의 탭으로 진열대를 설정할 수 있습니다."
+    }
   },
   "scanner": {
     "open": "스캔",
@@ -8177,9 +8201,9 @@
     "create": "만들기",
     "kind": "종류",
     "kinds": {
-      "WHOLESALE": "도매점",
+      "WHOLESALE": "도매 창고",
       "SHELF": "선반(판매)",
-      "THIRD_PARTY": "타사 상점"
+      "THIRD_PARTY": "제3자 창고"
     },
     "name": "이름",
     "point": "판매 지점",
@@ -8302,7 +8326,16 @@
     "stockValue": "매입가 기준 재고: {amount}",
     "stockValueUnknown": "매입 가격 없음: {qty}",
     "stockValueNone": "이곳의 어떤 로트에도 매입가가 없어, 이 판매들에 대해서는 마진이 계산되지 않습니다.",
-    "lotCost": "매입가 {amount}/단위"
+    "lotCost": "매입가 {amount}/단위",
+    "defaults": {
+      "heading": "창고를 자동 설정하기",
+      "hint": "부족한 항목만 생성합니다: 기본 창고 1개와 승인된 각 지점({count}개)에 대한 진열대 1개입니다. 이미 직접 만들어 둔 항목은 그대로 유지됩니다.",
+      "button": "창고 생성",
+      "created": "생성된 창고: {created}.",
+      "createdOverflow": "생성된 창고: {created}. 한도 때문에 생성되지 않은 창고: {overflow}.",
+      "main": "기본 창고",
+      "shelf": "진열대 · {point}"
+    }
   },
   "loyalty": {
     "heading": "캐시백",

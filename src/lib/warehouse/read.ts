@@ -5,7 +5,7 @@
 import { prisma } from "@/lib/prisma";
 import { firstPhotoUrl } from "@/lib/products/read";
 import { transitTotals } from "@/lib/warehouse/rules";
-import { lotState, type LotState } from "@/lib/warehouse/lots";
+import { availableStockWhere, lotState, type LotState } from "@/lib/warehouse/lots";
 
 export type WarehouseRow = {
   id: string;
@@ -425,4 +425,44 @@ export async function readShelfPoints(companyId: string, scope?: readonly string
     orderBy: { name: "asc" },
     select: { id: true, name: true, city: true },
   });
+}
+
+/**
+ * Что можно «выложить на полку» (слайс IP, ТЗ «Путь продавца», шаг 7): доступный остаток
+ * этого товара на оптовых и сторонних складах — построчно по партии, потому что
+ * перемещение везёт ту же партию (EY), — и живые полки предприятия.
+ */
+export async function readShelfOutOptions(companyId: string, productId: string) {
+  const [rows, shelves] = await Promise.all([
+    prisma.stockBalance.findMany({
+      where: {
+        productId,
+        qty: { gt: 0 },
+        ...availableStockWhere(),
+        warehouse: { companyId, archivedAt: null, kind: { not: "SHELF" } },
+      },
+      orderBy: { expiresAt: "asc" },
+      select: {
+        qty: true,
+        lotId: true,
+        lot: { select: { code: true } },
+        warehouse: { select: { id: true, name: true } },
+      },
+    }),
+    prisma.warehouse.findMany({
+      where: { companyId, archivedAt: null, kind: "SHELF" },
+      orderBy: { name: "asc" },
+      select: { id: true, name: true },
+    }),
+  ]);
+  return {
+    sources: rows.map((r) => ({
+      warehouseId: r.warehouse.id,
+      name: r.warehouse.name,
+      lotId: r.lotId,
+      lotCode: r.lot?.code ?? null,
+      qty: Number(r.qty),
+    })),
+    shelves,
+  };
 }
