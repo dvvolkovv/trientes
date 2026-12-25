@@ -7957,6 +7957,17 @@
       },
       "stopped": "Vaša ponuka existuje, ale kupujúci ju nevidia: je pozastavená, stiahnutá alebo čaká na povolenie od výrobcu. Podrobnosti sú v sekcii cena.",
       "allDone": "Všetko je nastavené: produkt je v predaji a platby sú pripojené."
+    },
+    "cardTabs": {
+      "label": "Sekcie karty produktu",
+      "passport": "Pas",
+      "offer": "Cena a ponuka",
+      "stock": "Sklad",
+      "promo": "Propagácia",
+      "access": "Členovia a prístup",
+      "compliance": "Súlad",
+      "analytics": "Analytika",
+      "history": "História"
     }
   },
   "scanner": {

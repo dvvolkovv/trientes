@@ -62,16 +62,17 @@ import { ShelfOutForm } from "@/components/warehouse/shelf-out-form";
 import { readCompanyRates } from "@/lib/loyalty/read";
 import { effectiveCashback } from "@/lib/loyalty/rates";
 import { productLadder, ladderProgress } from "@/lib/products/ladder";
-import { unitsForKind } from "@/lib/products/kinds";
+import { countsPieces, unitsForKind } from "@/lib/products/kinds";
 import { ProductLadder } from "@/components/cabinet/product-ladder";
 import { StageStrip } from "@/components/cabinet/stage-strip";
 import { stageStrip } from "@/lib/products/stage-strip";
+import { cardTabHref, pickCardTab, visibleCardTabs, type ProductCardTabFlags } from "@/lib/products/card-tabs";
 import { readProductStageFacts } from "@/lib/products/stages-read";
 import { ProductAudioStudio } from "@/components/product/audio-studio";
 import { readAudioState } from "@/lib/products/audio-read";
 import { readStoredCheck } from "@/lib/products/ai-check-run";
 import { CabinetBackButton } from "@/components/cabinet/back-button";
-import { ADMIN_BUTTON, ADMIN_BUTTON_SECONDARY } from "@/lib/admin-ui";
+import { ADMIN_BUTTON, ADMIN_BUTTON_SECONDARY, ADMIN_TAB, ADMIN_TAB_STRIP, adminChoiceLook } from "@/lib/admin-ui";
 import { VariantsManager, VariantValuesForm, type AxisFieldView, type VariantRow } from "@/components/product/variants-manager";
 import { CourseStudio } from "@/components/product/course-studio";
 import { readCourseGrants, readLessons } from "@/lib/courses/read";
@@ -124,7 +125,7 @@ export default async function CompanyProductEditor({
   searchParams,
 }: {
   params: Promise<{ locale: string; id: string; productId: string }>;
-  searchParams: Promise<{ draft?: string; sell?: string }>;
+  searchParams: Promise<{ draft?: string; sell?: string; tab?: string }>;
 }) {
   const { locale, id, productId } = await params;
   const sp = await searchParams;
@@ -477,14 +478,14 @@ export default async function CompanyProductEditor({
       product && product.publishedAt === null && !product.parentId && gate === "direct" && product.createdByCompanyId === company.id
         ? `${companyBase}/products/${product.id}/publish`
         : undefined,
-    price: canEditSection(permissions, "pricing") ? "#offer" : undefined,
+    price: canEditSection(permissions, "pricing") && product ? cardTabHref(`${companyBase}/products/${product.id}`, "offer", "offer") : undefined,
     payment: role === "OWNER" ? `${companyBase}/payments` : undefined,
     warehouse: canEditSection(permissions, "warehouses") ? `${companyBase}/warehouses` : undefined,
     shelf:
       // Форма «выложить на полку» стоит внутри блока цены: без права на цену якорь
       // вёл бы в пустоту, и тогда шаг ведёт в склады.
-      shelfOut && shelfOut.sources.length > 0 && shelfOut.shelves.length > 0 && canEditSection(permissions, "pricing")
-        ? "#stock"
+      shelfOut && shelfOut.sources.length > 0 && shelfOut.shelves.length > 0 && canEditSection(permissions, "pricing") && product
+        ? cardTabHref(`${companyBase}/products/${product.id}`, "stock", "stock")
         : canEditSection(permissions, "warehouses")
           ? `${companyBase}/warehouses`
           : undefined,
@@ -603,6 +604,38 @@ export default async function CompanyProductEditor({
       ])
     : [[], []];
 
+  // Карточка вкладками (слайс IR). Флаги — те же условия, которыми разделы рисуются
+  // ниже: вкладка без единого раздела не показывается вовсе (правило BI).
+  const offerShown = Boolean(
+    product &&
+      canEditSection(permissions, "pricing") &&
+      (accessView === null || accessView.state === "allow" || offer !== null),
+  );
+  const stockShown = offerShown && Boolean(product && countsPieces(product.kind));
+  const exportShown = Boolean(product && accessActor && canEditSection(permissions, "products"));
+  const tabFlags: ProductCardTabFlags = {
+    passport: true,
+    offer:
+      offerShown ||
+      Boolean(product && activeRecall && offer) ||
+      Boolean(product && accessView && canEditSection(permissions, "pricing")) ||
+      Boolean(product && buyerPrice && canSeeSection(permissions, "pricing")) ||
+      Boolean(product && accessActor && canSeeSection(permissions, "pricing")),
+    stock: stockShown,
+    promo: offerShown,
+    access: Boolean(product),
+    compliance:
+      compliance.length > 0 ||
+      Boolean(product && product.ownerCompanyId === company.id && canEditSection(permissions, "products")) ||
+      (exportShown && Boolean(exportBlock)) ||
+      Boolean(product && accessActor && canEditSection(permissions, "products")),
+    analytics: Boolean(product && (insightsFor || supplyActor)),
+    history: Boolean(product && (history.length > 0 || (owned && revisions.length > 0))),
+  };
+  const tabs = visibleCardTabs(tabFlags);
+  const tab = pickCardTab(sp.tab, tabs);
+  const productBase = `${companyBase}/products/${product!.id}`;
+
   return (
     <main className="max-w-[900px] mx-auto px-4 md:px-12 py-10">
       <div className="mb-4">
@@ -643,7 +676,26 @@ export default async function CompanyProductEditor({
 
       {strip ? <StageStrip strip={strip} hrefs={stripHrefs} /> : null}
 
-      {gate === "forbidden" ? (
+      {tabs.length > 1 ? (
+        <nav className={`${ADMIN_TAB_STRIP} mt-6 -mx-4 md:mx-0`} aria-label={t("cardTabs.label")}>
+          {tabs.map((key) => {
+            const look = adminChoiceLook(null, key === tab);
+            return (
+              <Link
+                key={key}
+                href={cardTabHref(productBase, key)}
+                aria-current={key === tab ? "page" : undefined}
+                className={`${ADMIN_TAB} ${look.className}`}
+                scroll={false}
+              >
+                {t(`cardTabs.${key}`)}
+              </Link>
+            );
+          })}
+        </nav>
+      ) : null}
+
+      {tab !== "passport" ? null : gate === "forbidden" ? (
         <p className="text-sm text-muted border border-hairline rounded-md p-3">{t(`error.forbidden`)}</p>
       ) : (
         <ProductForm
@@ -679,7 +731,7 @@ export default async function CompanyProductEditor({
         />
       )}
 
-      {ladder ? (
+      {tab === "passport" && ladder ? (
         <div className="mt-8">
           <ProductLadder
             steps={ladder}
@@ -697,7 +749,7 @@ export default async function CompanyProductEditor({
 
       {/* Аудиоверсия паспорта по главам (ТЗ WPP 5.1, слайс DL). Охраняется правом на
           паспорт, а не на рекламу: это описание вещи, а не обращение к покупателю. */}
-      {product && gate === "direct" ? (
+      {tab === "passport" && product && gate === "direct" ? (
         <section className="mt-10 border border-hairline rounded-lg p-4">
           <h2 className="text-xs uppercase tracking-[0.2em] text-muted mb-3">{t("audio.heading")}</h2>
           <ProductAudioStudio
@@ -719,7 +771,7 @@ export default async function CompanyProductEditor({
 
       {/* Отзыв партии глазами продавца (слайс DV): цена ушла с витрины не по его паузе, и
           сказать об этом надо там, где он её правит (правило BG — кнопка не гаснет молча). */}
-      {product && activeRecall && offer ? (
+      {tab === "offer" && product && activeRecall && offer ? (
         <RecallSellerNotice
           recallId={activeRecall.id}
           companyId={company.id}
@@ -741,7 +793,7 @@ export default async function CompanyProductEditor({
           Одобренное **с условиями** разрешение блок тоже показывает: условия — часть
           решения производителя, и после одобрения они пропадали с экрана совсем
           (поймано живым прогоном). */}
-      {product &&
+      {tab === "offer" && product &&
       accessView &&
       (accessView.state !== "allow" || accessView.request?.conditions) &&
       canEditSection(permissions, "pricing") ? (
@@ -770,7 +822,7 @@ export default async function CompanyProductEditor({
           почему применена»). Прайс виден продавцу, у которого есть **основание покупать**:
           предложение, одобренная заявка EF или место в списке дилеров — иначе оптовая цена
           была бы открыта каждому, кто нашёл карточку. */}
-      {product && buyerPrice && canSeeSection(permissions, "pricing") ? (
+      {tab === "offer" && product && buyerPrice && canSeeSection(permissions, "pricing") ? (
         <section className="mt-10 border border-hairline rounded-lg p-4">
           <h2 className="text-xs uppercase tracking-[0.2em] text-muted mb-3">{t("wholesale.selfHeading")}</h2>
           <WholesaleSelf
@@ -788,7 +840,7 @@ export default async function CompanyProductEditor({
 
       {/* Предложение охраняется разделом «цена и кэшбэк», а не правом на паспорт:
           маркетолог правит цену, не правя свойств вещи, и наоборот (слайс BE). */}
-      {product && canEditSection(permissions, "pricing") && (accessView === null || accessView.state === "allow" || offer !== null) ? (
+      {tab === "offer" && product && canEditSection(permissions, "pricing") && (accessView === null || accessView.state === "allow" || offer !== null) ? (
         <section id="offer" className="mt-10 scroll-mt-20 border border-hairline rounded-lg p-4">
           <h2 className="text-xs uppercase tracking-[0.2em] text-muted mb-3">{t("offerHeading")}</h2>
           {/* Цена и ставка — свойства продавца, а не паспорта: правятся там же, где товар. */}
@@ -908,10 +960,13 @@ export default async function CompanyProductEditor({
             />
           ) : null}
 
-          {/* Акция по этому предложению (ТЗ WPP 25.1, слайс EU): уценка на срок там же,
-              где ставится цена, — две двери к одному числу разошлись бы (правило BI). */}
-          <div className="mt-4 pt-4 border-t border-hairline">
-            <h3 className="text-xs uppercase tracking-[0.2em] text-muted mb-2">{tSale("heading")}</h3>
+        </section>
+      ) : null}
+      {/* Акция по этому предложению (ТЗ WPP 25.1, слайс EU) — вкладка «Продвижение»:
+          уценка на срок, рядом с кэшбэком и рекомендациями (слайс IR). */}
+      {tab === "promo" && product && offerShown ? (
+        <section id="promo" className="mt-10 scroll-mt-20 border border-hairline rounded-lg p-4">
+          <h2 className="text-xs uppercase tracking-[0.2em] text-muted mb-3">{tSale("heading")}</h2>
             <SaleManager
               companyId={company.id}
               productId={product.id}
@@ -941,10 +996,14 @@ export default async function CompanyProductEditor({
               promosHref={`/${locale}/cabinet/companies/${company.id}/promos`}
               locale={locale}
             />
-          </div>
+        </section>
+      ) : null}
 
-          <div id="stock" className="mt-4 pt-4 scroll-mt-20 border-t border-hairline">
-            <h3 className="text-xs uppercase tracking-[0.2em] text-muted mb-2">{t("stockHeading")}</h3>
+      {/* Наличие (слайс IR): склады, полки и «выложить на полку» — своей вкладкой, а не
+          хвостом блока цены. У услуги, занятия и абонемента склада нет (правило BC). */}
+      {tab === "stock" && product && stockShown ? (
+        <section id="stock" className="mt-10 scroll-mt-20 border border-hairline rounded-lg p-4">
+          <h2 className="text-xs uppercase tracking-[0.2em] text-muted mb-3">{t("stockHeading")}</h2>
             {stock && stock.byWarehouse.length > 0 ? (
               <ul className="text-[13px] flex flex-col gap-1">
                 {stock.byWarehouse.map((row) => (
@@ -983,16 +1042,16 @@ export default async function CompanyProductEditor({
             >
               {t("toWarehouses")}
             </Link>
-          </div>
         </section>
       ) : null}
+
 
       {/* Соответствие по странам (ТЗ WPP 17, слайс EP): чего не хватает для продажи
           именно в этой стране. Своей секцией, а не внутри блока цены: продавец, который
           только **просит** разрешение на продажу, обязан видеть это до того, как у него
           появится цена (дословно ТЗ). Указатель, а не калитка — продажу гасит экспортный
           блок EG. */}
-      {compliance.length > 0 ? (
+      {tab === "compliance" && compliance.length > 0 ? (
         <section className="mt-10 border border-hairline rounded-lg p-4">
           <h2 className="text-xs uppercase tracking-[0.2em] text-muted mb-3">{tComp("heading")}</h2>
           <p className="text-[13px] text-muted mb-3">{tComp("hint")}</p>
@@ -1003,7 +1062,7 @@ export default async function CompanyProductEditor({
       {/* Жизненный цикл и отзыв партии (ТЗ WPP 12.3, слайс DV) — только **хозяину**
           паспорта: бесхозный правит любое залистованное предприятие, и дать любому из
           них погасить предложения всех остальных значит вручить оружие конкуренту. */}
-      {product && product.ownerCompanyId === company.id && canEditSection(permissions, "products") ? (
+      {tab === "compliance" && product && product.ownerCompanyId === company.id && canEditSection(permissions, "products") ? (
         <LifecycleTools
           productId={product.id}
           companyId={company.id}
@@ -1023,7 +1082,7 @@ export default async function CompanyProductEditor({
       {/* Подтверждения экспертов (ТЗ WPP 5 «Подтверждения», слайс FD) — у **стюарда**:
           просьба означает согласие хозяина на то, что имя эксперта встанет в его паспорт,
           и самостоятельного подтверждения чужого паспорта нет вовсе. */}
-      {product && accessActor && canEditSection(permissions, "products") ? (
+      {tab === "compliance" && product && accessActor && canEditSection(permissions, "products") ? (
         <AttestationTools
           companyId={company.id}
           productId={product.id}
@@ -1047,9 +1106,31 @@ export default async function CompanyProductEditor({
         />
       ) : null}
 
+      {/* Экспортный контроль (слайс EG, ТЗ WPP 9.3) — во вкладке «Соответствие» (слайс IR),
+          тот же распоряжающийся и то же право, что режим доступа продавцов. */}
+      {tab === "compliance" && product && exportShown && exportBlock ? (
+        <section className="mt-10 border border-hairline rounded-lg p-4">
+              <ExportControlForm
+                companyId={company.id}
+                productId={product.id}
+                initial={{
+                  exportClass: exportBlock.exportClass,
+                  exportCodes: exportBlock.exportCodes ?? "",
+                  bannedCountries: exportBlock.bannedCountries,
+                  reviewCountries: exportBlock.reviewCountries,
+                  minAge: exportBlock.minAge === null ? "" : String(exportBlock.minAge),
+                  requiresLicense: exportBlock.requiresLicense,
+                  requiresKyc: exportBlock.requiresKyc,
+                  requiresEndUse: exportBlock.requiresEndUse,
+                  note: exportBlock.note ?? "",
+                }}
+              />
+        </section>
+      ) : null}
+
       {/* Варианты модели (ТЗ WPP 12.1, слайс DT): у модели — список и заведение, у
           варианта — ссылка вверх и значения его осей. */}
-      {product && gate === "direct" && !product.parentId ? (
+      {tab === "passport" && product && gate === "direct" && !product.parentId ? (
         <section className="mt-10 border border-hairline rounded-lg p-4">
           <h2 className="text-xs uppercase tracking-[0.2em] text-muted mb-3">{t("variants.heading")}</h2>
           <p className="text-[13px] text-muted mb-3">{t("variants.hint")}</p>
@@ -1068,7 +1149,7 @@ export default async function CompanyProductEditor({
       {/* Уроки видеокурса (слайс EC). Раздел виден у цифровой позиции и правится тем же
           правом, что паспорт напрямую: файл нельзя положить «на рассмотрение хозяину» —
           он уже занял место на диске. */}
-      {product && isCourseKind(product.kind) && gate === "direct" ? (
+      {tab === "passport" && product && isCourseKind(product.kind) && gate === "direct" ? (
         <section className="mt-10 border border-hairline rounded-lg p-4">
           <h2 className="text-xs uppercase tracking-[0.2em] text-muted mb-3">{tc("heading")}</h2>
           <CourseStudio
@@ -1092,7 +1173,7 @@ export default async function CompanyProductEditor({
         </section>
       ) : null}
 
-      {product && parentRow ? (
+      {tab === "passport" && product && parentRow ? (
         <section className="mt-10 border border-hairline rounded-lg p-4">
           <h2 className="text-xs uppercase tracking-[0.2em] text-muted mb-3">{t("variants.ownHeading")}</h2>
           <p className="text-[13px] text-muted mb-3">
@@ -1114,7 +1195,7 @@ export default async function CompanyProductEditor({
         </section>
       ) : null}
 
-      {product ? (
+      {tab === "access" && product ? (
         <section className="mt-10 border border-hairline rounded-lg p-4">
           <h2 className="text-xs uppercase tracking-[0.2em] text-muted mb-3">{t("approval.heading")}</h2>
           {/* Указатель, а не калитка (ТЗ 13.3, слайс EE): правка блока под согласованием
@@ -1141,7 +1222,7 @@ export default async function CompanyProductEditor({
       {/* Рабочее пространство паспорта (ТЗ WPP 6.1, слайс FF) — указатель на свою
           страницу: полнота по блокам, заметки на блоках и задачи этой позиции. Видят его
           те, кто в нём работает: команда стюарда и подключённый участник. */}
-      {product && (stewardCompanyId(product) === company.id || membership) ? (
+      {tab === "access" && product && (stewardCompanyId(product) === company.id || membership) ? (
         <section className="mt-10 border border-hairline rounded-lg p-4">
           <h2 className="text-xs uppercase tracking-[0.2em] text-muted mb-3">{t("workspacePointer.heading")}</h2>
           <p className="text-[13px] text-muted">{t("workspacePointer.hint")}</p>
@@ -1156,7 +1237,7 @@ export default async function CompanyProductEditor({
 
       {/* Этикетки на упаковку (ТЗ WPP 13А.1, слайс FA) — указатель на свою страницу: QR
           паспорта и QR каждой партии, лист под печать. */}
-      {product ? (
+      {tab === "passport" && product ? (
         <section className="mt-10 border border-hairline rounded-lg p-4">
           <h2 className="text-xs uppercase tracking-[0.2em] text-muted mb-3">{t("labels.heading")}</h2>
           <p className="text-[13px] text-muted">{t("labels.hint")}</p>
@@ -1171,7 +1252,7 @@ export default async function CompanyProductEditor({
 
       {/* Аналитика (слайс EL, ТЗ WPP 12.8) — указатель на свою страницу: чисел там много,
           и форме правки они не место. */}
-      {product && insightsFor ? (
+      {tab === "analytics" && product && insightsFor ? (
         <section className="mt-10 border border-hairline rounded-lg p-4">
           <h2 className="text-xs uppercase tracking-[0.2em] text-muted mb-3">{t("insights.heading")}</h2>
           <p className="text-[13px] text-muted">
@@ -1189,7 +1270,7 @@ export default async function CompanyProductEditor({
       {/* Закупки по этой позиции (слайс EW, ТЗ WPP 15.5 п. 4) — указатель на свою
           страницу: паспорт это канал связи с производителем, и история заказов с
           перепиской живёт там, а не в форме правки. */}
-      {product && supplyActor ? (
+      {tab === "analytics" && product && supplyActor ? (
         <section className="mt-10 border border-hairline rounded-lg p-4">
           <h2 className="text-xs uppercase tracking-[0.2em] text-muted mb-3">{t("supply.heading")}</h2>
           <p className="text-[13px] text-muted">
@@ -1207,7 +1288,7 @@ export default async function CompanyProductEditor({
       {/* Оптовый прайс производителя (слайс EQ, ТЗ WPP 18). Ведёт его `pricing: EDIT`
           стюарда: кто ставит цену, тот и объявляет условия (правило BE). У бесхозного
           опубликованного паспорта прайса нет ни у кого — распоряжаться им некому. */}
-      {product && accessActor && canSeeSection(permissions, "pricing") ? (
+      {tab === "offer" && product && accessActor && canSeeSection(permissions, "pricing") ? (
         <section className="mt-10 border border-hairline rounded-lg p-4">
           <h2 className="text-xs uppercase tracking-[0.2em] text-muted mb-3">{t("wholesale.heading")}</h2>
           {canEditSection(permissions, "pricing") ? (
@@ -1245,7 +1326,7 @@ export default async function CompanyProductEditor({
 
       {/* Доступ продавцов (слайс EF, ТЗ WPP 9.2). Раздел только у распоряжающегося: у
           опубликованного бесхозного паспорта режимом не управляет никто. */}
-      {product && accessActor && canEditSection(permissions, "products") ? (
+      {tab === "access" && product && accessActor && canEditSection(permissions, "products") ? (
         <section className="mt-10 border border-hairline rounded-lg p-4">
           <h2 className="text-xs uppercase tracking-[0.2em] text-muted mb-3">{t("access.heading")}</h2>
           <AccessManager
@@ -1276,31 +1357,10 @@ export default async function CompanyProductEditor({
             }))}
             dealers={dealers.map((d) => ({ id: d.id, companyName: d.companyName, note: d.note }))}
           />
-          {/* Экспортный контроль (слайс EG, ТЗ WPP 9.3) — тот же распоряжающийся и тот же
-              раздел: режим доступа и страны продаж это одно решение о продажах. */}
-          {exportBlock ? (
-            <div className="mt-4">
-              <ExportControlForm
-                companyId={company.id}
-                productId={product.id}
-                initial={{
-                  exportClass: exportBlock.exportClass,
-                  exportCodes: exportBlock.exportCodes ?? "",
-                  bannedCountries: exportBlock.bannedCountries,
-                  reviewCountries: exportBlock.reviewCountries,
-                  minAge: exportBlock.minAge === null ? "" : String(exportBlock.minAge),
-                  requiresLicense: exportBlock.requiresLicense,
-                  requiresKyc: exportBlock.requiresKyc,
-                  requiresEndUse: exportBlock.requiresEndUse,
-                  note: exportBlock.note ?? "",
-                }}
-              />
-            </div>
-          ) : null}
         </section>
       ) : null}
 
-      {product && canInvite ? (
+      {tab === "access" && product && canInvite ? (
         <section className="mt-10 border border-hairline rounded-lg p-4">
           <h2 className="text-xs uppercase tracking-[0.2em] text-muted mb-3">{t("members.heading")}</h2>
           <MembersManager
@@ -1324,7 +1384,7 @@ export default async function CompanyProductEditor({
         </section>
       ) : null}
 
-      {product && membership ? (
+      {tab === "access" && product && membership ? (
         <section className="mt-10 border border-hairline rounded-lg p-4">
           <h2 className="text-xs uppercase tracking-[0.2em] text-muted mb-3">{t("members.mineHeading")}</h2>
           <MemberSelfBlock
@@ -1335,7 +1395,7 @@ export default async function CompanyProductEditor({
         </section>
       ) : null}
 
-      {product && owned && revisions.length > 0 ? (
+      {tab === "history" && product && owned && revisions.length > 0 ? (
         <section className="mt-10">
           <h2 className="text-xs uppercase tracking-[0.2em] text-muted mb-3">{t("revisionsHeading")}</h2>
           <RevisionsInbox
@@ -1350,7 +1410,7 @@ export default async function CompanyProductEditor({
         </section>
       ) : null}
 
-      {product && history.length > 0 ? (
+      {tab === "history" && product && history.length > 0 ? (
         <section className="mt-10">
           <h2 className="text-xs uppercase tracking-[0.2em] text-muted mb-3">{t("historyHeading")}</h2>
           <ProductHistory

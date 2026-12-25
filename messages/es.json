@@ -7957,6 +7957,17 @@
       },
       "stopped": "Tu oferta existe, pero los compradores no la ven: está en pausa, retirada o a la espera del permiso del fabricante. Los detalles están en la sección de precio.",
       "allDone": "Todo está listo: el producto está en venta y los pagos están conectados."
+    },
+    "cardTabs": {
+      "label": "Secciones de la ficha de producto",
+      "passport": "Pasaporte",
+      "offer": "Precio y oferta",
+      "stock": "Existencias",
+      "promo": "Promoción",
+      "access": "Miembros y acceso",
+      "compliance": "Cumplimiento normativo",
+      "analytics": "Analítica",
+      "history": "Historial"
     }
   },
   "scanner": {

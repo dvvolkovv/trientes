@@ -7957,6 +7957,17 @@
       },
       "stopped": "Teklifiniz mevcut, ancak alıcılar görmüyor: duraklatıldı, geri çağrıldı veya üreticinin izni bekleniyor. Ayrıntılar fiyat bölümünde.",
       "allDone": "Her şey ayarlandı: ürün satışta ve ödemeler bağlı."
+    },
+    "cardTabs": {
+      "label": "Ürün kartı bölümleri",
+      "passport": "Pasaport",
+      "offer": "Fiyat ve teklif",
+      "stock": "Stok",
+      "promo": "Promosyon",
+      "access": "Üyeler ve erişim",
+      "compliance": "Uyumluluk",
+      "analytics": "Analitik",
+      "history": "Geçmiş"
     }
   },
   "scanner": {

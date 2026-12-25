@@ -7957,6 +7957,17 @@
       },
       "stopped": "Your offer exists, but buyers do not see it: it is paused, recalled or awaiting the maker's permission. Details are in the price section.",
       "allDone": "Everything is set: the product is on sale, and payments are connected."
+    },
+    "cardTabs": {
+      "label": "Product card sections",
+      "passport": "Passport",
+      "offer": "Price and offer",
+      "stock": "Stock",
+      "promo": "Promotion",
+      "access": "Members and access",
+      "compliance": "Compliance",
+      "analytics": "Analytics",
+      "history": "History"
     }
   },
   "scanner": {

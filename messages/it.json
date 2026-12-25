@@ -7957,6 +7957,17 @@
       },
       "stopped": "La tua offerta esiste, ma gli acquirenti non la vedono: è in pausa, ritirata o in attesa dell'autorizzazione del produttore. I dettagli sono nella sezione del prezzo.",
       "allDone": "È tutto pronto: il prodotto è in vendita e i pagamenti sono collegati."
+    },
+    "cardTabs": {
+      "label": "Sezioni della scheda prodotto",
+      "passport": "Passaporto",
+      "offer": "Prezzo e offerta",
+      "stock": "Giacenza",
+      "promo": "Promozione",
+      "access": "Membri e accesso",
+      "compliance": "Compliance",
+      "analytics": "Analisi",
+      "history": "Cronologia"
     }
   },
   "scanner": {

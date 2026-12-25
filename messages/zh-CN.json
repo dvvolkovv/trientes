@@ -7957,6 +7957,17 @@
       },
       "stopped": "你的报价已存在，但买家看不到：当前已暂停、被撤回或正在等待生产方授权。详情见价格部分。",
       "allDone": "一切就绪：商品已在售，收款也已连接。"
+    },
+    "cardTabs": {
+      "label": "产品卡片分区",
+      "passport": "基本信息",
+      "offer": "价格与报价",
+      "stock": "库存",
+      "promo": "促销",
+      "access": "成员与访问权限",
+      "compliance": "合规",
+      "analytics": "分析",
+      "history": "历史记录"
     }
   },
   "scanner": {

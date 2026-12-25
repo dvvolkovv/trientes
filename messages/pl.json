@@ -7957,6 +7957,17 @@
       },
       "stopped": "Twoja oferta istnieje, ale kupujący jej nie widzą: jest wstrzymana, wycofana lub czeka na zgodę producenta. Szczegóły są w sekcji ceny.",
       "allDone": "Wszystko ustawione: produkt jest w sprzedaży, a płatności są podłączone."
+    },
+    "cardTabs": {
+      "label": "Sekcje karty produktu",
+      "passport": "Paszport",
+      "offer": "Cena i oferta",
+      "stock": "Stan magazynowy",
+      "promo": "Promocja",
+      "access": "Członkowie i dostęp",
+      "compliance": "Zgodność",
+      "analytics": "Analityka",
+      "history": "Historia"
     }
   },
   "scanner": {

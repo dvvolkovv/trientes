@@ -7957,6 +7957,17 @@
       },
       "stopped": "Dein Angebot existiert, aber Käufer sehen es nicht: Es ist pausiert, zurückgerufen oder wartet auf die Freigabe des Herstellers. Details findest du im Preisabschnitt.",
       "allDone": "Alles ist eingerichtet: Das Produkt ist im Verkauf und Zahlungen sind verbunden."
+    },
+    "cardTabs": {
+      "label": "Produktkartensektionen",
+      "passport": "Pass",
+      "offer": "Preis und Angebot",
+      "stock": "Bestand",
+      "promo": "Aktion",
+      "access": "Mitglieder und Zugriff",
+      "compliance": "Compliance",
+      "analytics": "Analysen",
+      "history": "Verlauf"
     }
   },
   "scanner": {

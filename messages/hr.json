@@ -7957,6 +7957,17 @@
       },
       "stopped": "Vaša ponuda postoji, ali je kupci ne vide: pauzirana je, povučena ili čeka dopuštenje proizvođača. Pojedinosti su u odjeljku za cijenu.",
       "allDone": "Sve je postavljeno: proizvod je u prodaji i plaćanja su povezana."
+    },
+    "cardTabs": {
+      "label": "Sekcije kartice proizvoda",
+      "passport": "Putovnica",
+      "offer": "Cijena i ponuda",
+      "stock": "Zaliha",
+      "promo": "Promocija",
+      "access": "Članovi i pristup",
+      "compliance": "Usklađenost",
+      "analytics": "Analitika",
+      "history": "Povijest"
     }
   },
   "scanner": {
