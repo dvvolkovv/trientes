@@ -8084,7 +8084,8 @@
     "subtitleServices": "Classes, passes and services of your business.",
     "createClass": "New class",
     "createOther": "Another item: pass, service, goods",
-    "emptyServices": "No classes or services yet."
+    "emptyServices": "No classes or services yet.",
+    "openComposer": "Open the class screen: price, class times, payment"
   },
   "scanner": {
     "open": "Scan",
@@ -15392,7 +15393,7 @@
   "serviceComposer": {
     "crumb": "Services and classes",
     "title": "New class",
-    "subtitle": "Section by section: fill one in and the next opens. The draft is saved after each section.",
+    "subtitle": "One section per screen: fill it in and go on, or jump to any section you have done. The draft is saved after each section.",
     "notListed": "Your business is still under review — you can add classes once it is approved.",
     "edit": "Change",
     "next": "Done — next",
@@ -15529,7 +15530,9 @@
         "forbidden": "You have no right to manage the schedule.",
         "offer_not_found": "Save the price first."
       }
-    }
+    },
+    "back": "Back",
+    "stepOf": "Section {n} of {total}"
   },
   "payoutGuard": {
     "factor": {

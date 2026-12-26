@@ -8084,7 +8084,8 @@
     "subtitleServices": "Clases, pases y servicios de tu negocio.",
     "createClass": "Nueva clase",
     "createOther": "Otro elemento: pase, servicio, productos",
-    "emptyServices": "Aún no hay clases ni servicios."
+    "emptyServices": "Aún no hay clases ni servicios.",
+    "openComposer": "Abrir la pantalla de la clase: precio, horarios de la clase, pago"
   },
   "scanner": {
     "open": "Escanear",
@@ -15392,7 +15393,7 @@
   "serviceComposer": {
     "crumb": "Servicios y clases",
     "title": "Nueva clase",
-    "subtitle": "Sección por sección: completa una y se abrirá la siguiente. El borrador se guarda después de cada sección.",
+    "subtitle": "Una sección por pantalla: complétala y continúa, o salta a cualquier sección que ya hayas hecho. El borrador se guarda después de cada sección.",
     "notListed": "Tu negocio sigue en revisión: podrás añadir clases cuando se apruebe.",
     "edit": "Cambiar",
     "next": "Listo — siguiente",
@@ -15529,7 +15530,9 @@
         "forbidden": "No tienes derecho a gestionar el horario.",
         "offer_not_found": "Guarda primero el precio."
       }
-    }
+    },
+    "back": "Atrás",
+    "stepOf": "Sección {n} de {total}"
   },
   "payoutGuard": {
     "factor": {

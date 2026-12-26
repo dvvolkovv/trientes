@@ -8084,7 +8084,8 @@
     "subtitleServices": "Satovi, paketi i usluge vašeg poslovanja.",
     "createClass": "Novi sat",
     "createOther": "Još jedna stavka: paket, usluga, roba",
-    "emptyServices": "Još nema tečajeva ili usluga."
+    "emptyServices": "Još nema tečajeva ili usluga.",
+    "openComposer": "Otvoriti zaslon tečaja: cijena, termini tečaja, plaćanje"
   },
   "scanner": {
     "open": "Skenirati",
@@ -15392,7 +15393,7 @@
   "serviceComposer": {
     "crumb": "Usluge i satovi",
     "title": "Novi sat",
-    "subtitle": "Korak po korak: ispunite jedan odjeljak i sljedeći će se otvoriti. Nacrt se sprema nakon svakog odjeljka.",
+    "subtitle": "Jedan odjeljak po zaslonu: ispuniti ga i nastaviti dalje ili prijeći na bilo koji odjeljak koji je već dovršen. Skica se sprema nakon svakog odjeljka.",
     "notListed": "Vaše poslovanje je još u provjeri — satove možete dodavati nakon odobrenja.",
     "edit": "Promijeniti",
     "next": "Gotovo — dalje",
@@ -15529,7 +15530,9 @@
         "forbidden": "Nemate pravo upravljati rasporedom.",
         "offer_not_found": "Najprije spremite cijenu."
       }
-    }
+    },
+    "back": "Natrag",
+    "stepOf": "Odjeljak {n} od {total}"
   },
   "payoutGuard": {
     "factor": {

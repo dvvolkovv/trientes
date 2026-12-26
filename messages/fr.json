@@ -8084,7 +8084,8 @@
     "subtitleServices": "Cours, abonnements et services de votre entreprise.",
     "createClass": "Nouveau cours",
     "createOther": "Autre élément : abonnement, service, produits",
-    "emptyServices": "Pas encore de cours ni de services."
+    "emptyServices": "Pas encore de cours ni de services.",
+    "openComposer": "Ouvrir l’écran de cours : prix, horaires des cours, paiement"
   },
   "scanner": {
     "open": "Scanner",
@@ -15392,7 +15393,7 @@
   "serviceComposer": {
     "crumb": "Services et cours",
     "title": "Nouveau cours",
-    "subtitle": "Section par section : remplissez-en une et la suivante s’ouvre. Le brouillon est enregistré après chaque section.",
+    "subtitle": "Une section par écran : remplissez-la puis continuez, ou passez à n’importe quelle section que vous avez déjà faite. Le brouillon est enregistré après chaque section.",
     "notListed": "Votre entreprise est encore en cours de vérification — vous pourrez ajouter des cours une fois qu’elle sera approuvée.",
     "edit": "Modifier",
     "next": "Terminé — suivant",
@@ -15529,7 +15530,9 @@
         "forbidden": "Vous n’avez pas le droit de gérer le planning.",
         "offer_not_found": "Enregistrez d’abord le tarif."
       }
-    }
+    },
+    "back": "Retour",
+    "stepOf": "Section {n} sur {total}"
   },
   "payoutGuard": {
     "factor": {

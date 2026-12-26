@@ -8084,7 +8084,8 @@
     "subtitleServices": "你的商家提供的课程、次卡和服务。",
     "createClass": "新建课程",
     "createOther": "新增其他项目：次卡、服务、商品",
-    "emptyServices": "还没有任何课程或服务。"
+    "emptyServices": "还没有任何课程或服务。",
+    "openComposer": "打开课程页面：价格、上课时间、支付"
   },
   "scanner": {
     "open": "扫描",
@@ -15392,7 +15393,7 @@
   "serviceComposer": {
     "crumb": "服务和课程",
     "title": "新建课程",
-    "subtitle": "分步填写：完成一节，下一节自动打开。每一节完成后都会保存草稿。",
+    "subtitle": "每个页面一个部分：填写后继续，或跳转到你已完成的任何部分。每完成一个部分都会自动保存草稿。",
     "notListed": "你的商家仍在审核中 — 审核通过后即可添加课程。",
     "edit": "修改",
     "next": "完成 — 下一步",
@@ -15529,7 +15530,9 @@
         "forbidden": "你无权管理该日程。",
         "offer_not_found": "请先保存价格。"
       }
-    }
+    },
+    "back": "返回",
+    "stepOf": "第 {n} 部分，共 {total} 部分"
   },
   "payoutGuard": {
     "factor": {

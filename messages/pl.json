@@ -8084,7 +8084,8 @@
     "subtitleServices": "Zajęcia, karnety i usługi Twojego biznesu.",
     "createClass": "Nowe zajęcia",
     "createOther": "Inny element: karnet, usługa, towar",
-    "emptyServices": "Nie masz jeszcze żadnych zajęć ani usług."
+    "emptyServices": "Nie masz jeszcze żadnych zajęć ani usług.",
+    "openComposer": "Otwórz ekran zajęć: cena, terminy zajęć, płatność"
   },
   "scanner": {
     "open": "Skanuj",
@@ -15392,7 +15393,7 @@
   "serviceComposer": {
     "crumb": "Usługi i zajęcia",
     "title": "Nowe zajęcia",
-    "subtitle": "Sekcja po sekcji: wypełnij jedną, a otworzy się następna. Szkic zapisuje się po każdej sekcji.",
+    "subtitle": "Jedna sekcja na ekran: wypełnij ją i przejdź dalej albo przejdź do dowolnej ukończonej sekcji. Szkic jest zapisywany po każdej sekcji.",
     "notListed": "Twój biznes jest nadal w trakcie weryfikacji — możesz dodać zajęcia, gdy zostanie zatwierdzony.",
     "edit": "Zmień",
     "next": "Gotowe — dalej",
@@ -15529,7 +15530,9 @@
         "forbidden": "Nie masz uprawnień do zarządzania grafikiem.",
         "offer_not_found": "Najpierw zapisz cenę."
       }
-    }
+    },
+    "back": "Wstecz",
+    "stepOf": "Sekcja {n} z {total}"
   },
   "payoutGuard": {
     "factor": {

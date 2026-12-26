@@ -8084,7 +8084,8 @@
     "subtitleServices": "Lekcie, permanentky a služby vášho biznisu.",
     "createClass": "Nová lekcia",
     "createOther": "Iná položka: permanentka, služba, tovar",
-    "emptyServices": "Zatiaľ nemáte žiadne hodiny ani služby."
+    "emptyServices": "Zatiaľ nemáte žiadne hodiny ani služby.",
+    "openComposer": "Otvorte obrazovku kurzu: cena, časy lekcií, platba"
   },
   "scanner": {
     "open": "Skenovať",
@@ -15392,7 +15393,7 @@
   "serviceComposer": {
     "crumb": "Služby a lekcie",
     "title": "Nová lekcia",
-    "subtitle": "Krok za krokom: vyplňte jednu sekciu a ďalšia sa otvorí. Koncept sa ukladá po každej sekcii.",
+    "subtitle": "Jedna sekcia na obrazovke: vyplňte ju a pokračujte, alebo preskočte na ľubovoľnú už hotovú sekciu. Koncept sa ukladá po každej sekcii.",
     "notListed": "Váš biznis je ešte v procese schvaľovania — lekcie môžete pridať, keď bude schválený.",
     "edit": "Zmeniť",
     "next": "Hotovo — ďalej",
@@ -15529,7 +15530,9 @@
         "forbidden": "Nemáte oprávnenie spravovať rozvrh.",
         "offer_not_found": "Najprv uložte cenu."
       }
-    }
+    },
+    "back": "Späť",
+    "stepOf": "Sekcia {n} z {total}"
   },
   "payoutGuard": {
     "factor": {

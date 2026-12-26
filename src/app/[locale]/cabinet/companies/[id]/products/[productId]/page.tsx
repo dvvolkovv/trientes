@@ -38,7 +38,7 @@ import { emptyOfferInitial } from "@/lib/products/offer-defaults";
 import { ProductForm } from "@/components/product/product-form";
 import { ProductWizard, type WizardTarget } from "@/components/product/wizard";
 import { offerInitialFromRow } from "@/lib/products/offer-initial";
-import { servicesFirst } from "@/lib/products/section-kind";
+import { classesComposerOpen, opensInComposer, servicesFirst } from "@/lib/products/section-kind";
 import { imageAiEnabled } from "@/lib/products/image-ai";
 import { imageUsage } from "@/lib/products/image-jobs";
 import { readWarehouses } from "@/lib/warehouse/read";
@@ -691,6 +691,18 @@ export default async function CompanyProductEditor({
       ) : null}
 
       {strip ? <StageStrip strip={strip} hrefs={stripHrefs} /> : null}
+      {/* Занятие ведётся своим экраном (вариант B, 26.12): там цена, время занятий и оплата
+          одним путём. Отсюда к нему дверь, иначе расписание из карточки не найти. */}
+      {product &&
+      gate === "direct" &&
+      canEditSection(permissions, "pricing") &&
+      canEditSection(permissions, "classes") &&
+      classesComposerOpen(company.activities) &&
+      opensInComposer({ kind: product.kind, parentId: product.parentId, variantCount: variants.length }) ? (
+        <Link href={`${companyBase}/services/new?draft=${product.id}`} className={`${ADMIN_BUTTON} mb-6`}>
+          {t("openComposer")}
+        </Link>
+      ) : null}
 
       {tabs.length > 1 ? (
         <nav className={`${ADMIN_TAB_STRIP} mt-6 -mx-4 md:mx-0`} aria-label={t("cardTabs.label")}>

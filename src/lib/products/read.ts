@@ -669,6 +669,7 @@ export async function readCompanyProducts(companyId: string, take = 100) {
       variantValues: true,
       updatedAt: true,
       parent: { select: { slug: true, name: true, photos: true } },
+      _count: { select: { variants: true } },
     },
   });
   return rows.map((r) => ({

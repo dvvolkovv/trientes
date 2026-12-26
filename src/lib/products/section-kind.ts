@@ -21,3 +21,12 @@ export function classesComposerOpen(activities: readonly string[] | null | undef
 export function tileLabelKey(key: string, activities: readonly string[] | null | undefined): string {
   return key === "products" && servicesFirst(activities) ? "productsServicesTile" : `tiles.${key}`;
 }
+
+/**
+ * Открывается ли позиция в экране занятия (вариант B, 26.12), а не в общей форме паспорта.
+ * Только самостоятельное занятие: у вида (DY) и у модели с видами цена и расписание живут
+ * у каждого вида, и экран одного занятия показал бы их неверно.
+ */
+export function opensInComposer(p: { kind: string; parentId: string | null; variantCount: number }): boolean {
+  return p.kind === "CLASS" && p.parentId === null && p.variantCount === 0;
+}

@@ -8084,7 +8084,8 @@
     "subtitleServices": "Lezioni, abbonamenti e servizi della tua attività.",
     "createClass": "Nuova lezione",
     "createOther": "Altro elemento: abbonamento, servizio, beni",
-    "emptyServices": "Nessuna lezione o servizio al momento."
+    "emptyServices": "Nessuna lezione o servizio al momento.",
+    "openComposer": "Apri la schermata della lezione: prezzo, orari della lezione, pagamento"
   },
   "scanner": {
     "open": "Scansiona",
@@ -15392,7 +15393,7 @@
   "serviceComposer": {
     "crumb": "Servizi e lezioni",
     "title": "Nuova lezione",
-    "subtitle": "Sezione per sezione: compila una sezione e si aprirà la successiva. La bozza viene salvata dopo ogni sezione.",
+    "subtitle": "Una sezione per schermata: compilala e prosegui, oppure salta a qualsiasi sezione che hai già completato. La bozza viene salvata dopo ogni sezione.",
     "notListed": "La tua attività è ancora in revisione — potrai aggiungere lezioni una volta approvata.",
     "edit": "Modifica",
     "next": "Fatto — avanti",
@@ -15529,7 +15530,9 @@
         "forbidden": "Non hai il permesso di gestire il calendario.",
         "offer_not_found": "Prima salva il prezzo."
       }
-    }
+    },
+    "back": "Indietro",
+    "stepOf": "Sezione {n} di {total}"
   },
   "payoutGuard": {
     "factor": {

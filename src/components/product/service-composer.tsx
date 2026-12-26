@@ -165,8 +165,19 @@ export function ServiceComposer({
     publish: published,
   };
   const firstTodo = SECTIONS.findIndex((s) => !done[s.key]);
-  const [open, setOpen] = useState<number>(firstTodo < 0 ? -1 : firstTodo);
-  const unlockedUpTo = firstTodo < 0 ? SECTIONS.length - 1 : firstTodo;
+  // Вариант B (согласован владельцем 26.12): один раздел на экране, сверху полоса и
+  // плитки разделов. Открыт всегда ровно один — у экрана на раздел «свёрнутого всё» нет.
+  const [open, setOpenRaw] = useState<number>(firstTodo < 0 ? SECTIONS.length - 1 : firstTodo);
+  const setOpen = (i: number) => {
+    setOpenRaw(i);
+    // Новый раздел начинается сверху: иначе на телефоне человек оказывается в середине
+    // чужой формы и не видит её заголовка.
+    if (typeof window !== "undefined") window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+  // Запирать есть смысл, только пока занятия ещё нет: без строки паспорта цене и времени
+  // занятий некуда лечь. У заведённого занятия открыто всё — иначе человек, пришедший
+  // добавить расписание, упирался в «сначала выберите направление» (живой прогон 26.12).
+  const unlockedUpTo = passport ? SECTIONS.length - 1 : firstTodo < 0 ? SECTIONS.length - 1 : firstTodo;
 
   const dayLabel = (d: WeekdayKey) => tw(`weekday.${d}`);
   const runsLabel = (runs: [WeekdayKey, WeekdayKey][]) =>
@@ -174,13 +185,9 @@ export function ServiceComposer({
 
   function advance(from: number) {
     setError(null);
-    // Следующим открывается первый незаполненный после этого; всё заполнено — ничего.
-    const next = SECTIONS.findIndex((s, i) => i > from && !doneAfter(s.key));
-    setOpen(next);
+    // «Дальше» ведёт в следующий раздел по порядку — экран на раздел (вариант B).
+    setOpen(Math.min(from + 1, SECTIONS.length - 1));
   }
-  // `done` выше считан до записи; после удачной записи раздел уже пройден.
-  let justDone: SectionKey | null = null;
-  const doneAfter = (k: SectionKey) => done[k] || k === justDone;
 
   // ——— записи разделов ———
   function savePassport(i: number) {
@@ -199,10 +206,7 @@ export function ServiceComposer({
         // Адрес возврата: перезагрузка страницы не теряет черновик (приём `?draft=` DK).
         window.history.replaceState(null, "", `?draft=${created.id}`);
       }
-      if (SECTIONS[i].key === "details") {
-        setDetailsDone(true);
-        justDone = "details";
-      } else justDone = SECTIONS[i].key;
+      if (SECTIONS[i].key === "details") setDetailsDone(true);
       advance(i);
     });
   }
@@ -232,7 +236,6 @@ export function ServiceComposer({
         return;
       }
       setOfferSaved(true);
-      justDone = "price";
       advance(i);
     });
   }
@@ -273,7 +276,6 @@ export function ServiceComposer({
       }
       setBlocks([]);
       router.refresh();
-      justDone = "when";
       advance(i);
     });
   }
@@ -289,7 +291,6 @@ export function ServiceComposer({
         return;
       }
       setPayDone(true);
-      justDone = "pay";
       advance(i);
       if (passport) void loadPreflight(passport.id);
     });
@@ -341,41 +342,51 @@ export function ServiceComposer({
   return (
     <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
       <div className="min-w-0 space-y-3">
-        <Path done={done} onlineOk={onlineOk} />
+        <div className="space-y-2">
+          <div className="flex gap-1" aria-hidden>
+            {SECTIONS.map((s, i) => (
+              <span
+                key={s.key}
+                className={`h-1.5 flex-1 rounded-full ${i === open ? "bg-accent" : done[s.key] ? "bg-accent/60" : "bg-hairline"}`}
+              />
+            ))}
+          </div>
+          <p className="text-[12.5px] text-muted">{t("stepOf", { n: open + 1, total: SECTIONS.length })}</p>
+          <div className="flex flex-wrap gap-2" role="tablist">
+            {SECTIONS.map((s, i) => {
+              const locked = i > unlockedUpTo && !done[s.key];
+              const look = adminChoiceLook(null, i === open);
+              return (
+                <button
+                  key={s.key}
+                  type="button"
+                  role="tab"
+                  aria-selected={i === open}
+                  disabled={locked}
+                  title={locked ? t("locked", { n: unlockedUpTo + 1 }) : undefined}
+                  onClick={() => setOpen(i)}
+                  className={`${ADMIN_PILL} ${look.className} ${locked ? "opacity-45" : ""}`}
+                >
+                  {done[s.key] && i !== open ? "✓ " : ""}
+                  {t(`${s.key}.title`)}
+                </button>
+              );
+            })}
+          </div>
+        </div>
         {SECTIONS.map((s, i) => {
-          const isOpen = open === i;
-          // Заперт только незаполненный раздел дальше первого незаполненного: к пройденному
-          // вернуться можно всегда (поймано живым прогоном IY).
-          const locked = i > unlockedUpTo && !done[s.key];
+          if (i !== open) return null;
+          const isOpen = true;
           const ok = done[s.key];
           return (
-            <section
-              key={s.key}
-              className={`rounded-[18px] border bg-card ${isOpen ? "border-accent/50" : "border-hairline"} ${locked ? "opacity-55" : ""}`}
-            >
-              <button
-                type="button"
-                className="flex min-h-16 w-full items-center gap-3 p-4 text-start"
-                disabled={locked}
-                aria-expanded={isOpen}
-                onClick={() => setOpen(isOpen ? -1 : i)}
-              >
-                <span
-                  className={`num flex h-8 w-8 shrink-0 items-center justify-center rounded-full border text-[13px] font-bold ${
-                    ok && !isOpen ? "border-emerald-500 bg-emerald-500 text-black" : isOpen ? "border-accent text-accent" : "border-hairline"
-                  }`}
-                  aria-hidden
-                >
-                  {ok && !isOpen ? "✓" : i + 1}
-                </span>
+            <section key={s.key} className="rounded-[18px] border border-hairline bg-card">
+              <header className="flex items-center gap-3 p-4">
+                <LineIcon name={s.icon} />
                 <span className="min-w-0 flex-1">
-                  <span className="block text-[15px] font-semibold">{t(`${s.key}.title`)}</span>
-                  <span className={`block truncate text-[12.5px] ${ok ? "text-muted-strong" : "text-muted"}`}>
-                    {locked ? t("locked", { n: unlockedUpTo + 1 }) : summary[s.key]}
-                  </span>
+                  <span className="block text-[18px] font-bold">{t(`${s.key}.title`)}</span>
+                  <span className={`block text-[12.5px] ${ok ? "text-muted-strong" : "text-muted"}`}>{summary[s.key]}</span>
                 </span>
-                {ok && !isOpen ? <span className="shrink-0 text-[12.5px] font-semibold text-accent">{t("edit")}</span> : null}
-              </button>
+              </header>
               {isOpen ? (
                 <div className="space-y-4 border-t border-hairline px-4 pb-4 pt-4">
                   {s.key === "what" ? (
@@ -575,6 +586,11 @@ export function ServiceComposer({
                   ) : null}
 
                   {error ? <p className="text-[12.5px] text-down">{errorText(t, error)}</p> : null}
+                  {i > 0 ? (
+                    <button type="button" className={ADMIN_BUTTON_SECONDARY} onClick={() => setOpen(i - 1)} disabled={pending}>
+                      {t("back")}
+                    </button>
+                  ) : null}
                 </div>
               ) : null}
             </section>
@@ -645,35 +661,6 @@ function Next({
       {/* Погашенная кнопка всегда говорит почему (правило BG). */}
       {hint ? <p className="text-[12.5px] text-muted">{hint}</p> : null}
     </div>
-  );
-}
-
-function Path({ done, onlineOk }: { done: Record<SectionKey, boolean>; onlineOk: boolean }) {
-  const t = useTranslations("serviceComposer.path");
-  const steps: { key: string; ok: boolean; optional?: boolean }[] = [
-    { key: "description", ok: done.what && done.look && done.details },
-    { key: "price", ok: done.price },
-    { key: "schedule", ok: done.when },
-    { key: "payment", ok: done.pay, optional: !onlineOk },
-    { key: "open", ok: done.publish },
-  ];
-  const next = steps.findIndex((s) => !s.ok);
-  return (
-    <ol className="mb-2 grid grid-cols-5 gap-1" aria-label={t("heading")}>
-      {steps.map((s, i) => (
-        <li key={s.key} className={`min-w-0 text-center text-[11.5px] leading-tight ${i === next ? "text-foreground" : "text-muted"}`} aria-current={i === next ? "step" : undefined}>
-          <span
-            className={`num mx-auto mb-1 flex h-7 w-7 items-center justify-center rounded-full border text-[12px] font-bold ${
-              s.ok ? "border-emerald-500 bg-emerald-500 text-black" : i === next ? "border-accent text-accent" : "border-hairline"
-            }`}
-            aria-hidden
-          >
-            {s.ok ? "✓" : i + 1}
-          </span>
-          <span className="hyphens-auto">{t(s.key)}</span>
-        </li>
-      ))}
-    </ol>
   );
 }
 

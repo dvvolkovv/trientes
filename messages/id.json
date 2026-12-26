@@ -8084,7 +8084,8 @@
     "subtitleServices": "Kelas, paket kunjungan, dan layanan usaha Anda.",
     "createClass": "Kelas baru",
     "createOther": "Item lain: paket kunjungan, layanan, barang",
-    "emptyServices": "Belum ada kelas atau layanan."
+    "emptyServices": "Belum ada kelas atau layanan.",
+    "openComposer": "Buka layar kelas: harga, jadwal kelas, pembayaran"
   },
   "scanner": {
     "open": "Pindai",
@@ -15392,7 +15393,7 @@
   "serviceComposer": {
     "crumb": "Layanan dan kelas",
     "title": "Kelas baru",
-    "subtitle": "Bagian demi bagian: isi satu lalu bagian berikutnya akan terbuka. Draf disimpan setelah setiap bagian.",
+    "subtitle": "Satu bagian per layar: isi lalu lanjutkan, atau lompat ke bagian mana pun yang sudah Anda isi. Draf disimpan setelah setiap bagian.",
     "notListed": "Usaha Anda masih dalam peninjauan — Anda dapat menambahkan kelas setelah disetujui.",
     "edit": "Ubah",
     "next": "Selesai — lanjut",
@@ -15529,7 +15530,9 @@
         "forbidden": "Anda tidak berhak mengelola jadwal.",
         "offer_not_found": "Simpan harga terlebih dahulu."
       }
-    }
+    },
+    "back": "Kembali",
+    "stepOf": "Bagian {n} dari {total}"
   },
   "payoutGuard": {
     "factor": {

@@ -8084,7 +8084,8 @@
     "subtitleServices": "Zure negozioaren eskolak, bonuak eta zerbitzuak.",
     "createClass": "Eskola berria",
     "createOther": "Beste elementu bat: bonua, zerbitzua, produktu",
-    "emptyServices": "Oraindik ez dago eskolarik edo zerbitzurik."
+    "emptyServices": "Oraindik ez dago eskolarik edo zerbitzurik.",
+    "openComposer": "Ireki eskolaren pantaila: prezioa, eskolaren ordutegiak, ordainketa"
   },
   "scanner": {
     "open": "Eskaneatu",
@@ -15392,7 +15393,7 @@
   "serviceComposer": {
     "crumb": "Zerbitzuak eta eskolak",
     "title": "Eskola berria",
-    "subtitle": "Atalez atal: bete bat eta hurrengoa irekiko da. Zirriborroa atal bakoitzaren ondoren gordeko da.",
+    "subtitle": "Atal bat pantaila bakoitzean: bete eta jarraitu, edo egin duzun edozein atalera joan. Zirriborroa atal bakoitzaren ondoren gordetzen da.",
     "notListed": "Zure negozioa oraindik berrikusten ari dira — onartzen dutenean gehitu ahal izango dituzu eskolak.",
     "edit": "Aldatu",
     "next": "Eginda — hurrengoa",
@@ -15529,7 +15530,9 @@
         "forbidden": "Ez duzu egutegia kudeatzeko eskubiderik.",
         "offer_not_found": "Gorde prezioa lehenik."
       }
-    }
+    },
+    "back": "Atzera",
+    "stepOf": "{n}. atala / {total}"
   },
   "payoutGuard": {
     "factor": {

@@ -8084,7 +8084,8 @@
     "subtitleServices": "İşletmenizin dersleri, paketleri ve hizmetleri.",
     "createClass": "Yeni ders",
     "createOther": "Başka öğe: paket, hizmet, ürün",
-    "emptyServices": "Henüz sınıf veya hizmet yok."
+    "emptyServices": "Henüz sınıf veya hizmet yok.",
+    "openComposer": "Sınıf ekranını aç: fiyat, ders saatleri, ödeme"
   },
   "scanner": {
     "open": "Tara",
@@ -15392,7 +15393,7 @@
   "serviceComposer": {
     "crumb": "Hizmetler ve dersler",
     "title": "Yeni ders",
-    "subtitle": "Bölüm bölüm: Bir bölümü doldurun, diğeri açılsın. Taslak her bölümden sonra kaydedilir.",
+    "subtitle": "Ekran başına bir bölüm: doldur ve devam et ya da tamamladığın herhangi bir bölüme atla. Taslak her bölümden sonra kaydedilir.",
     "notListed": "İşletmeniz hâlâ incelemede — onaylandıktan sonra ders ekleyebilirsiniz.",
     "edit": "Değiştir",
     "next": "Tamam — devam",
@@ -15529,7 +15530,9 @@
         "forbidden": "Programı yönetme yetkiniz yok.",
         "offer_not_found": "Önce fiyatı kaydedin."
       }
-    }
+    },
+    "back": "Geri",
+    "stepOf": "Bölüm {n} / {total}"
   },
   "payoutGuard": {
     "factor": {

@@ -8084,7 +8084,8 @@
     "subtitleServices": "Kurse, Pässe und Services deines Unternehmens.",
     "createClass": "Neuer Kurs",
     "createOther": "Weiteres Produkt: Pass, Service, Waren",
-    "emptyServices": "Noch keine Kurse oder Services."
+    "emptyServices": "Noch keine Kurse oder Services.",
+    "openComposer": "Öffne den Kursbildschirm: Preis, Kurszeiten, Bezahlung"
   },
   "scanner": {
     "open": "Scannen",
@@ -15392,7 +15393,7 @@
   "serviceComposer": {
     "crumb": "Services und Kurse",
     "title": "Neuer Kurs",
-    "subtitle": "Schritt für Schritt: Fülle einen Abschnitt aus, dann öffnet sich der nächste. Der Entwurf wird nach jedem Abschnitt gespeichert.",
+    "subtitle": "Ein Abschnitt pro Bildschirm: fülle ihn aus und mach weiter oder spring zu einem beliebigen Abschnitt, den du schon erledigt hast. Der Entwurf wird nach jedem Abschnitt gespeichert.",
     "notListed": "Dein Unternehmen wird noch geprüft — du kannst Kurse hinzufügen, sobald es freigegeben ist.",
     "edit": "Ändern",
     "next": "Fertig — weiter",
@@ -15529,7 +15530,9 @@
         "forbidden": "Du hast kein Recht, den Zeitplan zu verwalten.",
         "offer_not_found": "Speichere zuerst den Preis."
       }
-    }
+    },
+    "back": "Zurück",
+    "stepOf": "Abschnitt {n} von {total}"
   },
   "payoutGuard": {
     "factor": {

@@ -9,7 +9,7 @@ import { readProductStages } from "@/lib/products/stages-read";
 import { PRODUCT_STAGES, isProductStage, stageCounts, type ProductStage } from "@/lib/products/stages";
 import { BulkProductList } from "@/components/product/bulk-list";
 import { ADMIN_BUTTON, ADMIN_BUTTON_SECONDARY, ADMIN_FILTER_GRID, ADMIN_FILTER_TILE, adminChoiceLook } from "@/lib/admin-ui";
-import { classesComposerOpen, servicesFirst } from "@/lib/products/section-kind";
+import { classesComposerOpen, opensInComposer, servicesFirst } from "@/lib/products/section-kind";
 
 export const dynamic = "force-dynamic";
 
@@ -192,7 +192,12 @@ export default async function CompanyProductsPage({
                 </div>
               </div>
               <Link
-                href={`/${locale}/cabinet/companies/${company.id}/products/${r.id}`}
+                href={
+                  // Занятие открывается своим экраном (вариант B): именно там расписание.
+                  editable && composer && opensInComposer({ kind: r.kind, parentId: r.parentId, variantCount: r._count.variants })
+                    ? `/${locale}/cabinet/companies/${company.id}/services/new?draft=${r.id}`
+                    : `/${locale}/cabinet/companies/${company.id}/products/${r.id}`
+                }
                 className="h-12 px-4 rounded-md border border-hairline text-sm flex items-center shrink-0"
               >
                 {editable ? t("edit") : t("open")}

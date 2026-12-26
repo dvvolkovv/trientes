@@ -8084,7 +8084,8 @@
     "subtitleServices": "Aulas, passes e serviços do seu negócio.",
     "createClass": "Nova aula",
     "createOther": "Outro item: passe, serviço, produto",
-    "emptyServices": "Nenhuma aula ou serviço ainda."
+    "emptyServices": "Nenhuma aula ou serviço ainda.",
+    "openComposer": "Abrir a tela da aula: preço, horários da aula, pagamento"
   },
   "scanner": {
     "open": "Escanear",
@@ -15392,7 +15393,7 @@
   "serviceComposer": {
     "crumb": "Serviços e aulas",
     "title": "Nova aula",
-    "subtitle": "Seção por seção: preencha uma e a próxima será aberta. O rascunho é salvo após cada seção.",
+    "subtitle": "Uma seção por tela: preencha e continue, ou salte para qualquer seção que você já concluiu. O rascunho é salvo após cada seção.",
     "notListed": "Seu negócio ainda está em análise — você poderá adicionar aulas assim que for aprovado.",
     "edit": "Alterar",
     "next": "Pronto — próxima",
@@ -15529,7 +15530,9 @@
         "forbidden": "Você não tem permissão para gerenciar a agenda.",
         "offer_not_found": "Salve o preço primeiro."
       }
-    }
+    },
+    "back": "Voltar",
+    "stepOf": "Seção {n} de {total}"
   },
   "payoutGuard": {
     "factor": {

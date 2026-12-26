@@ -8084,7 +8084,8 @@
     "subtitleServices": "비즈니스의 클래스, 이용권 및 서비스.",
     "createClass": "새 클래스",
     "createOther": "다른 항목: 이용권, 서비스, 상품",
-    "emptyServices": "아직 등록된 수업이나 서비스가 없습니다."
+    "emptyServices": "아직 등록된 수업이나 서비스가 없습니다.",
+    "openComposer": "수업 화면 열기: 가격, 수업 시간, 결제"
   },
   "scanner": {
     "open": "스캔",
@@ -15392,7 +15393,7 @@
   "serviceComposer": {
     "crumb": "서비스 및 클래스",
     "title": "새 클래스",
-    "subtitle": "단계별로 진행됩니다: 한 섹션을 채우면 다음이 열립니다. 초안은 각 섹션 뒤에 저장됩니다.",
+    "subtitle": "한 화면에 한 섹션씩: 작성하고 계속 진행하거나, 이미 완료한 섹션으로 바로 이동하세요. 각 섹션 후에는 임시 저장됩니다.",
     "notListed": "비즈니스가 아직 심사 중입니다 — 승인되면 클래스를 추가할 수 있습니다.",
     "edit": "변경",
     "next": "완료 — 다음",
@@ -15529,7 +15530,9 @@
         "forbidden": "일정을 관리할 권한이 없습니다.",
         "offer_not_found": "먼저 가격을 저장하세요."
       }
-    }
+    },
+    "back": "뒤로",
+    "stepOf": "섹션 {n}/{total}"
   },
   "payoutGuard": {
     "factor": {
