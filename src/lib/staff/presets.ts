@@ -5,7 +5,7 @@
 import type { StaffLevel } from "@/lib/authz/policy";
 import { QUEUES, type QueueKey } from "@/lib/cases/queues";
 
-export type PresetKey = "readOnly" | "reviewer" | "senior" | "kybOfficer" | "support" | "disputeOfficer" | "amlOfficer";
+export type PresetKey = "readOnly" | "reviewer" | "senior" | "kybOfficer" | "support" | "disputeOfficer" | "amlOfficer" | "payoutOfficer";
 
 export const STAFF_PRESETS: { key: PresetKey }[] = [
   { key: "readOnly" },
@@ -15,6 +15,7 @@ export const STAFF_PRESETS: { key: PresetKey }[] = [
   { key: "support" },
   { key: "disputeOfficer" },
   { key: "amlOfficer" },
+  { key: "payoutOfficer" },
 ];
 
 export function presetGrants(key: PresetKey): Record<QueueKey, StaffLevel> {
@@ -50,5 +51,8 @@ export function presetGrants(key: PresetKey): Record<QueueKey, StaffLevel> {
     // «Риск подтверждён» — тяжёлое слово о предприятии, поэтому вторая подпись остаётся.
     case "amlOfficer":
       return { ...all("VIEW"), aml: "APPROVE" };
+    // Офицер выплат (слайс IZ): очередь смен кошелька целиком, остальное — смотреть.
+    case "payoutOfficer":
+      return { ...all("VIEW"), payouts: "APPROVE" };
   }
 }

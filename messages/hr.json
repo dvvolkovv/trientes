@@ -736,7 +736,8 @@
         "mediaClaims": "Autorska prava",
         "support": "Podrška",
         "disputes": "Povrati i sporovi",
-        "aml": "AML signali"
+        "aml": "AML signali",
+        "payouts": "Promjene novčanika"
       },
       "unread": "Nepročitano: {count}",
       "spam": {
@@ -911,7 +912,9 @@
         "sellerAnswerRead": "Pročitati odgovor prodavatelja",
         "signalFactsRead": "Pročitani brojevi signala",
         "companyContextChecked": "Provjeren posao: KYB, starost, što prodaje",
-        "ownerContacted": "Kontaktiran vlasnik posla"
+        "ownerContacted": "Kontaktiran vlasnik posla",
+        "ownerReached": "Vlasnik je kontaktiran putem kanala koji se nije promijenio (KYB telefon, stara e‑pošta)",
+        "sameOwner": "Nova trgovina pripada istoj osobi ili poduzeću"
       },
       "checklist": {
         "title": "Provjere",
@@ -990,7 +993,8 @@
           "checks_pending": "Odobrenje je blokirano: potrebna provjera još nema odgovor",
           "documents_resubmit": "Odobrenje je blokirano: dokument čeka ponovno slanje",
           "not_reviewed": "Odobrenje je blokirano: još nitko nije potpisao «provjereno»",
-          "same_person": "Odobrenje je blokirano: vi ste provjerili ovaj slučaj, stoga ga mora odobriti netko drugi"
+          "same_person": "Odobrenje je blokirano: vi ste provjerili ovaj slučaj, stoga ga mora odobriti netko drugi",
+          "cooling_off": "Odobrenje je blokirano: vlasnik još uvijek ima 24 sata da otkaže promjenu"
         },
         "closedWithoutDecision": "Objekt je već bio odlučen izvan ovog slučaja, stoga je slučaj zatvoren bez odluke.",
         "errors": {
@@ -1007,7 +1011,14 @@
           "no_targets": "Označite barem jednu stranicu u odjeljku iznad.",
           "email_failed": "Pozdravno pismo nije bilo moguće poslati — ništa nije predano.",
           "already_decided": "Zahtjev je već riješen.",
-          "reason_required": "Navedite razlog — podnositelj zahtjeva će ga pročitati"
+          "reason_required": "Navedite razlog — podnositelj zahtjeva će ga pročitati",
+          "cooling_off": "Vlasnik još uvijek ima 24 sata za otkazivanje — odobriti kasnije.",
+          "link_missing": "Platna usluga više ne prepoznaje ovu poveznicu.",
+          "link_off": "Poveznica je isključena u platnoj usluzi.",
+          "link_later": "Platna usluga nije odgovorila — pokušati ponovno za minutu.",
+          "merchant_changed": "Poveznica sada pripada drugoj trgovini — odbiti promjenu.",
+          "bind_lost": "Naš kôd više nije u polju vezivanja poveznice — vlasnik ga mora ponovno unijeti.",
+          "link_taken": "Ova je poveznica već povezana s drugim računom."
         },
         "pointReport": {
           "approve": "Potvrditi prijave — ukloniti lokaciju s karte",
@@ -1050,6 +1061,10 @@
         "aml": {
           "approve": "Potvrditi rizik",
           "reject": "Nema rizika — zatvoriti"
+        },
+        "payout": {
+          "approve": "Povezati novi novčanik",
+          "reject": "Odbiti promjenu"
         }
       },
       "reports": {
@@ -1316,7 +1331,8 @@
           "hint": "Pozicija samo popunjava matricu — kućice zatim označite ručno.",
           "support": "Podrška",
           "disputeOfficer": "Službenik za sporove",
-          "amlOfficer": "AML službenik"
+          "amlOfficer": "AML službenik",
+          "payoutOfficer": "Službenik za isplate"
         },
         "save": "Spremiti pristup",
         "saved": "Pristup spremljen.",
@@ -10521,6 +10537,26 @@
       "bindLost": {
         "subject": "Vaša Trientes platna poveznica je izgubila svoj bind kod",
         "body": "Bind kod platne poveznice trgovine {merchant} je nestao, pa je gumb „Pay“ na vašoj kartici skriven. Ponovno postavite kod u polje «bind» te poveznice u svom platnom računu — gumb će se vratiti pri sljedećoj dnevnoj provjeri: {link}"
+      },
+      "payoutRequested": {
+        "subject": "Netko je zatražio promjenu novčanika koji prima vaša plaćanja",
+        "body": "Zatraženo: novčanik trgovine {willBe} umjesto {was}. Ništa se ne mijenja dok to ne odobri Trientes recenzent, ne prije {when} UTC. Ako to niste bili vi, otvorite stranicu i otkažite zahtjev: {link}"
+      },
+      "payoutCancelled": {
+        "subject": "Promjena novčanika je otkazana",
+        "body": "Zahtjev za povezivanje novčanika trgovine {willBe} je otkazan. Plaćanja i dalje idu u vaš trenutačni novčanik. {link}"
+      },
+      "payoutRejected": {
+        "subject": "Promjena novčanika je odbijena",
+        "body": "Zahtjev za povezivanje novčanika trgovine {willBe} je odbijen. Razlog: {reason}. Plaćanja i dalje idu u vaš trenutačni novčanik. {link}"
+      },
+      "payoutApproved": {
+        "subject": "Novi novčanik prima vaša plaćanja",
+        "body": "Novčanik trgovine {willBe} sada je povezan umjesto {was}. Ako to niste bili vi, odmah kontaktirajte podršku. {link}"
+      },
+      "stopped": {
+        "subject": "Plaćanja su zaustavljena na vašoj Trientes kartici",
+        "body": "Plaćanja trgovini {merchant} su zaustavljena. Novčanik ostaje povezan i zaključan; nastavite uz pomoć koda iz svoje aplikacije. {link}"
       }
     },
     "cardBlockOffer": "Neka kupci plate u kriptovaluti izravno s ove kartice. Novac ide u vaš vlastiti novčanik; Trientes ga nikada ne drži.",
@@ -15493,6 +15529,69 @@
         "forbidden": "Nemate pravo upravljati rasporedom.",
         "offer_not_found": "Najprije spremite cijenu."
       }
+    }
+  },
+  "payoutGuard": {
+    "factor": {
+      "setupTitle": "Prvo zaštititi račun",
+      "setupBody": "Novčanik prima novac vaših kupaca. Uključite drugi faktor — kod iz aplikacije‑autentifikatora na vašem telefonu — prije nego što ga povežete. Nakon toga novčanik se može promijeniti samo tim kodom i nakon provjere Trientes recenzenta, tako da ukradena lozinka nije dovoljna da vam netko preusmjeri plaćanja.",
+      "setupCta": "Uključiti drugi faktor",
+      "staleTitle": "Potvrditi da ste to vi kodom iz aplikacije",
+      "staleBody": "Povezivanje, zaustavljanje i promjena novčanika zahtijevaju kod iz vaše aplikacije‑autentifikatora unesen u zadnjih 15 minuta. Lozinka ovdje nije dovoljna.",
+      "staleCta": "Unijeti kod"
+    },
+    "locked": {
+      "title": "Novčanik zaključan",
+      "body": "Novčanik druge trgovine može se povezati samo kodom iz vaše aplikacije i nakon provjere Trientes recenzenta. Vaša se plaćanja ne mogu preuzeti čak ni ako netko zna vašu lozinku."
+    },
+    "stop": {
+      "cta": "Odmah zaustaviti primanje plaćanja",
+      "hint": "Stupa na snagu odmah i zahtijeva kod iz vaše aplikacije. Gumb „Op latiti” nestaje posvuda.",
+      "confirm": "Gumb „Op latiti” nestaje s vaše kartice i sa svake stranice. Novčanik ostaje zaključan: možete nastaviti s istim kodom.",
+      "yes": "Da, zaustaviti primanje plaćanja",
+      "done": "Plaćanja su zaustavljena. Novčanik ostaje povezan i zaključan.",
+      "stoppedNote": "Zaustavili ste primanje plaćanja. Novčanik ostaje povezan i zaključan.",
+      "resume": "Nastaviti primanje plaćanja",
+      "resumed": "Plaćanja se ponovno primaju."
+    },
+    "review": {
+      "explain": "Ovo je novčanik druge trgovine. Vaš trenutačni novčanik je zaključan, pa promjena prolazi provjeru: dobit ćete signal na svoju trenutačnu e‑poštu i Telegram, imate 24 sata za otkazivanje, zatim Trientes recenzent provjerava promjenu, a drugi recenzent je potpisuje. Do tada plaćanja i dalje idu u vaš trenutačni novčanik.",
+      "send": "Poslati na provjeru"
+    },
+    "sentToReview": "Promjena je poslana na provjeru. Plaćanja i dalje idu u vaš trenutačni novčanik dok ne bude odobrena.",
+    "reason": {
+      "title": "Zašto mijenjate novčanik?",
+      "hint": "Recenzent to čita. Ništa drugo ne ovisi o izboru.",
+      "NEW_PHONE": "Novi telefon",
+      "OTHER_SHOP": "Druga trgovina",
+      "STOLEN": "Stari novčanik je ukraden",
+      "OTHER": "Nešto drugo"
+    },
+    "pending": {
+      "title": "Promjena novčanika je na pregledu",
+      "stepAsked": "Potvrđeno kodom iz vaše aplikacije",
+      "stepSignal": "Signal je poslan na vašu trenutačnu e-adresu i Telegram",
+      "stepCooldown": "24 sata za otkazivanje",
+      "until": "do {when}",
+      "stepReview": "Provjera od strane Trientes recenzenta",
+      "stepApply": "Drugi potpis i povezivanje",
+      "now": "Prihvaća sada",
+      "next": "Postat će",
+      "oldWorks": "Uplate i dalje idu na vaš trenutačni novčanik dok promjena ne bude odobrena.",
+      "cancel": "Otkazati zahtjev",
+      "cancelled": "Zahtjev je otkazan. Ništa se nije promijenilo."
+    },
+    "last": {
+      "approved": "Promjena novčanika na {merchant} je odobrena i povezana.",
+      "rejected": "Promjena novčanika na {merchant} je odbijena.",
+      "reason": "Razlog: {reason}",
+      "cancelled": "Promjena novčanika na {merchant} je otkazana."
+    },
+    "error": {
+      "mfa_required": "Najprije uključiti drugi faktor — kod iz autentifikacijske aplikacije.",
+      "mfa_stale": "Potvrdite da ste to vi kodom iz vaše aplikacije — vrijedi 15 minuta.",
+      "change_pending": "Promjena novčanika je već na pregledu. Najprije je otkažite ili pričekajte odluku.",
+      "reason_required": "Odaberite zašto mijenjate novčanik."
     }
   }
 }

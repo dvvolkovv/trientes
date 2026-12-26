@@ -1,5 +1,6 @@
 "use server";
 
+import { caseNotBefore } from "@/lib/cases/not-before";
 import { revalidatePath } from "next/cache";
 import type { CaseCheckState, CaseDocumentVerdict } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
@@ -230,6 +231,7 @@ export async function decideCase(input: {
       // а требование двух людей означало бы, что смена из одного не закроет ни
       // одного обращения (слайс GY).
       singleSignOff: !needsSecondSignature(c.subjectType),
+      notBefore: await caseNotBefore(c.subjectType, c.subjectId),
     };
     const blockers = approvalBlockers(gate);
     if (blockers.length > 0) return { ok: false as const, reason: blockers[0] };

@@ -49,6 +49,8 @@ export const ADMIN_SECTIONS = [
   { key: "disputes", labelKey: "queues.names.disputes" },
   // Сигналы AML (слайс IV): своя очередь, свой цвет контура.
   { key: "aml", labelKey: "queues.names.aml" },
+  // Смена кошелька (слайс IZ): своя очередь, свой цвет контура.
+  { key: "payouts", labelKey: "queues.names.payouts" },
 ] as const satisfies readonly { key: string; labelKey: string }[];
 
 /** Ключи реестра для проверки на запись и чтение. */

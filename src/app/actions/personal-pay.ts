@@ -22,16 +22,15 @@ import { currentFreshLoginAt } from "@/lib/session-fresh";
 import { parsePayLinkInput } from "@/lib/pay-link/parse";
 import { fetchPayLink } from "@/lib/pay-link/service";
 import { bindMatches, codeUsable, CODE_TTL_MS, newPairingCode } from "@/lib/pay-link/code";
-import { isLinkTakenError, linkTakenElsewhere } from "@/lib/pay-link/taken";
+import { linkTakenElsewhere } from "@/lib/pay-link/taken";
 import { checkLinkRateLimit, recordLinkCheck } from "@/lib/pay-link/limits";
-import {
-  notifyPersonalLinkChanged,
-  planPersonalPayLink,
-  readPersonalPayState,
-  removePersonalLink,
-  savePersonalLink,
-  type PersonalPlan,
-} from "@/lib/pay-link/personal";
+import { planPersonalPayLink, readPersonalPayState, type PersonalPlan } from "@/lib/pay-link/personal";
+import { applyPayLink } from "@/lib/pay-link/apply";
+import { readFactor } from "@/lib/pay-link/factor-read";
+import { factorDenial } from "@/lib/pay-link/factor";
+import { cancelPayoutChange, hasPendingPayoutChange } from "@/lib/pay-link/payout-change";
+import { parsePayoutReason } from "@/lib/pay-link/payout-change-rules";
+import { resumePayLink, stopPayLink } from "@/lib/pay-link/stop";
 
 export type PersonalPayFail = { ok: false; reason: string };
 
@@ -87,11 +86,13 @@ export async function issuePersonalPayCode(
 
 async function planFor(userId: string, linkId: string, merchantId: string, bind: string | null) {
   const now = new Date();
-  const [state, freshLoginAt, code, takenElsewhere] = await Promise.all([
+  const [state, freshLoginAt, code, takenElsewhere, factor, pendingChange] = await Promise.all([
     readPersonalPayState(userId),
     currentFreshLoginAt(),
     liveCode(userId, now),
     linkTakenElsewhere(linkId, { kind: "personal", userId }),
+    readFactor(userId),
+    hasPendingPayoutChange({ kind: "personal" }, userId),
   ]);
   return planPersonalPayLink({
     current: state.link ? { linkId: state.link.linkId, merchantId: state.link.merchantId } : null,
@@ -100,6 +101,8 @@ async function planFor(userId: string, linkId: string, merchantId: string, bind:
     freshLoginAt,
     codeOk: code !== null && bindMatches(bind, code.code),
     takenElsewhere,
+    factor,
+    pendingChange,
   });
 }
 
@@ -147,11 +150,20 @@ export async function checkPersonalPayLink(
   };
 }
 
-/** Подключить ссылку. Служба спрашивается заново — браузеру на подтверждении не верим. */
+/**
+ * Подключить ссылку. Служба спрашивается заново — браузеру на подтверждении не верим.
+ * Решает и пишет единственная дверь записи (`applyPayLink`): другой магазин уходит на
+ * проверку комплаенса, а не встаёт сразу (слайс IZ).
+ */
 export async function savePersonalPayLink(
   raw: string,
   csrf: string,
-): Promise<{ ok: true; kind: "install" | "replace" } | PersonalPayFail> {
+  rawReason?: string,
+): Promise<
+  | { ok: true; kind: "install" | "replace" }
+  | { ok: true; kind: "review"; cooldownUntil: string }
+  | PersonalPayFail
+> {
   const me = await requireMe();
   if (!me.ok) return me;
   if (!(await checkCsrf(csrf))) return { ok: false, reason: "csrf" };
@@ -165,36 +177,90 @@ export async function savePersonalPayLink(
   if (outcome.kind === "later") return { ok: false, reason: "link_later" };
 
   const now = new Date();
-  const plan = await planFor(me.userId, parsed.linkId, outcome.info.merchantId, outcome.info.bind);
-  if (plan.kind === "deny") return { ok: false, reason: plan.reason };
+  const [code, freshLoginAt, factor] = await Promise.all([
+    liveCode(me.userId, now),
+    currentFreshLoginAt(),
+    readFactor(me.userId),
+  ]);
+  const codeOk = code !== null && bindMatches(outcome.info.bind, code.code);
+  const h = await headers();
+  const applied = await applyPayLink({
+    target: { kind: "personal" },
+    userId: me.userId,
+    linkId: parsed.linkId,
+    info: outcome.info,
+    codeOk,
+    freshLoginAt,
+    factor,
+    reason: parsePayoutReason(rawReason) ?? undefined,
+    actor: {
+      userId: me.userId,
+      ip: clientIp(new Request("https://trientes.org", { headers: h })),
+      userAgent: h.get("user-agent"),
+    },
+    now,
+  });
+  if (!applied.ok) return { ok: false, reason: applied.reason };
 
   // Код гасится **после** решения, а не до: промахнувшийся мимо правила иначе остался
   // бы без кода (правило AR о задаче капчи).
-  const code = await liveCode(me.userId, now);
-  if (code) {
+  if (code && codeOk) {
     await prisma.personalPayCode.updateMany({
       where: { id: code.id, usedAt: null },
       data: { usedAt: now },
     });
   }
-
-  try {
-    await savePersonalLink(me.userId, parsed.linkId, outcome.info);
-  } catch (err) {
-    if (isLinkTakenError(err)) return { ok: false, reason: "link_taken" };
-    throw err;
-  }
-  await notifyPersonalLinkChanged(me.userId, plan.kind, outcome.info.merchant);
   revalidatePath("/", "layout");
-  return { ok: true, kind: plan.kind };
+  if (applied.applied) return { ok: true, kind: applied.kind === "install" ? "install" : "replace" };
+  if ("review" in applied) return { ok: true, kind: "review", cooldownUntil: applied.cooldownUntil.toISOString() };
+  return { ok: false, reason: "unexpected" };
 }
 
-/** Отключить: строку удаляем — это его собственная ссылка, следов о ней мы не ведём. */
+async function actorOf(userId: string) {
+  const h = await headers();
+  return {
+    userId,
+    ip: clientIp(new Request("https://trientes.org", { headers: h })),
+    userAgent: h.get("user-agent"),
+  };
+}
+
+/**
+ * Остановить приём — сразу, по коду из приложения (слайс IZ). Строку **не удаляем**:
+ * удаление отпирало кошелёк, следующая ссылка вставала бы первой установкой.
+ */
 export async function dropPersonalPayLink(csrf: string): Promise<{ ok: true } | PersonalPayFail> {
   const me = await requireMe();
   if (!me.ok) return me;
   if (!(await checkCsrf(csrf))) return { ok: false, reason: "csrf" };
-  await removePersonalLink(me.userId);
+  const denied = factorDenial(await readFactor(me.userId), new Date());
+  if (denied) return { ok: false, reason: denied };
+  const done = await stopPayLink({ kind: "personal" }, me.userId, await actorOf(me.userId));
+  if (!done) return { ok: false, reason: "no_link" };
+  revalidatePath("/", "layout");
+  return { ok: true };
+}
+
+/** Вернуть остановленный приём. По коду: это снова получатель денег. */
+export async function resumePersonalPayLink(csrf: string): Promise<{ ok: true } | PersonalPayFail> {
+  const me = await requireMe();
+  if (!me.ok) return me;
+  if (!(await checkCsrf(csrf))) return { ok: false, reason: "csrf" };
+  const denied = factorDenial(await readFactor(me.userId), new Date());
+  if (denied) return { ok: false, reason: denied };
+  const done = await resumePayLink({ kind: "personal" }, me.userId, await actorOf(me.userId));
+  if (!done) return { ok: false, reason: "no_link" };
+  revalidatePath("/", "layout");
+  return { ok: true };
+}
+
+/** Отменить просьбу о смене кошелька. Кода не требует: отмена защищает, а не уводит. */
+export async function cancelPersonalPayoutChange(csrf: string): Promise<{ ok: true } | PersonalPayFail> {
+  const me = await requireMe();
+  if (!me.ok) return me;
+  if (!(await checkCsrf(csrf))) return { ok: false, reason: "csrf" };
+  const done = await cancelPayoutChange({ target: { kind: "personal" }, userId: me.userId });
+  if (!done) return { ok: false, reason: "no_pending" };
   revalidatePath("/", "layout");
   return { ok: true };
 }

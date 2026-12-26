@@ -6,8 +6,23 @@ import { ADMIN_BUTTON, ADMIN_BUTTON_SECONDARY, ADMIN_BUTTON_QUIET } from "@/lib/
 import { QrCodeSvg } from "@/components/qr-button";
 import { intlLocale } from "@/lib/locales";
 import {
+  FactorGate,
+  GUARD_ERRORS,
+  LastDecided,
+  LockedNote,
+  PendingChangeCard,
+  ReasonPicker,
+  StopResume,
+  type FactorView,
+  type LastDecidedView,
+  type PendingChangeView,
+} from "@/components/cabinet/payout-guard";
+import type { PayoutReason } from "@/lib/pay-link/payout-change-rules";
+import {
+  cancelPersonalPayoutChange,
   checkPersonalPayLink,
   dropPersonalPayLink,
+  resumePersonalPayLink,
   issuePersonalPayCode,
   savePersonalPayLink,
   type PersonalPayPreview,
@@ -36,6 +51,10 @@ export function PersonalPaySection({
   current,
   loginFresh,
   reauthHref,
+  factor,
+  setupHref,
+  pending,
+  lastDecided,
 }: {
   locale: string;
   csrf: string;
@@ -60,8 +79,15 @@ export function PersonalPaySection({
   } | null;
   loginFresh: boolean;
   reauthHref: string;
+  /** Второй фактор (слайс IZ): без него кошелёк не подключить и не сменить. */
+  factor: FactorView;
+  setupHref: string;
+  pending: PendingChangeView | null;
+  lastDecided: LastDecidedView | null;
 }) {
   const t = useTranslations("personalPay");
+  const tg = useTranslations("payoutGuard");
+  const [reason, setReason] = useState<PayoutReason | null>(null);
   const [code, setCode] = useState<{ code: string; expiresAt: string } | null>(null);
   const [raw, setRaw] = useState("");
   const [preview, setPreview] = useState<PersonalPayPreview | null>(null);
@@ -82,7 +108,13 @@ export function PersonalPaySection({
   // Своих слов у отказа может и не быть (новый код из будущей правки) — тогда общая
   // фраза, а не путь ключа на экране (болезнь BF).
   const fail = (reason: string) =>
-    setError(PERSONAL_PAY_ERRORS.has(reason) ? t(`error.${reason}`) : t("error.generic"));
+    setError(
+      GUARD_ERRORS.has(reason)
+        ? tg(`error.${reason}`)
+        : PERSONAL_PAY_ERRORS.has(reason)
+          ? t(`error.${reason}`)
+          : t("error.generic"),
+    );
 
   const copy = async (text: string, what: string) => {
     try {
@@ -116,13 +148,33 @@ export function PersonalPaySection({
   const onSave = () =>
     start(async () => {
       setError(null);
-      const r = await savePersonalPayLink(raw, csrf);
+      const r = await savePersonalPayLink(raw, csrf, reason ?? undefined);
       if (!r.ok) return fail(r.reason);
       setPreview(null);
       setRaw("");
       setCode(null);
-      setDone(t(r.kind === "install" ? "savedInstall" : "savedReplace"));
+      setReason(null);
+      setDone(r.kind === "review" ? tg("sentToReview") : t(r.kind === "install" ? "savedInstall" : "savedReplace"));
     });
+
+  const onResume = () =>
+    start(async () => {
+      setError(null);
+      const r = await resumePersonalPayLink(csrf);
+      if (!r.ok) return fail(r.reason);
+      setDone(tg("stop.resumed"));
+    });
+
+  const onCancelChange = () =>
+    start(async () => {
+      setError(null);
+      const r = await cancelPersonalPayoutChange(csrf);
+      if (!r.ok) return fail(r.reason);
+      setDone(tg("pending.cancelled"));
+    });
+
+  const stopped = current?.hiddenReason === "owner_stopped";
+  const factorOk = factor.enrolled && factor.fresh;
 
   const onDrop = () =>
     start(async () => {
@@ -130,7 +182,7 @@ export function PersonalPaySection({
       const r = await dropPersonalPayLink(csrf);
       if (!r.ok) return fail(r.reason);
       setConfirmDrop(false);
-      setDone(t("dropped"));
+      setDone(tg("stop.done"));
     });
 
   return (
@@ -213,7 +265,9 @@ export function PersonalPaySection({
             </div>
           ) : null}
 
-          {current.hidden ? (
+          <LockedNote />
+
+          {current.hidden && !stopped ? (
             <p className="rounded-xl border border-red-500/30 bg-red-500/10 px-3 py-2 text-[12.5px] leading-snug text-red-300">
               {t(
                 current.hiddenReason === "bind_lost"
@@ -228,27 +282,29 @@ export function PersonalPaySection({
             <p className="rounded-xl bg-bg-tint px-3 py-2 text-[12.5px] leading-snug text-muted">{t("disabledNote")}</p>
           ) : null}
 
-          {confirmDrop ? (
-            <div className="space-y-2">
-              <p className="text-[12.5px] leading-snug text-muted">{t("dropConfirm")}</p>
-              <button type="button" onClick={onDrop} disabled={busy} className={ADMIN_BUTTON}>
-                {t("dropYes")}
-              </button>
-            </div>
-          ) : (
-            <button
-              type="button"
-              onClick={() => setConfirmDrop(true)}
-              disabled={busy}
-              className={ADMIN_BUTTON_QUIET}
-            >
-              {t("drop")}
-            </button>
-          )}
+          <StopResume
+            stopped={stopped}
+            busy={busy || !factorOk}
+            confirm={confirmDrop}
+            onAsk={() => setConfirmDrop(true)}
+            onStop={onDrop}
+            onResume={onResume}
+          />
         </section>
       ) : null}
 
-      {/* Шаги подключения. Показываем всегда: смена ссылки идёт теми же тремя шагами. */}
+      <LastDecided last={lastDecided} />
+
+      {pending ? (
+        <PendingChangeCard locale={locale} pending={pending} busy={busy} onCancel={onCancelChange} />
+      ) : null}
+
+      <FactorGate factor={factor} setupHref={setupHref} reauthHref={reauthHref} />
+
+      {/* Шаги подключения. Смена ссылки идёт теми же шагами, но другой магазин — через
+          проверку (слайс IZ). Пока ждёт просьба или фактор не подтверждён, шагов нет:
+          действие их всё равно отвергнет (правило BI). */}
+      {pending || !factorOk ? null : (
       <section className="rounded-[18px] border border-hairline bg-card p-4 space-y-4">
         <h2 className="text-[13px] uppercase tracking-[0.2em] text-muted">
           {current ? t("replaceTitle") : t("connectTitle")}
@@ -309,8 +365,25 @@ export function PersonalPaySection({
             <p className="text-[12.5px] text-muted">
               {t("field.amount")}: {money(preview.amount, preview.unit, preview.coinSymbol)}
             </p>
-            <button type="button" onClick={onSave} disabled={busy} className={ADMIN_BUTTON}>
-              {preview.plan === "install" ? t("confirmInstall") : t("confirmReplace")}
+            {preview.plan === "review" ? (
+              <>
+                <p className="rounded-xl border border-accent/30 bg-accent/5 px-3 py-2 text-[12.5px] leading-snug">
+                  {tg("review.explain")}
+                </p>
+                <ReasonPicker value={reason} onChange={setReason} />
+              </>
+            ) : null}
+            <button
+              type="button"
+              onClick={onSave}
+              disabled={busy || (preview.plan === "review" && reason === null)}
+              className={ADMIN_BUTTON}
+            >
+              {preview.plan === "install"
+                ? t("confirmInstall")
+                : preview.plan === "review"
+                  ? tg("review.send")
+                  : t("confirmReplace")}
             </button>
           </div>
         ) : null}
@@ -328,6 +401,7 @@ export function PersonalPaySection({
 
         <p className="text-[12px] leading-snug text-muted">{t("safetyNote")}</p>
       </section>
+      )}
     </div>
   );
 }

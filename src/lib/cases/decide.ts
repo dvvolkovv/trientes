@@ -14,6 +14,7 @@ import { approveMediaClaim, rejectMediaClaimCase } from "@/app/actions/media-cla
 import { settleSupportTicket } from "@/app/actions/support-decision";
 import { decideReturnDispute } from "@/app/actions/return-disputes";
 import { decideAmlSignal } from "@/app/actions/aml-decision";
+import { decidePayout } from "@/app/actions/payout-decision";
 import {
   approveProductClaim,
   rejectProductClaim,
@@ -155,6 +156,9 @@ export async function applyDecision(input: {
       // «Одобрено» значит «риск подтверждён», «отклонено» — «риска нет». Ни то, ни другое
       // ничего не блокирует само: снимает предприятие человек на экране надзора (AR).
       return normalize(await decideAmlSignal(subjectId, approve, reason));
+    case "PAYOUT_CHANGE":
+      // «Одобрено» значит «новый кошелёк подключён»; до этого деньги шли на прежний.
+      return normalize(await decidePayout(subjectId, approve, reason));
     case "PRODUCT_REPORT":
       // «Одобрено» значит «жалоба подтверждена»: паспорт уходит из каталога.
       // «Отклонено» — жалоба не подтвердилась, паспорт возвращается.

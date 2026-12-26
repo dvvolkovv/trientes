@@ -736,7 +736,8 @@
         "mediaClaims": "Hedabide-eskubideak",
         "support": "Laguntza",
         "disputes": "Itzulketak eta auziak",
-        "aml": "AML seinaleak"
+        "aml": "AML seinaleak",
+        "payouts": "Zorro-aldaketak"
       },
       "unread": "Irakurri gabe: {count}",
       "spam": {
@@ -911,7 +912,9 @@
         "sellerAnswerRead": "Saltzailearen erantzuna irakurri da",
         "signalFactsRead": "Seinalearen zenbakiak irakurri dira",
         "companyContextChecked": "Enpresa egiaztatu da: KYB, antzinatasuna, zer saltzen duen",
-        "ownerContacted": "Enpresaren jabearekin hitz egin da"
+        "ownerContacted": "Enpresaren jabearekin hitz egin da",
+        "ownerReached": "Jabearengana iritsi gara aldatu ez den kanal baten bidez (KYB telefonoa, helbide elektroniko zaharra)",
+        "sameOwner": "Denda berria pertsona edo enpresa beraren jabetzakoa da"
       },
       "checklist": {
         "title": "Egiaztapenak",
@@ -990,7 +993,8 @@
           "checks_pending": "Onarpena blokeatuta dago: ezinbesteko egiaztapen batek oraindik ez du erantzunik",
           "documents_resubmit": "Onarpena blokeatuta dago: dokumentu bat berriro bidaltzeko zain dago",
           "not_reviewed": "Onarpena blokeatuta dago: inork ez du oraindik «egiaztatuta» sinatu",
-          "same_person": "Onarpena blokeatuta dago: zuk egiaztatu duzu kasu hau, beraz beste norbaitek onartu behar du"
+          "same_person": "Onarpena blokeatuta dago: zuk egiaztatu duzu kasu hau, beraz beste norbaitek onartu behar du",
+          "cooling_off": "Onarpena blokeatuta dago: jabeak 24 ordu ditu aldaketa bertan behera uzteko"
         },
         "closedWithoutDecision": "Objektua jada kasu honetatik kanpo erabakita zegoen, beraz kasua erabakirik gabe ixten da.",
         "errors": {
@@ -1007,7 +1011,14 @@
           "no_targets": "Markatu gutxienez orri bat goiko atalean.",
           "email_failed": "Ongietorri-gutuna ezin izan da bidali — ez da ezer pasatu aurrera.",
           "already_decided": "Erreklamazioa dagoeneko erabakita dago.",
-          "reason_required": "Idatzi arrazoia — eskatzaileak irakurriko du"
+          "reason_required": "Idatzi arrazoia — eskatzaileak irakurriko du",
+          "cooling_off": "Jabeak oraindik 24 ordu ditu ezeztatzeko — onartu beranduago.",
+          "link_missing": "Ordainketa-zerbitzuak ez du gehiago esteka hau ezagutzen.",
+          "link_off": "Esteka desgaituta dago ordainketa-zerbitzuan.",
+          "link_later": "Ordainketa-zerbitzuak ez du erantzun — saiatu berriro minutu baten buruan.",
+          "merchant_changed": "Esteka orain beste denda baten jabetzakoa da — ukatu aldaketa.",
+          "bind_lost": "Gure kodea ez dago gehiago estekaren lotura-eremuan — jabeak berriro jarri behar du.",
+          "link_taken": "Esteka hau dagoeneko beste kontu bati konektatuta dago."
         },
         "pointReport": {
           "approve": "Berretsi txostenak — kendu gunea mapatik",
@@ -1050,6 +1061,10 @@
         "aml": {
           "approve": "Berretsi arriskua",
           "reject": "Arriskurik ez — itxi"
+        },
+        "payout": {
+          "approve": "Konektatu zorro berria",
+          "reject": "Ukatu aldaketa"
         }
       },
       "reports": {
@@ -1316,7 +1331,8 @@
           "hint": "Postuak matrizea betetzen du soilik — gero kutxak eskuz markatu behar dituzu.",
           "support": "Laguntza",
           "disputeOfficer": "Gatazka-arduraduna",
-          "amlOfficer": "AML arduraduna"
+          "amlOfficer": "AML arduraduna",
+          "payoutOfficer": "Ordainketa-arduraduna"
         },
         "save": "Gorde sarbidea",
         "saved": "Sarbidea gordeta.",
@@ -10521,6 +10537,26 @@
       "bindLost": {
         "subject": "Zure Trientes ordainketa-estekak lotura-kodea galdu du",
         "body": "{merchant} dendaren ordainketa-estekaren lotura-kodea desagertu egin da, beraz zure txartelean dagoen Ordaindu botoia ezkutatuta dago. Ezarri kodea berriro zure ordainketa kabineteko estekaren «bind» eremuan — botoia hurrengo eguneroko egiaztapenean itzuliko da: {link}"
+      },
+      "payoutRequested": {
+        "subject": "Norbaitek zure ordainketak jasotzen dituen zorroa aldatzea eskatu du",
+        "body": "Eskatutako aldaketa: {willBe} dendaren zorroa, {was} ordez. Ezer ez da aldatzen Trientes-eko berrikusle batek onartu arte, eta hori ez da izango {when} UTC baino lehen. Zu ez bazara izan, ireki orria eta bertan behera utzi eskaera: {link}"
+      },
+      "payoutCancelled": {
+        "subject": "Zorro-aldaketa bertan behera utzi da",
+        "body": "{willBe} dendaren zorroa konektatzeko eskaera bertan behera geratu da. Ordainketak zure oraingo zorrora joaten jarraitzen dute. {link}"
+      },
+      "payoutRejected": {
+        "subject": "Zorro-aldaketa ukatu da",
+        "body": "{willBe} dendaren zorroa konektatzeko eskaera ukatu da. Arrazoia: {reason}. Ordainketak zure oraingo zorrora joaten jarraitzen dute. {link}"
+      },
+      "payoutApproved": {
+        "subject": "Zorro berriak jasotzen ditu zure ordainketak",
+        "body": "{willBe} dendaren zorroa orain konektatuta dago {was} ordez. Zu ez bazara izan, jarri berehala harremanetan laguntzarekin. {link}"
+      },
+      "stopped": {
+        "subject": "Ordainketak gelditu dira zure Trientes txartelean",
+        "body": "{merchant} dendara doazen ordainketak gelditu egin dira. Zorroa konektatuta eta blokeatuta geratzen da; berriro aktibatu zure aplikazioko kode batekin. {link}"
       }
     },
     "cardBlockOffer": "Utzi erosleei zuzen-zuzen txarteletik kriptoz ordaintzen. Dirua zure zorro propioan sartzen da; Trientes-ek inoiz ez du gordetzen.",
@@ -15493,6 +15529,69 @@
         "forbidden": "Ez duzu egutegia kudeatzeko eskubiderik.",
         "offer_not_found": "Gorde prezioa lehenik."
       }
+    }
+  },
+  "payoutGuard": {
+    "factor": {
+      "setupTitle": "Babestu lehenik zure kontua",
+      "setupBody": "Zorro batek zure erosleen dirua jasotzen du. Aktibatu bigarren faktorea — zure telefonoan dagoen autentifikatzaile aplikazio bateko kodea — konektatu aurretik. Horren ondoren zorroa kode horrekin bakarrik eta Trientes-eko berrikusle baten egiaztapenaren ondoren aldatu ahal izango da, beraz lapurtutako pasahitz batekin ezingo dizkizute ordainketak kendu.",
+      "setupCta": "Aktibatu bigarren faktorea",
+      "staleTitle": "Berretsi zu zarela aplikazioko kode batekin",
+      "staleBody": "Zorroa konektatzeko, gelditzeko eta aldatzeko, azken 15 minutuan autentifikatzaile aplikazioan sartutako kode bat behar da. Pasahitza ez da nahikoa hemen.",
+      "staleCta": "Sartu kodea"
+    },
+    "locked": {
+      "title": "Zorroa blokeatuta",
+      "body": "Beste denda bateko zorro bat zure aplikazioko kode batekin eta Trientes-eko berrikusle baten egiaztapenaren ondoren bakarrik konekta daiteke. Zure ordainketak ezin dira kendu zure pasahitza dakien norbaitek ere."
+    },
+    "stop": {
+      "cta": "Utzi ordainketak onartzeari orain",
+      "hint": "Berehala izango du eragina eta zure aplikazioko kode bat behar da. Ordaindu botoia edonon desagertuko da.",
+      "confirm": "Ordaindu botoia zure txarteletik eta orrialde guztietatik desagertuko da. Zorroa blokeatuta geratzen da: kode berarekin berriro aktiba dezakezu.",
+      "yes": "Bai, utzi ordainketak onartzeari",
+      "done": "Ordainketak gelditu egin dira. Zorroa konektatuta eta blokeatuta geratzen da.",
+      "stoppedNote": "Ordainketak onartzeari utzi diozu. Zorroa konektatuta eta blokeatuta geratzen da.",
+      "resume": "Hasi berriro ordainketak onartzen",
+      "resumed": "Ordainketak berriro onartzen dira."
+    },
+    "review": {
+      "explain": "Hau beste denda bateko zorro bat da. Zure oraingo zorroa blokeatuta dago, beraz aldaketa egiaztapen baten bidez pasatzen da: abisua jasotzen duzu zure oraingo helbide elektronikoan eta Telegram-en, 24 ordu dituzu bertan behera uzteko, ondoren Trientes-eko berrikusle batek egiaztatzen du eta bigarren berrikusle batek sinatzen du. Ordura arte ordainketak zure oraingo zorrora joaten jarraitzen dute.",
+      "send": "Bidali berrikustera"
+    },
+    "sentToReview": "Aldaketa berrikustera bidali da. Onartu arte, ordainketak zure oraingo zorrora joaten jarraitzen dute.",
+    "reason": {
+      "title": "Zergatik ari zara zorroa aldatzen?",
+      "hint": "Berrikusleak irakurriko du. Ezer ez dago aukeraren mende.",
+      "NEW_PHONE": "Telefono berria",
+      "OTHER_SHOP": "Beste denda bat",
+      "STOLEN": "Zorro zaharra lapurtu egin dute",
+      "OTHER": "Beste zerbait"
+    },
+    "pending": {
+      "title": "Zorro-aldaketa berrikusten ari da",
+      "stepAsked": "Zure aplikazioko kode batekin berretsita",
+      "stepSignal": "Seinale bat zure uneko helbide elektronikora eta Telegram-era bidali da",
+      "stepCooldown": "24 ordu bertan behera uzteko",
+      "until": "{when} arte",
+      "stepReview": "Trientes-eko berrikusle batek egindako egiaztatzea",
+      "stepApply": "Bigarren sinadura eta konexioa",
+      "now": "Orain onartzen",
+      "next": "Honela bihurtuko da",
+      "oldWorks": "Ordainketak zure uneko zorrorako jasotzen jarraituko dute aldaketa onartu arte.",
+      "cancel": "Eskaera bertan behera utzi",
+      "cancelled": "Eskaera bertan behera utzi da. Ezer ez da aldatu."
+    },
+    "last": {
+      "approved": "{merchant}(e)rako zorro-aldaketa onartu da eta konektatuta dago.",
+      "rejected": "{merchant}(e)rako zorro-aldaketa ukatu egin da.",
+      "reason": "Arrazoia: {reason}",
+      "cancelled": "{merchant}(e)rako zorro-aldaketa bertan behera utzi da."
+    },
+    "error": {
+      "mfa_required": "Aktibatu bigarren faktorea lehenengo — autentifikatzaile-aplikazio bateko kode bat.",
+      "mfa_stale": "Berretsi zu zeu zarela zure aplikazioko kode batekin — 15 minutuz balio du.",
+      "change_pending": "Zorro-aldaketa bat dagoeneko berrikusten ari da. Utzi bertan behera lehenengo edo itxaron erabakia hartu arte.",
+      "reason_required": "Aukeratu zergatik ari zaren zorroa aldatzen."
     }
   }
 }

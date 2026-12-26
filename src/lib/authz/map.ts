@@ -41,6 +41,7 @@ export const SUBJECT_QUEUES: Record<CaseSubjectType, QueueKey[]> = {
   SUPPORT: ["support"],
   RETURN_DISPUTE: ["disputes"],
   AML_SIGNAL: ["aml"],
+  PAYOUT_CHANGE: ["payouts"],
 };
 
 export const ACCESS_MAP: Requirement[] = [

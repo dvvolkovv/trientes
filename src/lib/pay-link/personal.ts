@@ -31,6 +31,7 @@ import { prisma } from "@/lib/prisma";
 import { readChannels } from "@/lib/pay-link/channels";
 import { sendMessage } from "@/lib/pay-link/store";
 import { FRESH_LOGIN_MS, type PayLinkRef } from "@/lib/pay-link/rules";
+import { factorDenial, type FactorDenial, type FactorFacts } from "@/lib/pay-link/factor";
 import type { PayLinkInfo } from "@/lib/pay-link/service";
 
 const SITE = process.env.PUBLIC_ORIGIN ?? "https://trientes.org";
@@ -38,12 +39,20 @@ const SITE = process.env.PUBLIC_ORIGIN ?? "https://trientes.org";
 /** Постоянный адрес страницы личного приёма платежей: без токенов, вход обязателен. */
 export const personalPayPageUrl = (locale: string): string => `${SITE}/${locale}/cabinet/payments`;
 
-export type PersonalPlanDenial = "stale_login" | "code_required" | "same_link" | "link_taken";
+export type PersonalPlanDenial =
+  | "stale_login"
+  | FactorDenial
+  | "code_required"
+  | "same_link"
+  | "link_taken"
+  | "change_pending";
 
 export type PersonalPlan =
   | { kind: "install" }
-  /** Смена ссылки: тот же магазин или другой — разницы для личного кошелька нет. */
+  /** Новая ссылка того же магазина — кошелёк тот же, сразу. */
   | { kind: "replace" }
+  /** Другой магазин — другой кошелёк: только через проверку (слайс IZ). */
+  | { kind: "review" }
   | { kind: "deny"; reason: PersonalPlanDenial };
 
 export type PersonalPlanInput = {
@@ -55,6 +64,10 @@ export type PersonalPlanInput = {
   codeOk: boolean;
   /** Номер подключён к другой учётной записи или предприятию (В-7). */
   takenElsewhere: boolean;
+  /** Второй фактор в этом сеансе (слайс IZ). */
+  factor: FactorFacts;
+  /** Уже ждёт проверки просьба о смене кошелька. */
+  pendingChange: boolean;
 };
 
 const within = (at: Date | null, ms: number, now: Date): boolean =>
@@ -77,11 +90,17 @@ export function personalCodeRequired(): boolean {
 export function planPersonalPayLink(input: PersonalPlanInput): PersonalPlan {
   const { current, next, now } = input;
   if (!within(input.freshLoginAt, FRESH_LOGIN_MS, now)) return { kind: "deny", reason: "stale_login" };
+  const factor = factorDenial(input.factor, now);
+  if (factor) return { kind: "deny", reason: factor };
   if (personalCodeRequired() && !input.codeOk) return { kind: "deny", reason: "code_required" };
   // После кода — по той же причине, что у предприятия (`planPayLinkChange`).
   if (input.takenElsewhere) return { kind: "deny", reason: "link_taken" };
   if (current !== null && current.linkId === next.linkId) return { kind: "deny", reason: "same_link" };
-  return current === null ? { kind: "install" } : { kind: "replace" };
+  if (current === null) return { kind: "install" };
+  // Тот же магазин — тот же кошелёк получателя: увести деньги этим нельзя (слайс IZ).
+  if (current.merchantId === next.merchantId) return { kind: "replace" };
+  if (input.pendingChange) return { kind: "deny", reason: "change_pending" };
+  return { kind: "review" };
 }
 
 export type PersonalPayState = {

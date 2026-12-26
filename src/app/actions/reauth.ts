@@ -69,7 +69,7 @@ export async function confirmIdentity(input: {
       return { ok: false, reason: verdict.reason };
     }
     await record(true);
-    await stampReauth();
+    await stampReauth({ factor: true });
     return { ok: true };
   }
 

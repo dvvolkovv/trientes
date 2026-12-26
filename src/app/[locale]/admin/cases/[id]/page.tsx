@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { caseNotBefore } from "@/lib/cases/not-before";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { prisma } from "@/lib/prisma";
 import { mySubjectLevel, requireSubject } from "@/lib/authz/guard";
@@ -254,6 +255,8 @@ export default async function AdminCasePage({
     // То же правило, что в самом действии: экран без него погасил бы кнопку там,
     // где действие её принимает (слайс GY).
     singleSignOff: !needsSecondSignature(c.subjectType),
+    // Смена кошелька не одобряется раньше суток на отмену (слайс IZ).
+    notBefore: await caseNotBefore(c.subjectType, c.subjectId),
   };
   const approveBlocks = approvalBlockers(gate);
   const reviewBlocks = [
@@ -430,6 +433,12 @@ export default async function AdminCasePage({
                 // «одобрить продажу» (прецедент AQ, слайс HN).
                 approve: t("case.decision.dispute.approve"),
                 reject: t("case.decision.dispute.reject"),
+              }
+          : c.subjectType === "PAYOUT_CHANGE"
+            ? {
+                // «Одобрить» значит «подключить новый кошелёк» — сказано словами (AQ).
+                approve: t("case.decision.payout.approve"),
+                reject: t("case.decision.payout.reject"),
               }
           : c.subjectType === "AML_SIGNAL"
             ? {
@@ -902,6 +911,7 @@ export default async function AdminCasePage({
                   documents_resubmit: t("case.decision.blockers.documents_resubmit"),
                   not_reviewed: t("case.decision.blockers.not_reviewed"),
                   same_person: t("case.decision.blockers.same_person"),
+                  cooling_off: t("case.decision.blockers.cooling_off"),
                 },
                 // Словарь берётся целиком из переводов, а не перечисляется руками:
                 // забытый код решения показывался бы как «не удалось сохранить», и

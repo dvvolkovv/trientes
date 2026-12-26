@@ -16,7 +16,8 @@ export type QueueKey =
   | "mediaClaims"
   | "support"
   | "disputes"
-  | "aml";
+  | "aml"
+  | "payouts";
 
 export type QueueDef = {
   key: QueueKey;
@@ -61,6 +62,9 @@ export const QUEUES: QueueDef[] = [
   // Сигналы AML — своя очередь (слайс IV): тут смотрят рисунок платежей и решают, есть ли
   // риск, — работа, которую поручают отдельному человеку (мотив AS).
   { key: "aml", subjectTypes: ["AML_SIGNAL"], icon: "🚨" },
+  // Смена кошелька приёма платежей (слайс IZ): тут решают, кому уйдут чужие деньги, и
+  // поручают это отдельному человеку (мотив AS).
+  { key: "payouts", subjectTypes: ["PAYOUT_CHANGE"], icon: "🔐" },
 ];
 
 export function queueOfSubject(subjectType: CaseSubjectType): QueueDef | null {

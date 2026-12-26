@@ -736,7 +736,8 @@
         "mediaClaims": "Mediálne práva",
         "support": "Podpora",
         "disputes": "Vrátenia a spory",
-        "aml": "Signály AML"
+        "aml": "Signály AML",
+        "payouts": "Zmeny peňaženky"
       },
       "unread": "Neprečítané: {count}",
       "spam": {
@@ -911,7 +912,9 @@
         "sellerAnswerRead": "Prečítať si odpoveď predajcu",
         "signalFactsRead": "Prečítali ste si čísla signálu",
         "companyContextChecked": "Skontrolovali ste podnik: KYB, vek, čo predáva",
-        "ownerContacted": "Oslovili ste vlastníka podniku"
+        "ownerContacted": "Oslovili ste vlastníka podniku",
+        "ownerReached": "Spojili sme sa s vlastníkom cez kanál, ktorý sa nezmenil (KYB telefón, starý e‑mail)",
+        "sameOwner": "Nový obchod patrí tej istej osobe alebo firme"
       },
       "checklist": {
         "title": "Kontroly",
@@ -990,7 +993,8 @@
           "checks_pending": "Schválenie je zablokované: povinná kontrola ešte nemá odpoveď",
           "documents_resubmit": "Schválenie je zablokované: dokument čaká na opätovné odoslanie",
           "not_reviewed": "Schválenie je zablokované: ešte nik neoznačil „skontrolované“",
-          "same_person": "Schválenie je zablokované: tento prípad ste kontrolovali vy, takže ho musí schváliť niekto iný"
+          "same_person": "Schválenie je zablokované: tento prípad ste kontrolovali vy, takže ho musí schváliť niekto iný",
+          "cooling_off": "Schválenie je zablokované: vlastník má ešte 24 hodín na zrušenie zmeny"
         },
         "closedWithoutDecision": "O objekte sa už rozhodlo mimo tohto prípadu, preto je prípad uzavretý bez rozhodnutia.",
         "errors": {
@@ -1007,7 +1011,14 @@
           "no_targets": "Zaškrtnite aspoň jednu stránku v sekcii vyššie.",
           "email_failed": "Uvítací e‑mail sa nepodarilo odoslať — nič nebolo odovzdané.",
           "already_decided": "O nároku už bolo rozhodnuté.",
-          "reason_required": "Napíšte dôvod — žiadateľ si ho prečíta"
+          "reason_required": "Napíšte dôvod — žiadateľ si ho prečíta",
+          "cooling_off": "Majiteľ má ešte 24 hodín na zrušenie — schváľte neskôr.",
+          "link_missing": "Platobná služba túto linku už nepozná.",
+          "link_off": "Linka je v platobnej službe vypnutá.",
+          "link_later": "Platobná služba neodpovedala — skúste znova o minútu.",
+          "merchant_changed": "Linka teraz patrí inému obchodu — zmeňte rozhodnutie na zamietnuté.",
+          "bind_lost": "Náš kód už nie je v bind poli linky — majiteľ ho tam musí znova pridať.",
+          "link_taken": "Táto linka je už pripojená k inému účtu."
         },
         "pointReport": {
           "approve": "Potvrdiť nahlásenia — odstrániť miesto z mapy",
@@ -1050,6 +1061,10 @@
         "aml": {
           "approve": "Potvrdiť riziko",
           "reject": "Žiadne riziko — zatvoriť"
+        },
+        "payout": {
+          "approve": "Pripojiť novú peňaženku",
+          "reject": "Odmietnuť zmenu"
         }
       },
       "reports": {
@@ -1316,7 +1331,8 @@
           "hint": "Pozícia len vyplní maticu — políčka potom zaškrtnite ručne.",
           "support": "Podpora",
           "disputeOfficer": "Riešiteľ sporov",
-          "amlOfficer": "AML pracovník"
+          "amlOfficer": "AML pracovník",
+          "payoutOfficer": "Spracovateľ výplat"
         },
         "save": "Uložiť prístup",
         "saved": "Prístup uložený.",
@@ -10521,6 +10537,26 @@
       "bindLost": {
         "subject": "Váš platobný odkaz Trientes stratil svoj bind kód",
         "body": "Bind kód platobného odkazu obchodu {merchant} zmizol, preto je tlačidlo «Oplatit» na vašej karte skryté. Nastavte kód znova v poli odkazu «bind» vo vašom platobnom účte — tlačidlo sa vráti pri ďalšej dennej kontrole: {link}"
+      },
+      "payoutRequested": {
+        "subject": "Niekto požiadal o zmenu peňaženky, ktorá prijíma vaše platby",
+        "body": "Požadované: peňaženka obchodu {willBe} namiesto {was}. Nič sa nezmení, kým to neschváli kontrolór Trientes, nie skôr ako {when} UTC. Ak ste to neboli vy, otvorte stránku a zrušte žiadosť: {link}"
+      },
+      "payoutCancelled": {
+        "subject": "Zmena peňaženky bola zrušená",
+        "body": "Žiadosť o pripojenie peňaženky obchodu {willBe} je zrušená. Platby naďalej chodia do vašej aktuálnej peňaženky. {link}"
+      },
+      "payoutRejected": {
+        "subject": "Zmena peňaženky bola zamietnutá",
+        "body": "Žiadosť o pripojenie peňaženky obchodu {willBe} bola zamietnutá. Dôvod: {reason}. Platby naďalej chodia do vašej aktuálnej peňaženky. {link}"
+      },
+      "payoutApproved": {
+        "subject": "Vaše platby prijíma nová peňaženka",
+        "body": "Peňaženka obchodu {willBe} je teraz pripojená namiesto {was}. Ak ste to neboli vy, ihneď kontaktujte podporu. {link}"
+      },
+      "stopped": {
+        "subject": "Platby na vašej karte Trientes sú zastavené",
+        "body": "Platby do obchodu {merchant} boli zastavené. Peňaženka ostáva pripojená a uzamknutá; obnovíte ju kódom z vašej aplikácie. {link}"
       }
     },
     "cardBlockOffer": "Umožnite kupujúcim zaplatiť vám v kryptomenách priamo z tejto karty. Peniaze idú do vašej vlastnej peňaženky; Trientes ich nikdy nedrží.",
@@ -15493,6 +15529,69 @@
         "forbidden": "Nemáte oprávnenie spravovať rozvrh.",
         "offer_not_found": "Najprv uložte cenu."
       }
+    }
+  },
+  "payoutGuard": {
+    "factor": {
+      "setupTitle": "Najprv si chráňte účet",
+      "setupBody": "Peňaženka prijíma peniaze od vašich kupujúcich. Skôr než ju pripojíte, zapnite druhý faktor – kód z autentifikačnej aplikácie vo vašom telefóne. Potom možno peňaženku zmeniť len týmto kódom a po kontrole kontrolórom Trientes, takže ukradnuté heslo nestačí na odklonenie vašich platieb.",
+      "setupCta": "Zapnúť druhý faktor",
+      "staleTitle": "Potvrďte, že ste to vy, kódom z aplikácie",
+      "staleBody": "Pripojenie, zastavenie a zmena peňaženky vyžadujú kód z vašej autentifikačnej aplikácie zadaný za posledných 15 minút. Heslo tu nestačí.",
+      "staleCta": "Zadať kód"
+    },
+    "locked": {
+      "title": "Peňaženka je uzamknutá",
+      "body": "Peňaženku iného obchodu možno pripojiť len s kódom z vašej aplikácie a po kontrole kontrolórom Trientes. Vaše platby nemôže prevziať ani niekto, kto pozná vaše heslo."
+    },
+    "stop": {
+      "cta": "Teraz zastaviť prijímanie platieb",
+      "hint": "Prejaví sa ihneď a vyžaduje kód z vašej aplikácie. Tlačidlo „Opaltiť“ zmizne všade.",
+      "confirm": "Tlačidlo „Opaltiť“ zmizne z vašej karty aj zo všetkých stránok. Peňaženka ostáva uzamknutá: môžete obnoviť tým istým kódom.",
+      "yes": "Áno, zastaviť prijímanie platieb",
+      "done": "Platby sú zastavené. Peňaženka ostáva pripojená a uzamknutá.",
+      "stoppedNote": "Prestali ste prijímať platby. Peňaženka ostáva pripojená a uzamknutá.",
+      "resume": "Obnoviť prijímanie platieb",
+      "resumed": "Platby sú opäť prijímané."
+    },
+    "review": {
+      "explain": "Toto je peňaženka iného obchodu. Vaša aktuálna peňaženka je uzamknutá, preto zmena prechádza kontrolou: dostanete signál na váš aktuálny e‑mail a Telegram, 24 hodín na zrušenie, potom ju skontroluje kontrolór Trientes a druhý kontrolór ju podpíše. Dovtedy platby naďalej chodia do vašej aktuálnej peňaženky.",
+      "send": "Odoslať na kontrolu"
+    },
+    "sentToReview": "Zmena je odoslaná na kontrolu. Platby naďalej chodia do vašej aktuálnej peňaženky, kým nebude schválená.",
+    "reason": {
+      "title": "Prečo meníte peňaženku?",
+      "hint": "Kontrolór si to prečíta. Na výbere inak nič nezávisí.",
+      "NEW_PHONE": "Nový telefón",
+      "OTHER_SHOP": "Iný obchod",
+      "STOLEN": "Stará peňaženka bola ukradnutá",
+      "OTHER": "Niečo iné"
+    },
+    "pending": {
+      "title": "Zmena peňaženky sa preveruje",
+      "stepAsked": "Potvrdené kódom z vašej aplikácie",
+      "stepSignal": "Signál bol odoslaný na váš aktuálny e‑mail a Telegram",
+      "stepCooldown": "24 hodín na zrušenie",
+      "until": "do {when}",
+      "stepReview": "Kontrola recenzentom Trientes",
+      "stepApply": "Druhý podpis a pripojenie",
+      "now": "Aktuálne",
+      "next": "Stane sa",
+      "oldWorks": "Platby budú naďalej chodiť do vašej aktuálnej peňaženky, kým nebude zmena schválená.",
+      "cancel": "Zrušiť žiadosť",
+      "cancelled": "Žiadosť je zrušená. Nič sa nezmenilo."
+    },
+    "last": {
+      "approved": "Zmena peňaženky na {merchant} bola schválená a je pripojená.",
+      "rejected": "Zmena peňaženky na {merchant} bola zamietnutá.",
+      "reason": "Dôvod: {reason}",
+      "cancelled": "Zmena peňaženky na {merchant} bola zrušená."
+    },
+    "error": {
+      "mfa_required": "Najprv zapnite druhý faktor — kód z autentifikačnej aplikácie.",
+      "mfa_stale": "Potvrďte, že ste to vy, kódom z vašej aplikácie — platí 15 minút.",
+      "change_pending": "Zmena peňaženky sa už preveruje. Najprv ju zrušte alebo počkajte na rozhodnutie.",
+      "reason_required": "Vyberte, prečo meníte peňaženku."
     }
   }
 }

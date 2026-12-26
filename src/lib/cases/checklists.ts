@@ -148,6 +148,14 @@ export const CHECKLISTS: Record<CaseSubjectType, CheckDef[]> = {
     { key: "companyContextChecked", required: true },
     { key: "ownerContacted", required: false },
   ],
+  // Смена кошелька (слайс IZ): проверяющий обязан связаться с владельцем по каналу, который
+  // не менялся (номер из KYB, прежняя почта), и убедиться, что новый магазин — того же
+  // лица. Санкционный список — по адресу нового магазина, если он известен.
+  PAYOUT_CHANGE: [
+    { key: "ownerReached", required: true },
+    { key: "sameOwner", required: true },
+    { key: "sanctionsScreened", required: false },
+  ],
 };
 
 export function checklistFor(subjectType: CaseSubjectType): CheckDef[] {

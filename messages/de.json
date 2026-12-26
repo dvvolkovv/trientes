@@ -736,7 +736,8 @@
         "mediaClaims": "Medienrechte",
         "support": "Support",
         "disputes": "Rückgaben und Streitfälle",
-        "aml": "AML-Signale"
+        "aml": "AML-Signale",
+        "payouts": "Wallet-Änderungen"
       },
       "unread": "Ungelesen: {count}",
       "spam": {
@@ -911,7 +912,9 @@
         "sellerAnswerRead": "Die Antwort des Verkäufers gelesen",
         "signalFactsRead": "Die Kennzahlen des Signals gelesen",
         "companyContextChecked": "Das Unternehmen geprüft: KYB, Alter, was es verkauft",
-        "ownerContacted": "Den Geschäftsinhaber kontaktiert"
+        "ownerContacted": "Den Geschäftsinhaber kontaktiert",
+        "ownerReached": "Den Inhaber über einen Kanal erreicht, der sich nicht geändert hat (KYB-Telefon, alte E-Mail)",
+        "sameOwner": "Der neue Shop gehört derselben Person oder demselben Unternehmen"
       },
       "checklist": {
         "title": "Prüfungen",
@@ -990,7 +993,8 @@
           "checks_pending": "Genehmigung blockiert: Eine erforderliche Prüfung hat noch keine Antwort",
           "documents_resubmit": "Genehmigung blockiert: Ein Dokument wartet darauf, erneut gesendet zu werden",
           "not_reviewed": "Genehmigung blockiert: «Geprüft» ist noch nicht unterschrieben",
-          "same_person": "Genehmigung blockiert: Sie haben diesen Fall geprüft, daher muss jemand anderes ihn genehmigen"
+          "same_person": "Genehmigung blockiert: Sie haben diesen Fall geprüft, daher muss jemand anderes ihn genehmigen",
+          "cooling_off": "Genehmigung blockiert: Der Inhaber hat noch 24 Stunden Zeit, die Änderung zu widerrufen"
         },
         "closedWithoutDecision": "Das Objekt wurde bereits außerhalb dieses Falls entschieden, daher wird der Fall ohne Entscheidung geschlossen.",
         "errors": {
@@ -1007,7 +1011,14 @@
           "no_targets": "Setze oben bei mindestens einer Seite ein Häkchen.",
           "email_failed": "Der Willkommensbrief konnte nicht gesendet werden — es wurde nichts übergeben.",
           "already_decided": "Der Anspruch wurde bereits entschieden.",
-          "reason_required": "Begründe die Entscheidung – der Antragsteller wird sie lesen"
+          "reason_required": "Begründe die Entscheidung – der Antragsteller wird sie lesen",
+          "cooling_off": "Der Inhaber hat noch 24 Stunden Zeit zum Stornieren – später genehmigen.",
+          "link_missing": "Der Zahlungsdienst kennt diesen Link nicht mehr.",
+          "link_off": "Der Link ist im Zahlungsdienst deaktiviert.",
+          "link_later": "Der Zahlungsdienst hat nicht geantwortet – versuche es in einer Minute noch einmal.",
+          "merchant_changed": "Der Link gehört jetzt zu einem anderen Shop – lehne die Änderung ab.",
+          "bind_lost": "Unser Code steht nicht mehr im Bind-Feld des Links – der Inhaber muss ihn wieder eintragen.",
+          "link_taken": "Dieser Link ist bereits mit einem anderen Konto verbunden."
         },
         "pointReport": {
           "approve": "Meldungen bestätigen — Ort von der Karte entfernen",
@@ -1050,6 +1061,10 @@
         "aml": {
           "approve": "Risiko bestätigen",
           "reject": "Kein Risiko – schließen"
+        },
+        "payout": {
+          "approve": "Neue Wallet verbinden",
+          "reject": "Änderung ablehnen"
         }
       },
       "reports": {
@@ -1316,7 +1331,8 @@
           "hint": "Eine Position füllt nur die Matrix aus — die Kästchen danach manuell ankreuzen.",
           "support": "Support",
           "disputeOfficer": "Beschwerdebeauftragter",
-          "amlOfficer": "AML-Beauftragter"
+          "amlOfficer": "AML-Beauftragter",
+          "payoutOfficer": "Auszahlungsverantwortlicher"
         },
         "save": "Zugriff speichern",
         "saved": "Zugriff gespeichert.",
@@ -10521,6 +10537,26 @@
       "bindLost": {
         "subject": "Dein Trientes-Zahlungslink hat seinen Bindecode verloren",
         "body": "Der Bindecode des Zahlungslinks des Shops {merchant} ist verschwunden, deshalb ist die Pay-Schaltfläche auf deiner Karte ausgeblendet. Setze den Code wieder in das «bind»-Feld des Links in deinem Zahlungsportal ein — die Schaltfläche erscheint wieder bei der nächsten täglichen Prüfung: {link}"
+      },
+      "payoutRequested": {
+        "subject": "Jemand möchte die Wallet ändern, auf die deine Zahlungen eingehen",
+        "body": "Angefragt: Wallet von Shop {willBe} statt {was}. Es ändert sich nichts, bis ein Trientes-Reviewer dies genehmigt, frühestens um {when} UTC. Wenn du das nicht warst, öffne die Seite und storniere die Anfrage: {link}"
+      },
+      "payoutCancelled": {
+        "subject": "Die Wallet-Änderung wurde storniert",
+        "body": "Die Anfrage, die Wallet des Shops {willBe} zu verbinden, ist storniert. Zahlungen gehen weiterhin auf deine aktuelle Wallet. {link}"
+      },
+      "payoutRejected": {
+        "subject": "Die Wallet-Änderung wurde abgelehnt",
+        "body": "Die Anfrage, die Wallet des Shops {willBe} zu verbinden, wurde abgelehnt. Grund: {reason}. Zahlungen gehen weiterhin auf deine aktuelle Wallet. {link}"
+      },
+      "payoutApproved": {
+        "subject": "Eine neue Wallet erhält deine Zahlungen",
+        "body": "Die Wallet des Shops {willBe} ist jetzt statt {was} verbunden. Wenn du das nicht warst, kontaktiere sofort den Support. {link}"
+      },
+      "stopped": {
+        "subject": "Zahlungen auf deiner Trientes-Karte sind gestoppt",
+        "body": "Zahlungen an den Shop {merchant} wurden gestoppt. Die Wallet bleibt verbunden und gesperrt; nimm sie mit einem Code aus deiner App wieder auf. {link}"
       }
     },
     "cardBlockOffer": "Lassen Sie Käufer direkt von dieser Karte in Krypto zahlen. Das Geld geht in Ihre eigene Wallet; Trientes verwahrt es niemals.",
@@ -15493,6 +15529,69 @@
         "forbidden": "Du hast kein Recht, den Zeitplan zu verwalten.",
         "offer_not_found": "Speichere zuerst den Preis."
       }
+    }
+  },
+  "payoutGuard": {
+    "factor": {
+      "setupTitle": "Schütze zuerst dein Konto",
+      "setupBody": "Eine Wallet erhält das Geld deiner Käufer. Aktiviere den zweiten Faktor – einen Code aus einer Authenticator-App auf deinem Handy – bevor du sie verbindest. Danach kann eine Wallet nur noch mit diesem Code und nach einer Prüfung durch einen Trientes-Reviewer geändert werden, sodass ein gestohlenes Passwort nicht reicht, um dir deine Zahlungen abzunehmen.",
+      "setupCta": "Zweiten Faktor aktivieren",
+      "staleTitle": "Bestätige mit einem Code aus der App, dass du es bist",
+      "staleBody": "Zum Verbinden, Stoppen und Ändern einer Wallet ist ein Code aus deiner Authenticator-App nötig, der in den letzten 15 Minuten eingegeben wurde. Ein Passwort reicht hier nicht.",
+      "staleCta": "Code eingeben"
+    },
+    "locked": {
+      "title": "Wallet gesperrt",
+      "body": "Eine Wallet eines anderen Shops kann nur mit einem Code aus deiner App und nach einer Prüfung durch einen Trientes-Reviewer verbunden werden. Deine Zahlungen können dir nicht einmal von jemandem weggenommen werden, der dein Passwort kennt."
+    },
+    "stop": {
+      "cta": "Zahlungen jetzt stoppen",
+      "hint": "Wird sofort wirksam und benötigt einen Code aus deiner App. Der Pay-Button verschwindet überall.",
+      "confirm": "Der Pay-Button verschwindet von deiner Karte und von jeder Seite. Die Wallet bleibt gesperrt: Du kannst mit demselben Code wieder aufnehmen.",
+      "yes": "Ja, Zahlungen stoppen",
+      "done": "Zahlungen sind gestoppt. Die Wallet bleibt verbunden und gesperrt.",
+      "stoppedNote": "Du hast das Akzeptieren von Zahlungen gestoppt. Die Wallet bleibt verbunden und gesperrt.",
+      "resume": "Zahlungen wieder annehmen",
+      "resumed": "Zahlungen werden wieder akzeptiert."
+    },
+    "review": {
+      "explain": "Dies ist eine Wallet eines anderen Shops. Deine aktuelle Wallet ist gesperrt, daher läuft die Änderung über eine Prüfung: Du erhältst ein Signal an deine aktuelle E-Mail und dein Telegram, 24 Stunden zum Widerrufen, dann prüft ein Trientes-Reviewer und ein zweiter Reviewer zeichnet gegen. Bis dahin gehen Zahlungen weiter auf deine aktuelle Wallet.",
+      "send": "Zur Prüfung senden"
+    },
+    "sentToReview": "Die Änderung wurde zur Prüfung gesendet. Zahlungen gehen weiter auf deine aktuelle Wallet, bis sie genehmigt ist.",
+    "reason": {
+      "title": "Warum änderst du die Wallet?",
+      "hint": "Der Reviewer liest das. Nichts anderes hängt von der Auswahl ab.",
+      "NEW_PHONE": "Neues Handy",
+      "OTHER_SHOP": "Anderer Shop",
+      "STOLEN": "Das alte Wallet wurde gestohlen",
+      "OTHER": "Etwas anderes"
+    },
+    "pending": {
+      "title": "Wallet-Änderung wird geprüft",
+      "stepAsked": "Mit einem Code aus deiner App bestätigt",
+      "stepSignal": "Ein Signal ging an deine aktuelle E-Mail und Telegram",
+      "stepCooldown": "24 Stunden zum Abbrechen",
+      "until": "bis {when}",
+      "stepReview": "Prüfung durch eine Trientes-Reviewerin oder einen Reviewer",
+      "stepApply": "Zweite Signatur und Verbindung",
+      "now": "Wird jetzt übernommen",
+      "next": "Wird",
+      "oldWorks": "Zahlungen gehen weiter an dein aktuelles Wallet, bis die Änderung genehmigt ist.",
+      "cancel": "Antrag abbrechen",
+      "cancelled": "Der Antrag ist abgebrochen. Nichts hat sich geändert."
+    },
+    "last": {
+      "approved": "Die Wallet-Änderung zu {merchant} wurde genehmigt und ist verbunden.",
+      "rejected": "Die Wallet-Änderung zu {merchant} wurde abgelehnt.",
+      "reason": "Grund: {reason}",
+      "cancelled": "Die Wallet-Änderung zu {merchant} wurde abgebrochen."
+    },
+    "error": {
+      "mfa_required": "Aktiviere zuerst den zweiten Faktor – einen Code aus einer Authenticator-App.",
+      "mfa_stale": "Bestätige mit einem Code aus deiner App, dass du es bist – er ist 15 Minuten lang gültig.",
+      "change_pending": "Eine Wallet-Änderung wird bereits geprüft. Brich sie zuerst ab oder warte auf die Entscheidung.",
+      "reason_required": "Wähle, warum du das Wallet änderst."
     }
   }
 }

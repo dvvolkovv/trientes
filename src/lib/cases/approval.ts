@@ -63,7 +63,9 @@ export type ApprovalBlocker =
   | "checks_pending"
   | "documents_resubmit"
   | "not_reviewed"
-  | "same_person";
+  | "same_person"
+  /** Не прошли сутки на отмену у смены кошелька (слайс IZ). */
+  | "cooling_off";
 
 export type ApprovalInput = {
   /** Обязательных пунктов листа без ответа. */
@@ -78,12 +80,18 @@ export type ApprovalInput = {
   otherApproversCount: number;
   /** Тип дела, которому второй подписи не нужно (`SINGLE_SIGN_OFF`). */
   singleSignOff?: boolean;
+  /** Раньше этого мига одобрить нельзя (смена кошелька, слайс IZ); `null` — ждать нечего. */
+  notBefore?: Date | null;
+  now?: Date;
 };
 
 export function approvalBlockers(input: ApprovalInput): ApprovalBlocker[] {
   const out: ApprovalBlocker[] = [];
   if (input.requiredPending > 0) out.push("checks_pending");
   if (input.resubmitDocs > 0) out.push("documents_resubmit");
+  if (input.notBefore && input.notBefore.getTime() > (input.now ?? new Date()).getTime()) {
+    out.push("cooling_off");
+  }
   if (!input.reviewedById) out.push("not_reviewed");
   // Сам себя утвердить нельзя — но только пока есть кому утвердить вместо тебя
   // и пока решение вообще требует двух подписей.

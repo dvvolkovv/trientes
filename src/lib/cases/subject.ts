@@ -552,5 +552,50 @@ export async function loadSubject(
         ],
       };
     }
+    // Смена кошелька (слайс IZ): «объект» — сама просьба. Смотреть в ней нужно, откуда и
+    // куда уходят деньги, и признаки захвата: свежую смену почты, вход кодом восстановления.
+    case "PAYOUT_CHANGE": {
+      const ch = await prisma.payoutChange.findUnique({
+        where: { id: subjectId },
+        select: {
+          target: true, userId: true, companyId: true, fromLinkId: true, fromMerchantId: true, fromMerchantName: true,
+          linkId: true, merchantId: true, merchantName: true, reason: true, status: true, cooldownUntil: true,
+          risk: true, riskFacts: true, ip: true, userAgent: true, createdAt: true,
+          user: { select: { username: true, email: true, phone: true, contactChangedAt: true, createdAt: true } },
+          company: { select: { id: true, displayName: true, legalName: true, kybStatus: true } },
+        },
+      });
+      if (!ch) return null;
+      const why = Array.isArray((ch.riskFacts as { why?: unknown } | null)?.why)
+        ? ((ch.riskFacts as { why: string[] }).why.join(", ") || "—")
+        : "—";
+      return {
+        title: `${ch.fromMerchantName} → ${ch.merchantName}`,
+        applicantUserId: ch.userId,
+        href: ch.company ? `/en/admin/companies/${ch.company.id}` : null,
+        fields: [
+          { label: "target", value: ch.target },
+          { label: "account", value: `@${ch.user.username ?? "—"}` },
+          { label: "accountSince", value: day(ch.user.createdAt) },
+          { label: "email", value: text(ch.user.email) },
+          { label: "phone", value: text(ch.user.phone) },
+          ...(ch.company
+            ? [
+                { label: "company", value: `${ch.company.displayName} (${ch.company.legalName})` },
+                { label: "kyb", value: String(ch.company.kybStatus ?? "—") },
+              ]
+            : []),
+          { label: "fromLink", value: `${ch.fromLinkId} · ${ch.fromMerchantName} (${ch.fromMerchantId})` },
+          { label: "toLink", value: `${ch.linkId} · ${ch.merchantName} (${ch.merchantId})` },
+          { label: "reason", value: ch.reason },
+          { label: "risk", value: `${ch.risk} · ${why}` },
+          { label: "contactChanged", value: ch.user.contactChangedAt ? day(ch.user.contactChangedAt) : "—" },
+          { label: "requestedFrom", value: `${text(ch.ip)} · ${text(ch.userAgent)}` },
+          { label: "requested", value: `${ch.createdAt.toISOString().slice(0, 16).replace("T", " ")} UTC` },
+          { label: "cooldownUntil", value: `${ch.cooldownUntil.toISOString().slice(0, 16).replace("T", " ")} UTC` },
+          { label: "status", value: ch.status },
+        ],
+      };
+    }
   }
 }

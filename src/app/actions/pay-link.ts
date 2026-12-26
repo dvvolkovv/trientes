@@ -25,12 +25,16 @@ import { fetchPayLink, type PayLinkInfo } from "@/lib/pay-link/service";
 import { bindMatches, codeUsable, CODE_TTL_MS, newPairingCode } from "@/lib/pay-link/code";
 import { linkTakenElsewhere } from "@/lib/pay-link/taken";
 import { applyPayLink } from "@/lib/pay-link/apply";
+import { readFactor } from "@/lib/pay-link/factor-read";
+import { cancelPayoutChange, hasPendingPayoutChange } from "@/lib/pay-link/payout-change";
+import { parsePayoutReason } from "@/lib/pay-link/payout-change-rules";
+import { factorDenial } from "@/lib/pay-link/factor";
+import { resumePayLink as resumePayLinkCore, stopPayLink } from "@/lib/pay-link/stop";
 import { checkLinkRateLimit, recordLinkCheck } from "@/lib/pay-link/limits";
 import { planPayLinkChange, type PayLinkPlan } from "@/lib/pay-link/rules";
 import { readChannels } from "@/lib/pay-link/channels";
 import {
   cancelPending,
-  deletePayLink,
   readPayLinkState,
   type ActorFacts,
 } from "@/lib/pay-link/store";
@@ -176,13 +180,15 @@ async function planFor(
   info: PayLinkInfo,
 ): Promise<PayLinkPlan> {
   const now = new Date();
-  const [state, user, channels, freshLoginAt, code, takenElsewhere] = await Promise.all([
+  const [state, user, channels, freshLoginAt, code, takenElsewhere, factor, pendingChange] = await Promise.all([
     readPayLinkState(companyId),
     prisma.user.findUnique({ where: { id: userId }, select: { contactChangedAt: true } }),
     readChannels(userId),
     currentFreshLoginAt(),
     liveCode(companyId, userId, now),
     linkTakenElsewhere(linkId, { kind: "company", companyId }),
+    readFactor(userId),
+    hasPendingPayoutChange({ kind: "company", companyId }, userId),
   ]);
   return planPayLinkChange({
     current: state.link ? { linkId: state.link.linkId, merchantId: state.link.merchantId } : null,
@@ -194,6 +200,8 @@ async function planFor(
     hasEmail: channels.email !== null,
     codeOk: code !== null && bindMatches(info.bind, code.code),
     takenElsewhere,
+    factor,
+    pendingChange,
   });
 }
 
@@ -205,9 +213,11 @@ export async function savePayLink(
   companyId: string,
   raw: string,
   csrf: string,
+  rawReason?: string,
 ): Promise<
   | { ok: true; applied: true }
   | { ok: true; applied: false; effectiveAt: string }
+  | { ok: true; applied: false; review: true; cooldownUntil: string }
   | PayLinkFail
 > {
   const me = await requireOwnerOf(companyId);
@@ -232,7 +242,11 @@ export async function savePayLink(
   // здесь стояла её вторая копия, и проверку занятости номера (В-7) пришлось бы
   // дописывать дважды (правило BI).
   const now = new Date();
-  const [freshLoginAt, code] = await Promise.all([currentFreshLoginAt(), liveCode(companyId, me.userId, now)]);
+  const [freshLoginAt, code, factor] = await Promise.all([
+    currentFreshLoginAt(),
+    liveCode(companyId, me.userId, now),
+    readFactor(me.userId),
+  ]);
   const codeOk = code !== null && bindMatches(outcome.info.bind, code.code);
   const applied = await applyPayLink({
     target: { kind: "company", companyId },
@@ -242,6 +256,8 @@ export async function savePayLink(
     codeOk,
     freshLoginAt,
     actor: facts,
+    factor,
+    reason: parsePayoutReason(rawReason) ?? undefined,
     now,
   });
   if (!applied.ok) return { ok: false, reason: applied.reason };
@@ -256,12 +272,16 @@ export async function savePayLink(
   }
 
   revalidatePath("/", "layout");
-  return applied.applied
-    ? { ok: true, applied: true }
-    : { ok: true, applied: false, effectiveAt: applied.effectiveAt.toISOString() };
+  if (applied.applied) return { ok: true, applied: true };
+  if ("review" in applied) return { ok: true, applied: false, review: true, cooldownUntil: applied.cooldownUntil.toISOString() };
+  return { ok: true, applied: false, effectiveAt: applied.effectiveAt.toISOString() };
 }
 
-/** «Отменить» из сообщения: постоянный адрес страницы, вход обязателен (§ 2.6). */
+/**
+ * «Отменить» из сообщения: постоянный адрес страницы, вход обязателен (§ 2.6). Отменяет и
+ * просьбу на проверке (слайс IZ), и ожидающую смену прежнего вида. Кода не требует:
+ * отмена денег не уводит, а защищает их.
+ */
 export async function cancelPayLinkChange(
   companyId: string,
   csrf: string,
@@ -269,15 +289,18 @@ export async function cancelPayLinkChange(
   const me = await requireOwnerOf(companyId);
   if (!me.ok) return me;
   if (!(await checkCsrf(csrf))) return { ok: false, reason: "csrf" };
-  const done = await cancelPending({ companyId, actor: await actorFacts(me.userId) });
-  if (!done) return { ok: false, reason: "no_pending" };
+  const [review, legacy] = await Promise.all([
+    cancelPayoutChange({ target: { kind: "company", companyId }, userId: me.userId }),
+    cancelPending({ companyId, actor: await actorFacts(me.userId) }),
+  ]);
+  if (!review && !legacy) return { ok: false, reason: "no_pending" };
   revalidatePath("/", "layout");
   return { ok: true };
 }
 
 /**
- * Убрать ссылку из карточки. Идёт сразу и без кода: удаление денег не уводит — оно их
- * останавливает. Оно же отменяет ожидающую смену.
+ * Остановить приём — сразу, по коду из приложения (слайс IZ). Ссылка не удаляется:
+ * удаление отпирало кошелёк (следующая ссылка вставала бы первой установкой).
  */
 export async function removePayLink(
   companyId: string,
@@ -286,7 +309,25 @@ export async function removePayLink(
   const me = await requireOwnerOf(companyId);
   if (!me.ok) return me;
   if (!(await checkCsrf(csrf))) return { ok: false, reason: "csrf" };
-  const done = await deletePayLink({ companyId, actor: await actorFacts(me.userId) });
+  const denied = factorDenial(await readFactor(me.userId), new Date());
+  if (denied) return { ok: false, reason: denied };
+  const done = await stopPayLink({ kind: "company", companyId }, me.userId, await actorFacts(me.userId));
+  if (!done) return { ok: false, reason: "no_link" };
+  revalidatePath("/", "layout");
+  return { ok: true };
+}
+
+/** Вернуть приём, остановленный владельцем. Тоже по коду: это снова получатель денег. */
+export async function resumePayLink(
+  companyId: string,
+  csrf: string,
+): Promise<{ ok: true } | PayLinkFail> {
+  const me = await requireOwnerOf(companyId);
+  if (!me.ok) return me;
+  if (!(await checkCsrf(csrf))) return { ok: false, reason: "csrf" };
+  const denied = factorDenial(await readFactor(me.userId), new Date());
+  if (denied) return { ok: false, reason: denied };
+  const done = await resumePayLinkCore({ kind: "company", companyId }, me.userId, await actorFacts(me.userId));
   if (!done) return { ok: false, reason: "no_link" };
   revalidatePath("/", "layout");
   return { ok: true };

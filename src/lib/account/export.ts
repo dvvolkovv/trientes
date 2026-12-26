@@ -149,6 +149,7 @@ export async function collectMyData(userId: string, now: Date): Promise<MyData> 
     selfEmployedDocs,
     selfEmployedExpenses,
     personalPayLink,
+    payoutChanges,
     certificates,
   ] = await Promise.all([
     prisma.user.findUnique({ where: { id: userId } }),
@@ -269,6 +270,9 @@ export async function collectMyData(userId: string, now: Date): Promise<MyData> 
     }),
     // Личный приём платежей (слайс IA): номер ссылки и имя магазина — его настройка.
     prisma.personalPayLink.findUnique({ where: { userId } }),
+    // Просьбы о смене кошелька (слайс IZ): он подал их сам. Снимок ответа службы (`info`)
+    // несёт код привязки — это средство доступа, в файл не идёт.
+    prisma.payoutChange.findMany({ where: { userId }, take, orderBy: { createdAt: "desc" } }),
     // Подарочные сертификаты (слайс IU), добавленные в кабинет: номинал, остаток и срок —
     // его деньги у магазина. Код в базе хеширован и в файл не идёт.
     prisma.giftCertificate.findMany({
@@ -489,6 +493,7 @@ export async function collectMyData(userId: string, now: Date): Promise<MyData> 
     selfEmployedDocs: section(selfEmployedDocs),
     selfEmployedExpenses: section(selfEmployedExpenses),
     personalPayLink: section(personalPayLink ? [personalPayLink] : []),
+    payoutChanges: section(payoutChanges, ["info"]),
   };
 
   const skipped: Record<string, string> = {};

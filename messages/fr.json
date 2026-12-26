@@ -736,7 +736,8 @@
         "mediaClaims": "Droits des médias",
         "support": "Support",
         "disputes": "Retours et litiges",
-        "aml": "Signaux AML"
+        "aml": "Signaux AML",
+        "payouts": "Changements de portefeuille"
       },
       "unread": "Non lus : {count}",
       "spam": {
@@ -911,7 +912,9 @@
         "sellerAnswerRead": "Lu la réponse du vendeur",
         "signalFactsRead": "Lire les chiffres du signal",
         "companyContextChecked": "Vérifier l'entreprise : KYB, ancienneté, ce qu'elle vend",
-        "ownerContacted": "Contacter le propriétaire de l'entreprise"
+        "ownerContacted": "Contacter le propriétaire de l'entreprise",
+        "ownerReached": "Contact du propriétaire via un canal qui n’a pas changé (téléphone KYB, ancien email)",
+        "sameOwner": "La nouvelle boutique appartient à la même personne ou entreprise"
       },
       "checklist": {
         "title": "Vérifications",
@@ -990,7 +993,8 @@
           "checks_pending": "Approbation bloquée : une vérification requise n’a pas encore de réponse",
           "documents_resubmit": "Approbation bloquée : un document attend d’être renvoyé",
           "not_reviewed": "Approbation bloquée : personne n’a encore signé « vérifié »",
-          "same_person": "Approbation bloquée : vous avez vérifié ce dossier, donc quelqu’un d’autre doit l’approuver"
+          "same_person": "Approbation bloquée : vous avez vérifié ce dossier, donc quelqu’un d’autre doit l’approuver",
+          "cooling_off": "Approbation bloquée : le propriétaire a encore 24 heures pour annuler le changement"
         },
         "closedWithoutDecision": "L’objet avait déjà été décidé en dehors de ce dossier, donc le dossier est clôturé sans décision.",
         "errors": {
@@ -1007,7 +1011,14 @@
           "no_targets": "Cochez au moins une page dans la section ci-dessus.",
           "email_failed": "La lettre de bienvenue n’a pas pu être envoyée — rien n’a été remis.",
           "already_decided": "La demande a déjà été tranchée.",
-          "reason_required": "Indiquez le motif — le demandeur le lira"
+          "reason_required": "Indiquez le motif — le demandeur le lira",
+          "cooling_off": "Le propriétaire a encore 24 heures pour annuler — approuvez plus tard.",
+          "link_missing": "Le service de paiement ne connaît plus ce lien.",
+          "link_off": "Le lien est désactivé dans le service de paiement.",
+          "link_later": "Le service de paiement n’a pas répondu — réessayez dans une minute.",
+          "merchant_changed": "Le lien appartient désormais à une autre boutique — refusez la modification.",
+          "bind_lost": "Notre code n’est plus dans le champ de liaison du lien — le propriétaire doit le remettre.",
+          "link_taken": "Ce lien est déjà connecté à un autre compte."
         },
         "pointReport": {
           "approve": "Confirmer les signalements — retirer le lieu de la carte",
@@ -1050,6 +1061,10 @@
         "aml": {
           "approve": "Confirmer le risque",
           "reject": "Aucun risque — fermer"
+        },
+        "payout": {
+          "approve": "Connecter le nouveau portefeuille",
+          "reject": "Refuser le changement"
         }
       },
       "reports": {
@@ -1316,7 +1331,8 @@
           "hint": "Un poste ne fait que préremplir la matrice — cochez ensuite les cases manuellement.",
           "support": "Assistance",
           "disputeOfficer": "Responsable des litiges",
-          "amlOfficer": "Responsable AML"
+          "amlOfficer": "Responsable AML",
+          "payoutOfficer": "Responsable des paiements"
         },
         "save": "Enregistrer les accès",
         "saved": "Accès enregistré.",
@@ -10521,6 +10537,26 @@
       "bindLost": {
         "subject": "Votre lien de paiement Trientes a perdu son code de liaison",
         "body": "Le code de liaison du lien de paiement de la boutique {merchant} a disparu, le bouton Payer sur votre carte est donc masqué. Définissez à nouveau le code dans le champ «bind» du lien dans votre espace de paiement — le bouton reviendra lors du prochain contrôle quotidien : {link}"
+      },
+      "payoutRequested": {
+        "subject": "Quelqu’un a demandé à changer le portefeuille qui reçoit vos paiements",
+        "body": "Demandé : portefeuille de la boutique {willBe} à la place de {was}. Rien ne change tant qu’un vérificateur Trientes ne l’a pas approuvé, pas avant {when} UTC. Si ce n’était pas vous, ouvrez la page et annulez la demande : {link}"
+      },
+      "payoutCancelled": {
+        "subject": "Le changement de portefeuille a été annulé",
+        "body": "La demande de connexion du portefeuille de la boutique {willBe} est annulée. Les paiements continuent vers votre portefeuille actuel. {link}"
+      },
+      "payoutRejected": {
+        "subject": "Le changement de portefeuille a été refusé",
+        "body": "La demande de connexion du portefeuille de la boutique {willBe} a été refusée. Raison : {reason}. Les paiements continuent vers votre portefeuille actuel. {link}"
+      },
+      "payoutApproved": {
+        "subject": "Un nouveau portefeuille reçoit vos paiements",
+        "body": "Le portefeuille de la boutique {willBe} est maintenant connecté à la place de {was}. Si ce n’était pas vous, contactez immédiatement l’assistance. {link}"
+      },
+      "stopped": {
+        "subject": "Les paiements sont arrêtés sur votre carte Trientes",
+        "body": "Les paiements vers la boutique {merchant} ont été arrêtés. Le portefeuille reste connecté et verrouillé ; reprenez-les avec un code depuis votre application. {link}"
       }
     },
     "cardBlockOffer": "Laissez les acheteurs vous payer en crypto directement depuis cette carte. L’argent va sur votre propre portefeuille ; Trientes ne le détient jamais.",
@@ -15493,6 +15529,69 @@
         "forbidden": "Vous n’avez pas le droit de gérer le planning.",
         "offer_not_found": "Enregistrez d’abord le tarif."
       }
+    }
+  },
+  "payoutGuard": {
+    "factor": {
+      "setupTitle": "Protégez d’abord votre compte",
+      "setupBody": "Un portefeuille reçoit l’argent de vos acheteurs. Activez le second facteur — un code depuis une application d’authentification sur votre téléphone — avant de le connecter. Ensuite, un portefeuille ne pourra être modifié qu’avec ce code et après un contrôle par un vérificateur Trientes, donc un mot de passe volé ne suffira pas pour détourner vos paiements.",
+      "setupCta": "Activer le second facteur",
+      "staleTitle": "Confirmez que c’est vous avec un code depuis l’application",
+      "staleBody": "La connexion, l’arrêt et la modification d’un portefeuille nécessitent un code de votre application d’authentification saisi dans les 15 dernières minutes. Un mot de passe ne suffit pas ici.",
+      "staleCta": "Saisir le code"
+    },
+    "locked": {
+      "title": "Portefeuille verrouillé",
+      "body": "Le portefeuille d’une autre boutique ne peut être connecté qu’avec un code depuis votre application et après un contrôle par un vérificateur Trientes. Vos paiements ne peuvent pas être détournés même par quelqu’un qui connaît votre mot de passe."
+    },
+    "stop": {
+      "cta": "Arrêter d’accepter les paiements maintenant",
+      "hint": "Prend effet immédiatement et nécessite un code depuis votre application. Le bouton Payer disparaît partout.",
+      "confirm": "Le bouton Payer disparaît de votre carte et de toutes les pages. Le portefeuille reste verrouillé : vous pouvez reprendre avec le même code.",
+      "yes": "Oui, arrêter d’accepter les paiements",
+      "done": "Les paiements sont arrêtés. Le portefeuille reste connecté et verrouillé.",
+      "stoppedNote": "Vous avez arrêté d’accepter les paiements. Le portefeuille reste connecté et verrouillé.",
+      "resume": "Reprendre l’acceptation des paiements",
+      "resumed": "Les paiements sont de nouveau acceptés."
+    },
+    "review": {
+      "explain": "C’est le portefeuille d’une autre boutique. Votre portefeuille actuel est verrouillé, donc le changement passe par un contrôle : vous recevez un signal sur votre email actuel et sur Telegram, 24 heures pour annuler, puis un vérificateur Trientes le contrôle et un second vérificateur le signe. D’ici là, les paiements continuent vers votre portefeuille actuel.",
+      "send": "Envoyer pour contrôle"
+    },
+    "sentToReview": "Le changement est envoyé pour contrôle. Les paiements continuent vers votre portefeuille actuel jusqu’à son approbation.",
+    "reason": {
+      "title": "Pourquoi changez-vous de portefeuille ?",
+      "hint": "Le vérificateur le lira. Rien d’autre ne dépend de ce choix.",
+      "NEW_PHONE": "Nouveau téléphone",
+      "OTHER_SHOP": "Autre boutique",
+      "STOLEN": "L’ancien wallet a été volé",
+      "OTHER": "Autre chose"
+    },
+    "pending": {
+      "title": "Changement de wallet en cours d’examen",
+      "stepAsked": "Confirmé avec un code depuis votre application",
+      "stepSignal": "Un signal a été envoyé à votre email actuel et à Telegram",
+      "stepCooldown": "24 heures pour annuler",
+      "until": "jusqu’au {when}",
+      "stepReview": "Vérification par un réviseur Trientes",
+      "stepApply": "Deuxième signature et connexion",
+      "now": "Actuellement",
+      "next": "Va devenir",
+      "oldWorks": "Les paiements continuent d’être envoyés à votre wallet actuel jusqu’à l’approbation du changement.",
+      "cancel": "Annuler la demande",
+      "cancelled": "La demande est annulée. Rien n’a changé."
+    },
+    "last": {
+      "approved": "Le changement de wallet vers {merchant} a été approuvé et est connecté.",
+      "rejected": "Le changement de wallet vers {merchant} a été refusé.",
+      "reason": "Raison : {reason}",
+      "cancelled": "Le changement de wallet vers {merchant} a été annulé."
+    },
+    "error": {
+      "mfa_required": "Activez d’abord le second facteur — un code depuis une application d’authentification.",
+      "mfa_stale": "Confirmez que c’est vous avec un code depuis votre application — il est valable 15 minutes.",
+      "change_pending": "Un changement de wallet est déjà en cours d’examen. Annulez-le d’abord ou attendez la décision.",
+      "reason_required": "Choisissez pourquoi vous changez de wallet."
     }
   }
 }

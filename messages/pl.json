@@ -736,7 +736,8 @@
         "mediaClaims": "Prawa do mediów",
         "support": "Wsparcie",
         "disputes": "Zwroty i spory",
-        "aml": "Sygnały AML"
+        "aml": "Sygnały AML",
+        "payouts": "Zmiany portfela"
       },
       "unread": "Nieprzeczytane: {count}",
       "spam": {
@@ -911,7 +912,9 @@
         "sellerAnswerRead": "Przeczytał odpowiedź sprzedawcy",
         "signalFactsRead": "Przeczytano liczby z sygnału",
         "companyContextChecked": "Sprawdzono firmę: KYB, wiek, co sprzedaje",
-        "ownerContacted": "Skontaktowano się z właścicielem firmy"
+        "ownerContacted": "Skontaktowano się z właścicielem firmy",
+        "ownerReached": "Skontaktowano się z właścicielem przez kanał, który się nie zmienił (telefon KYB, stary email)",
+        "sameOwner": "Nowy sklep należy do tej samej osoby lub firmy"
       },
       "checklist": {
         "title": "Kontrole",
@@ -990,7 +993,8 @@
           "checks_pending": "Zatwierdzenie zablokowane: wymagane sprawdzenie nie ma jeszcze odpowiedzi",
           "documents_resubmit": "Zatwierdzenie zablokowane: dokument czeka na ponowne przesłanie",
           "not_reviewed": "Zatwierdzenie zablokowane: nikt jeszcze nie podpisał «sprawdzone»",
-          "same_person": "Zatwierdzenie zablokowane: sprawdziłeś tę sprawę, więc ktoś inny musi ją zatwierdzić"
+          "same_person": "Zatwierdzenie zablokowane: sprawdziłeś tę sprawę, więc ktoś inny musi ją zatwierdzić",
+          "cooling_off": "Zatwierdzenie jest zablokowane: właściciel ma jeszcze 24 godziny na anulowanie zmiany"
         },
         "closedWithoutDecision": "Obiekt został już rozstrzygnięty poza tą sprawą, więc sprawę zamknięto bez decyzji.",
         "errors": {
@@ -1007,7 +1011,14 @@
           "no_targets": "Zaznacz przynajmniej jedną stronę w sekcji powyżej.",
           "email_failed": "Nie udało się wysłać listu powitalnego — nic nie zostało przekazane.",
           "already_decided": "Roszczenie zostało już rozstrzygnięte.",
-          "reason_required": "Napisz powód — wnioskodawca go przeczyta"
+          "reason_required": "Napisz powód — wnioskodawca go przeczyta",
+          "cooling_off": "Właściciel ma jeszcze 24 godziny na anulowanie — zaakceptuj później.",
+          "link_missing": "Serwis płatności nie rozpoznaje już tego linku.",
+          "link_off": "Link jest wyłączony w serwisie płatności.",
+          "link_later": "Serwis płatności nie odpowiedział — spróbuj ponownie za minutę.",
+          "merchant_changed": "Link należy teraz do innego sklepu — odrzuć zmianę.",
+          "bind_lost": "Nasz kod nie znajduje się już w polu powiązania linku — właściciel musi go tam ponownie umieścić.",
+          "link_taken": "Ten link jest już podłączony do innego konta."
         },
         "pointReport": {
           "approve": "Potwierdź zgłoszenia — zdejmij miejsce z mapy",
@@ -1050,6 +1061,10 @@
         "aml": {
           "approve": "Potwierdź ryzyko",
           "reject": "Brak ryzyka — zamknij"
+        },
+        "payout": {
+          "approve": "Podłącz nowy portfel",
+          "reject": "Odrzuć zmianę"
         }
       },
       "reports": {
@@ -1316,7 +1331,8 @@
           "hint": "Stanowisko tylko wypełnia macierz — odhacz potem pola ręcznie.",
           "support": "Wsparcie",
           "disputeOfficer": "Specjalista ds. sporów",
-          "amlOfficer": "Specjalista AML"
+          "amlOfficer": "Specjalista AML",
+          "payoutOfficer": "Specjalista ds. wypłat"
         },
         "save": "Zapisz dostęp",
         "saved": "Dostęp zapisany.",
@@ -10521,6 +10537,26 @@
       "bindLost": {
         "subject": "Twój link płatniczy Trientes stracił bind code",
         "body": "Bind code linku płatniczego sklepu {merchant} zniknął, więc przycisk Pay na Twojej karcie jest ukryty. Ustaw kod ponownie w polu «bind» linku w swoim panelu płatności — przycisk wróci przy następnej codziennej kontroli: {link}"
+      },
+      "payoutRequested": {
+        "subject": "Ktoś poprosił o zmianę portfela, który otrzymuje Twoje płatności",
+        "body": "Poproszono o: portfel sklepu {willBe} zamiast {was}. Nic się nie zmieni, dopóki recenzent Trientes tego nie zatwierdzi, nie wcześniej niż {when} UTC. Jeśli to nie Ty, otwórz stronę i anuluj zgłoszenie: {link}"
+      },
+      "payoutCancelled": {
+        "subject": "Zmiana portfela została anulowana",
+        "body": "Zgłoszenie podłączenia portfela sklepu {willBe} zostało anulowane. Płatności nadal trafiają na Twój obecny portfel. {link}"
+      },
+      "payoutRejected": {
+        "subject": "Zmiana portfela została odrzucona",
+        "body": "Zgłoszenie podłączenia portfela sklepu {willBe} zostało odrzucone. Powód: {reason}. Płatności nadal trafiają na Twój obecny portfel. {link}"
+      },
+      "payoutApproved": {
+        "subject": "Nowy portfel otrzymuje Twoje płatności",
+        "body": "Portfel sklepu {willBe} jest teraz podłączony zamiast {was}. Jeśli to nie Ty, natychmiast skontaktuj się z pomocą. {link}"
+      },
+      "stopped": {
+        "subject": "Płatności na Twojej karcie Trientes są zatrzymane",
+        "body": "Płatności do sklepu {merchant} zostały zatrzymane. Portfel pozostaje podłączony i zablokowany; wznowisz go kodem z aplikacji. {link}"
       }
     },
     "cardBlockOffer": "Pozwól kupującym płacić Ci w krypto bezpośrednio z tej karty. Pieniądze trafiają do Twojego własnego portfela; Trientes nigdy ich nie przechowuje.",
@@ -15493,6 +15529,69 @@
         "forbidden": "Nie masz uprawnień do zarządzania grafikiem.",
         "offer_not_found": "Najpierw zapisz cenę."
       }
+    }
+  },
+  "payoutGuard": {
+    "factor": {
+      "setupTitle": "Najpierw chroń swoje konto",
+      "setupBody": "Portfel otrzymuje pieniądze od Twoich kupujących. Włącz drugi składnik — kod z aplikacji uwierzytelniającej w Twoim telefonie — zanim go podłączysz. Potem portfel można zmienić tylko z tym kodem i po sprawdzeniu przez recenzenta Trientes, więc skradzione hasło nie wystarczy, żeby przejąć Twoje płatności.",
+      "setupCta": "Włącz drugi składnik",
+      "staleTitle": "Potwierdź, że to Ty kodem z aplikacji",
+      "staleBody": "Podłączenie, zatrzymanie i zmiana portfela wymagają kodu z Twojej aplikacji uwierzytelniającej wpisanego w ciągu ostatnich 15 minut. Hasło tutaj nie wystarczy.",
+      "staleCta": "Wpisz kod"
+    },
+    "locked": {
+      "title": "Portfel zablokowany",
+      "body": "Portfel innego sklepu można podłączyć tylko kodem z Twojej aplikacji i po sprawdzeniu przez recenzenta Trientes. Twoich płatności nie przejmie nawet ktoś, kto zna Twoje hasło."
+    },
+    "stop": {
+      "cta": "Zatrzymaj przyjmowanie płatności teraz",
+      "hint": "Działa od razu i wymaga kodu z Twojej aplikacji. Przycisk Zapłać znika wszędzie.",
+      "confirm": "Przycisk Zapłać znika z Twojej karty i ze wszystkich stron. Portfel pozostaje zablokowany: możesz wznowić tym samym kodem.",
+      "yes": "Tak, zatrzymaj przyjmowanie płatności",
+      "done": "Płatności są zatrzymane. Portfel pozostaje podłączony i zablokowany.",
+      "stoppedNote": "Zatrzymałeś przyjmowanie płatności. Portfel pozostaje podłączony i zablokowany.",
+      "resume": "Wznów przyjmowanie płatności",
+      "resumed": "Płatności są znowu przyjmowane."
+    },
+    "review": {
+      "explain": "To jest portfel innego sklepu. Twój obecny portfel jest zablokowany, więc zmiana przechodzi przez sprawdzenie: dostajesz sygnał na swój obecny email i Telegram, 24 godziny na anulowanie, potem recenzent Trientes sprawdza to, a drugi recenzent podpisuje. Do tego czasu płatności nadal trafiają na Twój obecny portfel.",
+      "send": "Wyślij do sprawdzenia"
+    },
+    "sentToReview": "Zmiana została wysłana do sprawdzenia. Płatności nadal trafiają na Twój obecny portfel, dopóki nie zostanie zatwierdzona.",
+    "reason": {
+      "title": "Dlaczego zmieniasz portfel?",
+      "hint": "Recenzent to przeczyta. Nic innego nie zależy od wyboru.",
+      "NEW_PHONE": "Nowy telefon",
+      "OTHER_SHOP": "Inny sklep",
+      "STOLEN": "Stary portfel został skradziony",
+      "OTHER": "Coś innego"
+    },
+    "pending": {
+      "title": "Zmiana portfela w trakcie sprawdzania",
+      "stepAsked": "Potwierdzone kodem z Twojej aplikacji",
+      "stepSignal": "Sygnał poszedł na Twój obecny e-mail i Telegram",
+      "stepCooldown": "24 godziny na anulowanie",
+      "until": "do {when}",
+      "stepReview": "Sprawdzenie przez weryfikatora Trientes",
+      "stepApply": "Drugi podpis i podłączenie",
+      "now": "Akceptowane teraz",
+      "next": "Stanie się",
+      "oldWorks": "Płatności nadal trafiają do Twojego obecnego portfela, dopóki zmiana nie zostanie zatwierdzona.",
+      "cancel": "Anuluj zgłoszenie",
+      "cancelled": "Zgłoszenie zostało anulowane. Nic się nie zmieniło."
+    },
+    "last": {
+      "approved": "Zmiana portfela na {merchant} została zatwierdzona i jest podłączona.",
+      "rejected": "Zmiana portfela na {merchant} została odrzucona.",
+      "reason": "Powód: {reason}",
+      "cancelled": "Zmiana portfela na {merchant} została anulowana."
+    },
+    "error": {
+      "mfa_required": "Najpierw włącz drugi czynnik — kod z aplikacji uwierzytelniającej.",
+      "mfa_stale": "Potwierdź, że to Ty, kodem z Twojej aplikacji — jest ważny przez 15 minut.",
+      "change_pending": "Zmiana portfela jest już w trakcie sprawdzania. Najpierw ją anuluj albo poczekaj na decyzję.",
+      "reason_required": "Wybierz, dlaczego zmieniasz portfel."
     }
   }
 }

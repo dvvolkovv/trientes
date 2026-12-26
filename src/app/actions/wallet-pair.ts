@@ -20,6 +20,9 @@ import { pairUrl, pairingState, type PairingTarget } from "@/lib/pay-link/pairin
 import { latestPairing, startPairing } from "@/lib/pay-link/pairing-store";
 import { finishPairing } from "@/lib/pay-link/pairing-finish";
 import { clientIp } from "@/lib/client-ip";
+import { readFactor } from "@/lib/pay-link/factor-read";
+import { factorDenial } from "@/lib/pay-link/factor";
+import { parsePayoutReason } from "@/lib/pay-link/payout-change-rules";
 
 export type PairFail = { ok: false; reason: string };
 
@@ -62,6 +65,10 @@ export async function startWalletPairing(
 
   const now = new Date();
   if (!loginFresh(await currentFreshLoginAt(), now)) return { ok: false, reason: "stale_login" };
+  // Код сопряжения — дверь к получателю денег: без кода из приложения его не выдаём
+  // (слайс IZ). Иначе украденного пароля хватило бы, чтобы показать QR своему кошельку.
+  const denied = factorDenial(await readFactor(me.userId), now);
+  if (denied) return { ok: false, reason: denied };
 
   const started = await startPairing({ userId: me.userId, target: me.target, now });
   if ("error" in started) return { ok: false, reason: started.error };
@@ -126,7 +133,8 @@ export async function finishWalletPairing(
   csrf: string,
   code: string,
   rawLink: string,
-): Promise<{ ok: true; applied: boolean; kind?: string; effectiveAt?: string } | PairFail> {
+  rawReason?: string,
+): Promise<{ ok: true; applied: boolean; kind?: string; effectiveAt?: string; review?: boolean } | PairFail> {
   const session = await auth();
   const userId = (session?.user as { id?: string } | undefined)?.id ?? null;
   if (!userId) return { ok: false, reason: "unauth" };
@@ -137,6 +145,8 @@ export async function finishWalletPairing(
     rawCode: code,
     rawLink,
     byUserId: userId,
+    factor: await readFactor(userId),
+    reason: parsePayoutReason(rawReason) ?? undefined,
     actor: {
       userId,
       ip: clientIp(new Request("https://trientes.org", { headers: h })),
@@ -145,7 +155,7 @@ export async function finishWalletPairing(
   });
   if (!done.ok) return { ok: false, reason: done.reason };
   revalidatePath("/", "layout");
-  return done.applied
-    ? { ok: true, applied: true, kind: done.kind }
-    : { ok: true, applied: false, effectiveAt: done.effectiveAt.toISOString() };
+  if (done.applied) return { ok: true, applied: true, kind: done.kind };
+  if ("review" in done) return { ok: true, applied: false, review: true, effectiveAt: done.cooldownUntil.toISOString() };
+  return { ok: true, applied: false, effectiveAt: done.effectiveAt.toISOString() };
 }

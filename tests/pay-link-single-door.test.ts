@@ -33,6 +33,9 @@ const WRITERS = new Set([
   "src/lib/pay-link/sweep.ts",
   // Единственное серверное действие: владелец, токен, правило.
   "src/app/actions/pay-link.ts",
+  // Остановка и возврат приёма (слайс IZ): зовутся только этим действием и личным, после
+  // калитки владельца и второго фактора; сами ссылку не меняют, только скрывают.
+  "src/lib/pay-link/stop.ts",
 ]);
 
 const WRITE = /prisma\.(companyPayLink|companyPayLinkPending|companyPayLinkCode)\.(create|createMany|update|updateMany|upsert|delete|deleteMany)/;
@@ -40,7 +43,7 @@ const WRITE = /prisma\.(companyPayLink|companyPayLinkPending|companyPayLinkCode)
 describe("одна дверь к ссылке оплаты", () => {
   const files = walk(ROOT);
 
-  it("строки приёма платежей пишут только три названных файла", () => {
+  it("строки приёма платежей пишут только названные файлы", () => {
     const offenders = files.filter((f) => WRITE.test(readFileSync(f, "utf8"))).map(rel);
     expect(offenders.filter((f) => !WRITERS.has(f))).toEqual([]);
   });

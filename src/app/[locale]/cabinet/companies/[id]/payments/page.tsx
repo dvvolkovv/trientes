@@ -5,6 +5,9 @@ import { prisma } from "@/lib/prisma";
 import { getViewerCompanyById, canManageMembers } from "@/lib/business";
 import { CabinetBackButton } from "@/components/cabinet/back-button";
 import { PayLinkSection } from "@/components/business/pay-link-section";
+import { readFactor } from "@/lib/pay-link/factor-read";
+import { factorDenial } from "@/lib/pay-link/factor";
+import { readLastDecidedPayoutChange, readPendingPayoutChange } from "@/lib/pay-link/payout-change";
 import { WalletPairPanel } from "@/components/cabinet/wallet-pair-panel";
 import { csrfToken } from "@/lib/csrf";
 import { currentFreshLoginAt } from "@/lib/session-fresh";
@@ -44,7 +47,8 @@ export default async function CompanyPaymentsPage({
   if (!company) notFound();
   if (!canManageMembers(role)) notFound();
 
-  const [state, csrf, freshAt, me, channels, terms, pairing] = await Promise.all([
+  const target = { kind: "company", companyId: company.id } as const;
+  const [state, csrf, freshAt, me, channels, terms, pairing, factor, pendingChange, lastDecided] = await Promise.all([
     readPayLinkState(company.id),
     csrfToken(),
     currentFreshLoginAt(),
@@ -58,8 +62,13 @@ export default async function CompanyPaymentsPage({
     // отрисовки (правило BH).
     readAcquiringTerms(),
     latestPairing(userId, { kind: "company", companyId: company.id }),
+    readFactor(userId),
+    readPendingPayoutChange(target, userId),
+    readLastDecidedPayoutChange(target, userId),
   ]);
   const now = new Date();
+  const factorView = { enrolled: factor.enrolled, fresh: factorDenial(factor, now) === null };
+  const here = `/${locale}/cabinet/companies/${company.id}/payments`;
   // Живой код показывается сразу: человек мог уйти со страницы и вернуться (правило CV).
   const livePair =
     pairing &&
@@ -100,14 +109,16 @@ export default async function CompanyPaymentsPage({
         </p>
       ) : null}
 
-      <div className="mb-4">
-        <WalletPairPanel
-          locale={locale}
-          csrf={csrf ?? ""}
-          target={{ kind: "company", companyId: company.id }}
-          initial={livePair}
-        />
-      </div>
+      {factorView.enrolled && factorView.fresh && !pendingChange ? (
+        <div className="mb-4">
+          <WalletPairPanel
+            locale={locale}
+            csrf={csrf ?? ""}
+            target={{ kind: "company", companyId: company.id }}
+            initial={livePair}
+          />
+        </div>
+      ) : null}
 
       <PayLinkSection
         companyId={company.id}
@@ -148,6 +159,25 @@ export default async function CompanyPaymentsPage({
         )}`}
         frozenUntil={frozen ? frozen.toISOString() : null}
         reachable={hasAnyChannel(channels)}
+        factor={factorView}
+        setupHref={`/${locale}/mfa/setup?next=${encodeURIComponent(here)}`}
+        payoutPending={
+          pendingChange
+            ? {
+                merchantName: pendingChange.merchantName,
+                linkId: pendingChange.linkId,
+                fromMerchantName: pendingChange.fromMerchantName,
+                cooldownUntil: pendingChange.cooldownUntil.toISOString(),
+                createdAt: pendingChange.createdAt.toISOString(),
+                risk: pendingChange.risk,
+              }
+            : null
+        }
+        lastDecided={
+          lastDecided && !pendingChange
+            ? { status: lastDecided.status, merchantName: lastDecided.merchantName, note: lastDecided.decisionNote }
+            : null
+        }
       />
 
       {/* Журнал смен (§ 2.5): кто, когда и с чего на что. Строка не удаляется никогда —

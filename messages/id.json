@@ -736,7 +736,8 @@
         "mediaClaims": "Hak media",
         "support": "Dukungan",
         "disputes": "Retur dan sengketa",
-        "aml": "Sinyal AML"
+        "aml": "Sinyal AML",
+        "payouts": "Perubahan dompet"
       },
       "unread": "Belum dibaca: {count}",
       "spam": {
@@ -911,7 +912,9 @@
         "sellerAnswerRead": "Membaca jawaban penjual",
         "signalFactsRead": "Membaca angka-angka sinyal",
         "companyContextChecked": "Memeriksa usaha: KYB, usia, dan apa yang dijual",
-        "ownerContacted": "Menanyakan kepada pemilik usaha"
+        "ownerContacted": "Menanyakan kepada pemilik usaha",
+        "ownerReached": "Menghubungi pemilik melalui kanal yang tidak berubah (telepon KYB, email lama)",
+        "sameOwner": "Toko baru dimiliki oleh orang atau usaha yang sama"
       },
       "checklist": {
         "title": "Pemeriksaan",
@@ -990,7 +993,8 @@
           "checks_pending": "Persetujuan terhalang: pemeriksaan yang wajib belum memiliki jawaban",
           "documents_resubmit": "Persetujuan terhalang: sebuah dokumen menunggu untuk dikirim ulang",
           "not_reviewed": "Persetujuan terhalang: belum ada yang menandai «sudah diperiksa»",
-          "same_person": "Persetujuan terhalang: Anda yang memeriksa kasus ini, jadi orang lain harus yang menyetujuinya"
+          "same_person": "Persetujuan terhalang: Anda yang memeriksa kasus ini, jadi orang lain harus yang menyetujuinya",
+          "cooling_off": "Persetujuan diblokir: pemilik masih punya waktu 24 jam untuk membatalkan perubahan"
         },
         "closedWithoutDecision": "Objek sudah diputuskan di luar kasus ini, sehingga kasus ditutup tanpa keputusan.",
         "errors": {
@@ -1007,7 +1011,14 @@
           "no_targets": "Centang minimal satu halaman di bagian atas.",
           "email_failed": "Surat sambutan tidak dapat dikirim — tidak ada yang diteruskan.",
           "already_decided": "Klaim ini sudah diputuskan.",
-          "reason_required": "Tulis alasannya — pemohon akan membacanya"
+          "reason_required": "Tulis alasannya — pemohon akan membacanya",
+          "cooling_off": "Pemilik masih memiliki waktu 24 jam untuk membatalkan — setujui nanti.",
+          "link_missing": "Layanan pembayaran tidak lagi mengenali tautan ini.",
+          "link_off": "Tautan ini dinonaktifkan di layanan pembayaran.",
+          "link_later": "Layanan pembayaran tidak menjawab — coba lagi dalam satu menit.",
+          "merchant_changed": "Tautan ini sekarang menjadi milik toko lain — tolak perubahannya.",
+          "bind_lost": "Kode kami tidak lagi ada di kolom bind tautan — pemilik harus memasukkannya kembali.",
+          "link_taken": "Tautan ini sudah terhubung ke akun lain."
         },
         "pointReport": {
           "approve": "Konfirmasi laporan — hapus lokasi dari peta",
@@ -1050,6 +1061,10 @@
         "aml": {
           "approve": "Konfirmasi risikonya",
           "reject": "Tidak ada risiko — tutup"
+        },
+        "payout": {
+          "approve": "Sambungkan dompet baru",
+          "reject": "Tolak perubahan"
         }
       },
       "reports": {
@@ -1316,7 +1331,8 @@
           "hint": "Sebuah posisi hanya mengisi matriks — beri centang secara manual setelahnya.",
           "support": "Dukungan",
           "disputeOfficer": "Petugas sengketa",
-          "amlOfficer": "Petugas AML"
+          "amlOfficer": "Petugas AML",
+          "payoutOfficer": "Petugas pencairan"
         },
         "save": "Simpan akses",
         "saved": "Akses disimpan.",
@@ -10521,6 +10537,26 @@
       "bindLost": {
         "subject": "Tautan pembayaran Trientes Anda kehilangan kode bind",
         "body": "Kode bind tautan pembayaran lokasi {merchant} telah hilang, jadi tombol Bayar di kartu Anda disembunyikan. Atur ulang kodenya di kolom «bind» tautan di akun pembayaran Anda — tombol akan kembali pada pemeriksaan harian berikutnya: {link}"
+      },
+      "payoutRequested": {
+        "subject": "Seseorang meminta mengubah dompet yang menerima pembayaran Anda",
+        "body": "Diminta: dompet toko {willBe} sebagai pengganti {was}. Tidak ada yang berubah sampai peninjau Trientes menyetujuinya, tidak lebih awal dari {when} UTC. Jika ini bukan Anda, buka halaman dan batalkan permintaan tersebut: {link}"
+      },
+      "payoutCancelled": {
+        "subject": "Perubahan dompet dibatalkan",
+        "body": "Permintaan untuk menyambungkan dompet toko {willBe} dibatalkan. Pembayaran tetap masuk ke dompet Anda saat ini. {link}"
+      },
+      "payoutRejected": {
+        "subject": "Perubahan dompet ditolak",
+        "body": "Permintaan untuk menyambungkan dompet toko {willBe} ditolak. Alasan: {reason}. Pembayaran tetap masuk ke dompet Anda saat ini. {link}"
+      },
+      "payoutApproved": {
+        "subject": "Dompet baru menerima pembayaran Anda",
+        "body": "Dompet toko {willBe} sekarang tersambung menggantikan {was}. Jika ini bukan Anda, segera hubungi dukungan. {link}"
+      },
+      "stopped": {
+        "subject": "Pembayaran dihentikan pada kartu Trientes Anda",
+        "body": "Pembayaran ke toko {merchant} dihentikan. Dompet tetap tersambung dan terkunci; lanjutkan kembali dengan kode dari aplikasi Anda. {link}"
       }
     },
     "cardBlockOffer": "Biarkan pembeli membayar Anda dengan kripto langsung dari kartu ini. Uang masuk ke dompet Anda sendiri; Trientes tidak pernah menyimpannya.",
@@ -15493,6 +15529,69 @@
         "forbidden": "Anda tidak berhak mengelola jadwal.",
         "offer_not_found": "Simpan harga terlebih dahulu."
       }
+    }
+  },
+  "payoutGuard": {
+    "factor": {
+      "setupTitle": "Lindungi akun Anda terlebih dahulu",
+      "setupBody": "Sebuah dompet menerima uang dari para pembeli Anda. Nyalakan faktor kedua — kode dari aplikasi autentikator di ponsel Anda — sebelum Anda menyambungkannya. Setelah itu dompet hanya dapat diubah dengan kode tersebut dan setelah pemeriksaan oleh peninjau Trientes, sehingga kata sandi yang dicuri saja tidak cukup untuk mengambil pembayaran Anda.",
+      "setupCta": "Nyalakan faktor kedua",
+      "staleTitle": "Konfirmasi bahwa ini Anda dengan kode dari aplikasi",
+      "staleBody": "Menyambungkan, menghentikan, dan mengubah dompet memerlukan kode dari aplikasi autentikator Anda yang dimasukkan dalam 15 menit terakhir. Kata sandi saja tidak cukup di sini.",
+      "staleCta": "Masukkan kode"
+    },
+    "locked": {
+      "title": "Dompet terkunci",
+      "body": "Dompet milik toko lain hanya dapat disambungkan dengan kode dari aplikasi Anda dan setelah pemeriksaan oleh peninjau Trientes. Pembayaran Anda tidak dapat diambil bahkan oleh seseorang yang mengetahui kata sandi Anda."
+    },
+    "stop": {
+      "cta": "Hentikan penerimaan pembayaran sekarang",
+      "hint": "Berlaku seketika dan memerlukan kode dari aplikasi Anda. Tombol Pay menghilang di mana-mana.",
+      "confirm": "Tombol Pay menghilang dari kartu Anda dan dari setiap halaman. Dompet tetap terkunci: Anda dapat melanjutkan kembali dengan kode yang sama.",
+      "yes": "Ya, hentikan penerimaan pembayaran",
+      "done": "Pembayaran dihentikan. Dompet tetap tersambung dan terkunci.",
+      "stoppedNote": "Anda menghentikan penerimaan pembayaran. Dompet tetap tersambung dan terkunci.",
+      "resume": "Lanjutkan kembali penerimaan pembayaran",
+      "resumed": "Pembayaran diterima kembali."
+    },
+    "review": {
+      "explain": "Ini adalah dompet milik toko lain. Dompet Anda saat ini terkunci, jadi perubahan akan melalui pemeriksaan: Anda mendapat sinyal ke email dan Telegram Anda saat ini, 24 jam untuk membatalkan, lalu peninjau Trientes memeriksanya dan peninjau kedua menandatanganinya. Sampai saat itu pembayaran tetap masuk ke dompet Anda saat ini.",
+      "send": "Kirim untuk ditinjau"
+    },
+    "sentToReview": "Perubahan dikirim untuk ditinjau. Pembayaran tetap masuk ke dompet Anda saat ini sampai disetujui.",
+    "reason": {
+      "title": "Mengapa Anda mengubah dompet?",
+      "hint": "Peninjau akan membacanya. Tidak ada hal lain yang bergantung pada pilihan ini.",
+      "NEW_PHONE": "Ponsel baru",
+      "OTHER_SHOP": "Toko lain",
+      "STOLEN": "Dompet lama dicuri",
+      "OTHER": "Alasan lain"
+    },
+    "pending": {
+      "title": "Perubahan dompet sedang ditinjau",
+      "stepAsked": "Dikonfirmasi dengan kode dari aplikasi Anda",
+      "stepSignal": "Sinyal dikirim ke email dan Telegram Anda saat ini",
+      "stepCooldown": "24 jam untuk membatalkan",
+      "until": "hingga {when}",
+      "stepReview": "Pemeriksaan oleh peninjau Trientes",
+      "stepApply": "Tanda tangan kedua dan penyambungan",
+      "now": "Sekarang",
+      "next": "Akan menjadi",
+      "oldWorks": "Pembayaran tetap masuk ke dompet Anda saat ini hingga perubahan disetujui.",
+      "cancel": "Batalkan permintaan",
+      "cancelled": "Permintaan dibatalkan. Tidak ada yang berubah."
+    },
+    "last": {
+      "approved": "Perubahan dompet ke {merchant} disetujui dan sudah tersambung.",
+      "rejected": "Perubahan dompet ke {merchant} ditolak.",
+      "reason": "Alasan: {reason}",
+      "cancelled": "Perubahan dompet ke {merchant} dibatalkan."
+    },
+    "error": {
+      "mfa_required": "Nyalakan faktor kedua terlebih dahulu — kode dari aplikasi autentikator.",
+      "mfa_stale": "Konfirmasikan bahwa ini Anda dengan kode dari aplikasi Anda — kode berlaku selama 15 menit.",
+      "change_pending": "Perubahan dompet sudah sedang ditinjau. Batalkan dulu atau tunggu keputusannya.",
+      "reason_required": "Pilih alasan Anda mengganti dompet."
     }
   }
 }

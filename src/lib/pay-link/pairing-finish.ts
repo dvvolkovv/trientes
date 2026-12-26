@@ -17,10 +17,13 @@ import { normalizePairCode, pairingState, pairingTargetOf } from "@/lib/pay-link
 import { consumePairing, readPairingByCode } from "@/lib/pay-link/pairing-store";
 import { applyPayLink } from "@/lib/pay-link/apply";
 import type { ActorFacts } from "@/lib/pay-link/store";
+import type { FactorFacts } from "@/lib/pay-link/factor";
+import type { PayoutReason } from "@/lib/pay-link/payout-change-rules";
 
 export type FinishOutcome =
   | { ok: true; applied: true; kind: "install" | "same" | "replace" }
   | { ok: true; applied: false; effectiveAt: Date }
+  | { ok: true; applied: false; review: true; cooldownUntil: Date }
   | { ok: false; reason: string; status: number };
 
 export async function finishPairing(input: {
@@ -30,6 +33,10 @@ export async function finishPairing(input: {
   actor: ActorFacts;
   /** Кто применяет — вошедший человек. Чужой код ему не принадлежит. */
   byUserId: string;
+  /** Второй фактор применяющего — в его сеансе (слайс IZ). */
+  factor: FactorFacts;
+  /** Почему меняют кошелёк — нужно, если ссылка другого магазина уйдёт на проверку. */
+  reason?: PayoutReason;
   now?: Date;
 }): Promise<FinishOutcome> {
   const code = normalizePairCode(input.rawCode);
@@ -74,6 +81,8 @@ export async function finishPairing(input: {
     // назад, то есть свежее четверти часа (`FRESH_LOGIN_MS`).
     freshLoginAt: row!.createdAt,
     actor: input.actor,
+    factor: input.factor,
+    reason: input.reason,
     now: input.now,
   });
   if (!applied.ok) return { ok: false, reason: applied.reason, status: 409 };
@@ -82,11 +91,11 @@ export async function finishPairing(input: {
   // и ждал бы новый (правило AR о задаче капчи).
   await consumePairing(row!.id, {
     linkId: parsed.linkId,
-    outcome: applied.applied ? applied.kind : "delayed",
+    outcome: applied.applied ? applied.kind : "review" in applied ? "review" : "delayed",
     now: input.now,
   });
 
-  return applied.applied
-    ? { ok: true, applied: true, kind: applied.kind }
-    : { ok: true, applied: false, effectiveAt: applied.effectiveAt };
+  if (applied.applied) return { ok: true, applied: true, kind: applied.kind };
+  if ("review" in applied) return { ok: true, applied: false, review: true, cooldownUntil: applied.cooldownUntil };
+  return { ok: true, applied: false, effectiveAt: applied.effectiveAt };
 }

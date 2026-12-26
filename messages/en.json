@@ -736,7 +736,8 @@
         "mediaClaims": "Media rights",
         "support": "Support",
         "disputes": "Returns and disputes",
-        "aml": "AML signals"
+        "aml": "AML signals",
+        "payouts": "Wallet changes"
       },
       "unread": "Unread: {count}",
       "spam": {
@@ -911,7 +912,9 @@
         "sellerAnswerRead": "Read the seller's answer",
         "signalFactsRead": "Read the signal's numbers",
         "companyContextChecked": "Checked the business: KYB, age, what it sells",
-        "ownerContacted": "Asked the business owner"
+        "ownerContacted": "Asked the business owner",
+        "ownerReached": "Reached the owner through a channel that has not changed (KYB phone, old email)",
+        "sameOwner": "The new shop belongs to the same person or business"
       },
       "checklist": {
         "title": "Checks",
@@ -990,7 +993,8 @@
           "checks_pending": "Approval is blocked: a required check has no answer yet",
           "documents_resubmit": "Approval is blocked: a document is waiting to be sent again",
           "not_reviewed": "Approval is blocked: nobody has signed «checked» yet",
-          "same_person": "Approval is blocked: you checked this case, so somebody else has to approve it"
+          "same_person": "Approval is blocked: you checked this case, so somebody else has to approve it",
+          "cooling_off": "Approval is blocked: the owner still has 24 hours to cancel the change"
         },
         "closedWithoutDecision": "The object had already been decided outside this case, so the case is closed without a decision.",
         "errors": {
@@ -1007,7 +1011,14 @@
           "no_targets": "Tick at least one page in the section above.",
           "email_failed": "The welcome letter could not be sent — nothing was handed over.",
           "already_decided": "The claim has already been decided.",
-          "reason_required": "Write the reason — the applicant will read it"
+          "reason_required": "Write the reason — the applicant will read it",
+          "cooling_off": "The owner still has 24 hours to cancel — approve later.",
+          "link_missing": "The payment service no longer knows this link.",
+          "link_off": "The link is switched off in the payment service.",
+          "link_later": "The payment service did not answer — try again in a minute.",
+          "merchant_changed": "The link now belongs to another shop — decline the change.",
+          "bind_lost": "Our code is no longer in the link's bind field — the owner must put it back.",
+          "link_taken": "This link is already connected to another account."
         },
         "pointReport": {
           "approve": "Confirm reports — take the place off the map",
@@ -1050,6 +1061,10 @@
         "aml": {
           "approve": "Confirm the risk",
           "reject": "No risk — close"
+        },
+        "payout": {
+          "approve": "Connect the new wallet",
+          "reject": "Decline the change"
         }
       },
       "reports": {
@@ -1316,7 +1331,8 @@
           "hint": "A position only fills the matrix in — tick the boxes by hand afterwards.",
           "support": "Support",
           "disputeOfficer": "Dispute officer",
-          "amlOfficer": "AML officer"
+          "amlOfficer": "AML officer",
+          "payoutOfficer": "Payout officer"
         },
         "save": "Save access",
         "saved": "Access saved.",
@@ -10521,6 +10537,26 @@
       "bindLost": {
         "subject": "Your Trientes payment link lost its bind code",
         "body": "The bind code of the payment link of shop {merchant} has disappeared, so the Pay button on your card is hidden. Set the code again in the link’s «bind» field in your payments cabinet — the button returns with the next daily check: {link}"
+      },
+      "payoutRequested": {
+        "subject": "Someone asked to change the wallet that receives your payments",
+        "body": "Requested: wallet of shop {willBe} instead of {was}. Nothing changes until a Trientes reviewer approves it, not earlier than {when} UTC. If this was not you, open the page and cancel the request: {link}"
+      },
+      "payoutCancelled": {
+        "subject": "The wallet change was cancelled",
+        "body": "The request to connect the wallet of shop {willBe} is cancelled. Payments keep going to your current wallet. {link}"
+      },
+      "payoutRejected": {
+        "subject": "The wallet change was declined",
+        "body": "The request to connect the wallet of shop {willBe} was declined. Reason: {reason}. Payments keep going to your current wallet. {link}"
+      },
+      "payoutApproved": {
+        "subject": "A new wallet receives your payments",
+        "body": "The wallet of shop {willBe} is now connected instead of {was}. If this was not you, contact support at once. {link}"
+      },
+      "stopped": {
+        "subject": "Payments are stopped on your Trientes card",
+        "body": "Payments to shop {merchant} were stopped. The wallet stays connected and locked; resume it with a code from your app. {link}"
       }
     },
     "cardBlockOffer": "Let buyers pay you in crypto straight from this card. The money goes to your own wallet; Trientes never holds it.",
@@ -15493,6 +15529,69 @@
         "forbidden": "You have no right to manage the schedule.",
         "offer_not_found": "Save the price first."
       }
+    }
+  },
+  "payoutGuard": {
+    "factor": {
+      "setupTitle": "First protect your account",
+      "setupBody": "A wallet receives your buyers' money. Turn on the second factor — a code from an authenticator app on your phone — before you connect it. After that a wallet can only be changed with that code and after a check by a Trientes reviewer, so a stolen password is not enough to take your payments.",
+      "setupCta": "Turn on the second factor",
+      "staleTitle": "Confirm it is you with a code from the app",
+      "staleBody": "Connecting, stopping and changing a wallet need a code from your authenticator app entered in the last 15 minutes. A password is not enough here.",
+      "staleCta": "Enter the code"
+    },
+    "locked": {
+      "title": "Wallet locked",
+      "body": "A wallet of another shop can only be connected with a code from your app and after a check by a Trientes reviewer. Your payments cannot be taken even by someone who knows your password."
+    },
+    "stop": {
+      "cta": "Stop accepting payments now",
+      "hint": "Takes effect at once and needs a code from your app. The Pay button disappears everywhere.",
+      "confirm": "The Pay button disappears from your card and from every page. The wallet stays locked: you can resume with the same code.",
+      "yes": "Yes, stop accepting payments",
+      "done": "Payments are stopped. The wallet stays connected and locked.",
+      "stoppedNote": "You stopped accepting payments. The wallet stays connected and locked.",
+      "resume": "Resume accepting payments",
+      "resumed": "Payments are accepted again."
+    },
+    "review": {
+      "explain": "This is a wallet of another shop. Your current wallet is locked, so the change goes through a check: you get a signal on your current email and Telegram, 24 hours to cancel, then a Trientes reviewer checks it and a second reviewer signs. Until then payments keep going to your current wallet.",
+      "send": "Send for review"
+    },
+    "sentToReview": "The change is sent for review. Payments keep going to your current wallet until it is approved.",
+    "reason": {
+      "title": "Why are you changing the wallet?",
+      "hint": "The reviewer reads it. Nothing else depends on the choice.",
+      "NEW_PHONE": "New phone",
+      "OTHER_SHOP": "Another shop",
+      "STOLEN": "The old wallet was stolen",
+      "OTHER": "Something else"
+    },
+    "pending": {
+      "title": "Wallet change under review",
+      "stepAsked": "Confirmed with a code from your app",
+      "stepSignal": "A signal went to your current email and Telegram",
+      "stepCooldown": "24 hours to cancel",
+      "until": "until {when}",
+      "stepReview": "Check by a Trientes reviewer",
+      "stepApply": "Second signature and connection",
+      "now": "Accepting now",
+      "next": "Will become",
+      "oldWorks": "Payments keep going to your current wallet until the change is approved.",
+      "cancel": "Cancel the request",
+      "cancelled": "The request is cancelled. Nothing has changed."
+    },
+    "last": {
+      "approved": "The wallet change to {merchant} was approved and is connected.",
+      "rejected": "The wallet change to {merchant} was declined.",
+      "reason": "Reason: {reason}",
+      "cancelled": "The wallet change to {merchant} was cancelled."
+    },
+    "error": {
+      "mfa_required": "Turn on the second factor first — a code from an authenticator app.",
+      "mfa_stale": "Confirm it is you with a code from your app — it is valid for 15 minutes.",
+      "change_pending": "A wallet change is already under review. Cancel it first or wait for the decision.",
+      "reason_required": "Choose why you are changing the wallet."
     }
   }
 }

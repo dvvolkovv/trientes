@@ -14,6 +14,9 @@ import { pairUrl, pairingState } from "@/lib/pay-link/pairing";
 import { intlLocale } from "@/lib/locales";
 import { readAcquiringTerms } from "@/lib/pay-link/terms-cache";
 import { acquiringFeePercent } from "@/lib/pay-link/terms";
+import { readFactor } from "@/lib/pay-link/factor-read";
+import { factorDenial } from "@/lib/pay-link/factor";
+import { readLastDecidedPayoutChange, readPendingPayoutChange } from "@/lib/pay-link/payout-change";
 
 export const dynamic = "force-dynamic";
 
@@ -39,7 +42,7 @@ export default async function PersonalPaymentsPage({
   const userId = (session?.user as { id?: string } | undefined)?.id ?? null;
   if (!userId) redirect(`/${locale}/login?next=${encodeURIComponent(`/${locale}/cabinet/payments`)}`);
 
-  const [state, csrf, freshAt, terms, pairing] = await Promise.all([
+  const [state, csrf, freshAt, terms, pairing, factor, pending, lastDecided] = await Promise.all([
     readPersonalPayState(userId),
     csrfToken(),
     currentFreshLoginAt(),
@@ -47,7 +50,13 @@ export default async function PersonalPaymentsPage({
     // место для сетевого запроса, и прогон воркера держит его свежим.
     readAcquiringTerms(),
     latestPairing(userId, { kind: "personal" }),
+    readFactor(userId),
+    readPendingPayoutChange({ kind: "personal" }, userId),
+    readLastDecidedPayoutChange({ kind: "personal" }, userId),
   ]);
+  const now = new Date();
+  const factorView = { enrolled: factor.enrolled, fresh: factorDenial(factor, now) === null };
+  const here = `/${locale}/cabinet/payments`;
 
   // Живой код показывается сразу: человек мог уйти со страницы и вернуться, а код ещё
   // жив — второй рядом был бы лишним (правило CV).
@@ -83,9 +92,13 @@ export default async function PersonalPaymentsPage({
         )}
       </header>
 
-      <div className="mb-4">
-        <WalletPairPanel locale={locale} csrf={csrf ?? ""} target={{ kind: "personal" }} initial={livePair} />
-      </div>
+      {/* QR сопряжения выдаётся только при подтверждённом факторе и без ждущей просьбы:
+          иначе действие его отвергнет (слайс IZ, правило BI). */}
+      {factorView.enrolled && factorView.fresh && !pending ? (
+        <div className="mb-4">
+          <WalletPairPanel locale={locale} csrf={csrf ?? ""} target={{ kind: "personal" }} initial={livePair} />
+        </div>
+      ) : null}
 
       <PersonalPaySection
         locale={locale}
@@ -111,7 +124,26 @@ export default async function PersonalPaymentsPage({
             : null
         }
         loginFresh={loginFresh(freshAt, new Date())}
-        reauthHref={`/${locale}/cabinet/reauth?next=${encodeURIComponent(`/${locale}/cabinet/payments`)}`}
+        reauthHref={`/${locale}/cabinet/reauth?next=${encodeURIComponent(here)}`}
+        factor={factorView}
+        setupHref={`/${locale}/mfa/setup?next=${encodeURIComponent(here)}`}
+        pending={
+          pending
+            ? {
+                merchantName: pending.merchantName,
+                linkId: pending.linkId,
+                fromMerchantName: pending.fromMerchantName,
+                cooldownUntil: pending.cooldownUntil.toISOString(),
+                createdAt: pending.createdAt.toISOString(),
+                risk: pending.risk,
+              }
+            : null
+        }
+        lastDecided={
+          lastDecided && !pending
+            ? { status: lastDecided.status, merchantName: lastDecided.merchantName, note: lastDecided.decisionNote }
+            : null
+        }
       />
 
       <p className="mt-6 text-[12.5px] leading-snug text-muted">{t("fullServiceNote")}</p>

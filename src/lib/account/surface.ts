@@ -131,6 +131,9 @@ export const PERSONAL_SURFACE: Record<string, SurfaceEntry> = {
   // подключают получателя денег. Это средство доступа, а не сведение о человеке, — в
   // выгрузку не идёт (тот же разбор, что у кода выше и у `ownerKey` в FU).
   WalletPairing: { included: false, why: "secret" },
+  // Просьба о смене кошелька (слайс IZ): его заявление и его исход — в выгрузку. Уходит
+  // каскадом вместе с записью: без человека просьба ничего не значит.
+  PayoutChange: { included: true },
   SelfEmployedAccount: { included: true },
   SpecialistProfile: { included: true },
   /** Направления услуг (слайс GF): он завёл их о себе сам — выгружаем целиком. */

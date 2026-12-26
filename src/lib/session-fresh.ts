@@ -38,13 +38,18 @@ export async function currentFreshLoginAt(): Promise<Date | null> {
   return freshLoginAt(await currentSessionStamps());
 }
 
-/** Отметить подтверждение личности в текущем сеансе. */
-export async function stampReauth(): Promise<boolean> {
+/**
+ * Отметить подтверждение личности в текущем сеансе. Подтверждение **кодом из приложения**
+ * ставит и `mfaAt`: это то, что спрашивают у кошелька приёма платежей (слайс IZ), и
+ * пароль его заменить не может.
+ */
+export async function stampReauth(opts: { factor?: boolean } = {}): Promise<boolean> {
   const token = await currentSessionToken();
   if (!token) return false;
+  const now = new Date();
   const done = await prisma.session.updateMany({
     where: { sessionToken: token },
-    data: { reauthAt: new Date() },
+    data: opts.factor ? { reauthAt: now, mfaAt: now } : { reauthAt: now },
   });
   return done.count === 1;
 }

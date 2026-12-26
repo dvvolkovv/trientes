@@ -736,7 +736,8 @@
         "mediaClaims": "Diritti sui media",
         "support": "Supporto",
         "disputes": "Resi e controversie",
-        "aml": "Segnali AML"
+        "aml": "Segnali AML",
+        "payouts": "Modifiche al portafoglio"
       },
       "unread": "Non lette: {count}",
       "spam": {
@@ -911,7 +912,9 @@
         "sellerAnswerRead": "Hai letto la risposta del venditore",
         "signalFactsRead": "Letti i numeri del segnale",
         "companyContextChecked": "Verificata l’attività: KYB, anzianità, cosa vende",
-        "ownerContacted": "Sentito il titolare dell’attività"
+        "ownerContacted": "Sentito il titolare dell’attività",
+        "ownerReached": "Contattato il proprietario tramite un canale che non è cambiato (telefono KYB, vecchia email)",
+        "sameOwner": "Il nuovo negozio appartiene alla stessa persona o azienda"
       },
       "checklist": {
         "title": "Verifiche",
@@ -990,7 +993,8 @@
           "checks_pending": "Approvazione bloccata: un controllo obbligatorio non ha ancora risposta",
           "documents_resubmit": "Approvazione bloccata: un documento è in attesa di essere reinviato",
           "not_reviewed": "Approvazione bloccata: nessuno ha ancora firmato «controllato»",
-          "same_person": "Approvazione bloccata: hai controllato tu questa pratica, quindi un’altra persona deve approvarla"
+          "same_person": "Approvazione bloccata: hai controllato tu questa pratica, quindi un’altra persona deve approvarla",
+          "cooling_off": "Approvazione bloccata: il proprietario ha ancora 24 ore per annullare la modifica"
         },
         "closedWithoutDecision": "L’oggetto era già stato deciso al di fuori di questa pratica, quindi la pratica viene chiusa senza decisione.",
         "errors": {
@@ -1007,7 +1011,14 @@
           "no_targets": "Seleziona almeno una pagina nella sezione sopra.",
           "email_failed": "La lettera di benvenuto non può essere inviata — non è stato consegnato nulla.",
           "already_decided": "La richiesta è già stata decisa.",
-          "reason_required": "Scrivi il motivo — il richiedente lo leggerà"
+          "reason_required": "Scrivi il motivo — il richiedente lo leggerà",
+          "cooling_off": "Il proprietario ha ancora 24 ore per annullare — approva più tardi.",
+          "link_missing": "Il servizio di pagamento non riconosce più questo link.",
+          "link_off": "Il link è disattivato nel servizio di pagamento.",
+          "link_later": "Il servizio di pagamento non ha risposto — riprova tra un minuto.",
+          "merchant_changed": "Il link ora appartiene a un altro negozio — rifiuta la modifica.",
+          "bind_lost": "Il nostro codice non è più nel campo bind del link — il proprietario deve reinserirlo.",
+          "link_taken": "Questo link è già collegato a un altro account."
         },
         "pointReport": {
           "approve": "Conferma le segnalazioni — togli il luogo dalla mappa",
@@ -1050,6 +1061,10 @@
         "aml": {
           "approve": "Conferma il rischio",
           "reject": "Nessun rischio — chiudi"
+        },
+        "payout": {
+          "approve": "Collega il nuovo portafoglio",
+          "reject": "Rifiuta la modifica"
         }
       },
       "reports": {
@@ -1316,7 +1331,8 @@
           "hint": "Una posizione compila solo la matrice — spunta a mano le caselle in seguito.",
           "support": "Supporto",
           "disputeOfficer": "Responsabile controversie",
-          "amlOfficer": "Responsabile AML"
+          "amlOfficer": "Responsabile AML",
+          "payoutOfficer": "Responsabile pagamenti"
         },
         "save": "Salva accesso",
         "saved": "Accesso salvato.",
@@ -10521,6 +10537,26 @@
       "bindLost": {
         "subject": "Il tuo link di pagamento Trientes ha perso il suo bind code",
         "body": "Il bind code del link di pagamento del negozio {merchant} è scomparso, quindi il pulsante Paga sulla tua scheda è nascosto. Imposta di nuovo il codice nel campo «bind» del link nella tua area pagamenti — il pulsante tornerà con il prossimo controllo giornaliero: {link}"
+      },
+      "payoutRequested": {
+        "subject": "Qualcuno ha chiesto di cambiare il portafoglio che riceve i tuoi pagamenti",
+        "body": "Richiesto: portafoglio del negozio {willBe} invece di {was}. Non cambia nulla finché un revisore di Trientes non lo approva, non prima di {when} UTC. Se non sei stato tu, apri la pagina e annulla la richiesta: {link}"
+      },
+      "payoutCancelled": {
+        "subject": "Il cambio di portafoglio è stato annullato",
+        "body": "La richiesta di collegare il portafoglio del negozio {willBe} è annullata. I pagamenti continuano ad arrivare al tuo portafoglio attuale. {link}"
+      },
+      "payoutRejected": {
+        "subject": "Il cambio di portafoglio è stato rifiutato",
+        "body": "La richiesta di collegare il portafoglio del negozio {willBe} è stata rifiutata. Motivo: {reason}. I pagamenti continuano ad arrivare al tuo portafoglio attuale. {link}"
+      },
+      "payoutApproved": {
+        "subject": "Un nuovo portafoglio riceve i tuoi pagamenti",
+        "body": "Il portafoglio del negozio {willBe} è ora collegato al posto di {was}. Se non sei stato tu, contatta subito l'assistenza. {link}"
+      },
+      "stopped": {
+        "subject": "I pagamenti sono bloccati sulla tua carta Trientes",
+        "body": "I pagamenti verso il negozio {merchant} sono stati bloccati. Il portafoglio rimane collegato e bloccato; puoi riprendere con un codice dalla tua app. {link}"
       }
     },
     "cardBlockOffer": "Lascia che gli acquirenti ti paghino in crypto direttamente da questa carta. Il denaro va al tuo portafoglio; Trientes non lo detiene mai.",
@@ -15493,6 +15529,69 @@
         "forbidden": "Non hai il permesso di gestire il calendario.",
         "offer_not_found": "Prima salva il prezzo."
       }
+    }
+  },
+  "payoutGuard": {
+    "factor": {
+      "setupTitle": "Prima proteggi il tuo account",
+      "setupBody": "Un portafoglio riceve il denaro dei tuoi acquirenti. Attiva il secondo fattore — un codice da un'app di autenticazione sul tuo telefono — prima di collegarlo. Dopo di ciò un portafoglio può essere cambiato solo con quel codice e dopo un controllo da parte di un revisore di Trientes, quindi una password rubata non basta per prendere i tuoi pagamenti.",
+      "setupCta": "Attiva il secondo fattore",
+      "staleTitle": "Conferma che sei tu con un codice dall'app",
+      "staleBody": "Collegare, bloccare e cambiare un portafoglio richiede un codice della tua app di autenticazione inserito negli ultimi 15 minuti. Una password qui non basta.",
+      "staleCta": "Inserisci il codice"
+    },
+    "locked": {
+      "title": "Portafoglio bloccato",
+      "body": "Un portafoglio di un altro negozio può essere collegato solo con un codice dalla tua app e dopo un controllo da parte di un revisore di Trientes. I tuoi pagamenti non possono essere presi nemmeno da chi conosce la tua password."
+    },
+    "stop": {
+      "cta": "Interrompi subito l'accettazione dei pagamenti",
+      "hint": "Ha effetto immediato e richiede un codice dalla tua app. Il pulsante Pay scompare ovunque.",
+      "confirm": "Il pulsante Pay scompare dalla tua carta e da ogni pagina. Il portafoglio rimane bloccato: puoi riprendere con lo stesso codice.",
+      "yes": "Sì, interrompi l'accettazione dei pagamenti",
+      "done": "I pagamenti sono bloccati. Il portafoglio rimane collegato e bloccato.",
+      "stoppedNote": "Hai interrotto l'accettazione dei pagamenti. Il portafoglio rimane collegato e bloccato.",
+      "resume": "Riprendi ad accettare pagamenti",
+      "resumed": "I pagamenti vengono di nuovo accettati."
+    },
+    "review": {
+      "explain": "Questo è un portafoglio di un altro negozio. Il tuo portafoglio attuale è bloccato, quindi il cambio passa da un controllo: ricevi un segnale sulla tua email attuale e su Telegram, 24 ore per annullare, poi un revisore di Trientes lo controlla e un secondo revisore lo firma. Fino ad allora i pagamenti continuano ad arrivare al tuo portafoglio attuale.",
+      "send": "Invia per revisione"
+    },
+    "sentToReview": "La modifica è stata inviata per revisione. I pagamenti continuano ad arrivare al tuo portafoglio attuale finché non viene approvata.",
+    "reason": {
+      "title": "Perché stai cambiando portafoglio?",
+      "hint": "Il revisore lo legge. Nient'altro dipende dalla scelta.",
+      "NEW_PHONE": "Nuovo telefono",
+      "OTHER_SHOP": "Altro negozio",
+      "STOLEN": "Il vecchio portafoglio è stato rubato",
+      "OTHER": "Altro"
+    },
+    "pending": {
+      "title": "Cambio del portafoglio in revisione",
+      "stepAsked": "Confermato con un codice dalla tua app",
+      "stepSignal": "Un segnale è stato inviato alla tua email attuale e a Telegram",
+      "stepCooldown": "24 ore per annullare",
+      "until": "fino a {when}",
+      "stepReview": "Controllo da parte di un revisore di Trientes",
+      "stepApply": "Seconda firma e collegamento",
+      "now": "Sta diventando ora",
+      "next": "Diventerà",
+      "oldWorks": "I pagamenti continuano a essere inviati al tuo portafoglio attuale finché il cambio non è approvato.",
+      "cancel": "Annulla la richiesta",
+      "cancelled": "La richiesta è stata annullata. Non è cambiato nulla."
+    },
+    "last": {
+      "approved": "Il cambio del portafoglio verso {merchant} è stato approvato ed è collegato.",
+      "rejected": "Il cambio del portafoglio verso {merchant} è stato rifiutato.",
+      "reason": "Motivo: {reason}",
+      "cancelled": "Il cambio del portafoglio verso {merchant} è stato annullato."
+    },
+    "error": {
+      "mfa_required": "Attiva prima il secondo fattore: un codice da un'app di autenticazione.",
+      "mfa_stale": "Conferma che sei tu con un codice dalla tua app: è valido per 15 minuti.",
+      "change_pending": "Un cambio di portafoglio è già in revisione. Annullalo prima o attendi la decisione.",
+      "reason_required": "Scegli perché stai cambiando portafoglio."
     }
   }
 }

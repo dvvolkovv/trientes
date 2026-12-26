@@ -27,6 +27,9 @@ import {
   payPageUrl,
   sendMessage,
 } from "@/lib/pay-link/store";
+import { OWNER_STOPPED } from "@/lib/pay-link/payout-change-rules";
+
+const NOT_OWNER_STOPPED = { OR: [{ hiddenReason: null }, { hiddenReason: { not: OWNER_STOPPED } }] };
 
 export type SweepStats = {
   checked: number;
@@ -95,6 +98,9 @@ export async function runPayLinkSweep(
 ): Promise<SweepStats> {
   const fetcher = opts.fetcher ?? defaultFetcher;
   const links = await prisma.companyPayLink.findMany({
+    // Остановленную владельцем ссылку проверка не трогает: иначе её «всё в порядке»
+    // сняло бы скрытие и вернуло приём без кода (слайс IZ).
+    where: NOT_OWNER_STOPPED,
     orderBy: { checkedAt: "asc" },
     take: opts.take ?? 500,
     select: {
@@ -246,6 +252,9 @@ export async function runPersonalPayLinkSweep(
 ): Promise<SweepStats> {
   const fetcher = opts.fetcher ?? defaultFetcher;
   const links = await prisma.personalPayLink.findMany({
+    // Остановленную владельцем ссылку проверка не трогает: иначе её «всё в порядке»
+    // сняло бы скрытие и вернуло приём без кода (слайс IZ).
+    where: NOT_OWNER_STOPPED,
     orderBy: { checkedAt: "asc" },
     take: opts.take ?? 500,
     select: {

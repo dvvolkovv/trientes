@@ -7,6 +7,7 @@
  * Поэтому оно одно и проверяется тестом: вторая копия такого правила — это второй
  * ответ на тот же вопрос.
  */
+import { factorDenial, type FactorDenial, type FactorFacts } from "@/lib/pay-link/factor";
 
 /** Ссылка другого магазина ждёт сутки: столько нужно, чтобы владелец заметил письмо. */
 export const CHANGE_DELAY_MS = 24 * 60 * 60 * 1000;
@@ -41,9 +42,15 @@ export type PlanInput = {
    * карточка, выдающая магазин за свой.
    */
   takenElsewhere: boolean;
+  /** Второй фактор в этом сеансе (слайс IZ). */
+  factor: FactorFacts;
+  /** Уже ждёт проверки просьба о смене кошелька: вторую не принимаем, пока не решена первая. */
+  pendingChange: boolean;
 };
 
 export type PlanDenial =
+  | FactorDenial
+  | "change_pending"
   | "stale_login"
   | "code_required"
   | "contact_frozen"
@@ -56,7 +63,13 @@ export type PayLinkPlan =
   | { kind: "install" }
   /** Ссылка того же магазина — сразу. Кошелёк получателя не меняется. */
   | { kind: "same" }
-  /** Ссылка другого магазина — через сутки; старая всё это время работает. */
+  /**
+   * Ссылка другого магазина — это другой кошелёк, и подключённый кошелёк заперт (слайс IZ):
+   * просьба уходит на проверку комплаенса, старая ссылка всё это время работает. Прежнее
+   * «через сутки само» (CP) обходилось украденным паролем — ни человека, ни второго фактора.
+   */
+  | { kind: "review" }
+  /** Прежняя отложенная смена (CP): правило её больше не выдаёт, тип живёт для старых строк. */
   | { kind: "delayed"; effectiveAt: Date }
   | { kind: "deny"; reason: PlanDenial };
 
@@ -80,6 +93,10 @@ export function planPayLinkChange(input: PlanInput): PayLinkPlan {
   // подтверждение личности — четверть часа.
   if (!within(input.freshLoginAt, FRESH_LOGIN_MS, now)) return { kind: "deny", reason: "stale_login" };
 
+  // Второй фактор — сразу после входа: без кода из приложения разговор о ссылке не идёт.
+  const factor = factorDenial(input.factor, now);
+  if (factor) return { kind: "deny", reason: factor };
+
   if (within(input.contactChangedAt, CONTACT_FREEZE_MS, now)) {
     return { kind: "deny", reason: "contact_frozen" };
   }
@@ -102,7 +119,10 @@ export function planPayLinkChange(input: PlanInput): PayLinkPlan {
   if (!input.hasTelegram && !input.hasEmail) return { kind: "deny", reason: "no_channel" };
 
   if (current.merchantId === next.merchantId) return { kind: "same" };
-  return { kind: "delayed", effectiveAt: new Date(now.getTime() + CHANGE_DELAY_MS) };
+  // Одна просьба за раз: вторая поверх первой означала бы, что проверяющий решает не ту,
+  // которую подал владелец (прецеденты BM, CC). Отменить первую владелец может сам.
+  if (input.pendingChange) return { kind: "deny", reason: "change_pending" };
+  return { kind: "review" };
 }
 
 /** Свежесть входа как её видит страница: по чему считаем и сколько осталось. */

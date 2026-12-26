@@ -736,7 +736,8 @@
         "mediaClaims": "Medya hakları",
         "support": "Destek",
         "disputes": "İadeler ve itirazlar",
-        "aml": "AML sinyalleri"
+        "aml": "AML sinyalleri",
+        "payouts": "Cüzdan değişiklikleri"
       },
       "unread": "Okunmamış: {count}",
       "spam": {
@@ -911,7 +912,9 @@
         "sellerAnswerRead": "Satıcının cevabını okudum",
         "signalFactsRead": "Sinyalin rakamlarını okudum",
         "companyContextChecked": "İşletmeyi kontrol ettim: KYB, yaşı, ne sattığı",
-        "ownerContacted": "İşletme sahibiyle görüştüm"
+        "ownerContacted": "İşletme sahibiyle görüştüm",
+        "ownerReached": "Değişmemiş bir kanaldan (KYB telefonu, eski e‑posta) sahip ile iletişime geçildi",
+        "sameOwner": "Yeni dükkân aynı kişiye veya işletmeye ait"
       },
       "checklist": {
         "title": "Kontroller",
@@ -990,7 +993,8 @@
           "checks_pending": "Onay engellendi: gerekli bir kontrolün henüz cevabı yok",
           "documents_resubmit": "Onay engellendi: bir belge yeniden gönderilmeyi bekliyor",
           "not_reviewed": "Onay engellendi: henüz kimse «kontrol edildi» olarak imzalamadı",
-          "same_person": "Onay engellendi: bu dosyayı siz kontrol ettiniz, bu yüzden bir başkası onaylamalı"
+          "same_person": "Onay engellendi: bu dosyayı siz kontrol ettiniz, bu yüzden bir başkası onaylamalı",
+          "cooling_off": "Onay engellendi: sahibin değişikliği iptal etmek için hâlâ 24 saati var"
         },
         "closedWithoutDecision": "Bu dosyanın dışında nesne hakkında zaten karar verilmişti, bu nedenle dosya bir karar verilmeden kapatıldı.",
         "errors": {
@@ -1007,7 +1011,14 @@
           "no_targets": "Yukarıdaki bölümde en az bir sayfayı işaretleyin.",
           "email_failed": "Hoş geldin mektubu gönderilemedi — hiçbir şey devredilmedi.",
           "already_decided": "Talep zaten karara bağlandı.",
-          "reason_required": "Gerekçeyi yazın — başvuru sahibi bunu okuyacak"
+          "reason_required": "Gerekçeyi yazın — başvuru sahibi bunu okuyacak",
+          "cooling_off": "Sahibinin iptali için hâlâ 24 saati var — onayı sonra verin.",
+          "link_missing": "Ödeme hizmeti bu bağlantıyı artık tanımıyor.",
+          "link_off": "Bağlantı, ödeme hizmetinde kapatılmış.",
+          "link_later": "Ödeme hizmeti yanıt vermedi — bir dakika sonra tekrar deneyin.",
+          "merchant_changed": "Bağlantı artık başka bir dükkâna ait — değişikliği reddedin.",
+          "bind_lost": "Kodumuz artık bağlantının bind alanında değil — sahibi onu geri koymalı.",
+          "link_taken": "Bu bağlantı zaten başka bir hesaba bağlı."
         },
         "pointReport": {
           "approve": "Raporları onayla — yeri haritadan kaldır",
@@ -1050,6 +1061,10 @@
         "aml": {
           "approve": "Riski onayla",
           "reject": "Risk yok — kapat"
+        },
+        "payout": {
+          "approve": "Yeni cüzdanı bağla",
+          "reject": "Değişikliği reddet"
         }
       },
       "reports": {
@@ -1316,7 +1331,8 @@
           "hint": "Bir pozisyon yalnızca matrisi doldurur — sonrasında kutucukları elle işaretleyin.",
           "support": "Destek",
           "disputeOfficer": "Uyuşmazlık görevlisi",
-          "amlOfficer": "AML görevlisi"
+          "amlOfficer": "AML görevlisi",
+          "payoutOfficer": "Ödeme sorumlusu"
         },
         "save": "Erişimi kaydet",
         "saved": "Erişim kaydedildi.",
@@ -10521,6 +10537,26 @@
       "bindLost": {
         "subject": "Trientes ödeme bağlantınız bağlama kodunu kaybetti",
         "body": "{merchant} mağazasının ödeme bağlantısının bağlama kodu kayboldu, bu yüzden kartınızdaki Öde düğmesi gizlendi. Ödemeler panelinizde bağlantının «bind» alanına kodu tekrar ayarlayın — düğme bir sonraki günlük kontrolde geri döner: {link}"
+      },
+      "payoutRequested": {
+        "subject": "Ödemelerinizi alan cüzdanın değiştirilmesi istendi",
+        "body": "İstenen: {was} yerine dükkân {willBe} cüzdanı. Bir Trientes inceleyicisi bunu onaylayana kadar, {when} UTC’den önce olmamak üzere, hiçbir şey değişmez. Bu siz değilseniz sayfayı açıp isteği iptal edin: {link}"
+      },
+      "payoutCancelled": {
+        "subject": "Cüzdan değişikliği iptal edildi",
+        "body": "Dükkân {willBe} cüzdanını bağlama isteği iptal edildi. Ödemeler mevcut cüzdanınıza gitmeye devam ediyor. {link}"
+      },
+      "payoutRejected": {
+        "subject": "Cüzdan değişikliği reddedildi",
+        "body": "Dükkân {willBe} cüzdanını bağlama isteği reddedildi. Sebep: {reason}. Ödemeler mevcut cüzdanınıza gitmeye devam ediyor. {link}"
+      },
+      "payoutApproved": {
+        "subject": "Ödemelerinizi artık yeni bir cüzdan alıyor",
+        "body": "Dükkân {willBe} cüzdanı artık {was} yerine bağlandı. Bu siz değilseniz derhâl destek ile iletişime geçin. {link}"
+      },
+      "stopped": {
+        "subject": "Trientes kartınızda ödemeler durduruldu",
+        "body": "{merchant} dükkânına ödemeler durduruldu. Cüzdan bağlı ve kilitli kalır; uygulamanızdaki bir kodla yeniden başlatabilirsiniz. {link}"
       }
     },
     "cardBlockOffer": "Alıcıların bu karttan doğrudan kriptoyla size ödeme yapmasına izin verin. Para kendi cüzdanınıza gider; Trientes asla tutmaz.",
@@ -15493,6 +15529,69 @@
         "forbidden": "Programı yönetme yetkiniz yok.",
         "offer_not_found": "Önce fiyatı kaydedin."
       }
+    }
+  },
+  "payoutGuard": {
+    "factor": {
+      "setupTitle": "Önce hesabınızı koruyun",
+      "setupBody": "Bir cüzdan alıcılarınızın parasını alır. Onu bağlamadan önce ikinci faktörü — telefonunuzdaki kimlik doğrulama uygulamasından alınan bir kodu — açın. Bundan sonra bir cüzdan sadece bu kodla ve bir Trientes inceleyicisinin kontrolünden sonra değiştirilebilir, böylece çalınmış bir parola ödemelerinizi almaya yetmez.",
+      "setupCta": "İkinci faktörü aç",
+      "staleTitle": "Uygulamadaki bir kodla siz olduğunuzu doğrulayın",
+      "staleBody": "Bir cüzdanı bağlamak, durdurmak ve değiştirmek için son 15 dakika içinde girilen kimlik doğrulama uygulaması kodu gerekir. Burada parola tek başına yeterli değildir.",
+      "staleCta": "Kodu gir"
+    },
+    "locked": {
+      "title": "Cüzdan kilitli",
+      "body": "Başka bir dükkânın cüzdanı yalnızca uygulamanızdaki bir kodla ve bir Trientes inceleyicisinin kontrolünden sonra bağlanabilir. Parolanızı bilen biri bile ödemelerinizi alamaz."
+    },
+    "stop": {
+      "cta": "Ödemeleri almayı şimdi durdur",
+      "hint": "Hemen geçerli olur ve uygulamanızdan bir kod gerektirir. Öde düğmesi her yerde kaybolur.",
+      "confirm": "Öde düğmesi kartınızdan ve tüm sayfalardan kaybolur. Cüzdan kilitli kalır: aynı kodla yeniden başlatabilirsiniz.",
+      "yes": "Evet, ödemeleri almayı durdur",
+      "done": "Ödemeler durduruldu. Cüzdan bağlı ve kilitli kalır.",
+      "stoppedNote": "Ödemeleri almayı durdurdunuz. Cüzdan bağlı ve kilitli kalır.",
+      "resume": "Ödemeleri almaya yeniden başla",
+      "resumed": "Ödemeler yeniden kabul ediliyor."
+    },
+    "review": {
+      "explain": "Bu başka bir dükkânın cüzdanı. Mevcut cüzdanınız kilitli, bu yüzden değişiklik bir kontrolden geçer: mevcut e‑postanıza ve Telegram’ınıza bir sinyal alırsınız, iptal için 24 saatiniz olur, sonra bir Trientes inceleyicisi bunu kontrol eder ve ikinci bir inceleyici imzalar. O zamana kadar ödemeler mevcut cüzdanınıza gitmeye devam eder.",
+      "send": "İncelemeye gönder"
+    },
+    "sentToReview": "Değişiklik incelemeye gönderildi. Onaylanana kadar ödemeler mevcut cüzdanınıza gitmeye devam eder.",
+    "reason": {
+      "title": "Cüzdanı neden değiştiriyorsunuz?",
+      "hint": "İnceleyici bunu okur. Seçime bağlı başka hiçbir şey yoktur.",
+      "NEW_PHONE": "Yeni telefon",
+      "OTHER_SHOP": "Başka dükkân",
+      "STOLEN": "Eski cüzdan çalındı",
+      "OTHER": "Başka bir şey"
+    },
+    "pending": {
+      "title": "Cüzdan değişikliği inceleniyor",
+      "stepAsked": "Uygulamanızdaki kod ile onaylandı",
+      "stepSignal": "Mevcut e-postanıza ve Telegram hesabınıza bir sinyal gönderildi",
+      "stepCooldown": "İptal etmek için 24 saat",
+      "until": "{when} tarihine kadar",
+      "stepReview": "Bir Trientes inceleyicisi tarafından kontrol",
+      "stepApply": "İkinci imza ve bağlantı",
+      "now": "Şu anda kabul ediliyor",
+      "next": "Olacak",
+      "oldWorks": "Değişiklik onaylanana kadar ödemeler mevcut cüzdanınıza gitmeye devam eder.",
+      "cancel": "Talebi iptal et",
+      "cancelled": "Talep iptal edildi. Hiçbir şey değişmedi."
+    },
+    "last": {
+      "approved": "{merchant} için cüzdan değişikliği onaylandı ve bağlandı.",
+      "rejected": "{merchant} için cüzdan değişikliği reddedildi.",
+      "reason": "Sebep: {reason}",
+      "cancelled": "{merchant} için cüzdan değişikliği iptal edildi."
+    },
+    "error": {
+      "mfa_required": "Önce ikinci faktörü açın — kimlik doğrulayıcı uygulamasından bir kod.",
+      "mfa_stale": "Uygulamanızdaki bir kodla sizin olduğunuzu onaylayın — 15 dakika boyunca geçerlidir.",
+      "change_pending": "Bir cüzdan değişikliği zaten inceleniyor. Önce iptal edin veya kararı bekleyin.",
+      "reason_required": "Cüzdanı neden değiştirdiğinizi seçin."
     }
   }
 }

@@ -5,6 +5,8 @@ import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { ADMIN_BUTTON, ADMIN_BUTTON_SECONDARY } from "@/lib/admin-ui";
 import { finishWalletPairing } from "@/app/actions/wallet-pair";
+import { GUARD_ERRORS, ReasonPicker } from "@/components/cabinet/payout-guard";
+import type { PayoutReason } from "@/lib/pay-link/payout-change-rules";
 
 /**
  * Применить платёжную ссылку (слайс ID, починка IG) — **единственная** дверь, где она
@@ -35,20 +37,54 @@ export function WalletPairFinish({
   const [done, setDone] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
   const [busy, start] = useTransition();
+  const tg = useTranslations("payoutGuard");
+  // Ссылка другого магазина уходит на проверку (слайс IZ): сервер просит причину, и мы
+  // спрашиваем её здесь, не теряя набранного.
+  const [askReason, setAskReason] = useState<string | null>(null);
+  const [reason, setReason] = useState<PayoutReason | null>(null);
 
   // Пустая строка означает «подтверждаю предложенное»: выбор ссылки — одно правило на
   // сервере, и второй его копии в браузере нет (урок BX).
-  const onSave = (link = raw) =>
+  const onSave = (link = raw, why?: PayoutReason) =>
     start(async () => {
       setError(null);
-      const r = await finishWalletPairing(csrf, code, link);
+      const r = await finishWalletPairing(csrf, code, link, why);
       if (!r.ok) {
-        setError(t.has(`error.${r.reason}`) ? t(`error.${r.reason}`) : t("error.generic"));
+        if (r.reason === "reason_required") {
+          setAskReason(link);
+          return;
+        }
+        setError(
+          GUARD_ERRORS.has(r.reason)
+            ? tg(`error.${r.reason}`)
+            : t.has(`error.${r.reason}`)
+              ? t(`error.${r.reason}`)
+              : t("error.generic"),
+        );
         return;
       }
-      setDone(r.applied ? t("done.title") : t("page.delayed"));
+      setAskReason(null);
+      setDone(r.applied ? t("done.title") : r.review ? tg("sentToReview") : t("page.delayed"));
       router.refresh();
     });
+
+  if (askReason !== null && !done) {
+    return (
+      <div className="mt-4 grid gap-3 rounded-2xl border border-accent/40 bg-card p-4">
+        <p className="text-[13px] leading-snug">{tg("review.explain")}</p>
+        <ReasonPicker value={reason} onChange={setReason} />
+        <button
+          type="button"
+          className={ADMIN_BUTTON}
+          disabled={busy || reason === null}
+          onClick={() => onSave(askReason, reason ?? undefined)}
+        >
+          {tg("review.send")}
+        </button>
+        {error ? <p className="text-[13px] text-down">{error}</p> : null}
+      </div>
+    );
+  }
 
   if (done) {
     return (

@@ -299,6 +299,7 @@ model User {
   countryProfiles          CountryProfile[]         @relation("CountryProfileEditor")
   supportTickets           SupportTicket[]
   personalPayLink          PersonalPayLink?         @relation("PersonalPayLinkOwner")
+  payoutChanges            PayoutChange[]           @relation("PayoutChangeRequester")
   personalPayCodes         PersonalPayCode[]        @relation("PersonalPayCodeOwner")
   walletPairings           WalletPairing[]          @relation("WalletPairingOwner")
   selfEmployed             SelfEmployedAccount?
@@ -1059,6 +1060,8 @@ enum AdminAction {
   /// Решение по сигналу AML (слайс IV): «риск подтверждён» и «риска нет».
   CONFIRM_AML_SIGNAL
   DISMISS_AML_SIGNAL
+  APPROVE_PAYOUT_CHANGE
+  REJECT_PAYOUT_CHANGE
   // Слайс FD: признак эксперта выдаёт владелец платформы — это выдача права, видимого
   // каждому покупателю, то есть то же, что выдача прав сотруднику (AS).
   GRANT_COMPANY_EXPERT
@@ -1519,6 +1522,7 @@ model Company {
   moduleOverrides     Json?
   supportTickets      SupportTicket[]
   AmlSignal           AmlSignal[]
+  payoutChanges       PayoutChange[]
 
   @@index([ownerUserId])
   @@index([status, createdAt])
@@ -2468,6 +2472,9 @@ enum CaseSubjectType {
   /// Сигнал AML (слайс IV): подозрительный рисунок платежей. Объект дела — сам сигнал;
   /// решение принимает человек, всё в журнале (ТЗ «Безопасность, AML»).
   AML_SIGNAL
+  /// Смена кошелька приёма платежей (слайс IZ): подключённый кошелёк заперт, другой
+  /// магазин встаёт только после проверки комплаенса и второй подписи.
+  PAYOUT_CHANGE
 }
 
 enum CaseStatus {
@@ -4237,7 +4244,7 @@ model ProductOffer {
   /// иначе итог читался бы как полная картина (правило BK).
   shareSalesWithOwner Boolean @default(false)
   /// Оплата записи на входе (слайс IY). Выключить можно, только когда есть онлайн-оплата.
-  payAtEntry          Boolean  @default(true)
+  payAtEntry          Boolean @default(true)
 
   /// Ведём ли партии по этому товару (слайс EY, ТЗ WPP 7). Включено — приход требует
   /// партию, расход и перемещение требуют выбор. Выводить «ведём ли» из факта нельзя:
@@ -9129,4 +9136,54 @@ model AmlSignal {
 
   @@unique([kind, companyId, windowKey])
   @@index([companyId, createdAt])
+}
+
+enum PayoutChangeTarget {
+  PERSONAL
+  COMPANY
+}
+
+enum PayoutChangeStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  CANCELLED
+}
+
+/// Просьба сменить кошелёк приёма платежей на кошелёк другого магазина (слайс IZ).
+/// Подключённый кошелёк заперт: просьба не меняет ничего, пока не пройдут сутки на отмену
+/// и проверка человеком с двумя подписями. Всё это время деньги идут на прежний кошелёк.
+model PayoutChange {
+  id               String             @id @default(cuid())
+  target           PayoutChangeTarget
+  /// Кто просит: владелец личной ссылки или владелец предприятия.
+  userId           String
+  user             User               @relation("PayoutChangeRequester", fields: [userId], references: [id], onDelete: Cascade)
+  companyId        String?
+  company          Company?           @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  fromLinkId       String
+  fromMerchantId   String
+  fromMerchantName String
+  linkId           String
+  merchantId       String
+  merchantName     String
+  /// Ответ службы о новой ссылке на миг просьбы; на одобрении служба спрашивается заново.
+  info             Json
+  /// NEW_PHONE | OTHER_SHOP | STOLEN | OTHER
+  reason           String
+  status           PayoutChangeStatus @default(PENDING)
+  /// Раньше этого мига одобрить нельзя: сутки владельцу заметить сигнал.
+  cooldownUntil    DateTime
+  /// NORMAL | HIGH — высокий, если недавно меняли почту или входили кодом восстановления.
+  risk             String
+  riskFacts        Json?
+  ip               String?
+  userAgent        String?
+  decidedAt        DateTime?
+  decisionNote     String?
+  cancelledAt      DateTime?
+  createdAt        DateTime           @default(now())
+
+  @@index([userId, status])
+  @@index([companyId, status])
 }

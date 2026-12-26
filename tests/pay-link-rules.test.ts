@@ -1,6 +1,5 @@
 import { describe, expect, it } from "vitest";
 import {
-  CHANGE_DELAY_MS,
   codeRequired,
   contactFreezeUntil,
   loginFresh,
@@ -23,6 +22,8 @@ const base: PlanInput = {
   hasEmail: true,
   codeOk: true,
   takenElsewhere: false,
+  factor: { enrolled: true, mfaAt: new Date(NOW.getTime() - 60_000) },
+  pendingChange: false,
 };
 
 describe("номер ссылки один на платформу (В-7)", () => {
@@ -58,11 +59,20 @@ describe("установка и смены ссылки оплаты", () => {
     expect(planPayLinkChange({ ...base, current: A, next: A2, codeOk: false })).toEqual({ kind: "same" });
   });
 
-  it("ссылка другого магазина — через сутки", () => {
-    expect(planPayLinkChange({ ...base, current: A, next: B })).toEqual({
-      kind: "delayed",
-      effectiveAt: new Date(NOW.getTime() + CHANGE_DELAY_MS),
-    });
+  it("ссылка другого магазина — только через проверку комплаенса (слайс IZ)", () => {
+    expect(planPayLinkChange({ ...base, current: A, next: B })).toEqual({ kind: "review" });
+  });
+
+  it("вторая просьба поверх ждущей не принимается", () => {
+    expect(planPayLinkChange({ ...base, current: A, next: B, pendingChange: true }))
+      .toEqual({ kind: "deny", reason: "change_pending" });
+  });
+
+  it("без второго фактора нет ни установки, ни смены", () => {
+    expect(planPayLinkChange({ ...base, factor: { enrolled: false, mfaAt: null } }))
+      .toEqual({ kind: "deny", reason: "mfa_required" });
+    expect(planPayLinkChange({ ...base, current: A, next: B, factor: { enrolled: true, mfaAt: null } }))
+      .toEqual({ kind: "deny", reason: "mfa_stale" });
   });
 
   it("другой магазин без кода — отказ, задержка его не заменяет", () => {
@@ -86,9 +96,9 @@ describe("установка и смены ссылки оплаты", () => {
       .toEqual({ kind: "deny", reason: "no_channel" });
   });
 
-  it("нет Telegram, но есть почта — смена с задержкой и письмом", () => {
+  it("нет Telegram, но есть почта — смена уходит на проверку", () => {
     expect(planPayLinkChange({ ...base, current: A, next: B, hasTelegram: false }))
-      .toEqual({ kind: "delayed", effectiveAt: new Date(NOW.getTime() + CHANGE_DELAY_MS) });
+      .toEqual({ kind: "review" });
   });
 
   it("первая установка каналов не требует: владелец стоит у экрана", () => {

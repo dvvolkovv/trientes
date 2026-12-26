@@ -5,10 +5,24 @@ import { useTranslations } from "next-intl";
 import { ADMIN_BUTTON } from "@/lib/admin-ui";
 import { intlLocale } from "@/lib/locales";
 import {
+  FactorGate,
+  GUARD_ERRORS,
+  LastDecided,
+  LockedNote,
+  PendingChangeCard,
+  ReasonPicker,
+  StopResume,
+  type FactorView,
+  type LastDecidedView,
+  type PendingChangeView,
+} from "@/components/cabinet/payout-guard";
+import type { PayoutReason } from "@/lib/pay-link/payout-change-rules";
+import {
   cancelPayLinkChange,
   checkPayLink,
   issuePayLinkCode,
   removePayLink,
+  resumePayLink,
   savePayLink,
   type PayLinkPreview,
 } from "@/app/actions/pay-link";
@@ -41,6 +55,10 @@ export function PayLinkSection({
   reauthHref,
   frozenUntil,
   reachable,
+  factor,
+  setupHref,
+  payoutPending,
+  lastDecided,
 }: {
   companyId: string;
   locale: string;
@@ -66,8 +84,14 @@ export function PayLinkSection({
   frozenUntil: string | null;
   /** Есть ли куда писать владельцу. Нет — смена существующей ссылки запрещена. */
   reachable: boolean;
+  factor: FactorView;
+  setupHref: string;
+  payoutPending: PendingChangeView | null;
+  lastDecided: LastDecidedView | null;
 }) {
   const t = useTranslations("payLink");
+  const tg = useTranslations("payoutGuard");
+  const [reason, setReason] = useState<PayoutReason | null>(null);
   const [code, setCode] = useState<{ code: string; expiresAt: string } | null>(null);
   const [raw, setRaw] = useState("");
   const [preview, setPreview] = useState<PayLinkPreview | null>(null);
@@ -90,7 +114,15 @@ export function PayLinkSection({
   // фраза, а не путь ключа на экране: та же болезнь, что `TASK_CREATED` в живом
   // прогоне BF.
   const fail = (reason: string) =>
-    setError(KNOWN_ERRORS.has(reason) ? t(`error.${reason}`) : t("error.generic"));
+    setError(
+      GUARD_ERRORS.has(reason)
+        ? tg(`error.${reason}`)
+        : KNOWN_ERRORS.has(reason)
+          ? t(`error.${reason}`)
+          : t("error.generic"),
+    );
+  const stopped = current?.hiddenReason === "owner_stopped";
+  const factorOk = factor.enrolled && factor.fresh;
 
   const onCode = () =>
     start(async () => {
@@ -114,12 +146,27 @@ export function PayLinkSection({
   const onSave = () =>
     start(async () => {
       setError(null);
-      const r = await savePayLink(companyId, raw, csrf);
+      const r = await savePayLink(companyId, raw, csrf, reason ?? undefined);
       if (!r.ok) return fail(r.reason);
       setPreview(null);
       setRaw("");
       setCode(null);
-      setDone(r.applied ? t("savedNow") : t("savedDelayed", { when: when(r.effectiveAt) }));
+      setReason(null);
+      setDone(
+        r.applied
+          ? t("savedNow")
+          : "review" in r
+            ? tg("sentToReview")
+            : t("savedDelayed", { when: when(r.effectiveAt) }),
+      );
+    });
+
+  const onResume = () =>
+    start(async () => {
+      setError(null);
+      const r = await resumePayLink(companyId, csrf);
+      if (!r.ok) return fail(r.reason);
+      setDone(tg("stop.resumed"));
     });
 
   const onCancel = () =>
@@ -136,7 +183,7 @@ export function PayLinkSection({
       const r = await removePayLink(companyId, csrf);
       if (!r.ok) return fail(r.reason);
       setConfirmRemove(false);
-      setDone(t("removed"));
+      setDone(tg("stop.done"));
     });
 
   return (
@@ -166,7 +213,8 @@ export function PayLinkSection({
               <dd className="num">{when(current.checkedAt)}</dd>
             </div>
           </dl>
-          {current.hidden ? (
+          <LockedNote />
+          {current.hidden && !stopped ? (
             <p className="rounded-xl border border-red-500/30 bg-red-500/10 px-3 py-2 text-[12.5px] leading-snug text-red-300">
               {t(
                 current.hiddenReason === "merchant_mismatch"
@@ -192,23 +240,14 @@ export function PayLinkSection({
               {t("openPayPage")}
             </a>
           ) : null}
-          {confirmRemove ? (
-            <div className="space-y-2">
-              <p className="text-[12.5px] leading-snug text-muted">{t("removeConfirm")}</p>
-              <button type="button" onClick={onRemove} disabled={busy} className={ADMIN_BUTTON}>
-                {t("removeYes")}
-              </button>
-            </div>
-          ) : (
-            <button
-              type="button"
-              onClick={() => setConfirmRemove(true)}
-              disabled={busy}
-              className={`${ADMIN_BUTTON} text-muted`}
-            >
-              {t("remove")}
-            </button>
-          )}
+          <StopResume
+            stopped={stopped}
+            busy={busy || !factorOk}
+            confirm={confirmRemove}
+            onAsk={() => setConfirmRemove(true)}
+            onStop={onRemove}
+            onResume={onResume}
+          />
         </section>
       ) : (
         <section className="rounded-[18px] border border-hairline bg-card p-4 space-y-3">
@@ -225,6 +264,12 @@ export function PayLinkSection({
           </a>
         </section>
       )}
+
+      <LastDecided last={lastDecided} />
+      {payoutPending ? (
+        <PendingChangeCard locale={locale} pending={payoutPending} busy={busy} onCancel={onCancel} />
+      ) : null}
+      <FactorGate factor={factor} setupHref={setupHref} reauthHref={reauthHref} />
 
       {pending ? (
         <section className="rounded-[18px] border border-up/40 bg-up/10 p-4 space-y-2">
@@ -243,6 +288,8 @@ export function PayLinkSection({
         </section>
       ) : null}
 
+      {payoutPending || !factorOk ? null : (
+      <>
       <section className="rounded-[18px] border border-hairline bg-card p-4 space-y-3">
         <h2 className="text-[13px] uppercase tracking-[0.2em] text-muted">{t("step2Title")}</h2>
         <p className="text-[13px] leading-snug text-muted">{t("step2Body")}</p>
@@ -336,6 +383,14 @@ export function PayLinkSection({
             {/* Имя задаёт владелец ссылки, и Trientes его не проверяет: защита — в
                 номере магазина, коде и задержке, а не в имени (§ 2.4 и § 2.8). */}
             <p className="text-[12px] leading-snug text-muted">{t("confirmWarning")}</p>
+            {preview.plan === "review" ? (
+              <>
+                <p className="rounded-xl border border-accent/30 bg-accent/5 px-3 py-2 text-[12.5px] leading-snug">
+                  {tg("review.explain")}
+                </p>
+                <ReasonPicker value={reason} onChange={setReason} />
+              </>
+            ) : null}
             {preview.plan === "delayed" && preview.effectiveAt ? (
               <p className="text-[12.5px] leading-snug">
                 {t("confirmDelayed", { when: when(preview.effectiveAt) })}
@@ -344,15 +399,17 @@ export function PayLinkSection({
             <button
               type="button"
               onClick={onSave}
-              disabled={busy}
+              disabled={busy || (preview.plan === "review" && reason === null)}
               data-testid="pay-link-save"
               className={`${ADMIN_BUTTON} border-accent text-accent`}
             >
-              {t("confirmYes")}
+              {preview.plan === "review" ? tg("review.send") : t("confirmYes")}
             </button>
           </div>
         ) : null}
       </section>
+      </>
+      )}
     </div>
   );
 }

@@ -736,7 +736,8 @@
         "mediaClaims": "媒体权利",
         "support": "客服",
         "disputes": "退货和争议",
-        "aml": "反洗钱信号"
+        "aml": "反洗钱信号",
+        "payouts": "钱包变更"
       },
       "unread": "未读: {count}",
       "spam": {
@@ -911,7 +912,9 @@
         "sellerAnswerRead": "已阅读卖家的答复",
         "signalFactsRead": "已阅读该信号的数值",
         "companyContextChecked": "已核查企业信息：KYB、成立时间、经营内容",
-        "ownerContacted": "已联系企业所有者"
+        "ownerContacted": "已联系企业所有者",
+        "ownerReached": "通过未变更的联系渠道联系到了所有者（KYB 电话、旧邮箱）",
+        "sameOwner": "新商店属于同一人或同一企业"
       },
       "checklist": {
         "title": "检查",
@@ -990,7 +993,8 @@
           "checks_pending": "无法批准：有一项必需的检查尚无结果",
           "documents_resubmit": "无法批准：有一份文件正在等待重新提交",
           "not_reviewed": "无法批准：尚无人签署«已检查»",
-          "same_person": "无法批准：你已检查此案件，因此需要由他人来批准"
+          "same_person": "无法批准：你已检查此案件，因此需要由他人来批准",
+          "cooling_off": "无法批准：所有者仍有 24 小时可以取消该变更"
         },
         "closedWithoutDecision": "该对象已在此案件外被决定，因此此案件在未作出决定的情况下关闭.",
         "errors": {
@@ -1007,7 +1011,14 @@
           "no_targets": "在上面的部分至少勾选一个页面。",
           "email_failed": "欢迎信未能发送—没有移交任何内容。",
           "already_decided": "该认领已作出决定。",
-          "reason_required": "请写明原因——申请人将会看到"
+          "reason_required": "请写明原因——申请人将会看到",
+          "cooling_off": "所有者仍有24小时可以取消 — 请稍后再批准。",
+          "link_missing": "该支付服务已不再识别此链接。",
+          "link_off": "此链接在支付服务中已被关闭。",
+          "link_later": "支付服务暂未响应 — 请一分钟后重试。",
+          "merchant_changed": "此链接现已归属于另一家商店 — 请拒绝此次更改。",
+          "bind_lost": "我们的代码已不在该链接的绑定字段中 — 所有者必须将其放回。",
+          "link_taken": "此链接已连接到其他账户。"
         },
         "pointReport": {
           "approve": "确认举报——将该地点从地图移除",
@@ -1050,6 +1061,10 @@
         "aml": {
           "approve": "确认存在风险",
           "reject": "无风险 — 结案"
+        },
+        "payout": {
+          "approve": "连接新钱包",
+          "reject": "拒绝该变更"
         }
       },
       "reports": {
@@ -1316,7 +1331,8 @@
           "hint": "职位只用于预填矩阵——之后请手动勾选。",
           "support": "客服",
           "disputeOfficer": "争议专员",
-          "amlOfficer": "反洗钱专员"
+          "amlOfficer": "反洗钱专员",
+          "payoutOfficer": "出款专员"
         },
         "save": "保存访问权限",
         "saved": "已保存访问权限.",
@@ -10521,6 +10537,26 @@
       "bindLost": {
         "subject": "您的 Trientes 支付链接丢失了绑定代码",
         "body": "商店 {merchant} 的支付链接绑定代码已消失，因此您卡片上的 Pay 按钮已被隐藏。请在支付中心中将该代码重新填入链接的«绑定»字段中——在下一次每日检查时按钮会恢复：{link}"
+      },
+      "payoutRequested": {
+        "subject": "有人请求更改接收你付款的钱包",
+        "body": "已发起请求：将商店 {willBe} 的钱包替换 {was}。在 Trientes 审核员批准之前（不会早于 {when} UTC），一切都不会改变。如果这不是你本人操作，请打开页面并取消该请求：{link}"
+      },
+      "payoutCancelled": {
+        "subject": "钱包变更已取消",
+        "body": "连接商店 {willBe} 钱包的请求已取消。付款将继续进入你当前的钱包。{link}"
+      },
+      "payoutRejected": {
+        "subject": "钱包变更已被拒绝",
+        "body": "连接商店 {willBe} 钱包的请求已被拒绝。原因：{reason}。付款将继续进入你当前的钱包。{link}"
+      },
+      "payoutApproved": {
+        "subject": "一个新钱包正在接收你的付款",
+        "body": "商店 {willBe} 的钱包现已连接并替代 {was}。如果这不是你本人操作，请立即联系客服。{link}"
+      },
+      "stopped": {
+        "subject": "你的 Trientes 卡已停止收款",
+        "body": "商店 {merchant} 已停止收款。钱包保持已连接且已锁定；可通过应用中的验证码恢复。{link}"
       }
     },
     "cardBlockOffer": "让买家直接在此卡片上用加密货币向你付款。资金将进入你的自有钱包；Trientes 从不托管它。",
@@ -15493,6 +15529,69 @@
         "forbidden": "你无权管理该日程。",
         "offer_not_found": "请先保存价格。"
       }
+    }
+  },
+  "payoutGuard": {
+    "factor": {
+      "setupTitle": "先保护好你的账户",
+      "setupBody": "一个钱包将接收买家的资金。在连接钱包前，请先开启第二重验证——你手机上身份验证器应用生成的验证码。此后，只有使用该验证码并通过 Trientes 审核员检查后才能更改钱包，因此即便密码被盗也不足以转走你的款项。",
+      "setupCta": "开启第二重验证",
+      "staleTitle": "用应用中的验证码确认是你本人",
+      "staleBody": "连接、停止和更改钱包都需要在过去 15 分钟内输入一次身份验证器应用中的验证码。仅凭密码在这里不够。",
+      "staleCta": "输入验证码"
+    },
+    "locked": {
+      "title": "钱包已锁定",
+      "body": "只有使用你应用中的验证码并通过 Trientes 审核员检查后，才能连接其他商店的钱包。即便有人知道你的密码，也无法拿走你的款项。"
+    },
+    "stop": {
+      "cta": "立即停止收款",
+      "hint": "立即生效并需要你应用中的验证码。所有地方的 Pay 按钮都会消失。",
+      "confirm": "你的卡片以及所有页面上的 Pay 按钮都会消失。钱包保持锁定：你可以使用同一个验证码恢复。",
+      "yes": "是的，停止收款",
+      "done": "收款已停止。钱包保持连接且已锁定。",
+      "stoppedNote": "你已停止收款。钱包保持连接且已锁定。",
+      "resume": "恢复收款",
+      "resumed": "已重新开始收款。"
+    },
+    "review": {
+      "explain": "这是另一个商店的钱包。你当前的钱包已被锁定，因此这一变更需要经过审核：你会在当前邮箱和 Telegram 收到提醒，有 24 小时可以取消，然后由一名 Trientes 审核员进行检查，并由第二名审核员签字。在此之前，付款会继续进入你当前的钱包。",
+      "send": "提交审核"
+    },
+    "sentToReview": "变更已提交审核。在获得批准前，付款会继续进入你当前的钱包。",
+    "reason": {
+      "title": "你为什么要更改钱包？",
+      "hint": "审核员会阅读此内容。除此之外，选择不会影响其他任何事项。",
+      "NEW_PHONE": "更换手机",
+      "OTHER_SHOP": "另一家商店",
+      "STOLEN": "旧钱包被盗了",
+      "OTHER": "其他原因"
+    },
+    "pending": {
+      "title": "钱包更改审核中",
+      "stepAsked": "已通过应用中的验证码确认",
+      "stepSignal": "已向你当前的邮箱和 Telegram 发送提示信号",
+      "stepCooldown": "有 24 小时可取消",
+      "until": "直到 {when}",
+      "stepReview": "由 Trientes 审核员检查",
+      "stepApply": "二次签名并完成连接",
+      "now": "当前状态",
+      "next": "将变为",
+      "oldWorks": "在更改获批前，付款会继续打到你当前的钱包。",
+      "cancel": "取消申请",
+      "cancelled": "申请已取消。一切保持不变。"
+    },
+    "last": {
+      "approved": "更改至 {merchant} 的钱包已获批准并完成连接。",
+      "rejected": "更改至 {merchant} 的钱包被拒绝了。",
+      "reason": "原因：{reason}",
+      "cancelled": "更改至 {merchant} 的钱包已被取消。"
+    },
+    "error": {
+      "mfa_required": "请先开启第二重验证——使用来自身份验证应用的验证码。",
+      "mfa_stale": "请使用应用中的验证码确认是你本人——验证码有效期为 15 分钟。",
+      "change_pending": "已有一个钱包更改在审核中。请先取消该申请或等待结果。",
+      "reason_required": "请选择你更改钱包的原因。"
     }
   }
 }
