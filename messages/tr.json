@@ -6345,6 +6345,7 @@
         "no_pay_link": "Bu satıcı kartla ödemeleri kapattı.",
         "unit_unsupported": "Bu fiyat Trientes üzerinden ödenemez — satıcıya doğrudan ödeme yapın.",
         "price_not_public": "Fiyat önce satıcıyla kararlaştırılır.",
+        "needs_booking": "Bir sınıf, yer ayırdığınızda ödenir — programı kullanın.",
         "too_many": "Bugün buradan çok fazla sipariş verildi. Yarın tekrar deneyin.",
         "no_secret": "Ödemeler geçici olarak kullanılamıyor.",
         "bad_csrf": "Sayfa güncelliğini yitirdi. Yenileyip tekrar deneyin.",

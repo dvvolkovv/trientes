@@ -6345,6 +6345,7 @@
         "no_pay_link": "Ce vendeur a désactivé les paiements par carte.",
         "unit_unsupported": "Ce prix ne peut pas être payé via Trientes — payez le vendeur directement.",
         "price_not_public": "Le prix est d'abord convenu avec le vendeur.",
+        "needs_booking": "Un cours est payé lorsque vous réservez une place — utilisez le planning.",
         "too_many": "Trop de commandes depuis ici aujourd'hui. Réessayez demain.",
         "no_secret": "Les paiements sont temporairement indisponibles.",
         "bad_csrf": "La page est périmée. Rechargez-la et réessayez.",

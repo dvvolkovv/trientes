@@ -6345,6 +6345,7 @@
         "no_pay_link": "Ovaj prodavatelj je isključio kartična plaćanja.",
         "unit_unsupported": "Ovu cijenu nije moguće platiti preko Trientes — platite izravno prodavatelju.",
         "price_not_public": "Cijena se prethodno dogovara s prodavateljem.",
+        "needs_booking": "Tečaj se plaća prilikom rezervacije mjesta — upotrijebite raspored.",
         "too_many": "Previše narudžbi odavde danas. Pokušajte ponovno sutra.",
         "no_secret": "Plaćanja su privremeno nedostupna.",
         "bad_csrf": "Stranica je zastarjela. Osvježite stranicu i pokušajte ponovno.",

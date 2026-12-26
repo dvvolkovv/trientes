@@ -6345,6 +6345,7 @@
         "no_pay_link": "Penjual ini telah menonaktifkan pembayaran dengan kartu.",
         "unit_unsupported": "Harga ini tidak dapat dibayar melalui Trientes — bayarkan langsung ke penjual.",
         "price_not_public": "Harga disepakati terlebih dahulu dengan penjual.",
+        "needs_booking": "Kelas dibayar saat Anda memesan tempat — gunakan jadwal.",
         "too_many": "Terlalu banyak pesanan dari sini hari ini. Coba lagi besok.",
         "no_secret": "Pembayaran untuk sementara tidak tersedia.",
         "bad_csrf": "Halaman sudah kedaluwarsa. Muat ulang dan coba lagi.",

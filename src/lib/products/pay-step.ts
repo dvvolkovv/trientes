@@ -8,7 +8,7 @@
  * утверждение не читает ни одно правило, а продавать можно и кассой (CK).
  */
 import { moduleBlocker, type ModuleFacts, type ModuleKey } from "@/lib/modules/registry";
-import { buyable } from "@/lib/shop-orders/rules";
+import { unitPayable } from "@/lib/shop-orders/rules";
 import { OFFER_CURRENCIES } from "@/lib/products/offers-rules";
 
 export type PayLinkFacts = { unit: string; coinSymbol: string | null; hiddenAt: Date | null; merchantName: string };
@@ -72,7 +72,7 @@ export function payStepState(input: {
   if (input.offer.priceMode === "NEGOTIABLE" || input.offer.priceMode === "ON_REQUEST") {
     return { kind: "no_public_price", merchant };
   }
-  if (buyable({ currency: input.offer.currency, priceMode: input.offer.priceMode, payLink: link })) {
+  if (unitPayable({ currency: input.offer.currency, priceMode: input.offer.priceMode, payLink: link })) {
     return { kind: "ready", merchant, linkUnit };
   }
   return { kind: "mismatch", merchant, linkUnit, offerUnit: input.offer.currency.toUpperCase() };

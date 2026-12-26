@@ -6345,6 +6345,7 @@
         "no_pay_link": "Ten sprzedawca wyłączył płatności kartą.",
         "unit_unsupported": "Tej ceny nie można opłacić przez Trientes — zapłać sprzedawcy bezpośrednio.",
         "price_not_public": "Cena jest ustalana najpierw ze sprzedawcą.",
+        "needs_booking": "Za zajęcia płacisz przy rezerwacji miejsca — skorzystaj z grafiku.",
         "too_many": "Za dużo zamówień stąd dzisiaj. Spróbuj jutro.",
         "no_secret": "Płatności są tymczasowo niedostępne.",
         "bad_csrf": "Strona wygasła. Odśwież ją i spróbuj ponownie.",

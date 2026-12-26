@@ -24,6 +24,7 @@ import {
   verifyInvoice,
   type AttachDenial,
   type OrderUnit,
+  BUY_BLOCKED_KINDS,
 } from "@/lib/shop-orders/rules";
 import { fetchInvoice } from "@/lib/shop-orders/service";
 import { effectiveTaxPercent } from "@/lib/tax/vat";
@@ -38,6 +39,7 @@ export type CreateDenial =
   | "no_pay_link"
   | "unit_unsupported"
   | "price_not_public"
+  | "needs_booking"
   | "too_many";
 
 export type CreateOutcome =
@@ -132,7 +134,7 @@ export async function createShopOrder(input: {
       currency: true,
       unit: true,
       priceMode: true,
-      product: { select: { id: true, name: true } },
+      product: { select: { id: true, name: true, kind: true } },
       company: {
         select: {
           id: true,
@@ -144,6 +146,10 @@ export async function createShopOrder(input: {
     },
   });
   if (!offer) return { ok: false, reason: "offer_unavailable" };
+  // Занятие платится записью (FZ): заказ без записи место не занимает.
+  if (!input.forBooking && BUY_BLOCKED_KINDS.includes(offer.product.kind)) {
+    return { ok: false, reason: "needs_booking" };
+  }
 
   const link = offer.company.payLink;
   if (!link || link.hiddenAt !== null) return { ok: false, reason: "no_pay_link" };

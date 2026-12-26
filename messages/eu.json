@@ -6345,6 +6345,7 @@
         "no_pay_link": "Saltzaile honek txartel bidezko ordainketak desaktibatu ditu.",
         "unit_unsupported": "Prezio hau ezin da Trientes bidez ordaindu — ordaindu saltzaileari zuzenean.",
         "price_not_public": "Prezioa aurrez adosten da saltzailearekin.",
+        "needs_booking": "Eskola bat ordaintzen da lekua erreserbatzen duzunean — erabili ordutegia.",
         "too_many": "Gaur gehiegi eskari egin dira hemendik. Saiatu berriro bihar.",
         "no_secret": "Ordainketak aldi baterako ez daude erabilgarri.",
         "bad_csrf": "Orria zaharkituta dago. Kargatu berriro eta saiatu berriro.",

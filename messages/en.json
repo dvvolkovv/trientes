@@ -6345,6 +6345,7 @@
         "no_pay_link": "This seller has switched card payments off.",
         "unit_unsupported": "This price cannot be paid through Trientes — pay the seller directly.",
         "price_not_public": "The price is agreed with the seller first.",
+        "needs_booking": "A class is paid when you book a place — use the schedule.",
         "too_many": "Too many orders from here today. Try again tomorrow.",
         "no_secret": "Payments are temporarily unavailable.",
         "bad_csrf": "The page has gone stale. Reload it and try again.",

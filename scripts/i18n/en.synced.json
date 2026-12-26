@@ -4999,6 +4999,7 @@
 "products.buyNow.error.no_pay_link":"12d02d5a9cac",
 "products.buyNow.error.unit_unsupported":"7f0198cc1828",
 "products.buyNow.error.price_not_public":"e8c3fb46c397",
+"products.buyNow.error.needs_booking":"51d85cdc475b",
 "products.buyNow.error.too_many":"5d04dd797eb1",
 "products.buyNow.error.no_secret":"d2a12404f675",
 "products.buyNow.error.bad_csrf":"5ebeed442fda",

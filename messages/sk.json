@@ -6345,6 +6345,7 @@
         "no_pay_link": "Tento predajca vypol platby kartou.",
         "unit_unsupported": "Túto cenu nie je možné zaplatiť cez Trientes — zaplaťte priamo predajcovi.",
         "price_not_public": "Cena sa najprv dohodne s predajcom.",
+        "needs_booking": "Kurz sa platí pri rezervácii miesta — použite rozvrh.",
         "too_many": "Príliš veľa objednávok odtiaľto dnes. Skúste to znova zajtra.",
         "no_secret": "Platby sú dočasne nedostupné.",
         "bad_csrf": "Stránka je zastaraná. Obnovte ju a skúste to znova.",

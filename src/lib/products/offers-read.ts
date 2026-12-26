@@ -254,6 +254,7 @@ export async function readProductOffers(
           mergedIntoId: true,
           category: true,
           variantValues: true,
+          kind: true,
         },
       },
       price: true,
@@ -558,7 +559,12 @@ export async function readProductOffers(
         stockVisibility: o.stockVisibility,
         places: service ? places : places.filter((p) => p.inStock === true),
         payLinkLive: Boolean(o.company.payLink && o.company.payLink.hiddenAt === null),
-        canBuy: buyable({ currency: terms.currency, priceMode: o.priceMode, payLink: o.company.payLink }),
+        canBuy: buyable({
+          currency: terms.currency,
+          priceMode: o.priceMode,
+          payLink: o.company.payLink,
+          productKind: o.product.kind,
+        }),
         acceptsCrypto: o.company.acceptsCrypto,
         priceMode: o.priceMode,
         // Ступени считаются от **действующей** цены: страновое переопределение (EI) уже

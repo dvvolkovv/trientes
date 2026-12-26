@@ -6345,6 +6345,7 @@
         "no_pay_link": "该卖家已关闭银行卡支付。",
         "unit_unsupported": "此价格无法通过 Trientes 支付 — 请直接向卖家付款。",
         "price_not_public": "价格需先与卖家协商。",
+        "needs_booking": "课程在你预订名额时才会扣费——请使用课表。",
         "too_many": "今天来自此处的订单过多。请明天再试。",
         "no_secret": "付款暂时不可用。",
         "bad_csrf": "页面已过期。请重新加载后重试。",

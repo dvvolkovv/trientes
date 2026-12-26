@@ -255,7 +255,12 @@ export function canRetry(order: { status: ShopOrderStatusValue }): boolean {
  * единицей ссылки. Не сошлось — кнопки «Купить» нет вовсе, остаётся прежнее «Оплатить»
  * без суммы (CP): кнопка, которую служба отвергнет, хуже её отсутствия (правило BI).
  */
-export function buyable(input: {
+/**
+ * Совпадает ли единица цены с единицей ссылки оплаты — без вопроса о том, что продаётся.
+ * Её читает шаг «Оплата» мастера (IT): у занятия онлайн-оплата идёт записью (FZ), и
+ * спрашивать там «будет ли кнопка «Купить»» неверно.
+ */
+export function unitPayable(input: {
   currency: string;
   /** `null` — режим обычный (фиксированная цена). */
   priceMode?: string | null;
@@ -267,4 +272,17 @@ export function buyable(input: {
   const unit = offerUnit(input.currency);
   const shop = linkUnit(link);
   return Boolean(unit && shop && sameUnit(unit, shop));
+}
+
+/**
+ * Занятие кнопкой «Купить» не оплачивается: заказ по позиции не занимает места, и
+ * человек заплатил бы за занятие, на которое не записан. Его оплачивает запись (FZ) —
+ * «Записаться и оплатить». Поле обязательное нарочно: забытый тип не должен тихо
+ * рисовать кнопку у занятия (правило BE).
+ */
+export const BUY_BLOCKED_KINDS: readonly string[] = ["CLASS"];
+
+export function buyable(input: Parameters<typeof unitPayable>[0] & { productKind: string | null }): boolean {
+  if (input.productKind && BUY_BLOCKED_KINDS.includes(input.productKind)) return false;
+  return unitPayable(input);
 }

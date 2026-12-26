@@ -6345,6 +6345,7 @@
         "no_pay_link": "Dieser Verkäufer hat Kartenzahlungen deaktiviert.",
         "unit_unsupported": "Dieser Preis kann nicht über Trientes bezahlt werden — zahlen Sie direkt beim Verkäufer.",
         "price_not_public": "Der Preis wird zunächst mit dem Verkäufer vereinbart.",
+        "needs_booking": "Eine Klasse wird bei der Platzbuchung bezahlt – nutze den Stundenplan.",
         "too_many": "Zu viele Bestellungen von hier heute. Versuchen Sie es morgen erneut.",
         "no_secret": "Zahlungen sind vorübergehend nicht verfügbar.",
         "bad_csrf": "Die Seite ist veraltet. Laden Sie sie neu und versuchen Sie es erneut.",
