@@ -28,6 +28,11 @@ const LANG_NAMES: Record<Exclude<Locale, "en">, string> = {
   he: "Hebrew",
   id: "Indonesian",
   eu: "Basque",
+  // Испанские варианты прозу читают общим испанским (`contentLocale`), а строку
+  // держим, чтобы тип требовал перечислить все локали.
+  "es-419": "Latin American Spanish",
+  "es-MX": "Mexican Spanish",
+  "pt-PT": "European Portuguese",
 };
 
 // English (and any locale we don't translate to) returns null → caller serves the source.

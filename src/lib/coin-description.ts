@@ -1,5 +1,6 @@
 import { createHash } from "node:crypto";
 import { redis } from "@/lib/redis";
+import { contentLocale } from "@/lib/locales";
 import { translateHtml, targetLanguageName } from "@/lib/translate";
 
 const TTL = 60 * 60 * 24 * 30; // 30d — descriptions barely change.
@@ -44,6 +45,7 @@ export async function localizedDescription(
   locale: string,
   englishHtml: string | null,
 ): Promise<string | null> {
+  locale = contentLocale(locale);
   if (!englishHtml || locale === "en" || !targetLanguageName(locale)) return englishHtml;
 
   const hash = createHash("sha1").update(englishHtml).digest("hex").slice(0, 8);

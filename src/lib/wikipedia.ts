@@ -28,6 +28,9 @@ const WIKI_LOCALE: Record<Locale, string> = {
   "he": "he",
   "id": "id",
   "eu": "eu",
+  "es-419": "es",
+  "es-MX": "es",
+  "pt-PT": "pt",
 };
 
 const TTL_SECONDS = 60 * 60 * 24; // 24h

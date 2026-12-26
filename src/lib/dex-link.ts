@@ -1,4 +1,4 @@
-import { SUPPORTED_LOCALES, type Locale } from "@/lib/locales";
+import { SUPPORTED_LOCALES, localeRoot, type Locale } from "@/lib/locales";
 
 /**
  * Ссылки на обмен (/exchange/, отдельный фронт — репозиторий trientes-dex-ui).
@@ -9,6 +9,9 @@ import { SUPPORTED_LOCALES, type Locale } from "@/lib/locales";
  * выбор. Поэтому локаль уходит как есть — до 2026-11-12 здесь стояло `ru` или
  * `en`, и человек, читающий сайт по-японски, попадал на обмен по-английски.
  *
+ * Вариант языка (`es-MX`, `pt-PT`) уходит своим корнем: у обмена вариантов нет,
+ * и незнакомое значение он молча заменил бы своим языком по умолчанию.
+ *
  * Чужое значение не передаём вовсе: обмен молча откатится на свой язык по
  * умолчанию, и лучше не писать в адрес то, чего страница не знает.
  */
@@ -18,7 +21,7 @@ function isSiteLocale(locale: string): locale is Locale {
 
 /** Ссылка на экран обмена из меню сайта — пара по умолчанию. */
 export function dexHref(locale: string): string {
-  return isSiteLocale(locale) ? `/exchange/?lang=${locale}#/swap` : "/exchange/#/swap";
+  return isSiteLocale(locale) ? `/exchange/?lang=${localeRoot(locale)}#/swap` : "/exchange/#/swap";
 }
 
 /**
@@ -37,7 +40,7 @@ const AMOUNT_USD = /^[1-9][0-9]{0,5}(\.[0-9]{1,2})?$/;
 export function donateHref(locale: string, amountUsd?: string): string {
   const amount = amountUsd !== undefined && AMOUNT_USD.test(amountUsd) ? amountUsd : null;
   const hash = amount === null ? "#/donate" : `#/donate?amount=${encodeURIComponent(amount)}`;
-  return isSiteLocale(locale) ? `/exchange/?lang=${locale}${hash}` : `/exchange/${hash}`;
+  return isSiteLocale(locale) ? `/exchange/?lang=${localeRoot(locale)}${hash}` : `/exchange/${hash}`;
 }
 
 /**

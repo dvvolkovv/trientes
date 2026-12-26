@@ -31,7 +31,11 @@ import { enHash, flattenTree, isIcu, isStale, readSync, writeSync } from "./i18n
 import path from "node:path";
 import OpenAI from "openai";
 import { config as loadEnv } from "dotenv";
-import { SUPPORTED_LOCALES } from "../src/lib/locales";
+import { SUPPORTED_LOCALES, isVariantLocale, type Locale } from "../src/lib/locales";
+import {
+  baseOf, buildAllVariants, flat, readDiff, readMessages, readReviewed, unreviewed,
+  variantsInBuildOrder, writeDiff, writeReviewed,
+} from "./i18n/variants";
 
 loadEnv({ path: path.join(process.cwd(), ".env") });
 
@@ -1026,7 +1030,9 @@ async function restyle(locale: string): Promise<void> {
  * Список языков один и тот же: `SUPPORTED_LOCALES` без английского.
  */
 async function translateAll(flags: string[]): Promise<void> {
-  const locales = SUPPORTED_LOCALES.filter((l) => l !== "en");
+  // Варианты (`es-MX`, `pt-PT`) не переводятся с английского: их просматривают поверх
+  // основы и собирают после неё (`scripts/i18n/variants.ts`).
+  const locales = SUPPORTED_LOCALES.filter((l) => l !== "en" && !isVariantLocale(l));
   // Ключ попадает в снимок, только если он переведён (или освежён) во ВСЕХ локалях:
   // иначе снимок объявил бы освежённым то, что в части языков ещё старое.
   let fresh: Set<string> | null = null;
@@ -1038,6 +1044,15 @@ async function translateAll(flags: string[]): Promise<void> {
       continue;
     }
     fresh = fresh ? new Set([...fresh].filter((k) => got.has(k))) : got;
+  }
+  if (!flags.includes("--dump")) {
+    for (const v of variantsInBuildOrder()) {
+      console.log(`\n── ${v} (вариант ${baseOf(v)}) ──`);
+      buildAllVariants();
+      await reviewVariant(v);
+    }
+    const rebuilt = buildAllVariants();
+    if (rebuilt.length) console.log(`rebuilt variants: ${rebuilt.join(", ")}`);
   }
   if (flags.includes("--dump") || !fresh) return;
   const en = JSON.parse(readFileSync(path.join(process.cwd(), "messages", "en.json"), "utf8")) as Tree;
@@ -1079,6 +1094,13 @@ async function main() {
   const [locale, ...flags] = process.argv.slice(2);
   if (locale === "--all") {
     await translateAll(flags);
+    return;
+  }
+  if (locale && isVariantLocale(locale)) {
+    buildAllVariants();
+    await reviewVariant(locale as Locale);
+    const rebuilt = buildAllVariants();
+    console.log(rebuilt.length ? `rebuilt: ${rebuilt.join(", ")}` : "variants up to date");
     return;
   }
   if (locale === "--mark-synced") {
@@ -1215,6 +1237,132 @@ async function translateOne(locale: string, flags: string[]): Promise<Set<string
     return null;
   }
   return freshKeys();
+}
+
+/**
+ * Что в регионе говорят иначе — по глоссарию варианта. Отдельный словарь, а не
+ * правило «переводи на мексиканский»: модель склонна переписывать всё подряд, а
+ * менять надо только слова, которые в регионе звучат чужими.
+ */
+const VARIANT_RULES: Record<string, { name: string; baseName: string; rules: string }> = {
+  "es-419": {
+    name: "Latin American Spanish (español latinoamericano, es-419)",
+    baseName: "Spanish",
+    rules: [
+      "- Form of address: tú (as in the source). Plural 'you' is ustedes — never vosotros and its verb forms (tenéis, podéis, vuestro).",
+      "- Vocabulary: computadora (not ordenador), celular (not móvil when it means a phone), tomar/agarrar (never coger), boleto (not billete when it is a ticket), estacionamiento (not aparcamiento), jugo (not zumo), manejar is fine but keep conducir if already used.",
+      "- No voseo. Keep neutral Latin American usage understood from Mexico to Argentina.",
+      "- Keep crypto and product terms as in the source: Trientes, cashback, wallet, token, DEX.",
+    ].join("\n"),
+  },
+  "es-MX": {
+    name: "Mexican Spanish (español de México, es-MX)",
+    baseName: "Latin American Spanish",
+    rules: [
+      "- The source is already Latin American Spanish. Change only words a Mexican reader would find foreign: carro is fine for car, celular, computadora, boleto, estacionamiento, pagar en efectivo, código postal.",
+      "- Do not add Mexican slang or diminutives. Most strings need no change at all.",
+    ].join("\n"),
+  },
+  "pt-PT": {
+    name: "European Portuguese (português europeu, pt-PT, Acordo Ortográfico de 1990)",
+    baseName: "Brazilian Portuguese",
+    rules: [
+      "- Address the user the way Portuguese apps do: imperatives and possessives in the polite third person without the pronoun ('Introduza a sua palavra-passe', 'Guarde', 'Escolha'); avoid 'você' where it can be omitted.",
+      "- Progressive: estar a + infinitivo (never the gerund: 'a carregar', not 'carregando').",
+      "- Pronoun placement: enclisis by default ('Inscreva-se', 'Registe-se').",
+      "- Vocabulary: utilizador (not usuário), ecrã (not tela), palavra-passe (not senha), registo/registar (not registro/registrar), telemóvel (not celular), autocarro (not ônibus), comboio (not trem), equipa (not time/equipe), ficheiro (not arquivo), transferir (not baixar), gerir (not gerenciar), contacto (not contato), secção (not seção), receção, facto, ação, ótimo.",
+      "- Keep crypto and product terms as in the source: Trientes, cashback, wallet, token, DEX.",
+    ].join("\n"),
+  },
+};
+
+/** Просмотр варианта поверх основы: модель возвращает только строки, которые надо поменять. */
+async function reviewVariant(variant: Locale): Promise<void> {
+  const rule = VARIANT_RULES[variant];
+  if (!rule) throw new Error(`no VARIANT_RULES for ${variant}`);
+  const enFlat = flat(readMessages("en"));
+  const base = Object.fromEntries(flat(readMessages(baseOf(variant))));
+  const reviewed = readReviewed(variant);
+  const diff = readDiff(variant);
+  // Строка основы, равная английскому, — не перевод (короткие формы, имена, тикеры):
+  // её не смотрим и не правим, но отмечаем просмотренной.
+  const enMap = Object.fromEntries(enFlat);
+  const todo = unreviewed(base, reviewed);
+  console.log(`${variant}: base ${Object.keys(base).length} strings; to review: ${todo.length}; diff now: ${Object.keys(diff).length}`);
+  if (!todo.length) return;
+
+  const BATCH_V = 80;
+  const batches: string[][] = [];
+  for (let i = 0; i < todo.length; i += BATCH_V) batches.push(todo.slice(i, i + BATCH_V));
+  const system = [
+    `You adapt UI strings of a website from ${rule.baseName} to ${rule.name}.`,
+    "",
+    "You get a JSON object of strings already written in " + rule.baseName + ".",
+    "Return a JSON object with ONLY the keys whose value must change for this audience, with the rewritten value.",
+    "Leave out every string that is already correct for this audience — most strings should be left out.",
+    "Do not rephrase for style, do not fix things that are not regional differences, do not translate anything new.",
+    "Keep every placeholder and ICU construct exactly as written, including braces: {count}, {name}, {n, plural, ...}.",
+    "Keep the final punctuation of each string exactly as in the source.",
+    "",
+    "Regional rules:",
+    rule.rules,
+  ].join("\n");
+
+  let next = 0;
+  let failed = 0;
+  let done = 0;
+  async function worker(id: number) {
+    while (true) {
+      const index = next++;
+      if (index >= batches.length) return;
+      const keys = batches[index].filter((k) => base[k] !== enMap[k]);
+      const payload: Record<string, string> = {};
+      for (const k of keys) payload[k] = base[k];
+      for (let attempt = 1; attempt <= 3; attempt++) {
+        try {
+          const parsed = keys.length
+            ? (JSON.parse(await completeJson(system, JSON.stringify(payload, null, 1))) as Record<string, unknown>)
+            : {};
+          let changed = 0;
+          for (const k of batches[index]) {
+            const got = parsed[k];
+            if (typeof got === "string" && got.trim() && got.trim() !== base[k]) {
+              // Потерянный плейсхолдер — брак: лучше основа, чем сломанный рендер.
+              if (placeholders(got).join("|") === placeholders(base[k]).join("|")) {
+                diff[k] = got.trim();
+                changed++;
+              }
+            } else {
+              delete diff[k];
+            }
+            reviewed[k] = enHash(base[k]);
+          }
+          done++;
+          console.log(`[w${id}] ${variant} batch ${index + 1}/${batches.length}: changed ${changed}/${batches[index].length}`);
+          // Пишем по ходу: оборванный прогон не теряет уже просмотренное.
+          if (done % 5 === 0) {
+            writeDiff(variant, enFlat, diff);
+            writeReviewed(variant, enFlat, reviewed);
+          }
+          break;
+        } catch (e) {
+          if (attempt === 3) {
+            failed++;
+            console.error(`[w${id}] ${variant} batch ${index + 1} failed: ${String(e).slice(0, 160)}`);
+          } else {
+            await new Promise((r) => setTimeout(r, 2000 * attempt));
+          }
+        }
+      }
+    }
+  }
+  await Promise.all(Array.from({ length: 6 }, (_, i) => worker(i + 1)));
+  // Ключи, которых в основе больше нет, из отличий и отпечатков уходят.
+  for (const k of Object.keys(diff)) if (base[k] === undefined) delete diff[k];
+  for (const k of Object.keys(reviewed)) if (base[k] === undefined) delete reviewed[k];
+  writeDiff(variant, enFlat, diff);
+  writeReviewed(variant, enFlat, reviewed);
+  console.log(`${variant}: diff ${Object.keys(diff).length} strings${failed ? `, failed batches: ${failed} — rerun` : ""}`);
 }
 
 main().catch((e) => {

@@ -4,7 +4,13 @@
 // прозу по всем локалям заранее; кеш ключуется хешем текста, поэтому правка
 // карточки сама заставит прогреть её снова.
 
-import { SUPPORTED_LOCALES } from "@/lib/locales";
+import { SUPPORTED_LOCALES, contentLocale } from "@/lib/locales";
+
+/**
+ * Языки, на которые прогреваем прозу: испанские варианты читают общий испанский,
+ * и греть их отдельно — платить трижды за один перевод.
+ */
+const WARM_LOCALES = [...new Set(SUPPORTED_LOCALES.map(contentLocale))];
 import { localizedProse } from "@/lib/localized-prose";
 import { collectCardProse } from "@/lib/coin-card-prose";
 
@@ -62,7 +68,7 @@ export async function warmProseTranslations(
   });
   for (const card of cards) {
     const fields = collectCardProse(card);
-    for (const locale of SUPPORTED_LOCALES) {
+    for (const locale of WARM_LOCALES) {
       if (locale === card.sourceLocale) continue;
       const ok = await spend(() =>
         localizedProse({ ns: "card", id: card.id, locale, sourceLocale: card.sourceLocale, fields }),
@@ -77,7 +83,7 @@ export async function warmProseTranslations(
     take: 200,
   });
   for (const c of companies) {
-    for (const locale of SUPPORTED_LOCALES) {
+    for (const locale of WARM_LOCALES) {
       const ok = await spend(() =>
         localizedProse({
           ns: "company", id: c.id, locale, sourceLocale: null,
@@ -94,7 +100,7 @@ export async function warmProseTranslations(
     take: 200,
   });
   for (const f of fintechs) {
-    for (const locale of SUPPORTED_LOCALES) {
+    for (const locale of WARM_LOCALES) {
       const ok = await spend(() =>
         localizedProse({
           ns: "fintech", id: f.id, locale, sourceLocale: null,

@@ -6,6 +6,7 @@
 // деградация до оригинала, ключ по хешу исходного текста.
 
 import { redis } from "@/lib/redis";
+import { contentLocale } from "@/lib/locales";
 import { detectSourceLocale, proseLanguageName, translateStrings } from "@/lib/translate";
 import { collectProse, mergeProse, proseHash, type ProseMap } from "@/lib/prose-fields";
 
@@ -84,7 +85,9 @@ export async function localizedProse<T extends Record<string, string | null>>(in
    */
   cacheOnly?: boolean;
 }): Promise<LocalizedProseResult<T>> {
-  const { ns, id, locale, fields, original, cacheOnly } = input;
+  const { ns, id, fields, original, cacheOnly } = input;
+  // Испанские варианты читают прозу общего испанского (`contentLocale`).
+  const locale = contentLocale(input.locale);
   const prose = collectProse(fields);
   const nothing = { fields, translated: false, sourceLocale: input.sourceLocale };
   if (original || Object.keys(prose).length === 0) return nothing;

@@ -48,6 +48,8 @@ const ERROR_CODES = [
   // Оплата записи на занятие (слайс FZ): дверь заказа отвечает и этими кодами.
   "booking_not_found",
   "booking_not_payable",
+  // Занятие оплачивает запись, а не заказ по позиции (починка JB).
+  "needs_booking",
 ] as const;
 
 const STATUSES = [
