@@ -6452,7 +6452,9 @@
       "slotCount": "Prossime lezioni: {count}",
       "noSlots": "Nessuna lezione ancora pubblicata",
       "offerCount": "Venditori: {count}",
-      "placeCount": "Luoghi: {count}"
+      "placeCount": "Luoghi: {count}",
+      "sessions": "Prenota un orario",
+      "sessionCount": "Sessioni in coda: {count}"
     },
     "ask": {
       "note": "La tua domanda va nella casella di posta del venditore; la risposta apparirà nei tuoi «Messaggi ai negozi».",
@@ -11696,7 +11698,9 @@
       "pointer": "Assegnazioni: {count} · segnate come fatte: {done}",
       "open": "Apri la conversazione con l'insegnante"
     },
-    "weekTitle": "Orari delle lezioni"
+    "weekTitle": "Orari delle lezioni",
+    "sessionsEmpty": "Nessuna sessione libera in questo momento. Scrivi al venditore: potete accordarvi sull’orario in un messaggio.",
+    "sessionsWeekTitle": "Orari di apertura"
   },
   "cabinetClasses": {
     "title": "Calendario lezioni",
@@ -11766,7 +11770,9 @@
         "weekdays_invalid": "Controlla i giorni della settimana scelti",
         "past": "Quell’orario è già passato",
         "series_empty": "Ogni lezione di questa serie cade nel passato",
-        "live_url_invalid": "Il link alla diretta deve iniziare con https://."
+        "live_url_invalid": "Il link alla diretta deve iniziare con https://.",
+        "session_invalid": "La sessione è troppo breve o oltre l’orario di apertura: da 15 minuti, e deve rientrare tra “da” e “a”.",
+        "slot_overlap": "Queste sessioni si sovrappongono ad altre già aperte: una persona per sessione — due prenotazioni allo stesso orario sono impossibili."
       },
       "capacityAny": "Illimitati",
       "unlimited": "I posti non sono limitati (solo lezioni online)",
@@ -15548,7 +15554,9 @@
         "duration_invalid": "La lezione è troppo breve o troppo lunga.",
         "capacity_invalid": "Posti: un numero intero da 1 a 200.",
         "forbidden": "Non hai il permesso di gestire il calendario.",
-        "offer_not_found": "Prima salva il prezzo."
+        "offer_not_found": "Prima salva il prezzo.",
+        "session_invalid": "La sessione è troppo breve o oltre l’orario di apertura: da 15 minuti, e deve rientrare tra “da” e “a”.",
+        "slot_overlap": "Queste sessioni si sovrappongono ad altre già aperte: una persona per sessione — due prenotazioni allo stesso orario sono impossibili."
       }
     },
     "back": "Indietro",
@@ -15589,7 +15597,7 @@
       "price": "Prezzo del servizio",
       "hint": "Il prezzo di un servizio",
       "summary": "{price} per servizio",
-      "priceNote": "Non c’è ancora un calendario per i servizi: l’acquirente paga e concorda l’orario con te in un messaggio.",
+      "priceNote": "Se apri degli orari di prenotazione nella sezione successiva, l’acquirente sceglie una sessione libera. Senza questi orari l’acquirente paga e si accorda con te sull’orario in un messaggio.",
       "tillHint": "Il registratore emette lo scontrino. I soldi passano fuori dalla piattaforma.",
       "onlineOn": "Il pulsante «Compra»: l’acquirente paga tramite il tuo link, i soldi vanno al tuo portafoglio.",
       "publishDoneLong": "Il servizio è pubblicato e in vendita.",
@@ -15608,6 +15616,27 @@
       "publishPreview": "Apri la pagina come la vede un acquirente",
       "previewTitle": "Come lo vede un acquirente",
       "previewName": "Nome"
+    },
+    "session": {
+      "title": "Orari di prenotazione",
+      "hint": "Opzionale: orari di apertura per giorno e durata di una sessione. Senza questi orari l’acquirente si accorda sull’orario in un messaggio.",
+      "summary": "Sessioni libere in arrivo: {count} · {week}",
+      "noHall": "Per aprire gli orari di prenotazione ti serve un luogo: un punto vendita della tua attività.",
+      "addHall": "Aggiungi un luogo",
+      "hall": "Luogo",
+      "blocks": "Orari di apertura",
+      "blocksHint": "Segna i giorni e gli orari “da — a” in cui accetti prenotazioni. Li suddividiamo in sessioni da una persona ciascuna.",
+      "tplOne": "Feriali 10:00–18:00",
+      "tplSplit": "Feriali e sabato diversi",
+      "addBlock": "Aggiungi altri orari (per esempio il sabato)",
+      "teacher": "Chi svolge il lavoro",
+      "count": "Sessioni da aprire: {count}",
+      "save": "Apri queste sessioni alla prenotazione",
+      "already": "Sessioni già aperte in arrivo: {count}",
+      "alreadyHint": "Puoi aggiungere altri orari qui sotto o proseguire.",
+      "length": "Durata di una sessione, in minuti",
+      "lengthHint": "Una persona per sessione. Le sessioni non si sovrappongono mai: due prenotazioni allo stesso orario sono impossibili.",
+      "skip": "Continua senza orari di prenotazione"
     }
   },
   "payoutGuard": {

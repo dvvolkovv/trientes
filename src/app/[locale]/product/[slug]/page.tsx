@@ -63,7 +63,7 @@ import { productJsonLd, publicProductView, type ProductSource } from "@/lib/publ
 import { WhereToBuy } from "@/components/product/where-to-buy";
 import { ClassSchedule } from "@/components/classes/schedule";
 import { blockApplies } from "@/lib/products/card-layout";
-import { kindSpec } from "@/lib/products/kinds";
+import { kindSpec, isSchedulable, sessionKind } from "@/lib/products/kinds";
 import { isProductCategory } from "@/lib/products/categories";
 import { BuyBar, BuyBox } from "@/components/product/buy-box";
 import { CardBox } from "@/components/product/card-box";
@@ -415,7 +415,7 @@ export default async function ProductPage({
   const coins = first ? await readOfferCoins(first) : [];
   // Есть ли куда записываться (слайс FV): у занятия без единого живого слота кнопки
   // «Записаться» нет вовсе — она вела бы в раздел, где написано «занятий ещё нет».
-  const slotCount = kindSpec(product.kind).meter === "slots" ? await countPublicSlots(product.id) : 0;
+  const slotCount = isSchedulable(product.kind) ? await countPublicSlots(product.id) : 0;
   const action = primaryAction({
     kind: product.kind,
     offerCount: offers.offers.length,
@@ -593,7 +593,9 @@ export default async function ProductPage({
       Boolean(product.description) ||
       Boolean(product.usage && !channels.includes("usage")) ||
       Boolean(product.ingredients && blockApplies(product.kind, "ingredients")),
-    schedule: kindSpec(product.kind).meter === "slots",
+    // У занятия раздел есть всегда (он и говорит «занятий ещё нет»); у услуги и аренды
+    // (JF) — только когда время приёма стоит: без него договариваются в сообщении.
+    schedule: kindSpec(product.kind).meter === "slots" || (sessionKind(product.kind) && slotCount > 0),
     lessons: isCourseKind(product.kind),
     // «Где купить» показываем всегда: ноль — это ноль, и раздел честно говорит «пока
     // никто не продаёт», а молчание читалось бы как «тут ничего нет» (правило BC).
@@ -923,8 +925,12 @@ export default async function ProductPage({
           <CardBox
             id="schedule"
             icon="cal"
-            title={t("boxes.schedule")}
-            note={slotCount > 0 ? t("boxes.slotCount", { count: slotCount }) : t("boxes.noSlots")}
+            title={t(sessionKind(product.kind) ? "boxes.sessions" : "boxes.schedule")}
+            note={
+              slotCount > 0
+                ? t(sessionKind(product.kind) ? "boxes.sessionCount" : "boxes.slotCount", { count: slotCount })
+                : t("boxes.noSlots")
+            }
             open={openBox === "schedule"}
           >
             <ClassSchedule
@@ -932,6 +938,7 @@ export default async function ProductPage({
               slug={product.slug}
               locale={locale}
               sellerCompanyId={slotCount === 0 ? (first?.companyId ?? null) : null}
+              sessions={sessionKind(product.kind)}
             />
           </CardBox>
         ) : null}

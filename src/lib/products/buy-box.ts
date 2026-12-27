@@ -7,7 +7,7 @@
  * разошлась бы с первой — живой прогон BX уже показал цену двух сборок одной витрины.
  */
 import { formatActionKey, type ProductFormat } from "@/lib/products/formats";
-import { kindSpec } from "@/lib/products/kinds";
+import { kindSpec, sessionKind } from "@/lib/products/kinds";
 import { allowsNegotiation, hasPublicPrice, type PriceMode } from "@/lib/products/price-modes";
 
 /**
@@ -71,6 +71,9 @@ export function primaryAction({
     if (hasSlots === false) return null;
     return { key: formatActionKey(format) ?? "book", anchor: "schedule" };
   }
+  // Услуга и аренда со временем приёма (слайс JF): главное действие — записаться на
+  // сеанс. Без расписания — прежнее «заказать у продавца».
+  if (sessionKind(kind) && hasSlots === true) return { key: "book", anchor: "schedule" };
   if (offerCount === 0) return null;
   // Смешанный режим цену показывает, значит и действие у него обычное: торг открывается
   // от названного объёма, и это сказано строкой рядом с ценой.

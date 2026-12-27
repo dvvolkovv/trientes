@@ -5,7 +5,7 @@ import { getViewerCompanyById, canEditSection, canSeeSection } from "@/lib/busin
 import { prisma } from "@/lib/prisma";
 import { pointScopeAllows } from "@/lib/company-team/permissions";
 import { allTimezones } from "@/lib/timezones";
-import { kindSpec } from "@/lib/products/kinds";
+import { isSchedulable } from "@/lib/products/kinds";
 import { readCompanySchedule } from "@/lib/classes/read";
 import { selfWorkSections } from "@/lib/cabinet/self-work";
 import { formatSlotTime, seatsLeft } from "@/lib/classes/rules";
@@ -81,10 +81,10 @@ export default async function CompanyClassesPage({
     .filter((p) => pointScopeAllows(pointScope, p.id))
     .map((p) => ({ pointId: p.id, name: p.name, timezone: p.timezone }));
 
-  // В форму идут только занятия: у товара наличие считает полка, у работы мастера —
-  // заказ (правило типа позиции DG).
+  // В форму идут занятия и (слайс JF) услуга с арендой — у них время приёма по одному
+  // месту; у товара наличие считает полка (правило типа позиции DG).
   const offers: ClassOfferOption[] = offerRows
-    .filter((o) => kindSpec(o.product.kind).meter === "slots")
+    .filter((o) => isSchedulable(o.product.kind))
     .map((o) => ({
       productId: o.productId,
       name: o.product.name,

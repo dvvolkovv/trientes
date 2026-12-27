@@ -6452,7 +6452,9 @@
       "slotCount": "Öndeki dersler: {count}",
       "noSlots": "Henüz ders yayınlanmadı",
       "offerCount": "Satıcılar: {count}",
-      "placeCount": "Yerler: {count}"
+      "placeCount": "Yerler: {count}",
+      "sessions": "Saat ayırt",
+      "sessionCount": "Önündeki seans sayısı: {count}"
     },
     "ask": {
       "note": "Sorunuz satıcının gelen kutusuna gider; yanıt «Mağazalara mesajlarınız» bölümüne düşer.",
@@ -11696,7 +11698,9 @@
       "pointer": "Görevler: {count} · tamamlandı işaretlenen: {done}",
       "open": "Öğretmenle konuşmayı aç"
     },
-    "weekTitle": "Ders saatleri"
+    "weekTitle": "Ders saatleri",
+    "sessionsEmpty": "Şu anda boş oturum yok. Satıcıya yaz — zamanı mesajla kararlaştırabilirsiniz.",
+    "sessionsWeekTitle": "Çalışma saatleri"
   },
   "cabinetClasses": {
     "title": "Ders programı",
@@ -11766,7 +11770,9 @@
         "weekdays_invalid": "Seçilen hafta günlerini kontrol edin",
         "past": "Bu zaman zaten geçti",
         "series_empty": "Bu serideki tüm dersler geçmişte",
-        "live_url_invalid": "Yayın bağlantısı https:// ile başlamalıdır."
+        "live_url_invalid": "Yayın bağlantısı https:// ile başlamalıdır.",
+        "session_invalid": "Oturum çok kısa ya da çalışma saatlerinden uzun: en az 15 dakika olmalı ve “başlangıç” ile “bitiş” saatlerinin arasına sığmalı.",
+        "slot_overlap": "Bu oturumlar, zaten açık olanlarla çakışıyor: her oturuma bir kişi — aynı zaman için iki rezervasyon mümkün değil."
       },
       "capacityAny": "Sınırlı değil",
       "unlimited": "Yerler sınırlı değil (yalnızca çevrimiçi dersler)",
@@ -15548,7 +15554,9 @@
         "duration_invalid": "Ders çok kısa ya da çok uzun.",
         "capacity_invalid": "Kişi sayısı: 1 ile 200 arasında tam sayı.",
         "forbidden": "Programı yönetme yetkiniz yok.",
-        "offer_not_found": "Önce fiyatı kaydedin."
+        "offer_not_found": "Önce fiyatı kaydedin.",
+        "session_invalid": "Oturum çok kısa ya da çalışma saatlerinden uzun: en az 15 dakika olmalı ve “başlangıç” ile “bitiş” saatlerinin arasına sığmalı.",
+        "slot_overlap": "Bu oturumlar, zaten açık olanlarla çakışıyor: her oturuma bir kişi — aynı zaman için iki rezervasyon mümkün değil."
       }
     },
     "back": "Geri",
@@ -15589,7 +15597,7 @@
       "price": "Hizmetin fiyatı",
       "hint": "Tek bir hizmetin fiyatı",
       "summary": "Hizmet başına {price}",
-      "priceNote": "Hizmetler için henüz rezervasyon takvimi yok: alıcı ödemeyi yapar ve zamanı sizinle mesajla kararlaştırır.",
+      "priceNote": "Sonraki bölümde rezervasyon saatleri açarsanız, alıcı boş bir oturum seçer. Onlar olmadan, alıcı önce öder ve zamanı sizinle mesajla kararlaştırır.",
       "tillHint": "Yazar kasa fişi keser. Para platformun dışından gider.",
       "onlineOn": "«Satın al» düğmesi: alıcı sizin linkinizle öder, para cüzdanınıza gider.",
       "publishDoneLong": "Hizmet yayınlandı ve satışta.",
@@ -15608,6 +15616,27 @@
       "publishPreview": "Sayfayı alıcının gördüğü gibi aç",
       "previewTitle": "Bir alıcı bunu nasıl görür",
       "previewName": "Ad"
+    },
+    "session": {
+      "title": "Rezervasyon saatleri",
+      "hint": "İsteğe bağlı: günlere göre çalışma saatleri ve bir oturumun süresi. Onlar olmadan, alıcı zamanı mesajla kararlaştırır.",
+      "summary": "İlerideki boş oturumlar: {count} · {week}",
+      "noHall": "Rezervasyon saatlerini açmak için bir mekana ihtiyacınız var — işletmenizin bir satış noktası.",
+      "addHall": "Mekan ekle",
+      "hall": "Mekan",
+      "blocks": "Çalışma saatleri",
+      "blocksHint": "Rezervasyon aldığınız günleri ve “başlangıç — bitiş” saatlerini işaretleyin. Bunları her biri bir kişilik oturumlara böleriz.",
+      "tplOne": "Hafta içi 10:00–18:00",
+      "tplSplit": "Hafta içi ve Cumartesi farklı",
+      "addBlock": "Daha fazla saat ekle (örneğin Cumartesi)",
+      "teacher": "İşi kim yapıyor",
+      "count": "Açılacak oturum sayısı: {count}",
+      "save": "Bu oturumları rezervasyona aç",
+      "already": "İleride açık oturumlar: {count}",
+      "alreadyHint": "Aşağıdan daha fazla saat ekleyebilir veya devam edebilirsiniz.",
+      "length": "Bir oturumun süresi, dakika",
+      "lengthHint": "Her oturuma bir kişi. Oturumlar asla çakışmaz: aynı zaman için iki rezervasyon mümkün değil.",
+      "skip": "Rezervasyon saatleri olmadan devam et"
     }
   },
   "payoutGuard": {

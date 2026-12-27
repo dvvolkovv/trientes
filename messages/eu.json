@@ -6452,7 +6452,9 @@
       "slotCount": "Aurretik dauden eskolak: {count}",
       "noSlots": "Oraindik ez dago eskolarik argitaratuta",
       "offerCount": "Saltzaileak: {count}",
-      "placeCount": "Guneak: {count}"
+      "placeCount": "Guneak: {count}",
+      "sessions": "Erreserbatu ordua",
+      "sessionCount": "Aurretik dauden saioak: {count}"
     },
     "ask": {
       "note": "Zure galdera saltzailearen sarrerako ontzira doa; erantzuna «Dendetako mezuak» atalean jasoko duzu.",
@@ -11696,7 +11698,9 @@
       "pointer": "Atazak: {count} · egindakotzat markatuta: {done}",
       "open": "Ireki elkarrizketa irakaslearekin"
     },
-    "weekTitle": "Eskola ordutegiak"
+    "weekTitle": "Eskola ordutegiak",
+    "sessionsEmpty": "Une honetan ez dago saio librerik. Idatzi saltzaileari — mezuz adostu dezakezue ordua.",
+    "sessionsWeekTitle": "Ordutegi irekia"
   },
   "cabinetClasses": {
     "title": "Eskola-ordutegia",
@@ -11766,7 +11770,9 @@
         "weekdays_invalid": "Egiaztatu hautatutako aste-egunak",
         "past": "Ordu hori jada igaro da",
         "series_empty": "Serie honetako eskola guztiak iraganean geratzen dira",
-        "live_url_invalid": "Stream-estekak https://-rekin hasi behar du."
+        "live_url_invalid": "Stream-estekak https://-rekin hasi behar du.",
+        "session_invalid": "Saioa laburregia da edo ordutegi irekiaren gainetik doa: gutxienez 15 minutukoa izan behar du, eta “from” eta “to” artean egon.",
+        "slot_overlap": "Saio hauek dagoeneko irekita daudenekin gainjartzen dira: pertsona bat saio bakoitzeko — ordu bereko bi erreserba ezinezkoak dira."
       },
       "capacityAny": "Mugatu gabe",
       "unlimited": "Plazak ez daude mugatuta (online eskolak bakarrik)",
@@ -15548,7 +15554,9 @@
         "duration_invalid": "Eskola laburregia edo luzeegia da.",
         "capacity_invalid": "Lekuak: 1etik 200era arteko zenbaki osoa.",
         "forbidden": "Ez duzu egutegia kudeatzeko eskubiderik.",
-        "offer_not_found": "Gorde prezioa lehenik."
+        "offer_not_found": "Gorde prezioa lehenik.",
+        "session_invalid": "Saioa laburregia da edo ordutegi irekiaren gainetik doa: gutxienez 15 minutukoa izan behar du, eta “from” eta “to” artean egon.",
+        "slot_overlap": "Saio hauek dagoeneko irekita daudenekin gainjartzen dira: pertsona bat saio bakoitzeko — ordu bereko bi erreserba ezinezkoak dira."
       }
     },
     "back": "Atzera",
@@ -15589,7 +15597,7 @@
       "price": "Zerbitzuaren prezioa",
       "hint": "Zerbitzu bakar baten prezioa",
       "summary": "{price} zerbitzuko",
-      "priceNote": "Oraindik ez dago erreserba-egutegirik zerbitzuentzat: erosleak ordaindu egiten du eta zurekin adosten du ordua mezu bidez.",
+      "priceNote": "Hurrengo atalean erreserba-orduak irekitzen badituzu, erosleak saio libre bat aukeratuko du. Haiek gabe erosleak ordaindu egingo du eta zurekin mezuz adostuko du ordua.",
       "tillHint": "Kutxak tiketaren idazketa egiten du. Dirua plataformatik kanpo doa.",
       "onlineOn": "«Erosi» botoia: erosleak zure estekaren bidez ordaintzen du, dirua zure zorrorako doa.",
       "publishDoneLong": "Zerbitzua argitaratuta dago eta salgai dago.",
@@ -15608,6 +15616,27 @@
       "publishPreview": "Ireki orria erosleak ikusten duen bezala",
       "previewTitle": "Erosle batek nola ikusten duen",
       "previewName": "Izena"
+    },
+    "session": {
+      "title": "Erreserba-orduak",
+      "hint": "Aukerakoa: eguneko ordutegi irekia eta saio baten iraupena. Haiek gabe erosleak mezuz adostuko du ordua.",
+      "summary": "Aurreratutako saio libreak: {count} · {week}",
+      "noHall": "Erreserba-orduak irekitzeko gune bat behar duzu — zure negozioaren salmenta-gunea.",
+      "addHall": "Gehitu gune bat",
+      "hall": "Gunea",
+      "blocks": "Ordutegi irekia",
+      "blocksHint": "Markatu erreserbak hartzen dituzun egunak eta “from — to” orduak. Guk pertsona bakarreko saioetan zatitzen ditugu.",
+      "tplOne": "Lanegunak 10:00–18:00",
+      "tplSplit": "Lanegunak eta larunbata ezberdinak dira",
+      "addBlock": "Gehitu ordutegi gehiago (adibidez, larunbata)",
+      "teacher": "Nork egingo duen lana",
+      "count": "Irekitzeko saioak: {count}",
+      "save": "Ireki saio hauek erreserbatzeko",
+      "already": "Aldez aurretik irekita dauden saioak: {count}",
+      "alreadyHint": "Behean ordutegi gehiago gehi ditzakezu, edo jarraitu.",
+      "length": "Saio baten iraupena, minututan",
+      "lengthHint": "Pertsona bat saio bakoitzeko. Saioak ez dira inoiz gainjartzen: ordu bereko bi erreserba ezinezkoak dira.",
+      "skip": "Jarraitu erreserba-ordurik gabe"
     }
   },
   "payoutGuard": {

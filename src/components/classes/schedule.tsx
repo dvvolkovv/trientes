@@ -14,6 +14,9 @@ import { nameShareable } from "@/lib/classes/roster";
 import { intlLocale } from "@/lib/locales";
 import { weekSummary } from "@/lib/classes/time-blocks";
 
+/** Сколько сеансов читаем у услуги (JF): по восемь в день — это неделя-полторы вперёд. */
+const SESSION_SLOTS_READ = 80;
+
 /**
  * Раздел «Расписание и запись» на паспорте занятия (слайс DI, ТЗ WPP 11).
  *
@@ -43,6 +46,7 @@ export async function ClassSchedule({
   sellerCompanyId = null,
   sellerThreadId = null,
   isSellerMember = false,
+  sessions = false,
 }: {
   productId: string;
   slug: string;
@@ -55,9 +59,15 @@ export async function ClassSchedule({
   sellerCompanyId?: string | null;
   sellerThreadId?: string | null;
   isSellerMember?: boolean;
+  /**
+   * Время приёма услуги или аренды (слайс JF): сеансы по одному месту идут встык. Неделя
+   * склеивается в окно приёма, а в списке остаются только свободные сеансы и свои —
+   * занятый сеанс человеку не нужен, «мест нет» тридцать раз подряд это шум.
+   */
+  sessions?: boolean;
 }) {
   const t = await getTranslations("classes");
-  const { slots, more } = await readProductSchedule(productId);
+  const { slots: allSlots, more } = await readProductSchedule(productId, sessions ? SESSION_SLOTS_READ : undefined);
   const session = await auth();
   const userId = (session?.user as { id?: string } | undefined)?.id ?? null;
 
@@ -65,7 +75,7 @@ export async function ClassSchedule({
   const [mine, futureCount, myWaits, waitCount] = userId
     ? await Promise.all([
         prisma.classBooking.findMany({
-          where: { userId, slotId: { in: slots.map((s) => s.id) }, status: { not: "CANCELLED" } },
+          where: { userId, slotId: { in: allSlots.map((s) => s.id) }, status: { not: "CANCELLED" } },
           select: { slotId: true },
         }),
         prisma.classBooking.count({
@@ -76,7 +86,7 @@ export async function ClassSchedule({
         prisma.classWaitlist.findMany({
           where: {
             userId,
-            slotId: { in: slots.map((s) => s.id) },
+            slotId: { in: allSlots.map((s) => s.id) },
             status: { in: ["WAITING", "OFFERED"] },
           },
           select: {
@@ -104,12 +114,15 @@ export async function ClassSchedule({
       ])
     : [[], 0, [], 0];
   const booked = new Set(mine.map((b) => b.slotId));
+  const slots = sessions
+    ? allSlots.filter((s) => booked.has(s.id) || s.seatsLeft === null || s.seatsLeft > 0)
+    : allSlots;
   const waitOf = new Map(myWaits.map((w) => [w.slotId, w]));
 
   // Годные абонементы человека на это занятие (слайс DJ, ТЗ 11 «оплачивает или списывает
   // с абонемента»). Читаются один раз на раздел: предприятие у слотов одного предложения
   // одно, и запрос на строку был бы тем же дефектом, что в AD.
-  const companyId = slots[0]?.companyId ?? null;
+  const companyId = allSlots[0]?.companyId ?? null;
   const passes =
     userId && companyId
       ? await readUsablePassesForProduct({ userId, companyId, productId })
@@ -122,7 +135,9 @@ export async function ClassSchedule({
         select: { firstName: true, lastName: true, name: true },
       })
     : null;
-  const canShareName = me ? nameShareable(me) : false;
+  // Согласие «показать имя тому, кто ведёт занятие» (FL) — про группу и преподавателя; у
+  // сеанса по одному человеку его нет: мастер и так получит запись (JF).
+  const canShareName = me && !sessions ? nameShareable(me) : false;
   const passOptions = passes.map((p) => ({
     id: p.id,
     label:
@@ -134,14 +149,14 @@ export async function ClassSchedule({
   // Неделя одной строкой (слайс IY): «Пн–Пт 18:30–19:30 · Сб–Вс 10:00–11:30» — так
   // студия задаёт время и так его ищет глазами ученик, а не листая тридцать дат.
   const tw = await getTranslations("cabinetClasses");
-  const week = weekSummary(slots);
+  const week = weekSummary(allSlots, { mergeTouching: sessions });
   const dayName = (d: string) => tw(`weekday.${d}` as never);
 
   return (
     <>
       {week.length > 0 ? (
         <div className="mb-3 rounded-[18px] border border-hairline bg-card p-4">
-          <p className="mb-2 text-[11px] uppercase tracking-[0.2em] text-muted">{t("weekTitle")}</p>
+          <p className="mb-2 text-[11px] uppercase tracking-[0.2em] text-muted">{t(sessions ? "sessionsWeekTitle" : "weekTitle")}</p>
           <ul className="grid gap-1.5">
             {week.map((w) => (
               <li key={`${w.from}-${w.to}-${w.runs.join()}`} className="flex items-baseline justify-between gap-3 text-[14px]">
@@ -154,12 +169,12 @@ export async function ClassSchedule({
               </li>
             ))}
           </ul>
-          <p className="mt-2 text-[12px] text-muted">{t("inTimezone", { tz: slots[0].timezone })}</p>
+          <p className="mt-2 text-[12px] text-muted">{t("inTimezone", { tz: allSlots[0].timezone })}</p>
         </div>
       ) : null}
       {slots.length === 0 ? (
         <div className="rounded-lg border border-hairline p-4">
-          <p className="text-sm text-muted">{t("empty")}</p>
+          <p className="text-sm text-muted">{t(sessions ? "sessionsEmpty" : "empty")}</p>
           {sellerCompanyId ? (
             <div className="mt-3">
               <MessageStoreButton
@@ -252,13 +267,13 @@ export async function ClassSchedule({
                   ) : null}
                 </p>
                 {slot.note ? <p className="text-[13px] mt-2 whitespace-pre-line">{slot.note}</p> : null}
-                <p className="num text-[13px] mt-2">
+                {sessions ? null : <p className="num text-[13px] mt-2">
                   {slot.seatsLeft === null
                     ? t("seatsAny")
                     : slot.seatsLeft > 0
                       ? t("seatsLeft", { left: slot.seatsLeft, capacity: slot.capacity ?? 0 })
                       : t("seatsNone")}
-                </p>
+                </p>}
                 {/* Срок отмены (слайс EA) — **до** записи: срок, о котором узнаёшь при
                     отмене, сроком не является. Штрафа числом мы не считаем и не
                     показываем: платежа по позиции нет ни одного (решения CK, BD). */}

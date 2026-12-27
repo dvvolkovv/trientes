@@ -6452,7 +6452,9 @@
       "slotCount": "Classes ahead: {count}",
       "noSlots": "No classes published yet",
       "offerCount": "Sellers: {count}",
-      "placeCount": "Places: {count}"
+      "placeCount": "Places: {count}",
+      "sessions": "Book a time",
+      "sessionCount": "Sessions ahead: {count}"
     },
     "ask": {
       "note": "Your question goes to the seller's inbox; the reply lands in your «Messages to stores».",
@@ -11696,7 +11698,9 @@
       "pointer": "Assignments: {count} · marked done: {done}",
       "open": "Open the conversation with the teacher"
     },
-    "weekTitle": "Class times"
+    "weekTitle": "Class times",
+    "sessionsEmpty": "No free sessions right now. Write to the seller — the time can be agreed in a message.",
+    "sessionsWeekTitle": "Open hours"
   },
   "cabinetClasses": {
     "title": "Class schedule",
@@ -11766,7 +11770,9 @@
         "weekdays_invalid": "Check the chosen weekdays",
         "past": "That time has already passed",
         "series_empty": "Every class of this series falls in the past",
-        "live_url_invalid": "The stream link must start with https://."
+        "live_url_invalid": "The stream link must start with https://.",
+        "session_invalid": "The session is too short or longer than the open hours: from 15 minutes, and it must fit between “from” and “to”.",
+        "slot_overlap": "These sessions overlap with ones already open: one person per session — two bookings of the same time are impossible."
       },
       "capacityAny": "Not limited",
       "unlimited": "Places are not limited (online classes only)",
@@ -15548,7 +15554,9 @@
         "duration_invalid": "The class is too short or too long.",
         "capacity_invalid": "Places: a whole number from 1 to 200.",
         "forbidden": "You have no right to manage the schedule.",
-        "offer_not_found": "Save the price first."
+        "offer_not_found": "Save the price first.",
+        "session_invalid": "The session is too short or longer than the open hours: from 15 minutes, and it must fit between “from” and “to”.",
+        "slot_overlap": "These sessions overlap with ones already open: one person per session — two bookings of the same time are impossible."
       }
     },
     "back": "Back",
@@ -15589,7 +15597,7 @@
       "price": "Price of the service",
       "hint": "The price of one service",
       "summary": "{price} per service",
-      "priceNote": "There is no booking calendar for services yet: the buyer pays and agrees the time with you in a message.",
+      "priceNote": "If you open booking times in the next section, the buyer picks a free session. Without them the buyer pays and agrees the time with you in a message.",
       "tillHint": "The till writes the receipt. The money goes past the platform.",
       "onlineOn": "The «Buy» button: the buyer pays by your link, the money goes to your wallet.",
       "publishDoneLong": "The service is published and on sale.",
@@ -15608,6 +15616,27 @@
       "publishPreview": "Open the page as a buyer sees it",
       "previewTitle": "How a buyer sees it",
       "previewName": "Name"
+    },
+    "session": {
+      "title": "Booking times",
+      "hint": "Optional: open hours by day and the length of one session. Without them the buyer agrees the time in a message.",
+      "summary": "Free sessions ahead: {count} · {week}",
+      "noHall": "To open booking times you need a place — a point of sale of your business.",
+      "addHall": "Add a place",
+      "hall": "Place",
+      "blocks": "Open hours",
+      "blocksHint": "Mark the days and the “from — to” hours when you take bookings. We cut them into sessions of one person each.",
+      "tplOne": "Weekdays 10:00–18:00",
+      "tplSplit": "Weekdays and Saturday differ",
+      "addBlock": "Add more hours (for example, Saturday)",
+      "teacher": "Who does the work",
+      "count": "Sessions to be opened: {count}",
+      "save": "Open these sessions for booking",
+      "already": "Sessions open ahead: {count}",
+      "alreadyHint": "You can add more hours below, or go on.",
+      "length": "Length of one session, minutes",
+      "lengthHint": "One person per session. Sessions never overlap: two bookings of the same time are impossible.",
+      "skip": "Continue without booking times"
     }
   },
   "payoutGuard": {

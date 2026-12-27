@@ -9,7 +9,8 @@ import { pointScopeAllows } from "@/lib/company-team/permissions";
 import { logCompanyAction } from "@/lib/company-team/journal";
 import { isKnownTimezone } from "@/lib/timezones";
 import { offerVisible } from "@/lib/products/offers-rules";
-import { kindSpec } from "@/lib/products/kinds";
+import { isSchedulable, sessionKind } from "@/lib/products/kinds";
+import { MAX_SESSION, overlapsAny, splitIntoSessions, validSession } from "@/lib/classes/time-blocks";
 import {
   MAX_FUTURE_SLOTS,
   MAX_NOTE,
@@ -21,6 +22,8 @@ import {
   isLateCancel,
   slotCancellable,
   slotManagedBy,
+  sessionPrice,
+  sessionUnits,
   type SeriesReason,
 } from "@/lib/classes/rules";
 import { MAX_RANGE_CANCEL, rangeContains, rangeWindow, slotLocalDay, validateRange, type RangeReason } from "@/lib/classes/range";
@@ -78,7 +81,9 @@ export type CreateSlotsReason =
   | "place_invalid"
   | "instructor_invalid"
   | "too_many_slots"
-  | "live_url_invalid";
+  | "live_url_invalid"
+  | "session_invalid"
+  | "slot_overlap";
 
 /**
  * Поставить занятие или серию занятий.
@@ -107,6 +112,11 @@ export async function createClassSlots(input: {
    * живой записи и только в окне раскрытия.
    */
   liveUrl?: string | null;
+  /**
+   * Сеанс услуги и аренды, минут (слайс JF). Тогда `time` + `durationMin` — **окно
+   * приёма**, и сервер режет его на сеансы по одному месту. У занятия не принимается.
+   */
+  sessionMin?: number | null;
   note: string | null;
 }): Promise<{ ok: true; created: number } | Fail<CreateSlotsReason>> {
   const g = await scheduleGate(input.companyId);
@@ -120,7 +130,16 @@ export async function createClassSlots(input: {
   if (!offer) return { ok: false, reason: "offer_not_found" };
   // Расписание ведётся у занятия: у товара наличие считает полка, у работы мастера —
   // заказ (DE). Тип решает, чем меряется наличие (правило DG).
-  if (kindSpec(offer.product.kind).meter !== "slots") return { ok: false, reason: "not_a_class" };
+  if (!isSchedulable(offer.product.kind)) return { ok: false, reason: "not_a_class" };
+  // Услуга и аренда (JF): один человек на сеанс — одно место, один ресурс. Ёмкость не
+  // спрашиваем вовсе: «12 мест на массаж» — бессмыслица, и браузеру её веры нет.
+  const sessions = sessionKind(offer.product.kind);
+  let sessionMin: number | null = null;
+  if (sessions) {
+    sessionMin = input.sessionMin == null ? input.durationMin : validSession(input.sessionMin);
+    if (sessionMin === null) return { ok: false, reason: "session_invalid" };
+  }
+  const capacity = sessions ? 1 : input.capacity;
 
   // Место: либо свой живой зал, либо онлайн. Чужая точка и снятая надзором не годятся.
   let timezone = input.timezone ?? "";
@@ -168,33 +187,49 @@ export async function createClassSlots(input: {
       startDay: input.startDay,
       time: input.time,
       durationMin: input.durationMin,
-      capacity: input.capacity,
+      capacity,
       online: input.online,
       timezone,
       weekdays: input.weekdays,
       weeks: input.weeks,
     },
-    { now: new Date(), knownTimezone: isKnownTimezone },
+    // Окно приёма бывает и «9:00–20:00» — шире потолка одного занятия.
+    { now: new Date(), knownTimezone: isKnownTimezone, maxMinutes: sessions ? MAX_SESSION : undefined },
   );
   if (!planned.ok) return { ok: false, reason: planned.reason };
+  const slots = sessionMin && sessions ? splitIntoSessions(planned.slots, sessionMin) : planned.slots;
+  if (slots.length === 0) return { ok: false, reason: "session_invalid" };
+  if (sessions) {
+    // У ресурса одно место: сеанс, пересекающий уже стоящий, — двойная бронь.
+    const existing = await prisma.classSlot.findMany({
+      where: {
+        offerId: offer.id,
+        status: "SCHEDULED",
+        startsAt: { lt: slots[slots.length - 1].endsAt },
+        endsAt: { gt: slots[0].startsAt },
+      },
+      select: { startsAt: true, endsAt: true },
+    });
+    if (overlapsAny(slots, existing)) return { ok: false, reason: "slot_overlap" };
+  }
 
   // Потолок считается до работы (приём BC): предприятие не должно узнавать о нём из
   // половины записанной серии.
   const future = await prisma.classSlot.count({
     where: { offerId: offer.id, status: "SCHEDULED", startsAt: { gt: new Date() } },
   });
-  if (future + planned.slots.length > MAX_FUTURE_SLOTS) return { ok: false, reason: "too_many_slots" };
+  if (future + slots.length > MAX_FUTURE_SLOTS) return { ok: false, reason: "too_many_slots" };
 
   const note = (input.note ?? "").trim().slice(0, MAX_NOTE) || null;
   await prisma.classSlot.createMany({
-    data: planned.slots.map((s) => ({
+    data: slots.map((s) => ({
       offerId: offer.id,
       companyId: g.company!.id,
       productId: input.productId,
       startsAt: s.startsAt,
       endsAt: s.endsAt,
       timezone,
-      capacity: input.capacity,
+      capacity,
       pointId,
       online: input.online,
       liveUrl: live.value.url,
@@ -208,7 +243,7 @@ export async function createClassSlots(input: {
     companyId: g.company.id,
     actorUserId: g.userId,
     action: "CLASS_SLOTS_CREATED",
-    subject: `${offer.product.name} · ${planned.slots.length}`,
+    subject: `${offer.product.name} · ${slots.length}`,
   });
 
   // Инструктору — одна весть на серию: шестнадцать писем об одном расписании это спам.
@@ -218,13 +253,13 @@ export async function createClassSlots(input: {
       companyId: g.company.id,
       companyName: g.company.name,
       productName: offer.product.name,
-      count: planned.slots.length,
-      firstSlot: { ...planned.slots[0], timezone },
+      count: slots.length,
+      firstSlot: { ...slots[0], timezone },
     });
   }
 
   revalidatePath(`/cabinet/companies/${g.company.id}/classes`);
-  return { ok: true, created: planned.slots.length };
+  return { ok: true, created: slots.length };
 }
 
 /**
@@ -441,12 +476,14 @@ export async function bookClassSlot(input: {
       id: true,
       status: true,
       startsAt: true,
+      endsAt: true,
       capacity: true,
       bookedSeats: true,
       companyId: true,
       productId: true,
       offer: {
         select: {
+          unit: true,
           status: true,
           recallHoldAt: true,
           accessRevokedAt: true,
@@ -535,7 +572,10 @@ export async function bookClassSlot(input: {
   const priced =
     slot.offer.priceMode === "NEGOTIABLE" || slot.offer.priceMode === "ON_REQUEST"
       ? null
-      : { amount: Number(slot.offer.price), currency: slot.offer.currency };
+      : {
+          amount: sessionPrice(Number(slot.offer.price), sessionUnits(slot.offer.unit, slot.startsAt, slot.endsAt)),
+          currency: slot.offer.currency,
+        };
   const offered = payMethodsFor({
     price: priced,
     payLink: slot.offer.company.payLink,

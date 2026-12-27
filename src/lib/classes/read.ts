@@ -10,7 +10,7 @@ import { VISIBLE_PRODUCT } from "@/lib/products/read";
 import { SELLABLE_OFFER, offerVisible } from "@/lib/products/offers-rules";
 import { instructorNamed } from "@/lib/specialists/company-link";
 import { specialistDisplayName } from "@/lib/specialists/read";
-import { PUBLIC_SLOTS_SHOWN, seatsLeft } from "@/lib/classes/rules";
+import { PUBLIC_SLOTS_SHOWN, seatsLeft, sessionPrice, sessionUnits } from "@/lib/classes/rules";
 import { payMethodsFor } from "@/lib/classes/payment";
 import { livePlatformLabel, liveUrlOf, opensMinutesOf } from "@/lib/classes/live";
 import { attrValueOf, pickAttributes } from "@/lib/products/variants";
@@ -236,7 +236,8 @@ export async function readProductSchedule(
         companyId: r.companyId,
         companyName: r.offer.company.displayName,
         logoUrl: r.offer.company.logoUrl,
-        price: Number(r.offer.price),
+        // Цена сеанса (JF): у аренды «за час» двухчасовой сеанс стоит две цены часа.
+        price: sessionPrice(Number(r.offer.price), sessionUnits(r.offer.unit, r.startsAt, r.endsAt)),
         currency: r.offer.currency,
         unit: r.offer.unit,
         startsAt: r.startsAt,
@@ -274,7 +275,10 @@ export async function readProductSchedule(
             price:
               r.offer.priceMode === "NEGOTIABLE" || r.offer.priceMode === "ON_REQUEST"
                 ? null
-                : { amount: Number(r.offer.price), currency: r.offer.currency },
+                : {
+                    amount: sessionPrice(Number(r.offer.price), sessionUnits(r.offer.unit, r.startsAt, r.endsAt)),
+                    currency: r.offer.currency,
+                  },
             payLink: r.offer.company.payLink,
             hasPass: false,
             cashAllowed: r.offer.payAtEntry,

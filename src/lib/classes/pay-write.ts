@@ -16,6 +16,7 @@ import { validateSale, type SalePayment } from "@/lib/sales/rules";
 import { generateReceiptToken } from "@/lib/sales/token";
 import { writeSale } from "@/lib/sales/write";
 import { chargeAmount, isPaid, type ClassPayMethodValue } from "@/lib/classes/payment";
+import { sessionPrice, sessionUnits } from "@/lib/classes/rules";
 
 export type PayWriteReason =
   | "not_found"
@@ -64,7 +65,9 @@ export async function recordClassPayment(input: {
           companyId: true,
           productId: true,
           pointId: true,
-          offer: { select: { id: true, priceMode: true } },
+          startsAt: true,
+          endsAt: true,
+          offer: { select: { id: true, priceMode: true, unit: true } },
         },
       },
     },
@@ -87,8 +90,12 @@ export async function recordClassPayment(input: {
   const offer = offers.find((o) => o.productId === booking.slot.productId);
   if (!offer) return { ok: false, reason: "offer_missing" };
 
-  const snapshot = booking.payAmount === null ? offer.listPrice : Number(booking.payAmount);
-  const amount = chargeAmount(snapshot, offer.listPrice);
+  // Единиц цены в сеансе (JF): аренда «за час» на два часа — две единицы. Снимок хранит
+  // цену сеанса целиком, касса — цену единицы, поэтому сравниваем за единицу.
+  const units = sessionUnits(booking.slot.offer.unit, booking.slot.startsAt, booking.slot.endsAt);
+  const snapshotTotal = booking.payAmount === null ? sessionPrice(offer.listPrice, units) : Number(booking.payAmount);
+  const perUnit = chargeAmount(Math.round((snapshotTotal / units) * 100) / 100, offer.listPrice);
+  const amount = sessionPrice(perUnit, units);
   const currency = booking.payCurrency ?? offer.currency;
   // Валюта снимка разошлась с нынешней — значит продавец сменил валюту предложения; чек
   // пишется в нынешней, иначе сумма окажется «25» неизвестно чего.
@@ -106,7 +113,7 @@ export async function recordClassPayment(input: {
 
   const parsed = validateSale(
     {
-      lines: [{ productId: offer.productId, qty: "1", price: amount.toFixed(2) }],
+      lines: [{ productId: offer.productId, qty: String(units), price: perUnit.toFixed(2) }],
       payment: input.payment,
       payCoin: input.payCoin ?? null,
       payRate: null,

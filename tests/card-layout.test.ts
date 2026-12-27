@@ -32,9 +32,9 @@ describe("раскладка карточки по типу позиции", () 
     }
   });
 
-  it("расписание только у занятия, уроки только у цифрового", () => {
+  it("расписание у занятия, услуги и аренды (JF), уроки только у цифрового", () => {
     for (const kind of PRODUCT_KINDS) {
-      expect(blockApplies(kind, "schedule"), kind).toBe(kind === "CLASS");
+      expect(blockApplies(kind, "schedule"), kind).toBe(kind === "CLASS" || kind === "SERVICE" || kind === "BOOKING");
       expect(blockApplies(kind, "lessons"), kind).toBe(kind === "DIGITAL");
     }
   });

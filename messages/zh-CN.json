@@ -6452,7 +6452,9 @@
       "slotCount": "已排课程：{count}",
       "noSlots": "尚未发布课程",
       "offerCount": "卖家数：{count}",
-      "placeCount": "地点数：{count}"
+      "placeCount": "地点数：{count}",
+      "sessions": "预约时间",
+      "sessionCount": "前面排队场次：{count}"
     },
     "ask": {
       "note": "你的问题会发送到卖家的收件箱；回复会出现在你的「店铺消息」中。",
@@ -11696,7 +11698,9 @@
       "pointer": "作业：{count} · 标记完成：{done}",
       "open": "打开与老师的对话"
     },
-    "weekTitle": "上课时间"
+    "weekTitle": "上课时间",
+    "sessionsEmpty": "现在没有空闲时段。请写信给卖家——可以在消息中协商时间。",
+    "sessionsWeekTitle": "开放时间"
   },
   "cabinetClasses": {
     "title": "课程日程",
@@ -11766,7 +11770,9 @@
         "weekdays_invalid": "请检查所选的星期",
         "past": "该时间已过去",
         "series_empty": "此系列的每节课程都已在过去",
-        "live_url_invalid": "直播链接必须以https://开头。"
+        "live_url_invalid": "直播链接必须以https://开头。",
+        "session_invalid": "时段太短，或超出了开放时间范围：至少 15 分钟，并且必须落在“从”和“到”之间。",
+        "slot_overlap": "这些时段与已开放的时段重叠：每个时段只能有一人——同一时间不可能有两笔预约。"
       },
       "capacityAny": "不限",
       "unlimited": "名额不限（仅限网络课程）",
@@ -15548,7 +15554,9 @@
         "duration_invalid": "课程时长过短或过长。",
         "capacity_invalid": "名额：1 到 200 的整数。",
         "forbidden": "你无权管理该日程。",
-        "offer_not_found": "请先保存价格。"
+        "offer_not_found": "请先保存价格。",
+        "session_invalid": "时段太短，或超出了开放时间范围：至少 15 分钟，并且必须落在“从”和“到”之间。",
+        "slot_overlap": "这些时段与已开放的时段重叠：每个时段只能有一人——同一时间不可能有两笔预约。"
       }
     },
     "back": "返回",
@@ -15589,7 +15597,7 @@
       "price": "服务价格",
       "hint": "单次服务的价格",
       "summary": "{price} 每次服务",
-      "priceNote": "服务暂不支持预订日历：买家先付款，再通过站内消息和你约定时间。",
+      "priceNote": "如果你在下一部分开放可预约时间，买家会选择一个空闲时段。否则买家会先付款，再在消息中与你协商时间。",
       "tillHint": "收银台开具收据。资金不经过平台。",
       "onlineOn": "“购买”按钮：买家通过你的链接付款，资金直接进入你的钱包。",
       "publishDoneLong": "服务已发布并开始销售。",
@@ -15608,6 +15616,27 @@
       "publishPreview": "以买家的视角打开页面",
       "previewTitle": "买家看到的页面",
       "previewName": "名称"
+    },
+    "session": {
+      "title": "可预约时间",
+      "hint": "可选：按天设置开放时间和单个时段的时长。否则买家会在消息中与你协商时间。",
+      "summary": "未来的空闲时段：{count} · {week}",
+      "noHall": "要开放可预约时间，你需要先设置一个地点——你的业务销售点。",
+      "addHall": "添加地点",
+      "hall": "地点",
+      "blocks": "开放时间",
+      "blocksHint": "勾选可接受预约的日期，并设置“从—到”的时间段。我们会将其切分为每个时段一人的预约。",
+      "tplOne": "工作日 10:00–18:00",
+      "tplSplit": "工作日与周六不同",
+      "addBlock": "添加更多时间段（例如周六）",
+      "teacher": "由谁来提供服务",
+      "count": "将要开放的时段数量：{count}",
+      "save": "开放这些时段供预约",
+      "already": "已开放的未来时段：{count}",
+      "alreadyHint": "你可以在下方添加更多时间，或者继续下一步。",
+      "length": "单个时段时长，分钟",
+      "lengthHint": "每个时段只接待一人。时段之间不会重叠：同一时间不可能有两笔预约。",
+      "skip": "继续，不设置可预约时间"
     }
   },
   "payoutGuard": {

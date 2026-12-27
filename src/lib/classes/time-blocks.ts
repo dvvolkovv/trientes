@@ -95,9 +95,62 @@ export function dayRuns(days: readonly string[]): [WeekdayKey, WeekdayKey][] {
   return runs;
 }
 
-/** Сколько занятий даст набор блоков на `weeks` недель (без учёта уже прошедших дней). */
-export function plannedCount(blocks: readonly TimeBlock[], weeks: number): number {
-  return blocks.reduce((n, b) => n + b.days.length, 0) * weeks;
+/**
+ * Сколько занятий даст набор блоков на `weeks` недель (без учёта уже прошедших дней).
+ * У услуги и аренды (слайс JF) блок — окно приёма, и оно режется на сеансы
+ * `sessionMin`: сеансов в окне столько, сколько целиком влезает.
+ */
+export function plannedCount(blocks: readonly TimeBlock[], weeks: number, sessionMin: number | null = null): number {
+  return blocks.reduce((n, b) => n + b.days.length * (sessionMin ? sessionStarts(b, sessionMin).length : 1), 0) * weeks;
+}
+
+/** Длительность сеанса услуги и аренды, минут: от 15 минут до суток. */
+export const MIN_SESSION = 15;
+export const MAX_SESSION = 1440;
+
+export function validSession(raw: unknown): number | null {
+  const n = typeof raw === "string" ? Number(raw.trim()) : typeof raw === "number" ? raw : NaN;
+  return Number.isInteger(n) && n >= MIN_SESSION && n <= MAX_SESSION ? n : null;
+}
+
+/**
+ * Начала сеансов внутри окна «с — до», минутами от полуночи. Хвост короче сеанса сеансом
+ * не становится: обещать час там, где осталось сорок минут, значило бы обещать
+ * невозможное (правило BI). Сеанс длиннее окна — сеансов ноль, и экран это скажет.
+ */
+export function sessionStarts(b: Pick<TimeBlock, "from" | "to">, sessionMin: number): number[] {
+  const a = clockMinutes(b.from);
+  const z = clockMinutes(b.to);
+  if (a === null || z === null || z <= a || !(sessionMin > 0)) return [];
+  const out: number[] = [];
+  for (let m = a; m + sessionMin <= z; m += sessionMin) out.push(m);
+  return out;
+}
+
+/**
+ * Нарезать запланированные окна на сеансы. Чистая — её зовёт сервер, а не браузер: у
+ * нарезки один автор, и одна серия ложится одной строкой журнала.
+ */
+export function splitIntoSessions<T extends { startsAt: Date; endsAt: Date }>(
+  windows: readonly T[],
+  sessionMin: number,
+): { startsAt: Date; endsAt: Date }[] {
+  const step = sessionMin * 60_000;
+  const out: { startsAt: Date; endsAt: Date }[] = [];
+  for (const w of windows) {
+    for (let s = w.startsAt.getTime(); s + step <= w.endsAt.getTime(); s += step) {
+      out.push({ startsAt: new Date(s), endsAt: new Date(s + step) });
+    }
+  }
+  return out;
+}
+
+/** Пересекается ли хоть один новый сеанс с уже стоящим: у ресурса одно место. */
+export function overlapsAny(
+  planned: ReadonlyArray<{ startsAt: Date; endsAt: Date }>,
+  existing: ReadonlyArray<{ startsAt: Date; endsAt: Date }>,
+): boolean {
+  return planned.some((p) => existing.some((e) => p.startsAt < e.endsAt && e.startsAt < p.endsAt));
 }
 
 /** Готовые раскладки экрана: одно время на все дни и «будни и выходные по-разному». */
@@ -109,6 +162,15 @@ export function blockTemplate(kind: "one" | "split"): TimeBlock[] {
   ];
 }
 
+/** Раскладки окна приёма услуги и аренды (JF): одно окно на будни или будни и суббота. */
+export function sessionTemplate(kind: "one" | "split"): TimeBlock[] {
+  if (kind === "one") return [{ days: ["mon", "tue", "wed", "thu", "fri"], from: "10:00", to: "18:00", seats: "1" }];
+  return [
+    { days: ["mon", "tue", "wed", "thu", "fri"], from: "10:00", to: "19:00", seats: "1" },
+    { days: ["sat"], from: "10:00", to: "15:00", seats: "1" },
+  ];
+}
+
 /**
  * Неделя одной строкой по живым занятиям — для витрины: «Пн–Пт 18:30–19:30» и
  * «Сб–Вс 10:00–11:30». Считается **в поясе занятия** (BN): у сервера и у браузера пояса
@@ -117,8 +179,12 @@ export function blockTemplate(kind: "one" | "split"): TimeBlock[] {
 export type WeekRow = { runs: [WeekdayKey, WeekdayKey][]; from: string; to: string };
 
 export function weekSummary(
-  slots: ReadonlyArray<{ startsAt: Date; endsAt: Date; timezone: string }>,
+  rawSlots: ReadonlyArray<{ startsAt: Date; endsAt: Date; timezone: string }>,
+  opts: { mergeTouching?: boolean } = {},
 ): WeekRow[] {
+  // Сеансы услуги идут встык (10:00–11:00, 11:00–12:00…), и строкой недели читаются как
+  // окно приёма «10:00–18:00». У занятий не склеиваем: два класса подряд — два класса.
+  const slots = opts.mergeTouching ? mergeTouching(rawSlots) : rawSlots;
   const byTime = new Map<string, Set<WeekdayKey>>();
   const order: string[] = [];
   for (const s of slots) {
@@ -139,6 +205,22 @@ export function weekSummary(
       return { runs: dayRuns([...byTime.get(key)!]), from, to };
     })
     .sort((a, b) => WEEKDAY_KEYS.indexOf(a.runs[0][0]) - WEEKDAY_KEYS.indexOf(b.runs[0][0]) || a.from.localeCompare(b.from));
+}
+
+function mergeTouching(
+  slots: ReadonlyArray<{ startsAt: Date; endsAt: Date; timezone: string }>,
+): { startsAt: Date; endsAt: Date; timezone: string }[] {
+  const sorted = [...slots].sort((a, b) => a.startsAt.getTime() - b.startsAt.getTime());
+  const out: { startsAt: Date; endsAt: Date; timezone: string }[] = [];
+  for (const s of sorted) {
+    const last = out[out.length - 1];
+    if (last && last.timezone === s.timezone && last.endsAt.getTime() === s.startsAt.getTime()) {
+      last.endsAt = s.endsAt;
+    } else {
+      out.push({ startsAt: s.startsAt, endsAt: s.endsAt, timezone: s.timezone });
+    }
+  }
+  return out;
 }
 
 function parts(d: Date, timeZone: string): Intl.DateTimeFormatPart[] | null {

@@ -27,6 +27,8 @@ import {
   dayRuns,
   overlappingDays,
   plannedCount,
+  sessionTemplate,
+  validSession,
   type TimeBlock,
   type WeekRow,
 } from "@/lib/classes/time-blocks";
@@ -90,7 +92,9 @@ export function isServiceKind(kind: ComposerKind): boolean {
 export type ComposerClassOffer = { productId: string; name: string };
 
 export function composerSections(kind: ComposerKind): { key: SectionKey; icon: LineIconName }[] {
-  return kind === "CLASS" ? ALL_SECTIONS : ALL_SECTIONS.filter((s) => s.key !== "when");
+  // Время приёма у услуги и аренды — по желанию (слайс JF), у абонемента его нет вовсе:
+  // он тратится на занятия, своего расписания у него нет.
+  return kind === "PASS" ? ALL_SECTIONS.filter((s) => s.key !== "when") : ALL_SECTIONS;
 }
 
 export function ServiceComposer({
@@ -173,6 +177,8 @@ export function ServiceComposer({
   const [hall, setHall] = useState<string | null>(points[0]?.id ?? null);
   const [weeks, setWeeks] = useState("4");
   const [teacher, setTeacher] = useState<string | null>(null);
+  // Сеанс услуги и аренды, минут (JF): окно приёма сервер режет на сеансы по одному месту.
+  const [sessionLen, setSessionLen] = useState("60");
 
   // Оплата.
   const [cash, setCash] = useState(payAtEntryInitial);
@@ -205,7 +211,9 @@ export function ServiceComposer({
     pay: payDone && (sold || cash || onlineOk),
     publish: published,
   };
-  const firstTodo = SECTIONS.findIndex((s) => !done[s.key]);
+  // Время приёма услуги — по желанию: незаполненное оно путь не держит (JF).
+  const optional = (key: SectionKey) => isService && key === "when";
+  const firstTodo = SECTIONS.findIndex((s) => !done[s.key] && !optional(s.key));
   // Вариант B (согласован владельцем 26.12): один раздел на экране, сверху полоса и
   // плитки разделов. Открыт всегда ровно один — у экрана на раздел «свёрнутого всё» нет.
   const [open, setOpenRaw] = useState<number>(() => {
@@ -239,7 +247,7 @@ export function ServiceComposer({
   const w = (key: string) => (sold && SOLD_WORDS[key] ? t(SOLD_WORDS[key] as never) : t(key as never));
   // Ключ слов для услуги или аренды: `service.*` и `booking.*`.
   const sk = kind === "BOOKING" ? "booking" : "service";
-  const sectionTitle = (key: SectionKey) => w(`${key}.title`);
+  const sectionTitle = (key: SectionKey) => (isService && key === "when" ? t("session.title") : w(`${key}.title`));
   const dayLabel = (d: WeekdayKey) => tw(`weekday.${d}`);
   const runsLabel = (runs: [WeekdayKey, WeekdayKey][]) =>
     runs.map(([a, z]) => (a === z ? dayLabel(a) : `${dayLabel(a)}–${dayLabel(z)}`)).join(", ");
@@ -310,6 +318,8 @@ export function ServiceComposer({
     if (bad) return setError(`block.${bad}`);
     if (overlappingDays(blocks).length > 0) return setError("blocks_overlap");
     if (!hall) return setError("place_invalid");
+    const session = isService ? validSession(sessionLen) : null;
+    if (isService && session === null) return setError("slots.session_invalid");
     start(async () => {
       const today = new Date().toISOString().slice(0, 10);
       for (const b of blocks) {
@@ -321,7 +331,8 @@ export function ServiceComposer({
           startDay: today,
           time: b.from,
           durationMin: blockMinutes(b)!,
-          capacity: Number(b.seats),
+          capacity: isService ? 1 : Number(b.seats),
+          sessionMin: session,
           weekdays: b.days,
           weeks: Number(weeks),
           pointId: hall,
@@ -395,7 +406,13 @@ export function ServiceComposer({
           ? t(`${sk}.summary`, { price: `${price} ${currency}` })
           : t("price.summary", { price: `${price} ${currency}`, hours: cutoff || "—" })
       : t(isPass ? "pass.hint" : isService ? `${sk}.hint` : "price.hint"),
-    when: slotsNow > 0 ? t("when.summary", { count: slotsNow, week: weekLine(week, runsLabel) || "—" }) : t("when.hint"),
+    when: isService
+      ? slotsNow > 0
+        ? t("session.summary", { count: slotsNow, week: weekLine(week, runsLabel) || "—" })
+        : t("session.hint")
+      : slotsNow > 0
+        ? t("when.summary", { count: slotsNow, week: weekLine(week, runsLabel) || "—" })
+        : t("when.hint"),
     pay: sold
       ? [t("pass.tillShort"), onlineOk ? t("pay.onlineShort") : null].filter(Boolean).join(" + ")
       : [onlineOk ? t("pay.onlineShort") : null, cash ? t("pay.cashShort") : null].filter(Boolean).join(" + ") || t("pay.hint"),
@@ -632,7 +649,10 @@ export function ServiceComposer({
                       companyBase={`/${locale}/cabinet/companies/${companyId}`}
                       pending={pending}
                       onSave={() => saveBlocks(i)}
-                      onSkip={slotsNow > 0 ? () => advance(i) : null}
+                      onSkip={slotsNow > 0 || isService ? () => advance(i) : null}
+                      sessions={isService}
+                      sessionLen={sessionLen}
+                      setSessionLen={setSessionLen}
                     />
                   ) : null}
 
@@ -852,6 +872,9 @@ function WhenSection({
   pending,
   onSave,
   onSkip,
+  sessions = false,
+  sessionLen = "60",
+  setSessionLen,
 }: {
   dayLabel: (d: WeekdayKey) => string;
   runsLabel: (r: [WeekdayKey, WeekdayKey][]) => string;
@@ -871,19 +894,25 @@ function WhenSection({
   pending: boolean;
   onSave: () => void;
   onSkip: (() => void) | null;
+  /** Время приёма услуги и аренды (JF): окна вместо занятий, сеанс вместо мест. */
+  sessions?: boolean;
+  sessionLen?: string;
+  setSessionLen?: (v: string) => void;
 }) {
   const t = useTranslations("serviceComposer");
+  // Слова раздела у услуги свои («окно приёма», «сеанс»), общие — день, «с», «до».
+  const k = (key: string) => (sessions ? `session.${key}` : `when.${key}`);
   const patch = (n: number, next: Partial<TimeBlock>) => setBlocks(blocks.map((b, i) => (i === n ? { ...b, ...next } : b)));
   const clash = overlappingDays(blocks);
   const point = points.find((p) => p.id === hall);
-  const count = plannedCount(blocks, Number(weeks) || 0);
+  const count = plannedCount(blocks, Number(weeks) || 0, sessions ? validSession(sessionLen) ?? 0 : null);
 
   if (points.length === 0) {
     return (
       <div className="space-y-2">
-        <p className="text-[13px]">{t("when.noHall")}</p>
+        <p className="text-[13px]">{t(k("noHall") as never)}</p>
         <Link href={`${companyBase}/points#add-point`} className={ADMIN_BUTTON_SECONDARY}>
-          {t("when.addHall")}
+          {t(k("addHall") as never)}
         </Link>
       </div>
     );
@@ -893,19 +922,19 @@ function WhenSection({
     <div className="space-y-4">
       {futureSlots > 0 ? (
         <div className="rounded-[14px] border border-emerald-500/40 p-3 text-[13px]">
-          <div className="font-semibold">{t("when.already", { count: futureSlots })}</div>
+          <div className="font-semibold">{t(k("already") as "when.already", { count: futureSlots })}</div>
           {week.map((w) => (
             <div key={`${w.from}${w.to}${w.runs.join()}`} className="flex justify-between text-[12.5px] text-muted-strong">
               <span>{runsLabel(w.runs)}</span>
               <span className="num">{w.from}–{w.to}</span>
             </div>
           ))}
-          <p className="mt-1 text-[12px] text-muted">{t("when.alreadyHint")}</p>
+          <p className="mt-1 text-[12px] text-muted">{t(k("alreadyHint") as never)}</p>
         </div>
       ) : null}
 
       <div>
-        <span className={LABEL}>{t("when.hall")}</span>
+        <span className={LABEL}>{t(k("hall") as never)}</span>
         <div className="flex flex-wrap gap-2">
           {points.map((p) => (
             <button key={p.id} type="button" className={`${ADMIN_PILL} ${adminChoiceLook(null, hall === p.id).className}`} aria-pressed={hall === p.id} onClick={() => setHall(p.id)}>
@@ -917,16 +946,16 @@ function WhenSection({
       </div>
 
       <div className="space-y-3">
-        <span className={LABEL}>{t("when.blocks")}</span>
+        <span className={LABEL}>{t(k("blocks") as never)}</span>
         {blocks.length === 0 ? (
           <>
-            <p className="text-[12.5px] text-muted">{t("when.blocksHint")}</p>
+            <p className="text-[12.5px] text-muted">{t(k("blocksHint") as never)}</p>
             <div className="grid gap-2 sm:grid-cols-2">
-              <button type="button" className={ADMIN_BUTTON_SECONDARY} onClick={() => setBlocks(blockTemplate("one"))}>
-                {t("when.tplOne")}
+              <button type="button" className={ADMIN_BUTTON_SECONDARY} onClick={() => setBlocks(sessions ? sessionTemplate("one") : blockTemplate("one"))}>
+                {t(k("tplOne") as never)}
               </button>
-              <button type="button" className={ADMIN_BUTTON_SECONDARY} onClick={() => setBlocks(blockTemplate("split"))}>
-                {t("when.tplSplit")}
+              <button type="button" className={ADMIN_BUTTON_SECONDARY} onClick={() => setBlocks(sessions ? sessionTemplate("split") : blockTemplate("split"))}>
+                {t(k("tplSplit") as never)}
               </button>
             </div>
           </>
@@ -975,7 +1004,7 @@ function WhenSection({
                   </button>
                 ))}
               </div>
-              <div className="grid grid-cols-3 gap-2">
+              <div className={`grid ${sessions ? "grid-cols-2" : "grid-cols-3"} gap-2`}>
                 <label className="block min-w-0">
                   <span className={LABEL}>{t("when.from")}</span>
                   <input className={`${INPUT} num`} inputMode="numeric" value={b.from} onChange={(e) => patch(n, { from: e.target.value })} placeholder="18:30" />
@@ -984,10 +1013,12 @@ function WhenSection({
                   <span className={LABEL}>{t("when.to")}</span>
                   <input className={`${INPUT} num`} inputMode="numeric" value={b.to} onChange={(e) => patch(n, { to: e.target.value })} placeholder="19:30" />
                 </label>
-                <label className="block min-w-0">
-                  <span className={LABEL}>{t("when.seats")}</span>
-                  <input className={INPUT} inputMode="numeric" value={b.seats} onChange={(e) => patch(n, { seats: e.target.value })} />
-                </label>
+                {sessions ? null : (
+                  <label className="block min-w-0">
+                    <span className={LABEL}>{t("when.seats")}</span>
+                    <input className={INPUT} inputMode="numeric" value={b.seats} onChange={(e) => patch(n, { seats: e.target.value })} />
+                  </label>
+                )}
               </div>
               {problem && problem !== "days_empty" ? <p className="text-[12.5px] text-down">{t(`error.block.${problem}`)}</p> : null}
             </div>
@@ -997,9 +1028,9 @@ function WhenSection({
           <button
             type="button"
             className={ADMIN_BUTTON_QUIET}
-            onClick={() => setBlocks([...blocks, { days: [], from: "08:00", to: "09:00", seats: blocks[0]?.seats ?? "12" }])}
+            onClick={() => setBlocks([...blocks, { days: [], from: sessions ? "10:00" : "08:00", to: sessions ? "14:00" : "09:00", seats: sessions ? "1" : (blocks[0]?.seats ?? "12") }])}
           >
-            {t("when.addBlock")}
+            {t(k("addBlock") as never)}
           </button>
         ) : null}
         {clash.length > 0 ? <p className="text-[12.5px] text-down">{t("error.blocks_overlap_days", { days: clash.map(dayLabel).join(", ") })}</p> : null}
@@ -1007,13 +1038,20 @@ function WhenSection({
 
       {blocks.length > 0 ? (
         <>
+          {sessions ? (
+            <label className="block max-w-[260px]">
+              <span className={LABEL}>{t("session.length")}</span>
+              <input className={`${INPUT} num`} inputMode="numeric" value={sessionLen} onChange={(e) => setSessionLen?.(e.target.value)} />
+              <span className="mt-1 block text-[12.5px] text-muted">{t("session.lengthHint")}</span>
+            </label>
+          ) : null}
           <label className="block max-w-[200px]">
             <span className={LABEL}>{t("when.weeks")}</span>
             <input className={INPUT} inputMode="numeric" value={weeks} onChange={(e) => setWeeks(e.target.value)} />
           </label>
           {members.length > 0 ? (
             <div>
-              <span className={LABEL}>{t("when.teacher")}</span>
+              <span className={LABEL}>{t(k("teacher") as never)}</span>
               <div className="flex flex-wrap gap-2">
                 <button type="button" className={`${ADMIN_PILL} ${adminChoiceLook(null, teacher === null).className}`} aria-pressed={teacher === null} onClick={() => setTeacher(null)}>
                   {t("when.teacherLater")}
@@ -1026,15 +1064,15 @@ function WhenSection({
               </div>
             </div>
           ) : null}
-          <p className="text-[12.5px] text-muted">{t("when.count", { count })}</p>
+          <p className="text-[12.5px] text-muted">{t(k("count") as "when.count", { count })}</p>
           <button type="button" className={ADMIN_BUTTON} disabled={pending} onClick={onSave}>
-            {t("when.save")}
+            {t(k("save") as never)}
           </button>
         </>
       ) : null}
       {onSkip ? (
         <button type="button" className={ADMIN_BUTTON_SECONDARY} disabled={pending} onClick={onSkip}>
-          {t("next")}
+          {sessions && futureSlots === 0 ? t("session.skip") : t("next")}
         </button>
       ) : null}
     </div>

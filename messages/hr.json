@@ -6452,7 +6452,9 @@
       "slotCount": "Predstojećih sati: {count}",
       "noSlots": "Još nema objavljenih satova",
       "offerCount": "Prodavača: {count}",
-      "placeCount": "Lokacija: {count}"
+      "placeCount": "Lokacija: {count}",
+      "sessions": "Rezervirati termin",
+      "sessionCount": "Preostalo sesija: {count}"
     },
     "ask": {
       "note": "Vaše pitanje ide u sandučić prodavača; odgovor će se prikazati u vašim „Porukama trgovinama“.",
@@ -11696,7 +11698,9 @@
       "pointer": "Zadataka: {count} · označeno riješeno: {done}",
       "open": "Otvoriti razgovor s nastavnikom"
     },
-    "weekTitle": "Termini nastave"
+    "weekTitle": "Termini nastave",
+    "sessionsEmpty": "Trenutačno nema slobodnih termina. Pišite prodavatelju — vrijeme se može dogovoriti u poruci.",
+    "sessionsWeekTitle": "Radno vrijeme"
   },
   "cabinetClasses": {
     "title": "Raspored satova",
@@ -11766,7 +11770,9 @@
         "weekdays_invalid": "Provjeriti odabrane dane u tjednu",
         "past": "To vrijeme je već prošlo",
         "series_empty": "Svi termini ove serije su već prošli",
-        "live_url_invalid": "Poveznica prijenosa mora počinjati s https://."
+        "live_url_invalid": "Poveznica prijenosa mora počinjati s https://.",
+        "session_invalid": "Termin je prekratak ili je izvan radnog vremena: od 15 minuta, i mora stati između „od” i „do”.",
+        "slot_overlap": "Ovi se termini preklapaju s već otvorenima: jedna osoba po terminu — dvije rezervacije u isto vrijeme nisu moguće."
       },
       "capacityAny": "Nije ograničeno",
       "unlimited": "Mjesta nisu ograničena (samo online nastava)",
@@ -15548,7 +15554,9 @@
         "duration_invalid": "Termin je prekratak ili predug.",
         "capacity_invalid": "Mjesta: cijeli broj od 1 do 200.",
         "forbidden": "Nemate pravo upravljati rasporedom.",
-        "offer_not_found": "Najprije spremite cijenu."
+        "offer_not_found": "Najprije spremite cijenu.",
+        "session_invalid": "Termin je prekratak ili je izvan radnog vremena: od 15 minuta, i mora stati između „od” i „do”.",
+        "slot_overlap": "Ovi se termini preklapaju s već otvorenima: jedna osoba po terminu — dvije rezervacije u isto vrijeme nisu moguće."
       }
     },
     "back": "Natrag",
@@ -15589,7 +15597,7 @@
       "price": "Cijena usluge",
       "hint": "Cijena jedne usluge",
       "summary": "{price} po usluzi",
-      "priceNote": "Još nema kalendara za usluge: kupac plaća i dogovara termin s vama u poruci.",
+      "priceNote": "Ako otvorite termine za rezervaciju u sljedećem odjeljku, kupac bira slobodan termin. Bez njih kupac plaća i dogovara vrijeme s vama u poruci.",
       "tillHint": "Blagajna izdaje račun. Novac prolazi mimo platforme.",
       "onlineOn": "Gumb „Kupi”: kupac plaća putem vaše poveznice, novac ide u vaš novčanik.",
       "publishDoneLong": "Usluga je objavljena i u prodaji.",
@@ -15608,6 +15616,27 @@
       "publishPreview": "Otvoriti stranicu onako kako je vidi kupac",
       "previewTitle": "Kako to vidi kupac",
       "previewName": "Naziv"
+    },
+    "session": {
+      "title": "Termini za rezervaciju",
+      "hint": "Po želji: radno vrijeme po danima i trajanje jednog termina. Bez toga kupac dogovara vrijeme u poruci.",
+      "summary": "Slobodni termini unaprijed: {count} · {week}",
+      "noHall": "Da biste otvorili termine za rezervaciju, potrebna vam je lokacija — prodajno mjesto vašeg poslovanja.",
+      "addHall": "Dodati lokaciju",
+      "hall": "Lokacija",
+      "blocks": "Radno vrijeme",
+      "blocksHint": "Označite dane i sate „od — do” kada primate rezervacije. Mi ih dijelimo u termine za po jednu osobu.",
+      "tplOne": "Radni dani 10:00–18:00",
+      "tplSplit": "Radni dani i subota se razlikuju",
+      "addBlock": "Dodati još radnog vremena (na primjer, subotu)",
+      "teacher": "Tko obavlja posao",
+      "count": "Termina koji će biti otvoreni: {count}",
+      "save": "Otvoriti ove termine za rezervaciju",
+      "already": "Već otvoreni termini unaprijed: {count}",
+      "alreadyHint": "Možete dodati još radnog vremena dolje ili nastaviti dalje.",
+      "length": "Trajanje jednog termina, u minutama",
+      "lengthHint": "Jedna osoba po terminu. Termini se nikada ne preklapaju: dvije rezervacije u isto vrijeme nisu moguće.",
+      "skip": "Nastaviti bez termina za rezervaciju"
     }
   },
   "payoutGuard": {

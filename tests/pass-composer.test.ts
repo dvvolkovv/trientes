@@ -20,8 +20,9 @@ describe("абонемент на экране занятия", () => {
 
   it("у абонемента нет раздела «Где и когда»", () => {
     const src = readFileSync("src/components/product/service-composer.tsx", "utf8");
-    // Раздел «Где и когда» — только у занятия (слайс JE: услуга и аренда его тоже не имеют).
-    expect(src).toMatch(/kind === "CLASS" \? ALL_SECTIONS : ALL_SECTIONS\.filter\(\(s\) => s\.key !== "when"\)/);
+    // Раздел «Где и когда» снят только у абонемента: у услуги и аренды это время приёма
+    // по желанию (слайс JF).
+    expect(src).toMatch(/kind === "PASS" \? ALL_SECTIONS\.filter\(\(s\) => s\.key !== "when"\) : ALL_SECTIONS/);
   });
 
   it("абонемент покупается по ссылке — его блокирует не кнопка, а вход", () => {

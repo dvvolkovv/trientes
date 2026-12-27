@@ -6452,7 +6452,9 @@
       "slotCount": "Kelas ke depan: {count}",
       "noSlots": "Belum ada kelas yang diterbitkan",
       "offerCount": "Penjual: {count}",
-      "placeCount": "Lokasi: {count}"
+      "placeCount": "Lokasi: {count}",
+      "sessions": "Pesan waktu",
+      "sessionCount": "Sesi di depan: {count}"
     },
     "ask": {
       "note": "Pertanyaan Anda akan masuk ke kotak masuk penjual; jawabannya akan muncul di «Pesan ke toko» Anda.",
@@ -11696,7 +11698,9 @@
       "pointer": "Tugas: {count} · ditandai selesai: {done}",
       "open": "Buka percakapan dengan pengajar"
     },
-    "weekTitle": "Waktu kelas"
+    "weekTitle": "Waktu kelas",
+    "sessionsEmpty": "Tidak ada sesi gratis saat ini. Tulis ke penjual — waktunya bisa disepakati lewat pesan.",
+    "sessionsWeekTitle": "Jam buka"
   },
   "cabinetClasses": {
     "title": "Jadwal kelas",
@@ -11766,7 +11770,9 @@
         "weekdays_invalid": "Periksa hari kerja yang dipilih",
         "past": "Waktu tersebut sudah lewat",
         "series_empty": "Setiap kelas dalam seri ini jatuh pada waktu lampau",
-        "live_url_invalid": "Tautan streaming harus diawali dengan https://."
+        "live_url_invalid": "Tautan streaming harus diawali dengan https://.",
+        "session_invalid": "Sesi terlalu singkat atau lebih lama dari jam buka: mulai dari 15 menit, dan harus berada di antara waktu “dari” dan “hingga”.",
+        "slot_overlap": "Sesi-sesi ini bertumpuk dengan sesi yang sudah dibuka: satu orang per sesi — dua pemesanan pada waktu yang sama tidak memungkinkan."
       },
       "capacityAny": "Tidak dibatasi",
       "unlimited": "Tempat tidak dibatasi (khusus kelas online)",
@@ -15548,7 +15554,9 @@
         "duration_invalid": "Kelas ini terlalu singkat atau terlalu panjang.",
         "capacity_invalid": "Tempat: angka bulat dari 1 sampai 200.",
         "forbidden": "Anda tidak berhak mengelola jadwal.",
-        "offer_not_found": "Simpan harga terlebih dahulu."
+        "offer_not_found": "Simpan harga terlebih dahulu.",
+        "session_invalid": "Sesi terlalu singkat atau lebih lama dari jam buka: mulai dari 15 menit, dan harus berada di antara waktu “dari” dan “hingga”.",
+        "slot_overlap": "Sesi-sesi ini bertumpuk dengan sesi yang sudah dibuka: satu orang per sesi — dua pemesanan pada waktu yang sama tidak memungkinkan."
       }
     },
     "back": "Kembali",
@@ -15589,7 +15597,7 @@
       "price": "Harga layanan",
       "hint": "Harga satu layanan",
       "summary": "{price} per layanan",
-      "priceNote": "Belum ada kalender pemesanan untuk layanan: pembeli membayar dan menyepakati waktu dengan Anda lewat pesan.",
+      "priceNote": "Jika Anda membuka waktu pemesanan di bagian berikut, pembeli memilih sesi yang gratis. Tanpa itu pembeli membayar dan menyepakati waktu dengan Anda lewat pesan.",
       "tillHint": "Kasir menulis struk. Uang masuk di luar platform.",
       "onlineOn": "Tombol «Beli»: pembeli membayar lewat tautan Anda, uang masuk ke dompet Anda.",
       "publishDoneLong": "Layanan diterbitkan dan dijual.",
@@ -15608,6 +15616,27 @@
       "publishPreview": "Buka halaman seperti yang dilihat pembeli",
       "previewTitle": "Bagaimana pembeli melihatnya",
       "previewName": "Nama"
+    },
+    "session": {
+      "title": "Waktu pemesanan",
+      "hint": "Opsional: jam buka per hari dan durasi satu sesi. Tanpa itu pembeli menyepakati waktu lewat pesan.",
+      "summary": "Sesi gratis ke depan: {count} · {week}",
+      "noHall": "Untuk membuka waktu pemesanan Anda memerlukan tempat — lokasi titik penjualan usaha Anda.",
+      "addHall": "Tambah tempat",
+      "hall": "Tempat",
+      "blocks": "Jam buka",
+      "blocksHint": "Tandai hari dan jam “dari — hingga” ketika Anda menerima pemesanan. Kami membaginya menjadi sesi untuk satu orang.",
+      "tplOne": "Hari kerja 10.00–18.00",
+      "tplSplit": "Hari kerja dan Sabtu berbeda",
+      "addBlock": "Tambah jam lagi (misalnya, Sabtu)",
+      "teacher": "Siapa yang mengerjakan",
+      "count": "Sesi yang akan dibuka: {count}",
+      "save": "Buka sesi-sesi ini untuk pemesanan",
+      "already": "Sesi yang sudah terbuka ke depan: {count}",
+      "alreadyHint": "Anda dapat menambah jam lagi di bawah, atau lanjut.",
+      "length": "Durasi satu sesi, menit",
+      "lengthHint": "Satu orang per sesi. Sesi tidak pernah bertumpuk: dua pemesanan pada waktu yang sama tidak memungkinkan.",
+      "skip": "Lanjut tanpa waktu pemesanan"
     }
   },
   "payoutGuard": {

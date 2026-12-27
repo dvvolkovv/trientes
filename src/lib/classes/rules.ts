@@ -102,12 +102,12 @@ export type PlannedSlot = { startsAt: Date; endsAt: Date };
  */
 export function expandSeries(
   input: SeriesInput,
-  opts: { now: Date; knownTimezone: (tz: string) => boolean },
+  opts: { now: Date; knownTimezone: (tz: string) => boolean; maxMinutes?: number },
 ): { ok: true; slots: PlannedSlot[] } | { ok: false; reason: SeriesReason } {
   if (!isDay(input.startDay)) return { ok: false, reason: "day_invalid" };
   const minutes = parseTimeMinutes(input.time);
   if (minutes === null) return { ok: false, reason: "time_invalid" };
-  if (!Number.isInteger(input.durationMin) || input.durationMin < MIN_MINUTES || input.durationMin > MAX_MINUTES) {
+  if (!Number.isInteger(input.durationMin) || input.durationMin < MIN_MINUTES || input.durationMin > (opts.maxMinutes ?? MAX_MINUTES)) {
     return { ok: false, reason: "duration_invalid" };
   }
   if (input.capacity === null) {
@@ -333,4 +333,21 @@ export function capacityFromAttributes(attributes: unknown): number | null {
     return rounded >= 1 && rounded <= MAX_CAPACITY ? rounded : null;
   }
   return null;
+}
+
+/**
+ * Сколько единиц цены в одном сеансе (слайс JF). Аренда стоит «за час», а сеанс бывает
+ * на два часа: человек платит за два часа, а не за один. У всего остального единица —
+ * сама запись (место, услуга), и сеанс это одна единица. Чек пишет это количеством
+ * строки, цену за единицу — как есть: касса сверяет её с витринной (CK).
+ */
+export function sessionUnits(unit: string | null | undefined, startsAt: Date, endsAt: Date): number {
+  if (unit !== "hour") return 1;
+  const hours = (endsAt.getTime() - startsAt.getTime()) / 3_600_000;
+  return hours > 0 ? Math.round(hours * 100) / 100 : 1;
+}
+
+/** Цена сеанса: цена единицы × единиц в сеансе, до цента. */
+export function sessionPrice(price: number, units: number): number {
+  return Math.round(price * units * 100) / 100;
 }

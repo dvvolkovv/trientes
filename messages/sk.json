@@ -6452,7 +6452,9 @@
       "slotCount": "Tried pred vami: {count}",
       "noSlots": "Ešte neboli zverejnené žiadne triedy",
       "offerCount": "Predajcovia: {count}",
-      "placeCount": "Miesta: {count}"
+      "placeCount": "Miesta: {count}",
+      "sessions": "Rezervovať čas",
+      "sessionCount": "Počet nasledujúcich sedení: {count}"
     },
     "ask": {
       "note": "Vaša otázka príde do schránky predajcu; odpoveď nájdete v časti „Správy obchodom“.",
@@ -11696,7 +11698,9 @@
       "pointer": "Úlohy: {count} · označené ako splnené: {done}",
       "open": "Otvoriť konverzáciu s učiteľom"
     },
-    "weekTitle": "Časy lekcií"
+    "weekTitle": "Časy lekcií",
+    "sessionsEmpty": "Momentálne nie sú žiadne voľné termíny. Napíšte predajcovi — čas sa dá dohodnúť v správe.",
+    "sessionsWeekTitle": "Otváracie hodiny"
   },
   "cabinetClasses": {
     "title": "Rozvrh hodín",
@@ -11766,7 +11770,9 @@
         "weekdays_invalid": "Skontrolujte zvolené dni v týždni",
         "past": "Tento čas už uplynul",
         "series_empty": "Každá lekcia tejto série spadá do minulosti",
-        "live_url_invalid": "Odkaz na prenos musí začínať na https://."
+        "live_url_invalid": "Odkaz na prenos musí začínať na https://.",
+        "session_invalid": "Termín je príliš krátky alebo dlhší ako otváracie hodiny: od 15 minút a musí sa zmestiť medzi „od“ a „do“.",
+        "slot_overlap": "Tieto termíny sa prekrývajú s už otvorenými: jedna osoba na jeden termín — dve rezervácie v rovnakom čase nie sú možné."
       },
       "capacityAny": "Neobmedzené",
       "unlimited": "Miesta nie sú obmedzené (iba online lekcie)",
@@ -15548,7 +15554,9 @@
         "duration_invalid": "Lekcia je príliš krátka alebo príliš dlhá.",
         "capacity_invalid": "Miesta: celé číslo od 1 do 200.",
         "forbidden": "Nemáte oprávnenie spravovať rozvrh.",
-        "offer_not_found": "Najprv uložte cenu."
+        "offer_not_found": "Najprv uložte cenu.",
+        "session_invalid": "Termín je príliš krátky alebo dlhší ako otváracie hodiny: od 15 minút a musí sa zmestiť medzi „od“ a „do“.",
+        "slot_overlap": "Tieto termíny sa prekrývajú s už otvorenými: jedna osoba na jeden termín — dve rezervácie v rovnakom čase nie sú možné."
       }
     },
     "back": "Späť",
@@ -15589,7 +15597,7 @@
       "price": "Cena služby",
       "hint": "Cena jednej služby",
       "summary": "{price} za službu",
-      "priceNote": "Pre služby zatiaľ nie je kalendár rezervácií: kupujúci zaplatí a čas si s vami dohodne v správe.",
+      "priceNote": "Ak v ďalšej sekcii otvoríte časy na rezerváciu, kupujúci si vyberie voľný termín. Bez nich kupujúci zaplatí a čas si s vami dohodne v správe.",
       "tillHint": "Pokladnica vystaví bloček. Peniaze idú mimo platformy.",
       "onlineOn": "Tlačidlo «Kúpiť»: kupujúci platí cez váš odkaz, peniaze idú do vašej peňaženky.",
       "publishDoneLong": "Služba je publikovaná a v predaji.",
@@ -15608,6 +15616,27 @@
       "publishPreview": "Otvoriť stránku tak, ako ju vidí kupujúci",
       "previewTitle": "Ako to vidí kupujúci",
       "previewName": "Názov"
+    },
+    "session": {
+      "title": "Časy na rezerváciu",
+      "hint": "Po želaní: otváracie hodiny podľa dňa a dĺžka jedného termínu. Bez nich si kupujúci dohodne čas v správe.",
+      "summary": "Voľné termíny dopredu: {count} · {week}",
+      "noHall": "Ak chcete otvoriť časy na rezerváciu, potrebujete miesto — predajné miesto vášho podnikania.",
+      "addHall": "Pridať miesto",
+      "hall": "Miesto",
+      "blocks": "Otváracie hodiny",
+      "blocksHint": "Označte dni a hodiny „od — do“, keď prijímate rezervácie. Rozdelíme ich na termíny po jednej osobe.",
+      "tplOne": "Pracovné dni 10:00–18:00",
+      "tplSplit": "Pracovné dni a sobota sa líšia",
+      "addBlock": "Pridať ďalšie hodiny (napríklad sobotu)",
+      "teacher": "Kto vykonáva službu",
+      "count": "Termínov na otvorenie: {count}",
+      "save": "Otvoriť tieto termíny na rezerváciu",
+      "already": "Otvorené termíny dopredu: {count}",
+      "alreadyHint": "Nižšie môžete pridať ďalšie hodiny alebo pokračovať.",
+      "length": "Dĺžka jedného termínu, minúty",
+      "lengthHint": "Jedna osoba na jeden termín. Termíny sa nikdy neprekrývajú: dve rezervácie v rovnakom čase nie sú možné.",
+      "skip": "Pokračovať bez časov na rezerváciu"
     }
   },
   "payoutGuard": {

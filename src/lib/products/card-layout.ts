@@ -91,9 +91,9 @@ const LAYOUT: Record<ProductKind, readonly PassportBlock[]> = {
     "documents",
     "lessons",
   ],
-  SERVICE: ["restrictions", "usage", "documents", "nearby"],
+  SERVICE: ["restrictions", "usage", "documents", "schedule", "nearby"],
   CLASS: ["usage", "documents", "schedule", "nearby"],
-  BOOKING: ["usage", "documents", "nearby"],
+  BOOKING: ["usage", "documents", "schedule", "nearby"],
   PASS: ["usage", "documents", "nearby"],
 };
 

@@ -6452,7 +6452,9 @@
       "slotCount": "Anstehende Kurse: {count}",
       "noSlots": "Noch keine Kurse veröffentlicht",
       "offerCount": "Verkäufer: {count}",
-      "placeCount": "Orte: {count}"
+      "placeCount": "Orte: {count}",
+      "sessions": "Zeit buchen",
+      "sessionCount": "Anstehende Sitzungen: {count}"
     },
     "ask": {
       "note": "Ihre Frage geht in das Postfach des Verkäufers; die Antwort landet in Ihren «Nachrichten an Shops».",
@@ -11696,7 +11698,9 @@
       "pointer": "Aufgaben: {count} · als erledigt markiert: {done}",
       "open": "Das Gespräch mit der Lehrkraft öffnen"
     },
-    "weekTitle": "Kurszeiten"
+    "weekTitle": "Kurszeiten",
+    "sessionsEmpty": "Gerade keine freien Sessions. Schreib dem Verkäufer – ihr könnt die Zeit in einer Nachricht absprechen.",
+    "sessionsWeekTitle": "Öffnungszeiten"
   },
   "cabinetClasses": {
     "title": "Kursplan",
@@ -11766,7 +11770,9 @@
         "weekdays_invalid": "Gewählte Wochentage prüfen",
         "past": "Diese Zeit ist bereits vergangen",
         "series_empty": "Jeder Kurs dieser Serie liegt in der Vergangenheit",
-        "live_url_invalid": "Der Stream-Link muss mit https:// beginnen."
+        "live_url_invalid": "Der Stream-Link muss mit https:// beginnen.",
+        "session_invalid": "Die Session ist zu kurz oder liegt außerhalb der Öffnungszeiten: mindestens 15 Minuten, und sie muss zwischen „von“ und „bis“ passen.",
+        "slot_overlap": "Diese Sessions überschneiden sich mit bereits geöffneten: eine Person pro Session – zwei Buchungen zur selben Zeit sind nicht möglich."
       },
       "capacityAny": "Nicht begrenzt",
       "unlimited": "Plätze sind nicht begrenzt (nur Online-Kurse)",
@@ -15548,7 +15554,9 @@
         "duration_invalid": "Der Kurs ist zu kurz oder zu lang.",
         "capacity_invalid": "Plätze: eine ganze Zahl von 1 bis 200.",
         "forbidden": "Du hast kein Recht, den Zeitplan zu verwalten.",
-        "offer_not_found": "Speichere zuerst den Preis."
+        "offer_not_found": "Speichere zuerst den Preis.",
+        "session_invalid": "Die Session ist zu kurz oder liegt außerhalb der Öffnungszeiten: mindestens 15 Minuten, und sie muss zwischen „von“ und „bis“ passen.",
+        "slot_overlap": "Diese Sessions überschneiden sich mit bereits geöffneten: eine Person pro Session – zwei Buchungen zur selben Zeit sind nicht möglich."
       }
     },
     "back": "Zurück",
@@ -15589,7 +15597,7 @@
       "price": "Preis des Service",
       "hint": "Der Preis eines Service",
       "summary": "{price} pro Service",
-      "priceNote": "Es gibt noch keinen Buchungskalender für Services: Der Käufer zahlt und vereinbart die Zeit mit dir in einer Nachricht.",
+      "priceNote": "Wenn du im nächsten Abschnitt Buchungszeiten öffnest, wählt der Käufer eine freie Session. Ohne diese zahlt der Käufer und spricht die Zeit mit dir in einer Nachricht ab.",
       "tillHint": "Die Kasse schreibt den Beleg. Das Geld geht an der Plattform vorbei.",
       "onlineOn": "Der «Kaufen»-Button: Der Käufer zahlt über deinen Link, das Geld geht in deine Wallet.",
       "publishDoneLong": "Der Service ist veröffentlicht und wird verkauft.",
@@ -15608,6 +15616,27 @@
       "publishPreview": "Öffne die Seite, wie ein Käufer sie sieht",
       "previewTitle": "So sieht ein Käufer es",
       "previewName": "Name"
+    },
+    "session": {
+      "title": "Buchungszeiten",
+      "hint": "Optional: Öffnungszeiten nach Wochentag und die Dauer einer Session. Ohne diese spricht der Käufer die Zeit in einer Nachricht ab.",
+      "summary": "Freie Sessions voraus: {count} · {week}",
+      "noHall": "Um Buchungszeiten zu öffnen, brauchst du einen Ort – einen Verkaufsstandort deines Unternehmens.",
+      "addHall": "Ort hinzufügen",
+      "hall": "Ort",
+      "blocks": "Öffnungszeiten",
+      "blocksHint": "Markiere die Tage und die „von – bis“-Zeiten, zu denen du Buchungen annimmst. Wir teilen sie in Sessions von jeweils einer Person auf.",
+      "tplOne": "Werktags 10:00–18:00",
+      "tplSplit": "Werktage und Samstag unterscheiden sich",
+      "addBlock": "Weitere Zeiten hinzufügen (zum Beispiel Samstag)",
+      "teacher": "Wer führt die Arbeit aus",
+      "count": "Zu öffnende Sessions: {count}",
+      "save": "Diese Sessions zur Buchung öffnen",
+      "already": "Bereits geöffnete Sessions voraus: {count}",
+      "alreadyHint": "Du kannst unten weitere Zeiten hinzufügen oder fortfahren.",
+      "length": "Dauer einer Session, Minuten",
+      "lengthHint": "Eine Person pro Session. Sessions überschneiden sich niemals: zwei Buchungen zur selben Zeit sind nicht möglich.",
+      "skip": "Ohne Buchungszeiten fortfahren"
     }
   },
   "payoutGuard": {

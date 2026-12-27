@@ -6452,7 +6452,9 @@
       "slotCount": "Nadchodzące zajęcia: {count}",
       "noSlots": "Brak opublikowanych zajęć",
       "offerCount": "Sprzedawcy: {count}",
-      "placeCount": "Miejsca: {count}"
+      "placeCount": "Miejsca: {count}",
+      "sessions": "Zarezerwuj termin",
+      "sessionCount": "Zajęcia przed Tobą: {count}"
     },
     "ask": {
       "note": "Twoje pytanie trafi do skrzynki sprzedawcy; odpowiedź pojawi się w Twoich „Wiadomościach do sklepów”.",
@@ -11696,7 +11698,9 @@
       "pointer": "Zadania: {count} · oznaczone jako zrobione: {done}",
       "open": "Otwórz rozmowę z nauczycielem"
     },
-    "weekTitle": "Godziny zajęć"
+    "weekTitle": "Godziny zajęć",
+    "sessionsEmpty": "Brak teraz wolnych sesji. Napisz do sprzedawcy — czas możecie ustalić w wiadomości.",
+    "sessionsWeekTitle": "Godziny otwarcia"
   },
   "cabinetClasses": {
     "title": "Grafik zajęć",
@@ -11766,7 +11770,9 @@
         "weekdays_invalid": "Sprawdź wybrane dni tygodnia",
         "past": "Ten termin już minął",
         "series_empty": "Każde z tych zajęć przypada w przeszłości",
-        "live_url_invalid": "Link do streamu musi zaczynać się od https://."
+        "live_url_invalid": "Link do streamu musi zaczynać się od https://.",
+        "session_invalid": "Sesja jest za krótka albo dłuższa niż godziny przyjęć: od 15 minut i musi się zmieścić między „od” i „do”.",
+        "slot_overlap": "Te sesje nakładają się na już otwarte: jedna osoba na sesję — dwie rezerwacje na ten sam czas są niemożliwe."
       },
       "capacityAny": "Bez limitu",
       "unlimited": "Miejsca nie są ograniczone (tylko zajęcia online)",
@@ -15548,7 +15554,9 @@
         "duration_invalid": "Zajęcia są za krótkie lub za długie.",
         "capacity_invalid": "Miejsca: liczba całkowita od 1 do 200.",
         "forbidden": "Nie masz uprawnień do zarządzania grafikiem.",
-        "offer_not_found": "Najpierw zapisz cenę."
+        "offer_not_found": "Najpierw zapisz cenę.",
+        "session_invalid": "Sesja jest za krótka albo dłuższa niż godziny przyjęć: od 15 minut i musi się zmieścić między „od” i „do”.",
+        "slot_overlap": "Te sesje nakładają się na już otwarte: jedna osoba na sesję — dwie rezerwacje na ten sam czas są niemożliwe."
       }
     },
     "back": "Wstecz",
@@ -15589,7 +15597,7 @@
       "price": "Cena usługi",
       "hint": "Cena jednej usługi",
       "summary": "{price} za usługę",
-      "priceNote": "Nie ma jeszcze kalendarza rezerwacji: kupujący płaci i ustala termin z Tobą w wiadomości.",
+      "priceNote": "Jeśli w następnej sekcji otworzysz godziny rezerwacji, kupujący wybierze wolną sesję. Bez nich kupujący zapłaci i ustalicie czas w wiadomości.",
       "tillHint": "Kasa wystawia paragon. Pieniądze omijają platformę.",
       "onlineOn": "Przycisk „Kup”: kupujący płaci Twoim linkiem, pieniądze trafiają do Twojego portfela.",
       "publishDoneLong": "Usługa jest opublikowana i w sprzedaży.",
@@ -15608,6 +15616,27 @@
       "publishPreview": "Otwórz stronę tak, jak widzi ją kupujący",
       "previewTitle": "Jak widzi to kupujący",
       "previewName": "Nazwa"
+    },
+    "session": {
+      "title": "Godziny rezerwacji",
+      "hint": "Opcjonalnie: godziny przyjęć według dni i długość jednej sesji. Bez tego kupujący ustali czas w wiadomości.",
+      "summary": "Wolne sesje do przodu: {count} · {week}",
+      "noHall": "Żeby otworzyć godziny rezerwacji, potrzebujesz miejsca — punktu sprzedaży Twojej firmy.",
+      "addHall": "Dodaj miejsce",
+      "hall": "Miejsce",
+      "blocks": "Godziny przyjęć",
+      "blocksHint": "Zaznacz dni i godziny „od — do”, kiedy przyjmujesz rezerwacje. Podzielimy je na sesje po jednej osobie.",
+      "tplOne": "Dni robocze 10:00–18:00",
+      "tplSplit": "Dni robocze i sobota różnią się",
+      "addBlock": "Dodaj kolejne godziny (na przykład sobotę)",
+      "teacher": "Kto wykonuje usługę",
+      "count": "Sesje do otwarcia: {count}",
+      "save": "Otwórz te sesje do rezerwacji",
+      "already": "Sesje już otwarte do przodu: {count}",
+      "alreadyHint": "Możesz dodać więcej godzin poniżej albo przejść dalej.",
+      "length": "Długość jednej sesji, minuty",
+      "lengthHint": "Jedna osoba na sesję. Sesje nigdy się nie nakładają: dwie rezerwacje na ten sam czas są niemożliwe.",
+      "skip": "Kontynuuj bez godzin rezerwacji"
     }
   },
   "payoutGuard": {

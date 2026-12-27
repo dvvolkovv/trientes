@@ -63,3 +63,21 @@ export function unitsForKind(kind: string): readonly string[] {
 export function countsPieces(kind: string): boolean {
   return kindSpec(kind).meter === "pieces";
 }
+
+/**
+ * Можно ли поставить позиции время в расписании (слайс JF). Занятию — обязательно: без
+ * занятия в расписании записаться некуда. Индивидуальной услуге и аренде — **по желанию**:
+ * у них «время приёма» — окно, нарезанное на сеансы по одному месту, а без него покупатель
+ * договаривается о времени в сообщении, как прежде. Наличие у них по-прежнему `none`:
+ * «нет в наличии» у услуги без расписания было бы неправдой.
+ */
+export const SCHEDULABLE_KINDS: readonly ProductKind[] = ["CLASS", "SERVICE", "BOOKING"];
+
+export function isSchedulable(kind: string): boolean {
+  return (SCHEDULABLE_KINDS as readonly string[]).includes(kind);
+}
+
+/** Время приёма услуги и аренды — по одному человеку на сеанс (одно место, один ресурс). */
+export function sessionKind(kind: string): boolean {
+  return kind === "SERVICE" || kind === "BOOKING";
+}

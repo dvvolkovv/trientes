@@ -6451,7 +6451,9 @@
       "slotCount": "Aulas à frente: {count}",
       "noSlots": "Nenhuma aula publicada ainda",
       "offerCount": "Vendedores: {count}",
-      "placeCount": "Lugares: {count}"
+      "placeCount": "Lugares: {count}",
+      "sessions": "Agendar um horário",
+      "sessionCount": "Sessões à frente: {count}"
     },
     "ask": {
       "note": "A sua pergunta vai para a caixa de entrada do vendedor; a resposta aparecerá em «Mensagens às lojas».",
@@ -11695,7 +11697,9 @@
       "pointer": "Tarefas: {count} · marcadas como concluídas: {done}",
       "open": "Abrir a conversa com o professor"
     },
-    "weekTitle": "Horários das aulas"
+    "weekTitle": "Horários das aulas",
+    "sessionsEmpty": "Nenhuma sessão livre agora. Escreva para o vendedor — o horário pode ser combinado por mensagem.",
+    "sessionsWeekTitle": "Horário de atendimento"
   },
   "cabinetClasses": {
     "title": "Agenda de aulas",
@@ -11765,7 +11769,9 @@
         "weekdays_invalid": "Confira os dias da semana escolhidos",
         "past": "Esse horário já passou",
         "series_empty": "Todas as aulas desta série já ocorreram",
-        "live_url_invalid": "O link da transmissão deve começar com https://."
+        "live_url_invalid": "O link da transmissão deve começar com https://.",
+        "session_invalid": "A sessão é curta demais ou passa do horário de atendimento: a partir de 15 minutos, e deve caber entre “de” e “até”.",
+        "slot_overlap": "Estas sessões sobrepõem-se a outras já abertas: uma pessoa por sessão — duas reservas no mesmo horário são impossíveis."
       },
       "capacityAny": "Não limitado",
       "unlimited": "Os lugares não são limitados (somente aulas online)",
@@ -15546,7 +15552,9 @@
         "duration_invalid": "A aula é curta demais ou longa demais.",
         "capacity_invalid": "Vagas: um número inteiro de 1 a 200.",
         "forbidden": "Não tem permissão para gerir a agenda.",
-        "offer_not_found": "Salve o preço primeiro."
+        "offer_not_found": "Salve o preço primeiro.",
+        "session_invalid": "A sessão é curta demais ou passa do horário de atendimento: a partir de 15 minutos, e deve caber entre “de” e “até”.",
+        "slot_overlap": "Estas sessões sobrepõem-se a outras já abertas: uma pessoa por sessão — duas reservas no mesmo horário são impossíveis."
       }
     },
     "back": "Voltar",
@@ -15587,7 +15595,7 @@
       "price": "Preço do serviço",
       "hint": "O preço de um serviço",
       "summary": "{price} por serviço",
-      "priceNote": "Ainda não há calendário de reservas para serviços: o comprador paga e combina o horário consigo por mensagem.",
+      "priceNote": "Se abrir horários de reserva na próxima secção, o comprador escolhe uma sessão livre. Sem eles o comprador paga e combina o horário consigo por mensagem.",
       "tillHint": "O caixa emite o recibo. O dinheiro passa fora da plataforma.",
       "onlineOn": "O botão «Comprar»: o comprador paga pelo seu link, o dinheiro vai para a sua carteira.",
       "publishDoneLong": "O serviço está publicado e à venda.",
@@ -15606,6 +15614,27 @@
       "publishPreview": "Abrir a página como o comprador a vê",
       "previewTitle": "Como um comprador vê isso",
       "previewName": "Nome"
+    },
+    "session": {
+      "title": "Horários de reserva",
+      "hint": "Opcional: horários por dia e duração de uma sessão. Sem eles o comprador combina o horário por mensagem.",
+      "summary": "Sessões livres adiante: {count} · {week}",
+      "noHall": "Para abrir horários de reserva precisa de um lugar — um ponto de venda do seu negócio.",
+      "addHall": "Adicionar um lugar",
+      "hall": "Lugar",
+      "blocks": "Horário de atendimento",
+      "blocksHint": "Marque os dias e os horários “de — até” em que aceita reservas. Nós os dividimos em sessões de uma pessoa cada.",
+      "tplOne": "Dias de semana 10:00–18:00",
+      "tplSplit": "Dias de semana e sábado diferentes",
+      "addBlock": "Adicionar mais horários (por exemplo, sábado)",
+      "teacher": "Quem faz o trabalho",
+      "count": "Sessões a serem abertas: {count}",
+      "save": "Abrir estas sessões para reserva",
+      "already": "Sessões abertas adiante: {count}",
+      "alreadyHint": "Pode adicionar mais horários abaixo, ou continuar.",
+      "length": "Duração de uma sessão, em minutos",
+      "lengthHint": "Uma pessoa por sessão. As sessões nunca se sobrepõem: duas reservas no mesmo horário são impossíveis.",
+      "skip": "Continuar sem horários de reserva"
     }
   },
   "payoutGuard": {

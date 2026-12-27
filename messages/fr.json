@@ -6452,7 +6452,9 @@
       "slotCount": "Cours à venir : {count}",
       "noSlots": "Aucun cours publié pour le moment",
       "offerCount": "Vendeurs : {count}",
-      "placeCount": "Lieux : {count}"
+      "placeCount": "Lieux : {count}",
+      "sessions": "Réserver un créneau",
+      "sessionCount": "Sessions à venir : {count}"
     },
     "ask": {
       "note": "Votre question est envoyée dans la messagerie du vendeur ; la réponse arrive dans vos «Messages aux boutiques».",
@@ -11696,7 +11698,9 @@
       "pointer": "Devoirs : {count} · marqués comme faits : {done}",
       "open": "Ouvrir la conversation avec l'enseignant"
     },
-    "weekTitle": "Horaires des cours"
+    "weekTitle": "Horaires des cours",
+    "sessionsEmpty": "Aucune session libre pour le moment. Écrivez au vendeur — l’horaire peut être convenu par message.",
+    "sessionsWeekTitle": "Heures d'ouverture"
   },
   "cabinetClasses": {
     "title": "Planning des cours",
@@ -11766,7 +11770,9 @@
         "weekdays_invalid": "Vérifiez les jours de semaine choisis",
         "past": "Cette heure est déjà passée",
         "series_empty": "Tous les cours de cette série sont dans le passé",
-        "live_url_invalid": "Le lien de diffusion doit commencer par https://."
+        "live_url_invalid": "Le lien de diffusion doit commencer par https://.",
+        "session_invalid": "La session est trop courte ou dépasse les heures d’ouverture : à partir de 15 minutes, et elle doit tenir entre « de » et « à ».",
+        "slot_overlap": "Ces sessions se chevauchent avec celles déjà ouvertes : une personne par session — deux réservations au même horaire sont impossibles."
       },
       "capacityAny": "Non limité",
       "unlimited": "Le nombre de places n'est pas limité (cours en ligne uniquement)",
@@ -15548,7 +15554,9 @@
         "duration_invalid": "Le cours est trop court ou trop long.",
         "capacity_invalid": "Places : un nombre entier de 1 à 200.",
         "forbidden": "Vous n’avez pas le droit de gérer le planning.",
-        "offer_not_found": "Enregistrez d’abord le tarif."
+        "offer_not_found": "Enregistrez d’abord le tarif.",
+        "session_invalid": "La session est trop courte ou dépasse les heures d’ouverture : à partir de 15 minutes, et elle doit tenir entre « de » et « à ».",
+        "slot_overlap": "Ces sessions se chevauchent avec celles déjà ouvertes : une personne par session — deux réservations au même horaire sont impossibles."
       }
     },
     "back": "Retour",
@@ -15589,7 +15597,7 @@
       "price": "Prix du service",
       "hint": "Le prix d’un service",
       "summary": "{price} par service",
-      "priceNote": "Il n’y a pas encore de calendrier de réservation pour les services : l’acheteur paie et convient de l’heure avec vous par message.",
+      "priceNote": "Si vous ouvrez des créneaux de réservation dans la section suivante, l’acheteur choisit une session libre. Sans cela, l’acheteur paie et convient de l’horaire avec vous par message.",
       "tillHint": "La caisse émet le reçu. L’argent ne passe pas par la plateforme.",
       "onlineOn": "Le bouton « Acheter » : l’acheteur paie via votre lien, l’argent va sur votre portefeuille.",
       "publishDoneLong": "Le service est publié et en vente.",
@@ -15608,6 +15616,27 @@
       "publishPreview": "Ouvrir la page telle que l’acheteur la voit",
       "previewTitle": "Comment un acheteur le voit",
       "previewName": "Nom"
+    },
+    "session": {
+      "title": "Créneaux de réservation",
+      "hint": "Optionnel : heures d’ouverture par jour et durée d’une session. Sans cela, l’acheteur convient de l’horaire par message.",
+      "summary": "Sessions libres à venir : {count} · {week}",
+      "noHall": "Pour ouvrir des créneaux de réservation, vous avez besoin d’un lieu — un point de vente de votre entreprise.",
+      "addHall": "Ajouter un lieu",
+      "hall": "Lieu",
+      "blocks": "Heures d’ouverture",
+      "blocksHint": "Indiquez les jours et les heures « de — à » pendant lesquelles vous acceptez les réservations. Nous les découpons en sessions d’une personne chacune.",
+      "tplOne": "En semaine 10:00–18:00",
+      "tplSplit": "En semaine et le samedi diffèrent",
+      "addBlock": "Ajouter d’autres heures (par exemple, le samedi)",
+      "teacher": "Qui fait le travail",
+      "count": "Sessions à ouvrir : {count}",
+      "save": "Ouvrir ces sessions à la réservation",
+      "already": "Sessions déjà ouvertes à venir : {count}",
+      "alreadyHint": "Vous pouvez ajouter d’autres heures ci‑dessous, ou continuer.",
+      "length": "Durée d’une session, en minutes",
+      "lengthHint": "Une personne par session. Les sessions ne se chevauchent jamais : deux réservations au même horaire sont impossibles.",
+      "skip": "Continuer sans créneaux de réservation"
     }
   },
   "payoutGuard": {

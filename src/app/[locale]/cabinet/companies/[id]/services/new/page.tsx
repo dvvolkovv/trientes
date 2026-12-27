@@ -14,6 +14,7 @@ import { readRubricTree } from "@/lib/rubrics/read";
 import { imageAiEnabled } from "@/lib/products/image-ai";
 import { imageUsage } from "@/lib/products/image-jobs";
 import { weekSummary } from "@/lib/classes/time-blocks";
+import { sessionKind } from "@/lib/products/kinds";
 import { specialistDisplayName } from "@/lib/specialists/read";
 import { CabinetBackButton } from "@/components/cabinet/back-button";
 import { ServiceComposer, type ComposerKind } from "@/components/product/service-composer";
@@ -163,7 +164,7 @@ export default async function NewServicePage({
           offerBase={offerBase}
           payAtEntry={payAtEntryRow?.payAtEntry ?? true}
           futureSlots={slots.length}
-          week={weekSummary(slots)}
+          week={weekSummary(slots, { mergeTouching: sessionKind(kind) })}
           imageAi={imageAiEnabled() ? { remaining: imageRemaining } : null}
         />
       ) : (
