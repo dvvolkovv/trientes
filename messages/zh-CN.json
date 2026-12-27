@@ -11700,7 +11700,31 @@
     },
     "weekTitle": "上课时间",
     "sessionsEmpty": "现在没有空闲时段。请写信给卖家——可以在消息中协商时间。",
-    "sessionsWeekTitle": "开放时间"
+    "sessionsWeekTitle": "开放时间",
+    "session": {
+      "ticket": {
+        "title": "预约凭证",
+        "state": {
+          "cancelledBySeller": "卖家已取消此预约"
+        },
+        "badge": {
+          "cancelledBySeller": "卖家已取消此预约"
+        }
+      },
+      "myBookings": {
+        "past": "该预约已结束",
+        "reschedule": "改约到其他时间",
+        "rescheduleHint": "在同一服务下选择另一个空闲时间。您的预约凭证保持不变。每个预约限改一次。",
+        "wasMoved": "已从其他时间改约 —— 每个预约只能改约一次。"
+      },
+      "mark": {
+        "tooEarly": "签到将在预约开始前一小时开放。"
+      },
+      "shareName": {
+        "on": "与你预约的人可以看到你的姓名。",
+        "off": "与你预约的人只能看到你的用户名。"
+      }
+    }
   },
   "cabinetClasses": {
     "title": "课程日程",
@@ -11772,7 +11796,8 @@
         "series_empty": "此系列的每节课程都已在过去",
         "live_url_invalid": "直播链接必须以https://开头。",
         "session_invalid": "时段太短，或超出了开放时间范围：至少 15 分钟，并且必须落在“从”和“到”之间。",
-        "slot_overlap": "这些时段与已开放的时段重叠：每个时段只能有一人——同一时间不可能有两笔预约。"
+        "slot_overlap": "这些时段与已开放的时段重叠：每个时段只能有一人——同一时间不可能有两笔预约。",
+        "instructor_busy": "您指定的负责人在此时间段（本平台或其他商家）已有安排，请选择其他时间或更换负责人。"
       },
       "capacityAny": "不限",
       "unlimited": "名额不限（仅限网络课程）",
@@ -15556,7 +15581,8 @@
         "forbidden": "你无权管理该日程。",
         "offer_not_found": "请先保存价格。",
         "session_invalid": "时段太短，或超出了开放时间范围：至少 15 分钟，并且必须落在“从”和“到”之间。",
-        "slot_overlap": "这些时段与已开放的时段重叠：每个时段只能有一人——同一时间不可能有两笔预约。"
+        "slot_overlap": "这些时段与已开放的时段重叠：每个时段只能有一人——同一时间不可能有两笔预约。",
+        "instructor_busy": "您指定的负责人在此时间段（本平台或其他商家）已有安排，请选择其他时间或更换负责人。"
       }
     },
     "back": "返回",

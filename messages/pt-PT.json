@@ -11699,7 +11699,31 @@
     },
     "weekTitle": "Horários das aulas",
     "sessionsEmpty": "Nenhuma sessão livre agora. Escreva para o vendedor — o horário pode ser combinado por mensagem.",
-    "sessionsWeekTitle": "Horário de atendimento"
+    "sessionsWeekTitle": "Horário de atendimento",
+    "session": {
+      "ticket": {
+        "title": "Ticket de agendamento",
+        "state": {
+          "cancelledBySeller": "O vendedor cancelou esta marcação"
+        },
+        "badge": {
+          "cancelledBySeller": "O vendedor cancelou esta marcação"
+        }
+      },
+      "myBookings": {
+        "past": "A marcação já passou",
+        "reschedule": "Mover para outro horário",
+        "rescheduleHint": "Escolha outro horário livre da mesma oferta. O seu ticket continua o mesmo. Um movimento por reserva.",
+        "wasMoved": "Movido de outro horário — uma reserva pode ser movida uma vez."
+      },
+      "mark": {
+        "tooEarly": "O check-in abre uma hora antes da marcação."
+      },
+      "shareName": {
+        "on": "A pessoa com quem reservou vê o seu nome.",
+        "off": "A pessoa com quem reservou vê apenas o seu nome de utilizador."
+      }
+    }
   },
   "cabinetClasses": {
     "title": "Agenda de aulas",
@@ -11771,7 +11795,8 @@
         "series_empty": "Todas as aulas desta série já ocorreram",
         "live_url_invalid": "O link da transmissão deve começar com https://.",
         "session_invalid": "A sessão é curta demais ou passa do horário de atendimento: a partir de 15 minutos, e deve caber entre “de” e “até”.",
-        "slot_overlap": "Estas sessões sobrepõem-se a outras já abertas: uma pessoa por sessão — duas reservas no mesmo horário são impossíveis."
+        "slot_overlap": "Estas sessões sobrepõem-se a outras já abertas: uma pessoa por sessão — duas reservas no mesmo horário são impossíveis.",
+        "instructor_busy": "A pessoa que designou já está a conduzir algo nesse horário (aqui ou noutra empresa) — escolha outro horário ou outra pessoa."
       },
       "capacityAny": "Não limitado",
       "unlimited": "Os lugares não são limitados (somente aulas online)",
@@ -15554,7 +15579,8 @@
         "forbidden": "Não tem permissão para gerir a agenda.",
         "offer_not_found": "Salve o preço primeiro.",
         "session_invalid": "A sessão é curta demais ou passa do horário de atendimento: a partir de 15 minutos, e deve caber entre “de” e “até”.",
-        "slot_overlap": "Estas sessões sobrepõem-se a outras já abertas: uma pessoa por sessão — duas reservas no mesmo horário são impossíveis."
+        "slot_overlap": "Estas sessões sobrepõem-se a outras já abertas: uma pessoa por sessão — duas reservas no mesmo horário são impossíveis.",
+        "instructor_busy": "A pessoa que designou já está a conduzir algo nesse horário (aqui ou noutra empresa) — escolha outro horário ou outra pessoa."
       }
     },
     "back": "Voltar",

@@ -19,13 +19,17 @@ export function ShareName({
   shared,
   hasName,
   locale,
+  session = false,
 }: {
   bookingId: string;
+  /** Запись к мастеру или в аренду (JF): «сеанс», а не «занятие». */
+  session?: boolean;
   shared: boolean;
   hasName: boolean;
   locale: string;
 }) {
   const t = useTranslations("classes.shareName");
+  const tc = useTranslations("classes");
   const router = useRouter();
   const [err, setErr] = useState<string | null>(null);
   const [pending, start] = useTransition();
@@ -55,7 +59,7 @@ export function ShareName({
 
   return (
     <div className="mt-2">
-      <p className="text-[12.5px] text-muted">{shared ? t("on") : t("off")}</p>
+      <p className="text-[12.5px] text-muted">{tc(`${session ? "session." : ""}shareName.${shared ? "on" : "off"}`)}</p>
       <button type="button" disabled={pending} onClick={toggle} className={`${CARD_ACTION} mt-2`}>
         {shared ? t("hide") : t("show")}
       </button>

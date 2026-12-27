@@ -11700,7 +11700,31 @@
     },
     "weekTitle": "Eskola ordutegiak",
     "sessionsEmpty": "Une honetan ez dago saio librerik. Idatzi saltzaileari — mezuz adostu dezakezue ordua.",
-    "sessionsWeekTitle": "Ordutegi irekia"
+    "sessionsWeekTitle": "Ordutegi irekia",
+    "session": {
+      "ticket": {
+        "title": "Hitzordu-txiketa",
+        "state": {
+          "cancelledBySeller": "Saltzaileak hitzordu hau bertan behera utzi du"
+        },
+        "badge": {
+          "cancelledBySeller": "Saltzaileak hitzordu hau bertan behera utzi du"
+        }
+      },
+      "myBookings": {
+        "past": "Hitzordua igaro da",
+        "reschedule": "Eraman beste ordutegi batera",
+        "rescheduleHint": "Aukeratu eskaintza bereko beste ordu libre bat. Zure txiketa bere horretan geratuko da. Hitzordu bakoitzeko aldaketa bakarra.",
+        "wasMoved": "Beste ordutegi batetik aldatua — erreserba behin bakarrik mugi daiteke."
+      },
+      "mark": {
+        "tooEarly": "Check-in egitea hitzordua baino ordu bat lehenago irekitzen da."
+      },
+      "shareName": {
+        "on": "Erreserba egin duzun pertsonak zure izena ikusiko du.",
+        "off": "Erreserba egin duzun pertsonak zure erabiltzaile-izena bakarrik ikusiko du."
+      }
+    }
   },
   "cabinetClasses": {
     "title": "Eskola-ordutegia",
@@ -11772,7 +11796,8 @@
         "series_empty": "Serie honetako eskola guztiak iraganean geratzen dira",
         "live_url_invalid": "Stream-estekak https://-rekin hasi behar du.",
         "session_invalid": "Saioa laburregia da edo ordutegi irekiaren gainetik doa: gutxienez 15 minutukoa izan behar du, eta “from” eta “to” artean egon.",
-        "slot_overlap": "Saio hauek dagoeneko irekita daudenekin gainjartzen dira: pertsona bat saio bakoitzeko — ordu bereko bi erreserba ezinezkoak dira."
+        "slot_overlap": "Saio hauek dagoeneko irekita daudenekin gainjartzen dira: pertsona bat saio bakoitzeko — ordu bereko bi erreserba ezinezkoak dira.",
+        "instructor_busy": "Esleitu duzun pertsona ordu honetan dagoeneko beste zerbait gidatzen ari da (hemen edo beste enpresa batean) — aukeratu beste ordu bat edo beste pertsona bat."
       },
       "capacityAny": "Mugatu gabe",
       "unlimited": "Plazak ez daude mugatuta (online eskolak bakarrik)",
@@ -15556,7 +15581,8 @@
         "forbidden": "Ez duzu egutegia kudeatzeko eskubiderik.",
         "offer_not_found": "Gorde prezioa lehenik.",
         "session_invalid": "Saioa laburregia da edo ordutegi irekiaren gainetik doa: gutxienez 15 minutukoa izan behar du, eta “from” eta “to” artean egon.",
-        "slot_overlap": "Saio hauek dagoeneko irekita daudenekin gainjartzen dira: pertsona bat saio bakoitzeko — ordu bereko bi erreserba ezinezkoak dira."
+        "slot_overlap": "Saio hauek dagoeneko irekita daudenekin gainjartzen dira: pertsona bat saio bakoitzeko — ordu bereko bi erreserba ezinezkoak dira.",
+        "instructor_busy": "Esleitu duzun pertsona ordu honetan dagoeneko beste zerbait gidatzen ari da (hemen edo beste enpresa batean) — aukeratu beste ordu bat edo beste pertsona bat."
       }
     },
     "back": "Atzera",

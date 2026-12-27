@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { setRequestLocale, getTranslations } from "next-intl/server";
+import { sessionWord } from "@/lib/classes/session-words";
 import { auth } from "@/auth";
 import { getViewerCompanyById, canEditSection } from "@/lib/business";
 import { bringWithOf, readBookingByTicket } from "@/lib/classes/read";
@@ -79,7 +80,7 @@ export default async function TicketPage({
   return (
     <main className="mx-auto w-full max-w-[520px] overflow-x-clip px-4 py-8 md:px-6">
       <header className="mb-4">
-        <h1 className="text-[22px] font-bold tracking-[-0.02em]">{t("ticket.title")}</h1>
+        <h1 className="text-[22px] font-bold tracking-[-0.02em]">{t(sessionWord("ticket.title", slot.product.kind))}</h1>
         <p className="mt-1 text-[12.5px] leading-snug text-muted">{t("ticket.bearerHint")}</p>
       </header>
 
@@ -116,7 +117,7 @@ export default async function TicketPage({
             утверждение о билете, и читать о нём дважды человек не должен (правило CV).
             Чека и адресов тут нет — билет предъявитель (правило CK о копии чека). */}
         <p className={`mt-2 inline-block rounded-full border px-3 py-1 text-[13px] font-semibold ${badgeClass}`}>
-          {t(`ticket.badge.${badge.key}`, { amount: amountLabel })}
+          {t(sessionWord(`ticket.badge.${badge.key}`, slot.product.kind), { amount: amountLabel })}
         </p>
         {slot.cancelReason ? (
           <p className="mt-1 text-[13px] text-muted">{t("ticket.reason", { reason: slot.cancelReason })}</p>
@@ -144,7 +145,7 @@ export default async function TicketPage({
           {markable ? (
             <MarkAttendance bookingId={booking.id} current={booking.status} />
           ) : (
-            <p className="text-[12.5px] text-muted">{t("mark.tooEarly")}</p>
+            <p className="text-[12.5px] text-muted">{t(sessionWord("mark.tooEarly", slot.product.kind))}</p>
           )}
         </section>
       ) : null}

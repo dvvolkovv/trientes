@@ -11700,7 +11700,31 @@
     },
     "weekTitle": "Časy lekcií",
     "sessionsEmpty": "Momentálne nie sú žiadne voľné termíny. Napíšte predajcovi — čas sa dá dohodnúť v správe.",
-    "sessionsWeekTitle": "Otváracie hodiny"
+    "sessionsWeekTitle": "Otváracie hodiny",
+    "session": {
+      "ticket": {
+        "title": "Potvrdenie o termíne",
+        "state": {
+          "cancelledBySeller": "Predávajúci zrušil tento termín"
+        },
+        "badge": {
+          "cancelledBySeller": "Predávajúci zrušil tento termín"
+        }
+      },
+      "myBookings": {
+        "past": "Termín už prebehol",
+        "reschedule": "Presunúť na iný čas",
+        "rescheduleHint": "Vyberte si iný voľný čas tej istej ponuky. Vaše potvrdenie zostáva rovnaké. Jeden presun na jednu rezerváciu.",
+        "wasMoved": "Presunuté z iného času — jednu rezerváciu možno presunúť raz."
+      },
+      "mark": {
+        "tooEarly": "Registrácia sa otvára hodinu pred termínom."
+      },
+      "shareName": {
+        "on": "Osoba, u ktorej máte rezerváciu, vidí vaše meno.",
+        "off": "Osoba, u ktorej máte rezerváciu, vidí len vaše používateľské meno."
+      }
+    }
   },
   "cabinetClasses": {
     "title": "Rozvrh hodín",
@@ -11772,7 +11796,8 @@
         "series_empty": "Každá lekcia tejto série spadá do minulosti",
         "live_url_invalid": "Odkaz na prenos musí začínať na https://.",
         "session_invalid": "Termín je príliš krátky alebo dlhší ako otváracie hodiny: od 15 minút a musí sa zmestiť medzi „od“ a „do“.",
-        "slot_overlap": "Tieto termíny sa prekrývajú s už otvorenými: jedna osoba na jeden termín — dve rezervácie v rovnakom čase nie sú možné."
+        "slot_overlap": "Tieto termíny sa prekrývajú s už otvorenými: jedna osoba na jeden termín — dve rezervácie v rovnakom čase nie sú možné.",
+        "instructor_busy": "Osoba, ktorú ste priradili, už v tomto čase vedie nejakú aktivitu (tu alebo v inom podniku) — vyberte iný čas alebo inú osobu."
       },
       "capacityAny": "Neobmedzené",
       "unlimited": "Miesta nie sú obmedzené (iba online lekcie)",
@@ -15556,7 +15581,8 @@
         "forbidden": "Nemáte oprávnenie spravovať rozvrh.",
         "offer_not_found": "Najprv uložte cenu.",
         "session_invalid": "Termín je príliš krátky alebo dlhší ako otváracie hodiny: od 15 minút a musí sa zmestiť medzi „od“ a „do“.",
-        "slot_overlap": "Tieto termíny sa prekrývajú s už otvorenými: jedna osoba na jeden termín — dve rezervácie v rovnakom čase nie sú možné."
+        "slot_overlap": "Tieto termíny sa prekrývajú s už otvorenými: jedna osoba na jeden termín — dve rezervácie v rovnakom čase nie sú možné.",
+        "instructor_busy": "Osoba, ktorú ste priradili, už v tomto čase vedie nejakú aktivitu (tu alebo v inom podniku) — vyberte iný čas alebo inú osobu."
       }
     },
     "back": "Späť",

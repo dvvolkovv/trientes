@@ -11700,7 +11700,31 @@
     },
     "weekTitle": "Horarios de clases",
     "sessionsEmpty": "No hay sesiones libres en este momento. Escribe al vendedor: el horario se puede acordar por mensaje.",
-    "sessionsWeekTitle": "Horario de apertura"
+    "sessionsWeekTitle": "Horario de apertura",
+    "session": {
+      "ticket": {
+        "title": "Ticket de cita",
+        "state": {
+          "cancelledBySeller": "El vendedor canceló esta cita"
+        },
+        "badge": {
+          "cancelledBySeller": "El vendedor canceló esta cita"
+        }
+      },
+      "myBookings": {
+        "past": "La cita ya pasó",
+        "reschedule": "Cambiar a otra hora",
+        "rescheduleHint": "Elige otro horario libre de la misma oferta. Tu ticket sigue siendo el mismo. Un cambio por reserva.",
+        "wasMoved": "Movida desde otra hora: una reserva se puede mover una vez."
+      },
+      "mark": {
+        "tooEarly": "El registro se abre una hora antes de la cita."
+      },
+      "shareName": {
+        "on": "La persona con la que hiciste la reserva ve tu nombre.",
+        "off": "La persona con la que hiciste la reserva ve solo tu nombre de usuario."
+      }
+    }
   },
   "cabinetClasses": {
     "title": "Horario de clases",
@@ -11772,7 +11796,8 @@
         "series_empty": "Todas las clases de esta serie quedan en el pasado",
         "live_url_invalid": "El enlace de la transmisión debe empezar con https://.",
         "session_invalid": "La sesión es demasiado corta o más larga que el horario de atención: desde 15 minutos, y debe caber entre “desde” y “hasta”.",
-        "slot_overlap": "Estas sesiones se solapan con otras ya abiertas: una persona por sesión; dos reservas a la misma hora son imposibles."
+        "slot_overlap": "Estas sesiones se solapan con otras ya abiertas: una persona por sesión; dos reservas a la misma hora son imposibles.",
+        "instructor_busy": "La persona que asignaste ya está dirigiendo algo en este horario (aquí o en otra empresa). Elige otro horario u otra persona."
       },
       "capacityAny": "Sin límite",
       "unlimited": "Las plazas no están limitadas (solo clases en línea)",
@@ -15556,7 +15581,8 @@
         "forbidden": "No tienes derecho a gestionar el horario.",
         "offer_not_found": "Guarda primero el precio.",
         "session_invalid": "La sesión es demasiado corta o más larga que el horario de atención: desde 15 minutos, y debe caber entre “desde” y “hasta”.",
-        "slot_overlap": "Estas sesiones se solapan con otras ya abiertas: una persona por sesión; dos reservas a la misma hora son imposibles."
+        "slot_overlap": "Estas sesiones se solapan con otras ya abiertas: una persona por sesión; dos reservas a la misma hora son imposibles.",
+        "instructor_busy": "La persona que asignaste ya está dirigiendo algo en este horario (aquí o en otra empresa). Elige otro horario u otra persona."
       }
     },
     "back": "Atrás",

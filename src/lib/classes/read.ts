@@ -23,6 +23,7 @@ import { doneCount, homeworkView, type HomeworkView } from "@/lib/classes/homewo
  */
 const BOOKING_PRODUCT_SELECT = {
   name: true,
+  kind: true,
   slug: true,
   attributes: true,
   parent: { select: { attributes: true } },

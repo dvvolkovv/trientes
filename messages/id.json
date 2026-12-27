@@ -11700,7 +11700,31 @@
     },
     "weekTitle": "Waktu kelas",
     "sessionsEmpty": "Tidak ada sesi gratis saat ini. Tulis ke penjual — waktunya bisa disepakati lewat pesan.",
-    "sessionsWeekTitle": "Jam buka"
+    "sessionsWeekTitle": "Jam buka",
+    "session": {
+      "ticket": {
+        "title": "Tiket janji temu",
+        "state": {
+          "cancelledBySeller": "Penjual membatalkan janji temu ini"
+        },
+        "badge": {
+          "cancelledBySeller": "Penjual membatalkan janji temu ini"
+        }
+      },
+      "myBookings": {
+        "past": "Janji temu telah lewat",
+        "reschedule": "Pindahkan ke waktu lain",
+        "rescheduleHint": "Pilih waktu kosong lain untuk penawaran yang sama. Tiket Anda tetap sama. Satu kali pindah per pemesanan.",
+        "wasMoved": "Dipindahkan dari waktu lain — satu pemesanan hanya dapat dipindahkan sekali."
+      },
+      "mark": {
+        "tooEarly": "Check-in dibuka satu jam sebelum janji temu."
+      },
+      "shareName": {
+        "on": "Orang yang Anda pesan jadwalnya dapat melihat nama Anda.",
+        "off": "Orang yang Anda pesan jadwalnya hanya dapat melihat nama pengguna Anda."
+      }
+    }
   },
   "cabinetClasses": {
     "title": "Jadwal kelas",
@@ -11772,7 +11796,8 @@
         "series_empty": "Setiap kelas dalam seri ini jatuh pada waktu lampau",
         "live_url_invalid": "Tautan streaming harus diawali dengan https://.",
         "session_invalid": "Sesi terlalu singkat atau lebih lama dari jam buka: mulai dari 15 menit, dan harus berada di antara waktu “dari” dan “hingga”.",
-        "slot_overlap": "Sesi-sesi ini bertumpuk dengan sesi yang sudah dibuka: satu orang per sesi — dua pemesanan pada waktu yang sama tidak memungkinkan."
+        "slot_overlap": "Sesi-sesi ini bertumpuk dengan sesi yang sudah dibuka: satu orang per sesi — dua pemesanan pada waktu yang sama tidak memungkinkan.",
+        "instructor_busy": "Orang yang Anda tetapkan sudah memimpin sesuatu pada waktu ini (di sini atau di usaha lain) — pilih waktu lain atau orang lain."
       },
       "capacityAny": "Tidak dibatasi",
       "unlimited": "Tempat tidak dibatasi (khusus kelas online)",
@@ -15556,7 +15581,8 @@
         "forbidden": "Anda tidak berhak mengelola jadwal.",
         "offer_not_found": "Simpan harga terlebih dahulu.",
         "session_invalid": "Sesi terlalu singkat atau lebih lama dari jam buka: mulai dari 15 menit, dan harus berada di antara waktu “dari” dan “hingga”.",
-        "slot_overlap": "Sesi-sesi ini bertumpuk dengan sesi yang sudah dibuka: satu orang per sesi — dua pemesanan pada waktu yang sama tidak memungkinkan."
+        "slot_overlap": "Sesi-sesi ini bertumpuk dengan sesi yang sudah dibuka: satu orang per sesi — dua pemesanan pada waktu yang sama tidak memungkinkan.",
+        "instructor_busy": "Orang yang Anda tetapkan sudah memimpin sesuatu pada waktu ini (di sini atau di usaha lain) — pilih waktu lain atau orang lain."
       }
     },
     "back": "Kembali",

@@ -11700,7 +11700,31 @@
     },
     "weekTitle": "Godziny zajęć",
     "sessionsEmpty": "Brak teraz wolnych sesji. Napisz do sprzedawcy — czas możecie ustalić w wiadomości.",
-    "sessionsWeekTitle": "Godziny otwarcia"
+    "sessionsWeekTitle": "Godziny otwarcia",
+    "session": {
+      "ticket": {
+        "title": "Bilet na wizytę",
+        "state": {
+          "cancelledBySeller": "Sprzedawca odwołał tę wizytę"
+        },
+        "badge": {
+          "cancelledBySeller": "Sprzedawca odwołał tę wizytę"
+        }
+      },
+      "myBookings": {
+        "past": "Wizyta już się odbyła",
+        "reschedule": "Przenieś na inny termin",
+        "rescheduleHint": "Wybierz inny wolny termin tej samej oferty. Twój bilet pozostanie bez zmian. Jedno przeniesienie na rezerwację.",
+        "wasMoved": "Przeniesiono z innego terminu — rezerwację można przenieść raz."
+      },
+      "mark": {
+        "tooEarly": "Odprawa otwiera się godzinę przed wizytą."
+      },
+      "shareName": {
+        "on": "Osoba, z którą masz rezerwację, widzi Twoje imię i nazwisko.",
+        "off": "Osoba, z którą masz rezerwację, widzi tylko Twoją nazwę użytkownika."
+      }
+    }
   },
   "cabinetClasses": {
     "title": "Grafik zajęć",
@@ -11772,7 +11796,8 @@
         "series_empty": "Każde z tych zajęć przypada w przeszłości",
         "live_url_invalid": "Link do streamu musi zaczynać się od https://.",
         "session_invalid": "Sesja jest za krótka albo dłuższa niż godziny przyjęć: od 15 minut i musi się zmieścić między „od” i „do”.",
-        "slot_overlap": "Te sesje nakładają się na już otwarte: jedna osoba na sesję — dwie rezerwacje na ten sam czas są niemożliwe."
+        "slot_overlap": "Te sesje nakładają się na już otwarte: jedna osoba na sesję — dwie rezerwacje na ten sam czas są niemożliwe.",
+        "instructor_busy": "Osoba, którą przydzieliłeś, już wtedy prowadzi coś (tutaj albo w innej firmie) — wybierz inny termin albo inną osobę."
       },
       "capacityAny": "Bez limitu",
       "unlimited": "Miejsca nie są ograniczone (tylko zajęcia online)",
@@ -15556,7 +15581,8 @@
         "forbidden": "Nie masz uprawnień do zarządzania grafikiem.",
         "offer_not_found": "Najpierw zapisz cenę.",
         "session_invalid": "Sesja jest za krótka albo dłuższa niż godziny przyjęć: od 15 minut i musi się zmieścić między „od” i „do”.",
-        "slot_overlap": "Te sesje nakładają się na już otwarte: jedna osoba na sesję — dwie rezerwacje na ten sam czas są niemożliwe."
+        "slot_overlap": "Te sesje nakładają się na już otwarte: jedna osoba na sesję — dwie rezerwacje na ten sam czas są niemożliwe.",
+        "instructor_busy": "Osoba, którą przydzieliłeś, już wtedy prowadzi coś (tutaj albo w innej firmie) — wybierz inny termin albo inną osobę."
       }
     },
     "back": "Wstecz",

@@ -11700,7 +11700,31 @@
     },
     "weekTitle": "Termini nastave",
     "sessionsEmpty": "Trenutačno nema slobodnih termina. Pišite prodavatelju — vrijeme se može dogovoriti u poruci.",
-    "sessionsWeekTitle": "Radno vrijeme"
+    "sessionsWeekTitle": "Radno vrijeme",
+    "session": {
+      "ticket": {
+        "title": "Potvrda termina",
+        "state": {
+          "cancelledBySeller": "Prodavatelj je otkazao ovaj termin"
+        },
+        "badge": {
+          "cancelledBySeller": "Prodavatelj je otkazao ovaj termin"
+        }
+      },
+      "myBookings": {
+        "past": "Termin je prošao",
+        "reschedule": "Premjestiti na drugi termin",
+        "rescheduleHint": "Odaberite drugi slobodan termin iste ponude. Vaša potvrda ostaje ista. Jedno premještanje po rezervaciji.",
+        "wasMoved": "Premješteno s drugog termina — rezervaciju je moguće premjestiti jednom."
+      },
+      "mark": {
+        "tooEarly": "Prijava se otvara jedan sat prije termina."
+      },
+      "shareName": {
+        "on": "Osoba kod koje ste rezervirali vidi vaše ime.",
+        "off": "Osoba kod koje ste rezervirali vidi samo vaše korisničko ime."
+      }
+    }
   },
   "cabinetClasses": {
     "title": "Raspored satova",
@@ -11772,7 +11796,8 @@
         "series_empty": "Svi termini ove serije su već prošli",
         "live_url_invalid": "Poveznica prijenosa mora počinjati s https://.",
         "session_invalid": "Termin je prekratak ili je izvan radnog vremena: od 15 minuta, i mora stati između „od” i „do”.",
-        "slot_overlap": "Ovi se termini preklapaju s već otvorenima: jedna osoba po terminu — dvije rezervacije u isto vrijeme nisu moguće."
+        "slot_overlap": "Ovi se termini preklapaju s već otvorenima: jedna osoba po terminu — dvije rezervacije u isto vrijeme nisu moguće.",
+        "instructor_busy": "Osoba koju ste dodijelili već vodi nešto u tom terminu (ovdje ili u nekom drugom poslovanju) — odaberite drugi termin ili drugu osobu."
       },
       "capacityAny": "Nije ograničeno",
       "unlimited": "Mjesta nisu ograničena (samo online nastava)",
@@ -15556,7 +15581,8 @@
         "forbidden": "Nemate pravo upravljati rasporedom.",
         "offer_not_found": "Najprije spremite cijenu.",
         "session_invalid": "Termin je prekratak ili je izvan radnog vremena: od 15 minuta, i mora stati između „od” i „do”.",
-        "slot_overlap": "Ovi se termini preklapaju s već otvorenima: jedna osoba po terminu — dvije rezervacije u isto vrijeme nisu moguće."
+        "slot_overlap": "Ovi se termini preklapaju s već otvorenima: jedna osoba po terminu — dvije rezervacije u isto vrijeme nisu moguće.",
+        "instructor_busy": "Osoba koju ste dodijelili već vodi nešto u tom terminu (ovdje ili u nekom drugom poslovanju) — odaberite drugi termin ili drugu osobu."
       }
     },
     "back": "Natrag",

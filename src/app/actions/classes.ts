@@ -83,7 +83,8 @@ export type CreateSlotsReason =
   | "too_many_slots"
   | "live_url_invalid"
   | "session_invalid"
-  | "slot_overlap";
+  | "slot_overlap"
+  | "instructor_busy";
 
 /**
  * Поставить занятие или серию занятий.
@@ -211,6 +212,22 @@ export async function createClassSlots(input: {
       select: { startsAt: true, endsAt: true },
     });
     if (overlapsAny(slots, existing)) return { ok: false, reason: "slot_overlap" };
+  }
+  // Ведущий — общий ресурс всех предложений (после JF): один человек не ведёт два занятия
+  // и не принимает двух клиентов в одно время, в какой бы студии они ни стояли. Это факт,
+  // а не догадка. «Зал» общим ресурсом не считаем: точка — это адрес студии целиком, а не
+  // комната, и проверка по ней отвергала бы законное (два кабинета в одном доме).
+  if (input.instructorUserId) {
+    const busy = await prisma.classSlot.findMany({
+      where: {
+        instructorUserId: input.instructorUserId,
+        status: "SCHEDULED",
+        startsAt: { lt: slots[slots.length - 1].endsAt },
+        endsAt: { gt: slots[0].startsAt },
+      },
+      select: { startsAt: true, endsAt: true },
+    });
+    if (overlapsAny(slots, busy)) return { ok: false, reason: "instructor_busy" };
   }
 
   // Потолок считается до работы (приём BC): предприятие не должно узнавать о нём из

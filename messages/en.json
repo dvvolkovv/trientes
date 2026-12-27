@@ -11700,7 +11700,31 @@
     },
     "weekTitle": "Class times",
     "sessionsEmpty": "No free sessions right now. Write to the seller — the time can be agreed in a message.",
-    "sessionsWeekTitle": "Open hours"
+    "sessionsWeekTitle": "Open hours",
+    "session": {
+      "ticket": {
+        "title": "Appointment ticket",
+        "state": {
+          "cancelledBySeller": "The seller cancelled this appointment"
+        },
+        "badge": {
+          "cancelledBySeller": "The seller cancelled this appointment"
+        }
+      },
+      "myBookings": {
+        "past": "The appointment has passed",
+        "reschedule": "Move to another time",
+        "rescheduleHint": "Choose another free time of the same offer. Your ticket stays the same. One move per booking.",
+        "wasMoved": "Moved from another time — a booking can be moved once."
+      },
+      "mark": {
+        "tooEarly": "Check-in opens one hour before the appointment."
+      },
+      "shareName": {
+        "on": "The person you booked with sees your name.",
+        "off": "The person you booked with sees only your username."
+      }
+    }
   },
   "cabinetClasses": {
     "title": "Class schedule",
@@ -11772,7 +11796,8 @@
         "series_empty": "Every class of this series falls in the past",
         "live_url_invalid": "The stream link must start with https://.",
         "session_invalid": "The session is too short or longer than the open hours: from 15 minutes, and it must fit between “from” and “to”.",
-        "slot_overlap": "These sessions overlap with ones already open: one person per session — two bookings of the same time are impossible."
+        "slot_overlap": "These sessions overlap with ones already open: one person per session — two bookings of the same time are impossible.",
+        "instructor_busy": "The person you assigned is already leading something at this time (here or in another business) — pick another time or another person."
       },
       "capacityAny": "Not limited",
       "unlimited": "Places are not limited (online classes only)",
@@ -15556,7 +15581,8 @@
         "forbidden": "You have no right to manage the schedule.",
         "offer_not_found": "Save the price first.",
         "session_invalid": "The session is too short or longer than the open hours: from 15 minutes, and it must fit between “from” and “to”.",
-        "slot_overlap": "These sessions overlap with ones already open: one person per session — two bookings of the same time are impossible."
+        "slot_overlap": "These sessions overlap with ones already open: one person per session — two bookings of the same time are impossible.",
+        "instructor_busy": "The person you assigned is already leading something at this time (here or in another business) — pick another time or another person."
       }
     },
     "back": "Back",

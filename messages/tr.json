@@ -11700,7 +11700,31 @@
     },
     "weekTitle": "Ders saatleri",
     "sessionsEmpty": "Şu anda boş oturum yok. Satıcıya yaz — zamanı mesajla kararlaştırabilirsiniz.",
-    "sessionsWeekTitle": "Çalışma saatleri"
+    "sessionsWeekTitle": "Çalışma saatleri",
+    "session": {
+      "ticket": {
+        "title": "Randevu bileti",
+        "state": {
+          "cancelledBySeller": "Satıcı bu randevuyu iptal etti"
+        },
+        "badge": {
+          "cancelledBySeller": "Satıcı bu randevuyu iptal etti"
+        }
+      },
+      "myBookings": {
+        "past": "Randevu tarihi geçti",
+        "reschedule": "Başka bir zamana taşı",
+        "rescheduleHint": "Aynı teklifin başka bir boş zamanını seçin. Biletiniz aynı kalır. Her rezervasyon bir kez taşınabilir.",
+        "wasMoved": "Başka bir zamandan taşındı — bir rezervasyon bir kez taşınabilir."
+      },
+      "mark": {
+        "tooEarly": "Giriş, randevudan bir saat önce açılır."
+      },
+      "shareName": {
+        "on": "Randevu aldığınız kişi adınızı görür.",
+        "off": "Randevu aldığınız kişi yalnızca kullanıcı adınızı görür."
+      }
+    }
   },
   "cabinetClasses": {
     "title": "Ders programı",
@@ -11772,7 +11796,8 @@
         "series_empty": "Bu serideki tüm dersler geçmişte",
         "live_url_invalid": "Yayın bağlantısı https:// ile başlamalıdır.",
         "session_invalid": "Oturum çok kısa ya da çalışma saatlerinden uzun: en az 15 dakika olmalı ve “başlangıç” ile “bitiş” saatlerinin arasına sığmalı.",
-        "slot_overlap": "Bu oturumlar, zaten açık olanlarla çakışıyor: her oturuma bir kişi — aynı zaman için iki rezervasyon mümkün değil."
+        "slot_overlap": "Bu oturumlar, zaten açık olanlarla çakışıyor: her oturuma bir kişi — aynı zaman için iki rezervasyon mümkün değil.",
+        "instructor_busy": "Atadığınız kişi bu saatte (burada veya başka bir işletmede) zaten bir şey yürütüyor — başka bir saat veya başka bir kişi seçin."
       },
       "capacityAny": "Sınırlı değil",
       "unlimited": "Yerler sınırlı değil (yalnızca çevrimiçi dersler)",
@@ -15556,7 +15581,8 @@
         "forbidden": "Programı yönetme yetkiniz yok.",
         "offer_not_found": "Önce fiyatı kaydedin.",
         "session_invalid": "Oturum çok kısa ya da çalışma saatlerinden uzun: en az 15 dakika olmalı ve “başlangıç” ile “bitiş” saatlerinin arasına sığmalı.",
-        "slot_overlap": "Bu oturumlar, zaten açık olanlarla çakışıyor: her oturuma bir kişi — aynı zaman için iki rezervasyon mümkün değil."
+        "slot_overlap": "Bu oturumlar, zaten açık olanlarla çakışıyor: her oturuma bir kişi — aynı zaman için iki rezervasyon mümkün değil.",
+        "instructor_busy": "Atadığınız kişi bu saatte (burada veya başka bir işletmede) zaten bir şey yürütüyor — başka bir saat veya başka bir kişi seçin."
       }
     },
     "back": "Geri",

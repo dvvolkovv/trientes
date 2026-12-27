@@ -9,6 +9,8 @@ import { liveAccess, livePlatformLabel, opensMinutesOf } from "@/lib/classes/liv
 import { CabinetSectionShell } from "@/components/cabinet/section-shell";
 import { CancelBooking } from "@/components/classes/cancel-booking";
 import { RescheduleBooking } from "@/components/classes/reschedule-booking";
+import { sessionWord } from "@/lib/classes/session-words";
+import { sessionKind } from "@/lib/products/kinds";
 import { ShowTicket } from "@/components/classes/show-ticket";
 import { WaitlistEntryActions } from "@/components/classes/waitlist-entry";
 import { MessageStoreButton } from "@/components/customer-messages/message-store-button";
@@ -199,6 +201,7 @@ export default async function MyClassesPage({
             const platform = livePlatformLabel(slot.offer.livePlatform, slot.offer.livePlatformCustom);
             const bringWith = bringWithOf(slot.product);
             const openMin = opensMinutesOf(slot.offer);
+            const w = (key: string) => sessionWord(key, slot.product.kind);
             const state =
               row.status === "ATTENDED"
                 ? t("ticket.state.attended")
@@ -206,10 +209,10 @@ export default async function MyClassesPage({
                   ? t("ticket.state.noShow")
                   : row.status === "CANCELLED"
                     ? row.cancelledBySeller
-                      ? t("ticket.state.cancelledBySeller")
+                      ? t(w("ticket.state.cancelledBySeller"))
                       : t("ticket.state.cancelled")
                     : past
-                      ? t("myBookings.past")
+                      ? t(w("myBookings.past"))
                       : t("ticket.state.booked");
             return (
               <li key={row.id} className="rounded-[22px] border border-hairline bg-card p-4">
@@ -317,6 +320,7 @@ export default async function MyClassesPage({
                       shared={row.nameSharedAt !== null}
                       hasName={hasName}
                       locale={locale}
+                      session={sessionKind(slot.product.kind)}
                     />
                     {/* Контакты — согласие **студии**, а не записи (слайс GZ): отзыв
                         один и действует сразу у всех её занятий. Поэтому переключатель
@@ -376,7 +380,7 @@ export default async function MyClassesPage({
                 {/* Перенос записи (слайс EJ): запись, билет и посещение абонемента те же,
                     меняется занятие. Только пока отмена своевременна и только один раз. */}
                 {row.movedFromSlotId ? (
-                  <p className="mt-1 text-[12.5px] text-muted">{t("myBookings.wasMoved")}</p>
+                  <p className="mt-1 text-[12.5px] text-muted">{t(w("myBookings.wasMoved"))}</p>
                 ) : null}
                 {/* Кнопки переноса нет, а почему — сказано словами: исчезнувшее действие
                     без объяснения читается как «ничего не произошло» (дефект, который
@@ -471,6 +475,7 @@ export default async function MyClassesPage({
                       <div className="mt-2">
                         <RescheduleBooking
                           bookingId={row.id}
+                          session={sessionKind(slot.product.kind)}
                           options={(targets.get(row.id) ?? []).map((o) => {
                             const at = formatSlotTime({ ...o }, locale);
                             return { id: o.id, label: `${at.day} · ${at.time}` };
