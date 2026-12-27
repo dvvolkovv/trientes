@@ -8092,10 +8092,12 @@
     "titleServices": "Serviços e aulas",
     "subtitleServices": "Aulas, passes e serviços do seu negócio.",
     "createClass": "Nova aula",
-    "createOther": "Outro item: passe, serviço, produto",
+    "createOther": "Outro item: mercadorias, item digital e mais",
     "emptyServices": "Nenhuma aula ou serviço ainda.",
     "openComposer": "Abrir o ecrã da aula: preço, horários da aula, pagamento",
-    "createPass": "Novo passe"
+    "createPass": "Novo passe",
+    "createService": "Novo serviço ou aluguer",
+    "openComposerService": "Abrir o ecrã de serviço: preço, pagamento, publicação"
   },
   "scanner": {
     "open": "Digitalizar",
@@ -15427,22 +15429,27 @@
       "kindClass": "Aula em grupo",
       "kindClassHint": "Vagas em uma agenda: aula, treino, workshop",
       "kindOther": "Outra coisa",
-      "kindOtherHint": "Passe, atendimento individual ou aluguel de sala — o assistente geral",
+      "kindOtherHint": "Mercadorias, um item digital e mais — o assistente geral",
       "noOwnQuestion": "Sem pergunta de “de quem é o produto”: a própria empresa presta o serviço.",
       "needRubric": "Escolha a modalidade e o estilo acima.",
       "kindPass": "Passe",
-      "kindPassHint": "Várias visitas por um preço só"
+      "kindPassHint": "Várias visitas por um preço só",
+      "kindService": "Serviço individual",
+      "kindServiceHint": "Massagem, consulta, reparo — para uma pessoa",
+      "kindBooking": "Aluguer",
+      "kindBookingHint": "Um quarto, um campo ou equipamento por hora",
+      "needCategory": "Escolha o grupo do catálogo acima."
     },
     "look": {
       "title": "Como fica",
       "hint": "Fotos, nome, descrição",
       "summary": "{name} · fotos: {photos}",
       "needPhoto": "Adicione pelo menos uma foto — a primeira fica como capa.",
-      "needName": "Dê um nome à aula."
+      "needName": "Dê um nome."
     },
     "details": {
       "title": "Detalhes",
-      "hint": "Nível, o que levar e outros campos desta direção",
+      "hint": "Campos desse tipo de item: nível, duração e outros",
       "durationNote": "A duração de cada aula é definida pelo seu horário “de — até” na agenda.",
       "summary": "Campos preenchidos: {count}"
     },
@@ -15571,6 +15578,34 @@
       "publishDone": "Publicado · à venda",
       "publishDoneLong": "O passe está publicado e à venda.",
       "publishCard": "Abrir o cartão do passe"
+    },
+    "titleService": "Novo serviço",
+    "subtitleService": "Um serviço individual é vendido, não reservado em uma agenda: seção por seção — o que é, como é, o preço e como é pago.",
+    "titleBooking": "Novo aluguer",
+    "subtitleBooking": "Aluguer de um quarto, um campo ou equipamento por hora. Secção por secção: o que é, como é, o preço e como é pago.",
+    "service": {
+      "price": "Preço do serviço",
+      "hint": "O preço de um serviço",
+      "summary": "{price} por serviço",
+      "priceNote": "Ainda não há calendário de reservas para serviços: o comprador paga e combina o horário consigo por mensagem.",
+      "tillHint": "O caixa emite o recibo. O dinheiro passa fora da plataforma.",
+      "onlineOn": "O botão «Comprar»: o comprador paga pelo seu link, o dinheiro vai para a sua carteira.",
+      "publishDoneLong": "O serviço está publicado e à venda.",
+      "publishCard": "Abrir o cartão do serviço"
+    },
+    "booking": {
+      "price": "Preço por hora",
+      "hint": "O preço de uma hora",
+      "summary": "{price} por hora",
+      "priceNote": "Ainda não há grelha de reservas: o comprador paga pelas horas e combina o horário consigo por mensagem.",
+      "publishDoneLong": "O aluguer está publicado e à venda.",
+      "publishCard": "Abrir o cartão do aluguer"
+    },
+    "sold": {
+      "publishHint": "Como o comprador verá isso",
+      "publishPreview": "Abrir a página como o comprador a vê",
+      "previewTitle": "Como um comprador vê isso",
+      "previewName": "Nome"
     }
   },
   "payoutGuard": {

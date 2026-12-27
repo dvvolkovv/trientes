@@ -16,7 +16,16 @@ import { imageUsage } from "@/lib/products/image-jobs";
 import { weekSummary } from "@/lib/classes/time-blocks";
 import { specialistDisplayName } from "@/lib/specialists/read";
 import { CabinetBackButton } from "@/components/cabinet/back-button";
-import { ServiceComposer } from "@/components/product/service-composer";
+import { ServiceComposer, type ComposerKind } from "@/components/product/service-composer";
+
+const COMPOSER_KINDS = ["CLASS", "PASS", "SERVICE", "BOOKING"] as const;
+/** Заголовок и подпись экрана по виду: «Новое занятие», «Новый абонемент», «Новая услуга», «Новая аренда». */
+const TITLE_KEY: Record<ComposerKind, { title: string; subtitle: string }> = {
+  CLASS: { title: "title", subtitle: "subtitle" },
+  PASS: { title: "titlePass", subtitle: "subtitlePass" },
+  SERVICE: { title: "titleService", subtitle: "subtitleService" },
+  BOOKING: { title: "titleBooking", subtitle: "subtitleBooking" },
+};
 
 export const dynamic = "force-dynamic";
 
@@ -42,11 +51,16 @@ export default async function NewServicePage({
   // Занятие заводит тот, кто ведёт паспорта, цену и расписание: без любого из трёх путь
   // встал бы на середине (правило BI — дверь, которая никуда не ведёт, хуже отказа).
   const draftRow = sp.draft
-    ? await prisma.product.findFirst({ where: { id: sp.draft, deletedAt: null, kind: { in: ["CLASS", "PASS"] } } })
+    ? await prisma.product.findFirst({ where: { id: sp.draft, deletedAt: null, kind: { in: [...COMPOSER_KINDS] } } })
     : null;
   // Абонемент (слайс JD) — второй вид этого экрана. Вид черновика сильнее адреса: у
   // заведённой позиции свой тип, и `?kind=` его не переписывает.
-  const kind: "CLASS" | "PASS" = draftRow ? (draftRow.kind as "CLASS" | "PASS") : sp.kind === "PASS" ? "PASS" : "CLASS";
+  // Услуга и аренда (слайс JE) — третий и четвёртый виды того же экрана.
+  const kind: ComposerKind = draftRow
+    ? (draftRow.kind as ComposerKind)
+    : (COMPOSER_KINDS as readonly string[]).includes(sp.kind ?? "")
+      ? (sp.kind as ComposerKind)
+      : "CLASS";
   // Занятие заводит тот, кто ведёт паспорта, цену и расписание; абонементу расписание не
   // нужно — без любого нужного права путь встал бы на середине (правило BI).
   if (
@@ -120,12 +134,12 @@ export default async function NewServicePage({
           {t("crumb")}
         </Link>
         <span className="mx-2">/</span>
-        <span>{draft ? draft.name : t(kind === "PASS" ? "titlePass" : "title")}</span>
+        <span>{draft ? draft.name : t(TITLE_KEY[kind].title as never)}</span>
       </nav>
       <header className="mb-6">
         <div className="num mb-2 text-[11px] uppercase tracking-[0.3em] text-muted">{company.displayName}</div>
-        <h1 className="text-[26px] font-bold tracking-[-0.03em] sm:text-[32px]">{draft ? draft.name : t(kind === "PASS" ? "titlePass" : "title")}</h1>
-        <p className="mt-2 text-sm text-muted">{t(kind === "PASS" ? "subtitlePass" : "subtitle")}</p>
+        <h1 className="text-[26px] font-bold tracking-[-0.03em] sm:text-[32px]">{draft ? draft.name : t(TITLE_KEY[kind].title as never)}</h1>
+        <p className="mt-2 text-sm text-muted">{t(TITLE_KEY[kind].subtitle as never)}</p>
       </header>
       {listed ? (
         <ServiceComposer

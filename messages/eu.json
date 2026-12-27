@@ -8093,10 +8093,12 @@
     "titleServices": "Zerbitzuak eta eskolak",
     "subtitleServices": "Zure negozioaren eskolak, bonuak eta zerbitzuak.",
     "createClass": "Eskola berria",
-    "createOther": "Beste elementu bat: bonua, zerbitzua, produktu",
+    "createOther": "Beste elementu bat: ondasunak, produktu digitala eta gehiago",
     "emptyServices": "Oraindik ez dago eskolarik edo zerbitzurik.",
     "openComposer": "Ireki eskolaren pantaila: prezioa, eskolaren ordutegiak, ordainketa",
-    "createPass": "Bono berria"
+    "createPass": "Bono berria",
+    "createService": "Zerbitzu edo alokairu berria",
+    "openComposerService": "Ireki zerbitzu-pantaila: prezioa, ordainketa, argitaratzea"
   },
   "scanner": {
     "open": "Eskaneatu",
@@ -15429,22 +15431,27 @@
       "kindClass": "Talde-eskola",
       "kindClassHint": "Ordutegiko lekuak: eskola, entrenamendua, tailerra",
       "kindOther": "Beste zerbait",
-      "kindOtherHint": "Bonua, banakako zerbitzua edo gela-alokairua — laguntzaile orokorra",
+      "kindOtherHint": "Ondasunak, produktu digitala eta gehiago — morroi orokorra",
       "noOwnQuestion": "Ez dago “noren produktua” galderarik: zerbitzua zuek ematen duzue.",
       "needRubric": "Hautatu goian norabidea eta estiloa.",
       "kindPass": "Bonua",
-      "kindPassHint": "Bisita batzuk prezio bakarrean"
+      "kindPassHint": "Bisita batzuk prezio bakarrean",
+      "kindService": "Banakako zerbitzua",
+      "kindServiceHint": "Masajea, kontsulta, konponketa — pertsona bakarrarentzat",
+      "kindBooking": "Alokairua",
+      "kindBookingHint": "Gela bat, pista bat edo ekipamendua orduka",
+      "needCategory": "Aukeratu gaineko katalogo-taldea."
     },
     "look": {
       "title": "Itxura",
       "hint": "Argazkiak, izena, deskribapena",
       "summary": "{name} · argazkiak: {photos}",
       "needPhoto": "Gehitu gutxienez argazki bat — lehena azal bihurtuko da.",
-      "needName": "Eman izen bat eskolari."
+      "needName": "Eman izen bat."
     },
     "details": {
       "title": "Xehetasunak",
-      "hint": "Maila, zer eraman eta norabide honetako beste eremu batzuk",
+      "hint": "Elementu mota honen eremuak: maila, iraupena eta beste batzuk",
       "durationNote": "Eskola bakoitzaren iraupena ordutegiko “noiztik — noiz arte” orduen arabera ezartzen da.",
       "summary": "Bete diren eremuak: {count}"
     },
@@ -15573,6 +15580,34 @@
       "publishDone": "Argitaratuta · salgai",
       "publishDoneLong": "Bonua argitaratuta dago eta salgai.",
       "publishCard": "Ireki bonuaren txartela"
+    },
+    "titleService": "Zerbitzu berria",
+    "subtitleService": "Banakako zerbitzua saltzen da, ez da egutegian erreserbatzen: atalez atal — zer den, nola dirudien, prezioa eta nola ordaintzen den.",
+    "titleBooking": "Alokairu berria",
+    "subtitleBooking": "Gela, pista edo ekipamendua orduka alokatzea. Atalez atal: zer den, nola dirudien, prezioa eta nola ordaintzen den.",
+    "service": {
+      "price": "Zerbitzuaren prezioa",
+      "hint": "Zerbitzu bakar baten prezioa",
+      "summary": "{price} zerbitzuko",
+      "priceNote": "Oraindik ez dago erreserba-egutegirik zerbitzuentzat: erosleak ordaindu egiten du eta zurekin adosten du ordua mezu bidez.",
+      "tillHint": "Kutxak tiketaren idazketa egiten du. Dirua plataformatik kanpo doa.",
+      "onlineOn": "«Erosi» botoia: erosleak zure estekaren bidez ordaintzen du, dirua zure zorrorako doa.",
+      "publishDoneLong": "Zerbitzua argitaratuta dago eta salgai dago.",
+      "publishCard": "Ireki zerbitzu-txartela"
+    },
+    "booking": {
+      "price": "Orduko prezioa",
+      "hint": "Ordu bakar baten prezioa",
+      "summary": "{price} orduko",
+      "priceNote": "Oraindik ez dago erreserba-saretarik: erosleak orduak ordaintzen ditu eta zurekin adosten du ordua mezu bidez.",
+      "publishDoneLong": "Alokairua argitaratuta dago eta salgai dago.",
+      "publishCard": "Ireki alokairu-txartela"
+    },
+    "sold": {
+      "publishHint": "Erosleak nola ikusiko duen",
+      "publishPreview": "Ireki orria erosleak ikusten duen bezala",
+      "previewTitle": "Erosle batek nola ikusten duen",
+      "previewName": "Izena"
     }
   },
   "payoutGuard": {

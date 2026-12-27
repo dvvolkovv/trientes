@@ -8093,10 +8093,12 @@
     "titleServices": "服务和课程",
     "subtitleServices": "你的商家提供的课程、次卡和服务。",
     "createClass": "新建课程",
-    "createOther": "新增其他项目：次卡、服务、商品",
+    "createOther": "其他项目：商品、数字物品等",
     "emptyServices": "还没有任何课程或服务。",
     "openComposer": "打开课程页面：价格、上课时间、支付",
-    "createPass": "新通行证"
+    "createPass": "新通行证",
+    "createService": "新增服务或租赁",
+    "openComposerService": "打开服务页面：定价、收款、发布"
   },
   "scanner": {
     "open": "扫描",
@@ -15429,22 +15431,27 @@
       "kindClass": "团体课",
       "kindClassHint": "排进时间表的名额：课程、训练、工作坊",
       "kindOther": "其他类型",
-      "kindOtherHint": "次卡、一对一服务或场地租赁 — 通用向导",
+      "kindOtherHint": "商品、数字物品等——通用向导",
       "noOwnQuestion": "没有“谁的产品”这一问：由你们自己提供服务。",
       "needRubric": "请在上方选择方向和风格。",
       "kindPass": "通行证",
-      "kindPassHint": "多次使用一次付费"
+      "kindPassHint": "多次使用一次付费",
+      "kindService": "一对一服务",
+      "kindServiceHint": "按摩、咨询、维修——面向单个顾客",
+      "kindBooking": "租赁",
+      "kindBookingHint": "按小时出租房间、场地或设备",
+      "needCategory": "请在上方选择目录分组。"
     },
     "look": {
       "title": "展示效果",
       "hint": "照片、名称、描述",
       "summary": "{name} · 照片：{photos}",
       "needPhoto": "请至少添加一张照片——第一张将作为封面。",
-      "needName": "请为该课程起一个名称。"
+      "needName": "请给它起个名字。"
     },
     "details": {
       "title": "详细信息",
-      "hint": "等级、需携带物品以及该方向的其他字段",
+      "hint": "该类项目的字段：等级、时长等",
       "durationNote": "每节课的时长由日程表中的“开始—结束”时间决定。",
       "summary": "已填写字段数：{count}"
     },
@@ -15573,6 +15580,34 @@
       "publishDone": "已发布 · 在售",
       "publishDoneLong": "该通证已发布并在售。",
       "publishCard": "打开通证卡片"
+    },
+    "titleService": "新增服务",
+    "subtitleService": "一对一服务是直接售卖的，而不是排入日程预订：分步骤说明——是什么、如何展示、价格以及如何收款。",
+    "titleBooking": "新增租赁",
+    "subtitleBooking": "按小时出租房间、场地或设备。分步骤说明：是什么、如何展示、价格以及如何收款。",
+    "service": {
+      "price": "服务价格",
+      "hint": "单次服务的价格",
+      "summary": "{price} 每次服务",
+      "priceNote": "服务暂不支持预订日历：买家先付款，再通过站内消息和你约定时间。",
+      "tillHint": "收银台开具收据。资金不经过平台。",
+      "onlineOn": "“购买”按钮：买家通过你的链接付款，资金直接进入你的钱包。",
+      "publishDoneLong": "服务已发布并开始销售。",
+      "publishCard": "打开服务卡片"
+    },
+    "booking": {
+      "price": "每小时价格",
+      "hint": "单小时的价格",
+      "summary": "{price} 每小时",
+      "priceNote": "目前尚无预订时间表：买家先付小时数，再通过站内消息和你约定时间。",
+      "publishDoneLong": "租赁项目已发布并开始销售。",
+      "publishCard": "打开租赁卡片"
+    },
+    "sold": {
+      "publishHint": "买家将如何看到它",
+      "publishPreview": "以买家的视角打开页面",
+      "previewTitle": "买家看到的页面",
+      "previewName": "名称"
     }
   },
   "payoutGuard": {

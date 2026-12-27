@@ -8093,10 +8093,12 @@
     "titleServices": "Servizi e lezioni",
     "subtitleServices": "Lezioni, abbonamenti e servizi della tua attività.",
     "createClass": "Nuova lezione",
-    "createOther": "Altro elemento: abbonamento, servizio, beni",
+    "createOther": "Altro articolo: beni, articolo digitale e altro",
     "emptyServices": "Nessuna lezione o servizio al momento.",
     "openComposer": "Apri la schermata della lezione: prezzo, orari della lezione, pagamento",
-    "createPass": "Nuovo abbonamento"
+    "createPass": "Nuovo abbonamento",
+    "createService": "Nuovo servizio o noleggio",
+    "openComposerService": "Apri la schermata del servizio: prezzo, pagamento, pubblicazione"
   },
   "scanner": {
     "open": "Scansiona",
@@ -15429,22 +15431,27 @@
       "kindClass": "Lezione di gruppo",
       "kindClassHint": "Posti in un programma: lezione, allenamento, workshop",
       "kindOther": "Altro",
-      "kindOtherHint": "Abbonamento, servizio one-to-one o affitto di sala — la procedura guidata generica",
+      "kindOtherHint": "Beni, un articolo digitale e altro — la procedura guidata generale",
       "noOwnQuestion": "Nessuna domanda “di chi è il prodotto”: fornite il servizio direttamente voi.",
       "needRubric": "Scegli sopra la direzione e lo stile.",
       "kindPass": "Abbonamento",
-      "kindPassHint": "Più ingressi a un unico prezzo"
+      "kindPassHint": "Più ingressi a un unico prezzo",
+      "kindService": "Servizio one-to-one",
+      "kindServiceHint": "Massaggio, consulenza, riparazione — per una persona",
+      "kindBooking": "Noleggio",
+      "kindBookingHint": "Una stanza, un campo o attrezzatura a ore",
+      "needCategory": "Scegli il gruppo di catalogo qui sopra."
     },
     "look": {
       "title": "Come appare",
       "hint": "Foto, nome, descrizione",
       "summary": "{name} · foto: {photos}",
       "needPhoto": "Aggiungi almeno una foto — la prima diventa la copertina.",
-      "needName": "Dai un nome alla lezione."
+      "needName": "Dagli un nome."
     },
     "details": {
       "title": "Dettagli",
-      "hint": "Livello, cosa portare e altri campi di questo indirizzo",
+      "hint": "Campi per questo tipo di articolo: livello, durata e altri",
       "durationNote": "La durata di ogni lezione è determinata dal suo orario \"da — a\" nel calendario.",
       "summary": "Campi compilati: {count}"
     },
@@ -15573,6 +15580,34 @@
       "publishDone": "Pubblicato · in vendita",
       "publishDoneLong": "L'abbonamento è pubblicato e in vendita.",
       "publishCard": "Apri la scheda dell'abbonamento"
+    },
+    "titleService": "Nuovo servizio",
+    "subtitleService": "Un servizio one-to-one viene venduto, non prenotato in un calendario: sezione per sezione — che cos’è, come appare, il prezzo e come viene pagato.",
+    "titleBooking": "Nuovo noleggio",
+    "subtitleBooking": "Noleggio di una stanza, un campo o attrezzatura a ore. Sezione per sezione: che cos’è, come appare, il prezzo e come viene pagato.",
+    "service": {
+      "price": "Prezzo del servizio",
+      "hint": "Il prezzo di un servizio",
+      "summary": "{price} per servizio",
+      "priceNote": "Non c’è ancora un calendario per i servizi: l’acquirente paga e concorda l’orario con te in un messaggio.",
+      "tillHint": "Il registratore emette lo scontrino. I soldi passano fuori dalla piattaforma.",
+      "onlineOn": "Il pulsante «Compra»: l’acquirente paga tramite il tuo link, i soldi vanno al tuo portafoglio.",
+      "publishDoneLong": "Il servizio è pubblicato e in vendita.",
+      "publishCard": "Apri la scheda del servizio"
+    },
+    "booking": {
+      "price": "Prezzo orario",
+      "hint": "Il prezzo di un’ora",
+      "summary": "{price} all’ora",
+      "priceNote": "Non c’è ancora una griglia di prenotazione: l’acquirente paga le ore e concorda l’orario con te in un messaggio.",
+      "publishDoneLong": "Il noleggio è pubblicato e in vendita.",
+      "publishCard": "Apri la scheda del noleggio"
+    },
+    "sold": {
+      "publishHint": "Come lo vedrà l'acquirente",
+      "publishPreview": "Apri la pagina come la vede un acquirente",
+      "previewTitle": "Come lo vede un acquirente",
+      "previewName": "Nome"
     }
   },
   "payoutGuard": {

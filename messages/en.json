@@ -8093,10 +8093,12 @@
     "titleServices": "Services and classes",
     "subtitleServices": "Classes, passes and services of your business.",
     "createClass": "New class",
-    "createOther": "Another item: pass, service, goods",
+    "createOther": "Another item: goods, digital item and more",
     "emptyServices": "No classes or services yet.",
     "openComposer": "Open the class screen: price, class times, payment",
-    "createPass": "New pass"
+    "createPass": "New pass",
+    "createService": "New service or rental",
+    "openComposerService": "Open the service screen: price, payment, publishing"
   },
   "scanner": {
     "open": "Scan",
@@ -15429,22 +15431,27 @@
       "kindClass": "Group class",
       "kindClassHint": "Places in a schedule: lesson, training, workshop",
       "kindOther": "Something else",
-      "kindOtherHint": "Pass, one-to-one service or room rental — the general wizard",
+      "kindOtherHint": "Goods, a digital item and more — the general wizard",
       "noOwnQuestion": "No “whose product” question: you provide the service yourselves.",
       "needRubric": "Choose the direction and the style above.",
       "kindPass": "Pass",
-      "kindPassHint": "Several visits for one price"
+      "kindPassHint": "Several visits for one price",
+      "kindService": "One-to-one service",
+      "kindServiceHint": "Massage, consultation, repair — for one person",
+      "kindBooking": "Rental",
+      "kindBookingHint": "A room, a court or equipment by the hour",
+      "needCategory": "Choose the catalogue group above."
     },
     "look": {
       "title": "How it looks",
       "hint": "Photos, name, description",
       "summary": "{name} · photos: {photos}",
       "needPhoto": "Add at least one photo — the first one becomes the cover.",
-      "needName": "Give the class a name."
+      "needName": "Give it a name."
     },
     "details": {
       "title": "Details",
-      "hint": "Level, what to bring and other fields of this direction",
+      "hint": "Fields of this kind of item: level, duration and others",
       "durationNote": "Each class's length is set by its “from — to” time in the schedule.",
       "summary": "Fields filled: {count}"
     },
@@ -15573,6 +15580,34 @@
       "publishDone": "Published · on sale",
       "publishDoneLong": "The pass is published and on sale.",
       "publishCard": "Open the pass card"
+    },
+    "titleService": "New service",
+    "subtitleService": "A one-to-one service is sold, not booked into a schedule: section by section — what it is, how it looks, the price and how it is paid.",
+    "titleBooking": "New rental",
+    "subtitleBooking": "Renting a room, a court or equipment by the hour. Section by section: what it is, how it looks, the price and how it is paid.",
+    "service": {
+      "price": "Price of the service",
+      "hint": "The price of one service",
+      "summary": "{price} per service",
+      "priceNote": "There is no booking calendar for services yet: the buyer pays and agrees the time with you in a message.",
+      "tillHint": "The till writes the receipt. The money goes past the platform.",
+      "onlineOn": "The «Buy» button: the buyer pays by your link, the money goes to your wallet.",
+      "publishDoneLong": "The service is published and on sale.",
+      "publishCard": "Open the service card"
+    },
+    "booking": {
+      "price": "Price per hour",
+      "hint": "The price of one hour",
+      "summary": "{price} per hour",
+      "priceNote": "There is no booking grid yet: the buyer pays for the hours and agrees the time with you in a message.",
+      "publishDoneLong": "The rental is published and on sale.",
+      "publishCard": "Open the rental card"
+    },
+    "sold": {
+      "publishHint": "How the buyer will see it",
+      "publishPreview": "Open the page as a buyer sees it",
+      "previewTitle": "How a buyer sees it",
+      "previewName": "Name"
     }
   },
   "payoutGuard": {

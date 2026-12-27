@@ -38,7 +38,7 @@ import { emptyOfferInitial } from "@/lib/products/offer-defaults";
 import { ProductForm } from "@/components/product/product-form";
 import { ProductWizard, type WizardTarget } from "@/components/product/wizard";
 import { offerInitialFromRow } from "@/lib/products/offer-initial";
-import { classesComposerOpen, opensInComposer, servicesFirst } from "@/lib/products/section-kind";
+import { classesComposerOpen, opensInComposer, servicesComposerOpen, servicesFirst } from "@/lib/products/section-kind";
 import { imageAiEnabled } from "@/lib/products/image-ai";
 import { imageUsage } from "@/lib/products/image-jobs";
 import { readWarehouses } from "@/lib/warehouse/read";
@@ -696,11 +696,12 @@ export default async function CompanyProductEditor({
       {product &&
       gate === "direct" &&
       canEditSection(permissions, "pricing") &&
-      canEditSection(permissions, "classes") &&
-      classesComposerOpen(company.activities) &&
+      (product.kind === "SERVICE" || product.kind === "BOOKING"
+        ? servicesComposerOpen(company.activities)
+        : canEditSection(permissions, "classes") && classesComposerOpen(company.activities)) &&
       opensInComposer({ kind: product.kind, parentId: product.parentId, variantCount: variants.length }) ? (
         <Link href={`${companyBase}/services/new?draft=${product.id}`} className={`${ADMIN_BUTTON} mb-6`}>
-          {t("openComposer")}
+          {t(product.kind === "SERVICE" || product.kind === "BOOKING" ? "openComposerService" : "openComposer")}
         </Link>
       ) : null}
 

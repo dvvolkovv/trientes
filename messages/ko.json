@@ -8093,10 +8093,12 @@
     "titleServices": "서비스 및 클래스",
     "subtitleServices": "비즈니스의 클래스, 이용권 및 서비스.",
     "createClass": "새 클래스",
-    "createOther": "다른 항목: 이용권, 서비스, 상품",
+    "createOther": "다른 상품: 실물, 디지털 아이템 등",
     "emptyServices": "아직 등록된 수업이나 서비스가 없습니다.",
     "openComposer": "수업 화면 열기: 가격, 수업 시간, 결제",
-    "createPass": "새 이용권"
+    "createPass": "새 이용권",
+    "createService": "새 서비스 또는 대여",
+    "openComposerService": "서비스 화면 열기: 가격, 결제, 공개 설정"
   },
   "scanner": {
     "open": "스캔",
@@ -15429,22 +15431,27 @@
       "kindClass": "그룹 클래스",
       "kindClassHint": "일정에 들어가는 자리: 레슨, 트레이닝, 워크숍",
       "kindOther": "기타",
-      "kindOtherHint": "이용권, 1:1 서비스 또는 룸 대여 — 일반용 마법사",
+      "kindOtherHint": "실물, 디지털 아이템 등 — 일반 마법사",
       "noOwnQuestion": "“누구의 상품인지” 질문이 없습니다: 귀하가 직접 서비스를 제공합니다.",
       "needRubric": "위에서 분야와 스타일을 선택하세요.",
       "kindPass": "이용권",
-      "kindPassHint": "여러 번 방문을 한 번에 결제"
+      "kindPassHint": "여러 번 방문을 한 번에 결제",
+      "kindService": "1:1 서비스",
+      "kindServiceHint": "마사지, 상담, 수리 — 한 사람을 위한 서비스",
+      "kindBooking": "대여",
+      "kindBookingHint": "시간 단위로 방, 코트, 장비를 빌려줄 때",
+      "needCategory": "위에서 카탈로그 그룹을 선택하세요."
     },
     "look": {
       "title": "표시 형태",
       "hint": "사진, 이름, 설명",
       "summary": "{name} · 사진: {photos}",
       "needPhoto": "사진을 최소 한 장 추가하세요 — 첫 번째 사진이 커버가 됩니다.",
-      "needName": "수업 이름을 입력하세요."
+      "needName": "이름을 정해주세요."
     },
     "details": {
       "title": "세부정보",
-      "hint": "레벨, 준비물 및 이 방향의 다른 항목들",
+      "hint": "이 종류 아이템의 항목: 단계, 시간 등",
       "durationNote": "각 수업의 길이는 일정표의 “시작 — 종료” 시간으로 설정됩니다.",
       "summary": "입력된 필드: {count}"
     },
@@ -15573,6 +15580,34 @@
       "publishDone": "발행됨 · 판매 중",
       "publishDoneLong": "패스가 발행되어 판매 중입니다.",
       "publishCard": "패스 카드 열기"
+    },
+    "titleService": "새 서비스",
+    "subtitleService": "1:1 서비스는 일정에 예약되는 것이 아니라 판매됩니다. 구역별로 — 무엇인지, 어떻게 보이는지, 가격과 결제 방식.",
+    "titleBooking": "새 대여",
+    "subtitleBooking": "방, 코트, 장비를 시간 단위로 빌려줍니다. 구역별로: 무엇인지, 어떻게 보이는지, 가격과 결제 방식.",
+    "service": {
+      "price": "서비스 가격",
+      "hint": "서비스 1회 가격",
+      "summary": "서비스당 {price}",
+      "priceNote": "서비스에는 아직 예약 달력이 없습니다: 구매자가 먼저 결제하고, 메시지로 시간을 당신과 조율합니다.",
+      "tillHint": "포스기가 영수증을 발행합니다. 돈은 플랫폼을 거치지 않고 이동합니다.",
+      "onlineOn": "「구매」 버튼: 구매자가 당신의 링크로 결제하면, 돈은 당신 지갑으로 바로 들어갑니다.",
+      "publishDoneLong": "서비스가 공개되어 판매 중입니다.",
+      "publishCard": "서비스 카드 열기"
+    },
+    "booking": {
+      "price": "시간당 가격",
+      "hint": "1시간 가격",
+      "summary": "시간당 {price}",
+      "priceNote": "아직 예약 격자가 없습니다: 구매자가 시간을 계산해 결제하고, 메시지로 시간을 당신과 조율합니다.",
+      "publishDoneLong": "대여 상품이 공개되어 판매 중입니다.",
+      "publishCard": "대여 카드 열기"
+    },
+    "sold": {
+      "publishHint": "구매자가 어떻게 보게 되는지",
+      "publishPreview": "구매자 화면으로 페이지 열기",
+      "previewTitle": "구매자 화면 미리보기",
+      "previewName": "이름"
     }
   },
   "payoutGuard": {

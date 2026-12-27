@@ -8093,10 +8093,12 @@
     "titleServices": "Usluge i satovi",
     "subtitleServices": "Satovi, paketi i usluge vašeg poslovanja.",
     "createClass": "Novi sat",
-    "createOther": "Još jedna stavka: paket, usluga, roba",
+    "createOther": "Još jedan artikl: roba, digitalni predmet i drugo",
     "emptyServices": "Još nema tečajeva ili usluga.",
     "openComposer": "Otvoriti zaslon tečaja: cijena, termini tečaja, plaćanje",
-    "createPass": "Novi paket"
+    "createPass": "Novi paket",
+    "createService": "Nova usluga ili najam",
+    "openComposerService": "Otvoriti zaslon usluge: cijena, plaćanje, objava"
   },
   "scanner": {
     "open": "Skenirati",
@@ -15429,22 +15431,27 @@
       "kindClass": "Grupni sat",
       "kindClassHint": "Mjesta u rasporedu: lekcija, trening, radionica",
       "kindOther": "Nešto drugo",
-      "kindOtherHint": "Paket, individualna usluga ili najam prostora — opći čarobnjak",
+      "kindOtherHint": "Roba, digitalni predmet i drugo — opći čarobnjak",
       "noOwnQuestion": "Nema pitanja „čiji je proizvod“: uslugu pružate vi sami.",
       "needRubric": "Odabrati smjer i stil iznad.",
       "kindPass": "Paket",
-      "kindPassHint": "Više dolazaka po jednoj cijeni"
+      "kindPassHint": "Više dolazaka po jednoj cijeni",
+      "kindService": "Usluga jedan-na-jedan",
+      "kindServiceHint": "Masaža, konzultacije, popravak — za jednu osobu",
+      "kindBooking": "Najam",
+      "kindBookingHint": "Soba, teren ili oprema na sat",
+      "needCategory": "Odaberite grupu u katalogu iznad."
     },
     "look": {
       "title": "Kako izgleda",
       "hint": "Fotografije, naziv, opis",
       "summary": "{name} · fotografije: {photos}",
       "needPhoto": "Dodajte barem jednu fotografiju — prva postaje naslovna.",
-      "needName": "Dajte naziv ovoj radionici."
+      "needName": "Navedite naziv."
     },
     "details": {
       "title": "Detalji",
-      "hint": "Razina, što ponijeti i ostala polja za ovaj smjer",
+      "hint": "Polja za ovu vrstu artikla: razina, trajanje i druga",
       "durationNote": "Trajanje svakog tečaja određeno je vremenom „od — do” u rasporedu.",
       "summary": "Popunjena polja: {count}"
     },
@@ -15573,6 +15580,34 @@
       "publishDone": "Objavljeno · u prodaji",
       "publishDoneLong": "Propusnica je objavljena i u prodaji.",
       "publishCard": "Otvoriti karticu propusnice"
+    },
+    "titleService": "Nova usluga",
+    "subtitleService": "Usluga jedan-na-jedan se prodaje, ne rezervira u rasporedu: korak po korak — što je to, kako izgleda, cijena i kako se plaća.",
+    "titleBooking": "Novi najam",
+    "subtitleBooking": "Najam sobe, terena ili opreme na sat. Korak po korak: što je to, kako izgleda, cijena i kako se plaća.",
+    "service": {
+      "price": "Cijena usluge",
+      "hint": "Cijena jedne usluge",
+      "summary": "{price} po usluzi",
+      "priceNote": "Još nema kalendara za usluge: kupac plaća i dogovara termin s vama u poruci.",
+      "tillHint": "Blagajna izdaje račun. Novac prolazi mimo platforme.",
+      "onlineOn": "Gumb „Kupi”: kupac plaća putem vaše poveznice, novac ide u vaš novčanik.",
+      "publishDoneLong": "Usluga je objavljena i u prodaji.",
+      "publishCard": "Otvoriti karticu usluge"
+    },
+    "booking": {
+      "price": "Cijena po satu",
+      "hint": "Cijena jednog sata",
+      "summary": "{price} po satu",
+      "priceNote": "Još nema mreže rezervacija: kupac plaća sate i dogovara termin s vama u poruci.",
+      "publishDoneLong": "Najam je objavljen i u prodaji.",
+      "publishCard": "Otvoriti karticu najma"
+    },
+    "sold": {
+      "publishHint": "Kako će to vidjeti kupac",
+      "publishPreview": "Otvoriti stranicu onako kako je vidi kupac",
+      "previewTitle": "Kako to vidi kupac",
+      "previewName": "Naziv"
     }
   },
   "payoutGuard": {

@@ -8093,10 +8093,12 @@
     "titleServices": "Usługi i zajęcia",
     "subtitleServices": "Zajęcia, karnety i usługi Twojego biznesu.",
     "createClass": "Nowe zajęcia",
-    "createOther": "Inny element: karnet, usługa, towar",
+    "createOther": "Inny przedmiot: towary, produkt cyfrowy i więcej",
     "emptyServices": "Nie masz jeszcze żadnych zajęć ani usług.",
     "openComposer": "Otwórz ekran zajęć: cena, terminy zajęć, płatność",
-    "createPass": "Nowy karnet"
+    "createPass": "Nowy karnet",
+    "createService": "Nowa usługa lub wynajem",
+    "openComposerService": "Otwórz ekran usługi: cena, płatność, publikacja"
   },
   "scanner": {
     "open": "Skanuj",
@@ -15429,22 +15431,27 @@
       "kindClass": "Zajęcia grupowe",
       "kindClassHint": "Miejsca w grafiku: lekcja, trening, warsztat",
       "kindOther": "Coś innego",
-      "kindOtherHint": "Karnet, usługa jeden na jeden lub wynajem sali — ogólny kreator",
+      "kindOtherHint": "Towary, produkt cyfrowy i więcej — ogólny kreator",
       "noOwnQuestion": "Brak pytania „czyj produkt”: usługi świadczycie sami.",
       "needRubric": "Wybierz powyżej kierunek i styl.",
       "kindPass": "Karnet",
-      "kindPassHint": "Kilka wejść w jednej cenie"
+      "kindPassHint": "Kilka wejść w jednej cenie",
+      "kindService": "Usługa jeden na jeden",
+      "kindServiceHint": "Masaż, konsultacja, naprawa — dla jednej osoby",
+      "kindBooking": "Wynajem",
+      "kindBookingHint": "Pokój, kort lub sprzęt na godziny",
+      "needCategory": "Wybierz powyżej grupę katalogu."
     },
     "look": {
       "title": "Jak to wygląda",
       "hint": "Zdjęcia, nazwa, opis",
       "summary": "{name} · zdjęcia: {photos}",
       "needPhoto": "Dodaj przynajmniej jedno zdjęcie — pierwsze będzie okładką.",
-      "needName": "Nazwij te zajęcia."
+      "needName": "Nadaj nazwę."
     },
     "details": {
       "title": "Szczegóły",
-      "hint": "Poziom, co przynieść i inne pola tego kierunku",
+      "hint": "Pola tego typu przedmiotu: poziom, czas trwania i inne",
       "durationNote": "Długość każdych zajęć jest określona przez czas „od — do” w grafiku.",
       "summary": "Wypełnione pola: {count}"
     },
@@ -15573,6 +15580,34 @@
       "publishDone": "Opublikowano · w sprzedaży",
       "publishDoneLong": "Karnet jest opublikowany i w sprzedaży.",
       "publishCard": "Otwórz kartę karnetu"
+    },
+    "titleService": "Nowa usługa",
+    "subtitleService": "Usługa jeden na jeden jest sprzedawana, a nie rezerwowana w grafiku: krok po kroku — czym jest, jak wygląda, cena i sposób płatności.",
+    "titleBooking": "Nowy wynajem",
+    "subtitleBooking": "Wynajem pokoju, kortu lub sprzętu na godziny. Krok po kroku: czym jest, jak wygląda, cena i sposób płatności.",
+    "service": {
+      "price": "Cena usługi",
+      "hint": "Cena jednej usługi",
+      "summary": "{price} za usługę",
+      "priceNote": "Nie ma jeszcze kalendarza rezerwacji: kupujący płaci i ustala termin z Tobą w wiadomości.",
+      "tillHint": "Kasa wystawia paragon. Pieniądze omijają platformę.",
+      "onlineOn": "Przycisk „Kup”: kupujący płaci Twoim linkiem, pieniądze trafiają do Twojego portfela.",
+      "publishDoneLong": "Usługa jest opublikowana i w sprzedaży.",
+      "publishCard": "Otwórz kartę usługi"
+    },
+    "booking": {
+      "price": "Cena za godzinę",
+      "hint": "Cena jednej godziny",
+      "summary": "{price} za godzinę",
+      "priceNote": "Nie ma jeszcze siatki rezerwacji: kupujący płaci za godziny i ustala termin z Tobą w wiadomości.",
+      "publishDoneLong": "Wynajem jest opublikowany i w sprzedaży.",
+      "publishCard": "Otwórz kartę wynajmu"
+    },
+    "sold": {
+      "publishHint": "Jak kupujący to zobaczy",
+      "publishPreview": "Otwórz stronę tak, jak widzi ją kupujący",
+      "previewTitle": "Jak widzi to kupujący",
+      "previewName": "Nazwa"
     }
   },
   "payoutGuard": {

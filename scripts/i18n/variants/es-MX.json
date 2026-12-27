@@ -36,6 +36,7 @@
  "cabinetProducts.recallNotice.checkButton": "Ninguno de los lotes retirados está en mi estante",
  "cabinetProducts.origin.addMaterial": "Agregar material",
  "cabinetProducts.bulk.percentHint": "Cada producto cambia a partir de su propio precio, redondeado al centavo. La divisa y la unidad se mantienen.",
+ "cabinetProducts.createService": "Nuevo servicio o renta",
  "warehouses.error.produced_after_expiry": "La fecha de producción es posterior a la de caducidad.",
  "warehouses.lotExpiresAt": "Fecha de caducidad",
  "warehouses.lotExpires": "caducidad {date}",
@@ -75,5 +76,10 @@
  "employment.withdrawNotice": "Retirar el aviso previo",
  "cabinetReturns.error.period_closed": "El mes de este recibo está cerrado por el contador — vuelve a abrir el mes antes de aceptar la devolución.",
  "gift.acceptHint": "En cuanto lo aceptes, el boleto será tuyo y el QR de quien te lo dio dejará de funcionar.",
- "cardWizard.goal.biz.desc": "Una tienda, estudio o servicio con aparador y pagos."
+ "cardWizard.goal.biz.desc": "Una tienda, estudio o servicio con aparador y pagos.",
+ "serviceComposer.what.kindBooking": "Renta",
+ "serviceComposer.titleBooking": "Nueva renta",
+ "serviceComposer.subtitleBooking": "Renta de una habitación, una pista o equipo por horas. Sección por sección: qué es, cómo se ve, el precio y cómo se paga.",
+ "serviceComposer.booking.publishDoneLong": "La renta está publicada y a la venta.",
+ "serviceComposer.booking.publishCard": "Abrir la ficha de la renta"
 }

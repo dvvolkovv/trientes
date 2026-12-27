@@ -8093,10 +8093,12 @@
     "titleServices": "サービスとクラス",
     "subtitleServices": "あなたのビジネスのクラス、回数券、サービス。",
     "createClass": "新しいクラス",
-    "createOther": "ほかの項目: 回数券、サービス、商品",
+    "createOther": "別のアイテム：物品、デジタルアイテムなど",
     "emptyServices": "まだクラスやサービスがありません。",
     "openComposer": "クラス画面を開く：料金、クラス時間、支払い",
-    "createPass": "新しいパス"
+    "createPass": "新しいパス",
+    "createService": "新しいサービスまたはレンタル",
+    "openComposerService": "サービス画面を開く：価格、支払い、公開"
   },
   "scanner": {
     "open": "スキャン",
@@ -15429,22 +15431,27 @@
       "kindClass": "グループクラス",
       "kindClassHint": "スケジュール上の枠: レッスン、トレーニング、ワークショップ",
       "kindOther": "その他",
-      "kindOtherHint": "回数券、マンツーマンサービス、レンタルスペースなど — 汎用ウィザード",
+      "kindOtherHint": "物品、デジタルアイテムなど — 汎用ウィザード",
       "noOwnQuestion": "「だれの商品か」という質問はありません: あなた方自身がサービスを提供します。",
       "needRubric": "上で分野とスタイルを選択してください。",
       "kindPass": "パス",
-      "kindPassHint": "複数回分をまとめて支払う"
+      "kindPassHint": "複数回分をまとめて支払う",
+      "kindService": "一対一のサービス",
+      "kindServiceHint": "マッサージ、相談、修理など — 1人向け",
+      "kindBooking": "レンタル",
+      "kindBookingHint": "部屋、コート、機材などを時間単位で",
+      "needCategory": "上のカタロググループを選択してください。"
     },
     "look": {
       "title": "見た目",
       "hint": "写真、名前、説明",
       "summary": "{name} · 写真: {photos}",
       "needPhoto": "少なくとも1枚の写真を追加してください — 最初の写真がカバーになります。",
-      "needName": "クラスに名前を付けてください。"
+      "needName": "名前を付けてください。"
     },
     "details": {
       "title": "詳細",
-      "hint": "レベル、持ち物など、この方向性の項目",
+      "hint": "この種のアイテムの項目：レベル、所要時間など",
       "durationNote": "各クラスの長さは、スケジュール内の「開始〜終了」時刻で設定されます。",
       "summary": "入力済みの項目数: {count}"
     },
@@ -15573,6 +15580,34 @@
       "publishDone": "公開済み · 販売中",
       "publishDoneLong": "パスは公開され、販売中です。",
       "publishCard": "パスカードを開く"
+    },
+    "titleService": "新しいサービス",
+    "subtitleService": "一対一のサービスは、スケジュールに予約されるのではなく販売されます。セクションごとに：内容、見た目、価格、支払い方法。",
+    "titleBooking": "新しいレンタル",
+    "subtitleBooking": "部屋、コート、機材などを時間単位で貸し出します。セクションごとに：内容、見た目、価格、支払い方法。",
+    "service": {
+      "price": "サービスの価格",
+      "hint": "1回のサービスの価格",
+      "summary": "サービス1回あたり {price}",
+      "priceNote": "サービスにはまだ予約カレンダーがありません。購入者は支払いを行い、メッセージであなたと時間を調整します。",
+      "tillHint": "レジがレシートを発行します。お金はプラットフォームを経由しません。",
+      "onlineOn": "「購入」ボタン：購入者はあなたのリンクから支払い、お金はあなたのウォレットに入ります。",
+      "publishDoneLong": "サービスは公開され、販売中です。",
+      "publishCard": "サービスカードを開く"
+    },
+    "booking": {
+      "price": "1時間あたりの価格",
+      "hint": "1時間あたりの価格",
+      "summary": "1時間あたり {price}",
+      "priceNote": "まだ予約グリッドはありません。購入者は時間数分を支払い、メッセージであなたと時間を調整します。",
+      "publishDoneLong": "レンタルは公開され、販売中です。",
+      "publishCard": "レンタルカードを開く"
+    },
+    "sold": {
+      "publishHint": "購入者にどのように表示されるか",
+      "publishPreview": "購入者としてページを開く",
+      "previewTitle": "購入者からの見え方",
+      "previewName": "名前"
     }
   },
   "payoutGuard": {

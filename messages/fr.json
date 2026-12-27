@@ -8093,10 +8093,12 @@
     "titleServices": "Services et cours",
     "subtitleServices": "Cours, abonnements et services de votre entreprise.",
     "createClass": "Nouveau cours",
-    "createOther": "Autre élément : abonnement, service, produits",
+    "createOther": "Autre élément : marchandises, article numérique et plus",
     "emptyServices": "Pas encore de cours ni de services.",
     "openComposer": "Ouvrir l’écran de cours : prix, horaires des cours, paiement",
-    "createPass": "Nouveau pass"
+    "createPass": "Nouveau pass",
+    "createService": "Nouveau service ou location",
+    "openComposerService": "Ouvrir l’écran de service : prix, paiement, publication"
   },
   "scanner": {
     "open": "Scanner",
@@ -15429,22 +15431,27 @@
       "kindClass": "Cours collectif",
       "kindClassHint": "Places dans un planning : cours, entraînement, atelier",
       "kindOther": "Autre chose",
-      "kindOtherHint": "Abonnement, service individuel ou location de salle — l’assistant général",
+      "kindOtherHint": "Marchandises, article numérique et plus — l’assistant général",
       "noOwnQuestion": "Pas de question « à qui appartient le produit » : vous fournissez le service vous‑mêmes.",
       "needRubric": "Choisissez la direction et le style ci-dessus.",
       "kindPass": "Pass",
-      "kindPassHint": "Plusieurs visites pour un même prix"
+      "kindPassHint": "Plusieurs visites pour un même prix",
+      "kindService": "Service individuel",
+      "kindServiceHint": "Massage, consultation, réparation — pour une personne",
+      "kindBooking": "Location",
+      "kindBookingHint": "Une chambre, un terrain ou du matériel à l’heure",
+      "needCategory": "Choisissez le groupe de catalogue ci-dessus."
     },
     "look": {
       "title": "Apparence",
       "hint": "Photos, nom, description",
       "summary": "{name} · photos : {photos}",
       "needPhoto": "Ajoutez au moins une photo — la première deviendra la couverture.",
-      "needName": "Donnez un nom au cours."
+      "needName": "Donnez-lui un nom."
     },
     "details": {
       "title": "Détails",
-      "hint": "Niveau, quoi apporter et autres champs pour cette direction",
+      "hint": "Champs pour ce type d’élément : niveau, durée et autres",
       "durationNote": "La durée de chaque cours est déterminée par son horaire « de — à » dans le planning.",
       "summary": "Champs remplis : {count}"
     },
@@ -15573,6 +15580,34 @@
       "publishDone": "Publié · en vente",
       "publishDoneLong": "Le pass est publié et en vente.",
       "publishCard": "Ouvrir la carte du pass"
+    },
+    "titleService": "Nouveau service",
+    "subtitleService": "Un service individuel se vend, il n’est pas réservé dans un planning : section par section — ce que c’est, son apparence, le prix et le mode de paiement.",
+    "titleBooking": "Nouvelle location",
+    "subtitleBooking": "Location d’une chambre, d’un terrain ou de matériel à l’heure. Section par section : ce que c’est, son apparence, le prix et le mode de paiement.",
+    "service": {
+      "price": "Prix du service",
+      "hint": "Le prix d’un service",
+      "summary": "{price} par service",
+      "priceNote": "Il n’y a pas encore de calendrier de réservation pour les services : l’acheteur paie et convient de l’heure avec vous par message.",
+      "tillHint": "La caisse émet le reçu. L’argent ne passe pas par la plateforme.",
+      "onlineOn": "Le bouton « Acheter » : l’acheteur paie via votre lien, l’argent va sur votre portefeuille.",
+      "publishDoneLong": "Le service est publié et en vente.",
+      "publishCard": "Ouvrir la fiche du service"
+    },
+    "booking": {
+      "price": "Prix par heure",
+      "hint": "Le prix d’une heure",
+      "summary": "{price} par heure",
+      "priceNote": "Il n’y a pas encore de grille de réservation : l’acheteur paie les heures et convient de l’heure avec vous par message.",
+      "publishDoneLong": "La location est publiée et en vente.",
+      "publishCard": "Ouvrir la fiche de la location"
+    },
+    "sold": {
+      "publishHint": "Comment l’acheteur le verra",
+      "publishPreview": "Ouvrir la page telle que l’acheteur la voit",
+      "previewTitle": "Comment un acheteur le voit",
+      "previewName": "Nom"
     }
   },
   "payoutGuard": {

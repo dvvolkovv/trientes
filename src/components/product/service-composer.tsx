@@ -7,7 +7,7 @@ import { useTranslations } from "next-intl";
 import { createProduct, publishPreflight, updateProduct } from "@/app/actions/products";
 import { saveOffer } from "@/app/actions/offers";
 import { createClassSlots } from "@/app/actions/classes";
-import { AttributesSection, NameSection, PhotosSection, RubricSection, TextSection, useProductMedia } from "@/components/product/sections";
+import { AttributesSection, CategoryTiles, NameSection, PhotosSection, RubricSection, TextSection, useProductMedia } from "@/components/product/sections";
 import { MediaRightsConsent } from "@/components/media/rights-consent";
 import { PublishPanel, type SimilarRow } from "@/components/product/publish-panel";
 import { DictateButton } from "@/components/product/dictate-button";
@@ -76,11 +76,21 @@ const CUTOFFS = ["2", "12", "24"] as const;
  * расписания — он тратится на занятия, — поэтому раздела «Где и когда» у него нет вовсе,
  * а вместо цены за место спрашиваются условия: сколько посещений, сколько дней, на что.
  */
-export type ComposerKind = "CLASS" | "PASS";
+export type ComposerKind = "CLASS" | "PASS" | "SERVICE" | "BOOKING";
+
+/**
+ * Индивидуальная услуга и аренда (слайс JE). Своего расписания у них нет: записи на
+ * услугу и сетки брони в проекте нет ни одной строкой, — поэтому они продаются, как
+ * абонемент: кассой всегда и кнопкой «Купить» по ссылке оплаты. Направление справочника
+ * рубрик у них не спрашивается — ось у них категория каталога (`axisFor`, FX).
+ */
+export function isServiceKind(kind: ComposerKind): boolean {
+  return kind === "SERVICE" || kind === "BOOKING";
+}
 export type ComposerClassOffer = { productId: string; name: string };
 
 export function composerSections(kind: ComposerKind): { key: SectionKey; icon: LineIconName }[] {
-  return kind === "PASS" ? ALL_SECTIONS.filter((s) => s.key !== "when") : ALL_SECTIONS;
+  return kind === "CLASS" ? ALL_SECTIONS : ALL_SECTIONS.filter((s) => s.key !== "when");
 }
 
 export function ServiceComposer({
@@ -126,6 +136,10 @@ export function ServiceComposer({
   const router = useRouter();
   const SECTIONS = composerSections(kind);
   const isPass = kind === "PASS";
+  const isService = isServiceKind(kind);
+  // Всё, кроме занятия, продаётся, а не записывается: касса и «Купить» (DJ, FU).
+  const sold = kind !== "CLASS";
+  const tp = useTranslations("products");
   const [pending, start] = useTransition();
   const [error, setError] = useState<string | null>(null);
 
@@ -135,6 +149,9 @@ export function ServiceComposer({
   const { upload, uploadPhotos, uploading, rights, setRights, mediaError } = useProductMedia(companyId, v, set);
   const [passport, setPassport] = useState(draft ? { id: draft.id, slug: draft.slug } : null);
   const [published, setPublished] = useState(Boolean(draft?.published));
+  // У услуги ось — категория каталога, а у пустой формы она уже «другое» (`emptyProduct`):
+  // пройденным раздел считаем, когда категорию выбрали руками или позиция уже заведена.
+  const [categoryPicked, setCategoryPicked] = useState(Boolean(draft));
   // Подробности обязательных полей не имеют: раздел пройден, когда его подтвердили, когда
   // поля заполнены или когда путь уже ушёл дальше (цена заведена).
   const [detailsDone, setDetailsDone] = useState(
@@ -179,13 +196,13 @@ export function ServiceComposer({
   const onlineOk = pay.live && pay.unit !== null && pay.unit.toUpperCase() === currency.toUpperCase();
 
   const done: Record<SectionKey, boolean> = {
-    what: Boolean(v.rubricId),
+    what: isService ? categoryPicked : Boolean(v.rubricId),
     look: Boolean(passport) && v.name.trim().length > 1 && v.photos.length > 0,
     details: detailsDone,
     price: offerSaved,
     when: slotsNow > 0,
     // Абонемент продаёт касса всегда (DJ): ему не нужен ни один способ сверх неё.
-    pay: payDone && (isPass || cash || onlineOk),
+    pay: payDone && (sold || cash || onlineOk),
     publish: published,
   };
   const firstTodo = SECTIONS.findIndex((s) => !done[s.key]);
@@ -208,13 +225,20 @@ export function ServiceComposer({
   const unlockedUpTo = passport ? SECTIONS.length - 1 : firstTodo < 0 ? SECTIONS.length - 1 : firstTodo;
 
   // У абонемента нет «записи»: он продаётся, и публикация открывает продажу, а не запись.
-  const PASS_WORDS: Partial<Record<string, string>> = {
+  const SOLD_WORDS: Partial<Record<string, string>> = {
     "publish.title": "pass.publishTitle",
     "publish.done": "pass.publishDone",
-    "publish.doneLong": "pass.publishDoneLong",
-    "publish.card": "pass.publishCard",
+    "publish.doneLong": isService ? `${kind.toLowerCase()}.publishDoneLong` : "pass.publishDoneLong",
+    "publish.card": isService ? `${kind.toLowerCase()}.publishCard` : "pass.publishCard",
+    // «Ученик» — слово занятия: продаваемое видит покупатель (живой прогон JE).
+    "publish.hint": "sold.publishHint",
+    "publish.preview": "sold.publishPreview",
+    previewTitle: "sold.previewTitle",
+    previewName: "sold.previewName",
   };
-  const w = (key: string) => (isPass && PASS_WORDS[key] ? t(PASS_WORDS[key] as never) : t(key as never));
+  const w = (key: string) => (sold && SOLD_WORDS[key] ? t(SOLD_WORDS[key] as never) : t(key as never));
+  // Ключ слов для услуги или аренды: `service.*` и `booking.*`.
+  const sk = kind === "BOOKING" ? "booking" : "service";
   const sectionTitle = (key: SectionKey) => w(`${key}.title`);
   const dayLabel = (d: WeekdayKey) => tw(`weekday.${d}`);
   const runsLabel = (runs: [WeekdayKey, WeekdayKey][]) =>
@@ -256,8 +280,8 @@ export function ServiceComposer({
       ...base,
       price,
       currency,
-      unit: base.unit || (isPass ? "visit" : "place"),
-      cancelCutoffHours: isPass ? base.cancelCutoffHours : cutoff,
+      unit: base.unit || (isPass ? "visit" : kind === "SERVICE" ? "service" : kind === "BOOKING" ? "hour" : "place"),
+      cancelCutoffHours: sold ? base.cancelCutoffHours : cutoff,
       ...(isPass ? { passVisits, passValidDays, passAppliesToProductId: passAppliesTo } : {}),
       sellChannels: base.sellChannels.length > 0 ? base.sellChannels : ["OFFLINE"],
       payAtEntry: withCash,
@@ -321,7 +345,7 @@ export function ServiceComposer({
   function savePay(i: number) {
     if (!passport) return;
     setError(null);
-    if (!isPass && !cash && !onlineOk) return setError("pay_none");
+    if (!sold && !cash && !onlineOk) return setError("pay_none");
     start(async () => {
       const r = await saveOffer(companyId, passport.id, offerInput(cash));
       if (!r.ok) {
@@ -353,7 +377,13 @@ export function ServiceComposer({
 
   // ——— итоги разделов одной строкой ———
   const summary: Record<SectionKey, string> = {
-    what: rubric ? rubricPath(rubricTree, v.rubricId, locale) : t("what.hint"),
+    what: isService
+      ? categoryPicked
+        ? tp(`category.${v.category}` as never)
+        : t("what.hint")
+      : rubric
+        ? rubricPath(rubricTree, v.rubricId, locale)
+        : t("what.hint"),
     look: v.name ? t("look.summary", { name: v.name, photos: v.photos.length }) : t("look.hint"),
     details: v.attributes.filter((a) => a.value.trim()).length > 0
       ? t("details.summary", { count: v.attributes.filter((a) => a.value.trim()).length })
@@ -361,28 +391,32 @@ export function ServiceComposer({
     price: offerSaved
       ? isPass
         ? t("pass.summary", { price: `${price} ${currency}`, terms: passTerms(t, passVisits, passValidDays) })
-        : t("price.summary", { price: `${price} ${currency}`, hours: cutoff || "—" })
-      : t(isPass ? "pass.hint" : "price.hint"),
+        : isService
+          ? t(`${sk}.summary`, { price: `${price} ${currency}` })
+          : t("price.summary", { price: `${price} ${currency}`, hours: cutoff || "—" })
+      : t(isPass ? "pass.hint" : isService ? `${sk}.hint` : "price.hint"),
     when: slotsNow > 0 ? t("when.summary", { count: slotsNow, week: weekLine(week, runsLabel) || "—" }) : t("when.hint"),
-    pay: isPass
+    pay: sold
       ? [t("pass.tillShort"), onlineOk ? t("pay.onlineShort") : null].filter(Boolean).join(" + ")
       : [onlineOk ? t("pay.onlineShort") : null, cash ? t("pay.cashShort") : null].filter(Boolean).join(" + ") || t("pay.hint"),
-    publish: published ? w("publish.done") : t("publish.hint"),
+    publish: published ? w("publish.done") : w("publish.hint"),
   };
 
   const buttons = useMemo(
     () =>
-      isPass
+      sold
         ? onlineOk
           ? [{ primary: true, label: t("pass.buyLabel", { price: price ? `${price} ${currency}` : "" }) }]
-          : []
+          : isService
+            ? [{ primary: true, label: tp("buy.action.order") }]
+            : []
         : [
         onlineOk ? { primary: true, label: tb("book.payOnline", { price: price ? `${price} ${currency}` : "" }) } : null,
         cash
           ? { primary: !onlineOk, label: onlineOk ? tb("book.payCash") : tb("book.action") }
           : null,
       ].filter((x): x is { primary: boolean; label: string } => Boolean(x)),
-    [isPass, onlineOk, cash, price, currency, tb, t],
+    [sold, isService, onlineOk, cash, price, currency, tb, t, tp],
   );
 
   return (
@@ -442,6 +476,8 @@ export function ServiceComposer({
                           [
                             ["CLASS", "people", "kindClass"],
                             ["PASS", "ticket", "kindPass"],
+                            ["SERVICE", "people", "kindService"],
+                            ["BOOKING", "cal", "kindBooking"],
                           ] as const
                         ).map(([k, icon, label]) => {
                           const on = kind === k;
@@ -471,9 +507,25 @@ export function ServiceComposer({
                           <span className="text-[12px] text-muted">{t("what.kindOtherHint")}</span>
                         </Link>
                       </div>
-                      <RubricSection v={v} set={set} tree={rubricTree} locale={locale} compact />
+                      {isService ? (
+                        <CategoryTiles
+                          v={v}
+                          set={(key, value) => {
+                            if (key === "category") setCategoryPicked(true);
+                            set(key, value);
+                          }}
+                        />
+                      ) : (
+                        <RubricSection v={v} set={set} tree={rubricTree} locale={locale} compact />
+                      )}
                       <p className="text-[12.5px] text-muted">{t("what.noOwnQuestion")}</p>
-                      <Next pending={pending} disabled={!v.rubricId} hint={!v.rubricId ? t("what.needRubric") : null} onClick={() => advance(i)} label={t("next")} />
+                      <Next
+                        pending={pending}
+                        disabled={!done.what}
+                        hint={!done.what ? t(isService ? "what.needCategory" : "what.needRubric") : null}
+                        onClick={() => advance(i)}
+                        label={t("next")}
+                      />
                     </>
                   ) : null}
 
@@ -509,7 +561,7 @@ export function ServiceComposer({
                   {s.key === "details" ? (
                     <>
                       <AttributesSection v={v} set={set} rubricFields={rFields} />
-                      {isPass ? null : <p className="text-[12.5px] text-muted">{t("details.durationNote")}</p>}
+                      {sold ? null : <p className="text-[12.5px] text-muted">{t("details.durationNote")}</p>}
                       <Next pending={pending} onClick={() => savePassport(i)} label={t("next")} />
                     </>
                   ) : null}
@@ -518,7 +570,7 @@ export function ServiceComposer({
                     <>
                       <div className="grid grid-cols-2 gap-3">
                         <label className="block">
-                          <span className={LABEL}>{t(isPass ? "pass.price" : "price.perPlace")}</span>
+                          <span className={LABEL}>{t(isPass ? "pass.price" : isService ? `${sk}.price` : "price.perPlace")}</span>
                           <input className={INPUT} inputMode="decimal" value={price} onChange={(e) => setPrice(e.target.value)} placeholder="20" />
                         </label>
                         <label className="block">
@@ -542,6 +594,8 @@ export function ServiceComposer({
                           setAppliesTo={setPassAppliesTo}
                           classOffers={classOffers}
                         />
+                      ) : isService ? (
+                        <p className="text-[12.5px] text-muted">{t(`${sk}.priceNote`)}</p>
                       ) : (
                         <div>
                         <span className={LABEL}>{t("price.cutoff")}</span>
@@ -582,13 +636,13 @@ export function ServiceComposer({
                     />
                   ) : null}
 
-                  {s.key === "pay" && isPass ? (
+                  {s.key === "pay" && sold ? (
                     <>
                       <div className={ADMIN_TOGGLE_ON}>
                         <span className="flex flex-col items-center gap-1 py-2">
                           <LineIcon name="receipt" />
                           <span>✓ {t("pass.till")}</span>
-                          <span className="text-[12px] font-normal text-muted">{t("pass.tillHint")}</span>
+                          <span className="text-[12px] font-normal text-muted">{t(isService ? "service.tillHint" : "pass.tillHint")}</span>
                         </span>
                       </div>
                       <div className={onlineOk ? ADMIN_TOGGLE_ON : ADMIN_TOGGLE_OFF}>
@@ -596,7 +650,7 @@ export function ServiceComposer({
                           <LineIcon name="card" />
                           <span>{onlineOk ? "✓ " : ""}{t("pay.online")}</span>
                           <span className="text-[12px] font-normal text-muted">
-                            {onlineOk ? t("pass.onlineOn") : pay.live ? t("pay.onlineUnit", { unit: pay.unit ?? "" }) : t("pay.onlineOff")}
+                            {onlineOk ? t(isService ? "service.onlineOn" : "pass.onlineOn") : pay.live ? t("pay.onlineUnit", { unit: pay.unit ?? "" }) : t("pay.onlineOff")}
                           </span>
                         </span>
                       </div>
@@ -611,7 +665,7 @@ export function ServiceComposer({
                     </>
                   ) : null}
 
-                  {s.key === "pay" && !isPass ? (
+                  {s.key === "pay" && !sold ? (
                     <>
                       <p className="text-[12.5px] text-muted">{t("pay.intro")}</p>
                       <div className="grid gap-2 sm:grid-cols-2">
@@ -672,7 +726,7 @@ export function ServiceComposer({
                       ) : preflight ? (
                         <div className="space-y-3">
                           <Link href={`/${locale}/product/${passport.slug}`} className={ADMIN_BUTTON_SECONDARY} target="_blank">
-                            {t("publish.preview")}
+                            {w("publish.preview")}
                           </Link>
                           <PublishPanel
                             companyId={companyId}
@@ -710,7 +764,7 @@ export function ServiceComposer({
 
       <aside className="hidden lg:block">
         <div className="sticky top-4 space-y-2">
-          <div className="text-[11px] uppercase tracking-[0.2em] text-muted">{t("previewTitle")}</div>
+          <div className="text-[11px] uppercase tracking-[0.2em] text-muted">{w("previewTitle")}</div>
           <div className="overflow-hidden rounded-[18px] border border-hairline bg-card">
             {v.photos[0] ? (
               // eslint-disable-next-line @next/next/no-img-element
@@ -719,10 +773,12 @@ export function ServiceComposer({
               <div className="flex h-44 items-center justify-center text-[12px] text-muted">{t("previewPhoto")}</div>
             )}
             <div className="space-y-2 p-4">
-              <div className="text-[11px] uppercase tracking-[0.2em] text-muted">{rubric ? rubricPath(rubricTree, v.rubricId, locale) : ""}</div>
-              <div className="text-[17px] font-bold">{v.name || <span className="text-muted">{t("previewName")}</span>}</div>
+              <div className="text-[11px] uppercase tracking-[0.2em] text-muted">
+                {isService ? (categoryPicked ? tp(`category.${v.category}` as never) : "") : rubric ? rubricPath(rubricTree, v.rubricId, locale) : ""}
+              </div>
+              <div className="text-[17px] font-bold">{v.name || <span className="text-muted">{w("previewName")}</span>}</div>
               <div className="text-[22px] font-bold">{price ? `${price} ${currency}` : <span className="text-[14px] font-normal text-muted">{t("previewPrice")}</span>}</div>
-              {isPass ? (
+              {isService ? null : isPass ? (
                 <p className="text-[12.5px] text-muted-strong">{passTerms(t, passVisits, passValidDays)}</p>
               ) : week.length > 0 ? (
                 <ul className="space-y-1">

@@ -8093,10 +8093,12 @@
     "titleServices": "Services und Kurse",
     "subtitleServices": "Kurse, Pässe und Services deines Unternehmens.",
     "createClass": "Neuer Kurs",
-    "createOther": "Weiteres Produkt: Pass, Service, Waren",
+    "createOther": "Anderer Artikel: Waren, digitales Produkt und mehr",
     "emptyServices": "Noch keine Kurse oder Services.",
     "openComposer": "Öffne den Kursbildschirm: Preis, Kurszeiten, Bezahlung",
-    "createPass": "Neuer Pass"
+    "createPass": "Neuer Pass",
+    "createService": "Neuer Service oder neue Vermietung",
+    "openComposerService": "Serviceansicht öffnen: Preis, Zahlung, Veröffentlichung"
   },
   "scanner": {
     "open": "Scannen",
@@ -15429,22 +15431,27 @@
       "kindClass": "Gruppenkurs",
       "kindClassHint": "Plätze im Stundenplan: Unterricht, Training, Workshop",
       "kindOther": "Etwas anderes",
-      "kindOtherHint": "Pass, 1:1-Service oder Raumvermietung — der allgemeine Assistent",
+      "kindOtherHint": "Waren, ein digitales Produkt und mehr – der allgemeine Assistent",
       "noOwnQuestion": "Keine „Wem gehört das Produkt?“-Frage: Ihr bietet den Service selbst an.",
       "needRubric": "Wähle oben die Richtung und den Stil.",
       "kindPass": "Pass",
-      "kindPassHint": "Mehrere Besuche zum gleichen Preis"
+      "kindPassHint": "Mehrere Besuche zum gleichen Preis",
+      "kindService": "Eins-zu-eins-Service",
+      "kindServiceHint": "Massage, Beratung, Reparatur – für eine Person",
+      "kindBooking": "Vermietung",
+      "kindBookingHint": "Ein Zimmer, ein Platz oder Ausrüstung stundenweise",
+      "needCategory": "Wähle oben die Kataloggruppe."
     },
     "look": {
       "title": "Wie es aussieht",
       "hint": "Fotos, Name, Beschreibung",
       "summary": "{name} · Fotos: {photos}",
       "needPhoto": "Füge mindestens ein Foto hinzu – das erste wird zum Titelbild.",
-      "needName": "Gib der Klasse einen Namen."
+      "needName": "Gib ihm einen Namen."
     },
     "details": {
       "title": "Details",
-      "hint": "Niveau, was mitzubringen ist und andere Felder dieser Richtung",
+      "hint": "Felder dieser Art von Artikel: Niveau, Dauer und andere",
       "durationNote": "Die Länge jeder Stunde wird durch ihre „von — bis“-Zeit im Stundenplan festgelegt.",
       "summary": "Ausgefüllte Felder: {count}"
     },
@@ -15573,6 +15580,34 @@
       "publishDone": "Veröffentlicht · im Verkauf",
       "publishDoneLong": "Der Pass ist veröffentlicht und im Verkauf.",
       "publishCard": "Passkarte öffnen"
+    },
+    "titleService": "Neuer Service",
+    "subtitleService": "Ein Eins-zu-eins-Service wird verkauft, nicht in einen Zeitplan gebucht: Abschnitt für Abschnitt – was es ist, wie es aussieht, der Preis und wie er bezahlt wird.",
+    "titleBooking": "Neue Vermietung",
+    "subtitleBooking": "Vermietung eines Zimmers, eines Platzes oder von Ausrüstung stundenweise. Abschnitt für Abschnitt: was es ist, wie es aussieht, der Preis und wie er bezahlt wird.",
+    "service": {
+      "price": "Preis des Service",
+      "hint": "Der Preis eines Service",
+      "summary": "{price} pro Service",
+      "priceNote": "Es gibt noch keinen Buchungskalender für Services: Der Käufer zahlt und vereinbart die Zeit mit dir in einer Nachricht.",
+      "tillHint": "Die Kasse schreibt den Beleg. Das Geld geht an der Plattform vorbei.",
+      "onlineOn": "Der «Kaufen»-Button: Der Käufer zahlt über deinen Link, das Geld geht in deine Wallet.",
+      "publishDoneLong": "Der Service ist veröffentlicht und wird verkauft.",
+      "publishCard": "Servicekarte öffnen"
+    },
+    "booking": {
+      "price": "Preis pro Stunde",
+      "hint": "Der Preis einer Stunde",
+      "summary": "{price} pro Stunde",
+      "priceNote": "Es gibt noch kein Buchungsraster: Der Käufer zahlt die Stunden und vereinbart die Zeit mit dir in einer Nachricht.",
+      "publishDoneLong": "Die Vermietung ist veröffentlicht und wird verkauft.",
+      "publishCard": "Vermietungskarte öffnen"
+    },
+    "sold": {
+      "publishHint": "So sieht es der Käufer",
+      "publishPreview": "Öffne die Seite, wie ein Käufer sie sieht",
+      "previewTitle": "So sieht ein Käufer es",
+      "previewName": "Name"
     }
   },
   "payoutGuard": {

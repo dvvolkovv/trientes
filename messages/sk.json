@@ -8093,10 +8093,12 @@
     "titleServices": "Služby a lekcie",
     "subtitleServices": "Lekcie, permanentky a služby vášho biznisu.",
     "createClass": "Nová lekcia",
-    "createOther": "Iná položka: permanentka, služba, tovar",
+    "createOther": "Ďalšia položka: tovar, digitálna položka a ďalšie",
     "emptyServices": "Zatiaľ nemáte žiadne hodiny ani služby.",
     "openComposer": "Otvorte obrazovku kurzu: cena, časy lekcií, platba",
-    "createPass": "Nová permanentka"
+    "createPass": "Nová permanentka",
+    "createService": "Nová služba alebo prenájom",
+    "openComposerService": "Otvoriť obrazovku služby: cena, platba, publikovanie"
   },
   "scanner": {
     "open": "Skenovať",
@@ -15429,22 +15431,27 @@
       "kindClass": "Skupinová lekcia",
       "kindClassHint": "Miesta v rozvrhu: hodina, tréning, workshop",
       "kindOther": "Niečo iné",
-      "kindOtherHint": "Permanentka, individuálna služba alebo prenájom miestnosti — všeobecný sprievodca",
+      "kindOtherHint": "Tovar, digitálna položka a ďalšie — všeobecný sprievodca",
       "noOwnQuestion": "Žiadna otázka „koho produkt“: službu poskytujete vy sami.",
       "needRubric": "Vyššie zvoľte smer a štýl.",
       "kindPass": "Permanentka",
-      "kindPassHint": "Viacero vstupov za jednu cenu"
+      "kindPassHint": "Viacero vstupov za jednu cenu",
+      "kindService": "Služba jeden na jedného",
+      "kindServiceHint": "Masáž, konzultácia, oprava — pre jednu osobu",
+      "kindBooking": "Prenájom",
+      "kindBookingHint": "Izba, ihrisko alebo vybavenie na hodiny",
+      "needCategory": "Vyberte skupinu katalógu vyššie."
     },
     "look": {
       "title": "Ako to vyzerá",
       "hint": "Fotky, názov, popis",
       "summary": "{name} · fotky: {photos}",
       "needPhoto": "Pridajte aspoň jednu fotku — prvá sa stane titulnou.",
-      "needName": "Pomenujte túto hodinu."
+      "needName": "Zadajte jej názov."
     },
     "details": {
       "title": "Podrobnosti",
-      "hint": "Úroveň, čo si priniesť a ďalšie polia tohto smerovania",
+      "hint": "Polia tohto typu položky: úroveň, trvanie a ďalšie",
       "durationNote": "Dĺžka každej hodiny sa určuje časom „od — do“ v rozvrhu.",
       "summary": "Vyplnené polia: {count}"
     },
@@ -15573,6 +15580,34 @@
       "publishDone": "Publikované · v predaji",
       "publishDoneLong": "Priepustka je publikovaná a v predaji.",
       "publishCard": "Otvoriť kartu priepustky"
+    },
+    "titleService": "Nová služba",
+    "subtitleService": "Služba jeden na jedného sa predáva, nie rezervuje do rozvrhu: krok za krokom — čo to je, ako vyzerá, cena a spôsob platby.",
+    "titleBooking": "Nový prenájom",
+    "subtitleBooking": "Prenájom izby, ihriska alebo vybavenia na hodiny. Krok za krokom: čo to je, ako vyzerá, cena a spôsob platby.",
+    "service": {
+      "price": "Cena služby",
+      "hint": "Cena jednej služby",
+      "summary": "{price} za službu",
+      "priceNote": "Pre služby zatiaľ nie je kalendár rezervácií: kupujúci zaplatí a čas si s vami dohodne v správe.",
+      "tillHint": "Pokladnica vystaví bloček. Peniaze idú mimo platformy.",
+      "onlineOn": "Tlačidlo «Kúpiť»: kupujúci platí cez váš odkaz, peniaze idú do vašej peňaženky.",
+      "publishDoneLong": "Služba je publikovaná a v predaji.",
+      "publishCard": "Otvoriť kartu služby"
+    },
+    "booking": {
+      "price": "Cena za hodinu",
+      "hint": "Cena jednej hodiny",
+      "summary": "{price} za hodinu",
+      "priceNote": "Mriežka rezervácií zatiaľ nie je: kupujúci zaplatí za hodiny a čas si s vami dohodne v správe.",
+      "publishDoneLong": "Prenájom je publikovaný a v predaji.",
+      "publishCard": "Otvoriť kartu prenájmu"
+    },
+    "sold": {
+      "publishHint": "Ako to uvidí kupujúci",
+      "publishPreview": "Otvoriť stránku tak, ako ju vidí kupujúci",
+      "previewTitle": "Ako to vidí kupujúci",
+      "previewName": "Názov"
     }
   },
   "payoutGuard": {

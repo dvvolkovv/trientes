@@ -8093,10 +8093,12 @@
     "titleServices": "Layanan dan kelas",
     "subtitleServices": "Kelas, paket kunjungan, dan layanan usaha Anda.",
     "createClass": "Kelas baru",
-    "createOther": "Item lain: paket kunjungan, layanan, barang",
+    "createOther": "Item lain: barang, item digital dan lainnya",
     "emptyServices": "Belum ada kelas atau layanan.",
     "openComposer": "Buka layar kelas: harga, jadwal kelas, pembayaran",
-    "createPass": "Paket kunjungan baru"
+    "createPass": "Paket kunjungan baru",
+    "createService": "Layanan baru atau sewa",
+    "openComposerService": "Buka layar layanan: harga, pembayaran, publikasi"
   },
   "scanner": {
     "open": "Pindai",
@@ -15429,22 +15431,27 @@
       "kindClass": "Kelas kelompok",
       "kindClassHint": "Tempat dalam jadwal: pelajaran, latihan, lokakarya",
       "kindOther": "Lainnya",
-      "kindOtherHint": "Paket kunjungan, layanan satu lawan satu, atau sewa ruangan — wizard umum",
+      "kindOtherHint": "Barang, item digital dan lainnya — pengelola umum",
       "noOwnQuestion": "Tidak ada pertanyaan “produk siapa”: Anda menyediakan layanan ini sendiri.",
       "needRubric": "Pilih arah dan gaya di atas.",
       "kindPass": "Paket kunjungan",
-      "kindPassHint": "Beberapa kunjungan dengan satu harga"
+      "kindPassHint": "Beberapa kunjungan dengan satu harga",
+      "kindService": "Layanan satu lawan satu",
+      "kindServiceHint": "Pijat, konsultasi, reparasi — untuk satu orang",
+      "kindBooking": "Sewa",
+      "kindBookingHint": "Ruangan, lapangan atau peralatan per jam",
+      "needCategory": "Pilih grup katalog di atas."
     },
     "look": {
       "title": "Seperti apa tampilannya",
       "hint": "Foto, nama, deskripsi",
       "summary": "{name} · foto: {photos}",
       "needPhoto": "Tambahkan setidaknya satu foto — foto pertama akan menjadi sampul.",
-      "needName": "Beri nama untuk kelas."
+      "needName": "Beri nama."
     },
     "details": {
       "title": "Detail",
-      "hint": "Tingkat, apa yang perlu dibawa dan kolom lain untuk arah ini",
+      "hint": "Kolom untuk jenis item ini: level, durasi dan lainnya",
       "durationNote": "Durasi setiap kelas ditentukan oleh waktu “dari — sampai” pada jadwal.",
       "summary": "Kolom terisi: {count}"
     },
@@ -15573,6 +15580,34 @@
       "publishDone": "Dipublikasikan · sedang dijual",
       "publishDoneLong": "Paket kunjungan telah dipublikasikan dan sedang dijual.",
       "publishCard": "Buka kartu paket kunjungan"
+    },
+    "titleService": "Layanan baru",
+    "subtitleService": "Layanan satu lawan satu dijual, bukan dipesan dalam jadwal: bagian demi bagian — apa itu, seperti apa tampilannya, berapa harganya dan bagaimana cara pembayarannya.",
+    "titleBooking": "Sewa baru",
+    "subtitleBooking": "Menyewakan ruangan, lapangan atau peralatan per jam. Bagian demi bagian: apa itu, seperti apa tampilannya, berapa harganya dan bagaimana cara pembayarannya.",
+    "service": {
+      "price": "Harga layanan",
+      "hint": "Harga satu layanan",
+      "summary": "{price} per layanan",
+      "priceNote": "Belum ada kalender pemesanan untuk layanan: pembeli membayar dan menyepakati waktu dengan Anda lewat pesan.",
+      "tillHint": "Kasir menulis struk. Uang masuk di luar platform.",
+      "onlineOn": "Tombol «Beli»: pembeli membayar lewat tautan Anda, uang masuk ke dompet Anda.",
+      "publishDoneLong": "Layanan diterbitkan dan dijual.",
+      "publishCard": "Buka kartu layanan"
+    },
+    "booking": {
+      "price": "Harga per jam",
+      "hint": "Harga satu jam",
+      "summary": "{price} per jam",
+      "priceNote": "Belum ada grid pemesanan: pembeli membayar jamnya dan menyepakati waktu dengan Anda lewat pesan.",
+      "publishDoneLong": "Sewa diterbitkan dan dijual.",
+      "publishCard": "Buka kartu sewa"
+    },
+    "sold": {
+      "publishHint": "Bagaimana pembeli akan melihatnya",
+      "publishPreview": "Buka halaman seperti yang dilihat pembeli",
+      "previewTitle": "Bagaimana pembeli melihatnya",
+      "previewName": "Nama"
     }
   },
   "payoutGuard": {

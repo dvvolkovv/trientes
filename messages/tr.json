@@ -8093,10 +8093,12 @@
     "titleServices": "Hizmetler ve dersler",
     "subtitleServices": "İşletmenizin dersleri, paketleri ve hizmetleri.",
     "createClass": "Yeni ders",
-    "createOther": "Başka öğe: paket, hizmet, ürün",
+    "createOther": "Başka bir öğe: ürün, dijital öğe ve daha fazlası",
     "emptyServices": "Henüz sınıf veya hizmet yok.",
     "openComposer": "Sınıf ekranını aç: fiyat, ders saatleri, ödeme",
-    "createPass": "Yeni giriş kartı"
+    "createPass": "Yeni giriş kartı",
+    "createService": "Yeni hizmet veya kiralama",
+    "openComposerService": "Hizmet ekranını aç: fiyat, ödeme, yayınlama"
   },
   "scanner": {
     "open": "Tara",
@@ -15429,22 +15431,27 @@
       "kindClass": "Grup dersi",
       "kindClassHint": "Programa eklenen yerler: ders, antrenman, atölye",
       "kindOther": "Başka bir şey",
-      "kindOtherHint": "Paket, bire bir hizmet veya oda kiralama — genel sihirbaz",
+      "kindOtherHint": "Ürün, dijital öğe ve daha fazlası — genel sihirbaz",
       "noOwnQuestion": "“Kimin ürünü” sorusu yok: hizmeti siz kendiniz sunuyorsunuz.",
       "needRubric": "Yukarıdan yönü ve stili seçin.",
       "kindPass": "Giriş kartı",
-      "kindPassHint": "Tek fiyata birkaç ziyaret"
+      "kindPassHint": "Tek fiyata birkaç ziyaret",
+      "kindService": "Bire bir hizmet",
+      "kindServiceHint": "Masaj, danışmanlık, tamir — bir kişi için",
+      "kindBooking": "Kiralama",
+      "kindBookingHint": "Saatlik oda, saha veya ekipman",
+      "needCategory": "Yukarıdan katalog grubunu seçin."
     },
     "look": {
       "title": "Nasıl görünüyor",
       "hint": "Fotoğraflar, ad, açıklama",
       "summary": "{name} · fotoğraflar: {photos}",
       "needPhoto": "En az bir fotoğraf ekleyin — ilki kapak olur.",
-      "needName": "Derse bir ad verin."
+      "needName": "Buna bir ad verin."
     },
     "details": {
       "title": "Ayrıntılar",
-      "hint": "Seviye, ne getirileceği ve bu yönün diğer alanları",
+      "hint": "Bu tür öğenin alanları: seviye, süre ve diğerleri",
       "durationNote": "Her dersin süresi, programdaki “şu saatten — şu saate” zamanı ile belirlenir.",
       "summary": "Doldurulan alan sayısı: {count}"
     },
@@ -15573,6 +15580,34 @@
       "publishDone": "Yayınlandı · satışta",
       "publishDoneLong": "Bilet yayınlandı ve satışta.",
       "publishCard": "Bilet kartını aç"
+    },
+    "titleService": "Yeni hizmet",
+    "subtitleService": "Bire bir hizmet takvime göre değil, doğrudan satılır: bölüm bölüm — nedir, nasıl görünür, fiyatı ve nasıl ödendiği.",
+    "titleBooking": "Yeni kiralama",
+    "subtitleBooking": "Bir oda, saha veya ekipmanın saatlik kiralanması. Bölüm bölüm: nedir, nasıl görünür, fiyatı ve nasıl ödendiği.",
+    "service": {
+      "price": "Hizmetin fiyatı",
+      "hint": "Tek bir hizmetin fiyatı",
+      "summary": "Hizmet başına {price}",
+      "priceNote": "Hizmetler için henüz rezervasyon takvimi yok: alıcı ödemeyi yapar ve zamanı sizinle mesajla kararlaştırır.",
+      "tillHint": "Yazar kasa fişi keser. Para platformun dışından gider.",
+      "onlineOn": "«Satın al» düğmesi: alıcı sizin linkinizle öder, para cüzdanınıza gider.",
+      "publishDoneLong": "Hizmet yayınlandı ve satışta.",
+      "publishCard": "Hizmet kartını aç"
+    },
+    "booking": {
+      "price": "Saatlik fiyat",
+      "hint": "Bir saatin fiyatı",
+      "summary": "Saat başına {price}",
+      "priceNote": "Henüz bir rezervasyon tablosu yok: alıcı saatler için öder ve zamanı sizinle mesajla kararlaştırır.",
+      "publishDoneLong": "Kiralama yayınlandı ve satışta.",
+      "publishCard": "Kiralama kartını aç"
+    },
+    "sold": {
+      "publishHint": "Alıcının bunu nasıl göreceği",
+      "publishPreview": "Sayfayı alıcının gördüğü gibi aç",
+      "previewTitle": "Bir alıcı bunu nasıl görür",
+      "previewName": "Ad"
     }
   },
   "payoutGuard": {

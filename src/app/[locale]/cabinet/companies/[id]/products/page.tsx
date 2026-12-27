@@ -9,7 +9,7 @@ import { readProductStages } from "@/lib/products/stages-read";
 import { PRODUCT_STAGES, isProductStage, stageCounts, type ProductStage } from "@/lib/products/stages";
 import { BulkProductList } from "@/components/product/bulk-list";
 import { ADMIN_BUTTON, ADMIN_BUTTON_SECONDARY, ADMIN_FILTER_GRID, ADMIN_FILTER_TILE, adminChoiceLook } from "@/lib/admin-ui";
-import { classesComposerOpen, opensInComposer, servicesFirst } from "@/lib/products/section-kind";
+import { classesComposerOpen, opensInComposer, servicesComposerOpen, servicesFirst } from "@/lib/products/section-kind";
 
 export const dynamic = "force-dynamic";
 
@@ -50,6 +50,8 @@ export default async function CompanyProductsPage({
     classesComposerOpen(company.activities) &&
     canEditSection(permissions, "pricing") &&
     canEditSection(permissions, "classes");
+  // Услуга и аренда (слайс JE): тот же экран, но расписание им не нужно.
+  const serviceComposer = servicesComposerOpen(company.activities) && canEditSection(permissions, "pricing");
 
   const [rows, incoming] = await Promise.all([
     readCompanyProducts(company.id),
@@ -117,11 +119,19 @@ export default async function CompanyProductsPage({
               {t("createPass")}
             </Link>
           ) : null}
+          {serviceComposer ? (
+            <Link
+              href={`/${locale}/cabinet/companies/${company.id}/services/new?kind=SERVICE`}
+              className={composer ? ADMIN_BUTTON_SECONDARY : ADMIN_BUTTON}
+            >
+              {t("createService")}
+            </Link>
+          ) : null}
           <Link
             href={`/${locale}/cabinet/companies/${company.id}/products/new`}
-            className={composer ? ADMIN_BUTTON_SECONDARY : ADMIN_BUTTON}
+            className={composer || serviceComposer ? ADMIN_BUTTON_SECONDARY : ADMIN_BUTTON}
           >
-            {composer ? t("createOther") : t("create")}
+            {composer || serviceComposer ? t("createOther") : t("create")}
           </Link>
           {/* Пачкой — вторая дверь к той же номенклатуре, и она нужна: триста раз пройти
               мастер нельзя (слайс DU, ТЗ WPP 12.2). */}
@@ -201,7 +211,9 @@ export default async function CompanyProductsPage({
               <Link
                 href={
                   // Занятие открывается своим экраном (вариант B): именно там расписание.
-                  editable && composer && opensInComposer({ kind: r.kind, parentId: r.parentId, variantCount: r._count.variants })
+                  editable &&
+                  (r.kind === "SERVICE" || r.kind === "BOOKING" ? serviceComposer : composer) &&
+                  opensInComposer({ kind: r.kind, parentId: r.parentId, variantCount: r._count.variants })
                     ? `/${locale}/cabinet/companies/${company.id}/services/new?draft=${r.id}`
                     : `/${locale}/cabinet/companies/${company.id}/products/${r.id}`
                 }
