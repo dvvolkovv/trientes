@@ -15800,6 +15800,46 @@
       "unauth": "Melde dich erneut an.",
       "verify_first": "Bestätige zuerst deinen zweiten Faktor.",
       "failed": "Konnte nicht gespeichert werden. Versuch es noch einmal."
+    },
+    "recap": {
+      "open": "Erinnerungen, Summen und Abzeichen",
+      "title": "Erinnerungen und Summen",
+      "backToFeed": "← Zurück zur Chronik",
+      "yearAgo": "An diesem Tag vor einem Jahr · {date}",
+      "month": "Monat",
+      "year": "Jahr",
+      "empty": "In diesem Zeitraum gibt es noch nichts in deiner Chronik.",
+      "stat": {
+        "purchases": "Einkäufe",
+        "classes": "Besuchte Kurse",
+        "places": "Orte auf der Karte",
+        "cities": "Städte",
+        "gifts": "Geschenke",
+        "marks": "Deine Markierungen"
+      },
+      "unmarked": "Kurse, bei denen das Studio die Teilnahme nicht markiert hat: {count}. Sie zählen nicht als besucht.",
+      "spend": "Ausgegeben:",
+      "currenciesApart": "Verschiedene Währungen werden getrennt angezeigt: Wir addieren sie nicht und rechnen sie nicht um.",
+      "citiesList": "Städte:",
+      "busiest": "Fleißigster Tag: {date} — Events: {count}",
+      "noCashback": "In diesen Summen ist kein Cashback enthalten: Cashback wurde noch nicht gutgeschrieben. Sobald es gutgeschrieben wird, erscheint der Betrag hier."
+    },
+    "badges": {
+      "title": "Abzeichen",
+      "lead": "Für Ereignisse in deiner Chronik. Nur du siehst sie. Verdient: {earned} von {total}.",
+      "earned": "Verdient",
+      "notYet": "Noch nicht",
+      "progress": "{have} von {need}",
+      "note": "Dein Cashback-Level wird nach Umsatz berechnet, nicht nach Abzeichen: Ein Abzeichen ist etwas zum Erinnern, kein Rabatt. Versteckte Ereignisse zählen nicht.",
+      "name": {
+        "firstPurchase": "Erster Einkauf",
+        "twoCities": "Einkäufe in zwei Städten",
+        "tenClasses": "10 besuchte Kurse",
+        "praise": "Vom Lehrer gelobt",
+        "firstGift": "Erstes Geschenk gemacht",
+        "firstReview": "Erste Bewertung",
+        "fivePlaces": "5 Orte in einem Monat"
+      }
     }
   }
 }

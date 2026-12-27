@@ -15800,6 +15800,46 @@
       "unauth": "Inicia sesión de nuevo.",
       "verify_first": "Confirma primero tu segundo factor.",
       "failed": "No se pudo guardar. Intenta de nuevo."
+    },
+    "recap": {
+      "open": "Recuerdos, totales y insignias",
+      "title": "Recuerdos y totales",
+      "backToFeed": "← Volver a la crónica",
+      "yearAgo": "En este día hace un año · {date}",
+      "month": "Mes",
+      "year": "Año",
+      "empty": "Aún no hay nada en tu crónica para este período.",
+      "stat": {
+        "purchases": "Compras",
+        "classes": "Clases asistidas",
+        "places": "Lugares en el mapa",
+        "cities": "Ciudades",
+        "gifts": "Regalos",
+        "marks": "Tus marcas"
+      },
+      "unmarked": "Clases donde el estudio no marcó asistencia: {count}. No se cuentan como asistidas.",
+      "spend": "Gastado:",
+      "currenciesApart": "Las distintas monedas se muestran por separado: no las sumamos ni las convertimos.",
+      "citiesList": "Ciudades:",
+      "busiest": "Día más activo: {date} — eventos: {count}",
+      "noCashback": "No hay cashback en estos totales: el cashback aún no se ha acreditado. Cuando comience a acreditarse, su importe aparecerá aquí."
+    },
+    "badges": {
+      "title": "Insignias",
+      "lead": "Por eventos en tu crónica. Solo tú las ves. Conseguido: {earned} de {total}.",
+      "earned": "Conseguida",
+      "notYet": "Aún no",
+      "progress": "{have} de {need}",
+      "note": "Tu nivel de cashback se calcula por volumen de operaciones, no por insignias: una insignia es algo para recordar, no un descuento. Los eventos ocultos no cuentan.",
+      "name": {
+        "firstPurchase": "Primera compra",
+        "twoCities": "Compras en dos ciudades",
+        "tenClasses": "10 clases asistidas",
+        "praise": "Elogiado por un profesor",
+        "firstGift": "Primer regalo dado",
+        "firstReview": "Primera reseña",
+        "fivePlaces": "5 lugares en un mes"
+      }
     }
   }
 }

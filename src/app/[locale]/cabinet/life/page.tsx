@@ -122,6 +122,11 @@ export default async function LifePage({
     <div className="mx-auto max-w-[760px] space-y-6">
       <p className="text-sm text-muted">{t("lead")}</p>
 
+      <Link href={`/${locale}/cabinet/life/recap?m=${month}`} className={`${ADMIN_PILL} ${adminChoiceLook(null, false).className}`}>
+        <LineIcon name="star" />
+        {t("recap.open")}
+      </Link>
+
       <div className="flex items-center justify-between gap-2">
         <Link href={href(shiftMonth(month, -1), null)} className={`${ADMIN_PILL} ${adminChoiceLook(null, false).className}`}>
           {t("prevMonth")}

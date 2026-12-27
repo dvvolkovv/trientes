@@ -15800,6 +15800,46 @@
       "unauth": "Zaloguj się ponownie.",
       "verify_first": "Najpierw potwierdź swój drugi składnik.",
       "failed": "Nie udało się zapisać. Spróbuj ponownie."
+    },
+    "recap": {
+      "open": "Wspomnienia, podsumowania i odznaki",
+      "title": "Wspomnienia i podsumowania",
+      "backToFeed": "← Wróć do kroniki",
+      "yearAgo": "Tego dnia rok temu · {date}",
+      "month": "Miesiąc",
+      "year": "Rok",
+      "empty": "W Twojej kronice nie ma jeszcze nic z tego okresu.",
+      "stat": {
+        "purchases": "Zakupy",
+        "classes": "Odbyte zajęcia",
+        "places": "Miejsca na mapie",
+        "cities": "Miasta",
+        "gifts": "Prezenty",
+        "marks": "Twoje oceny"
+      },
+      "unmarked": "Zajęcia, których studio nie oznaczyło jako odbytych: {count}. Nie są liczone jako odbyte.",
+      "spend": "Wydano:",
+      "currenciesApart": "Różne waluty są pokazane osobno: nie sumujemy ich ani nie przeliczamy.",
+      "citiesList": "Miasta:",
+      "busiest": "Najbardziej zajęty dzień: {date} — wydarzenia: {count}",
+      "noCashback": "W tych podsumowaniach nie ma cashbacku: cashback nie jest jeszcze naliczany. Gdy zacznie być naliczany, jego kwota pojawi się tutaj."
+    },
+    "badges": {
+      "title": "Odznaki",
+      "lead": "Za wydarzenia w Twojej kronice. Widzisz je tylko Ty. Zdobyto: {earned} z {total}.",
+      "earned": "Zdobyte",
+      "notYet": "Jeszcze nie",
+      "progress": "{have} z {need}",
+      "note": "Twój poziom cashbacku jest liczony według obrotu, a nie odznak: odznaka to pamiątka, a nie zniżka. Ukryte wydarzenia się nie liczą.",
+      "name": {
+        "firstPurchase": "Pierwszy zakup",
+        "twoCities": "Zakupy w dwóch miastach",
+        "tenClasses": "10 odbytych zajęć",
+        "praise": "Pochwała od nauczyciela",
+        "firstGift": "Pierwszy podarowany prezent",
+        "firstReview": "Pierwsza recenzja",
+        "fivePlaces": "5 miejsc w jednym miesiącu"
+      }
     }
   }
 }

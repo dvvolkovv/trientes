@@ -15800,6 +15800,46 @@
       "unauth": "Reconnectez-vous.",
       "verify_first": "Confirmez d’abord votre second facteur.",
       "failed": "Enregistrement impossible. Réessayez."
+    },
+    "recap": {
+      "open": "Souvenirs, totaux et badges",
+      "title": "Souvenirs et totaux",
+      "backToFeed": "← Retour à la chronique",
+      "yearAgo": "Ce jour-là il y a un an · {date}",
+      "month": "Mois",
+      "year": "Année",
+      "empty": "Rien dans votre chronique pour cette période pour l’instant.",
+      "stat": {
+        "purchases": "Achats",
+        "classes": "Cours suivis",
+        "places": "Lieux sur la carte",
+        "cities": "Villes",
+        "gifts": "Cadeaux",
+        "marks": "Vos présences"
+      },
+      "unmarked": "Cours où le studio n’a pas enregistré la présence : {count}. Ils ne sont pas comptés comme suivis.",
+      "spend": "Dépensé :",
+      "currenciesApart": "Les différentes devises sont affichées séparément : nous ne les additionnons pas et ne les convertissons pas.",
+      "citiesList": "Villes :",
+      "busiest": "Jour le plus chargé : {date} — événements : {count}",
+      "noCashback": "Ces totaux n’incluent pas le cashback : il n’est pas encore crédité. Dès qu’il commencera à l’être, son montant apparaîtra ici."
+    },
+    "badges": {
+      "title": "Badges",
+      "lead": "Pour les événements de votre chronique. Vous seul·e les voyez. Obtenus : {earned} sur {total}.",
+      "earned": "Obtenus",
+      "notYet": "Pas encore",
+      "progress": "{have} sur {need}",
+      "note": "Votre niveau de cashback est calculé selon le volume de vos dépenses, et non selon les badges : un badge est un souvenir, pas une remise. Les événements masqués ne comptent pas.",
+      "name": {
+        "firstPurchase": "Premier achat",
+        "twoCities": "Achats dans deux villes",
+        "tenClasses": "10 cours suivis",
+        "praise": "Félicité par un professeur",
+        "firstGift": "Premier cadeau offert",
+        "firstReview": "Premier avis",
+        "fivePlaces": "5 lieux en un mois"
+      }
     }
   }
 }

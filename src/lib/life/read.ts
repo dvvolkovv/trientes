@@ -18,8 +18,19 @@ export async function readLifeMonth(
   month: string,
   tz: string,
 ): Promise<{ events: LifeEvent[]; hidden: LifeEvent[] }> {
-  const from = zonedStartOfDay(`${month}-01`, tz);
-  const to = zonedStartOfDay(`${shiftMonth(month, 1)}-01`, tz);
+  return readLifeRange(userId, zonedStartOfDay(`${month}-01`, tz), zonedStartOfDay(`${shiftMonth(month, 1)}-01`, tz));
+}
+
+/**
+ * Летопись за промежуток [from, to). Её читают месяц ленты, итоги месяца и года,
+ * «в этот день» и значки (слайс JI) — одно чтение на все, иначе итоги разошлись бы
+ * с лентой первой же правкой условия (правило BI).
+ */
+export async function readLifeRange(
+  userId: string,
+  from: Date,
+  to: Date,
+): Promise<{ events: LifeEvent[]; hidden: LifeEvent[] }> {
   const now = new Date();
 
   const [sales, bookings, given, received, marks, hiddenRows] = await Promise.all([
@@ -35,7 +46,7 @@ export async function readLifeMonth(
         lines: { select: { name: true }, take: 3 },
       },
       orderBy: { createdAt: "asc" },
-      take: 500,
+      take: 2000,
     }),
     prisma.classBooking.findMany({
       where: {
@@ -56,7 +67,7 @@ export async function readLifeMonth(
           },
         },
       },
-      take: 500,
+      take: 2000,
     }),
     prisma.gift.findMany({
       where: { giverUserId: userId, acceptedAt: { gte: from, lt: to } },

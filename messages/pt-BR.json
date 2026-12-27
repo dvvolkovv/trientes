@@ -15800,6 +15800,46 @@
       "unauth": "Entre novamente.",
       "verify_first": "Confirme seu segundo fator primeiro.",
       "failed": "Não foi possível salvar. Tente novamente."
+    },
+    "recap": {
+      "open": "Memórias, totais e medalhas",
+      "title": "Memórias e totais",
+      "backToFeed": "← Voltar para a crônica",
+      "yearAgo": "Neste dia há um ano · {date}",
+      "month": "Mês",
+      "year": "Ano",
+      "empty": "Nada na sua crônica neste período ainda.",
+      "stat": {
+        "purchases": "Compras",
+        "classes": "Aulas frequentadas",
+        "places": "Lugares no mapa",
+        "cities": "Cidades",
+        "gifts": "Presentes",
+        "marks": "Suas marcações"
+      },
+      "unmarked": "Aulas em que o estúdio não marcou presença: {count}. Elas não são contadas como frequentadas.",
+      "spend": "Gasto:",
+      "currenciesApart": "Moedas diferentes são mostradas separadamente: não as somamos nem convertemos.",
+      "citiesList": "Cidades:",
+      "busiest": "Dia mais cheio: {date} — eventos: {count}",
+      "noCashback": "Não há cashback nestes totais: o cashback ainda não foi creditado. Assim que começar a ser creditado, o valor vai aparecer aqui."
+    },
+    "badges": {
+      "title": "Medalhas",
+      "lead": "Por eventos na sua crônica. Só você as vê. Conquistadas: {earned} de {total}.",
+      "earned": "Conquistada",
+      "notYet": "Ainda não",
+      "progress": "{have} de {need}",
+      "note": "O seu nível de cashback é calculado pelo volume de operações, não por medalhas: uma medalha é algo para lembrar, não um desconto. Eventos ocultos não contam.",
+      "name": {
+        "firstPurchase": "Primeira compra",
+        "twoCities": "Compras em duas cidades",
+        "tenClasses": "10 aulas frequentadas",
+        "praise": "Elogiado por um professor",
+        "firstGift": "Primeiro presente dado",
+        "firstReview": "Primeira avaliação",
+        "fivePlaces": "5 lugares em um mês"
+      }
     }
   }
 }

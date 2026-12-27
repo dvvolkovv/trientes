@@ -15800,6 +15800,46 @@
       "unauth": "Prijaviti se ponovno.",
       "verify_first": "Najprije potvrditi drugi faktor.",
       "failed": "Nije bilo moguće spremiti. Pokušati ponovno."
+    },
+    "recap": {
+      "open": "Sjećanja, sažeci i značke",
+      "title": "Sjećanja i sažeci",
+      "backToFeed": "← Natrag u kroniku",
+      "yearAgo": "Na ovaj dan prije godinu dana · {date}",
+      "month": "Mjesec",
+      "year": "Godina",
+      "empty": "U vašoj kronici još nema ničega za ovo razdoblje.",
+      "stat": {
+        "purchases": "Kupnje",
+        "classes": "Pohađani sati",
+        "places": "Mjesta na karti",
+        "cities": "Gradovi",
+        "gifts": "Pokloni",
+        "marks": "Vaše ocjene"
+      },
+      "unmarked": "Sati na kojima studio nije evidentirao dolazak: {count}. Ne računaju se kao pohađani.",
+      "spend": "Potrošeno:",
+      "currenciesApart": "Različite valute prikazane su odvojeno: ne zbrajamo ih i ne pretvaramo.",
+      "citiesList": "Gradovi:",
+      "busiest": "Najzaposleniji dan: {date} — događaja: {count}",
+      "noCashback": "Cashback nije uključen u ove sažetke: cashback još nije odobren. Kada se počne odobravati, njegov će se iznos prikazati ovdje."
+    },
+    "badges": {
+      "title": "Značke",
+      "lead": "Za događaje u vašoj kronici. Vidite ih samo vi. Osvojeno: {earned} od {total}.",
+      "earned": "Osvojeno",
+      "notYet": "Još ne",
+      "progress": "{have} od {need}",
+      "note": "Vaša razina cashbacka računa se prema prometu, a ne prema značkama: značka je uspomena, a ne popust. Sakriveni događaji se ne računaju.",
+      "name": {
+        "firstPurchase": "Prva kupnja",
+        "twoCities": "Kupnje u dva grada",
+        "tenClasses": "Pohađeno 10 sati",
+        "praise": "Pohvala učitelja",
+        "firstGift": "Prvi poklon",
+        "firstReview": "Prva recenzija",
+        "fivePlaces": "5 mjesta u jednom mjesecu"
+      }
     }
   }
 }

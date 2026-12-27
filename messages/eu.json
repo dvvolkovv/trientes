@@ -15800,6 +15800,46 @@
       "unauth": "Hasi saioa berriro.",
       "verify_first": "Baieztatu lehenik bigarren faktorea.",
       "failed": "Ezin izan da gorde. Saiatu berriro."
+    },
+    "recap": {
+      "open": "Oroitzapenak, totalak eta bereizgarriak",
+      "title": "Oroitzapenak eta totalak",
+      "backToFeed": "← Itzuli kronikara",
+      "yearAgo": "Duela urtebete egun honetan · {date}",
+      "month": "Hilabetea",
+      "year": "Urtea",
+      "empty": "Oraindik ez dago ezer zure kronikan aldi honetarako.",
+      "stat": {
+        "purchases": "Erosketak",
+        "classes": "Joandako eskolak",
+        "places": "Lekuak mapan",
+        "cities": "Hiriak",
+        "gifts": "Opariak",
+        "marks": "Zure markak"
+      },
+      "unmarked": "Estudioak asistenzia markatu ez duen eskola kopurua: {count}. Ez dira joandako bezala zenbatzen.",
+      "spend": "Gastatua:",
+      "currenciesApart": "Moneta desberdinak bereizita erakusten dira: ez ditugu batu edo bihurtzen.",
+      "citiesList": "Hiriak:",
+      "busiest": "Egun lanpetuena: {date} — ekitaldiak: {count}",
+      "noCashback": "Totaltan ez dago cashback-ik: cashback-a oraindik ez da abonatu. Abonatzen hasten denean, bere zenbatekoa hemen agertuko da."
+    },
+    "badges": {
+      "title": "Bereizgarriak",
+      "lead": "Zure kronikako ekitaldiengatik. Zuk bakarrik ikusten dituzu. Lortutakoak: {earned} / {total}.",
+      "earned": "Lortuak",
+      "notYet": "Oraindik ez",
+      "progress": "{have} / {need}",
+      "note": "Zure cashback maila bolumenaren arabera kalkulatzen da, ez bereizgarrien arabera: bereizgarria gogoratzeko zerbait da, ez deskontua. Ezkutatutako ekitaldiak ez dira kontuan hartzen.",
+      "name": {
+        "firstPurchase": "Aurreneko erosketa",
+        "twoCities": "Bi hiritako erosketak",
+        "tenClasses": "10 eskola joanda",
+        "praise": "Irakasle baten laudorioa",
+        "firstGift": "Emandako lehen oparia",
+        "firstReview": "Lehen iruzkina",
+        "fivePlaces": "5 leku hilabete bakarrean"
+      }
     }
   }
 }

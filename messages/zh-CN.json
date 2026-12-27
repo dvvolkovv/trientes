@@ -15800,6 +15800,46 @@
       "unauth": "请重新登录。",
       "verify_first": "请先完成你的第二重验证。",
       "failed": "无法保存。请重试。"
+    },
+    "recap": {
+      "open": "回忆、统计和徽章",
+      "title": "回忆与统计",
+      "backToFeed": "← 返回时间轴",
+      "yearAgo": "一年前的今天 · {date}",
+      "month": "按月",
+      "year": "按年",
+      "empty": "这个时间段你的时间轴里还没有任何内容。",
+      "stat": {
+        "purchases": "购买次数",
+        "classes": "已上课程",
+        "places": "地图上的地点",
+        "cities": "城市数",
+        "gifts": "礼物",
+        "marks": "你的评价"
+      },
+      "unmarked": "工作室未标记出勤的课程：{count}。它们不会计入已上课程。",
+      "spend": "已花费：",
+      "currenciesApart": "不同货币分别展示：我们不会将它们相加或换算。",
+      "citiesList": "城市：",
+      "busiest": "最忙的一天：{date} — 活动：{count}",
+      "noCashback": "这些统计中不包含返现：返现尚未到账。一旦开始到账，其金额会显示在这里。"
+    },
+    "badges": {
+      "title": "徽章",
+      "lead": "奖励给你时间轴里的活动。只有你自己能看到。已获得：{earned} / {total}。",
+      "earned": "已获得",
+      "notYet": "尚未获得",
+      "progress": "{have} / {need}",
+      "note": "你的返现等级按流水计算，而不是按徽章计算：徽章是用来纪念，而不是折扣。被隐藏的活动不计入。",
+      "name": {
+        "firstPurchase": "首次购买",
+        "twoCities": "在两个城市完成购买",
+        "tenClasses": "已上 10 节课",
+        "praise": "获得老师表扬",
+        "firstGift": "首次送出礼物",
+        "firstReview": "首次评价",
+        "fivePlaces": "一个月内打卡 5 个地点"
+      }
     }
   }
 }

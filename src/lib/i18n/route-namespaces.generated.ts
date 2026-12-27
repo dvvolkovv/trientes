@@ -112,6 +112,7 @@ export const ROUTE_NAMESPACES: Readonly<Record<string, readonly string[]>> = {
   "cabinet/exchanges/[id]": ["exchange"],
   "cabinet/interests": ["cabinetInterests"],
   "cabinet/life": ["life","voiceInput"],
+  "cabinet/life/recap": [],
   "cabinet/loyalty": [],
   "cabinet/messages": [],
   "cabinet/messages/[threadId]": ["customerMessages","voiceInput"],

@@ -15800,6 +15800,46 @@
       "unauth": "Prihláste sa znova.",
       "verify_first": "Najprv potvrďte svoj druhý faktor.",
       "failed": "Nepodarilo sa uložiť. Skúste znova."
+    },
+    "recap": {
+      "open": "Spomienky, súhrny a odznaky",
+      "title": "Spomienky a súhrny",
+      "backToFeed": "← Späť do kroniky",
+      "yearAgo": "V tento deň pred rokom · {date}",
+      "month": "Mesiac",
+      "year": "Rok",
+      "empty": "Vo vašej kronike zatiaľ za toto obdobie nič nie je.",
+      "stat": {
+        "purchases": "Nákupy",
+        "classes": "Navštívené lekcie",
+        "places": "Miesta na mape",
+        "cities": "Mestá",
+        "gifts": "Darčeky",
+        "marks": "Vaše hodnotenia"
+      },
+      "unmarked": "Lekcie, pri ktorých štúdio neoznačilo účasť: {count}. Nezapočítavajú sa ako navštívené.",
+      "spend": "Minuté:",
+      "currenciesApart": "Jednotlivé meny sú zobrazené zvlášť: nespočítavame ich ani neprevádzame.",
+      "citiesList": "Mestá:",
+      "busiest": "Najvyťaženejší deň: {date} — udalosti: {count}",
+      "noCashback": "V týchto súhrnoch nie je cashback: cashback ešte nie je pripísaný. Hneď ako sa začne pripisovať, jeho výška sa zobrazí tu."
+    },
+    "badges": {
+      "title": "Odznaky",
+      "lead": "Za udalosti vo vašej kronike. Vidíte ich iba vy. Získaných: {earned} z {total}.",
+      "earned": "Získané",
+      "notYet": "Zatiaľ nie",
+      "progress": "{have} z {need}",
+      "note": "Vaša úroveň cashbacku sa počíta podľa obratu, nie podľa odznakov: odznak je na pamiatku, nie na zľavu. Skryté udalosti sa nepočítajú.",
+      "name": {
+        "firstPurchase": "Prvý nákup",
+        "twoCities": "Nákupy v dvoch mestách",
+        "tenClasses": "10 navštívených lekcií",
+        "praise": "Pochvala od učiteľa",
+        "firstGift": "Prvý darček",
+        "firstReview": "Prvá recenzia",
+        "fivePlaces": "5 miest v jednom mesiaci"
+      }
     }
   }
 }

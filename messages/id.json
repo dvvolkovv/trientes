@@ -15800,6 +15800,46 @@
       "unauth": "Masuk lagi.",
       "verify_first": "Konfirmasi faktor kedua Anda terlebih dahulu.",
       "failed": "Tidak dapat menyimpan. Coba lagi."
+    },
+    "recap": {
+      "open": "Kenangan, total dan lencana",
+      "title": "Kenangan dan total",
+      "backToFeed": "← Kembali ke kronik",
+      "yearAgo": "Pada hari ini setahun yang lalu · {date}",
+      "month": "Bulan",
+      "year": "Tahun",
+      "empty": "Belum ada apa pun di kronik Anda untuk periode ini.",
+      "stat": {
+        "purchases": "Pembelian",
+        "classes": "Kelas yang dihadiri",
+        "places": "Tempat di peta",
+        "cities": "Kota",
+        "gifts": "Hadiah",
+        "marks": "Penilaian Anda"
+      },
+      "unmarked": "Kelas yang tidak ditandai kehadirannya oleh studio: {count}. Kelas-kelas ini tidak dihitung sebagai dihadiri.",
+      "spend": "Dihabiskan:",
+      "currenciesApart": "Mata uang yang berbeda ditampilkan terpisah: kami tidak menjumlahkan atau mengonversinya.",
+      "citiesList": "Kota:",
+      "busiest": "Hari tersibuk: {date} — acara: {count}",
+      "noCashback": "Tidak ada cashback dalam total ini: cashback belum dikreditkan. Setelah mulai dikreditkan, jumlahnya akan muncul di sini."
+    },
+    "badges": {
+      "title": "Lencana",
+      "lead": "Untuk acara di kronik Anda. Hanya Anda yang melihatnya. Diperoleh: {earned} dari {total}.",
+      "earned": "Diperoleh",
+      "notYet": "Belum",
+      "progress": "{have} dari {need}",
+      "note": "Level cashback Anda dihitung dari omzet, bukan dari lencana: lencana adalah sesuatu untuk dikenang, bukan diskon. Acara tersembunyi tidak dihitung.",
+      "name": {
+        "firstPurchase": "Pembelian pertama",
+        "twoCities": "Pembelian di dua kota",
+        "tenClasses": "10 kelas dihadiri",
+        "praise": "Dipujikan oleh pengajar",
+        "firstGift": "Hadiah pertama diberikan",
+        "firstReview": "Ulasan pertama",
+        "fivePlaces": "5 tempat dalam satu bulan"
+      }
     }
   }
 }

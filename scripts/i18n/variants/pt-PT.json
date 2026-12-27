@@ -2819,5 +2819,10 @@
  "life.error.mark_empty": "Obtenha a sua localização, dê um nome ao local ou escreva uma nota.",
  "life.error.disabled": "Ative a secção primeiro.",
  "life.error.unauth": "Inicie sessão novamente.",
- "life.error.verify_first": "Confirme o seu segundo fator primeiro."
+ "life.error.verify_first": "Confirme o seu segundo fator primeiro.",
+ "life.recap.backToFeed": "← Voltar para a crónica",
+ "life.recap.empty": "Nada na sua crónica neste período ainda.",
+ "life.recap.stat.marks": "As suas marcações",
+ "life.badges.lead": "Por eventos na sua crónica. Só são visíveis para si. Conquistadas: {earned} de {total}.",
+ "life.badges.name.fivePlaces": "5 lugares num mês"
 }

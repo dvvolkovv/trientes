@@ -15800,6 +15800,46 @@
       "unauth": "Sign in again.",
       "verify_first": "Confirm your second factor first.",
       "failed": "Could not save. Try again."
+    },
+    "recap": {
+      "open": "Memories, totals and badges",
+      "title": "Memories and totals",
+      "backToFeed": "← Back to the chronicle",
+      "yearAgo": "On this day a year ago · {date}",
+      "month": "Month",
+      "year": "Year",
+      "empty": "Nothing in your chronicle for this period yet.",
+      "stat": {
+        "purchases": "Purchases",
+        "classes": "Classes attended",
+        "places": "Places on the map",
+        "cities": "Cities",
+        "gifts": "Gifts",
+        "marks": "Your marks"
+      },
+      "unmarked": "Classes where the studio did not mark attendance: {count}. They are not counted as attended.",
+      "spend": "Spent:",
+      "currenciesApart": "Different currencies are shown separately: we do not add them up or convert them.",
+      "citiesList": "Cities:",
+      "busiest": "Busiest day: {date} — events: {count}",
+      "noCashback": "There is no cashback in these totals: cashback is not credited yet. Once it starts being credited, its amount will appear here."
+    },
+    "badges": {
+      "title": "Badges",
+      "lead": "For events in your chronicle. Only you see them. Earned: {earned} of {total}.",
+      "earned": "Earned",
+      "notYet": "Not yet",
+      "progress": "{have} of {need}",
+      "note": "Your cashback level is counted by turnover, not by badges: a badge is something to remember, not a discount. Hidden events do not count.",
+      "name": {
+        "firstPurchase": "First purchase",
+        "twoCities": "Purchases in two cities",
+        "tenClasses": "10 classes attended",
+        "praise": "Praised by a teacher",
+        "firstGift": "First gift given",
+        "firstReview": "First review",
+        "fivePlaces": "5 places in one month"
+      }
     }
   }
 }

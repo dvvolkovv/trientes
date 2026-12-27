@@ -15800,6 +15800,46 @@
       "unauth": "Tekrar oturum açın.",
       "verify_first": "Önce ikinci faktörünüzü onaylayın.",
       "failed": "Kaydedilemedi. Tekrar deneyin."
+    },
+    "recap": {
+      "open": "Anılar, toplamlar ve rozetler",
+      "title": "Anılar ve toplamlar",
+      "backToFeed": "← Kroniğe geri dön",
+      "yearAgo": "Bir yıl önce bugün · {date}",
+      "month": "Ay",
+      "year": "Yıl",
+      "empty": "Bu dönem için kroniğinizde henüz bir şey yok.",
+      "stat": {
+        "purchases": "Satın almalar",
+        "classes": "Katılınan dersler",
+        "places": "Haritadaki yerler",
+        "cities": "Şehirler",
+        "gifts": "Hediyeler",
+        "marks": "Sizin işaretleriniz"
+      },
+      "unmarked": "Stüdyonun yoklama almadığı dersler: {count}. Bunlar katılınmış sayılmaz.",
+      "spend": "Harcanan:",
+      "currenciesApart": "Farklı para birimleri ayrı gösterilir: onları ne topluyoruz ne de dönüştürüyoruz.",
+      "citiesList": "Şehirler:",
+      "busiest": "En yoğun gün: {date} — etkinlik sayısı: {count}",
+      "noCashback": "Bu toplamların içinde geri ödeme yok: geri ödeme henüz yüklenmedi. Yüklenmeye başladığında tutarı burada görünecek."
+    },
+    "badges": {
+      "title": "Rozetler",
+      "lead": "Kroniğinizdeki etkinlikler için. Onları yalnızca siz görürsünüz. Kazanılan: {total} içinden {earned}.",
+      "earned": "Kazanıldı",
+      "notYet": "Henüz değil",
+      "progress": "{need} üzerinden {have}",
+      "note": "Geri ödeme seviyeniz rozetlerle değil, ciroyla hesaplanır: rozet hatırlamak içindir, indirim için değil. Gizli etkinlikler sayılmaz.",
+      "name": {
+        "firstPurchase": "İlk satın alma",
+        "twoCities": "İki şehirde satın alma",
+        "tenClasses": "Katılınan 10 ders",
+        "praise": "Öğretmen tarafından övüldü",
+        "firstGift": "Verilen ilk hediye",
+        "firstReview": "İlk değerlendirme",
+        "fivePlaces": "Bir ayda 5 yer"
+      }
     }
   }
 }

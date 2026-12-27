@@ -15800,6 +15800,46 @@
       "unauth": "Accedi di nuovo.",
       "verify_first": "Conferma prima il tuo secondo fattore.",
       "failed": "Impossibile salvare. Riprova."
+    },
+    "recap": {
+      "open": "Ricordi, totali e badge",
+      "title": "Ricordi e totali",
+      "backToFeed": "← Torna alla cronologia",
+      "yearAgo": "Un anno fa in questo giorno · {date}",
+      "month": "Mese",
+      "year": "Anno",
+      "empty": "Niente nella tua cronologia per questo periodo.",
+      "stat": {
+        "purchases": "Acquisti",
+        "classes": "Lezioni frequentate",
+        "places": "Luoghi sulla mappa",
+        "cities": "Città",
+        "gifts": "Regali",
+        "marks": "Le tue presenze"
+      },
+      "unmarked": "Lezioni in cui lo studio non ha segnato la presenza: {count}. Non sono contate come frequentate.",
+      "spend": "Speso:",
+      "currenciesApart": "Le diverse valute sono mostrate separatamente: non le sommiamo e non le convertiamo.",
+      "citiesList": "Città:",
+      "busiest": "Giornata più intensa: {date} — eventi: {count}",
+      "noCashback": "Non c'è cashback in questi totali: il cashback non è ancora stato accreditato. Quando inizierà ad essere accreditato, il suo importo apparirà qui."
+    },
+    "badges": {
+      "title": "Badge",
+      "lead": "Per gli eventi nella tua cronologia. Li vedi solo tu. Guadagnati: {earned} su {total}.",
+      "earned": "Guadagnati",
+      "notYet": "Non ancora",
+      "progress": "{have} su {need}",
+      "note": "Il tuo livello di cashback è calcolato sul volume di spesa, non sui badge: un badge è un ricordo, non uno sconto. Gli eventi nascosti non contano.",
+      "name": {
+        "firstPurchase": "Primo acquisto",
+        "twoCities": "Acquisti in due città",
+        "tenClasses": "10 lezioni frequentate",
+        "praise": "Lodato da un insegnante",
+        "firstGift": "Primo regalo fatto",
+        "firstReview": "Prima recensione",
+        "fivePlaces": "5 luoghi in un mese"
+      }
     }
   }
 }
