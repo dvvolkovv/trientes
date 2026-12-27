@@ -11797,12 +11797,17 @@
         "live_url_invalid": "O link da transmissão deve começar com https://.",
         "session_invalid": "A sessão é curta demais ou passa do horário de atendimento: a partir de 15 minutos, e deve caber entre “de” e “até”.",
         "slot_overlap": "Estas sessões sobrepõem-se a outras já abertas: uma pessoa por sessão — duas reservas no mesmo horário são impossíveis.",
-        "instructor_busy": "A pessoa que designou já está a conduzir algo nesse horário (aqui ou noutra empresa) — escolha outro horário ou outra pessoa."
+        "instructor_busy": "A pessoa que designou já está a conduzir algo nesse horário (aqui ou noutra empresa) — escolha outro horário ou outra pessoa.",
+        "room_invalid": "Nomeie a sala com até 40 caracteres.",
+        "room_busy": "Essa sala já está ocupada nesse horário por outra aula neste local — escolha outro horário ou outra sala."
       },
       "capacityAny": "Não limitado",
       "unlimited": "Os lugares não são limitados (somente aulas online)",
       "liveUrl": "Link da transmissão para estas aulas",
-      "liveUrlHint": "Deixe em branco para usar a sala permanente de “Minha oferta”."
+      "liveUrlHint": "Deixe em branco para usar a sala permanente de “Minha oferta”.",
+      "room": "Sala (opcional)",
+      "roomPlaceholder": "ex.: Salão principal",
+      "roomHint": "Se nomear a sala, duas aulas da sua empresa não poderão ser agendadas nela ao mesmo tempo."
     },
     "cancelSlot": {
       "heading": "Cancelar esta aula",
@@ -15533,7 +15538,10 @@
       "count": "Aulas a agendar: {count}",
       "save": "Colocar na agenda",
       "already": "Já na agenda: {count}",
-      "alreadyHint": "Pode adicionar mais horários abaixo ou continuar."
+      "alreadyHint": "Pode adicionar mais horários abaixo ou continuar.",
+      "room": "Sala (opcional)",
+      "roomPlaceholder": "ex.: Salão principal",
+      "roomHint": "Se nomear a sala, a sua empresa não poderá reservá-la duas vezes para o mesmo horário."
     },
     "pay": {
       "title": "Pagamento",
@@ -15587,7 +15595,9 @@
         "offer_not_found": "Salve o preço primeiro.",
         "session_invalid": "A sessão é curta demais ou passa do horário de atendimento: a partir de 15 minutos, e deve caber entre “de” e “até”.",
         "slot_overlap": "Estas sessões sobrepõem-se a outras já abertas: uma pessoa por sessão — duas reservas no mesmo horário são impossíveis.",
-        "instructor_busy": "A pessoa que designou já está a conduzir algo nesse horário (aqui ou noutra empresa) — escolha outro horário ou outra pessoa."
+        "instructor_busy": "A pessoa que designou já está a conduzir algo nesse horário (aqui ou noutra empresa) — escolha outro horário ou outra pessoa.",
+        "room_invalid": "Nomeie a sala com até 40 caracteres.",
+        "room_busy": "Essa sala já está ocupada nesse horário por outra aula neste local — escolha outro horário ou outra sala."
       }
     },
     "back": "Voltar",

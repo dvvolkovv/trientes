@@ -44,6 +44,7 @@ export function SlotForm({
   const t = useTranslations("cabinetClasses");
   const router = useRouter();
   const [productId, setProductId] = useState(offers[0]?.productId ?? "");
+  const [room, setRoom] = useState("");
   const [placeId, setPlaceId] = useState(offers[0]?.places[0]?.pointId ?? "online");
   const [startDay, setStartDay] = useState(new Date().toISOString().slice(0, 10));
   const [time, setTime] = useState("19:00");
@@ -119,6 +120,14 @@ export function SlotForm({
           <option value="online">{t("form.online")}</option>
         </select>
       </label>
+
+      {online ? null : (
+        <label className="block space-y-1">
+          <span className={label}>{t("form.room")}</span>
+          <input className={field} value={room} maxLength={40} onChange={(e) => setRoom(e.target.value)} placeholder={t("form.roomPlaceholder")} />
+          <span className="block text-[12px] text-muted">{t("form.roomHint")}</span>
+        </label>
+      )}
 
       {/* Пояс спрашивается у онлайн-занятия и у зала без пояса: без него «19:00» —
           неизвестно чей вечер (правило BN). */}
@@ -269,6 +278,7 @@ export function SlotForm({
               weekdays,
               weeks: Number(weeks),
               pointId: online ? null : placeId,
+              room: online ? null : room.trim() || null,
               online,
               timezone,
               instructorUserId: instructor || null,

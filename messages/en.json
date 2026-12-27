@@ -11798,12 +11798,17 @@
         "live_url_invalid": "The stream link must start with https://.",
         "session_invalid": "The session is too short or longer than the open hours: from 15 minutes, and it must fit between “from” and “to”.",
         "slot_overlap": "These sessions overlap with ones already open: one person per session — two bookings of the same time are impossible.",
-        "instructor_busy": "The person you assigned is already leading something at this time (here or in another business) — pick another time or another person."
+        "instructor_busy": "The person you assigned is already leading something at this time (here or in another business) — pick another time or another person.",
+        "room_invalid": "Name the room in up to 40 characters.",
+        "room_busy": "This room is already taken at that time by another class at this location — choose another time or another room."
       },
       "capacityAny": "Not limited",
       "unlimited": "Places are not limited (online classes only)",
       "liveUrl": "Stream link for these classes",
-      "liveUrlHint": "Leave empty to use the permanent room from “My offer”."
+      "liveUrlHint": "Leave empty to use the permanent room from “My offer”.",
+      "room": "Room (optional)",
+      "roomPlaceholder": "e.g. Main hall",
+      "roomHint": "If you name the room, two classes of your business can't be booked into it at the same time."
     },
     "cancelSlot": {
       "heading": "Cancel this class",
@@ -15535,7 +15540,10 @@
       "count": "Classes to be scheduled: {count}",
       "save": "Put on the schedule",
       "already": "Already on the schedule: {count}",
-      "alreadyHint": "You can add more times below, or go on."
+      "alreadyHint": "You can add more times below, or go on.",
+      "room": "Room (optional)",
+      "roomPlaceholder": "e.g. Main hall",
+      "roomHint": "If you name the room, your business can't book it twice for the same time."
     },
     "pay": {
       "title": "Payment",
@@ -15589,7 +15597,9 @@
         "offer_not_found": "Save the price first.",
         "session_invalid": "The session is too short or longer than the open hours: from 15 minutes, and it must fit between “from” and “to”.",
         "slot_overlap": "These sessions overlap with ones already open: one person per session — two bookings of the same time are impossible.",
-        "instructor_busy": "The person you assigned is already leading something at this time (here or in another business) — pick another time or another person."
+        "instructor_busy": "The person you assigned is already leading something at this time (here or in another business) — pick another time or another person.",
+        "room_invalid": "Name the room in up to 40 characters.",
+        "room_busy": "This room is already taken at that time by another class at this location — choose another time or another room."
       }
     },
     "back": "Back",

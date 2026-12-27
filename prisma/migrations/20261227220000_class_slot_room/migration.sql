@@ -1,0 +1,1 @@
+ALTER TABLE "ClassSlot" ADD COLUMN "room" TEXT;

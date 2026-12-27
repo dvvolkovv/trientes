@@ -11798,12 +11798,17 @@
         "live_url_invalid": "Tautan streaming harus diawali dengan https://.",
         "session_invalid": "Sesi terlalu singkat atau lebih lama dari jam buka: mulai dari 15 menit, dan harus berada di antara waktu “dari” dan “hingga”.",
         "slot_overlap": "Sesi-sesi ini bertumpuk dengan sesi yang sudah dibuka: satu orang per sesi — dua pemesanan pada waktu yang sama tidak memungkinkan.",
-        "instructor_busy": "Orang yang Anda tetapkan sudah memimpin sesuatu pada waktu ini (di sini atau di usaha lain) — pilih waktu lain atau orang lain."
+        "instructor_busy": "Orang yang Anda tetapkan sudah memimpin sesuatu pada waktu ini (di sini atau di usaha lain) — pilih waktu lain atau orang lain.",
+        "room_invalid": "Nama ruangan maksimal 40 karakter.",
+        "room_busy": "Ruangan ini sudah dipakai pada waktu itu oleh kelas lain di lokasi ini — pilih waktu lain atau ruangan lain."
       },
       "capacityAny": "Tidak dibatasi",
       "unlimited": "Tempat tidak dibatasi (khusus kelas online)",
       "liveUrl": "Tautan streaming untuk kelas-kelas ini",
-      "liveUrlHint": "Biarkan kosong untuk menggunakan ruang permanen dari “Penawaran saya”."
+      "liveUrlHint": "Biarkan kosong untuk menggunakan ruang permanen dari “Penawaran saya”.",
+      "room": "Ruangan (opsional)",
+      "roomPlaceholder": "mis. Aula utama",
+      "roomHint": "Jika Anda menamai ruangan, dua kelas dari usaha Anda tidak bisa dipesan pada ruangan yang sama di waktu yang sama."
     },
     "cancelSlot": {
       "heading": "Batalkan kelas ini",
@@ -15535,7 +15540,10 @@
       "count": "Kelas yang akan dijadwalkan: {count}",
       "save": "Masukkan ke jadwal",
       "already": "Sudah ada di jadwal: {count}",
-      "alreadyHint": "Anda dapat menambahkan lebih banyak waktu di bawah, atau lanjut."
+      "alreadyHint": "Anda dapat menambahkan lebih banyak waktu di bawah, atau lanjut.",
+      "room": "Ruangan (opsional)",
+      "roomPlaceholder": "mis. Aula utama",
+      "roomHint": "Jika Anda memberi nama ruangan, bisnis Anda tidak dapat memesannya dua kali untuk waktu yang sama."
     },
     "pay": {
       "title": "Pembayaran",
@@ -15589,7 +15597,9 @@
         "offer_not_found": "Simpan harga terlebih dahulu.",
         "session_invalid": "Sesi terlalu singkat atau lebih lama dari jam buka: mulai dari 15 menit, dan harus berada di antara waktu “dari” dan “hingga”.",
         "slot_overlap": "Sesi-sesi ini bertumpuk dengan sesi yang sudah dibuka: satu orang per sesi — dua pemesanan pada waktu yang sama tidak memungkinkan.",
-        "instructor_busy": "Orang yang Anda tetapkan sudah memimpin sesuatu pada waktu ini (di sini atau di usaha lain) — pilih waktu lain atau orang lain."
+        "instructor_busy": "Orang yang Anda tetapkan sudah memimpin sesuatu pada waktu ini (di sini atau di usaha lain) — pilih waktu lain atau orang lain.",
+        "room_invalid": "Nama ruangan maksimal 40 karakter.",
+        "room_busy": "Ruangan ini sudah dipakai pada waktu itu oleh kelas lain di lokasi ini — pilih waktu lain atau ruangan lain."
       }
     },
     "back": "Kembali",

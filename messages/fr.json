@@ -11798,12 +11798,17 @@
         "live_url_invalid": "Le lien de diffusion doit commencer par https://.",
         "session_invalid": "La session est trop courte ou dépasse les heures d’ouverture : à partir de 15 minutes, et elle doit tenir entre « de » et « à ».",
         "slot_overlap": "Ces sessions se chevauchent avec celles déjà ouvertes : une personne par session — deux réservations au même horaire sont impossibles.",
-        "instructor_busy": "La personne que vous avez assignée dirige déjà quelque chose à cette heure-là (ici ou dans une autre entreprise) — choisissez un autre horaire ou une autre personne."
+        "instructor_busy": "La personne que vous avez assignée dirige déjà quelque chose à cette heure-là (ici ou dans une autre entreprise) — choisissez un autre horaire ou une autre personne.",
+        "room_invalid": "Nommez la salle en 40 caractères maximum.",
+        "room_busy": "Cette salle est déjà prise à cette heure-là par un autre cours à cet endroit — choisissez une autre heure ou une autre salle."
       },
       "capacityAny": "Non limité",
       "unlimited": "Le nombre de places n'est pas limité (cours en ligne uniquement)",
       "liveUrl": "Lien de diffusion pour ces cours",
-      "liveUrlHint": "Laissez vide pour utiliser la salle permanente de « Mon offre »."
+      "liveUrlHint": "Laissez vide pour utiliser la salle permanente de « Mon offre ».",
+      "room": "Salle (facultatif)",
+      "roomPlaceholder": "p. ex. Grande salle",
+      "roomHint": "Si vous nommez la salle, deux cours de votre entreprise ne pourront pas y être réservés en même temps."
     },
     "cancelSlot": {
       "heading": "Annuler ce cours",
@@ -15535,7 +15540,10 @@
       "count": "Cours à planifier : {count}",
       "save": "Ajouter au planning",
       "already": "Déjà au planning : {count}",
-      "alreadyHint": "Vous pouvez ajouter d’autres créneaux ci-dessous, ou continuer."
+      "alreadyHint": "Vous pouvez ajouter d’autres créneaux ci-dessous, ou continuer.",
+      "room": "Salle (facultatif)",
+      "roomPlaceholder": "p. ex. Grande salle",
+      "roomHint": "Si vous nommez la salle, votre entreprise ne pourra pas la réserver deux fois pour la même heure."
     },
     "pay": {
       "title": "Paiement",
@@ -15589,7 +15597,9 @@
         "offer_not_found": "Enregistrez d’abord le tarif.",
         "session_invalid": "La session est trop courte ou dépasse les heures d’ouverture : à partir de 15 minutes, et elle doit tenir entre « de » et « à ».",
         "slot_overlap": "Ces sessions se chevauchent avec celles déjà ouvertes : une personne par session — deux réservations au même horaire sont impossibles.",
-        "instructor_busy": "La personne que vous avez assignée dirige déjà quelque chose à cette heure-là (ici ou dans une autre entreprise) — choisissez un autre horaire ou une autre personne."
+        "instructor_busy": "La personne que vous avez assignée dirige déjà quelque chose à cette heure-là (ici ou dans une autre entreprise) — choisissez un autre horaire ou une autre personne.",
+        "room_invalid": "Nommez la salle en 40 caractères maximum.",
+        "room_busy": "Cette salle est déjà prise à cette heure-là par un autre cours à cet endroit — choisissez une autre heure ou une autre salle."
       }
     },
     "back": "Retour",

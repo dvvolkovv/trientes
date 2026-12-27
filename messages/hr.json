@@ -11798,12 +11798,17 @@
         "live_url_invalid": "Poveznica prijenosa mora počinjati s https://.",
         "session_invalid": "Termin je prekratak ili je izvan radnog vremena: od 15 minuta, i mora stati između „od” i „do”.",
         "slot_overlap": "Ovi se termini preklapaju s već otvorenima: jedna osoba po terminu — dvije rezervacije u isto vrijeme nisu moguće.",
-        "instructor_busy": "Osoba koju ste dodijelili već vodi nešto u tom terminu (ovdje ili u nekom drugom poslovanju) — odaberite drugi termin ili drugu osobu."
+        "instructor_busy": "Osoba koju ste dodijelili već vodi nešto u tom terminu (ovdje ili u nekom drugom poslovanju) — odaberite drugi termin ili drugu osobu.",
+        "room_invalid": "Nazovite prostoriju s najviše 40 znakova.",
+        "room_busy": "Ova je prostorija već zauzeta u to vrijeme za drugi termin na ovoj lokaciji — odaberite drugo vrijeme ili drugu prostoriju."
       },
       "capacityAny": "Nije ograničeno",
       "unlimited": "Mjesta nisu ograničena (samo online nastava)",
       "liveUrl": "Poveznica za prijenos za ovu nastavu",
-      "liveUrlHint": "Ostavite prazno kako biste koristili trajnu sobu iz “Moje ponude”."
+      "liveUrlHint": "Ostavite prazno kako biste koristili trajnu sobu iz “Moje ponude”.",
+      "room": "Prostorija (neobavezno)",
+      "roomPlaceholder": "npr. Glavna dvorana",
+      "roomHint": "Ako nazovete prostoriju, dva termina vaše usluge neće se moći rezervirati u njoj u isto vrijeme."
     },
     "cancelSlot": {
       "heading": "Otkazati ovaj termin",
@@ -15535,7 +15540,10 @@
       "count": "Nastava za rasporediti: {count}",
       "save": "Staviti u raspored",
       "already": "Već u rasporedu: {count}",
-      "alreadyHint": "Možete dodati još termina niže ili nastaviti dalje."
+      "alreadyHint": "Možete dodati još termina niže ili nastaviti dalje.",
+      "room": "Prostorija (neobavezno)",
+      "roomPlaceholder": "npr. Glavna dvorana",
+      "roomHint": "Ako nazovete prostoriju, vaš je posao ne može dvaput rezervirati za isto vrijeme."
     },
     "pay": {
       "title": "Plaćanje",
@@ -15589,7 +15597,9 @@
         "offer_not_found": "Najprije spremite cijenu.",
         "session_invalid": "Termin je prekratak ili je izvan radnog vremena: od 15 minuta, i mora stati između „od” i „do”.",
         "slot_overlap": "Ovi se termini preklapaju s već otvorenima: jedna osoba po terminu — dvije rezervacije u isto vrijeme nisu moguće.",
-        "instructor_busy": "Osoba koju ste dodijelili već vodi nešto u tom terminu (ovdje ili u nekom drugom poslovanju) — odaberite drugi termin ili drugu osobu."
+        "instructor_busy": "Osoba koju ste dodijelili već vodi nešto u tom terminu (ovdje ili u nekom drugom poslovanju) — odaberite drugi termin ili drugu osobu.",
+        "room_invalid": "Nazovite prostoriju s najviše 40 znakova.",
+        "room_busy": "Ova je prostorija već zauzeta u to vrijeme za drugi termin na ovoj lokaciji — odaberite drugo vrijeme ili drugu prostoriju."
       }
     },
     "back": "Natrag",

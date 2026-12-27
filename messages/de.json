@@ -11798,12 +11798,17 @@
         "live_url_invalid": "Der Stream-Link muss mit https:// beginnen.",
         "session_invalid": "Die Session ist zu kurz oder liegt außerhalb der Öffnungszeiten: mindestens 15 Minuten, und sie muss zwischen „von“ und „bis“ passen.",
         "slot_overlap": "Diese Sessions überschneiden sich mit bereits geöffneten: eine Person pro Session – zwei Buchungen zur selben Zeit sind nicht möglich.",
-        "instructor_busy": "Die von dir zugewiesene Person leitet zu diesem Zeitpunkt bereits etwas (hier oder in einem anderen Unternehmen) – wähle eine andere Zeit oder eine andere Person."
+        "instructor_busy": "Die von dir zugewiesene Person leitet zu diesem Zeitpunkt bereits etwas (hier oder in einem anderen Unternehmen) – wähle eine andere Zeit oder eine andere Person.",
+        "room_invalid": "Benenne den Raum mit bis zu 40 Zeichen.",
+        "room_busy": "Dieser Raum ist zu diesem Zeitpunkt an diesem Standort bereits von einer anderen Klasse belegt – wähle eine andere Zeit oder einen anderen Raum."
       },
       "capacityAny": "Nicht begrenzt",
       "unlimited": "Plätze sind nicht begrenzt (nur Online-Kurse)",
       "liveUrl": "Stream-Link für diese Kurse",
-      "liveUrlHint": "Leer lassen, um den permanenten Raum aus „Mein Angebot“ zu verwenden."
+      "liveUrlHint": "Leer lassen, um den permanenten Raum aus „Mein Angebot“ zu verwenden.",
+      "room": "Raum (optional)",
+      "roomPlaceholder": "z. B. Haupthalle",
+      "roomHint": "Wenn du den Raum benennst, können zwei Kurse deines Unternehmens nicht zur selben Zeit darin gebucht werden."
     },
     "cancelSlot": {
       "heading": "Diesen Kurs stornieren",
@@ -15535,7 +15540,10 @@
       "count": "Zu planende Stunden: {count}",
       "save": "Zum Plan hinzufügen",
       "already": "Bereits im Plan: {count}",
-      "alreadyHint": "Du kannst unten weitere Zeiten hinzufügen oder fortfahren."
+      "alreadyHint": "Du kannst unten weitere Zeiten hinzufügen oder fortfahren.",
+      "room": "Raum (optional)",
+      "roomPlaceholder": "z. B. Haupthalle",
+      "roomHint": "Wenn du den Raum benennst, kann dein Unternehmen ihn nicht zweimal zur gleichen Zeit buchen."
     },
     "pay": {
       "title": "Bezahlung",
@@ -15589,7 +15597,9 @@
         "offer_not_found": "Speichere zuerst den Preis.",
         "session_invalid": "Die Session ist zu kurz oder liegt außerhalb der Öffnungszeiten: mindestens 15 Minuten, und sie muss zwischen „von“ und „bis“ passen.",
         "slot_overlap": "Diese Sessions überschneiden sich mit bereits geöffneten: eine Person pro Session – zwei Buchungen zur selben Zeit sind nicht möglich.",
-        "instructor_busy": "Die von dir zugewiesene Person leitet zu diesem Zeitpunkt bereits etwas (hier oder in einem anderen Unternehmen) – wähle eine andere Zeit oder eine andere Person."
+        "instructor_busy": "Die von dir zugewiesene Person leitet zu diesem Zeitpunkt bereits etwas (hier oder in einem anderen Unternehmen) – wähle eine andere Zeit oder eine andere Person.",
+        "room_invalid": "Benenne den Raum mit bis zu 40 Zeichen.",
+        "room_busy": "Dieser Raum ist zu diesem Zeitpunkt an diesem Standort bereits von einer anderen Klasse belegt – wähle eine andere Zeit oder einen anderen Raum."
       }
     },
     "back": "Zurück",

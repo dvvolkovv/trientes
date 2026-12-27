@@ -11798,12 +11798,17 @@
         "live_url_invalid": "Yayın bağlantısı https:// ile başlamalıdır.",
         "session_invalid": "Oturum çok kısa ya da çalışma saatlerinden uzun: en az 15 dakika olmalı ve “başlangıç” ile “bitiş” saatlerinin arasına sığmalı.",
         "slot_overlap": "Bu oturumlar, zaten açık olanlarla çakışıyor: her oturuma bir kişi — aynı zaman için iki rezervasyon mümkün değil.",
-        "instructor_busy": "Atadığınız kişi bu saatte (burada veya başka bir işletmede) zaten bir şey yürütüyor — başka bir saat veya başka bir kişi seçin."
+        "instructor_busy": "Atadığınız kişi bu saatte (burada veya başka bir işletmede) zaten bir şey yürütüyor — başka bir saat veya başka bir kişi seçin.",
+        "room_invalid": "Odayı en fazla 40 karakterle adlandırın.",
+        "room_busy": "Bu oda o saatte bu konumda başka bir ders tarafından zaten kullanılıyor — başka bir zaman veya başka bir oda seçin."
       },
       "capacityAny": "Sınırlı değil",
       "unlimited": "Yerler sınırlı değil (yalnızca çevrimiçi dersler)",
       "liveUrl": "Bu dersler için yayın bağlantısı",
-      "liveUrlHint": "“Teklifim”deki kalıcı odayı kullanmak için boş bırakın."
+      "liveUrlHint": "“Teklifim”deki kalıcı odayı kullanmak için boş bırakın.",
+      "room": "Oda (isteğe bağlı)",
+      "roomPlaceholder": "örn. Büyük salon",
+      "roomHint": "Odaya bir ad verirseniz, işletmenize ait iki ders aynı anda bu odaya alınamaz."
     },
     "cancelSlot": {
       "heading": "Bu dersi iptal et",
@@ -15535,7 +15540,10 @@
       "count": "Planlanacak ders sayısı: {count}",
       "save": "Programa ekle",
       "already": "Zaten programda: {count}",
-      "alreadyHint": "Aşağıya daha fazla saat ekleyebilir veya devam edebilirsiniz."
+      "alreadyHint": "Aşağıya daha fazla saat ekleyebilir veya devam edebilirsiniz.",
+      "room": "Oda (isteğe bağlı)",
+      "roomPlaceholder": "örn. Büyük salon",
+      "roomHint": "Odaya isim verirseniz, işletmeniz aynı zaman dilimi için onu iki kez rezerve edemez."
     },
     "pay": {
       "title": "Ödeme",
@@ -15589,7 +15597,9 @@
         "offer_not_found": "Önce fiyatı kaydedin.",
         "session_invalid": "Oturum çok kısa ya da çalışma saatlerinden uzun: en az 15 dakika olmalı ve “başlangıç” ile “bitiş” saatlerinin arasına sığmalı.",
         "slot_overlap": "Bu oturumlar, zaten açık olanlarla çakışıyor: her oturuma bir kişi — aynı zaman için iki rezervasyon mümkün değil.",
-        "instructor_busy": "Atadığınız kişi bu saatte (burada veya başka bir işletmede) zaten bir şey yürütüyor — başka bir saat veya başka bir kişi seçin."
+        "instructor_busy": "Atadığınız kişi bu saatte (burada veya başka bir işletmede) zaten bir şey yürütüyor — başka bir saat veya başka bir kişi seçin.",
+        "room_invalid": "Odayı en fazla 40 karakterle adlandırın.",
+        "room_busy": "Bu oda o saatte bu konumda başka bir ders tarafından zaten kullanılıyor — başka bir zaman veya başka bir oda seçin."
       }
     },
     "back": "Geri",

@@ -1,5 +1,6 @@
 "use server";
 
+import { parseRoom, roomClash } from "@/lib/classes/room";
 import { revalidatePath } from "next/cache";
 import { auth } from "@/auth";
 import { Prisma } from "@prisma/client";
@@ -84,7 +85,9 @@ export type CreateSlotsReason =
   | "live_url_invalid"
   | "session_invalid"
   | "slot_overlap"
-  | "instructor_busy";
+  | "instructor_busy"
+  | "room_invalid"
+  | "room_busy";
 
 /**
  * Поставить занятие или серию занятий.
@@ -118,6 +121,8 @@ export async function createClassSlots(input: {
    * приёма**, и сервер режет его на сеансы по одному месту. У занятия не принимается.
    */
   sessionMin?: number | null;
+  /** Зал или кабинет внутри точки (слайс JK): слово продавца, общий ресурс всех предложений точки. */
+  room?: string | null;
   note: string | null;
 }): Promise<{ ok: true; created: number } | Fail<CreateSlotsReason>> {
   const g = await scheduleGate(input.companyId);
@@ -178,6 +183,11 @@ export async function createClassSlots(input: {
     if (!member) return { ok: false, reason: "instructor_invalid" };
   }
 
+  // Комната — только у зала: у онлайн-занятия комнаты не бывает.
+  const roomParsed = parseRoom(input.online ? null : input.room);
+  if (!roomParsed.ok) return { ok: false, reason: "room_invalid" };
+  const room = roomParsed.value;
+
   // Ссылка занятия разбирается тем же модулем, что комната предложения: правило одно
   // (только https, парсером адресов, а не регуляркой — правило CP).
   const live = validateLive({ platform: null, platformCustom: null, url: input.liveUrl ?? null, opensMin: null });
@@ -229,6 +239,21 @@ export async function createClassSlots(input: {
     });
     if (overlapsAny(slots, busy)) return { ok: false, reason: "instructor_busy" };
   }
+  // Названная комната точки — общий ресурс всех предложений предприятия (слайс JK): два
+  // занятия в «Большом зале» в одно время — двойная бронь. Сравнение без учёта регистра.
+  if (room && pointId) {
+    const inPoint = await prisma.classSlot.findMany({
+      where: {
+        pointId,
+        room: { not: null },
+        status: "SCHEDULED",
+        startsAt: { lt: slots[slots.length - 1].endsAt },
+        endsAt: { gt: slots[0].startsAt },
+      },
+      select: { startsAt: true, endsAt: true, room: true },
+    });
+    if (roomClash(slots, room, inPoint)) return { ok: false, reason: "room_busy" };
+  }
 
   // Потолок считается до работы (приём BC): предприятие не должно узнавать о нём из
   // половины записанной серии.
@@ -248,6 +273,7 @@ export async function createClassSlots(input: {
       timezone,
       capacity,
       pointId,
+      room,
       online: input.online,
       liveUrl: live.value.url,
       instructorUserId: input.instructorUserId,

@@ -11798,12 +11798,17 @@
         "live_url_invalid": "Stream-estekak https://-rekin hasi behar du.",
         "session_invalid": "Saioa laburregia da edo ordutegi irekiaren gainetik doa: gutxienez 15 minutukoa izan behar du, eta “from” eta “to” artean egon.",
         "slot_overlap": "Saio hauek dagoeneko irekita daudenekin gainjartzen dira: pertsona bat saio bakoitzeko — ordu bereko bi erreserba ezinezkoak dira.",
-        "instructor_busy": "Esleitu duzun pertsona ordu honetan dagoeneko beste zerbait gidatzen ari da (hemen edo beste enpresa batean) — aukeratu beste ordu bat edo beste pertsona bat."
+        "instructor_busy": "Esleitu duzun pertsona ordu honetan dagoeneko beste zerbait gidatzen ari da (hemen edo beste enpresa batean) — aukeratu beste ordu bat edo beste pertsona bat.",
+        "room_invalid": "Gela izendatu, gehienez 40 karaktere erabiliz.",
+        "room_busy": "Gela hau jada hartuta dago ordu horretan kokaleku honetan beste eskola batek — aukeratu beste ordu bat edo beste gela bat."
       },
       "capacityAny": "Mugatu gabe",
       "unlimited": "Plazak ez daude mugatuta (online eskolak bakarrik)",
       "liveUrl": "Stream-esteka eskola hauetarako",
-      "liveUrlHint": "Utzi hutsik “Nire eskaintza” ataleko gela finkoa erabiltzeko."
+      "liveUrlHint": "Utzi hutsik “Nire eskaintza” ataleko gela finkoa erabiltzeko.",
+      "room": "Gela (aukerakoa)",
+      "roomPlaceholder": "adib. Areto nagusia",
+      "roomHint": "Gela zehazten baduzu, zure enpresako bi eskola ezin izango dira gela berean ordu berean erreserbatu."
     },
     "cancelSlot": {
       "heading": "Utzi bertan behera eskola hau",
@@ -15535,7 +15540,10 @@
       "count": "Programatu beharreko eskolak: {count}",
       "save": "Gehitu ordutegira",
       "already": "Dagoeneko ordutegian: {count}",
-      "alreadyHint": "Behean beste ordutegi batzuk gehi ditzakezu, edo aurrera jarraitu."
+      "alreadyHint": "Behean beste ordutegi batzuk gehi ditzakezu, edo aurrera jarraitu.",
+      "room": "Gela (aukerakoa)",
+      "roomPlaceholder": "adib. Areto nagusia",
+      "roomHint": "Gelan izena jartzen badiozu, zure enpresak ezin izango du ordu berean bi aldiz erreserbatu."
     },
     "pay": {
       "title": "Ordainketa",
@@ -15589,7 +15597,9 @@
         "offer_not_found": "Gorde prezioa lehenik.",
         "session_invalid": "Saioa laburregia da edo ordutegi irekiaren gainetik doa: gutxienez 15 minutukoa izan behar du, eta “from” eta “to” artean egon.",
         "slot_overlap": "Saio hauek dagoeneko irekita daudenekin gainjartzen dira: pertsona bat saio bakoitzeko — ordu bereko bi erreserba ezinezkoak dira.",
-        "instructor_busy": "Esleitu duzun pertsona ordu honetan dagoeneko beste zerbait gidatzen ari da (hemen edo beste enpresa batean) — aukeratu beste ordu bat edo beste pertsona bat."
+        "instructor_busy": "Esleitu duzun pertsona ordu honetan dagoeneko beste zerbait gidatzen ari da (hemen edo beste enpresa batean) — aukeratu beste ordu bat edo beste pertsona bat.",
+        "room_invalid": "Gela izendatu, gehienez 40 karaktere erabiliz.",
+        "room_busy": "Gela hau jada hartuta dago ordu horretan kokaleku honetan beste eskola batek — aukeratu beste ordu bat edo beste gela bat."
       }
     },
     "back": "Atzera",

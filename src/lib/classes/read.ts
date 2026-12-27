@@ -3,6 +3,7 @@
  * `PUBLIC_COMPANY`: публичное расписание не должно называть продавца, которого на
  * витрине нет (то же, что в «где взять»).
  */
+import { placeWithRoom } from "@/lib/classes/room";
 import { prisma } from "@/lib/prisma";
 import { BRAND_QR_SELECT } from "@/lib/brand-qr";
 import { PUBLIC_COMPANY } from "@/lib/company-visibility";
@@ -102,6 +103,7 @@ const SLOT_SELECT = {
   note: true,
   status: true,
   instructorUserId: true,
+  room: true,
   point: { select: { id: true, name: true, city: true, status: true, suspendedAt: true, deletedAt: true } },
   instructor: {
     select: {
@@ -256,7 +258,7 @@ export async function readProductSchedule(
               hasUrl: Boolean(liveUrlOf(r, r.offer)),
             }
           : null,
-        placeName: r.point?.name ?? null,
+        placeName: placeWithRoom(r.point?.name, r.room),
         placeCity: r.point?.city ?? null,
         pointId: r.point?.id ?? null,
         // Имя собирает одно правило на проект (`specialistDisplayName`): «фамилия и имя»
@@ -348,6 +350,7 @@ export async function readCompanySchedule(
       online: true,
       liveUrl: true,
       note: true,
+      room: true,
       point: { select: { id: true, name: true } },
       instructor: { select: { id: true, name: true, firstName: true, lastName: true, username: true } },
       product: { select: { name: true, slug: true } },
@@ -368,7 +371,7 @@ export async function readCompanySchedule(
     online: r.online,
     liveUrl: r.liveUrl,
     pointId: r.point?.id ?? null,
-    placeName: r.point?.name ?? null,
+    placeName: placeWithRoom(r.point?.name, r.room),
     instructorUserId: r.instructor?.id ?? null,
     instructorName: specialistDisplayName(r.instructor ?? EMPTY_NAME) || null,
     note: r.note,
@@ -706,6 +709,7 @@ export async function readBookingByTicket(hash: string) {
           online: true,
           liveUrl: true,
           instructorUserId: true,
+          room: true,
           point: { select: { name: true, city: true } },
           product: { select: BOOKING_PRODUCT_SELECT },
           offer: {

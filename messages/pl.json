@@ -11798,12 +11798,17 @@
         "live_url_invalid": "Link do streamu musi zaczynać się od https://.",
         "session_invalid": "Sesja jest za krótka albo dłuższa niż godziny przyjęć: od 15 minut i musi się zmieścić między „od” i „do”.",
         "slot_overlap": "Te sesje nakładają się na już otwarte: jedna osoba na sesję — dwie rezerwacje na ten sam czas są niemożliwe.",
-        "instructor_busy": "Osoba, którą przydzieliłeś, już wtedy prowadzi coś (tutaj albo w innej firmie) — wybierz inny termin albo inną osobę."
+        "instructor_busy": "Osoba, którą przydzieliłeś, już wtedy prowadzi coś (tutaj albo w innej firmie) — wybierz inny termin albo inną osobę.",
+        "room_invalid": "Nazwij salę, używając maksymalnie 40 znaków.",
+        "room_busy": "Ta sala jest już zajęta w tym czasie przez inne zajęcia w tej lokalizacji — wybierz inny czas lub inną salę."
       },
       "capacityAny": "Bez limitu",
       "unlimited": "Miejsca nie są ograniczone (tylko zajęcia online)",
       "liveUrl": "Link do transmisji tych zajęć",
-      "liveUrlHint": "Zostaw puste, aby użyć stałego pokoju z „Mojej oferty”."
+      "liveUrlHint": "Zostaw puste, aby użyć stałego pokoju z „Mojej oferty”.",
+      "room": "Sala (opcjonalnie)",
+      "roomPlaceholder": "np. Sala główna",
+      "roomHint": "Jeśli nazwiesz salę, do jednej sali nie da się zarezerwować dwóch zajęć Twojej firmy w tym samym czasie."
     },
     "cancelSlot": {
       "heading": "Anuluj te zajęcia",
@@ -15535,7 +15540,10 @@
       "count": "Zajęcia do zaplanowania: {count}",
       "save": "Dodaj do grafiku",
       "already": "Już w grafiku: {count}",
-      "alreadyHint": "Możesz dodać więcej terminów poniżej albo przejść dalej."
+      "alreadyHint": "Możesz dodać więcej terminów poniżej albo przejść dalej.",
+      "room": "Sala (opcjonalnie)",
+      "roomPlaceholder": "np. Sala główna",
+      "roomHint": "Jeśli nadasz nazwę pomieszczeniu, Twoja firma nie będzie mogła zarezerwować go dwa razy na ten sam czas."
     },
     "pay": {
       "title": "Płatność",
@@ -15589,7 +15597,9 @@
         "offer_not_found": "Najpierw zapisz cenę.",
         "session_invalid": "Sesja jest za krótka albo dłuższa niż godziny przyjęć: od 15 minut i musi się zmieścić między „od” i „do”.",
         "slot_overlap": "Te sesje nakładają się na już otwarte: jedna osoba na sesję — dwie rezerwacje na ten sam czas są niemożliwe.",
-        "instructor_busy": "Osoba, którą przydzieliłeś, już wtedy prowadzi coś (tutaj albo w innej firmie) — wybierz inny termin albo inną osobę."
+        "instructor_busy": "Osoba, którą przydzieliłeś, już wtedy prowadzi coś (tutaj albo w innej firmie) — wybierz inny termin albo inną osobę.",
+        "room_invalid": "Nazwij salę, używając maksymalnie 40 znaków.",
+        "room_busy": "Ta sala jest już zajęta w tym czasie przez inne zajęcia w tej lokalizacji — wybierz inny czas lub inną salę."
       }
     },
     "back": "Wstecz",

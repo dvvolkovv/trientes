@@ -11798,12 +11798,17 @@
         "live_url_invalid": "Odkaz na prenos musí začínať na https://.",
         "session_invalid": "Termín je príliš krátky alebo dlhší ako otváracie hodiny: od 15 minút a musí sa zmestiť medzi „od“ a „do“.",
         "slot_overlap": "Tieto termíny sa prekrývajú s už otvorenými: jedna osoba na jeden termín — dve rezervácie v rovnakom čase nie sú možné.",
-        "instructor_busy": "Osoba, ktorú ste priradili, už v tomto čase vedie nejakú aktivitu (tu alebo v inom podniku) — vyberte iný čas alebo inú osobu."
+        "instructor_busy": "Osoba, ktorú ste priradili, už v tomto čase vedie nejakú aktivitu (tu alebo v inom podniku) — vyberte iný čas alebo inú osobu.",
+        "room_invalid": "Pomenujte miestnosť s najviac 40 znakmi.",
+        "room_busy": "Táto miestnosť je v danom čase už obsadená inou hodinou na tomto mieste — vyberte iný čas alebo inú miestnosť."
       },
       "capacityAny": "Neobmedzené",
       "unlimited": "Miesta nie sú obmedzené (iba online lekcie)",
       "liveUrl": "Odkaz na prenos pre tieto lekcie",
-      "liveUrlHint": "Nechajte prázdne, ak chcete použiť trvalú miestnosť z „Mojej ponuky“."
+      "liveUrlHint": "Nechajte prázdne, ak chcete použiť trvalú miestnosť z „Mojej ponuky“.",
+      "room": "Miestnosť (voliteľné)",
+      "roomPlaceholder": "napr. Hlavná sála",
+      "roomHint": "Ak miestnosť pomenujete, dve vaše hodiny v nej nebudú môcť byť rezervované na rovnaký čas."
     },
     "cancelSlot": {
       "heading": "Zrušiť túto lekciu",
@@ -15535,7 +15540,10 @@
       "count": "Hodiny na naplánovanie: {count}",
       "save": "Zaradiť do rozvrhu",
       "already": "Už v rozvrhu: {count}",
-      "alreadyHint": "Nižšie môžete pridať ďalšie termíny alebo pokračovať."
+      "alreadyHint": "Nižšie môžete pridať ďalšie termíny alebo pokračovať.",
+      "room": "Miestnosť (voliteľné)",
+      "roomPlaceholder": "napr. Hlavná sála",
+      "roomHint": "Ak miestnosť pomenujete, vaša firma si ju nebude môcť rezervovať dvakrát na rovnaký čas."
     },
     "pay": {
       "title": "Platba",
@@ -15589,7 +15597,9 @@
         "offer_not_found": "Najprv uložte cenu.",
         "session_invalid": "Termín je príliš krátky alebo dlhší ako otváracie hodiny: od 15 minút a musí sa zmestiť medzi „od“ a „do“.",
         "slot_overlap": "Tieto termíny sa prekrývajú s už otvorenými: jedna osoba na jeden termín — dve rezervácie v rovnakom čase nie sú možné.",
-        "instructor_busy": "Osoba, ktorú ste priradili, už v tomto čase vedie nejakú aktivitu (tu alebo v inom podniku) — vyberte iný čas alebo inú osobu."
+        "instructor_busy": "Osoba, ktorú ste priradili, už v tomto čase vedie nejakú aktivitu (tu alebo v inom podniku) — vyberte iný čas alebo inú osobu.",
+        "room_invalid": "Pomenujte miestnosť s najviac 40 znakmi.",
+        "room_busy": "Táto miestnosť je v danom čase už obsadená inou hodinou na tomto mieste — vyberte iný čas alebo inú miestnosť."
       }
     },
     "back": "Späť",

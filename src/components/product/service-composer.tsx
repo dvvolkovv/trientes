@@ -175,6 +175,7 @@ export function ServiceComposer({
   // Время занятий блоками.
   const [blocks, setBlocks] = useState<TimeBlock[]>([]);
   const [hall, setHall] = useState<string | null>(points[0]?.id ?? null);
+  const [room, setRoom] = useState("");
   const [weeks, setWeeks] = useState("4");
   const [teacher, setTeacher] = useState<string | null>(null);
   // Сеанс услуги и аренды, минут (JF): окно приёма сервер режет на сеансы по одному месту.
@@ -336,6 +337,7 @@ export function ServiceComposer({
           weekdays: b.days,
           weeks: Number(weeks),
           pointId: hall,
+          room: room.trim() || null,
           online: false,
           timezone: null,
           instructorUserId: teacher,
@@ -637,6 +639,8 @@ export function ServiceComposer({
                       points={points}
                       hall={hall}
                       setHall={setHall}
+                      room={room}
+                      setRoom={setRoom}
                       blocks={blocks}
                       setBlocks={setBlocks}
                       weeks={weeks}
@@ -859,6 +863,8 @@ function WhenSection({
   points,
   hall,
   setHall,
+  room,
+  setRoom,
   blocks,
   setBlocks,
   weeks,
@@ -881,6 +887,8 @@ function WhenSection({
   points: ComposerPoint[];
   hall: string | null;
   setHall: (id: string) => void;
+  room: string;
+  setRoom: (v: string) => void;
   blocks: TimeBlock[];
   setBlocks: (b: TimeBlock[]) => void;
   weeks: string;
@@ -944,6 +952,12 @@ function WhenSection({
         </div>
         {point?.hours ? <p className="mt-1 text-[12.5px] text-muted">{t("when.hours", { hours: point.hours })}</p> : null}
       </div>
+
+      <label className="block">
+        <span className={LABEL}>{t("when.room")}</span>
+        <input className={INPUT} value={room} maxLength={40} onChange={(e) => setRoom(e.target.value)} placeholder={t("when.roomPlaceholder")} />
+        <span className="mt-1 block text-[12px] text-muted">{t("when.roomHint")}</span>
+      </label>
 
       <div className="space-y-3">
         <span className={LABEL}>{t(k("blocks") as never)}</span>

@@ -1,3 +1,4 @@
+import { placeWithRoom } from "@/lib/classes/room";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -96,7 +97,7 @@ export default async function TicketPage({
           <p className="mt-2 text-[13px]">{t("bringWith", { value: bringWithOf(slot.product) as string })}</p>
         ) : null}
         <p className="mt-2 text-sm">
-          {slot.online ? t("online") : (slot.point?.name ?? "—")}
+          {slot.online ? t("online") : (placeWithRoom(slot.point?.name, slot.room) ?? "—")}
           {slot.point?.city ? ` · ${slot.point.city}` : ""}
         </p>
         <p className="mt-1 text-[13px] text-muted">

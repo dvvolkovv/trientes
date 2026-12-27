@@ -11798,12 +11798,17 @@
         "live_url_invalid": "Il link alla diretta deve iniziare con https://.",
         "session_invalid": "La sessione è troppo breve o oltre l’orario di apertura: da 15 minuti, e deve rientrare tra “da” e “a”.",
         "slot_overlap": "Queste sessioni si sovrappongono ad altre già aperte: una persona per sessione — due prenotazioni allo stesso orario sono impossibili.",
-        "instructor_busy": "La persona che hai assegnato sta già conducendo qualcosa in questo orario (qui o in un’altra attività) — scegli un altro orario o un’altra persona."
+        "instructor_busy": "La persona che hai assegnato sta già conducendo qualcosa in questo orario (qui o in un’altra attività) — scegli un altro orario o un’altra persona.",
+        "room_invalid": "Indica il nome della stanza con massimo 40 caratteri.",
+        "room_busy": "Questa stanza è già occupata in quell’orario da un’altra lezione in questa sede — scegli un altro orario o un’altra stanza."
       },
       "capacityAny": "Illimitati",
       "unlimited": "I posti non sono limitati (solo lezioni online)",
       "liveUrl": "Link dello streaming per queste lezioni",
-      "liveUrlHint": "Lascia vuoto per usare la stanza permanente da “La mia offerta”."
+      "liveUrlHint": "Lascia vuoto per usare la stanza permanente da “La mia offerta”.",
+      "room": "Stanza (facoltativo)",
+      "roomPlaceholder": "es. Sala principale",
+      "roomHint": "Se dai un nome alla stanza, due lezioni della tua attività non potranno essere prenotate lì nello stesso momento."
     },
     "cancelSlot": {
       "heading": "Annulla questa lezione",
@@ -15535,7 +15540,10 @@
       "count": "Lezioni da programmare: {count}",
       "save": "Metti in orario",
       "already": "Già in orario: {count}",
-      "alreadyHint": "Puoi aggiungere altri orari qui sotto, oppure andare avanti."
+      "alreadyHint": "Puoi aggiungere altri orari qui sotto, oppure andare avanti.",
+      "room": "Stanza (facoltativo)",
+      "roomPlaceholder": "es. Sala principale",
+      "roomHint": "Se dai un nome alla stanza, la tua attività non potrà prenotarla due volte nello stesso momento."
     },
     "pay": {
       "title": "Pagamento",
@@ -15589,7 +15597,9 @@
         "offer_not_found": "Prima salva il prezzo.",
         "session_invalid": "La sessione è troppo breve o oltre l’orario di apertura: da 15 minuti, e deve rientrare tra “da” e “a”.",
         "slot_overlap": "Queste sessioni si sovrappongono ad altre già aperte: una persona per sessione — due prenotazioni allo stesso orario sono impossibili.",
-        "instructor_busy": "La persona che hai assegnato sta già conducendo qualcosa in questo orario (qui o in un’altra attività) — scegli un altro orario o un’altra persona."
+        "instructor_busy": "La persona che hai assegnato sta già conducendo qualcosa in questo orario (qui o in un’altra attività) — scegli un altro orario o un’altra persona.",
+        "room_invalid": "Indica il nome della stanza con massimo 40 caratteri.",
+        "room_busy": "Questa stanza è già occupata in quell’orario da un’altra lezione in questa sede — scegli un altro orario o un’altra stanza."
       }
     },
     "back": "Indietro",
