@@ -15851,5 +15851,47 @@
         "fivePlaces": "5 miejsc w jednym miesiącu"
       }
     }
+  },
+  "lifeTrip": {
+    "title": "Udostępnij wyjazd",
+    "hint": "Wybierz dni i wygeneruj link. Pokazuje, gdzie byłeś — miejsca, daty, miasta i Twoje własne notatki — bez kwot, paragonów czy prezentów. Ukryte zdarzenia pozostają ukryte. Link działa 30 dni i można go w każdej chwili unieważnić.",
+    "name": "Nazwa wyjazdu",
+    "namePlaceholder": "np. Weekend w Wiedniu",
+    "from": "Od",
+    "to": "Do",
+    "create": "Utwórz link",
+    "linkReady": "Link jest gotowy.",
+    "copy": "Kopiuj link",
+    "copied": "Skopiowano",
+    "linkOnce": "Pokazujemy ten link tylko teraz — nie przechowujemy go. Możesz w każdej chwili utworzyć nowy; stary przestanie działać.",
+    "renew": "Nowy link",
+    "revoke": "Unieważnij",
+    "state": {
+      "live": "Link działa do {until}.",
+      "expired": "Link wygasł.",
+      "revoked": "Link został unieważniony."
+    },
+    "error": {
+      "title_required": "Nazwij wyjazd.",
+      "title_invalid": "Użyj krótkiej nazwy bez linków — maksymalnie 60 znaków.",
+      "day_invalid": "Sprawdź daty.",
+      "range_backwards": "Ostatni dzień wypada przed pierwszym.",
+      "range_too_long": "Wyjazd może obejmować maksymalnie 31 dni.",
+      "range_future": "Ten wyjazd jeszcze się nie zaczął.",
+      "too_many": "Masz już 10 działających linków — najpierw unieważnij któryś.",
+      "not_found": "Tego wyjazdu już tu nie ma.",
+      "disabled": "Najpierw włącz „Moje życie”.",
+      "failed": "Coś poszło nie tak. Spróbuj ponownie."
+    },
+    "kicker": "Wyjazd",
+    "empty": "Brak danych do pokazania dla tych dni.",
+    "footer": "Udostępnione z Trientes „Moje życie”. Kwoty i paragony nie są pokazywane.",
+    "goneTitle": "Ten link nie działa",
+    "gone": "Mógł wygasnąć albo zostać unieważniony przez autora.",
+    "kind": {
+      "purchase": "Sklep",
+      "class": "Zajęcia",
+      "mark": "Miejsce"
+    }
   }
 }

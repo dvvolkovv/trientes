@@ -15851,5 +15851,47 @@
         "fivePlaces": "5 places in one month"
       }
     }
+  },
+  "lifeTrip": {
+    "title": "Share a trip",
+    "hint": "Pick the days and get a link. It shows where you were — places, dates, cities and your own notes — without amounts, receipts or gifts. Hidden events stay hidden. The link lives 30 days and can be revoked at any time.",
+    "name": "Trip name",
+    "namePlaceholder": "e.g. Weekend in Vienna",
+    "from": "From",
+    "to": "To",
+    "create": "Create a link",
+    "linkReady": "The link is ready.",
+    "copy": "Copy link",
+    "copied": "Copied",
+    "linkOnce": "We show the link only now — we don't keep it. You can make a new one at any time; the old one stops working.",
+    "renew": "New link",
+    "revoke": "Revoke",
+    "state": {
+      "live": "The link works until {until}.",
+      "expired": "The link has expired.",
+      "revoked": "The link was revoked."
+    },
+    "error": {
+      "title_required": "Name the trip.",
+      "title_invalid": "Use a short name without links — up to 60 characters.",
+      "day_invalid": "Check the dates.",
+      "range_backwards": "The last day comes before the first.",
+      "range_too_long": "A trip covers up to 31 days.",
+      "range_future": "The trip hasn't started yet.",
+      "too_many": "You already have 10 working links — revoke one first.",
+      "not_found": "This trip is no longer here.",
+      "disabled": "Turn on My life first.",
+      "failed": "Something went wrong. Try again."
+    },
+    "kicker": "Trip",
+    "empty": "Nothing to show for these days.",
+    "footer": "Shared from Trientes «My life». Amounts and receipts are not shown.",
+    "goneTitle": "This link does not work",
+    "gone": "It may have expired or been revoked by its author.",
+    "kind": {
+      "purchase": "Shop",
+      "class": "Class",
+      "mark": "Place"
+    }
   }
 }

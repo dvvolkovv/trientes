@@ -15851,5 +15851,47 @@
         "fivePlaces": "Bir ayda 5 yer"
       }
     }
+  },
+  "lifeTrip": {
+    "title": "Bir geziyi paylaş",
+    "hint": "Günleri seç ve bir bağlantı al. Bu bağlantı nerede olduğunu gösterir — yerler, tarihler, şehirler ve kendi notların — tutarlar, fişler veya hediyeler olmadan. Gizli olaylar gizli kalır. Bağlantı 30 gün yaşar ve her an iptal edilebilir.",
+    "name": "Gezi adı",
+    "namePlaceholder": "örn. Viyana'da Hafta Sonu",
+    "from": "Başlangıç",
+    "to": "Bitiş",
+    "create": "Bağlantı oluştur",
+    "linkReady": "Bağlantı hazır.",
+    "copy": "Bağlantıyı kopyala",
+    "copied": "Kopyalandı",
+    "linkOnce": "Bağlantıyı yalnızca şimdi gösteriyoruz — onu saklamıyoruz. İstediğin zaman yenisini oluşturabilirsin; eskisi çalışmayı durdurur.",
+    "renew": "Yeni bağlantı",
+    "revoke": "İptal et",
+    "state": {
+      "live": "Bağlantı {until} tarihine kadar çalışır.",
+      "expired": "Bağlantının süresi doldu.",
+      "revoked": "Bağlantı iptal edildi."
+    },
+    "error": {
+      "title_required": "Geziye bir ad ver.",
+      "title_invalid": "Bağlantı olmadan kısa bir ad kullan — en fazla 60 karakter.",
+      "day_invalid": "Tarihleri kontrol et.",
+      "range_backwards": "Son gün ilk günden önce.",
+      "range_too_long": "Bir gezi en fazla 31 günü kapsar.",
+      "range_future": "Gezi henüz başlamadı.",
+      "too_many": "Zaten 10 çalışan bağlantın var — önce birini iptal et.",
+      "not_found": "Bu gezi artık burada değil.",
+      "disabled": "Önce Hayatım'ı aç.",
+      "failed": "Bir şeyler ters gitti. Tekrar dene."
+    },
+    "kicker": "Gezi",
+    "empty": "Bu günler için gösterilecek bir şey yok.",
+    "footer": "Trientes «Hayatım»dan paylaşıldı. Tutarlar ve fişler gösterilmez.",
+    "goneTitle": "Bu bağlantı çalışmıyor",
+    "gone": "Süresi dolmuş olabilir veya yazarı tarafından iptal edilmiş olabilir.",
+    "kind": {
+      "purchase": "Mağaza",
+      "class": "Ders",
+      "mark": "Yer"
+    }
   }
 }

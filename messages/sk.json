@@ -15851,5 +15851,47 @@
         "fivePlaces": "5 miest v jednom mesiaci"
       }
     }
+  },
+  "lifeTrip": {
+    "title": "Zdieľať cestu",
+    "hint": "Vyberte dni a získajte odkaz. Ukáže, kde ste boli — miesta, dátumy, mestá a vaše vlastné poznámky — bez súm, dokladov alebo darčekov. Skryté udalosti zostanú skryté. Odkaz platí 30 dní a môžete ho kedykoľvek zrušiť.",
+    "name": "Názov cesty",
+    "namePlaceholder": "napr. Víkend vo Viedni",
+    "from": "Od",
+    "to": "Do",
+    "create": "Vytvoriť odkaz",
+    "linkReady": "Odkaz je pripravený.",
+    "copy": "Kopírovať odkaz",
+    "copied": "Skopírované",
+    "linkOnce": "Odkaz zobrazíme iba teraz — neukladáme ho. Kedykoľvek môžete vytvoriť nový; starý prestane fungovať.",
+    "renew": "Nový odkaz",
+    "revoke": "Zrušiť",
+    "state": {
+      "live": "Odkaz funguje do {until}.",
+      "expired": "Platnosť odkazu vypršala.",
+      "revoked": "Odkaz bol zrušený."
+    },
+    "error": {
+      "title_required": "Pomenujte cestu.",
+      "title_invalid": "Použite krátky názov bez odkazov — do 60 znakov.",
+      "day_invalid": "Skontrolujte dátumy.",
+      "range_backwards": "Posledný deň je pred prvým.",
+      "range_too_long": "Cesta môže pokrývať najviac 31 dní.",
+      "range_future": "Cesta sa ešte nezačala.",
+      "too_many": "Už máte 10 fungujúcich odkazov — najprv jeden zrušte.",
+      "not_found": "Táto cesta tu už nie je.",
+      "disabled": "Najprv zapnite Môj život.",
+      "failed": "Niečo sa pokazilo. Skúste to znova."
+    },
+    "kicker": "Cesta",
+    "empty": "Pre tieto dni nie je čo zobraziť.",
+    "footer": "Zdieľané z Trientes «Môj život». Suma a doklady nie sú zobrazené.",
+    "goneTitle": "Tento odkaz nefunguje",
+    "gone": "Možno mu vypršala platnosť alebo ho autor zrušil.",
+    "kind": {
+      "purchase": "Obchod",
+      "class": "Kurz",
+      "mark": "Miesto"
+    }
   }
 }

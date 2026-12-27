@@ -15849,5 +15849,47 @@
         "fivePlaces": "5 lugares num mês"
       }
     }
+  },
+  "lifeTrip": {
+    "title": "Partilhar viagem",
+    "hint": "Escolha os dias e gere um link. Mostra onde esteve — lugares, datas, cidades e as suas próprias notas — sem valores, comprovantes ou presentes. Eventos ocultos continuam ocultos. O link vale por 30 dias e pode ser revogado a qualquer momento.",
+    "name": "Nome da viagem",
+    "namePlaceholder": "ex.: Fim de semana em Viena",
+    "from": "De",
+    "to": "Até",
+    "create": "Criar link",
+    "linkReady": "O link está pronto.",
+    "copy": "Copiar link",
+    "copied": "Copiado",
+    "linkOnce": "Mostramos o link só agora — não o guardamos. Pode criar outro a qualquer momento; o antigo deixa de funcionar.",
+    "renew": "Novo link",
+    "revoke": "Revogar",
+    "state": {
+      "live": "O link funciona até {until}.",
+      "expired": "O link expirou.",
+      "revoked": "O link foi revogado."
+    },
+    "error": {
+      "title_required": "Dê um nome à viagem.",
+      "title_invalid": "Use um nome curto, sem links — até 60 caracteres.",
+      "day_invalid": "Verifique as datas.",
+      "range_backwards": "O último dia vem antes do primeiro.",
+      "range_too_long": "Uma viagem pode cobrir até 31 dias.",
+      "range_future": "A viagem ainda não começou.",
+      "too_many": "Já tem 10 links ativos — revogue um primeiro.",
+      "not_found": "Esta viagem não está mais aqui.",
+      "disabled": "Ative primeiro o Minha vida.",
+      "failed": "Algo deu errado. Tente novamente."
+    },
+    "kicker": "Viagem",
+    "empty": "Nada para mostrar nesses dias.",
+    "footer": "Partilhado a partir do Trientes «Minha vida». Valores e comprovantes não são mostrados.",
+    "goneTitle": "Este link não funciona",
+    "gone": "Pode ter expirado ou sido revogado pelo autor.",
+    "kind": {
+      "purchase": "Loja",
+      "class": "Aula",
+      "mark": "Lugar"
+    }
   }
 }

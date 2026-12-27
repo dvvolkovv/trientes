@@ -10,6 +10,9 @@ import { prisma } from "@/lib/prisma";
 import { requireOwnAccount } from "@/lib/account/gate";
 import { LIFE_CONSENT_VERSION, MARKS_PER_DAY, isHideableKind, parseMark } from "@/lib/life/rules";
 import { ownsLifeSource } from "@/lib/life/read";
+import { dayKey, lifeTimezone } from "@/lib/life/rules";
+import { SUPPORTED_LOCALES } from "@/lib/locales";
+import { TRIP_LIVE_MAX, TRIP_TTL_DAYS, newTripToken, parseTrip, tripTokenHash } from "@/lib/life/trip";
 
 type Result = { ok: true } | { ok: false; reason: string };
 
@@ -44,6 +47,8 @@ export async function disableLife(): Promise<Result> {
   await prisma.$transaction([
     prisma.lifeMark.deleteMany({ where: { userId: me.userId } }),
     prisma.lifeHidden.deleteMany({ where: { userId: me.userId } }),
+    // выключенная летопись не показывается и по ссылкам поездок
+    prisma.lifeTrip.deleteMany({ where: { userId: me.userId } }),
     prisma.user.update({ where: { id: me.userId }, data: { lifeEnabledAt: null, lifeConsentVersion: null } }),
   ]);
   touch();
@@ -88,6 +93,71 @@ export async function setLifeHidden(kind: unknown, refId: unknown, hidden: boole
   } else {
     await prisma.lifeHidden.deleteMany({ where: { userId: me.userId, kind, refId } });
   }
+  touch();
+  return { ok: true };
+}
+
+const ORIGIN = (process.env.PUBLIC_ORIGIN ?? "https://trientes.org").replace(/\/+$/, "");
+
+function tripUrl(locale: unknown, token: string): string {
+  const loc = typeof locale === "string" && (SUPPORTED_LOCALES as readonly string[]).includes(locale) ? locale : "en";
+  return `${ORIGIN}/${loc}/trip/${token}`;
+}
+
+/**
+ * Поделиться поездкой (слайс JL): ссылка показывается один раз, в базе — только sha256.
+ * Живых ссылок не больше десяти: каждая — дверь наружу из приватной летописи.
+ */
+export async function createLifeTrip(raw: {
+  title?: unknown;
+  fromDay?: unknown;
+  toDay?: unknown;
+  locale?: unknown;
+}): Promise<{ ok: true; url: string } | { ok: false; reason: string }> {
+  const me = await enabledUser();
+  if (!me.ok) return me;
+  const u = await prisma.user.findUnique({ where: { id: me.userId }, select: { timezone: true } });
+  const { tz } = lifeTimezone(u?.timezone);
+  const parsed = parseTrip(raw, dayKey(new Date(), tz));
+  if (!parsed.ok) return parsed;
+  const live = await prisma.lifeTrip.count({ where: { userId: me.userId, revokedAt: null, expiresAt: { gt: new Date() } } });
+  if (live >= TRIP_LIVE_MAX) return { ok: false, reason: "too_many" };
+  const token = newTripToken();
+  await prisma.lifeTrip.create({
+    data: {
+      userId: me.userId,
+      title: parsed.title,
+      fromDay: parsed.fromDay,
+      toDay: parsed.toDay,
+      tokenHash: tripTokenHash(token),
+      expiresAt: new Date(Date.now() + TRIP_TTL_DAYS * 86400000),
+    },
+  });
+  touch();
+  return { ok: true, url: tripUrl(raw.locale, token) };
+}
+
+/** Новая ссылка той же поездки: прежняя гаснет, срок начинается заново. */
+export async function renewLifeTrip(id: unknown, locale: unknown): Promise<{ ok: true; url: string } | { ok: false; reason: string }> {
+  const me = await enabledUser();
+  if (!me.ok) return me;
+  if (typeof id !== "string") return { ok: false, reason: "not_found" };
+  const token = newTripToken();
+  const r = await prisma.lifeTrip.updateMany({
+    where: { id, userId: me.userId },
+    data: { tokenHash: tripTokenHash(token), revokedAt: null, expiresAt: new Date(Date.now() + TRIP_TTL_DAYS * 86400000) },
+  });
+  if (r.count === 0) return { ok: false, reason: "not_found" };
+  touch();
+  return { ok: true, url: tripUrl(locale, token) };
+}
+
+export async function revokeLifeTrip(id: unknown): Promise<Result> {
+  const me = await enabledUser();
+  if (!me.ok) return me;
+  if (typeof id !== "string") return { ok: false, reason: "not_found" };
+  const r = await prisma.lifeTrip.updateMany({ where: { id, userId: me.userId, revokedAt: null }, data: { revokedAt: new Date() } });
+  if (r.count === 0) return { ok: false, reason: "not_found" };
   touch();
   return { ok: true };
 }

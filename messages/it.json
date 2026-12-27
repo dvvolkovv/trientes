@@ -15851,5 +15851,47 @@
         "fivePlaces": "5 luoghi in un mese"
       }
     }
+  },
+  "lifeTrip": {
+    "title": "Condividi un viaggio",
+    "hint": "Scegli i giorni e ottieni un link. Mostra dove sei stato — luoghi, date, città e le tue note — senza importi, scontrini o regali. Gli eventi nascosti restano nascosti. Il link dura 30 giorni e può essere revocato in qualsiasi momento.",
+    "name": "Nome del viaggio",
+    "namePlaceholder": "es. Weekend a Vienna",
+    "from": "Dal",
+    "to": "Al",
+    "create": "Crea un link",
+    "linkReady": "Il link è pronto.",
+    "copy": "Copia link",
+    "copied": "Copiato",
+    "linkOnce": "Mostriamo il link solo ora — non lo conserviamo. Puoi crearne uno nuovo in qualsiasi momento; il vecchio smette di funzionare.",
+    "renew": "Nuovo link",
+    "revoke": "Revoca",
+    "state": {
+      "live": "Il link funziona fino al {until}.",
+      "expired": "Il link è scaduto.",
+      "revoked": "Il link è stato revocato."
+    },
+    "error": {
+      "title_required": "Dai un nome al viaggio.",
+      "title_invalid": "Usa un nome breve senza link — massimo 60 caratteri.",
+      "day_invalid": "Controlla le date.",
+      "range_backwards": "L’ultimo giorno viene prima del primo.",
+      "range_too_long": "Un viaggio copre fino a 31 giorni.",
+      "range_future": "Il viaggio non è ancora iniziato.",
+      "too_many": "Hai già 10 link attivi — revocane uno prima.",
+      "not_found": "Questo viaggio non è più disponibile.",
+      "disabled": "Attiva prima La mia vita.",
+      "failed": "Qualcosa è andato storto. Riprova."
+    },
+    "kicker": "Viaggio",
+    "empty": "Niente da mostrare per questi giorni.",
+    "footer": "Condiviso da Trientes «La mia vita». Importi e scontrini non sono mostrati.",
+    "goneTitle": "Questo link non funziona",
+    "gone": "Potrebbe essere scaduto o essere stato revocato dal suo autore.",
+    "kind": {
+      "purchase": "Negozio",
+      "class": "Lezione",
+      "mark": "Luogo"
+    }
   }
 }

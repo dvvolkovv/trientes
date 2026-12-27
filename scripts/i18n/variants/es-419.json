@@ -165,5 +165,7 @@
  "myCertificates.title": "Mis certificados de regalo",
  "serviceComposer.what.noOwnQuestion": "Sin pregunta de “de quién es el producto”: prestan el servicio ustedes mismos.",
  "serviceComposer.session.tplOne": "Días hábiles 10:00–18:00",
- "serviceComposer.session.tplSplit": "Días hábiles y sábado diferentes"
+ "serviceComposer.session.tplSplit": "Días hábiles y sábado diferentes",
+ "lifeTrip.state.expired": "El enlace ha vencido.",
+ "lifeTrip.gone": "Puede que haya vencido o que su autor lo haya revocado."
 }

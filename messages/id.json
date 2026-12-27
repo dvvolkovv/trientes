@@ -15851,5 +15851,47 @@
         "fivePlaces": "5 tempat dalam satu bulan"
       }
     }
+  },
+  "lifeTrip": {
+    "title": "Bagikan perjalanan",
+    "hint": "Pilih hari dan dapatkan tautan. Tautan ini menampilkan ke mana Anda pergi — lokasi, tanggal, kota, dan catatan Anda sendiri — tanpa jumlah, struk, atau hadiah. Peristiwa tersembunyi tetap tersembunyi. Tautan berlaku 30 hari dan dapat dicabut kapan saja.",
+    "name": "Nama perjalanan",
+    "namePlaceholder": "mis. Akhir pekan di Wina",
+    "from": "Dari",
+    "to": "Sampai",
+    "create": "Buat tautan",
+    "linkReady": "Tautan siap.",
+    "copy": "Salin tautan",
+    "copied": "Tersalin",
+    "linkOnce": "Kami hanya menampilkan tautan sekarang — kami tidak menyimpannya. Anda dapat membuat yang baru kapan saja; yang lama akan berhenti berfungsi.",
+    "renew": "Tautan baru",
+    "revoke": "Cabut",
+    "state": {
+      "live": "Tautan berfungsi hingga {until}.",
+      "expired": "Tautan telah kedaluwarsa.",
+      "revoked": "Tautan telah dicabut."
+    },
+    "error": {
+      "title_required": "Beri nama perjalanan.",
+      "title_invalid": "Gunakan nama pendek tanpa tautan — hingga 60 karakter.",
+      "day_invalid": "Periksa tanggalnya.",
+      "range_backwards": "Hari terakhir datang sebelum hari pertama.",
+      "range_too_long": "Satu perjalanan mencakup hingga 31 hari.",
+      "range_future": "Perjalanan belum dimulai.",
+      "too_many": "Anda sudah memiliki 10 tautan yang berfungsi — cabut salah satunya terlebih dahulu.",
+      "not_found": "Perjalanan ini sudah tidak ada di sini.",
+      "disabled": "Aktifkan dulu fitur Hidup saya.",
+      "failed": "Terjadi kesalahan. Coba lagi."
+    },
+    "kicker": "Perjalanan",
+    "empty": "Tidak ada yang dapat ditampilkan untuk hari-hari ini.",
+    "footer": "Dibagikan dari Trientes «Hidup saya». Jumlah dan struk tidak ditampilkan.",
+    "goneTitle": "Tautan ini tidak berfungsi",
+    "gone": "Mungkin telah kedaluwarsa atau dicabut oleh pembuatnya.",
+    "kind": {
+      "purchase": "Toko",
+      "class": "Kelas",
+      "mark": "Lokasi"
+    }
   }
 }

@@ -2826,5 +2826,11 @@
  "life.recap.empty": "Nada na sua crónica neste período ainda.",
  "life.recap.stat.marks": "As suas marcações",
  "life.badges.lead": "Por eventos na sua crónica. Só são visíveis para si. Conquistadas: {earned} de {total}.",
- "life.badges.name.fivePlaces": "5 lugares num mês"
+ "life.badges.name.fivePlaces": "5 lugares num mês",
+ "lifeTrip.title": "Partilhar viagem",
+ "lifeTrip.hint": "Escolha os dias e gere um link. Mostra onde esteve — lugares, datas, cidades e as suas próprias notas — sem valores, comprovantes ou presentes. Eventos ocultos continuam ocultos. O link vale por 30 dias e pode ser revogado a qualquer momento.",
+ "lifeTrip.linkOnce": "Mostramos o link só agora — não o guardamos. Pode criar outro a qualquer momento; o antigo deixa de funcionar.",
+ "lifeTrip.error.too_many": "Já tem 10 links ativos — revogue um primeiro.",
+ "lifeTrip.footer": "Partilhado a partir do Trientes «Minha vida». Valores e comprovantes não são mostrados.",
+ "lifeTrip.gone": "Pode ter expirado ou sido revogado pelo autor."
 }

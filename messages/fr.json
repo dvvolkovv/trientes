@@ -15851,5 +15851,47 @@
         "fivePlaces": "5 lieux en un mois"
       }
     }
+  },
+  "lifeTrip": {
+    "title": "Partager un voyage",
+    "hint": "Choisissez les jours et obtenez un lien. Il montre où vous étiez — lieux, dates, villes et vos propres notes — sans montants, reçus ni cadeaux. Les événements cachés restent cachés. Le lien reste valable 30 jours et peut être révoqué à tout moment.",
+    "name": "Nom du voyage",
+    "namePlaceholder": "p. ex. Week-end à Vienne",
+    "from": "Du",
+    "to": "Au",
+    "create": "Créer un lien",
+    "linkReady": "Le lien est prêt.",
+    "copy": "Copier le lien",
+    "copied": "Copié",
+    "linkOnce": "Nous affichons le lien uniquement maintenant — nous ne le conservons pas. Vous pouvez en créer un nouveau à tout moment ; l’ancien cesse de fonctionner.",
+    "renew": "Nouveau lien",
+    "revoke": "Révoquer",
+    "state": {
+      "live": "Le lien fonctionne jusqu’au {until}.",
+      "expired": "Le lien a expiré.",
+      "revoked": "Le lien a été révoqué."
+    },
+    "error": {
+      "title_required": "Nommez le voyage.",
+      "title_invalid": "Utilisez un nom court sans liens — jusqu’à 60 caractères.",
+      "day_invalid": "Vérifiez les dates.",
+      "range_backwards": "Le dernier jour est antérieur au premier.",
+      "range_too_long": "Un voyage couvre jusqu’à 31 jours.",
+      "range_future": "Le voyage n’a pas encore commencé.",
+      "too_many": "Vous avez déjà 10 liens actifs — révoquez-en un d’abord.",
+      "not_found": "Ce voyage n’est plus disponible.",
+      "disabled": "Activez « Ma vie » d’abord.",
+      "failed": "Un problème est survenu. Réessayez."
+    },
+    "kicker": "Voyage",
+    "empty": "Rien à afficher pour ces jours.",
+    "footer": "Partagé depuis « Ma vie » de Trientes. Les montants et les reçus ne sont pas affichés.",
+    "goneTitle": "Ce lien ne fonctionne pas",
+    "gone": "Il a peut-être expiré ou été révoqué par son auteur.",
+    "kind": {
+      "purchase": "Magasin",
+      "class": "Cours",
+      "mark": "Lieu"
+    }
   }
 }

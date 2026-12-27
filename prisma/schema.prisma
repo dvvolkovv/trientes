@@ -173,6 +173,7 @@ model User {
   personProfile            PersonProfile?           @relation("PersonProfileUser")
   lifeMarks                LifeMark[]               @relation("LifeMarkUser")
   lifeHidden               LifeHidden[]             @relation("LifeHiddenUser")
+  lifeTrips                LifeTrip[]               @relation("LifeTripUser")
   specialistThreads        SpecialistThread[]       @relation("SpecialistThreadPro")
   specialistRequests       SpecialistThread[]       @relation("SpecialistThreadCustomer")
   specialistMessages       SpecialistMessage[]      @relation("SpecialistMessageAuthor")
@@ -9217,6 +9218,23 @@ model LifeMark {
   createdAt  DateTime @default(now())
 
   @@index([userId, at])
+}
+
+/// Ссылка «поделиться поездкой» (слайс JL): дни «с — по» из летописи наружу. В базе только
+/// sha256 токена — ссылка предъявитель; срок 30 суток, отзыв одним нажатием.
+model LifeTrip {
+  id        String    @id @default(cuid())
+  userId    String
+  user      User      @relation("LifeTripUser", fields: [userId], references: [id], onDelete: Cascade)
+  title     String
+  fromDay   String
+  toDay     String
+  tokenHash String    @unique
+  expiresAt DateTime
+  revokedAt DateTime?
+  createdAt DateTime  @default(now())
+
+  @@index([userId, createdAt])
 }
 
 /// Событие, которое человек убрал из летописи (слайс JH). Исходный факт (чек,

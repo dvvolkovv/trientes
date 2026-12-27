@@ -15851,5 +15851,47 @@
         "fivePlaces": "5 mjesta u jednom mjesecu"
       }
     }
+  },
+  "lifeTrip": {
+    "title": "Podijeliti putovanje",
+    "hint": "Odabrati dane i dobiti poveznicu. Ona prikazuje gdje ste bili — mjesta, datume, gradove i vlastite bilješke — bez iznosa, računa ili darova. Skriveni događaji ostaju skriveni. Poveznica vrijedi 30 dana i može se opozvati u bilo kojem trenutku.",
+    "name": "Naziv putovanja",
+    "namePlaceholder": "npr. Vikend u Beču",
+    "from": "Od",
+    "to": "Do",
+    "create": "Stvoriti poveznicu",
+    "linkReady": "Poveznica je spremna.",
+    "copy": "Kopirati poveznicu",
+    "copied": "Kopirano",
+    "linkOnce": "Poveznicu prikazujemo samo sada — ne zadržavamo je. U bilo kojem trenutku možete stvoriti novu; stara prestaje raditi.",
+    "renew": "Nova poveznica",
+    "revoke": "Opozvati",
+    "state": {
+      "live": "Poveznica radi do {until}.",
+      "expired": "Poveznica je istekla.",
+      "revoked": "Poveznica je opozvana."
+    },
+    "error": {
+      "title_required": "Nazovite putovanje.",
+      "title_invalid": "Upotrijebite kratak naziv bez poveznica — do 60 znakova.",
+      "day_invalid": "Provjeriti datume.",
+      "range_backwards": "Zadnji dan dolazi prije prvog.",
+      "range_too_long": "Putovanje može trajati do 31 dan.",
+      "range_future": "Putovanje još nije započelo.",
+      "too_many": "Već imate 10 aktivnih poveznica — najprije jednu opozovite.",
+      "not_found": "Ovo putovanje više nije dostupno.",
+      "disabled": "Najprije uključiti «Moj život».",
+      "failed": "Nešto je pošlo po zlu. Pokušajte ponovno."
+    },
+    "kicker": "Putovanje",
+    "empty": "Nema ničega za prikaz za ove dane.",
+    "footer": "Podijeljeno iz Trientes «Moj život». Iznosi i računi nisu prikazani.",
+    "goneTitle": "Ova poveznica ne radi",
+    "gone": "Moguće je da je istekla ili je autor opozvao.",
+    "kind": {
+      "purchase": "Trgovina",
+      "class": "Tečaj",
+      "mark": "Mjesto"
+    }
   }
 }

@@ -15851,5 +15851,47 @@
         "fivePlaces": "5 Orte in einem Monat"
       }
     }
+  },
+  "lifeTrip": {
+    "title": "Reise teilen",
+    "hint": "Wähle die Tage aus und hol dir einen Link. Er zeigt, wo du warst – Orte, Daten, Städte und deine eigenen Notizen – ohne Beträge, Belege oder Geschenke. Versteckte Ereignisse bleiben verborgen. Der Link gilt 30 Tage und kann jederzeit widerrufen werden.",
+    "name": "Name der Reise",
+    "namePlaceholder": "z. B. Wochenende in Wien",
+    "from": "Von",
+    "to": "Bis",
+    "create": "Link erstellen",
+    "linkReady": "Der Link ist fertig.",
+    "copy": "Link kopieren",
+    "copied": "Kopiert",
+    "linkOnce": "Wir zeigen den Link nur jetzt – wir speichern ihn nicht. Du kannst jederzeit einen neuen erstellen; der alte funktioniert dann nicht mehr.",
+    "renew": "Neuer Link",
+    "revoke": "Widerrufen",
+    "state": {
+      "live": "Der Link funktioniert bis {until}.",
+      "expired": "Der Link ist abgelaufen.",
+      "revoked": "Der Link wurde widerrufen."
+    },
+    "error": {
+      "title_required": "Gib der Reise einen Namen.",
+      "title_invalid": "Verwende einen kurzen Namen ohne Links – bis zu 60 Zeichen.",
+      "day_invalid": "Bitte prüfe die Daten.",
+      "range_backwards": "Der letzte Tag liegt vor dem ersten.",
+      "range_too_long": "Eine Reise kann bis zu 31 Tage umfassen.",
+      "range_future": "Die Reise hat noch nicht begonnen.",
+      "too_many": "Du hast bereits 10 funktionierende Links – widerrufe zuerst einen.",
+      "not_found": "Diese Reise ist nicht mehr vorhanden.",
+      "disabled": "Schalte zuerst Mein Leben ein.",
+      "failed": "Etwas ist schiefgelaufen. Versuch es noch einmal."
+    },
+    "kicker": "Reise",
+    "empty": "Für diese Tage gibt es nichts zu zeigen.",
+    "footer": "Geteilt aus Trientes „Mein Leben“. Beträge und Belege werden nicht angezeigt.",
+    "goneTitle": "Dieser Link funktioniert nicht",
+    "gone": "Er ist möglicherweise abgelaufen oder wurde von seiner Autorin/seinem Autor widerrufen.",
+    "kind": {
+      "purchase": "Einkauf",
+      "class": "Kurs",
+      "mark": "Ort"
+    }
   }
 }

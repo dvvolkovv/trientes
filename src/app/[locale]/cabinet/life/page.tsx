@@ -10,6 +10,10 @@ import { ADMIN_PILL, adminChoiceLook } from "@/lib/admin-ui";
 import { citiesOf, groupByDay, lifeTimezone, parseMonth, pathPoints, shiftMonth, type LifeEvent, type LifeKind } from "@/lib/life/rules";
 import { readLifeMonth } from "@/lib/life/read";
 import { LifeDisable, LifeEnable, LifeEventAction, LifeMarkForm } from "@/components/life/life-controls";
+import { LifeTrips, type TripRow } from "@/components/life/life-trips";
+import { prisma } from "@/lib/prisma";
+import { dayKey } from "@/lib/life/rules";
+import { tripState } from "@/lib/life/trip";
 
 export const dynamic = "force-dynamic";
 
@@ -83,6 +87,27 @@ export default async function LifePage({
     if (c) q.set("city", c);
     return `/${locale}/cabinet/life?${q.toString()}`;
   };
+  const rangeFmt = new Intl.DateTimeFormat(L, { timeZone: "UTC", day: "numeric", month: "short", year: "numeric" });
+  const untilFmt = new Intl.DateTimeFormat(L, { timeZone: tz, day: "numeric", month: "long" });
+  const tripRows = await prisma.lifeTrip.findMany({
+    where: { userId: user.id },
+    orderBy: { createdAt: "desc" },
+    take: 20,
+    select: { id: true, title: true, fromDay: true, toDay: true, expiresAt: true, revokedAt: true },
+  });
+  const now = new Date();
+  const trips: TripRow[] = tripRows.map((r) => ({
+    id: r.id,
+    title: r.title,
+    fromDay: r.fromDay,
+    toDay: r.toDay,
+    state: tripState(r, now),
+    untilLabel: untilFmt.format(r.expiresAt),
+    rangeLabel:
+      r.fromDay === r.toDay
+        ? rangeFmt.format(new Date(`${r.fromDay}T12:00:00Z`))
+        : `${rangeFmt.format(new Date(`${r.fromDay}T12:00:00Z`))} — ${rangeFmt.format(new Date(`${r.toDay}T12:00:00Z`))}`,
+  }));
   const counts = {
     purchase: monthEvents.filter((e) => e.kind === "purchase").length,
     class: monthEvents.filter((e) => e.kind === "class").length,
@@ -161,6 +186,8 @@ export default async function LifePage({
       )}
 
       <LifeMarkForm locale={locale} />
+
+      <LifeTrips locale={locale} trips={trips} today={dayKey(new Date(), tz)} monthStart={`${month}-01`} />
 
       {days.length === 0 ? (
         <p className="text-sm text-muted">{t("empty")}</p>

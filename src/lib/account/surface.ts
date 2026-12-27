@@ -144,6 +144,8 @@ export const PERSONAL_SURFACE: Record<string, SurfaceEntry> = {
   /** «Моя жизнь» (слайс JH): свои отметки и свой список скрытого — он завёл их сам. */
   LifeMark: { included: true },
   LifeHidden: { included: true },
+  /** Ссылки поездок (слайс JL): его решение поделиться — в выгрузку без токена. */
+  LifeTrip: { included: true },
   SpecialistDocument: { included: true },
   DossierAccess: { included: true },
   DossierView: { included: true },

@@ -15851,5 +15851,47 @@
         "fivePlaces": "5 leku hilabete bakarrean"
       }
     }
+  },
+  "lifeTrip": {
+    "title": "Partekatu bidaia bat",
+    "hint": "Aukeratu egunak eta lortu esteka bat. Han egon zinen tokia erakusten du — lekuak, datak, hiriak eta zure oharrak — baina ez zenbatekoak, tiketarik edo oparirik. Ezkutuko gertakariak ezkutuan jarraitzen dute. Estekak 30 egun irauten du eta edozein unetan baliogabetu daiteke.",
+    "name": "Bidaiaren izena",
+    "namePlaceholder": "adib. Asteburua Vienan",
+    "from": "Noiztik",
+    "to": "Noiz arte",
+    "create": "Sortu esteka",
+    "linkReady": "Esteka prest dago.",
+    "copy": "Kopiatu esteka",
+    "copied": "Kopiatuta",
+    "linkOnce": "Esteka orain bakarrik erakusten dugu — ez dugu gordetzen. Edozein unetan berri bat sor dezakezu; zaharrak funtzionatzeari uzten dio.",
+    "renew": "Esteka berria",
+    "revoke": "Baliogabetu",
+    "state": {
+      "live": "Esteka aktibo egongo da {until}-ra arte.",
+      "expired": "Estekaren balioa iraungi da.",
+      "revoked": "Esteka baliogabetu egin da."
+    },
+    "error": {
+      "title_required": "Eman izen bat bidaiari.",
+      "title_invalid": "Erabili izen labur bat estekarik gabe — gehienez 60 karaktere.",
+      "day_invalid": "Egiaztatu datak.",
+      "range_backwards": "Azken eguna lehenengoaren aurretik doa.",
+      "range_too_long": "Bidaia batek gehienez 31 egun har ditzake.",
+      "range_future": "Bidaia oraindik ez da hasi.",
+      "too_many": "Dagoeneko 10 esteka aktibo dituzu — baliogabetu bat lehenengo.",
+      "not_found": "Bidaia hau jada ez dago hemen.",
+      "disabled": "Aktibatu lehenik «Nire bizitza».",
+      "failed": "Zerbait gaizki atera da. Saiatu berriro."
+    },
+    "kicker": "Bidaia",
+    "empty": "Ez dago ezer erakusteko egun hauetan.",
+    "footer": "Trientes «Nire bizitza» ataletik partekatua. Zenbatekoak eta tiketarik ez dira erakusten.",
+    "goneTitle": "Esteka honek ez du funtzionatzen",
+    "gone": "Baliteke iraungi izana edo egileak baliogabetu izana.",
+    "kind": {
+      "purchase": "Denda",
+      "class": "Eskola",
+      "mark": "Lekua"
+    }
   }
 }
