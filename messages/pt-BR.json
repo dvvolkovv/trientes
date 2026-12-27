@@ -3189,7 +3189,8 @@
         "selfEmployed": "Faturas, recibos, despesas e um relatório para o seu consultor",
         "advisorClients": "Empresas cuja contabilidade você faz: prazos de entrega e meses encerrados",
         "payments": "Carteira, link, QR e widget — sem empresa necessária",
-        "certificates": "Saldo e histórico dos seus vales-presente"
+        "certificates": "Saldo e histórico dos seus vales-presente",
+        "life": "Sua crônica: onde você esteve e o que fez"
       },
       "ctx": {
         "client": "Sou cliente",
@@ -15107,6 +15108,12 @@
         "s1": "Adicione o certificado com o código da mensagem.",
         "s2": "Informe o código no caixa — ele paga todo o recibo ou parte dele.",
         "s3": "Acompanhe aqui o saldo e a data de validade."
+      },
+      "me-life": {
+        "why": "Uma crônica privada dos seus dias, montada a partir de seus recibos, aulas e presentes, mais os lugares onde você se marca. Só você vê isso.",
+        "s1": "Ative a seção — nada é registrado antes disso.",
+        "s2": "Toque em “Estou aqui” para marcar um lugar, adicione uma nota por texto ou voz.",
+        "s3": "Navegue pelos dias no mapa e no feed, oculte qualquer evento ou desative a seção para apagar suas marcas."
       }
     }
   },
@@ -15726,6 +15733,73 @@
       "mfa_stale": "Confirme que é você com um código do seu app — ele é válido por 15 minutos.",
       "change_pending": "Uma mudança de carteira já está em análise. Cancele-a primeiro ou aguarde a decisão.",
       "reason_required": "Escolha por que você está mudando a carteira."
+    }
+  },
+  "life": {
+    "title": "Minha vida",
+    "lead": "Seus dias no mapa e em um feed: compras com recibo, aulas, presentes e os lugares que você marcou. Só você vê isso.",
+    "intro": {
+      "lead": "“Minha vida” é a sua crônica pessoal: onde você esteve e o que fez, dia após dia.",
+      "what1": "Compras cujo recibo você salvou, com a loja e seu lugar no mapa.",
+      "what2": "Aulas que você reservou e presentes que você deu ou recebeu.",
+      "what3": "Lugares em que você se marca com “Estou aqui”, com uma nota por texto ou voz.",
+      "privacy": "Ninguém vê isso além de você: nem as lojas nem a Trientes. Você pode ocultar qualquer evento e desligar a seção a qualquer momento — suas próprias marcações são apagadas então.",
+      "noTracking": "Nós não registramos sua localização em segundo plano. Um lugar é salvo somente quando você mesmo toca em “Estou aqui”.",
+      "enable": "Ativar “Minha vida”"
+    },
+    "prevMonth": "← Antes",
+    "nextMonth": "Depois →",
+    "summary": "Neste mês: compras {purchases} · aulas {classes} · lugares no mapa {places}",
+    "allCities": "Todas as cidades",
+    "mapLabel": "Seu caminho neste mês",
+    "noMap": "Ainda não há eventos com lugar neste mês — o mapa aparecerá com o primeiro.",
+    "empty": "Ainda não há nada aqui neste mês.",
+    "utcNote": "Os dias são contados em UTC: seu fuso horário não está definido. Defina-o nas configurações do seu perfil.",
+    "hiddenTitle": "Ocultos neste mês: {count}",
+    "kind": {
+      "purchase": "Compra",
+      "class": "Aula",
+      "giftGiven": "Presente dado",
+      "giftReceived": "Presente recebido",
+      "mark": "Eu estive aqui"
+    },
+    "event": {
+      "open": "Abrir",
+      "hide": "Ocultar da crônica",
+      "unhide": "Mostrar novamente",
+      "delete": "Apagar marcação",
+      "deleteConfirm": "Apagar definitivamente",
+      "noPlace": "Sem lugar no mapa",
+      "unmarked": "O estúdio não marcou presença"
+    },
+    "mark": {
+      "title": "Estou aqui",
+      "hint": "Salve este lugar na sua crônica. Sua localização é obtida apenas agora, quando você toca o botão.",
+      "locate": "Obter minha localização",
+      "located": "Localização obtida",
+      "denied": "A localização não está disponível — você ainda pode digitar o lugar e uma nota.",
+      "place": "Local",
+      "note": "Nota",
+      "save": "Salvar marca",
+      "needSomething": "Pegue sua localização, dê um nome ao local ou escreva uma nota."
+    },
+    "disable": {
+      "lead": "Desativar apaga suas marcas e sua lista oculta. Recibos, reservas e presentes continuam onde estão.",
+      "button": "Desativar e apagar",
+      "confirm": "Sim, apague minhas marcas",
+      "hint": "Pressione mais uma vez para confirmar."
+    },
+    "error": {
+      "coords_invalid": "Não foi possível ler a localização. Tente novamente.",
+      "note_too_long": "A nota é muito longa.",
+      "mark_empty": "Pegue sua localização, dê um nome ao local ou escreva uma nota.",
+      "too_many_today": "São muitas marcas para um dia só — tente novamente amanhã.",
+      "disabled": "Ative a seção primeiro.",
+      "not_found": "Este evento não está mais aqui.",
+      "kind_invalid": "Este evento não pode ser ocultado.",
+      "unauth": "Entre novamente.",
+      "verify_first": "Confirme seu segundo fator primeiro.",
+      "failed": "Não foi possível salvar. Tente novamente."
     }
   }
 }

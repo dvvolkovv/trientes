@@ -465,6 +465,8 @@ const GLOSSARY: Record<string, string> = {
     // Слайс CM: «Receipts today» перевелось как «Чеки оформления заказа сегодня».
     "receipt (sales document) → чек (never «квитанция», never «оформление заказа»)",
     "pin (marker on the map) → метка (never «пин», never «булавка»)",
+    // Слайс JH: «chronicle» прогон дал «хроникой», а «mark» — то «меткой», то «отметкой».
+    "chronicle (My life) → летопись (never «хроника»); a mark in My life → отметка (never «метка»); I was here → «Отметка места» (род не нужен)",
     // Слайс CP: «business card» перевелось как «визитка», «link id» — как «ID ссылки».
     "business card (company storefront) → карточка магазина (never «визитка»)",
     "link id / shop id → номер ссылки / номер магазина (never «ID», never «айди»)",

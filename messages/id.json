@@ -3189,7 +3189,8 @@
         "selfEmployed": "Faktur, struk, biaya, dan laporan untuk konsultan Anda",
         "advisorClients": "Usaha yang pembukuannya Anda urus: tenggat pelaporan dan bulan yang ditutup",
         "payments": "Dompet, tautan, QR, dan widget — tanpa perlu perusahaan",
-        "certificates": "Saldo dan riwayat sertifikat Anda"
+        "certificates": "Saldo dan riwayat sertifikat Anda",
+        "life": "Kronik Anda: di mana Anda berada dan apa yang Anda lakukan"
       },
       "ctx": {
         "client": "Saya pembeli",
@@ -15107,6 +15108,12 @@
         "s1": "Tambahkan sertifikat dengan kode dari surat.",
         "s2": "Sebutkan kodenya di kasir — sertifikat membayar seluruh atau sebagian struk.",
         "s3": "Pantau saldo dan tanggal kedaluwarsanya di sini."
+      },
+      "me-life": {
+        "why": "Kronik pribadi hari-hari Anda, dibangun dari struk, kelas, dan hadiah Anda serta tempat-tempat yang Anda tandai sendiri. Hanya Anda yang dapat melihatnya.",
+        "s1": "Nyalakan bagian ini — tidak ada yang direkam sebelum Anda melakukannya.",
+        "s2": "Tekan “Saya di sini” untuk menandai sebuah tempat, tambahkan catatan dengan teks atau suara.",
+        "s3": "Jelajahi hari-hari di peta dan di feed, sembunyikan acara apa pun, atau matikan bagian ini untuk menghapus jejak Anda."
       }
     }
   },
@@ -15726,6 +15733,73 @@
       "mfa_stale": "Konfirmasikan bahwa ini Anda dengan kode dari aplikasi Anda — kode berlaku selama 15 menit.",
       "change_pending": "Perubahan dompet sudah sedang ditinjau. Batalkan dulu atau tunggu keputusannya.",
       "reason_required": "Pilih alasan Anda mengganti dompet."
+    }
+  },
+  "life": {
+    "title": "Hidup saya",
+    "lead": "Hari-hari Anda di peta dan di feed: pembelian dengan struk, kelas, hadiah, dan tempat yang Anda tandai. Hanya Anda yang dapat melihat ini.",
+    "intro": {
+      "lead": "“Hidup saya” adalah kronik pribadi Anda: di mana Anda berada dan apa yang Anda lakukan, hari demi hari.",
+      "what1": "Pembelian yang struknya Anda simpan, dengan tokonya dan lokasinya di peta.",
+      "what2": "Kelas yang Anda pesan, dan hadiah yang Anda berikan atau terima.",
+      "what3": "Tempat yang Anda tandai sendiri dengan “Saya di sini”, dengan catatan teks atau suara.",
+      "privacy": "Tidak ada yang dapat melihatnya selain Anda: bukan toko dan bukan Trientes. Anda dapat menyembunyikan acara apa pun, dan mematikan bagian ini kapan saja — tanda Anda sendiri akan dihapus saat itu.",
+      "noTracking": "Kami tidak merekam lokasi Anda di latar belakang. Sebuah tempat disimpan hanya ketika Anda sendiri menekan “Saya di sini”.",
+      "enable": "Nyalakan “Hidup saya”"
+    },
+    "prevMonth": "← Lebih awal",
+    "nextMonth": "Lebih akhir →",
+    "summary": "Bulan ini: pembelian {purchases} · kelas {classes} · tempat di peta {places}",
+    "allCities": "Semua kota",
+    "mapLabel": "Jejak Anda bulan ini",
+    "noMap": "Belum ada acara dengan lokasi di bulan ini — peta akan muncul saat ada yang pertama.",
+    "empty": "Belum ada apa pun di bulan ini.",
+    "utcNote": "Hari dihitung dalam UTC: zona waktu Anda belum diatur. Atur di pengaturan profil Anda.",
+    "hiddenTitle": "Disembunyikan bulan ini: {count}",
+    "kind": {
+      "purchase": "Pembelian",
+      "class": "Kelas",
+      "giftGiven": "Hadiah diberikan",
+      "giftReceived": "Hadiah diterima",
+      "mark": "Saya pernah di sini"
+    },
+    "event": {
+      "open": "Buka",
+      "hide": "Sembunyikan dari kronik",
+      "unhide": "Tampilkan lagi",
+      "delete": "Hapus tanda",
+      "deleteConfirm": "Hapus permanen",
+      "noPlace": "Tidak ada lokasi di peta",
+      "unmarked": "Studio tidak menandai kehadiran"
+    },
+    "mark": {
+      "title": "Saya di sini",
+      "hint": "Simpan tempat ini ke kronik Anda. Lokasi Anda diambil hanya sekarang, saat Anda menekan tombol.",
+      "locate": "Ambil lokasi saya",
+      "located": "Lokasi diambil",
+      "denied": "Lokasi tidak tersedia — Anda tetap bisa menulis tempat dan catatan.",
+      "place": "Tempat",
+      "note": "Catatan",
+      "save": "Simpan penanda",
+      "needSomething": "Ambil lokasi Anda, beri nama tempat atau tulis catatan."
+    },
+    "disable": {
+      "lead": "Mematikan akan menghapus penanda dan daftar tersembunyi Anda. Struk, pemesanan, dan hadiah tetap ada.",
+      "button": "Matikan dan hapus",
+      "confirm": "Ya, hapus penanda saya",
+      "hint": "Tekan sekali lagi untuk konfirmasi."
+    },
+    "error": {
+      "coords_invalid": "Lokasi tidak dapat dibaca. Coba lagi.",
+      "note_too_long": "Catatan terlalu panjang.",
+      "mark_empty": "Ambil lokasi Anda, beri nama tempat atau tulis catatan.",
+      "too_many_today": "Itu banyak penanda untuk satu hari — coba lagi besok.",
+      "disabled": "Nyalakan bagian ini terlebih dahulu.",
+      "not_found": "Event ini sudah tidak ada di sini.",
+      "kind_invalid": "Event ini tidak dapat disembunyikan.",
+      "unauth": "Masuk lagi.",
+      "verify_first": "Konfirmasi faktor kedua Anda terlebih dahulu.",
+      "failed": "Tidak dapat menyimpan. Coba lagi."
     }
   }
 }

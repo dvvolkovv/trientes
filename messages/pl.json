@@ -3189,7 +3189,8 @@
         "selfEmployed": "Faktury, paragony, wydatki i raport dla Twojego doradcy",
         "advisorClients": "Firmy, którym prowadzisz księgowość: terminy rozliczeń i zamknięte miesiące",
         "payments": "Portfel, link, QR i widget — firma nie jest potrzebna",
-        "certificates": "Saldo i historia Twoich bonów"
+        "certificates": "Saldo i historia Twoich bonów",
+        "life": "Twoja kronika: gdzie byłeś i co robiłeś"
       },
       "ctx": {
         "client": "Jestem kupującym",
@@ -15107,6 +15108,12 @@
         "s1": "Dodaj certyfikat kodem z listu.",
         "s2": "Podaj kod przy kasie — opłaca całość lub część paragonu.",
         "s3": "Tutaj sprawdzisz saldo i datę ważności."
+      },
+      "me-life": {
+        "why": "Prywatna kronika Twoich dni, zbudowana z Twoich paragonów, zajęć i prezentów oraz miejsc, które sam oznaczysz. Widzisz ją tylko Ty.",
+        "s1": "Włącz sekcję — dopóki tego nie zrobisz, nic nie będzie zapisywane.",
+        "s2": "Naciśnij „Jestem tutaj”, żeby oznaczyć miejsce, dodaj notatkę tekstem albo głosem.",
+        "s3": "Przeglądaj dni na mapie i w kanale, ukrywaj dowolne wydarzenie lub wyłącz sekcję, aby usunąć swoje oznaczenia."
       }
     }
   },
@@ -15726,6 +15733,73 @@
       "mfa_stale": "Potwierdź, że to Ty, kodem z Twojej aplikacji — jest ważny przez 15 minut.",
       "change_pending": "Zmiana portfela jest już w trakcie sprawdzania. Najpierw ją anuluj albo poczekaj na decyzję.",
       "reason_required": "Wybierz, dlaczego zmieniasz portfel."
+    }
+  },
+  "life": {
+    "title": "Moje życie",
+    "lead": "Twoje dni na mapie i w kanale: zakupy z paragonem, zajęcia, prezenty i miejsca, które oznaczyłeś. Widzisz to tylko Ty.",
+    "intro": {
+      "lead": "„Moje życie” to Twoja osobista kronika: gdzie byłeś i co robiłeś, dzień po dniu.",
+      "what1": "Zakupy, dla których zachowałeś paragon, ze sklepem i jego miejscem na mapie.",
+      "what2": "Zajęcia, które zarezerwowałeś, oraz prezenty, które dałeś lub otrzymałeś.",
+      "what3": "Miejsca, które sam oznaczasz przyciskiem „Jestem tutaj”, z notatką tekstową lub głosową.",
+      "privacy": "Nikt tego nie widzi poza Tobą: ani sklepy, ani Trientes. Możesz ukryć dowolne zdarzenie i w każdej chwili wyłączyć sekcję — wtedy Twoje własne oznaczenia zostaną usunięte.",
+      "noTracking": "Nie zapisujemy Twojej lokalizacji w tle. Miejsce jest zapisywane tylko wtedy, gdy sam naciśniesz „Jestem tutaj”.",
+      "enable": "Włącz „Moje życie”"
+    },
+    "prevMonth": "← Wcześniej",
+    "nextMonth": "Później →",
+    "summary": "W tym miesiącu: zakupy {purchases} · zajęcia {classes} · miejsca na mapie {places}",
+    "allCities": "Wszystkie miasta",
+    "mapLabel": "Twoja ścieżka w tym miesiącu",
+    "noMap": "W tym miesiącu nie ma jeszcze zdarzeń z miejscem — mapa pojawi się przy pierwszym z nich.",
+    "empty": "W tym miesiącu nie ma tu jeszcze nic.",
+    "utcNote": "Dni liczymy w UTC: Twoja strefa czasowa nie jest ustawiona. Ustaw ją w ustawieniach profilu.",
+    "hiddenTitle": "Ukryte w tym miesiącu: {count}",
+    "kind": {
+      "purchase": "Zakup",
+      "class": "Zajęcia",
+      "giftGiven": "Prezent dany",
+      "giftReceived": "Prezent otrzymany",
+      "mark": "Byłem tutaj"
+    },
+    "event": {
+      "open": "Otwórz",
+      "hide": "Ukryj z kroniki",
+      "unhide": "Pokaż ponownie",
+      "delete": "Usuń oznaczenie",
+      "deleteConfirm": "Usuń na stałe",
+      "noPlace": "Brak miejsca na mapie",
+      "unmarked": "Studio nie oznaczyło obecności"
+    },
+    "mark": {
+      "title": "Jestem tutaj",
+      "hint": "Zapisz to miejsce w swojej kronice. Twoja lokalizacja jest pobierana tylko teraz, gdy naciskasz przycisk.",
+      "locate": "Pobierz moją lokalizację",
+      "located": "Lokalizacja pobrana",
+      "denied": "Lokalizacja jest niedostępna — nadal możesz wpisać miejsce i notatkę.",
+      "place": "Miejsce",
+      "note": "Notatka",
+      "save": "Zapisz znak",
+      "needSomething": "Pobierz swoją lokalizację, nazwij miejsce albo napisz notatkę."
+    },
+    "disable": {
+      "lead": "Wyłączenie usunie Twoje znaki i Twoją ukrytą listę. Paragony, rezerwacje i prezenty pozostaną na swoim miejscu.",
+      "button": "Wyłącz i usuń",
+      "confirm": "Tak, usuń moje znaki",
+      "hint": "Naciśnij jeszcze raz, żeby potwierdzić."
+    },
+    "error": {
+      "coords_invalid": "Nie udało się odczytać lokalizacji. Spróbuj ponownie.",
+      "note_too_long": "Notatka jest za długa.",
+      "mark_empty": "Pobierz swoją lokalizację, nazwij miejsce albo napisz notatkę.",
+      "too_many_today": "Dużo jak na jeden dzień — spróbuj jutro.",
+      "disabled": "Najpierw włącz tę sekcję.",
+      "not_found": "To zdarzenie już tu nie istnieje.",
+      "kind_invalid": "Tego zdarzenia nie można ukryć.",
+      "unauth": "Zaloguj się ponownie.",
+      "verify_first": "Najpierw potwierdź swój drugi składnik.",
+      "failed": "Nie udało się zapisać. Spróbuj ponownie."
     }
   }
 }

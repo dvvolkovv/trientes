@@ -39,6 +39,7 @@ export function PlaceMap({
   label,
   logoUrl = null,
   pins,
+  path = false,
   className,
 }: {
   lat?: number;
@@ -47,6 +48,8 @@ export function PlaceMap({
   logoUrl?: string | null;
   /** Несколько булавок; камера встаёт по их прямоугольнику. */
   pins?: MapPin[];
+  /** Соединить булавки линией по порядку списка — дорожка летописи (слайс JH). */
+  path?: boolean;
   className?: string;
 }) {
   const ref = useRef<HTMLDivElement | null>(null);
@@ -95,6 +98,25 @@ export function PlaceMap({
         new Marker({ color: "#FE5C04" }).setLngLat([pin.lon, pin.lat]).addTo(map);
       }
     }
+    if (path && list.length > 1) {
+      map.on("load", () => {
+        map.addSource("trn-path", {
+          type: "geojson",
+          data: {
+            type: "Feature",
+            properties: {},
+            geometry: { type: "LineString", coordinates: list.map((p) => [p.lon, p.lat]) },
+          },
+        });
+        map.addLayer({
+          id: "trn-path",
+          type: "line",
+          source: "trn-path",
+          layout: { "line-join": "round", "line-cap": "round" },
+          paint: { "line-color": "#FE5C04", "line-width": 3, "line-opacity": 0.8 },
+        });
+      });
+    }
     if (list.length > 1) {
       const bounds = new LngLatBounds([first.lon, first.lat], [first.lon, first.lat]);
       for (const pin of list) bounds.extend([pin.lon, pin.lat]);
@@ -105,7 +127,7 @@ export function PlaceMap({
       mapRef.current = null;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [key]);
+  }, [key, path]);
 
   if (failed || list.length === 0) return null;
 

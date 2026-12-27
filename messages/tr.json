@@ -3189,7 +3189,8 @@
         "selfEmployed": "Serbest çalışanlar için faturalar, makbuzlar, giderler ve danışmanınız için bir rapor",
         "advisorClients": "Defterlerini tuttuğunuz işletmeler: beyan tarihler ve kapanmış aylar",
         "payments": "Cüzdan, bağlantı, QR ve widget — şirkete gerek yok",
-        "certificates": "Sertifikalarınızın bakiyesi ve geçmişi"
+        "certificates": "Sertifikalarınızın bakiyesi ve geçmişi",
+        "life": "Günlüğünüz: nerede olduğunuz ve ne yaptığınız"
       },
       "ctx": {
         "client": "Müşteriyim",
@@ -15107,6 +15108,12 @@
         "s1": "Mektuptaki kodla sertifikayı ekleyin.",
         "s2": "Kasada kodu söyleyin — fişin tamamını ya da bir kısmını öder.",
         "s3": "Bakiyeyi ve son kullanma tarihini burada takip edin."
+      },
+      "me-life": {
+        "why": "Günlerinizin özel günlüğü: fişlerinizden, derslerinizden ve hediyelerinizden ve ayrıca kendiniz işaretlediğiniz yerlerden oluşur. Bunu yalnızca siz görürsünüz.",
+        "s1": "Bölümü açın — siz açana kadar hiçbir şey kaydedilmez.",
+        "s2": "Bir yeri işaretlemek için “Buradayım”a basın, metin veya ses ile not ekleyin.",
+        "s3": "Haritadaki ve akıştaki günlere göz atın, herhangi bir olayı gizleyin veya işaretlerinizi silmek için bölümü kapatın."
       }
     }
   },
@@ -15726,6 +15733,73 @@
       "mfa_stale": "Uygulamanızdaki bir kodla sizin olduğunuzu onaylayın — 15 dakika boyunca geçerlidir.",
       "change_pending": "Bir cüzdan değişikliği zaten inceleniyor. Önce iptal edin veya kararı bekleyin.",
       "reason_required": "Cüzdanı neden değiştirdiğinizi seçin."
+    }
+  },
+  "life": {
+    "title": "Hayatım",
+    "lead": "Günleriniz haritada ve bir akışta: fişli alışverişler, dersler, hediyeler ve işaretlediğiniz yerler. Bunu yalnızca siz görürsünüz.",
+    "intro": {
+      "lead": "“Hayatım” kişisel günlüğünüzdür: nerede olduğunuz ve ne yaptığınız, gün gün.",
+      "what1": "Fişini kaydettiğiniz alışverişler, mağaza ve haritadaki yeriyle birlikte.",
+      "what2": "Aldığınız dersler ve verdiğiniz veya aldığınız hediyeler.",
+      "what3": "“Buradayım” ile kendiniz işaretlediğiniz yerler, metin veya sesli notla birlikte.",
+      "privacy": "Bunu sizden başka kimse görmez: ne mağazalar ne de Trientes. İstediğiniz olayı gizleyebilir ve bölümü istediğiniz zaman kapatabilirsiniz — kendi işaretleriniz o zaman silinir.",
+      "noTracking": "Konumunuzu arka planda kaydetmiyoruz. Bir yer yalnızca kendiniz “Buradayım”a bastığınızda kaydedilir.",
+      "enable": "“Hayatım”ı aç"
+    },
+    "prevMonth": "← Daha erken",
+    "nextMonth": "Daha sonra →",
+    "summary": "Bu ay: alışveriş {purchases} · ders {classes} · haritadaki yer {places}",
+    "allCities": "Tüm şehirler",
+    "mapLabel": "Bu ayki yolunuz",
+    "noMap": "Bu ay henüz yeri olan bir olay yok — ilkiyle birlikte harita görünecek.",
+    "empty": "Bu ay burada henüz hiçbir şey yok.",
+    "utcNote": "Günler UTC’ye göre sayılır: saat diliminiz ayarlı değil. Profil ayarlarınızdan ayarlayın.",
+    "hiddenTitle": "Bu ay gizlenen: {count}",
+    "kind": {
+      "purchase": "Alışveriş",
+      "class": "Ders",
+      "giftGiven": "Verilen hediye",
+      "giftReceived": "Alınan hediye",
+      "mark": "Buradaydım"
+    },
+    "event": {
+      "open": "Aç",
+      "hide": "Günlükten gizle",
+      "unhide": "Tekrar göster",
+      "delete": "İşareti sil",
+      "deleteConfirm": "Kalıcı olarak sil",
+      "noPlace": "Haritada yeri yok",
+      "unmarked": "Stüdyo yoklamayı işaretlemedi"
+    },
+    "mark": {
+      "title": "Buradayım",
+      "hint": "Bu yeri günlüğünüze kaydedin. Konumunuz yalnızca şimdi, düğmeye bastığınızda alınır.",
+      "locate": "Konumumu al",
+      "located": "Konum alındı",
+      "denied": "Konum kullanılamıyor — yine de yeri ve bir notu yazabilirsiniz.",
+      "place": "Yer",
+      "note": "Not",
+      "save": "İşareti kaydet",
+      "needSomething": "Konumunuzu alın, yere bir ad verin veya bir not yazın."
+    },
+    "disable": {
+      "lead": "Kapatmak işaretlerinizi ve gizli listenizi siler. Makbuzlar, rezervasyonlar ve hediyeler yerinde kalır.",
+      "button": "Kapat ve sil",
+      "confirm": "Evet, işaretlerimi sil",
+      "hint": "Onaylamak için bir kez daha basın."
+    },
+    "error": {
+      "coords_invalid": "Konum okunamadı. Tekrar deneyin.",
+      "note_too_long": "Not çok uzun.",
+      "mark_empty": "Konumunuzu alın, yere bir ad verin veya bir not yazın.",
+      "too_many_today": "Bir gün için çok fazla işaret — yarın tekrar deneyin.",
+      "disabled": "Önce bölümü açın.",
+      "not_found": "Bu etkinlik artık burada değil.",
+      "kind_invalid": "Bu etkinlik gizlenemez.",
+      "unauth": "Tekrar oturum açın.",
+      "verify_first": "Önce ikinci faktörünüzü onaylayın.",
+      "failed": "Kaydedilemedi. Tekrar deneyin."
     }
   }
 }

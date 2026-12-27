@@ -3189,7 +3189,8 @@
         "selfEmployed": "Fatture, scontrini, spese e un report per il tuo consulente",
         "advisorClients": "Aziende per cui gestisci la contabilità: scadenze fiscali e mesi chiusi",
         "payments": "Portafoglio, link, QR e widget — nessuna azienda necessaria",
-        "certificates": "Saldo e cronologia dei tuoi buoni regalo"
+        "certificates": "Saldo e cronologia dei tuoi buoni regalo",
+        "life": "La tua cronaca: dove sei stato e cosa hai fatto"
       },
       "ctx": {
         "client": "Sono un acquirente",
@@ -15107,6 +15108,12 @@
         "s1": "Aggiungi il certificato con il codice dalla lettera.",
         "s2": "Di’ il codice alla cassa — paga tutto o parte dello scontrino.",
         "s3": "Controlla qui il saldo e la data di scadenza."
+      },
+      "me-life": {
+        "why": "Una cronaca privata dei tuoi giorni, costruita dai tuoi scontrini, lezioni e regali più i luoghi che segni tu. La vedi solo tu.",
+        "s1": "Attiva la sezione — finché non lo fai non viene registrato nulla.",
+        "s2": "Premi “Sono qui” per segnare un luogo, aggiungi una nota di testo o vocale.",
+        "s3": "Sfoglia i giorni sulla mappa e nel feed, nascondi qualsiasi evento oppure disattiva la sezione per cancellare i tuoi segni."
       }
     }
   },
@@ -15726,6 +15733,73 @@
       "mfa_stale": "Conferma che sei tu con un codice dalla tua app: è valido per 15 minuti.",
       "change_pending": "Un cambio di portafoglio è già in revisione. Annullalo prima o attendi la decisione.",
       "reason_required": "Scegli perché stai cambiando portafoglio."
+    }
+  },
+  "life": {
+    "title": "La mia vita",
+    "lead": "I tuoi giorni sulla mappa e in un feed: acquisti con scontrino, lezioni, regali e i luoghi che hai segnato. Lo vedi solo tu.",
+    "intro": {
+      "lead": "“La mia vita” è la tua cronaca personale: dove sei stato e cosa hai fatto, giorno per giorno.",
+      "what1": "Acquisti di cui hai salvato lo scontrino, con il negozio e la sua posizione sulla mappa.",
+      "what2": "Lezioni che hai prenotato e regali che hai fatto o ricevuto.",
+      "what3": "Luoghi che segni tu con “Sono qui”, con una nota testuale o vocale.",
+      "privacy": "Non la vede nessuno tranne te: né i negozi né Trientes. Puoi nascondere qualsiasi evento e spegnere la sezione in qualsiasi momento — i tuoi segni vengono allora cancellati.",
+      "noTracking": "Non registriamo la tua posizione in background. Un luogo viene salvato solo quando premi tu stesso “Sono qui”.",
+      "enable": "Attiva “La mia vita”"
+    },
+    "prevMonth": "← Più indietro",
+    "nextMonth": "Più avanti →",
+    "summary": "Questo mese: acquisti {purchases} · lezioni {classes} · luoghi sulla mappa {places}",
+    "allCities": "Tutte le città",
+    "mapLabel": "Il tuo percorso di questo mese",
+    "noMap": "Nessun evento con un luogo sulla mappa questo mese — la mappa apparirà al primo evento.",
+    "empty": "Ancora niente questo mese.",
+    "utcNote": "I giorni sono conteggiati in UTC: il tuo fuso orario non è impostato. Impostalo nelle impostazioni del profilo.",
+    "hiddenTitle": "Nascosti questo mese: {count}",
+    "kind": {
+      "purchase": "Acquisto",
+      "class": "Lezione",
+      "giftGiven": "Regalo fatto",
+      "giftReceived": "Regalo ricevuto",
+      "mark": "Ero qui"
+    },
+    "event": {
+      "open": "Apri",
+      "hide": "Nascondi dalla cronaca",
+      "unhide": "Mostra di nuovo",
+      "delete": "Elimina segno",
+      "deleteConfirm": "Elimina definitivamente",
+      "noPlace": "Nessun luogo sulla mappa",
+      "unmarked": "Lo studio non ha segnato la presenza"
+    },
+    "mark": {
+      "title": "Sono qui",
+      "hint": "Salva questo luogo nella tua cronaca. La tua posizione viene presa solo ora, quando premi il pulsante.",
+      "locate": "Rileva la mia posizione",
+      "located": "Posizione rilevata",
+      "denied": "Posizione non disponibile — puoi comunque scrivere il luogo e una nota.",
+      "place": "Luogo",
+      "note": "Nota",
+      "save": "Salva il simbolo",
+      "needSomething": "Prendi la tua posizione, dai un nome al luogo o scrivi una nota."
+    },
+    "disable": {
+      "lead": "Disattivando, cancelli i tuoi simboli e la tua lista nascosta. Scontrini, prenotazioni e regali restano dove sono.",
+      "button": "Disattiva e cancella",
+      "confirm": "Sì, cancella i miei simboli",
+      "hint": "Premi ancora una volta per confermare."
+    },
+    "error": {
+      "coords_invalid": "La posizione non può essere letta. Riprova.",
+      "note_too_long": "La nota è troppo lunga.",
+      "mark_empty": "Prendi la tua posizione, dai un nome al luogo o scrivi una nota.",
+      "too_many_today": "Sono tanti simboli per un solo giorno — riprova domani.",
+      "disabled": "Attiva prima la sezione.",
+      "not_found": "Questo evento non è più qui.",
+      "kind_invalid": "Questo evento non può essere nascosto.",
+      "unauth": "Accedi di nuovo.",
+      "verify_first": "Conferma prima il tuo secondo fattore.",
+      "failed": "Impossibile salvare. Riprova."
     }
   }
 }

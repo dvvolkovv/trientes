@@ -3189,7 +3189,8 @@
         "selfEmployed": "Invoices, receipts, expenses and a report for your consultant",
         "advisorClients": "Businesses whose books you keep: filing deadlines and closed months",
         "payments": "Wallet, link, QR and widget — no company needed",
-        "certificates": "Balance and history of your certificates"
+        "certificates": "Balance and history of your certificates",
+        "life": "Your chronicle: where you were and what you did"
       },
       "ctx": {
         "client": "I'm a customer",
@@ -15107,6 +15108,12 @@
         "s1": "Add the certificate with the code from the letter.",
         "s2": "Tell the code at the till — it pays all or part of the receipt.",
         "s3": "Watch the balance and the expiry date here."
+      },
+      "me-life": {
+        "why": "A private chronicle of your days, built from your receipts, classes and gifts plus the places you mark yourself. Only you see it.",
+        "s1": "Turn the section on — nothing is recorded until you do.",
+        "s2": "Press “I am here” to mark a place, add a note by text or voice.",
+        "s3": "Browse days on the map and in the feed, hide any event, or switch the section off to erase your marks."
       }
     }
   },
@@ -15726,6 +15733,73 @@
       "mfa_stale": "Confirm it is you with a code from your app — it is valid for 15 minutes.",
       "change_pending": "A wallet change is already under review. Cancel it first or wait for the decision.",
       "reason_required": "Choose why you are changing the wallet."
+    }
+  },
+  "life": {
+    "title": "My life",
+    "lead": "Your days on the map and in a feed: purchases with a receipt, classes, gifts and the places you marked. Only you see this.",
+    "intro": {
+      "lead": "“My life” is your personal chronicle: where you were and what you did, day by day.",
+      "what1": "Purchases whose receipt you saved, with the store and its place on the map.",
+      "what2": "Classes you booked, and gifts you gave or received.",
+      "what3": "Places you mark yourself with “I am here”, with a note by text or voice.",
+      "privacy": "Nobody sees it but you: not the stores and not Trientes. You can hide any event, and switch the section off at any time — your own marks are erased then.",
+      "noTracking": "We do not record your location in the background. A place is saved only when you press “I am here” yourself.",
+      "enable": "Turn on “My life”"
+    },
+    "prevMonth": "← Earlier",
+    "nextMonth": "Later →",
+    "summary": "This month: purchases {purchases} · classes {classes} · places on the map {places}",
+    "allCities": "All cities",
+    "mapLabel": "Your path this month",
+    "noMap": "No events with a place this month yet — the map will appear with the first one.",
+    "empty": "Nothing here this month yet.",
+    "utcNote": "Days are counted in UTC: your time zone is not set. Set it in your profile settings.",
+    "hiddenTitle": "Hidden this month: {count}",
+    "kind": {
+      "purchase": "Purchase",
+      "class": "Class",
+      "giftGiven": "Gift given",
+      "giftReceived": "Gift received",
+      "mark": "I was here"
+    },
+    "event": {
+      "open": "Open",
+      "hide": "Hide from chronicle",
+      "unhide": "Show again",
+      "delete": "Delete mark",
+      "deleteConfirm": "Delete for good",
+      "noPlace": "No place on the map",
+      "unmarked": "The studio did not mark attendance"
+    },
+    "mark": {
+      "title": "I am here",
+      "hint": "Save this place to your chronicle. Your location is taken only now, when you press the button.",
+      "locate": "Take my location",
+      "located": "Location taken",
+      "denied": "Location is not available — you can still type the place and a note.",
+      "place": "Place",
+      "note": "Note",
+      "save": "Save the mark",
+      "needSomething": "Take your location, name the place or write a note."
+    },
+    "disable": {
+      "lead": "Switching off erases your marks and your hidden list. Receipts, bookings and gifts stay where they are.",
+      "button": "Switch off and erase",
+      "confirm": "Yes, erase my marks",
+      "hint": "Press once more to confirm."
+    },
+    "error": {
+      "coords_invalid": "The location could not be read. Try again.",
+      "note_too_long": "The note is too long.",
+      "mark_empty": "Take your location, name the place or write a note.",
+      "too_many_today": "That is a lot of marks for one day — try again tomorrow.",
+      "disabled": "Turn the section on first.",
+      "not_found": "This event is no longer here.",
+      "kind_invalid": "This event cannot be hidden.",
+      "unauth": "Sign in again.",
+      "verify_first": "Confirm your second factor first.",
+      "failed": "Could not save. Try again."
     }
   }
 }

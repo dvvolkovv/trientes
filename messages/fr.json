@@ -3189,7 +3189,8 @@
         "selfEmployed": "Factures, reçus, dépenses et un rapport pour votre conseiller",
         "advisorClients": "Entreprises dont vous tenez la comptabilité : échéances de dépôt et mois clôturés",
         "payments": "Portefeuille, lien, QR et widget — aucune entreprise requise",
-        "certificates": "Solde et historique de vos chèques cadeaux"
+        "certificates": "Solde et historique de vos chèques cadeaux",
+        "life": "Votre chronique : où vous étiez et ce que vous avez fait"
       },
       "ctx": {
         "client": "Je suis client",
@@ -15107,6 +15108,12 @@
         "s1": "Ajoutez le certificat avec le code figurant dans le courrier.",
         "s2": "Indiquez le code à la caisse — il paie tout ou partie du ticket.",
         "s3": "Suivez le solde et la date d’expiration ici."
+      },
+      "me-life": {
+        "why": "Une chronique privée de vos journées, construite à partir de vos reçus, cours et cadeaux, ainsi que des lieux que vous marquez vous‑même. Vous seul pouvez la voir.",
+        "s1": "Activez la section — rien n’est enregistré tant que vous ne le faites pas.",
+        "s2": "Appuyez sur « Je suis ici » pour marquer un lieu, ajoutez une note par texte ou par voix.",
+        "s3": "Parcourez les jours sur la carte et dans le flux, masquez n’importe quel événement ou désactivez la section pour effacer vos marques."
       }
     }
   },
@@ -15726,6 +15733,73 @@
       "mfa_stale": "Confirmez que c’est vous avec un code depuis votre application — il est valable 15 minutes.",
       "change_pending": "Un changement de wallet est déjà en cours d’examen. Annulez-le d’abord ou attendez la décision.",
       "reason_required": "Choisissez pourquoi vous changez de wallet."
+    }
+  },
+  "life": {
+    "title": "Ma vie",
+    "lead": "Vos journées sur la carte et dans un fil : achats avec reçu, cours, cadeaux et lieux que vous avez marqués. Vous seul voyez ceci.",
+    "intro": {
+      "lead": "« Ma vie » est votre chronique personnelle : où vous étiez et ce que vous avez fait, jour après jour.",
+      "what1": "Les achats dont vous avez enregistré le reçu, avec le magasin et son emplacement sur la carte.",
+      "what2": "Les cours que vous avez réservés, et les cadeaux que vous avez offerts ou reçus.",
+      "what3": "Les lieux que vous marquez vous‑même avec « Je suis ici », avec une note par texte ou par voix.",
+      "privacy": "Personne ne peut la voir à part vous : ni les magasins ni Trientes. Vous pouvez masquer n’importe quel événement, et désactiver la section à tout moment — vos propres marques sont alors effacées.",
+      "noTracking": "Nous n’enregistrons pas votre position en arrière‑plan. Un lieu est enregistré uniquement lorsque vous appuyez vous‑même sur « Je suis ici ».",
+      "enable": "Activer « Ma vie »"
+    },
+    "prevMonth": "← Plus tôt",
+    "nextMonth": "Plus tard →",
+    "summary": "Ce mois‑ci : achats {purchases} · cours {classes} · lieux sur la carte {places}",
+    "allCities": "Toutes les villes",
+    "mapLabel": "Votre parcours ce mois‑ci",
+    "noMap": "Aucun événement avec un lieu sur la carte pour le moment ce mois‑ci — la carte apparaîtra au premier.",
+    "empty": "Rien ici pour le moment ce mois‑ci.",
+    "utcNote": "Les journées sont comptées en UTC : votre fuseau horaire n’est pas défini. Définissez‑le dans les paramètres de votre profil.",
+    "hiddenTitle": "Masqués ce mois‑ci : {count}",
+    "kind": {
+      "purchase": "Achat",
+      "class": "Cours",
+      "giftGiven": "Cadeau offert",
+      "giftReceived": "Cadeau reçu",
+      "mark": "J’étais ici"
+    },
+    "event": {
+      "open": "Ouvrir",
+      "hide": "Masquer de la chronique",
+      "unhide": "Afficher de nouveau",
+      "delete": "Supprimer la marque",
+      "deleteConfirm": "Supprimer définitivement",
+      "noPlace": "Aucun lieu sur la carte",
+      "unmarked": "Le studio n’a pas marqué la présence"
+    },
+    "mark": {
+      "title": "Je suis ici",
+      "hint": "Enregistrez ce lieu dans votre chronique. Votre position n’est prise que maintenant, lorsque vous appuyez sur le bouton.",
+      "locate": "Prendre ma position",
+      "located": "Position prise",
+      "denied": "La position n’est pas disponible — vous pouvez quand même saisir le lieu et une note.",
+      "place": "Lieu",
+      "note": "Note",
+      "save": "Enregistrer le marqueur",
+      "needSomething": "Prenez votre localisation, nommez le lieu ou écrivez une note."
+    },
+    "disable": {
+      "lead": "La désactivation efface vos marqueurs et votre liste masquée. Les reçus, réservations et cadeaux restent où ils sont.",
+      "button": "Désactiver et effacer",
+      "confirm": "Oui, effacer mes marqueurs",
+      "hint": "Appuyez encore une fois pour confirmer."
+    },
+    "error": {
+      "coords_invalid": "La localisation n’a pas pu être lue. Réessayez.",
+      "note_too_long": "La note est trop longue.",
+      "mark_empty": "Prenez votre localisation, nommez le lieu ou écrivez une note.",
+      "too_many_today": "Cela fait beaucoup de marqueurs pour une seule journée — réessayez demain.",
+      "disabled": "Activez d’abord la section.",
+      "not_found": "Cet événement n’est plus disponible.",
+      "kind_invalid": "Cet événement ne peut pas être masqué.",
+      "unauth": "Reconnectez-vous.",
+      "verify_first": "Confirmez d’abord votre second facteur.",
+      "failed": "Enregistrement impossible. Réessayez."
     }
   }
 }

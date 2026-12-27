@@ -119,6 +119,10 @@ model User {
   notifyPromos             Boolean                   @default(true)
   /// Голосовой ввод: править надиктованное через ИИ, не спрашивая каждый раз (GJ).
   voiceAlwaysPolish        Boolean                   @default(false)
+  /// «Моя жизнь» (слайс JH): штамп согласия. Пусто — раздел выключен, своих отметок
+  /// нет, летопись не собирается. Выключение стирает отметки и скрытия.
+  lifeEnabledAt            DateTime?
+  lifeConsentVersion       String?
   /// Часовой пояс человека (слайс GH). Без него тихих часов нет вовсе: «22:00» —
   /// неизвестно чей вечер (разбор BN). Список берёт платформа, своей таблицы нет.
   timezone                 String?
@@ -167,6 +171,8 @@ model User {
   specialistProfile        SpecialistProfile?       @relation("SpecialistProfileUser")
   specialistServices       SpecialistService[]      @relation("SpecialistServiceUser")
   personProfile            PersonProfile?           @relation("PersonProfileUser")
+  lifeMarks                LifeMark[]               @relation("LifeMarkUser")
+  lifeHidden               LifeHidden[]             @relation("LifeHiddenUser")
   specialistThreads        SpecialistThread[]       @relation("SpecialistThreadPro")
   specialistRequests       SpecialistThread[]       @relation("SpecialistThreadCustomer")
   specialistMessages       SpecialistMessage[]      @relation("SpecialistMessageAuthor")
@@ -9190,4 +9196,34 @@ model PayoutChange {
 
   @@index([userId, status])
   @@index([companyId, status])
+}
+
+/// «Я здесь» — отметка человека в своей летописи (слайс JH). Видна только ему.
+/// Координаты пишутся лишь по нажатию и только те, что он отправил сам; фоновой
+/// геолокации нет (решение BG).
+model LifeMark {
+  id         String   @id @default(cuid())
+  userId     String
+  user       User     @relation("LifeMarkUser", fields: [userId], references: [id], onDelete: Cascade)
+  at         DateTime @default(now())
+  lat        Float?
+  lon        Float?
+  placeLabel String?
+  note       String?  @db.Text
+  createdAt  DateTime @default(now())
+
+  @@index([userId, at])
+}
+
+/// Событие, которое человек убрал из летописи (слайс JH). Исходный факт (чек,
+/// запись, подарок) не трогается: чек остаётся в бухгалтерии продавца.
+model LifeHidden {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation("LifeHiddenUser", fields: [userId], references: [id], onDelete: Cascade)
+  kind      String
+  refId     String
+  createdAt DateTime @default(now())
+
+  @@unique([userId, kind, refId])
 }

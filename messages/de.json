@@ -3189,7 +3189,8 @@
         "selfEmployed": "Rechnungen, Belege, Ausgaben und ein Bericht für deinen Berater",
         "advisorClients": "Unternehmen, für die Sie die Buchführung übernehmen: Einreichungsfristen und abgeschlossene Monate",
         "payments": "Wallet, Link, QR und Widget — kein Unternehmen nötig",
-        "certificates": "Kontostand und Verlauf deiner Gutscheine"
+        "certificates": "Kontostand und Verlauf deiner Gutscheine",
+        "life": "Deine Chronik: wo du warst und was du getan hast"
       },
       "ctx": {
         "client": "Ich bin Kunde",
@@ -15107,6 +15108,12 @@
         "s1": "Füge das Zertifikat mit dem Code aus dem Schreiben hinzu.",
         "s2": "Nenne den Code an der Kasse – er zahlt den Beleg ganz oder teilweise.",
         "s3": "Beobachte hier Guthaben und Ablaufdatum."
+      },
+      "me-life": {
+        "why": "Eine private Chronik deiner Tage, aufgebaut aus deinen Belegen, Kursen und Geschenken sowie den Orten, an denen du dich markierst. Nur du siehst sie.",
+        "s1": "Schalte den Bereich ein – es wird nichts aufgezeichnet, bevor du das tust.",
+        "s2": "Drücke „Ich bin hier“, um einen Ort zu markieren, und füge eine Notiz per Text oder Sprache hinzu.",
+        "s3": "Blättere durch die Tage auf der Karte und im Feed, blende beliebige Ereignisse aus oder schalte den Abschnitt aus, um deine Markierungen zu löschen."
       }
     }
   },
@@ -15726,6 +15733,73 @@
       "mfa_stale": "Bestätige mit einem Code aus deiner App, dass du es bist – er ist 15 Minuten lang gültig.",
       "change_pending": "Eine Wallet-Änderung wird bereits geprüft. Brich sie zuerst ab oder warte auf die Entscheidung.",
       "reason_required": "Wähle, warum du das Wallet änderst."
+    }
+  },
+  "life": {
+    "title": "Mein Leben",
+    "lead": "Deine Tage auf der Karte und im Feed: Käufe mit Beleg, Kurse, Geschenke und die Orte, die du markiert hast. Nur du siehst das.",
+    "intro": {
+      "lead": "„Mein Leben“ ist deine persönliche Chronik: wo du warst und was du getan hast, Tag für Tag.",
+      "what1": "Käufe, deren Beleg du gespeichert hast, mit dem Geschäft und seinem Ort auf der Karte.",
+      "what2": "Kurse, die du gebucht hast, und Geschenke, die du gegeben oder erhalten hast.",
+      "what3": "Orte, die du selbst mit „Ich bin hier“ markierst, mit einer Notiz per Text oder Sprache.",
+      "privacy": "Niemand sieht sie außer dir: weder die Geschäfte noch Trientes. Du kannst jedes Ereignis ausblenden und den Bereich jederzeit ausschalten – deine eigenen Markierungen werden dann gelöscht.",
+      "noTracking": "Wir zeichnen deinen Standort nicht im Hintergrund auf. Ein Ort wird nur gespeichert, wenn du selbst auf „Ich bin hier“ drückst.",
+      "enable": "„Mein Leben“ einschalten"
+    },
+    "prevMonth": "← Früher",
+    "nextMonth": "Später →",
+    "summary": "Diesen Monat: Käufe {purchases} · Kurse {classes} · Orte auf der Karte {places}",
+    "allCities": "Alle Städte",
+    "mapLabel": "Dein Weg in diesem Monat",
+    "noMap": "Diesen Monat gibt es noch keine Ereignisse mit Ort – die Karte erscheint mit dem ersten.",
+    "empty": "Diesen Monat ist hier noch nichts.",
+    "utcNote": "Tage werden in UTC gezählt: Deine Zeitzone ist nicht eingestellt. Stell sie in deinen Profileinstellungen ein.",
+    "hiddenTitle": "Diesen Monat ausgeblendet: {count}",
+    "kind": {
+      "purchase": "Kauf",
+      "class": "Kurs",
+      "giftGiven": "Geschenk gegeben",
+      "giftReceived": "Geschenk erhalten",
+      "mark": "Ich war hier"
+    },
+    "event": {
+      "open": "Öffnen",
+      "hide": "Aus Chronik ausblenden",
+      "unhide": "Wieder anzeigen",
+      "delete": "Markierung löschen",
+      "deleteConfirm": "Endgültig löschen",
+      "noPlace": "Kein Ort auf der Karte",
+      "unmarked": "Das Studio hat die Teilnahme nicht markiert"
+    },
+    "mark": {
+      "title": "Ich bin hier",
+      "hint": "Speichere diesen Ort in deiner Chronik. Dein Standort wird nur jetzt genommen, wenn du den Button drückst.",
+      "locate": "Meinen Standort nehmen",
+      "located": "Standort genommen",
+      "denied": "Standort ist nicht verfügbar – du kannst den Ort und eine Notiz trotzdem eintippen.",
+      "place": "Ort",
+      "note": "Notiz",
+      "save": "Markierung speichern",
+      "needSomething": "Nimm deinen Standort, benenne den Ort oder schreib eine Notiz."
+    },
+    "disable": {
+      "lead": "Beim Ausschalten werden deine Markierungen und deine Versteckliste gelöscht. Belege, Buchungen und Geschenke bleiben, wo sie sind.",
+      "button": "Ausschalten und löschen",
+      "confirm": "Ja, lösche meine Markierungen",
+      "hint": "Drück noch einmal zur Bestätigung."
+    },
+    "error": {
+      "coords_invalid": "Der Standort konnte nicht gelesen werden. Versuch es noch einmal.",
+      "note_too_long": "Die Notiz ist zu lang.",
+      "mark_empty": "Nimm deinen Standort, benenne den Ort oder schreib eine Notiz.",
+      "too_many_today": "Das sind viele Markierungen für einen Tag – versuch es morgen noch einmal.",
+      "disabled": "Schalte den Bereich zuerst ein.",
+      "not_found": "Dieses Ereignis ist nicht mehr vorhanden.",
+      "kind_invalid": "Dieses Ereignis kann nicht versteckt werden.",
+      "unauth": "Melde dich erneut an.",
+      "verify_first": "Bestätige zuerst deinen zweiten Faktor.",
+      "failed": "Konnte nicht gespeichert werden. Versuch es noch einmal."
     }
   }
 }

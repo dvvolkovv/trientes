@@ -3189,7 +3189,8 @@
         "selfEmployed": "Faktúry, účtenky, výdavky a report pre vášho konzultanta",
         "advisorClients": "Firmy, ktorým vediete účtovníctvo: termíny podania a uzavreté mesiace",
         "payments": "Peňaženka, odkaz, QR a widget — bez potreby spoločnosti",
-        "certificates": "Zostatok a história vašich darčekových poukazov"
+        "certificates": "Zostatok a história vašich darčekových poukazov",
+        "life": "Vaša kronika: kde ste boli a čo ste robili"
       },
       "ctx": {
         "client": "Som zákazník",
@@ -15107,6 +15108,12 @@
         "s1": "Pridajte certifikát pomocou kódu z listu.",
         "s2": "Povedzte kód pri pokladni — uhradí celú alebo časť účtenky.",
         "s3": "Sledujte tu zostatok a dátum skončenia platnosti."
+      },
+      "me-life": {
+        "why": "Súkromná kronika vašich dní, vytvorená z vašich účteniek, kurzov a darčekov plus miest, ktoré si označíte. Vidíte ju len vy.",
+        "s1": "Zapnite túto sekciu — dovtedy sa nič nezaznamenáva.",
+        "s2": "Stlačte „Som tu“, označte miesto a pridajte poznámku textom alebo hlasom.",
+        "s3": "Prehliadajte dni na mape a vo feede, skryte ľubovoľnú udalosť alebo sekciu vypnite, aby ste vymazali svoje stopy."
       }
     }
   },
@@ -15726,6 +15733,73 @@
       "mfa_stale": "Potvrďte, že ste to vy, kódom z vašej aplikácie — platí 15 minút.",
       "change_pending": "Zmena peňaženky sa už preveruje. Najprv ju zrušte alebo počkajte na rozhodnutie.",
       "reason_required": "Vyberte, prečo meníte peňaženku."
+    }
+  },
+  "life": {
+    "title": "Môj život",
+    "lead": "Vaše dni na mape a vo feede: nákupy s účtenkou, kurzy, darčeky a miesta, ktoré ste označili. Vidíte to len vy.",
+    "intro": {
+      "lead": "„Môj život“ je vaša osobná kronika: kde ste boli a čo ste robili, deň po dni.",
+      "what1": "Nákupy, pri ktorých ste si uložili účtenku, s obchodom a jeho miestom na mape.",
+      "what2": "Kurzy, ktoré ste si rezervovali, a darčeky, ktoré ste dali alebo dostali.",
+      "what3": "Miesta, ktoré si sami označíte pomocou „Som tu“, s poznámkou textom alebo hlasom.",
+      "privacy": "Nik ich nevidí okrem vás: ani obchody, ani Trientes. Môžete skryť akúkoľvek udalosť a sekciu kedykoľvek vypnúť — vaše vlastné značky sa potom vymažú.",
+      "noTracking": "Vašu polohu na pozadí nezaznamenávame. Miesto sa uloží len vtedy, keď sami stlačíte „Som tu“.",
+      "enable": "Zapnúť „Môj život“"
+    },
+    "prevMonth": "← Skôr",
+    "nextMonth": "Neskôr →",
+    "summary": "Tento mesiac: nákupy {purchases} · kurzy {classes} · miesta na mape {places}",
+    "allCities": "Všetky mestá",
+    "mapLabel": "Vaša trasa v tomto mesiaci",
+    "noMap": "Tento mesiac zatiaľ žiadne udalosti s miestom — mapa sa zobrazí pri prvej z nich.",
+    "empty": "Tento mesiac tu zatiaľ nič nie je.",
+    "utcNote": "Dni sa rátajú v UTC: vaše časové pásmo nie je nastavené. Nastavte si ho v nastaveniach profilu.",
+    "hiddenTitle": "Skryté v tomto mesiaci: {count}",
+    "kind": {
+      "purchase": "Nákup",
+      "class": "Kurz",
+      "giftGiven": "Darček daný",
+      "giftReceived": "Darček prijatý",
+      "mark": "Bol(a) som tu"
+    },
+    "event": {
+      "open": "Otvoriť",
+      "hide": "Skryť z kroniky",
+      "unhide": "Zobraziť znova",
+      "delete": "Vymazať značku",
+      "deleteConfirm": "Vymazať natrvalo",
+      "noPlace": "Žiadne miesto na mape",
+      "unmarked": "Štúdio nezaznamenalo účasť"
+    },
+    "mark": {
+      "title": "Som tu",
+      "hint": "Uložte si toto miesto do svojej kroniky. Vaša poloha sa vezme iba teraz, keď stlačíte tlačidlo.",
+      "locate": "Zistiť moju polohu",
+      "located": "Poloha zistená",
+      "denied": "Poloha nie je dostupná — stále však môžete napísať miesto a poznámku.",
+      "place": "Miesto",
+      "note": "Poznámka",
+      "save": "Uložiť značku",
+      "needSomething": "Zoberte si svoju polohu, pomenujte miesto alebo napíšte poznámku."
+    },
+    "disable": {
+      "lead": "Vypnutím vymažete svoje značky a skrytý zoznam. Účtenky, rezervácie a darčeky zostanú tam, kde sú.",
+      "button": "Vypnúť a vymazať",
+      "confirm": "Áno, vymazať moje značky",
+      "hint": "Stlačte ešte raz na potvrdenie."
+    },
+    "error": {
+      "coords_invalid": "Poloha sa nedala načítať. Skúste znova.",
+      "note_too_long": "Poznámka je príliš dlhá.",
+      "mark_empty": "Zoberte si svoju polohu, pomenujte miesto alebo napíšte poznámku.",
+      "too_many_today": "To je veľa značiek na jeden deň — skúste znova zajtra.",
+      "disabled": "Najprv zapnite túto sekciu.",
+      "not_found": "Táto udalosť tu už nie je.",
+      "kind_invalid": "Túto udalosť nemožno skryť.",
+      "unauth": "Prihláste sa znova.",
+      "verify_first": "Najprv potvrďte svoj druhý faktor.",
+      "failed": "Nepodarilo sa uložiť. Skúste znova."
     }
   }
 }

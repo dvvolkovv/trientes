@@ -141,6 +141,9 @@ export const PERSONAL_SURFACE: Record<string, SurfaceEntry> = {
   // Публичная сторона человека: «о себе», резюме и уровни видимости — он сам
   // это и завёл.
   PersonProfile: { included: true },
+  /** «Моя жизнь» (слайс JH): свои отметки и свой список скрытого — он завёл их сам. */
+  LifeMark: { included: true },
+  LifeHidden: { included: true },
   SpecialistDocument: { included: true },
   DossierAccess: { included: true },
   DossierView: { included: true },

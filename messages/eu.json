@@ -3189,7 +3189,8 @@
         "selfEmployed": "Fakturak, tiketak, gastuak eta zure aholkulariarentzako txostena",
         "advisorClients": "Zuk kontabilitatea eramaten diezun enpresak: aurkezteko epeak eta itxitako hilabeteak",
         "payments": "Zorroa, esteka, QR eta widgeta — ez da enpresarik behar",
-        "certificates": "Zure ziurtagirien saldoa eta historia"
+        "certificates": "Zure ziurtagirien saldoa eta historia",
+        "life": "Zure kronika: non egon zaren eta zer egin duzun"
       },
       "ctx": {
         "client": "Eroslea naiz",
@@ -15107,6 +15108,12 @@
         "s1": "Gehitu ziurtagiria gutuneko koderekin.",
         "s2": "Esaiozu kodea kutxan — tiketaren zenbateko osoa edo zati bat ordaintzen du.",
         "s3": "Begiratu hemen saldoa eta iraungitze-data."
+      },
+      "me-life": {
+        "why": "Zure egunen kronika pribatua, tiket, eskolak eta oparietatik eta zuk markatutako lekuetatik eraikia. Zu bakarrik ikusten duzu.",
+        "s1": "Aktibatu atala — zuk egin arte ez da ezer erregistratuko.",
+        "s2": "Sakatu “Hemen nago” leku bat markatzeko, eta gehitu ohar bat testuz edo ahotsez.",
+        "s3": "Arakatu egunak mapan eta jarioan, ezkutatu edozein gertaera edo desaktibatu atala zure markak ezabatzeko."
       }
     }
   },
@@ -15726,6 +15733,73 @@
       "mfa_stale": "Berretsi zu zeu zarela zure aplikazioko kode batekin — 15 minutuz balio du.",
       "change_pending": "Zorro-aldaketa bat dagoeneko berrikusten ari da. Utzi bertan behera lehenengo edo itxaron erabakia hartu arte.",
       "reason_required": "Aukeratu zergatik ari zaren zorroa aldatzen."
+    }
+  },
+  "life": {
+    "title": "Nire bizitza",
+    "lead": "Zure egunak mapan eta jario batean: tiketa duen erosketa, eskolak, opariak eta zuk markatutako lekuak. Zu bakarrik ikusten duzu hau.",
+    "intro": {
+      "lead": "“Nire bizitza” zure kronika pertsonala da: non egon zaren eta zer egin duzun, egunetik egunera.",
+      "what1": "Gorde duzun tiketarekin egindako erosketak, dendarekin eta bere kokapena mapan.",
+      "what2": "Erreserbatu dituzun eskolak, eta eman edo jaso dituzun opariak.",
+      "what3": "Zuk zeuk “Hemen nago” bidez markatutako lekuak, testuz edo ahotsez egindako oharrak dituztenak.",
+      "privacy": "Zu ez beste inork ez du ikusten: ez dendek, ez eta Trientes-ek ere. Gertaera oro ezkutatu dezakezu, eta atala edozein unetan itzali — orduan zure marka guztiak ezabatzen dira.",
+      "noTracking": "Ez dugu zure kokapena atzeko planoan grabatzen. Leku bat gordetzen da zuk zeuk “Hemen nago” sakatzen duzunean bakarrik.",
+      "enable": "Aktibatu “Nire bizitza”"
+    },
+    "prevMonth": "← Lehenago",
+    "nextMonth": "Beranduago →",
+    "summary": "Hilabete honetan: erosketak {purchases} · eskolak {classes} · mapako lekuak {places}",
+    "allCities": "Hiri guztiak",
+    "mapLabel": "Zure ibilbidea hilabete honetan",
+    "noMap": "Oraindik ez dago kokapenik duen gertaerarik hilabete honetan — lehenengoa agertzean ikusiko duzu mapa.",
+    "empty": "Oraindik ez dago ezer hilabete honetan.",
+    "utcNote": "Egunak UTCn zenbatzen dira: ez duzu zure ordu-zona ezarri. Ezarri zure profilaren ezarpenetan.",
+    "hiddenTitle": "Hilabete honetan ezkutatuta: {count}",
+    "kind": {
+      "purchase": "Erosketa",
+      "class": "Eskola",
+      "giftGiven": "Emandako oparia",
+      "giftReceived": "Jasotako oparia",
+      "mark": "Hemen egon naiz"
+    },
+    "event": {
+      "open": "Ireki",
+      "hide": "Ezkutatu kronikan",
+      "unhide": "Erakutsi berriro",
+      "delete": "Ezabatu marka",
+      "deleteConfirm": "Ezabatu betiko",
+      "noPlace": "Ez dago kokapenik mapan",
+      "unmarked": "Estudioak ez du asistentzia markatu"
+    },
+    "mark": {
+      "title": "Hemen nago",
+      "hint": "Gorde leku hau zure kronikan. Zure kokapena orain hartzen da bakarrik, botoia sakatzen duzunean.",
+      "locate": "Hartu nire kokapena",
+      "located": "Kokapena hartuta",
+      "denied": "Kokapena ez dago erabilgarri — hala ere, gunea eta ohar bat idatz ditzakezu.",
+      "place": "Gunea",
+      "note": "Oharra",
+      "save": "Gorde marka",
+      "needSomething": "Hartu zure kokapena, eman izena guneari edo idatzi ohar bat."
+    },
+    "disable": {
+      "lead": "Desaktibatzean zure markak eta ezkutuko zerrenda ezabatuko dira. Tiketak, erreserbak eta opariak bere horretan geratzen dira.",
+      "button": "Itzali eta ezabatu",
+      "confirm": "Bai, ezabatu nire markak",
+      "hint": "Sakatu berriro baieztatzeko."
+    },
+    "error": {
+      "coords_invalid": "Kokapena ezin izan da irakurri. Saiatu berriro.",
+      "note_too_long": "Oharra luzeegia da.",
+      "mark_empty": "Hartu zure kokapena, eman izena guneari edo idatzi ohar bat.",
+      "too_many_today": "Egun bakarrerako marka asko dira — saiatu berriro bihar.",
+      "disabled": "Aktibatu atala lehenengo.",
+      "not_found": "Gertaera hau ez dago gehiago hemen.",
+      "kind_invalid": "Gertaera hau ezin da ezkutatu.",
+      "unauth": "Hasi saioa berriro.",
+      "verify_first": "Baieztatu lehenik bigarren faktorea.",
+      "failed": "Ezin izan da gorde. Saiatu berriro."
     }
   }
 }

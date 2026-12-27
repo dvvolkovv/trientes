@@ -3189,7 +3189,8 @@
         "selfEmployed": "Računi, potvrde, troškovi i izvješće za vašeg savjetnika",
         "advisorClients": "Poduzeća za koja vodite knjige: rokovi za predaju i zatvoreni mjeseci",
         "payments": "Novčanik, poveznica, QR i widget — bez potrebe za tvrtkom",
-        "certificates": "Stanje i povijest vaših bonova"
+        "certificates": "Stanje i povijest vaših bonova",
+        "life": "Vaša kronika: gdje ste bili i što ste radili"
       },
       "ctx": {
         "client": "Ja sam korisnik",
@@ -15107,6 +15108,12 @@
         "s1": "Dodati certifikat s kodom iz pisma.",
         "s2": "Reći kod na blagajni — plaća cijeli ili dio računa.",
         "s3": "Ovdje pratiti stanje i datum isteka."
+      },
+      "me-life": {
+        "why": "Privatna kronika vaših dana, sastavljena od vaših računa, tečajeva i darova te mjesta koja sami označite. Samo vi to vidite.",
+        "s1": "Uključiti odjeljak — ništa se ne bilježi dok to ne učinite.",
+        "s2": "Pritisnuti \"Ovdje sam\" za označavanje mjesta, dodati bilješku tekstom ili glasom.",
+        "s3": "Pregledavati dane na karti i u feedu, sakriti bilo koji događaj ili isključiti odjeljak kako biste izbrisali svoje oznake."
       }
     }
   },
@@ -15726,6 +15733,73 @@
       "mfa_stale": "Potvrdite da ste to vi kodom iz vaše aplikacije — vrijedi 15 minuta.",
       "change_pending": "Promjena novčanika je već na pregledu. Najprije je otkažite ili pričekajte odluku.",
       "reason_required": "Odaberite zašto mijenjate novčanik."
+    }
+  },
+  "life": {
+    "title": "Moj život",
+    "lead": "Vaši dani na karti i u feedu: kupnje s računom, tečajevi, darovi i mjesta koja ste označili. Samo vi to vidite.",
+    "intro": {
+      "lead": "„Moj život” je vaša osobna kronika: gdje ste bili i što ste radili, dan po dan.",
+      "what1": "Kupnje čiji ste račun spremili, s trgovinom i njezinim mjestom na karti.",
+      "what2": "Tečajevi koje ste rezervirali i darovi koje ste dali ili primili.",
+      "what3": "Mjesta koja sami označite s \"Ovdje sam\", s bilješkom tekstom ili glasom.",
+      "privacy": "Nitko to ne vidi osim vas: ni trgovine ni Trientes. Možete sakriti bilo koji događaj i isključiti odjeljak u svakom trenutku — tada se vaše vlastite oznake brišu.",
+      "noTracking": "Ne bilježimo vašu lokaciju u pozadini. Mjesto se sprema samo kad sami pritisnete \"Ovdje sam\".",
+      "enable": "Uključiti \"Moj život\""
+    },
+    "prevMonth": "← Ranije",
+    "nextMonth": "Kasnije →",
+    "summary": "Ovaj mjesec: kupnje {purchases} · tečajevi {classes} · mjesta na karti {places}",
+    "allCities": "Svi gradovi",
+    "mapLabel": "Vaš put ovog mjeseca",
+    "noMap": "Ovaj mjesec još nema događaja s mjestom — karta će se pojaviti s prvim.",
+    "empty": "Ovaj mjesec ovdje još nema ničega.",
+    "utcNote": "Dani se računaju u UTC-u: vaša vremenska zona nije postavljena. Postavite je u postavkama profila.",
+    "hiddenTitle": "Skriveno ovaj mjesec: {count}",
+    "kind": {
+      "purchase": "Kupnja",
+      "class": "Tečaj",
+      "giftGiven": "Dar dan",
+      "giftReceived": "Dar primljen",
+      "mark": "Bio sam ovdje"
+    },
+    "event": {
+      "open": "Otvori",
+      "hide": "Sakriti iz kronike",
+      "unhide": "Ponovno prikazati",
+      "delete": "Izbrisati oznaku",
+      "deleteConfirm": "Zauvijek izbrisati",
+      "noPlace": "Nema mjesta na karti",
+      "unmarked": "Studio nije označio prisustvo"
+    },
+    "mark": {
+      "title": "Ovdje sam",
+      "hint": "Spremiti ovo mjesto u svoju kroniku. Vaša lokacija uzima se samo sada, kada pritisnete gumb.",
+      "locate": "Uzeti moju lokaciju",
+      "located": "Lokacija je uzeta",
+      "denied": "Lokacija nije dostupna — i dalje možete upisati mjesto i bilješku.",
+      "place": "Lokacija",
+      "note": "Bilješka",
+      "save": "Spremiti oznaku",
+      "needSomething": "Preuzeti lokaciju, imenovati mjesto ili napisati bilješku."
+    },
+    "disable": {
+      "lead": "Isključivanjem se brišu vaše oznake i vaš skriveni popis. Računi, rezervacije i darovi ostaju gdje jesu.",
+      "button": "Isključiti i izbrisati",
+      "confirm": "Da, izbrisati moje oznake",
+      "hint": "Pritisnuti još jednom za potvrdu."
+    },
+    "error": {
+      "coords_invalid": "Lokaciju nije bilo moguće očitati. Pokušati ponovno.",
+      "note_too_long": "Bilješka je preduga.",
+      "mark_empty": "Preuzeti lokaciju, imenovati mjesto ili napisati bilješku.",
+      "too_many_today": "To je mnogo oznaka za jedan dan — pokušati ponovno sutra.",
+      "disabled": "Najprije uključiti odjeljak.",
+      "not_found": "Ovaj događaj više nije ovdje.",
+      "kind_invalid": "Ovaj događaj se ne može sakriti.",
+      "unauth": "Prijaviti se ponovno.",
+      "verify_first": "Najprije potvrditi drugi faktor.",
+      "failed": "Nije bilo moguće spremiti. Pokušati ponovno."
     }
   }
 }

@@ -127,6 +127,16 @@ export const CABINET_TILES: CabinetTileDef[] = [
     labelKey: "cabinet.alerts.title",
     counter: "alerts",
   },
+  // «Моя жизнь» (слайс JH): летопись из чеков, занятий, подарков и своих отметок.
+  // В группе «Обо мне» — так в ТЗ; включается по желанию на самой странице.
+  {
+    key: "life",
+    at: { client: "me" },
+    path: "life",
+    icon: "map",
+    labelKey: "life.title",
+    hintKey: "cabinet.hub.hint.life",
+  },
   {
     key: "interests",
     at: { client: "me" },

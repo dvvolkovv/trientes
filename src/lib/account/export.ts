@@ -281,6 +281,10 @@ export async function collectMyData(userId: string, now: Date): Promise<MyData> 
       include: { redemptions: { select: { amount: true, createdAt: true, reversedAt: true } } },
     }),
   ]);
+  // «Моя жизнь» (слайс JH): отдельными запросами, а не в общем списке — тот
+  // позиционный, и сдвиг имён в нём уже однажды перепутал разделы (находка GI).
+  const lifeMarks = await prisma.lifeMark.findMany({ where: { userId }, take, orderBy: { at: "asc" } });
+  const lifeHidden = await prisma.lifeHidden.findMany({ where: { userId }, take });
 
   // Реплик второй стороны в нитке человек↔человек мы не выгружаем — её слова её, — но
   // молчать о них нельзя: иначе выгрузка читалась бы как разговор с самим собой. Поэтому
@@ -444,6 +448,8 @@ export async function collectMyData(userId: string, now: Date): Promise<MyData> 
     // Направления услуг (слайс GF): он завёл их о себе сам — выгружаем целиком.
     specialistServices: section(specialistServices),
     personProfile: section(person ? [person] : []),
+    lifeMarks: section(lifeMarks),
+    lifeHidden: section(lifeHidden),
     specialistDocuments: section(specialistDocuments),
     dossierAccesses: section(dossierAccesses, ["requestedById"]),
     // Журнал просмотров моего досье: кто смотрел — сотрудник другого предприятия, и
