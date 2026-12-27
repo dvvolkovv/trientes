@@ -5051,6 +5051,14 @@
         "unlimited": "unbegrenzte Besuche",
         "visits": "{count} Besuche",
         "days": "{count} Tage ab Aktivierung"
+      },
+      "bought": {
+        "subject": "Dein Pass «{name}» ist bereit",
+        "text": "Die Zahlung war erfolgreich und der Pass «{name}» liegt bereits in deinem Konto. Zeige seinen QR-Code am Eingang vor."
+      },
+      "boughtCode": {
+        "subject": "Dein Pass «{name}»",
+        "text": "Die Zahlung war erfolgreich. Aktivierungscode für «{name}»: {code}. Gib ihn in deinem Trientes Konto ein – der Gültigkeitszeitraum beginnt ab diesem Moment."
       }
     },
     "productReview": {
@@ -6365,7 +6373,8 @@
         "unavailable": "Der Shop nimmt derzeit keine Zahlungen an.",
         "linkMissing": "Der Zahlungsdienst kennt den Link dieses Shops nicht.",
         "booking_not_found": "Diese Buchung ist nicht mehr verfügbar",
-        "booking_not_payable": "Diese Buchung wartet nicht auf eine Online-Zahlung"
+        "booking_not_payable": "Diese Buchung wartet nicht auf eine Online-Zahlung",
+        "needs_login": "Melde dich an, um einen Pass zu kaufen – er landet direkt in deinem Konto."
       }
     },
     "order": {
@@ -8086,7 +8095,8 @@
     "createClass": "Neuer Kurs",
     "createOther": "Weiteres Produkt: Pass, Service, Waren",
     "emptyServices": "Noch keine Kurse oder Services.",
-    "openComposer": "Öffne den Kursbildschirm: Preis, Kurszeiten, Bezahlung"
+    "openComposer": "Öffne den Kursbildschirm: Preis, Kurszeiten, Bezahlung",
+    "createPass": "Neuer Pass"
   },
   "scanner": {
     "open": "Scannen",
@@ -15421,7 +15431,9 @@
       "kindOther": "Etwas anderes",
       "kindOtherHint": "Pass, 1:1-Service oder Raumvermietung — der allgemeine Assistent",
       "noOwnQuestion": "Keine „Wem gehört das Produkt?“-Frage: Ihr bietet den Service selbst an.",
-      "needRubric": "Wähle oben die Richtung und den Stil."
+      "needRubric": "Wähle oben die Richtung und den Stil.",
+      "kindPass": "Pass",
+      "kindPassHint": "Mehrere Besuche zum gleichen Preis"
     },
     "look": {
       "title": "Wie es aussieht",
@@ -15533,7 +15545,35 @@
       }
     },
     "back": "Zurück",
-    "stepOf": "Abschnitt {n} von {total}"
+    "stepOf": "Abschnitt {n} von {total}",
+    "titlePass": "Neuer Pass",
+    "subtitlePass": "Ein Pass wird einmal bezahlt und für Kurse ausgegeben. Abschnitt für Abschnitt: was er ist, wie er aussieht, seine Bedingungen und wie er verkauft wird.",
+    "pass": {
+      "price": "Preis des Passes",
+      "hint": "Lege den Preis fest und was der Pass bietet",
+      "summary": "{price} · {terms}",
+      "visits": "Besuche",
+      "unlimited": "Unbegrenzt",
+      "days": "Gültig für",
+      "daysN": "{count} Tage",
+      "noLimit": "Keine Zeitbegrenzung",
+      "daysHint": "Der Zeitraum beginnt, wenn der Käufer den Pass aktiviert, nicht am Tag des Verkaufs.",
+      "appliesTo": "Für welche Kurse er verwendet wird",
+      "anyClass": "Jeder Kurs dieses Unternehmens",
+      "noClasses": "Du hast noch keine Kurse – der Pass ist für jeden Kurs gültig, den du später hinzufügst.",
+      "termsVisits": "Besuche: {count}",
+      "termsUnlimited": "unbegrenzte Besuche",
+      "termsDays": "{count} Tage",
+      "till": "An der Kasse verkauft",
+      "tillHint": "Die Kasse stellt den Pass selbst aus und sendet den Aktivierungscode an den Käufer.",
+      "tillShort": "Kasse",
+      "onlineOn": "Der «Kaufen»-Button: Nach der Zahlung landet der Pass direkt im Konto des Käufers.",
+      "buyLabel": "Kaufen {price}",
+      "publishTitle": "Prüfen und Verkauf starten",
+      "publishDone": "Veröffentlicht · im Verkauf",
+      "publishDoneLong": "Der Pass ist veröffentlicht und im Verkauf.",
+      "publishCard": "Passkarte öffnen"
+    }
   },
   "payoutGuard": {
     "factor": {

@@ -17,6 +17,7 @@ const STATUS: Record<string, number> = {
   unit_unsupported: 409,
   price_not_public: 409,
   needs_booking: 409,
+  needs_login: 401,
   too_many: 429,
   no_secret: 500,
 };

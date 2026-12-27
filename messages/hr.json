@@ -5051,6 +5051,14 @@
         "unlimited": "neograničeni posjeti",
         "visits": "{count} posjeta",
         "days": "{count} dana od aktivacije"
+      },
+      "bought": {
+        "subject": "Vaš paket «{name}» je spreman",
+        "text": "Plaćanje je prošlo i paket «{name}» već je u vašem računu. Pokažite njegov QR na ulazu."
+      },
+      "boughtCode": {
+        "subject": "Vaš paket «{name}»",
+        "text": "Plaćanje je prošlo. Aktivacijski kod za «{name}»: {code}. Unesite ga u svoj Trientes moj račun — razdoblje valjanosti počinje od tog trenutka."
       }
     },
     "productReview": {
@@ -6365,7 +6373,8 @@
         "unavailable": "Trgovina trenutačno ne prima plaćanja.",
         "linkMissing": "Platna usluga ne poznaje poveznicu ove trgovine.",
         "booking_not_found": "Ova rezervacija više ne postoji",
-        "booking_not_payable": "Ova rezervacija ne čeka online plaćanje"
+        "booking_not_payable": "Ova rezervacija ne čeka online plaćanje",
+        "needs_login": "Prijavite se za kupnju paketa — on ide izravno u vaš moj račun."
       }
     },
     "order": {
@@ -8086,7 +8095,8 @@
     "createClass": "Novi sat",
     "createOther": "Još jedna stavka: paket, usluga, roba",
     "emptyServices": "Još nema tečajeva ili usluga.",
-    "openComposer": "Otvoriti zaslon tečaja: cijena, termini tečaja, plaćanje"
+    "openComposer": "Otvoriti zaslon tečaja: cijena, termini tečaja, plaćanje",
+    "createPass": "Novi paket"
   },
   "scanner": {
     "open": "Skenirati",
@@ -15421,7 +15431,9 @@
       "kindOther": "Nešto drugo",
       "kindOtherHint": "Paket, individualna usluga ili najam prostora — opći čarobnjak",
       "noOwnQuestion": "Nema pitanja „čiji je proizvod“: uslugu pružate vi sami.",
-      "needRubric": "Odabrati smjer i stil iznad."
+      "needRubric": "Odabrati smjer i stil iznad.",
+      "kindPass": "Paket",
+      "kindPassHint": "Više dolazaka po jednoj cijeni"
     },
     "look": {
       "title": "Kako izgleda",
@@ -15533,7 +15545,35 @@
       }
     },
     "back": "Natrag",
-    "stepOf": "Odjeljak {n} od {total}"
+    "stepOf": "Odjeljak {n} od {total}",
+    "titlePass": "Novi paket",
+    "subtitlePass": "Paket se plati jednom i troši se na termine. Korak po korak: što je to, kako izgleda, njegovi uvjeti i kako se prodaje.",
+    "pass": {
+      "price": "Cijena paketa",
+      "hint": "Postavite cijenu i što paket daje",
+      "summary": "{price} · {terms}",
+      "visits": "Posjeti",
+      "unlimited": "Neograničeno",
+      "days": "Vrijedi",
+      "daysN": "{count} dana",
+      "noLimit": "Bez vremenskog ograničenja",
+      "daysHint": "Razdoblje počinje kada kupac aktivira paket, ne na dan prodaje.",
+      "appliesTo": "Za koji se termin koristi",
+      "anyClass": "Bilo koji termin ovog poslovnog subjekta",
+      "noClasses": "Još nemate termina — paket će vrijediti za bilo koji termin koji kasnije dodate.",
+      "termsVisits": "posjeta: {count}",
+      "termsUnlimited": "neograničeni posjeti",
+      "termsDays": "{count} dana",
+      "till": "Prodaje se na blagajni",
+      "tillHint": "Blagajna sama izdaje paket i šalje aktivacijski kod kupcu.",
+      "tillShort": "blagajna",
+      "onlineOn": "Gumb «Kupi»: nakon plaćanja paket ide izravno u kupčev moj račun.",
+      "buyLabel": "Kupi {price}",
+      "publishTitle": "Provjeriti i početi prodavati",
+      "publishDone": "Objavljeno · u prodaji",
+      "publishDoneLong": "Propusnica je objavljena i u prodaji.",
+      "publishCard": "Otvoriti karticu propusnice"
+    }
   },
   "payoutGuard": {
     "factor": {

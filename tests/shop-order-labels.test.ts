@@ -50,6 +50,7 @@ const ERROR_CODES = [
   "booking_not_payable",
   // Занятие оплачивает запись, а не заказ по позиции (починка JB).
   "needs_booking",
+  "needs_login",
 ] as const;
 
 const STATUSES = [

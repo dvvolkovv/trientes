@@ -5051,6 +5051,14 @@
         "unlimited": "visitas ilimitadas",
         "visits": "{count} visitas",
         "days": "{count} dias a partir da ativação"
+      },
+      "bought": {
+        "subject": "Seu passe «{name}» está pronto",
+        "text": "O pagamento foi aprovado e o passe «{name}» já está no seu painel. Mostre o QR na entrada."
+      },
+      "boughtCode": {
+        "subject": "Seu passe «{name}»",
+        "text": "O pagamento foi aprovado. Código de ativação de «{name}»: {code}. Insira-o no seu painel Trientes — o período de validade começa nesse momento."
       }
     },
     "productReview": {
@@ -6365,7 +6373,8 @@
         "unavailable": "A loja não está aceitando pagamentos no momento.",
         "linkMissing": "O serviço de pagamento não conhece o link desta loja.",
         "booking_not_found": "Esta reserva não existe mais",
-        "booking_not_payable": "Esta reserva não está aguardando um pagamento online"
+        "booking_not_payable": "Esta reserva não está aguardando um pagamento online",
+        "needs_login": "Entre para comprar um passe — ele vai direto para o seu painel."
       }
     },
     "order": {
@@ -8086,7 +8095,8 @@
     "createClass": "Nova aula",
     "createOther": "Outro item: passe, serviço, produto",
     "emptyServices": "Nenhuma aula ou serviço ainda.",
-    "openComposer": "Abrir a tela da aula: preço, horários da aula, pagamento"
+    "openComposer": "Abrir a tela da aula: preço, horários da aula, pagamento",
+    "createPass": "Novo passe"
   },
   "scanner": {
     "open": "Escanear",
@@ -15421,7 +15431,9 @@
       "kindOther": "Outra coisa",
       "kindOtherHint": "Passe, atendimento individual ou aluguel de sala — o assistente geral",
       "noOwnQuestion": "Sem pergunta de “de quem é o produto”: vocês mesmos prestam o serviço.",
-      "needRubric": "Escolha a modalidade e o estilo acima."
+      "needRubric": "Escolha a modalidade e o estilo acima.",
+      "kindPass": "Passe",
+      "kindPassHint": "Várias visitas por um preço só"
     },
     "look": {
       "title": "Como fica",
@@ -15533,7 +15545,35 @@
       }
     },
     "back": "Voltar",
-    "stepOf": "Seção {n} de {total}"
+    "stepOf": "Seção {n} de {total}",
+    "titlePass": "Novo passe",
+    "subtitlePass": "Um passe é pago uma vez e gasto em aulas. Seção por seção: o que é, como fica, quais são as condições e como é vendido.",
+    "pass": {
+      "price": "Preço do passe",
+      "hint": "Defina o preço e o que o passe oferece",
+      "summary": "{price} · {terms}",
+      "visits": "Visitas",
+      "unlimited": "Ilimitado",
+      "days": "Válido por",
+      "daysN": "{count} dias",
+      "noLimit": "Sem limite de tempo",
+      "daysHint": "O período começa quando o comprador ativa o passe, não no dia da venda.",
+      "appliesTo": "Em qual aula ele é usado",
+      "anyClass": "Qualquer aula deste negócio",
+      "noClasses": "Você ainda não tem aulas — o passe será válido para qualquer aula que você adicionar depois.",
+      "termsVisits": "visitas: {count}",
+      "termsUnlimited": "visitas ilimitadas",
+      "termsDays": "{count} dias",
+      "till": "Vendido no caixa",
+      "tillHint": "O caixa emite o passe e envia o código de ativação para o comprador.",
+      "tillShort": "caixa",
+      "onlineOn": "O botão «Comprar»: após o pagamento o passe vai direto para o painel do comprador.",
+      "buyLabel": "Comprar {price}",
+      "publishTitle": "Verificar e começar a vender",
+      "publishDone": "Publicado · à venda",
+      "publishDoneLong": "O passe está publicado e à venda.",
+      "publishCard": "Abrir o cartão do passe"
+    }
   },
   "payoutGuard": {
     "factor": {

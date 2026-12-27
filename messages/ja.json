@@ -5051,6 +5051,14 @@
         "unlimited": "訪問無制限",
         "visits": "{count}回の訪問",
         "days": "有効化から{count}日"
+      },
+      "bought": {
+        "subject": "あなたのパス「{name}」の準備ができました",
+        "text": "支払いが完了し、「{name}」パスはすでにあなたのマイページにあります。入場時にそのQRコードを提示してください。"
+      },
+      "boughtCode": {
+        "subject": "あなたのパス「{name}」",
+        "text": "支払いが完了しました。「{name}」の有効化コード: {code}。そのコードをTrientesのマイページで入力すると、その時点から有効期間が始まります。"
       }
     },
     "productReview": {
@@ -6365,7 +6373,8 @@
         "unavailable": "現在、このショップは支払いを受け付けていません。",
         "linkMissing": "決済サービスはこのショップのリンクを認識していません。",
         "booking_not_found": "この予約は存在しません",
-        "booking_not_payable": "この予約はオンライン決済待ちではありません"
+        "booking_not_payable": "この予約はオンライン決済待ちではありません",
+        "needs_login": "パスを購入するにはサインインしてください — パスはそのままあなたのマイページに追加されます。"
       }
     },
     "order": {
@@ -8086,7 +8095,8 @@
     "createClass": "新しいクラス",
     "createOther": "ほかの項目: 回数券、サービス、商品",
     "emptyServices": "まだクラスやサービスがありません。",
-    "openComposer": "クラス画面を開く：料金、クラス時間、支払い"
+    "openComposer": "クラス画面を開く：料金、クラス時間、支払い",
+    "createPass": "新しいパス"
   },
   "scanner": {
     "open": "スキャン",
@@ -15421,7 +15431,9 @@
       "kindOther": "その他",
       "kindOtherHint": "回数券、マンツーマンサービス、レンタルスペースなど — 汎用ウィザード",
       "noOwnQuestion": "「だれの商品か」という質問はありません: あなた方自身がサービスを提供します。",
-      "needRubric": "上で分野とスタイルを選択してください。"
+      "needRubric": "上で分野とスタイルを選択してください。",
+      "kindPass": "パス",
+      "kindPassHint": "複数回分をまとめて支払う"
     },
     "look": {
       "title": "見た目",
@@ -15533,7 +15545,35 @@
       }
     },
     "back": "戻る",
-    "stepOf": "セクション {n} / {total}"
+    "stepOf": "セクション {n} / {total}",
+    "titlePass": "新しいパス",
+    "subtitlePass": "パスは一度支払い、レッスンの受講に利用します。「それが何か」「どのように表示されるか」「利用条件」「販売方法」を順に設定します。",
+    "pass": {
+      "price": "パスの価格",
+      "hint": "価格と、このパスで何ができるかを設定します",
+      "summary": "{price} · {terms}",
+      "visits": "利用回数",
+      "unlimited": "無制限",
+      "days": "有効期間",
+      "daysN": "{count}日間",
+      "noLimit": "期限なし",
+      "daysHint": "期間のカウントは、販売日ではなく購入者がパスを有効化した時点から始まります。",
+      "appliesTo": "どのクラスで消費されるか",
+      "anyClass": "このビジネスのすべてのクラス",
+      "noClasses": "まだクラスがありません — その後追加するどのクラスでもこのパスを利用できます。",
+      "termsVisits": "利用回数: {count}",
+      "termsUnlimited": "利用回数無制限",
+      "termsDays": "{count}日間",
+      "till": "レジ販売",
+      "tillHint": "レジでパスを発行し、有効化コードを購入者に送信します。",
+      "tillShort": "レジ",
+      "onlineOn": "「購入」ボタン: 支払い後、パスはすぐに購入者のマイページに追加されます。",
+      "buyLabel": "{price}で購入",
+      "publishTitle": "確認して販売を開始",
+      "publishDone": "公開済み · 販売中",
+      "publishDoneLong": "パスは公開され、販売中です。",
+      "publishCard": "パスカードを開く"
+    }
   },
   "payoutGuard": {
     "factor": {

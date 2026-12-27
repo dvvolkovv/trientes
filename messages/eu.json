@@ -5051,6 +5051,14 @@
         "unlimited": "muga gabeko bisitak",
         "visits": "{count} bisita",
         "days": "aktibaziotik {count} egun"
+      },
+      "bought": {
+        "subject": "Zure «{name}» bonua prest dago",
+        "text": "Ordainketa ongi egin da, eta «{name}» bonua dagoeneko zure kontuan dago. Erakutsi haren QR sarrera puntuan."
+      },
+      "boughtCode": {
+        "subject": "Zure «{name}» bonua",
+        "text": "Ordainketa ongi egin da. «{name}» bonuaren aktibazio-kodea: {code}. Sartu Trientes-eko zure kontuan — balio-epea une horretan hasten da."
       }
     },
     "productReview": {
@@ -6365,7 +6373,8 @@
         "unavailable": "Denda ez dago une honetan ordainketak onartzen.",
         "linkMissing": "Ordainketa-zerbitzuak ez daki dendaren esteka hau zein den.",
         "booking_not_found": "Erreserba hau ez dago gehiago",
-        "booking_not_payable": "Erreserba hau ez dago online ordainketa baten zain"
+        "booking_not_payable": "Erreserba hau ez dago online ordainketa baten zain",
+        "needs_login": "Hasi saioa bonu bat erosteko — zuzenean zure kontuan sartzen da."
       }
     },
     "order": {
@@ -8086,7 +8095,8 @@
     "createClass": "Eskola berria",
     "createOther": "Beste elementu bat: bonua, zerbitzua, produktu",
     "emptyServices": "Oraindik ez dago eskolarik edo zerbitzurik.",
-    "openComposer": "Ireki eskolaren pantaila: prezioa, eskolaren ordutegiak, ordainketa"
+    "openComposer": "Ireki eskolaren pantaila: prezioa, eskolaren ordutegiak, ordainketa",
+    "createPass": "Bono berria"
   },
   "scanner": {
     "open": "Eskaneatu",
@@ -15421,7 +15431,9 @@
       "kindOther": "Beste zerbait",
       "kindOtherHint": "Bonua, banakako zerbitzua edo gela-alokairua — laguntzaile orokorra",
       "noOwnQuestion": "Ez dago “noren produktua” galderarik: zerbitzua zuek ematen duzue.",
-      "needRubric": "Hautatu goian norabidea eta estiloa."
+      "needRubric": "Hautatu goian norabidea eta estiloa.",
+      "kindPass": "Bonua",
+      "kindPassHint": "Bisita batzuk prezio bakarrean"
     },
     "look": {
       "title": "Itxura",
@@ -15533,7 +15545,35 @@
       }
     },
     "back": "Atzera",
-    "stepOf": "{n}. atala / {total}"
+    "stepOf": "{n}. atala / {total}",
+    "titlePass": "Bono berria",
+    "subtitlePass": "Bonua behin ordaintzen da eta eskoletan gastatzen da. Atalez atal: zer den, nolakoa den, zer baldintza dituen eta nola saltzen den.",
+    "pass": {
+      "price": "Bonuaren prezioa",
+      "hint": "Ezarri prezioa eta bonuak zer ematen duen",
+      "summary": "{price} · {terms}",
+      "visits": "Bisitak",
+      "unlimited": "Mugarik gabe",
+      "days": "Indarrean",
+      "daysN": "{count} egun",
+      "noLimit": "Denboraren mugarik gabe",
+      "daysHint": "Epea erosleak bonua aktibatzen duenetik hasten da, ez salmenta-egunean.",
+      "appliesTo": "Zein eskoletan gastatzen den",
+      "anyClass": "Enpresa honetako edozein eskola",
+      "noClasses": "Oraindik ez duzu eskolarik — gero gehitzen dituzun edozein eskoletarako balioko du bonuak.",
+      "termsVisits": "bisitak: {count}",
+      "termsUnlimited": "bisita mugagabeak",
+      "termsDays": "{count} egun",
+      "till": "Saltokiko kutxan saldua",
+      "tillHint": "Kutxak bonua berak jaulkitzen du eta aktibazio-kodea erosleari bidaltzen dio.",
+      "tillShort": "kutxa",
+      "onlineOn": "«Erosi» botoia: ordainketa egin ondoren bonua zuzenean eroslearen kontuan sartzen da.",
+      "buyLabel": "Erosi {price}",
+      "publishTitle": "Egiaztatu eta hasi saltzen",
+      "publishDone": "Argitaratuta · salgai",
+      "publishDoneLong": "Bonua argitaratuta dago eta salgai.",
+      "publishCard": "Ireki bonuaren txartela"
+    }
   },
   "payoutGuard": {
     "factor": {

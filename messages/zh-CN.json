@@ -5051,6 +5051,14 @@
         "unlimited": "不限次数",
         "visits": "{count} 次",
         "days": "自激活起 {count} 天"
+      },
+      "bought": {
+        "subject": "您的通行证「{name}」已就绪",
+        "text": "付款已完成，通行证「{name}」已在您的个人中心。入场时出示其二维码。"
+      },
+      "boughtCode": {
+        "subject": "您的通行证「{name}」",
+        "text": "付款已完成。「{name}」的激活码：{code}。请在您的 Trientes 个人中心中输入该激活码——有效期从那一刻开始计算。"
       }
     },
     "productReview": {
@@ -6365,7 +6373,8 @@
         "unavailable": "该商店当前不接受付款。",
         "linkMissing": "支付服务不识别该商店的链接。",
         "booking_not_found": "此预订已不存在",
-        "booking_not_payable": "此预订未在等待在线支付"
+        "booking_not_payable": "此预订未在等待在线支付",
+        "needs_login": "请先登录再购买通行证——它会直接进入您的个人中心。"
       }
     },
     "order": {
@@ -8086,7 +8095,8 @@
     "createClass": "新建课程",
     "createOther": "新增其他项目：次卡、服务、商品",
     "emptyServices": "还没有任何课程或服务。",
-    "openComposer": "打开课程页面：价格、上课时间、支付"
+    "openComposer": "打开课程页面：价格、上课时间、支付",
+    "createPass": "新通行证"
   },
   "scanner": {
     "open": "扫描",
@@ -15421,7 +15431,9 @@
       "kindOther": "其他类型",
       "kindOtherHint": "次卡、一对一服务或场地租赁 — 通用向导",
       "noOwnQuestion": "没有“谁的产品”这一问：由你们自己提供服务。",
-      "needRubric": "请在上方选择方向和风格。"
+      "needRubric": "请在上方选择方向和风格。",
+      "kindPass": "通行证",
+      "kindPassHint": "多次使用一次付费"
     },
     "look": {
       "title": "展示效果",
@@ -15533,7 +15545,35 @@
       }
     },
     "back": "返回",
-    "stepOf": "第 {n} 部分，共 {total} 部分"
+    "stepOf": "第 {n} 部分，共 {total} 部分",
+    "titlePass": "新通行证",
+    "subtitlePass": "通行证一次付费，用于抵扣多次课程。逐项说明：它是什么、长什么样、使用条款以及如何售卖。",
+    "pass": {
+      "price": "通行证价格",
+      "hint": "设置价格以及持有该通行证可享受的内容",
+      "summary": "{price} · {terms}",
+      "visits": "可用次数",
+      "unlimited": "不限次数",
+      "days": "有效期",
+      "daysN": "{count} 天",
+      "noLimit": "无时间限制",
+      "daysHint": "有效期从买家激活通行证时开始计算，而不是从售出当天开始。",
+      "appliesTo": "可用于哪些课程",
+      "anyClass": "适用于该商家的任意课程",
+      "noClasses": "您还没有创建课程——通行证将对您之后添加的任何课程有效。",
+      "termsVisits": "次数：{count}",
+      "termsUnlimited": "不限次数",
+      "termsDays": "{count} 天",
+      "till": "在收银台售卖",
+      "tillHint": "收银台直接发放通行证，并将激活码发送给买家。",
+      "tillShort": "收银台",
+      "onlineOn": "“购买”按钮：付款后，通行证会直接进入买家的个人中心。",
+      "buyLabel": "购买 {price}",
+      "publishTitle": "检查并开始销售",
+      "publishDone": "已发布 · 在售",
+      "publishDoneLong": "该通证已发布并在售。",
+      "publishCard": "打开通证卡片"
+    }
   },
   "payoutGuard": {
     "factor": {

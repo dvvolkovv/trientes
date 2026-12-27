@@ -24,9 +24,9 @@ export function tileLabelKey(key: string, activities: readonly string[] | null |
 
 /**
  * Открывается ли позиция в экране занятия (вариант B, 26.12), а не в общей форме паспорта.
- * Только самостоятельное занятие: у вида (DY) и у модели с видами цена и расписание живут
+ * Только самостоятельное занятие или абонемент (слайс JD): у вида (DY) и у модели с видами цена и расписание живут
  * у каждого вида, и экран одного занятия показал бы их неверно.
  */
 export function opensInComposer(p: { kind: string; parentId: string | null; variantCount: number }): boolean {
-  return p.kind === "CLASS" && p.parentId === null && p.variantCount === 0;
+  return (p.kind === "CLASS" || p.kind === "PASS") && p.parentId === null && p.variantCount === 0;
 }

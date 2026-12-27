@@ -30,7 +30,7 @@ export default async function NewServicePage({
   searchParams,
 }: {
   params: Promise<{ locale: string; id: string }>;
-  searchParams: Promise<{ draft?: string }>;
+  searchParams: Promise<{ draft?: string; kind?: string }>;
 }) {
   const { locale, id } = await params;
   const sp = await searchParams;
@@ -41,22 +41,27 @@ export default async function NewServicePage({
   if (!company) notFound();
   // Занятие заводит тот, кто ведёт паспорта, цену и расписание: без любого из трёх путь
   // встал бы на середине (правило BI — дверь, которая никуда не ведёт, хуже отказа).
+  const draftRow = sp.draft
+    ? await prisma.product.findFirst({ where: { id: sp.draft, deletedAt: null, kind: { in: ["CLASS", "PASS"] } } })
+    : null;
+  // Абонемент (слайс JD) — второй вид этого экрана. Вид черновика сильнее адреса: у
+  // заведённой позиции свой тип, и `?kind=` его не переписывает.
+  const kind: "CLASS" | "PASS" = draftRow ? (draftRow.kind as "CLASS" | "PASS") : sp.kind === "PASS" ? "PASS" : "CLASS";
+  // Занятие заводит тот, кто ведёт паспорта, цену и расписание; абонементу расписание не
+  // нужно — без любого нужного права путь встал бы на середине (правило BI).
   if (
     !canEditSection(permissions, "products") ||
     !canEditSection(permissions, "pricing") ||
-    !canEditSection(permissions, "classes")
+    (kind === "CLASS" && !canEditSection(permissions, "classes"))
   ) {
     notFound();
   }
   const listed = company.status === "APPROVED" && !company.suspendedAt;
   const companyBase = `/${locale}/cabinet/companies/${company.id}`;
 
-  const draftRow = sp.draft
-    ? await prisma.product.findFirst({ where: { id: sp.draft, deletedAt: null, kind: "CLASS" } })
-    : null;
   const draft = draftRow && stewardCompanyId(draftRow) === company.id ? draftRow : null;
 
-  const [rubricTree, payLink, kindTaxRates, pointsRaw, membersRaw, cabinetOffer, payAtEntryRow, slots] =
+  const [rubricTree, payLink, kindTaxRates, pointsRaw, membersRaw, cabinetOffer, payAtEntryRow, slots, classOffersRaw] =
     await Promise.all([
       readRubricTree(),
       prisma.companyPayLink.findUnique({ where: { companyId: company.id }, select: { hiddenAt: true, unit: true } }),
@@ -87,14 +92,22 @@ export default async function NewServicePage({
             take: 300,
           })
         : [],
+      kind === "PASS"
+        ? prisma.productOffer.findMany({
+            where: { companyId: company.id, product: { kind: "CLASS", deletedAt: null } },
+            select: { productId: true, product: { select: { name: true } } },
+            orderBy: { createdAt: "asc" },
+            take: 50,
+          })
+        : [],
     ]);
   const imageRemaining = imageAiEnabled() ? (await imageUsage(company.id)).remainingToday : 0;
   const offerBase = cabinetOffer
     ? offerInitialFromRow(cabinetOffer)
     : emptyOfferInitial({
-        kind: "CLASS",
+        kind,
         payCurrency: payCurrencyOf(payLink),
-        taxPercent: kindTaxRates.CLASS ?? null,
+        taxPercent: kindTaxRates[kind] ?? null,
       });
 
   return (
@@ -107,15 +120,17 @@ export default async function NewServicePage({
           {t("crumb")}
         </Link>
         <span className="mx-2">/</span>
-        <span>{draft ? draft.name : t("title")}</span>
+        <span>{draft ? draft.name : t(kind === "PASS" ? "titlePass" : "title")}</span>
       </nav>
       <header className="mb-6">
         <div className="num mb-2 text-[11px] uppercase tracking-[0.3em] text-muted">{company.displayName}</div>
-        <h1 className="text-[26px] font-bold tracking-[-0.03em] sm:text-[32px]">{draft ? draft.name : t("title")}</h1>
-        <p className="mt-2 text-sm text-muted">{t("subtitle")}</p>
+        <h1 className="text-[26px] font-bold tracking-[-0.03em] sm:text-[32px]">{draft ? draft.name : t(kind === "PASS" ? "titlePass" : "title")}</h1>
+        <p className="mt-2 text-sm text-muted">{t(kind === "PASS" ? "subtitlePass" : "subtitle")}</p>
       </header>
       {listed ? (
         <ServiceComposer
+          kind={kind}
+          classOffers={classOffersRaw.map((o) => ({ productId: o.productId, name: o.product.name }))}
           companyId={company.id}
           locale={locale}
           rubricTree={rubricTree}

@@ -110,6 +110,13 @@ export default async function CompanyProductsPage({
               {t("createClass")}
             </Link>
           ) : null}
+          {/* Абонемент — второй вид того же экрана (слайс JD): прежде он заводился только
+              общим мастером, а там его условия стояли формой цены в конце пути. */}
+          {composer ? (
+            <Link href={`/${locale}/cabinet/companies/${company.id}/services/new?kind=PASS`} className={ADMIN_BUTTON_SECONDARY}>
+              {t("createPass")}
+            </Link>
+          ) : null}
           <Link
             href={`/${locale}/cabinet/companies/${company.id}/products/new`}
             className={composer ? ADMIN_BUTTON_SECONDARY : ADMIN_BUTTON}

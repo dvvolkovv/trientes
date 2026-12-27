@@ -5051,6 +5051,14 @@
         "unlimited": "무제한 방문",
         "visits": "{count}회 방문",
         "days": "활성화 후 {count}일"
+      },
+      "bought": {
+        "subject": "이용권 «{name}»이 준비되었습니다",
+        "text": "결제가 완료되었으며, 이용권 «{name}»이 이미 마이페이지에 있습니다. 입장 시 QR을 제시하세요."
+      },
+      "boughtCode": {
+        "subject": "이용권 «{name}»",
+        "text": "결제가 완료되었습니다. «{name}»의 활성화 코드: {code}. Trientes 마이페이지에 입력하면 그 시점부터 유효 기간이 시작됩니다."
       }
     },
     "productReview": {
@@ -6365,7 +6373,8 @@
         "unavailable": "이 상점은 현재 결제를 받지 않습니다.",
         "linkMissing": "결제 서비스에 이 상점의 링크 정보가 없습니다.",
         "booking_not_found": "이 예약은 더 이상 존재하지 않습니다",
-        "booking_not_payable": "이 예약은 온라인 결제를 기다리는 상태가 아닙니다"
+        "booking_not_payable": "이 예약은 온라인 결제를 기다리는 상태가 아닙니다",
+        "needs_login": "이용권을 구매하려면 로그인하세요 — 바로 마이페이지로 들어갑니다."
       }
     },
     "order": {
@@ -8086,7 +8095,8 @@
     "createClass": "새 클래스",
     "createOther": "다른 항목: 이용권, 서비스, 상품",
     "emptyServices": "아직 등록된 수업이나 서비스가 없습니다.",
-    "openComposer": "수업 화면 열기: 가격, 수업 시간, 결제"
+    "openComposer": "수업 화면 열기: 가격, 수업 시간, 결제",
+    "createPass": "새 이용권"
   },
   "scanner": {
     "open": "스캔",
@@ -15421,7 +15431,9 @@
       "kindOther": "기타",
       "kindOtherHint": "이용권, 1:1 서비스 또는 룸 대여 — 일반용 마법사",
       "noOwnQuestion": "“누구의 상품인지” 질문이 없습니다: 귀하가 직접 서비스를 제공합니다.",
-      "needRubric": "위에서 분야와 스타일을 선택하세요."
+      "needRubric": "위에서 분야와 스타일을 선택하세요.",
+      "kindPass": "이용권",
+      "kindPassHint": "여러 번 방문을 한 번에 결제"
     },
     "look": {
       "title": "표시 형태",
@@ -15533,7 +15545,35 @@
       }
     },
     "back": "뒤로",
-    "stepOf": "섹션 {n}/{total}"
+    "stepOf": "섹션 {n}/{total}",
+    "titlePass": "새 이용권",
+    "subtitlePass": "이용권은 한 번만 결제하고 수업에 사용합니다. 무엇인지, 어떻게 보이는지, 이용 조건과 판매 방식을 단계별로 설정합니다.",
+    "pass": {
+      "price": "이용권 가격",
+      "hint": "가격과 이용권으로 제공할 내용을 설정하세요",
+      "summary": "{price} · {terms}",
+      "visits": "방문 횟수",
+      "unlimited": "무제한",
+      "days": "유효 기간",
+      "daysN": "{count}일",
+      "noLimit": "기간 제한 없음",
+      "daysHint": "유효 기간은 판매일이 아니라 구매자가 이용권을 활성화한 때부터 시작됩니다.",
+      "appliesTo": "어떤 수업에 차감되는지",
+      "anyClass": "이 비즈니스의 모든 수업",
+      "noClasses": "아직 개설한 수업이 없습니다 — 나중에 추가하는 모든 수업에 이 이용권이 적용됩니다.",
+      "termsVisits": "방문: {count}회",
+      "termsUnlimited": "무제한 방문",
+      "termsDays": "{count}일",
+      "till": "카운터에서 판매",
+      "tillHint": "카운터에서 직접 이용권을 발급하고, 활성화 코드를 구매자에게 전송합니다.",
+      "tillShort": "카운터",
+      "onlineOn": "「구매」 버튼: 결제 후 이용권이 바로 구매자의 마이페이지로 들어갑니다.",
+      "buyLabel": "{price}에 구매",
+      "publishTitle": "확인하고 판매 시작하기",
+      "publishDone": "발행됨 · 판매 중",
+      "publishDoneLong": "패스가 발행되어 판매 중입니다.",
+      "publishCard": "패스 카드 열기"
+    }
   },
   "payoutGuard": {
     "factor": {

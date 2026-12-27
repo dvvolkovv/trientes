@@ -11,6 +11,11 @@ async function main() {
   const products = await prisma.product.findMany({ where: { createdByCompanyId: { in: ids } }, select: { id: true } });
   const pids = products.map((p) => p.id);
   await prisma.shopOrder.deleteMany({ where: { companyId: { in: ids } } });
+  await prisma.passVisit.deleteMany({ where: { pass: { companyId: { in: ids } } } }).catch(() => null);
+  await prisma.pass.deleteMany({ where: { companyId: { in: ids } } });
+  await prisma.saleLine.deleteMany({ where: { sale: { companyId: { in: ids } } } });
+  await prisma.sale.deleteMany({ where: { companyId: { in: ids } } });
+  await prisma.userNotification.deleteMany({ where: { companyId: { in: ids } } }).catch(() => null);
   await prisma.classBooking.deleteMany({ where: { slot: { companyId: { in: ids } } } });
   await prisma.classSlot.deleteMany({ where: { companyId: { in: ids } } });
   await prisma.productOffer.deleteMany({ where: { companyId: { in: ids } } });

@@ -40,6 +40,7 @@ export type CreateDenial =
   | "unit_unsupported"
   | "price_not_public"
   | "needs_booking"
+  | "needs_login"
   | "too_many";
 
 export type CreateOutcome =
@@ -150,6 +151,9 @@ export async function createShopOrder(input: {
   if (!input.forBooking && BUY_BLOCKED_KINDS.includes(offer.product.kind)) {
     return { ok: false, reason: "needs_booking" };
   }
+  // Абонемент выпускается на покупателя (слайс JD): без входа его некуда положить, а код
+  // активации гостю показать второй раз нечем — он есть только в момент выпуска.
+  if (offer.product.kind === "PASS" && !input.userId) return { ok: false, reason: "needs_login" };
 
   const link = offer.company.payLink;
   if (!link || link.hiddenAt !== null) return { ok: false, reason: "no_pay_link" };
@@ -432,10 +436,29 @@ export async function refreshOrder(
       console.error("class_payment_on_paid_failed", order.id, e);
     }
   }
+  // Оплаченный абонемент — это чек и выпуск (слайс JD). Рекомендацию в этом случае
+  // засчитывает чек (`writeSale`), поэтому ниже её второй раз не считаем (правило BI).
+  let passSale = false;
+  if (changed && next === "PAID" && !order.classBookingId) {
+    const kind = await prisma.shopOrder.findUnique({ where: { id: order.id }, select: { product: { select: { kind: true } } } });
+    if (kind?.product.kind === "PASS") {
+      passSale = true;
+      try {
+        const { recordPassOrderSale } = await import("@/lib/passes/order-sale");
+        await recordPassOrderSale({
+          orderId: order.id,
+          serviceInvoice: read.facts.invoice,
+          coinSymbol: read.facts.coinSymbol ?? null,
+        });
+      } catch (e) {
+        console.error("pass_sale_on_paid_failed", order.id, e);
+      }
+    }
+  }
   // Рекомендация, приведшая покупателя (слайс GI). Запись на занятие сюда не идёт: её
   // обещание засчитано в момент записи, а не оплаты — иначе одна покупка засчиталась бы
   // дважды (правило BI «у факта один автор»).
-  if (changed && next === "PAID" && !order.classBookingId) {
+  if (changed && next === "PAID" && !order.classBookingId && !passSale) {
     try {
       const paid = await prisma.shopOrder.findUnique({
         where: { id: order.id },

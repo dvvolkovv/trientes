@@ -59,7 +59,7 @@ export type ComposerPoint = { id: string; name: string; city: string | null; hou
 export type ComposerMember = { userId: string; label: string };
 
 type SectionKey = "what" | "look" | "details" | "price" | "when" | "pay" | "publish";
-const SECTIONS: { key: SectionKey; icon: LineIconName }[] = [
+const ALL_SECTIONS: { key: SectionKey; icon: LineIconName }[] = [
   { key: "what", icon: "book" },
   { key: "look", icon: "camera" },
   { key: "details", icon: "list" },
@@ -71,7 +71,21 @@ const SECTIONS: { key: SectionKey; icon: LineIconName }[] = [
 
 const CUTOFFS = ["2", "12", "24"] as const;
 
+/**
+ * Что заводит этот экран (слайс JD): занятие или абонемент. У абонемента нет своего
+ * расписания — он тратится на занятия, — поэтому раздела «Где и когда» у него нет вовсе,
+ * а вместо цены за место спрашиваются условия: сколько посещений, сколько дней, на что.
+ */
+export type ComposerKind = "CLASS" | "PASS";
+export type ComposerClassOffer = { productId: string; name: string };
+
+export function composerSections(kind: ComposerKind): { key: SectionKey; icon: LineIconName }[] {
+  return kind === "PASS" ? ALL_SECTIONS.filter((s) => s.key !== "when") : ALL_SECTIONS;
+}
+
 export function ServiceComposer({
+  kind = "CLASS",
+  classOffers = [],
   companyId,
   locale,
   rubricTree,
@@ -86,6 +100,9 @@ export function ServiceComposer({
   week,
   imageAi,
 }: {
+  kind?: ComposerKind;
+  /** Занятия предприятия, к которым можно привязать абонемент (пусто — к любому). */
+  classOffers?: ComposerClassOffer[];
   companyId: string;
   locale: string;
   rubricTree: RubricNode[];
@@ -107,10 +124,12 @@ export function ServiceComposer({
   const tw = useTranslations("cabinetClasses");
   const tb = useTranslations("classes");
   const router = useRouter();
+  const SECTIONS = composerSections(kind);
+  const isPass = kind === "PASS";
   const [pending, start] = useTransition();
   const [error, setError] = useState<string | null>(null);
 
-  const [v, setV] = useState<ProductFormValues>(() => draft?.values ?? { ...emptyProduct(locale), kind: "CLASS" });
+  const [v, setV] = useState<ProductFormValues>(() => draft?.values ?? { ...emptyProduct(locale), kind });
   const set = <K extends keyof ProductFormValues>(key: K, value: ProductFormValues[K]) =>
     setV((prev) => ({ ...prev, [key]: value }));
   const { upload, uploadPhotos, uploading, rights, setRights, mediaError } = useProductMedia(companyId, v, set);
@@ -127,6 +146,10 @@ export function ServiceComposer({
   const [currency, setCurrency] = useState(offerBase.currency);
   const [cutoff, setCutoff] = useState(offerBase.cancelCutoffHours);
   const [offerSaved, setOfferSaved] = useState(offerBase.exists);
+  // Условия абонемента — те же поля, что у формы цены (DJ). Пусто — «без ограничений».
+  const [passVisits, setPassVisits] = useState(offerBase.passVisits);
+  const [passValidDays, setPassValidDays] = useState(offerBase.passValidDays);
+  const [passAppliesTo, setPassAppliesTo] = useState(offerBase.passAppliesToProductId);
 
   // Время занятий блоками.
   const [blocks, setBlocks] = useState<TimeBlock[]>([]);
@@ -161,13 +184,18 @@ export function ServiceComposer({
     details: detailsDone,
     price: offerSaved,
     when: slotsNow > 0,
-    pay: payDone && (cash || onlineOk),
+    // Абонемент продаёт касса всегда (DJ): ему не нужен ни один способ сверх неё.
+    pay: payDone && (isPass || cash || onlineOk),
     publish: published,
   };
   const firstTodo = SECTIONS.findIndex((s) => !done[s.key]);
   // Вариант B (согласован владельцем 26.12): один раздел на экране, сверху полоса и
   // плитки разделов. Открыт всегда ровно один — у экрана на раздел «свёрнутого всё» нет.
-  const [open, setOpenRaw] = useState<number>(firstTodo < 0 ? SECTIONS.length - 1 : firstTodo);
+  const [open, setOpenRaw] = useState<number>(() => {
+    // Абонемент из ссылки `?kind=PASS`: вид уже выбран, и экран открывается на
+    // направлении, а не на повторном вопросе «что заводим».
+    return firstTodo < 0 ? SECTIONS.length - 1 : firstTodo;
+  });
   const setOpen = (i: number) => {
     setOpenRaw(i);
     // Новый раздел начинается сверху: иначе на телефоне человек оказывается в середине
@@ -179,6 +207,15 @@ export function ServiceComposer({
   // добавить расписание, упирался в «сначала выберите направление» (живой прогон 26.12).
   const unlockedUpTo = passport ? SECTIONS.length - 1 : firstTodo < 0 ? SECTIONS.length - 1 : firstTodo;
 
+  // У абонемента нет «записи»: он продаётся, и публикация открывает продажу, а не запись.
+  const PASS_WORDS: Partial<Record<string, string>> = {
+    "publish.title": "pass.publishTitle",
+    "publish.done": "pass.publishDone",
+    "publish.doneLong": "pass.publishDoneLong",
+    "publish.card": "pass.publishCard",
+  };
+  const w = (key: string) => (isPass && PASS_WORDS[key] ? t(PASS_WORDS[key] as never) : t(key as never));
+  const sectionTitle = (key: SectionKey) => w(`${key}.title`);
   const dayLabel = (d: WeekdayKey) => tw(`weekday.${d}`);
   const runsLabel = (runs: [WeekdayKey, WeekdayKey][]) =>
     runs.map(([a, z]) => (a === z ? dayLabel(a) : `${dayLabel(a)}–${dayLabel(z)}`)).join(", ");
@@ -193,7 +230,7 @@ export function ServiceComposer({
   function savePassport(i: number) {
     setError(null);
     start(async () => {
-      const payload = productPayload({ ...v, kind: "CLASS" });
+      const payload = productPayload({ ...v, kind });
       const r = passport ? await updateProduct(companyId, passport.id, payload) : await createProduct(companyId, payload, null);
       if (!r.ok) {
         setError(r.reason);
@@ -219,8 +256,9 @@ export function ServiceComposer({
       ...base,
       price,
       currency,
-      unit: base.unit || "place",
-      cancelCutoffHours: cutoff,
+      unit: base.unit || (isPass ? "visit" : "place"),
+      cancelCutoffHours: isPass ? base.cancelCutoffHours : cutoff,
+      ...(isPass ? { passVisits, passValidDays, passAppliesToProductId: passAppliesTo } : {}),
       sellChannels: base.sellChannels.length > 0 ? base.sellChannels : ["OFFLINE"],
       payAtEntry: withCash,
     };
@@ -283,7 +321,7 @@ export function ServiceComposer({
   function savePay(i: number) {
     if (!passport) return;
     setError(null);
-    if (!cash && !onlineOk) return setError("pay_none");
+    if (!isPass && !cash && !onlineOk) return setError("pay_none");
     start(async () => {
       const r = await saveOffer(companyId, passport.id, offerInput(cash));
       if (!r.ok) {
@@ -321,22 +359,30 @@ export function ServiceComposer({
       ? t("details.summary", { count: v.attributes.filter((a) => a.value.trim()).length })
       : t("details.hint"),
     price: offerSaved
-      ? t("price.summary", { price: `${price} ${currency}`, hours: cutoff || "—" })
-      : t("price.hint"),
+      ? isPass
+        ? t("pass.summary", { price: `${price} ${currency}`, terms: passTerms(t, passVisits, passValidDays) })
+        : t("price.summary", { price: `${price} ${currency}`, hours: cutoff || "—" })
+      : t(isPass ? "pass.hint" : "price.hint"),
     when: slotsNow > 0 ? t("when.summary", { count: slotsNow, week: weekLine(week, runsLabel) || "—" }) : t("when.hint"),
-    pay: [onlineOk ? t("pay.onlineShort") : null, cash ? t("pay.cashShort") : null].filter(Boolean).join(" + ") || t("pay.hint"),
-    publish: published ? t("publish.done") : t("publish.hint"),
+    pay: isPass
+      ? [t("pass.tillShort"), onlineOk ? t("pay.onlineShort") : null].filter(Boolean).join(" + ")
+      : [onlineOk ? t("pay.onlineShort") : null, cash ? t("pay.cashShort") : null].filter(Boolean).join(" + ") || t("pay.hint"),
+    publish: published ? w("publish.done") : t("publish.hint"),
   };
 
   const buttons = useMemo(
     () =>
-      [
+      isPass
+        ? onlineOk
+          ? [{ primary: true, label: t("pass.buyLabel", { price: price ? `${price} ${currency}` : "" }) }]
+          : []
+        : [
         onlineOk ? { primary: true, label: tb("book.payOnline", { price: price ? `${price} ${currency}` : "" }) } : null,
         cash
           ? { primary: !onlineOk, label: onlineOk ? tb("book.payCash") : tb("book.action") }
           : null,
       ].filter((x): x is { primary: boolean; label: string } => Boolean(x)),
-    [onlineOk, cash, price, currency, tb],
+    [isPass, onlineOk, cash, price, currency, tb, t],
   );
 
   return (
@@ -368,7 +414,7 @@ export function ServiceComposer({
                   className={`${ADMIN_PILL} ${look.className} ${locked ? "opacity-45" : ""}`}
                 >
                   {done[s.key] && i !== open ? "✓ " : ""}
-                  {t(`${s.key}.title`)}
+                  {sectionTitle(s.key)}
                 </button>
               );
             })}
@@ -383,7 +429,7 @@ export function ServiceComposer({
               <header className="flex items-center gap-3 p-4">
                 <LineIcon name={s.icon} />
                 <span className="min-w-0 flex-1">
-                  <span className="block text-[18px] font-bold">{t(`${s.key}.title`)}</span>
+                  <span className="block text-[18px] font-bold">{sectionTitle(s.key)}</span>
                   <span className={`block text-[12.5px] ${ok ? "text-muted-strong" : "text-muted"}`}>{summary[s.key]}</span>
                 </span>
               </header>
@@ -391,12 +437,34 @@ export function ServiceComposer({
                 <div className="space-y-4 border-t border-hairline px-4 pb-4 pt-4">
                   {s.key === "what" ? (
                     <>
-                      <div className="grid grid-cols-2 gap-2">
-                        <span className={`${ADMIN_TILE_CHOICE} ${adminChoiceLook(null, true).className}`}>
-                          <LineIcon name="people" />
-                          <span className="text-[14px] font-semibold">{t("what.kindClass")}</span>
-                          <span className="text-[12px] text-muted">{t("what.kindClassHint")}</span>
-                        </span>
+                      <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+                        {(
+                          [
+                            ["CLASS", "people", "kindClass"],
+                            ["PASS", "ticket", "kindPass"],
+                          ] as const
+                        ).map(([k, icon, label]) => {
+                          const on = kind === k;
+                          const body = (
+                            <>
+                              <LineIcon name={icon} />
+                              <span className="text-[14px] font-semibold">{t(`what.${label}`)}</span>
+                              <span className="text-[12px] text-muted">{t(`what.${label}Hint`)}</span>
+                            </>
+                          );
+                          // Вид меняется только до первой записи: у заведённой позиции свой
+                          // тип, и переписать занятие в абонемент значило бы спрятать его
+                          // расписание (правило BI).
+                          return on || passport ? (
+                            <span key={k} className={`${ADMIN_TILE_CHOICE} ${adminChoiceLook(null, on).className} ${!on ? "opacity-45" : ""}`} aria-current={on ? "true" : undefined}>
+                              {body}
+                            </span>
+                          ) : (
+                            <Link key={k} href={`/${locale}/cabinet/companies/${companyId}/services/new?kind=${k}`} className={`${ADMIN_TILE_CHOICE} ${adminChoiceLook(null, false).className}`}>
+                              {body}
+                            </Link>
+                          );
+                        })}
                         <Link href={`/${locale}/cabinet/companies/${companyId}/products/new`} className={`${ADMIN_TILE_CHOICE} ${adminChoiceLook(null, false).className}`}>
                           <LineIcon name="voucher" />
                           <span className="text-[14px] font-semibold">{t("what.kindOther")}</span>
@@ -441,7 +509,7 @@ export function ServiceComposer({
                   {s.key === "details" ? (
                     <>
                       <AttributesSection v={v} set={set} rubricFields={rFields} />
-                      <p className="text-[12.5px] text-muted">{t("details.durationNote")}</p>
+                      {isPass ? null : <p className="text-[12.5px] text-muted">{t("details.durationNote")}</p>}
                       <Next pending={pending} onClick={() => savePassport(i)} label={t("next")} />
                     </>
                   ) : null}
@@ -450,7 +518,7 @@ export function ServiceComposer({
                     <>
                       <div className="grid grid-cols-2 gap-3">
                         <label className="block">
-                          <span className={LABEL}>{t("price.perPlace")}</span>
+                          <span className={LABEL}>{t(isPass ? "pass.price" : "price.perPlace")}</span>
                           <input className={INPUT} inputMode="decimal" value={price} onChange={(e) => setPrice(e.target.value)} placeholder="20" />
                         </label>
                         <label className="block">
@@ -464,7 +532,18 @@ export function ServiceComposer({
                           </select>
                         </label>
                       </div>
-                      <div>
+                      {isPass ? (
+                        <PassTerms
+                          visits={passVisits}
+                          setVisits={setPassVisits}
+                          days={passValidDays}
+                          setDays={setPassValidDays}
+                          appliesTo={passAppliesTo}
+                          setAppliesTo={setPassAppliesTo}
+                          classOffers={classOffers}
+                        />
+                      ) : (
+                        <div>
                         <span className={LABEL}>{t("price.cutoff")}</span>
                         <div className="flex flex-wrap gap-2">
                           {CUTOFFS.map((h) => (
@@ -475,6 +554,7 @@ export function ServiceComposer({
                         </div>
                         <p className="mt-1 text-[12.5px] text-muted">{t("price.cutoffHint")}</p>
                       </div>
+                      )}
                       <Next pending={pending} disabled={!(Number(price.replace(",", ".")) > 0)} hint={!(Number(price.replace(",", ".")) > 0) ? t("price.needPrice") : null} onClick={() => savePrice(i)} label={t("next")} />
                     </>
                   ) : null}
@@ -502,7 +582,36 @@ export function ServiceComposer({
                     />
                   ) : null}
 
-                  {s.key === "pay" ? (
+                  {s.key === "pay" && isPass ? (
+                    <>
+                      <div className={ADMIN_TOGGLE_ON}>
+                        <span className="flex flex-col items-center gap-1 py-2">
+                          <LineIcon name="receipt" />
+                          <span>✓ {t("pass.till")}</span>
+                          <span className="text-[12px] font-normal text-muted">{t("pass.tillHint")}</span>
+                        </span>
+                      </div>
+                      <div className={onlineOk ? ADMIN_TOGGLE_ON : ADMIN_TOGGLE_OFF}>
+                        <span className="flex flex-col items-center gap-1 py-2">
+                          <LineIcon name="card" />
+                          <span>{onlineOk ? "✓ " : ""}{t("pay.online")}</span>
+                          <span className="text-[12px] font-normal text-muted">
+                            {onlineOk ? t("pass.onlineOn") : pay.live ? t("pay.onlineUnit", { unit: pay.unit ?? "" }) : t("pay.onlineOff")}
+                          </span>
+                        </span>
+                      </div>
+                      {!pay.live && isOwner ? (
+                        <Link href={`/${locale}/cabinet/companies/${companyId}/payments`} className={ADMIN_BUTTON_SECONDARY}>
+                          {t("pay.connect")}
+                        </Link>
+                      ) : !pay.live ? (
+                        <p className="text-[12.5px] text-muted">{t("pay.ownerOnly")}</p>
+                      ) : null}
+                      <Next pending={pending} onClick={() => savePay(i)} label={t("next")} />
+                    </>
+                  ) : null}
+
+                  {s.key === "pay" && !isPass ? (
                     <>
                       <p className="text-[12.5px] text-muted">{t("pay.intro")}</p>
                       <div className="grid gap-2 sm:grid-cols-2">
@@ -552,12 +661,12 @@ export function ServiceComposer({
                     passport ? (
                       published ? (
                         <div className="space-y-2">
-                          <p className="text-[13px]">{t("publish.doneLong")}</p>
+                          <p className="text-[13px]">{w("publish.doneLong")}</p>
                           <Link href={`/${locale}/product/${passport.slug}`} className={ADMIN_BUTTON}>
                             {t("publish.showcase")}
                           </Link>
                           <Link href={`/${locale}/cabinet/companies/${companyId}/products/${passport.id}`} className={ADMIN_BUTTON_SECONDARY}>
-                            {t("publish.card")}
+                            {w("publish.card")}
                           </Link>
                         </div>
                       ) : preflight ? (
@@ -613,7 +722,9 @@ export function ServiceComposer({
               <div className="text-[11px] uppercase tracking-[0.2em] text-muted">{rubric ? rubricPath(rubricTree, v.rubricId, locale) : ""}</div>
               <div className="text-[17px] font-bold">{v.name || <span className="text-muted">{t("previewName")}</span>}</div>
               <div className="text-[22px] font-bold">{price ? `${price} ${currency}` : <span className="text-[14px] font-normal text-muted">{t("previewPrice")}</span>}</div>
-              {week.length > 0 ? (
+              {isPass ? (
+                <p className="text-[12.5px] text-muted-strong">{passTerms(t, passVisits, passValidDays)}</p>
+              ) : week.length > 0 ? (
                 <ul className="space-y-1">
                   {week.map((w) => (
                     <li key={`${w.from}${w.to}${w.runs.join()}`} className="flex justify-between rounded-[8px] bg-subtle/60 px-2 py-1 text-[12.5px]">
@@ -897,4 +1008,76 @@ function rubricPath(tree: RubricNode[], id: string | null, locale: string): stri
 function errorText(t: T, code: string): string {
   const key = `error.${code}`;
   return t.has(key as never) ? t(key as never) : t("error.generic", { code });
+}
+
+/** Условия абонемента одной строкой: «10 посещений · 60 дн.» или «без ограничений». */
+function passTerms(t: T, visits: string, days: string): string {
+  const v = visits.trim();
+  const d = days.trim();
+  return [v ? t("pass.termsVisits", { count: v }) : t("pass.termsUnlimited"), d ? t("pass.termsDays", { count: d }) : null]
+    .filter(Boolean)
+    .join(" · ");
+}
+
+function PassTerms({
+  visits,
+  setVisits,
+  days,
+  setDays,
+  appliesTo,
+  setAppliesTo,
+  classOffers,
+}: {
+  visits: string;
+  setVisits: (v: string) => void;
+  days: string;
+  setDays: (v: string) => void;
+  appliesTo: string;
+  setAppliesTo: (v: string) => void;
+  classOffers: ComposerClassOffer[];
+}) {
+  const t = useTranslations("serviceComposer");
+  return (
+    <div className="space-y-3">
+      <div>
+        <span className={LABEL}>{t("pass.visits")}</span>
+        <div className="flex flex-wrap gap-2">
+          {(["", "4", "8", "10", "12"] as const).map((n) => (
+            <button key={n || "all"} type="button" className={`${ADMIN_PILL} ${adminChoiceLook(null, visits === n).className}`} aria-pressed={visits === n} onClick={() => setVisits(n)}>
+              {n ? n : t("pass.unlimited")}
+            </button>
+          ))}
+        </div>
+        <input className={`${INPUT} mt-2 max-w-[160px]`} inputMode="numeric" value={visits} onChange={(e) => setVisits(e.target.value)} placeholder="10" aria-label={t("pass.visits")} />
+      </div>
+      <div>
+        <span className={LABEL}>{t("pass.days")}</span>
+        <div className="flex flex-wrap gap-2">
+          {(["30", "60", "90", "365", ""] as const).map((n) => (
+            <button key={n || "none"} type="button" className={`${ADMIN_PILL} ${adminChoiceLook(null, days === n).className}`} aria-pressed={days === n} onClick={() => setDays(n)}>
+              {n ? t("pass.daysN", { count: n }) : t("pass.noLimit")}
+            </button>
+          ))}
+        </div>
+        <p className="mt-1 text-[12.5px] text-muted">{t("pass.daysHint")}</p>
+      </div>
+      {classOffers.length > 0 ? (
+        <div>
+          <span className={LABEL}>{t("pass.appliesTo")}</span>
+          <div className="flex flex-wrap gap-2">
+            <button type="button" className={`${ADMIN_PILL} ${adminChoiceLook(null, appliesTo === "").className}`} aria-pressed={appliesTo === ""} onClick={() => setAppliesTo("")}>
+              {t("pass.anyClass")}
+            </button>
+            {classOffers.map((o) => (
+              <button key={o.productId} type="button" className={`${ADMIN_PILL} ${adminChoiceLook(null, appliesTo === o.productId).className}`} aria-pressed={appliesTo === o.productId} onClick={() => setAppliesTo(o.productId)}>
+                {o.name}
+              </button>
+            ))}
+          </div>
+        </div>
+      ) : (
+        <p className="text-[12.5px] text-muted">{t("pass.noClasses")}</p>
+      )}
+    </div>
+  );
 }

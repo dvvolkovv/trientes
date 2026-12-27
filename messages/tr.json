@@ -5051,6 +5051,14 @@
         "unlimited": "sınırsız ziyaret",
         "visits": "{count} ziyaret",
         "days": "Aktivasyondan itibaren {count} gün"
+      },
+      "bought": {
+        "subject": "«{name}» giriş kartınız hazır",
+        "text": "Ödeme alındı ve «{name}» giriş kartınız artık panelinizde. Girişte QR kodunu gösterin."
+      },
+      "boughtCode": {
+        "subject": "«{name}» giriş kartınız",
+        "text": "Ödeme alındı. «{name}» için aktivasyon kodu: {code}. Bu kodu Trientes panelinize girin — geçerlilik süresi o anda başlar."
       }
     },
     "productReview": {
@@ -6365,7 +6373,8 @@
         "unavailable": "Mağaza şu anda ödeme almıyor.",
         "linkMissing": "Ödeme hizmeti bu mağazanın bağlantısını tanımıyor.",
         "booking_not_found": "Bu rezervasyon artık mevcut değil",
-        "booking_not_payable": "Bu rezervasyon çevrimiçi ödemeyi beklemiyor"
+        "booking_not_payable": "Bu rezervasyon çevrimiçi ödemeyi beklemiyor",
+        "needs_login": "Giriş kartı satın almak için oturum açın — doğrudan panelinize eklenir."
       }
     },
     "order": {
@@ -8086,7 +8095,8 @@
     "createClass": "Yeni ders",
     "createOther": "Başka öğe: paket, hizmet, ürün",
     "emptyServices": "Henüz sınıf veya hizmet yok.",
-    "openComposer": "Sınıf ekranını aç: fiyat, ders saatleri, ödeme"
+    "openComposer": "Sınıf ekranını aç: fiyat, ders saatleri, ödeme",
+    "createPass": "Yeni giriş kartı"
   },
   "scanner": {
     "open": "Tara",
@@ -15421,7 +15431,9 @@
       "kindOther": "Başka bir şey",
       "kindOtherHint": "Paket, bire bir hizmet veya oda kiralama — genel sihirbaz",
       "noOwnQuestion": "“Kimin ürünü” sorusu yok: hizmeti siz kendiniz sunuyorsunuz.",
-      "needRubric": "Yukarıdan yönü ve stili seçin."
+      "needRubric": "Yukarıdan yönü ve stili seçin.",
+      "kindPass": "Giriş kartı",
+      "kindPassHint": "Tek fiyata birkaç ziyaret"
     },
     "look": {
       "title": "Nasıl görünüyor",
@@ -15533,7 +15545,35 @@
       }
     },
     "back": "Geri",
-    "stepOf": "Bölüm {n} / {total}"
+    "stepOf": "Bölüm {n} / {total}",
+    "titlePass": "Yeni giriş kartı",
+    "subtitlePass": "Giriş kartı bir kez ödenir ve derslerde harcanır. Bölüm bölüm: nedir, nasıl görünür, şartları nelerdir ve nasıl satılır.",
+    "pass": {
+      "price": "Giriş kartı fiyatı",
+      "hint": "Fiyatı ve giriş kartının ne sağladığını belirleyin",
+      "summary": "{price} · {terms}",
+      "visits": "Ziyaret",
+      "unlimited": "Sınırsız",
+      "days": "Geçerlilik süresi",
+      "daysN": "{count} gün",
+      "noLimit": "Süre sınırı yok",
+      "daysHint": "Süre, alıcının giriş kartını etkinleştirdiği gün başlar, satış gününde değil.",
+      "appliesTo": "Hangi derste harcanacağı",
+      "anyClass": "Bu işletmenin herhangi bir dersi",
+      "noClasses": "Henüz dersiniz yok — daha sonra ekleyeceğiniz herhangi bir ders için geçerli olacak.",
+      "termsVisits": "ziyaret: {count}",
+      "termsUnlimited": "sınırsız ziyaret",
+      "termsDays": "{count} gün",
+      "till": "Kasadan satılır",
+      "tillHint": "Kasa giriş kartını kendisi verir ve aktivasyon kodunu alıcıya gönderir.",
+      "tillShort": "kasa",
+      "onlineOn": "“Satın al” düğmesi: ödemeden sonra giriş kartı doğrudan alıcının paneline eklenir.",
+      "buyLabel": "{price} öde",
+      "publishTitle": "Kontrol et ve satışa başla",
+      "publishDone": "Yayınlandı · satışta",
+      "publishDoneLong": "Bilet yayınlandı ve satışta.",
+      "publishCard": "Bilet kartını aç"
+    }
   },
   "payoutGuard": {
     "factor": {

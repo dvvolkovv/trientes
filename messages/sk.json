@@ -5051,6 +5051,14 @@
         "unlimited": "neobmedzený počet návštev",
         "visits": "{count} návštev",
         "days": "{count} dní od aktivácie"
+      },
+      "bought": {
+        "subject": "Vaša permanentka «{name}» je pripravená",
+        "text": "Platba prebehla a permanentka «{name}» je už vo vašom účte. Pri vstupe ukážte jej QR kód."
+      },
+      "boughtCode": {
+        "subject": "Vaša permanentka «{name}»",
+        "text": "Platba prebehla. Aktivačný kód pre «{name}»: {code}. Zadajte ho vo svojom účte Trientes — platnosť sa začne počítať od tohto momentu."
       }
     },
     "productReview": {
@@ -6365,7 +6373,8 @@
         "unavailable": "Obchod momentálne neprijíma platby.",
         "linkMissing": "Platobná služba nepozná odkaz tohto obchodu.",
         "booking_not_found": "Táto rezervácia už neexistuje",
-        "booking_not_payable": "Táto rezervácia nečaká na online platbu"
+        "booking_not_payable": "Táto rezervácia nečaká na online platbu",
+        "needs_login": "Prihláste sa, aby ste si mohli kúpiť permanentku — pôjde priamo do vášho účtu."
       }
     },
     "order": {
@@ -8086,7 +8095,8 @@
     "createClass": "Nová lekcia",
     "createOther": "Iná položka: permanentka, služba, tovar",
     "emptyServices": "Zatiaľ nemáte žiadne hodiny ani služby.",
-    "openComposer": "Otvorte obrazovku kurzu: cena, časy lekcií, platba"
+    "openComposer": "Otvorte obrazovku kurzu: cena, časy lekcií, platba",
+    "createPass": "Nová permanentka"
   },
   "scanner": {
     "open": "Skenovať",
@@ -15421,7 +15431,9 @@
       "kindOther": "Niečo iné",
       "kindOtherHint": "Permanentka, individuálna služba alebo prenájom miestnosti — všeobecný sprievodca",
       "noOwnQuestion": "Žiadna otázka „koho produkt“: službu poskytujete vy sami.",
-      "needRubric": "Vyššie zvoľte smer a štýl."
+      "needRubric": "Vyššie zvoľte smer a štýl.",
+      "kindPass": "Permanentka",
+      "kindPassHint": "Viacero vstupov za jednu cenu"
     },
     "look": {
       "title": "Ako to vyzerá",
@@ -15533,7 +15545,35 @@
       }
     },
     "back": "Späť",
-    "stepOf": "Sekcia {n} z {total}"
+    "stepOf": "Sekcia {n} z {total}",
+    "titlePass": "Nová permanentka",
+    "subtitlePass": "Permanentka sa zaplatí raz a míňa sa na lekcie. Postupne: čo to je, ako vyzerá, aké má podmienky a ako sa predáva.",
+    "pass": {
+      "price": "Cena permanentky",
+      "hint": "Nastavte cenu a to, čo permanentka ponúka",
+      "summary": "{price} · {terms}",
+      "visits": "Vstupy",
+      "unlimited": "Neobmedzená",
+      "days": "Platí",
+      "daysN": "{count} dní",
+      "noLimit": "Bez časového obmedzenia",
+      "daysHint": "Obdobie sa začína, keď kupujúci permanentku aktivuje, nie v deň predaja.",
+      "appliesTo": "Na ktoré lekcie sa míňa",
+      "anyClass": "Akákoľvek lekcia tohto podniku",
+      "noClasses": "Zatiaľ nemáte žiadne lekcie — permanentka bude platiť na akúkoľvek lekciu, ktorú neskôr pridáte.",
+      "termsVisits": "vstupov: {count}",
+      "termsUnlimited": "neobmedzené vstupy",
+      "termsDays": "{count} dní",
+      "till": "Predaj na pokladni",
+      "tillHint": "Pokladňa vydá permanentku sama a odošle kupujúcemu aktivačný kód.",
+      "tillShort": "pokladňa",
+      "onlineOn": "Tlačidlo «Kúpiť»: po zaplatení permanentka putuje priamo do účtu kupujúceho.",
+      "buyLabel": "Kúpiť {price}",
+      "publishTitle": "Skontrolujte a začnite predávať",
+      "publishDone": "Publikované · v predaji",
+      "publishDoneLong": "Priepustka je publikovaná a v predaji.",
+      "publishCard": "Otvoriť kartu priepustky"
+    }
   },
   "payoutGuard": {
     "factor": {

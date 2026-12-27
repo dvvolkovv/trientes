@@ -5051,6 +5051,14 @@
         "unlimited": "kunjungan tanpa batas",
         "visits": "{count} kunjungan",
         "days": "{count} hari sejak aktivasi"
+      },
+      "bought": {
+        "subject": "Paket kunjungan «{name}» Anda siap",
+        "text": "Pembayaran berhasil, dan paket kunjungan «{name}» sudah ada di akun saya Anda. Tunjukkan QR-nya di pintu masuk."
+      },
+      "boughtCode": {
+        "subject": "Paket kunjungan «{name}» Anda",
+        "text": "Pembayaran berhasil. Kode aktivasi untuk «{name}»: {code}. Masukkan di akun saya Trientes Anda — masa berlaku dimulai saat itu."
       }
     },
     "productReview": {
@@ -6365,7 +6373,8 @@
         "unavailable": "Toko ini tidak menerima pembayaran saat ini.",
         "linkMissing": "Layanan pembayaran tidak mengenali tautan toko ini.",
         "booking_not_found": "Pemesanan ini sudah tidak ada",
-        "booking_not_payable": "Pemesanan ini tidak menunggu pembayaran online"
+        "booking_not_payable": "Pemesanan ini tidak menunggu pembayaran online",
+        "needs_login": "Masuk untuk membeli paket kunjungan — paket ini langsung masuk ke akun saya Anda."
       }
     },
     "order": {
@@ -8086,7 +8095,8 @@
     "createClass": "Kelas baru",
     "createOther": "Item lain: paket kunjungan, layanan, barang",
     "emptyServices": "Belum ada kelas atau layanan.",
-    "openComposer": "Buka layar kelas: harga, jadwal kelas, pembayaran"
+    "openComposer": "Buka layar kelas: harga, jadwal kelas, pembayaran",
+    "createPass": "Paket kunjungan baru"
   },
   "scanner": {
     "open": "Pindai",
@@ -15421,7 +15431,9 @@
       "kindOther": "Lainnya",
       "kindOtherHint": "Paket kunjungan, layanan satu lawan satu, atau sewa ruangan — wizard umum",
       "noOwnQuestion": "Tidak ada pertanyaan “produk siapa”: Anda menyediakan layanan ini sendiri.",
-      "needRubric": "Pilih arah dan gaya di atas."
+      "needRubric": "Pilih arah dan gaya di atas.",
+      "kindPass": "Paket kunjungan",
+      "kindPassHint": "Beberapa kunjungan dengan satu harga"
     },
     "look": {
       "title": "Seperti apa tampilannya",
@@ -15533,7 +15545,35 @@
       }
     },
     "back": "Kembali",
-    "stepOf": "Bagian {n} dari {total}"
+    "stepOf": "Bagian {n} dari {total}",
+    "titlePass": "Paket kunjungan baru",
+    "subtitlePass": "Paket kunjungan dibayar sekali dan digunakan untuk kelas. Bagian demi bagian: apa itu, seperti apa tampilannya, syaratnya, dan bagaimana cara menjualnya.",
+    "pass": {
+      "price": "Harga paket kunjungan",
+      "hint": "Atur harga dan apa saja yang didapat dari paket kunjungan",
+      "summary": "{price} · {terms}",
+      "visits": "Kunjungan",
+      "unlimited": "Tak terbatas",
+      "days": "Berlaku selama",
+      "daysN": "{count} hari",
+      "noLimit": "Tanpa batas waktu",
+      "daysHint": "Periode dimulai saat pembeli mengaktifkan paket kunjungan, bukan pada hari penjualan.",
+      "appliesTo": "Digunakan untuk kelas apa",
+      "anyClass": "Kelas apa pun di usaha ini",
+      "noClasses": "Anda belum punya kelas — paket kunjungan akan berlaku untuk kelas apa pun yang Anda tambahkan nanti.",
+      "termsVisits": "kunjungan: {count}",
+      "termsUnlimited": "kunjungan tak terbatas",
+      "termsDays": "{count} hari",
+      "till": "Dijual di kasir",
+      "tillHint": "Kasir menerbitkan paket kunjungan dan mengirim kode aktivasi ke pembeli.",
+      "tillShort": "kasir",
+      "onlineOn": "Tombol «Beli»: setelah pembayaran paket kunjungan langsung masuk ke akun pembeli.",
+      "buyLabel": "Beli {price}",
+      "publishTitle": "Periksa dan mulai menjual",
+      "publishDone": "Dipublikasikan · sedang dijual",
+      "publishDoneLong": "Paket kunjungan telah dipublikasikan dan sedang dijual.",
+      "publishCard": "Buka kartu paket kunjungan"
+    }
   },
   "payoutGuard": {
     "factor": {

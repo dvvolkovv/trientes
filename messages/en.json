@@ -5051,6 +5051,14 @@
         "unlimited": "unlimited visits",
         "visits": "{count} visits",
         "days": "{count} days from activation"
+      },
+      "bought": {
+        "subject": "Your pass «{name}» is ready",
+        "text": "Payment went through, and the pass «{name}» is already in your cabinet. Show its QR at the entrance."
+      },
+      "boughtCode": {
+        "subject": "Your pass «{name}»",
+        "text": "Payment went through. Activation code for «{name}»: {code}. Enter it in your Trientes cabinet — the validity period starts at that moment."
       }
     },
     "productReview": {
@@ -6365,7 +6373,8 @@
         "unavailable": "The shop is not taking payments right now.",
         "linkMissing": "The payment service does not know this shop's link.",
         "booking_not_found": "This booking is gone",
-        "booking_not_payable": "This booking is not waiting for an online payment"
+        "booking_not_payable": "This booking is not waiting for an online payment",
+        "needs_login": "Sign in to buy a pass — it goes straight into your cabinet."
       }
     },
     "order": {
@@ -8086,7 +8095,8 @@
     "createClass": "New class",
     "createOther": "Another item: pass, service, goods",
     "emptyServices": "No classes or services yet.",
-    "openComposer": "Open the class screen: price, class times, payment"
+    "openComposer": "Open the class screen: price, class times, payment",
+    "createPass": "New pass"
   },
   "scanner": {
     "open": "Scan",
@@ -15421,7 +15431,9 @@
       "kindOther": "Something else",
       "kindOtherHint": "Pass, one-to-one service or room rental — the general wizard",
       "noOwnQuestion": "No “whose product” question: you provide the service yourselves.",
-      "needRubric": "Choose the direction and the style above."
+      "needRubric": "Choose the direction and the style above.",
+      "kindPass": "Pass",
+      "kindPassHint": "Several visits for one price"
     },
     "look": {
       "title": "How it looks",
@@ -15533,7 +15545,35 @@
       }
     },
     "back": "Back",
-    "stepOf": "Section {n} of {total}"
+    "stepOf": "Section {n} of {total}",
+    "titlePass": "New pass",
+    "subtitlePass": "A pass is paid once and spent on classes. Section by section: what it is, how it looks, its terms and how it is sold.",
+    "pass": {
+      "price": "Price of the pass",
+      "hint": "Set the price and what the pass gives",
+      "summary": "{price} · {terms}",
+      "visits": "Visits",
+      "unlimited": "Unlimited",
+      "days": "Valid for",
+      "daysN": "{count} days",
+      "noLimit": "No time limit",
+      "daysHint": "The period starts when the buyer activates the pass, not on the day of sale.",
+      "appliesTo": "Which class it is spent on",
+      "anyClass": "Any class of this business",
+      "noClasses": "You have no classes yet — the pass will be valid for any class you add later.",
+      "termsVisits": "visits: {count}",
+      "termsUnlimited": "unlimited visits",
+      "termsDays": "{count} days",
+      "till": "Sold at the till",
+      "tillHint": "The till issues the pass itself and sends the activation code to the buyer.",
+      "tillShort": "till",
+      "onlineOn": "The «Buy» button: after payment the pass goes straight into the buyer's cabinet.",
+      "buyLabel": "Buy {price}",
+      "publishTitle": "Check and start selling",
+      "publishDone": "Published · on sale",
+      "publishDoneLong": "The pass is published and on sale.",
+      "publishCard": "Open the pass card"
+    }
   },
   "payoutGuard": {
     "factor": {

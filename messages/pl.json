@@ -5051,6 +5051,14 @@
         "unlimited": "nielimitowane wejścia",
         "visits": "{count} wejść",
         "days": "{count} dni od aktywacji"
+      },
+      "bought": {
+        "subject": "Twój karnet «{name}» jest gotowy",
+        "text": "Płatność przeszła pomyślnie, a karnet «{name}» jest już w Twoim panelu. Pokaż jego kod QR przy wejściu."
+      },
+      "boughtCode": {
+        "subject": "Twój karnet «{name}»",
+        "text": "Płatność przeszła pomyślnie. Kod aktywacyjny dla «{name}»: {code}. Wpisz go w swoim panelu Trientes — okres ważności zacznie się od tego momentu."
       }
     },
     "productReview": {
@@ -6365,7 +6373,8 @@
         "unavailable": "Sklep obecnie nie przyjmuje płatności.",
         "linkMissing": "Usługa płatności nie zna linku tego sklepu.",
         "booking_not_found": "Ta rezerwacja już nie istnieje",
-        "booking_not_payable": "Ta rezerwacja nie czeka na płatność online"
+        "booking_not_payable": "Ta rezerwacja nie czeka na płatność online",
+        "needs_login": "Zaloguj się, żeby kupić karnet — trafi od razu do Twojego panelu."
       }
     },
     "order": {
@@ -8086,7 +8095,8 @@
     "createClass": "Nowe zajęcia",
     "createOther": "Inny element: karnet, usługa, towar",
     "emptyServices": "Nie masz jeszcze żadnych zajęć ani usług.",
-    "openComposer": "Otwórz ekran zajęć: cena, terminy zajęć, płatność"
+    "openComposer": "Otwórz ekran zajęć: cena, terminy zajęć, płatność",
+    "createPass": "Nowy karnet"
   },
   "scanner": {
     "open": "Skanuj",
@@ -15421,7 +15431,9 @@
       "kindOther": "Coś innego",
       "kindOtherHint": "Karnet, usługa jeden na jeden lub wynajem sali — ogólny kreator",
       "noOwnQuestion": "Brak pytania „czyj produkt”: usługi świadczycie sami.",
-      "needRubric": "Wybierz powyżej kierunek i styl."
+      "needRubric": "Wybierz powyżej kierunek i styl.",
+      "kindPass": "Karnet",
+      "kindPassHint": "Kilka wejść w jednej cenie"
     },
     "look": {
       "title": "Jak to wygląda",
@@ -15533,7 +15545,35 @@
       }
     },
     "back": "Wstecz",
-    "stepOf": "Sekcja {n} z {total}"
+    "stepOf": "Sekcja {n} z {total}",
+    "titlePass": "Nowy karnet",
+    "subtitlePass": "Karnet opłaca się raz i wykorzystuje na zajęcia. Po kolei: czym jest, jak wygląda, jego warunki i jak jest sprzedawany.",
+    "pass": {
+      "price": "Cena karnetu",
+      "hint": "Ustal cenę i to, co daje karnet",
+      "summary": "{price} · {terms}",
+      "visits": "Wejścia",
+      "unlimited": "Nielimitowany",
+      "days": "Ważny przez",
+      "daysN": "{count} dni",
+      "noLimit": "Bez ograniczenia czasu",
+      "daysHint": "Okres zaczyna się, gdy kupujący aktywuje karnet, a nie w dniu sprzedaży.",
+      "appliesTo": "Na jakie zajęcia jest zużywany",
+      "anyClass": "Dowolne zajęcia tej firmy",
+      "noClasses": "Nie masz jeszcze żadnych zajęć — karnet będzie ważny na dowolne zajęcia, które dodasz później.",
+      "termsVisits": "wejścia: {count}",
+      "termsUnlimited": "nielimitowane wejścia",
+      "termsDays": "{count} dni",
+      "till": "Sprzedaż z kasy",
+      "tillHint": "Kasa sama wystawia karnet i wysyła kupującemu kod aktywacyjny.",
+      "tillShort": "kasa",
+      "onlineOn": "Przycisk «Kup»: po płatności karnet trafia od razu do panelu kupującego.",
+      "buyLabel": "Kup {price}",
+      "publishTitle": "Sprawdź i zacznij sprzedawać",
+      "publishDone": "Opublikowano · w sprzedaży",
+      "publishDoneLong": "Karnet jest opublikowany i w sprzedaży.",
+      "publishCard": "Otwórz kartę karnetu"
+    }
   },
   "payoutGuard": {
     "factor": {
