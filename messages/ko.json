@@ -8787,6 +8787,7 @@
       "PRODUCT_VARIANT_ADDED": "변형 추가됨",
       "PRODUCT_VARIANT_UPDATED": "변형 업데이트됨",
       "CLASS_SLOTS_CANCELLED": "일정 기간 수업이 취소됨",
+      "SESSION_SPAN_SET": "연속 세션 한도가 변경되었습니다",
       "COURSE_LESSON_ADDED": "강좌 강의가 추가됨",
       "COURSE_LESSON_UPDATED": "강좌 강의가 수정됨",
       "COURSE_LESSON_DELETED": "강좌 강의가 제거됨",
@@ -11460,7 +11461,13 @@
         "too_soon": "몇 분 전에 방문이 이미 집계되었습니다.",
         "wrong_product": "이 패스는 다른 클래스용입니다.",
         "not_active": "패스가 활성 상태가 아닙니다.",
-        "pay_method_unavailable": "이 스튜디오는 해당 결제 수단을 받지 않습니다"
+        "pay_method_unavailable": "이 스튜디오는 해당 결제 수단을 받지 않습니다",
+        "span_unavailable": "이후 연속 세션은 더 이상 무료가 아닙니다 — 더 짧은 기간으로 예약하세요."
+      },
+      "span": {
+        "title": "연속 세션 수",
+        "option": "×{count} · {until}까지",
+        "chosen": "한 번의 예약, 한 장의 티켓, 총 {price}."
       },
       "withPass": "내 패스 사용({pass})",
       "shareName": "이 수업 운영자에게 내 이름을 보여주기(@username 대신)",
@@ -11531,6 +11538,7 @@
         "not_booked": "이 예약은 활성 상태가 아닙니다.",
         "slot_started": "수업이 이미 시작되었습니다.",
         "already_moved": "이 예약은 이미 한 번 변경했습니다.",
+        "span_no_move": "여러 세션을 연속으로 묶은 예약은 이동할 수 없습니다. 취소 후 다시 예약하세요.",
         "same_slot": "같은 수업입니다.",
         "other_offer": "해당 수업은 다른 오퍼에 속합니다.",
         "target_cancelled": "해당 수업은 취소되었습니다.",
@@ -11542,6 +11550,7 @@
       "rescheduleHint": "같은 상품의 다른 수업을 선택하세요. 티켓은 그대로 유지되며, 이용권 방문 횟수는 이중 차감되지 않습니다. 예약당 1회만 이동할 수 있습니다.",
       "wasMoved": "다른 수업에서 이동됨 — 예약은 한 번만 이동할 수 있습니다.",
       "rescheduleTooLate": "이 예약을 변경하기에는 너무 늦었습니다: 무료 취소 기간이 지났습니다. 여전히 취소하거나, 예약대로 방문할 수 있습니다.",
+      "spanNoMove": "연속 세션: {count}. 이런 예약은 이동할 수 없습니다 — 취소 후 다시 예약하세요.",
       "payFailed": "결제가 완료되지 않았습니다 — 자리는 유지되니 다시 결제해 보세요."
     },
     "seatsAny": "인원 제한 없음",
@@ -15447,6 +15456,19 @@
     "pending": "네트워크 없이 저장됨: {count}. 연결이 복구되는 대로 전송됩니다."
   },
   "serviceComposer": {
+    "span": {
+      "label": "한 번의 예약으로 가능한 연속 세션 수 (최대)",
+      "hint": "비워 두면 한 번의 예약은 한 세션만 포함합니다. 2부터 8까지의 숫자를 입력하면 구매자가 여러 개의 무료 세션을 연속으로 한 번에 예약할 수 있습니다: 한 장의 티켓, 한 가지 가격.",
+      "save": "한도 저장",
+      "saved": "저장됨",
+      "error": {
+        "unauth": "먼저 로그인하세요",
+        "forbidden": "이 일정은 관리할 수 없습니다",
+        "offer_not_found": "먼저 가격을 설정하세요",
+        "not_a_session": "서비스나 대여에만 사용할 수 있습니다",
+        "span_invalid": "2에서 8 사이의 숫자를 입력하거나 비워 두세요"
+      }
+    },
     "crumb": "서비스 및 클래스",
     "title": "새 클래스",
     "subtitle": "한 화면에 한 섹션씩: 작성하고 계속 진행하거나, 이미 완료한 섹션으로 바로 이동하세요. 각 섹션 후에는 임시 저장됩니다.",

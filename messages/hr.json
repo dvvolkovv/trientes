@@ -8787,6 +8787,7 @@
       "PRODUCT_VARIANT_ADDED": "Varijanta dodana",
       "PRODUCT_VARIANT_UPDATED": "Varijanta ažurirana",
       "CLASS_SLOTS_CANCELLED": "Satovi otkazani za razdoblje",
+      "SESSION_SPAN_SET": "Promijenjeno je ograničenje uzastopnih termina",
       "COURSE_LESSON_ADDED": "Dodana lekcija tečaja",
       "COURSE_LESSON_UPDATED": "Uređena lekcija tečaja",
       "COURSE_LESSON_DELETED": "Uklonjena lekcija tečaja",
@@ -11460,7 +11461,13 @@
         "too_soon": "Prije nekoliko minuta je zabilježen posjet.",
         "wrong_product": "Ova je propusnica za drugi sat.",
         "not_active": "Propusnica nije aktivna.",
-        "pay_method_unavailable": "Ovaj studio ne prihvaća taj način plaćanja"
+        "pay_method_unavailable": "Ovaj studio ne prihvaća taj način plaćanja",
+        "span_unavailable": "Sljedeći termini više nisu slobodni uzastopno — odaberite kraće trajanje rezervacije."
+      },
+      "span": {
+        "title": "Koliko termina uzastopno",
+        "option": "×{count} · do {until}",
+        "chosen": "Jedna rezervacija, jedna ulaznica, ukupno {price}."
       },
       "withPass": "Upotrijebiti moju propusnicu ({pass})",
       "shareName": "Prikazati moje ime onome tko vodi sat (umjesto mog @username)",
@@ -11531,6 +11538,7 @@
         "not_booked": "Ova rezervacija nije aktivna.",
         "slot_started": "Nastava je već započela.",
         "already_moved": "Ovu ste rezervaciju već jednom pomaknuli.",
+        "span_no_move": "Rezervaciju s više uzastopnih termina nije moguće pomaknuti. Otkažite je i ponovno rezervirajte.",
         "same_slot": "To je ista nastava",
         "other_offer": "Taj termin pripada drugoj ponudi.",
         "target_cancelled": "Taj je termin otkazan.",
@@ -11542,6 +11550,7 @@
       "rescheduleHint": "Odaberite drugi termin unutar iste ponude. Vaša ulaznica ostaje ista, a posjet iz paketa ne troši se dvaput. Jedno premještanje po rezervaciji.",
       "wasMoved": "Premješteno iz drugog termina — rezervaciju je moguće premjestiti jednom.",
       "rescheduleTooLate": "Prekasno je za premještanje ove rezervacije: rok za besplatno otkazivanje je prošao. I dalje možete otkazati ili doći kako je rezervirano.",
+      "spanNoMove": "Uzastopnih termina: {count}. Takvu rezervaciju nije moguće pomaknuti — otkažite je i ponovno rezervirajte.",
       "payFailed": "Plaćanje nije prošlo — vaše je mjesto zadržano, pokušajte ponovno platiti."
     },
     "seatsAny": "Mjesta nisu ograničena",
@@ -15447,6 +15456,19 @@
     "pending": "Spremljeno bez mreže: {count}. Bit će poslano čim se veza uspostavi."
   },
   "serviceComposer": {
+    "span": {
+      "label": "Uzastopni termini u jednoj rezervaciji, do",
+      "hint": "Prazno — rezervacija je jedan termin. Broj od 2 do 8 omogućuje kupcu da uzme nekoliko slobodnih termina uzastopno kao jednu rezervaciju: jedna ulaznica, jedna cijena.",
+      "save": "Spremiti ograničenje",
+      "saved": "Spremljeno",
+      "error": {
+        "unauth": "Prijavite se prvo",
+        "forbidden": "Ne možete upravljati ovim rasporedom",
+        "offer_not_found": "Prvo postavite cijenu",
+        "not_a_session": "Samo za uslugu ili najam",
+        "span_invalid": "Unesite broj od 2 do 8 ili ostavite prazno"
+      }
+    },
     "crumb": "Usluge i satovi",
     "title": "Novi sat",
     "subtitle": "Jedan odjeljak po zaslonu: ispuniti ga i nastaviti dalje ili prijeći na bilo koji odjeljak koji je već dovršen. Skica se sprema nakon svakog odjeljka.",

@@ -8787,6 +8787,7 @@
       "PRODUCT_VARIANT_ADDED": "Varyant eklendi",
       "PRODUCT_VARIANT_UPDATED": "Varyant güncellendi",
       "CLASS_SLOTS_CANCELLED": "Bir dönem için dersler iptal edildi",
+      "SESSION_SPAN_SET": "Art arda oturum sınırı değiştirildi",
       "COURSE_LESSON_ADDED": "Kurs dersi eklendi",
       "COURSE_LESSON_UPDATED": "Kurs dersi düzenlendi",
       "COURSE_LESSON_DELETED": "Kurs dersi kaldırıldı",
@@ -11460,7 +11461,13 @@
         "too_soon": "Birkaç dakika önce bir giriş sayıldı.",
         "wrong_product": "Bu kart başka bir ders içindir.",
         "not_active": "Kart aktif değil.",
-        "pay_method_unavailable": "Bu stüdyo bu ödeme yöntemini kabul etmiyor"
+        "pay_method_unavailable": "Bu stüdyo bu ödeme yöntemini kabul etmiyor",
+        "span_unavailable": "Sonraki oturumlar artık art arda ücretsiz değil — daha kısa bir rezervasyon seçin."
+      },
+      "span": {
+        "title": "Art arda kaç oturum",
+        "option": "×{count} · {until} tarihine kadar",
+        "chosen": "Bir rezervasyon, bir bilet, toplam {price}."
       },
       "withPass": "Kartımı kullan ({pass})",
       "shareName": "Sınıfı yöneten kişiye adımı göster (@kullanıcıadım yerine)",
@@ -11531,6 +11538,7 @@
         "not_booked": "Bu rezervasyon aktif değil.",
         "slot_started": "Ders zaten başladı.",
         "already_moved": "Bu rezervasyonu zaten bir kez taşıdınız.",
+        "span_no_move": "Birden fazla art arda oturum içeren bir rezervasyon taşınamaz. İptal edin ve yeniden rezervasyon yapın.",
         "same_slot": "Bu aynı ders.",
         "other_offer": "O ders başka bir teklife ait.",
         "target_cancelled": "O ders iptal edildi.",
@@ -11542,6 +11550,7 @@
       "rescheduleHint": "Aynı tekliften başka bir ders seçin. Biletiniz değişmez ve bir geçiş ziyareti iki kez harcanmaz. Rezervasyon başına bir kez taşıma.",
       "wasMoved": "Başka bir dersten taşındı — bir rezervasyon bir kez taşınabilir.",
       "rescheduleTooLate": "Bu rezervasyonu yeniden planlamak için çok geç: ücretsiz iptal süresi geçti. Yine de iptal edebilir veya planlandığı gibi gelebilirsiniz.",
+      "spanNoMove": "Art arda oturum sayısı: {count}. Böyle bir rezervasyon taşınamaz — iptal edin ve yeniden rezervasyon yapın.",
       "payFailed": "Ödeme gerçekleşmedi — yeriniz tutuldu, tekrar ödemeyi deneyin."
     },
     "seatsAny": "Yerler sınırlı değil",
@@ -15447,6 +15456,19 @@
     "pending": "Ağ olmadan kaydedildi: {count}. Bağlantı geri gelir gelmez gönderilecekler."
   },
   "serviceComposer": {
+    "span": {
+      "label": "Tek bir rezervasyonda art arda oturum, en fazla",
+      "hint": "Boş — bir rezervasyon bir oturumdur. 2 ila 8 arasındaki bir sayı, alıcının art arda birden fazla ücretsiz oturumu tek bir rezervasyon olarak almasına izin verir: bir bilet, bir fiyat.",
+      "save": "Sınırı kaydet",
+      "saved": "Kaydedildi",
+      "error": {
+        "unauth": "Önce oturum açın",
+        "forbidden": "Bu programı yönetemezsiniz",
+        "offer_not_found": "Önce fiyatı belirleyin",
+        "not_a_session": "Yalnızca bir hizmet veya kiralama için",
+        "span_invalid": "2 ile 8 arasında bir sayı girin veya boş bırakın"
+      }
+    },
     "crumb": "Hizmetler ve dersler",
     "title": "Yeni ders",
     "subtitle": "Ekran başına bir bölüm: doldur ve devam et ya da tamamladığın herhangi bir bölüme atla. Taslak her bölümden sonra kaydedilir.",

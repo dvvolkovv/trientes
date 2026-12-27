@@ -8787,6 +8787,7 @@
       "PRODUCT_VARIANT_ADDED": "已添加变体",
       "PRODUCT_VARIANT_UPDATED": "已更新变体",
       "CLASS_SLOTS_CANCELLED": "一段时间内的课程已取消",
+      "SESSION_SPAN_SET": "连续场次限制已更改",
       "COURSE_LESSON_ADDED": "已添加课程课时",
       "COURSE_LESSON_UPDATED": "已编辑课程课时",
       "COURSE_LESSON_DELETED": "已移除课程课时",
@@ -11460,7 +11461,13 @@
         "too_soon": "几分钟前已计入一次到访。",
         "wrong_product": "该通行证适用于其他课程。",
         "not_active": "该通行证未处于有效状态",
-        "pay_method_unavailable": "该工作室不接受此支付方式"
+        "pay_method_unavailable": "该工作室不接受此支付方式",
+        "span_unavailable": "后续连续场次已不再免费——请选择更短的预约。"
+      },
+      "span": {
+        "title": "连续预约多少场次",
+        "option": "×{count} · 直到 {until}",
+        "chosen": "一次预约，一张票，总计 {price}。"
       },
       "withPass": "使用我的通行证 ({pass})",
       "shareName": "向开课者显示我的姓名（而不是我的@用户名）",
@@ -11531,6 +11538,7 @@
         "not_booked": "此预订未生效。",
         "slot_started": "该课程已开始。",
         "already_moved": "您已将此预订移动过一次。",
+        "span_no_move": "多场连续预约无法改期。请先取消再重新预约。",
         "same_slot": "那是同一堂课。",
         "other_offer": "该课程属于其他报价。",
         "target_cancelled": "该课程已被取消。",
@@ -11542,6 +11550,7 @@
       "rescheduleHint": "请选择同一报价下的另一堂课。您的票据保持不变，通行证的次数不会重复扣减。每个预订可移动一次。",
       "wasMoved": "已从其他课程移来——每个预订可移动一次。",
       "rescheduleTooLate": "现在已无法改期此预订：免费取消期限已过。你仍可取消，或按原时间到店。",
+      "spanNoMove": "连续场次：{count}。此类预约无法改期——请取消后重新预约。",
       "payFailed": "付款未成功——您的名额已保留，请重试付款。"
     },
     "seatsAny": "名额不限",
@@ -15447,6 +15456,19 @@
     "pending": "在无网络状态下已保存：{count}。连接一恢复，它们就会被发送。"
   },
   "serviceComposer": {
+    "span": {
+      "label": "一次预约中的连续场次数量，上限为",
+      "hint": "留空——一次预约为一场。输入 2 到 8 的数字，可让买家将多场连续免费场次作为一次预约：一张票，一个价格。",
+      "save": "保存限制",
+      "saved": "已保存",
+      "error": {
+        "unauth": "请先登录",
+        "forbidden": "你不能管理此日程",
+        "offer_not_found": "请先设置价格",
+        "not_a_session": "仅适用于服务或租赁项目",
+        "span_invalid": "请输入 2 到 8 的数字，或留空"
+      }
+    },
     "crumb": "服务和课程",
     "title": "新建课程",
     "subtitle": "每个页面一个部分：填写后继续，或跳转到你已完成的任何部分。每完成一个部分都会自动保存草稿。",

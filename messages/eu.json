@@ -8787,6 +8787,7 @@
       "PRODUCT_VARIANT_ADDED": "Aldaera gehitu da",
       "PRODUCT_VARIANT_UPDATED": "Aldaera eguneratu da",
       "CLASS_SLOTS_CANCELLED": "Epe batez eskolak bertan behera utzi dira",
+      "SESSION_SPAN_SET": "Jarraian egin daitezkeen saioen muga aldatu da",
       "COURSE_LESSON_ADDED": "Ikastaroko eskola gehitu da",
       "COURSE_LESSON_UPDATED": "Ikastaroko eskola editatu da",
       "COURSE_LESSON_DELETED": "Ikastaroko eskola kendu da",
@@ -11460,7 +11461,13 @@
         "too_soon": "Duela minutu gutxi zenbatu da bisita bat.",
         "wrong_product": "Bono hau beste eskola baterako da.",
         "not_active": "Bonua ez dago aktibo.",
-        "pay_method_unavailable": "Estudio honek ez du ordainketa-metodo hori onartzen"
+        "pay_method_unavailable": "Estudio honek ez du ordainketa-metodo hori onartzen",
+        "span_unavailable": "Hurrengo saioak ez daude gehiago libre jarraian — aukeratu erreserba laburrago bat."
+      },
+      "span": {
+        "title": "Zenbat saio jarraian",
+        "option": "×{count} · {until} arte",
+        "chosen": "Erreserba bat, tiketa bat, guztira {price}."
       },
       "withPass": "Erabili nire bonua ({pass})",
       "shareName": "Erakutsi nire izena eskola hau zuzentzen duenari (nire @erabiltzaile-izenaren ordez)",
@@ -11531,6 +11538,7 @@
         "not_booked": "Erreserba hau ez dago aktibo.",
         "slot_started": "Eskola dagoeneko hasi da.",
         "already_moved": "Erreserba hau behin lekuz aldatu duzu dagoeneko.",
+        "span_no_move": "Hainbat saio jarraian dituen erreserba ezin da aldatu. Utzi bertan behera eta egin beste erreserba bat.",
         "same_slot": "Eskola bera da.",
         "other_offer": "Eskola hori beste eskaintza batekoa da.",
         "target_cancelled": "Eskola hori bertan behera utzi da.",
@@ -11542,6 +11550,7 @@
       "rescheduleHint": "Aukeratu eskaintza bereko beste eskola bat. Zure tiketa bera izango da, eta bonuko bisita ez da birritan zenbatuko. Erreserba bakoitza behin mugitu daiteke.",
       "wasMoved": "Beste eskola batetik mugitu da — erreserba behin mugitu daiteke.",
       "rescheduleTooLate": "Berandu da erreserba hau mugitzeko: doako ezeztatze-epea igaro da. Hala ere, bertan behera utz dezakezu, edo agertu zaitez erreserbatuta daukazun bezala.",
+      "spanNoMove": "Saio jarraian: {count}. Halako erreserba ezin da aldatu — utzi bertan behera eta egin beste erreserba bat.",
       "payFailed": "Ordainketa ez da ondo egin — zure lekua gordeta dago, saiatu berriro ordaintzen."
     },
     "seatsAny": "Plaza kopurua ez dago mugatuta",
@@ -15447,6 +15456,19 @@
     "pending": "Sarearik gabe gordeta: {count}. Konexioa itzultzen bezain laster bidaliko dira."
   },
   "serviceComposer": {
+    "span": {
+      "label": "Erreserba bakarrean saio jarraian, gehienez",
+      "hint": "Hutsik — erreserba bakoitza saio bakarra da. 2 eta 8 arteko zenbaki batek erosleari aukera ematen dio libre dauden hainbat saio jarraian erreserba bakar gisa hartzeko: tiketa bat, prezio bat.",
+      "save": "Gorde muga",
+      "saved": "Gordeta",
+      "error": {
+        "unauth": "Hasi saioa lehenik",
+        "forbidden": "Ezin duzu ordutegi hau kudeatu",
+        "offer_not_found": "Ezarri prezioa lehenik",
+        "not_a_session": "Zerbitzu edo alokairu baterako bakarrik",
+        "span_invalid": "Sartu 2 eta 8 arteko zenbaki bat, edo utzi hutsik"
+      }
+    },
     "crumb": "Zerbitzuak eta eskolak",
     "title": "Eskola berria",
     "subtitle": "Atal bat pantaila bakoitzean: bete eta jarraitu, edo egin duzun edozein atalera joan. Zirriborroa atal bakoitzaren ondoren gordetzen da.",

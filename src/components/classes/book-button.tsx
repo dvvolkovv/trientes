@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { bookClassSlot } from "@/app/actions/classes";
 import { runPayFlow } from "@/components/product/pay-flow";
-import { ADMIN_BUTTON, ADMIN_BUTTON_SECONDARY } from "@/lib/admin-ui";
+import { ADMIN_BUTTON, ADMIN_BUTTON_SECONDARY, ADMIN_PILL, adminChoiceLook } from "@/lib/admin-ui";
 
 /**
  * «Записаться» у строки расписания.
@@ -34,6 +34,7 @@ export function BookSlotButton({
   canPayOnline = false,
   canPayCash = true,
   priceLabel = null,
+  spans = [],
 }: {
   slotId: string;
   locale: string;
@@ -51,6 +52,11 @@ export function BookSlotButton({
    * показать то, чего нет, ничего не даёт (правило BI).
    */
   canShareName?: boolean;
+  /**
+   * Длины на выбор (слайс JM): сколько сеансов подряд взять одной записью. Подписи и цены
+   * считает сервер — правило одно (`availableSpan`). Один вариант — выбора нет вовсе.
+   */
+  spans?: { n: number; label: string; priceLabel: string }[];
 }) {
   const t = useTranslations("classes");
   const tPay = useTranslations("products.buyNow");
@@ -58,6 +64,9 @@ export function BookSlotButton({
   const [error, setError] = useState<string | null>(null);
   const [passId, setPassId] = useState(passes[0]?.id ?? "");
   const [shareName, setShareName] = useState(false);
+  const [span, setSpan] = useState(1);
+  const chosen = spans.find((o) => o.n === span) ?? null;
+  const price = chosen?.priceLabel ?? priceLabel;
   const [pending, start] = useTransition();
 
   if (disabledReason) {
@@ -72,6 +81,7 @@ export function BookSlotButton({
         passId: mode === "pass" ? passId : null,
         shareName,
         payMethod: mode === "pass" ? null : mode === "online" ? "ONLINE" : "CASH",
+        span: mode === "pass" ? 1 : span,
       });
       if (!r.ok) {
         setError(r.reason);
@@ -99,6 +109,27 @@ export function BookSlotButton({
 
   return (
     <div className="space-y-2">
+      {spans.length > 1 ? (
+        <div>
+          <span className="mb-1 block text-[12.5px] text-muted">{t("book.span.title")}</span>
+          <div className="flex flex-wrap gap-2">
+            {spans.map((o) => (
+              <button
+                key={o.n}
+                type="button"
+                className={`${ADMIN_PILL} ${adminChoiceLook(null, span === o.n).className}`}
+                aria-pressed={span === o.n}
+                onClick={() => setSpan(o.n)}
+              >
+                {o.label}
+              </button>
+            ))}
+          </div>
+          {chosen && span > 1 ? (
+            <p className="mt-1 text-[12px] text-muted">{t("book.span.chosen", { price: chosen.priceLabel })}</p>
+          ) : null}
+        </div>
+      ) : null}
       {/* Согласие показать преподавателю имя (слайс FL). Умолчание — нет: это opt-in, и
           отозвать его человек может всегда у своей записи в кабинете. */}
       {canShareName ? (
@@ -115,7 +146,7 @@ export function BookSlotButton({
       {canPayOnline ? (
         <>
           <button type="button" className={ADMIN_BUTTON} disabled={pending} onClick={() => book("online")}>
-            {pending ? t("book.sending") : t("book.payOnline", { price: priceLabel ?? "" })}
+            {pending ? t("book.sending") : t("book.payOnline", { price: price ?? "" })}
           </button>
           {canPayCash ? (
             <button type="button" className={ADMIN_BUTTON_SECONDARY} disabled={pending} onClick={() => book("cash")}>

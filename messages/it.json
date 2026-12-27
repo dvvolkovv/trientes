@@ -8787,6 +8787,7 @@
       "PRODUCT_VARIANT_ADDED": "Variante aggiunta",
       "PRODUCT_VARIANT_UPDATED": "Variante aggiornata",
       "CLASS_SLOTS_CANCELLED": "Lezioni annullate per un periodo",
+      "SESSION_SPAN_SET": "Limite di sessioni consecutive modificato",
       "COURSE_LESSON_ADDED": "Lezione del corso aggiunta",
       "COURSE_LESSON_UPDATED": "Lezione del corso modificata",
       "COURSE_LESSON_DELETED": "Lezione del corso rimossa",
@@ -11460,7 +11461,13 @@
         "too_soon": "Un ingresso è stato conteggiato pochi minuti fa.",
         "wrong_product": "Questo abbonamento è per un'altra lezione.",
         "not_active": "L'abbonamento non è attivo.",
-        "pay_method_unavailable": "Questo studio non accetta quel metodo di pagamento"
+        "pay_method_unavailable": "Questo studio non accetta quel metodo di pagamento",
+        "span_unavailable": "Le prossime sessioni non sono più libere di seguito — scegli una prenotazione più breve."
+      },
+      "span": {
+        "title": "Quante sessioni consecutive",
+        "option": "×{count} · fino al {until}",
+        "chosen": "Una prenotazione, un biglietto, totale {price}."
       },
       "withPass": "Usa il mio abbonamento ({pass})",
       "shareName": "Mostra il mio nome a chi tiene la lezione (invece del mio @username)",
@@ -11531,6 +11538,7 @@
         "not_booked": "Questa prenotazione non è attiva.",
         "slot_started": "La lezione è già iniziata.",
         "already_moved": "Hai già spostato questa prenotazione una volta.",
+        "span_no_move": "Una prenotazione di più sessioni consecutive non può essere spostata. Annullala e prenota di nuovo.",
         "same_slot": "È la stessa lezione.",
         "other_offer": "Quella lezione appartiene a un'altra offerta.",
         "target_cancelled": "Quella lezione è stata annullata.",
@@ -11542,6 +11550,7 @@
       "rescheduleHint": "Scegli un'altra lezione della stessa offerta. Il tuo biglietto resta lo stesso e una visita dell'abbonamento non viene scalata due volte. Un solo spostamento per prenotazione.",
       "wasMoved": "Spostata da un'altra lezione — una prenotazione può essere spostata una volta.",
       "rescheduleTooLate": "Troppo tardi per spostare questa prenotazione: il periodo di annullamento gratuito è scaduto. Puoi ancora annullare o presentarti come da prenotazione.",
+      "spanNoMove": "Sessioni consecutive: {count}. Una prenotazione così non può essere spostata — annullala e prenota di nuovo.",
       "payFailed": "Il pagamento non è andato a buon fine — il tuo posto è tenuto, prova a pagare di nuovo."
     },
     "seatsAny": "Posti non limitati",
@@ -15447,6 +15456,19 @@
     "pending": "Salvati senza rete: {count}. Verranno inviati non appena la connessione tornerà."
   },
   "serviceComposer": {
+    "span": {
+      "label": "Sessioni consecutive in una prenotazione, fino a",
+      "hint": "Vuoto — una prenotazione è una sola sessione. Un numero da 2 a 8 permette all’acquirente di prendere più sessioni libere di seguito come un’unica prenotazione: un biglietto, un prezzo.",
+      "save": "Salva il limite",
+      "saved": "Salvato",
+      "error": {
+        "unauth": "Accedi prima",
+        "forbidden": "Non puoi gestire questo orario",
+        "offer_not_found": "Imposta prima il prezzo",
+        "not_a_session": "Solo per un servizio o un noleggio",
+        "span_invalid": "Inserisci un numero da 2 a 8, oppure lascia vuoto"
+      }
+    },
     "crumb": "Servizi e lezioni",
     "title": "Nuova lezione",
     "subtitle": "Una sezione per schermata: compilala e prosegui, oppure salta a qualsiasi sezione che hai già completato. La bozza viene salvata dopo ogni sezione.",

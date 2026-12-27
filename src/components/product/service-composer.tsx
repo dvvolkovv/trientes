@@ -6,7 +6,7 @@ import { useMemo, useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
 import { createProduct, publishPreflight, updateProduct } from "@/app/actions/products";
 import { saveOffer } from "@/app/actions/offers";
-import { createClassSlots } from "@/app/actions/classes";
+import { createClassSlots, setSessionSpan } from "@/app/actions/classes";
 import { AttributesSection, CategoryTiles, NameSection, PhotosSection, RubricSection, TextSection, useProductMedia } from "@/components/product/sections";
 import { MediaRightsConsent } from "@/components/media/rights-consent";
 import { PublishPanel, type SimilarRow } from "@/components/product/publish-panel";
@@ -41,6 +41,7 @@ import {
   ADMIN_TOGGLE_OFF,
   ADMIN_TOGGLE_ON,
   adminChoiceLook,
+  saveButtonClass,
 } from "@/lib/admin-ui";
 import { INPUT, LABEL } from "@/components/product/form-ui";
 
@@ -110,6 +111,7 @@ export function ServiceComposer({
   draft,
   offerBase,
   payAtEntry: payAtEntryInitial,
+  spanMax = null,
   futureSlots,
   week,
   imageAi,
@@ -129,6 +131,8 @@ export function ServiceComposer({
   /** Начальные значения предложения: уже заведённого или умолчания (`emptyOfferInitial`). */
   offerBase: OfferInitial;
   payAtEntry: boolean;
+  /** Сколько сеансов подряд покупатель вправе взять одной записью (слайс JM); пусто — выбора нет. */
+  spanMax?: number | null;
   /** Будущие занятия этого предложения и неделя одной строкой — по живым слотам. */
   futureSlots: number;
   week: WeekRow[];
@@ -659,6 +663,9 @@ export function ServiceComposer({
                       setSessionLen={setSessionLen}
                     />
                   ) : null}
+                  {s.key === "when" && isService && passport ? (
+                    <SpanMaxField companyId={companyId} productId={passport.id} initial={spanMax} />
+                  ) : null}
 
                   {s.key === "pay" && sold ? (
                     <>
@@ -1186,6 +1193,50 @@ function PassTerms({
       ) : (
         <p className="text-[12.5px] text-muted">{t("pass.noClasses")}</p>
       )}
+    </div>
+  );
+}
+
+/**
+ * «Сколько сеансов подряд можно взять одной записью» (слайс JM). Своя кнопка, а не часть
+ * сохранения окон: предел меняют и тогда, когда расписание уже стоит. Пусто — выбора длины
+ * нет, покупатель берёт один сеанс.
+ */
+function SpanMaxField({ companyId, productId, initial }: { companyId: string; productId: string; initial: number | null }) {
+  const t = useTranslations("serviceComposer");
+  const [value, setValue] = useState(initial ? String(initial) : "");
+  const [saved, setSaved] = useState(initial ? String(initial) : "");
+  const [error, setError] = useState<string | null>(null);
+  const [pending, start] = useTransition();
+  const dirty = value.trim() !== saved;
+  return (
+    <div className="mt-4 space-y-2 border-t border-hairline pt-4">
+      <label className="block max-w-[320px]">
+        <span className={LABEL}>{t("span.label")}</span>
+        <input className={`${INPUT} num`} inputMode="numeric" value={value} onChange={(e) => setValue(e.target.value)} placeholder="—" />
+        <span className="mt-1 block text-[12.5px] text-muted">{t("span.hint")}</span>
+      </label>
+      <button
+        type="button"
+        className={saveButtonClass(dirty)}
+        disabled={pending || !dirty}
+        onClick={() =>
+          start(async () => {
+            setError(null);
+            const r = await setSessionSpan({ companyId, productId, max: value });
+            if (!r.ok) {
+              setError(r.reason);
+              return;
+            }
+            const v = r.max ? String(r.max) : "";
+            setValue(v);
+            setSaved(v);
+          })
+        }
+      >
+        {dirty ? t("span.save") : t("span.saved")}
+      </button>
+      {error ? <p className="text-[12.5px] text-down">{t(`span.error.${error}` as never)}</p> : null}
     </div>
   );
 }

@@ -39,6 +39,11 @@ function freeUntilLabel(at: Date | null, timezone: string, locale: string): stri
   return fmt.format(at);
 }
 
+/** Конец записи для подписи длины (слайс JM): только часы, в поясе места. */
+function hourLabel(at: Date, timezone: string, locale: string): string {
+  return new Intl.DateTimeFormat(intlLocale(locale), { timeZone: timezone, hour: "2-digit", minute: "2-digit", hour12: false }).format(at);
+}
+
 export async function ClassSchedule({
   productId,
   slug,
@@ -321,6 +326,11 @@ export async function ClassSchedule({
                       canPayOnline={slot.canPayOnline}
                       canPayCash={slot.canPayCash}
                       priceLabel={`${slot.price} ${slot.currency}`}
+                      spans={slot.spans.map((o) => ({
+                        n: o.n,
+                        label: t("book.span.option", { count: o.n, until: hourLabel(o.endsAt, slot.timezone, locale) }),
+                        priceLabel: `${o.price} ${slot.currency}`,
+                      }))}
                     />
                   )}
                 </div>

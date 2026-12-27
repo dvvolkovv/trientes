@@ -341,8 +341,10 @@ export function capacityFromAttributes(attributes: unknown): number | null {
  * сама запись (место, услуга), и сеанс это одна единица. Чек пишет это количеством
  * строки, цену за единицу — как есть: касса сверяет её с витринной (CK).
  */
-export function sessionUnits(unit: string | null | undefined, startsAt: Date, endsAt: Date): number {
-  if (unit !== "hour") return 1;
+export function sessionUnits(unit: string | null | undefined, startsAt: Date, endsAt: Date, span: number = 1): number {
+  // Склеенная запись на N сеансов (слайс JM): «за услугу» — это N услуг, а «за час» и так
+  // считается по длине, которая уже растянута до конца последнего сеанса.
+  if (unit !== "hour") return span > 1 ? span : 1;
   const hours = (endsAt.getTime() - startsAt.getTime()) / 3_600_000;
   return hours > 0 ? Math.round(hours * 100) / 100 : 1;
 }

@@ -8787,6 +8787,7 @@
       "PRODUCT_VARIANT_ADDED": "Varian ditambahkan",
       "PRODUCT_VARIANT_UPDATED": "Varian diperbarui",
       "CLASS_SLOTS_CANCELLED": "Kelas dibatalkan untuk suatu periode",
+      "SESSION_SPAN_SET": "Batas sesi berturut-turut diubah",
       "COURSE_LESSON_ADDED": "Pelajaran kursus ditambahkan",
       "COURSE_LESSON_UPDATED": "Pelajaran kursus diedit",
       "COURSE_LESSON_DELETED": "Pelajaran kursus dihapus",
@@ -11460,7 +11461,13 @@
         "too_soon": "Kunjungan telah dihitung beberapa menit yang lalu.",
         "wrong_product": "Paket kunjungan ini untuk kelas lain.",
         "not_active": "Paket kunjungan tidak aktif.",
-        "pay_method_unavailable": "Studio ini tidak menerima metode pembayaran tersebut"
+        "pay_method_unavailable": "Studio ini tidak menerima metode pembayaran tersebut",
+        "span_unavailable": "Sesi berikutnya tidak lagi gratis berturut-turut — pilih pemesanan yang lebih singkat."
+      },
+      "span": {
+        "title": "Berapa sesi berturut-turut",
+        "option": "×{count} · sampai {until}",
+        "chosen": "Satu pemesanan, satu tiket, total {price}."
       },
       "withPass": "Gunakan paket kunjungan saya ({pass})",
       "shareName": "Tampilkan nama saya kepada pengelola kelas (bukan @username saya)",
@@ -11531,6 +11538,7 @@
         "not_booked": "Pemesanan ini tidak aktif.",
         "slot_started": "Kelas sudah dimulai.",
         "already_moved": "Anda sudah memindahkan pemesanan ini sekali.",
+        "span_no_move": "Pemesanan beberapa sesi berturut-turut tidak dapat dipindahkan. Batalkan dan pesan lagi.",
         "same_slot": "Itu adalah kelas yang sama.",
         "other_offer": "Kelas itu termasuk dalam penawaran lain.",
         "target_cancelled": "Kelas itu telah dibatalkan.",
@@ -11542,6 +11550,7 @@
       "rescheduleHint": "Pilih kelas lain dari penawaran yang sama. Tiket Anda tetap sama, dan satu kunjungan dari paket tidak terpakai dua kali. Satu kali pindah per pemesanan.",
       "wasMoved": "Dipindahkan dari kelas lain — satu pemesanan hanya dapat dipindahkan sekali.",
       "rescheduleTooLate": "Terlambat untuk memindahkan pemesanan ini: periode pembatalan gratis sudah lewat. Anda masih bisa membatalkan, atau datang sesuai jadwal.",
+      "spanNoMove": "Sesi berturut-turut: {count}. Pemesanan seperti ini tidak dapat dipindahkan — batalkan dan pesan lagi.",
       "payFailed": "Pembayaran tidak berhasil diproses — tempat Anda sudah disimpan, coba bayar lagi."
     },
     "seatsAny": "Tempat tidak dibatasi",
@@ -15447,6 +15456,19 @@
     "pending": "Disimpan tanpa jaringan: {count}. Data akan dikirim segera setelah koneksi kembali."
   },
   "serviceComposer": {
+    "span": {
+      "label": "Sesi berturut-turut dalam satu pemesanan, hingga",
+      "hint": "Kosong — satu pemesanan adalah satu sesi. Angka dari 2 sampai 8 memungkinkan pembeli mengambil beberapa sesi gratis berturut-turut sebagai satu pemesanan: satu tiket, satu harga.",
+      "save": "Simpan batas",
+      "saved": "Disimpan",
+      "error": {
+        "unauth": "Masuk terlebih dahulu",
+        "forbidden": "Anda tidak dapat mengelola jadwal ini",
+        "offer_not_found": "Atur harga terlebih dahulu",
+        "not_a_session": "Hanya untuk layanan atau sewa",
+        "span_invalid": "Masukkan angka dari 2 sampai 8, atau biarkan kosong"
+      }
+    },
     "crumb": "Layanan dan kelas",
     "title": "Kelas baru",
     "subtitle": "Satu bagian per layar: isi lalu lanjutkan, atau lompat ke bagian mana pun yang sudah Anda isi. Draf disimpan setelah setiap bagian.",

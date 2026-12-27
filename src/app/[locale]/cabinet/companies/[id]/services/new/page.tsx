@@ -96,7 +96,7 @@ export default async function NewServicePage({
       draft
         ? prisma.productOffer.findUnique({
             where: { companyId_productId: { companyId: company.id, productId: draft.id } },
-            select: { payAtEntry: true },
+            select: { payAtEntry: true, sessionMaxSpan: true },
           })
         : null,
       draft
@@ -163,6 +163,7 @@ export default async function NewServicePage({
           }
           offerBase={offerBase}
           payAtEntry={payAtEntryRow?.payAtEntry ?? true}
+          spanMax={payAtEntryRow?.sessionMaxSpan ?? null}
           futureSlots={slots.length}
           week={weekSummary(slots, { mergeTouching: sessionKind(kind) })}
           imageAi={imageAiEnabled() ? { remaining: imageRemaining } : null}

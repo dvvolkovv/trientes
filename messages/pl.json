@@ -8787,6 +8787,7 @@
       "PRODUCT_VARIANT_ADDED": "Dodano wariant",
       "PRODUCT_VARIANT_UPDATED": "Zaktualizowano wariant",
       "CLASS_SLOTS_CANCELLED": "Odwołano zajęcia w danym okresie",
+      "SESSION_SPAN_SET": "Zmieniono limit zajęć pod rząd",
       "COURSE_LESSON_ADDED": "Dodano lekcję kursu",
       "COURSE_LESSON_UPDATED": "Edytowano lekcję kursu",
       "COURSE_LESSON_DELETED": "Usunięto lekcję kursu",
@@ -11460,7 +11461,13 @@
         "too_soon": "Przed chwilą zostało już policzone jedno wejście.",
         "wrong_product": "Ten karnet jest na inne zajęcia.",
         "not_active": "Karnet nie jest aktywny.",
-        "pay_method_unavailable": "To studio nie przyjmuje tej metody płatności"
+        "pay_method_unavailable": "To studio nie przyjmuje tej metody płatności",
+        "span_unavailable": "Następne zajęcia nie są już wolne pod rząd — wybierz krótszą rezerwację."
+      },
+      "span": {
+        "title": "Ile zajęć pod rząd",
+        "option": "×{count} · do {until}",
+        "chosen": "Jedna rezerwacja, jeden bilet, razem {price}."
       },
       "withPass": "Użyj mojego karnetu ({pass})",
       "shareName": "Pokaż moje imię prowadzącemu zajęcia (zamiast mojego @username)",
@@ -11531,6 +11538,7 @@
         "not_booked": "Ta rezerwacja nie jest aktywna.",
         "slot_started": "Zajęcia już się rozpoczęły.",
         "already_moved": "Ta rezerwacja została już raz przeniesiona.",
+        "span_no_move": "Rezerwacji kilku zajęć pod rząd nie można przenieść. Anuluj ją i zarezerwuj ponownie.",
         "same_slot": "To są te same zajęcia.",
         "other_offer": "Te zajęcia należą do innej oferty.",
         "target_cancelled": "Te zajęcia zostały odwołane.",
@@ -11542,6 +11550,7 @@
       "rescheduleHint": "Wybierz inne zajęcia w ramach tej samej oferty. Twój bilet pozostaje ten sam i wizyta z karnetu nie zostanie policzona podwójnie. Jedno przeniesienie na rezerwację.",
       "wasMoved": "Przeniesiono z innych zajęć — rezerwację można przenieść tylko raz.",
       "rescheduleTooLate": "Za późno, żeby przenieść tę rezerwację: darmowe anulowanie już minęło. Nadal możesz anulować albo przyjść na pierwotny termin.",
+      "spanNoMove": "Zajęcia pod rząd: {count}. Taka rezerwacja nie może być przeniesiona — anuluj ją i zarezerwuj ponownie.",
       "payFailed": "Płatność nie przeszła — Twoje miejsce jest zarezerwowane, spróbuj zapłacić ponownie."
     },
     "seatsAny": "Liczba miejsc nieograniczona",
@@ -15447,6 +15456,19 @@
     "pending": "Zapisane bez sieci: {count}. Zostaną wysłane, jak tylko połączenie wróci."
   },
   "serviceComposer": {
+    "span": {
+      "label": "Zajęcia pod rząd w jednej rezerwacji, maksymalnie",
+      "hint": "Puste — rezerwacja to jedne zajęcia. Liczba od 2 do 8 pozwala kupującemu zarezerwować kilka wolnych zajęć pod rząd jako jedną rezerwację: jeden bilet, jedna cena.",
+      "save": "Zapisz limit",
+      "saved": "Zapisano",
+      "error": {
+        "unauth": "Najpierw się zaloguj",
+        "forbidden": "Nie możesz zarządzać tym grafikiem",
+        "offer_not_found": "Najpierw ustaw cenę",
+        "not_a_session": "Tylko dla usługi lub wynajmu",
+        "span_invalid": "Wpisz liczbę od 2 do 8 albo zostaw puste"
+      }
+    },
     "crumb": "Usługi i zajęcia",
     "title": "Nowe zajęcia",
     "subtitle": "Jedna sekcja na ekran: wypełnij ją i przejdź dalej albo przejdź do dowolnej ukończonej sekcji. Szkic jest zapisywany po każdej sekcji.",

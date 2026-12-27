@@ -8787,6 +8787,7 @@
       "PRODUCT_VARIANT_ADDED": "Variant pridaný",
       "PRODUCT_VARIANT_UPDATED": "Variant aktualizovaný",
       "CLASS_SLOTS_CANCELLED": "Hodiny zrušené na obdobie",
+      "SESSION_SPAN_SET": "Limit po sebe idúcich stretnutí zmenený",
       "COURSE_LESSON_ADDED": "Pridaná lekcia kurzu",
       "COURSE_LESSON_UPDATED": "Upravená lekcia kurzu",
       "COURSE_LESSON_DELETED": "Odstránená lekcia kurzu",
@@ -11460,7 +11461,13 @@
         "too_soon": "Pred niekoľkými minútami bola započítaná návšteva.",
         "wrong_product": "Táto permanentka je pre iný kurz.",
         "not_active": "Permanentka nie je aktívna.",
-        "pay_method_unavailable": "Toto štúdio túto platobnú metódu neprijíma"
+        "pay_method_unavailable": "Toto štúdio túto platobnú metódu neprijíma",
+        "span_unavailable": "Ďalšie stretnutia už nie sú voľné po sebe — vyberte kratšiu rezerváciu."
+      },
+      "span": {
+        "title": "Koľko stretnutí po sebe",
+        "option": "×{count} · do {until}",
+        "chosen": "Jedna rezervácia, jeden lístok, spolu {price}."
       },
       "withPass": "Použiť moju permanentku ({pass})",
       "shareName": "Zobraziť moje meno tomu, kto vedie hodinu (namiesto môjho @username)",
@@ -11531,6 +11538,7 @@
         "not_booked": "Táto rezervácia nie je aktívna.",
         "slot_started": "Hodina sa už začala.",
         "already_moved": "Túto rezerváciu ste už raz presunuli.",
+        "span_no_move": "Rezerváciu viacerých stretnutí po sebe nemožno presunúť. Zrušte ju a rezervujte znova.",
         "same_slot": "To je tá istá hodina.",
         "other_offer": "Tá hodina patrí k inej ponuke.",
         "target_cancelled": "Tá hodina bola zrušená.",
@@ -11542,6 +11550,7 @@
       "rescheduleHint": "Vyberte si inú hodinu z tej istej ponuky. Váš lístok zostáva rovnaký a návšteva z permanentky sa neodpočíta dvakrát. Jeden presun na rezerváciu.",
       "wasMoved": "Presunuté z inej hodiny — rezerváciu možno presunúť raz.",
       "rescheduleTooLate": "Príliš neskoro na presun tejto rezervácie: lehota na bezplatné zrušenie už uplynula. Stále ju môžete zrušiť alebo prísť podľa rezervácie.",
+      "spanNoMove": "Stretnutia po sebe: {count}. Takúto rezerváciu nemožno presunúť — zrušte ju a rezervujte znova.",
       "payFailed": "Platba neprešla — vaše miesto je rezervované, skúste zaplatiť znova."
     },
     "seatsAny": "Miesta nie sú obmedzené",
@@ -15447,6 +15456,19 @@
     "pending": "Uložené bez siete: {count}. Odošlú sa hneď, ako bude pripojenie obnovené."
   },
   "serviceComposer": {
+    "span": {
+      "label": "Stretnutia po sebe v jednej rezervácii, do",
+      "hint": "Prázdne — rezervácia je jedno stretnutie. Číslo od 2 do 8 umožní kupujúcemu vziať si niekoľko voľných stretnutí po sebe ako jednu rezerváciu: jeden lístok, jedna cena.",
+      "save": "Uložiť limit",
+      "saved": "Uložené",
+      "error": {
+        "unauth": "Najprv sa prihláste",
+        "forbidden": "Tento rozvrh nemôžete spravovať",
+        "offer_not_found": "Najprv nastavte cenu",
+        "not_a_session": "Len pre službu alebo prenájom",
+        "span_invalid": "Zadajte číslo od 2 do 8 alebo nechajte pole prázdne"
+      }
+    },
     "crumb": "Služby a lekcie",
     "title": "Nová lekcia",
     "subtitle": "Jedna sekcia na obrazovke: vyplňte ju a pokračujte, alebo preskočte na ľubovoľnú už hotovú sekciu. Koncept sa ukladá po každej sekcii.",

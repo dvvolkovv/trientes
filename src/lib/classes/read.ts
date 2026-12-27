@@ -12,6 +12,7 @@ import { SELLABLE_OFFER, offerVisible } from "@/lib/products/offers-rules";
 import { instructorNamed } from "@/lib/specialists/company-link";
 import { specialistDisplayName } from "@/lib/specialists/read";
 import { PUBLIC_SLOTS_SHOWN, seatsLeft, sessionPrice, sessionUnits } from "@/lib/classes/rules";
+import { availableSpan, spanChain } from "@/lib/classes/span";
 import { payMethodsFor } from "@/lib/classes/payment";
 import { livePlatformLabel, liveUrlOf, opensMinutesOf } from "@/lib/classes/live";
 import { attrValueOf, pickAttributes } from "@/lib/products/variants";
@@ -87,6 +88,11 @@ export type PublicSlot = {
   canPayOnline: boolean;
   /** Принимает ли продавец оплату на входе (слайс IY). */
   canPayCash: boolean;
+  /**
+   * Длины на выбор (слайс JM): сколько сеансов подряд можно взять с этого, конец и цена
+   * каждой. Один вариант — выбора нет (продавец не разрешил или соседи заняты).
+   */
+  spans: { n: number; endsAt: Date; price: number }[];
 };
 
 const SLOT_SELECT = {
@@ -104,6 +110,9 @@ const SLOT_SELECT = {
   status: true,
   instructorUserId: true,
   room: true,
+  spanCount: true,
+  mergedIntoId: true,
+  pointId: true,
   point: { select: { id: true, name: true, city: true, status: true, suspendedAt: true, deletedAt: true } },
   instructor: {
     select: {
@@ -135,6 +144,7 @@ const SLOT_SELECT = {
       /** Режим цены (ER): у договорной платить по позиции нечего (слайс FZ). */
       priceMode: true,
       payAtEntry: true,
+      sessionMaxSpan: true,
       company: {
         select: {
           id: true,
@@ -219,6 +229,48 @@ export async function readProductSchedule(
     : [];
   const waitingOf = new Map(waitingRows.map((w) => [w.slotId, w._count._all]));
 
+  // Соседи для склейки (слайс JM) — одним запросом на все предложения с выбором длины:
+  // цепочка может уходить за пределы показанных строк.
+  const spanOffers = [...new Set(rows.filter((r) => (r.offer.sessionMaxSpan ?? 0) > 1).map((r) => r.offerId))];
+  const spanPool = spanOffers.length
+    ? await prisma.classSlot.findMany({
+        where: { offerId: { in: spanOffers }, status: "SCHEDULED", mergedIntoId: null, startsAt: { gt: now } },
+        orderBy: [{ startsAt: "asc" }],
+        take: 2000,
+        select: {
+          id: true,
+          offerId: true,
+          startsAt: true,
+          endsAt: true,
+          timezone: true,
+          pointId: true,
+          room: true,
+          instructorUserId: true,
+          online: true,
+          capacity: true,
+          bookedSeats: true,
+          status: true,
+          spanCount: true,
+          mergedIntoId: true,
+        },
+      })
+    : [];
+  const spansOf = (r: (typeof rows)[number]): { n: number; endsAt: Date; price: number }[] => {
+    const one = { n: 1, endsAt: r.endsAt, price: sessionPrice(Number(r.offer.price), sessionUnits(r.offer.unit, r.startsAt, r.endsAt, r.spanCount)) };
+    const max = r.offer.sessionMaxSpan ?? null;
+    if (!max || max < 2) return [one];
+    const pool = spanPool.filter((p) => p.offerId === r.offerId);
+    const avail = availableSpan(r, pool, max);
+    const out = [one];
+    for (let n = 2; n <= avail; n += 1) {
+      const chain = spanChain(r, pool, n);
+      if (!chain) break;
+      const end = chain[chain.length - 1].endsAt;
+      out.push({ n, endsAt: end, price: sessionPrice(Number(r.offer.price), sessionUnits(r.offer.unit, r.startsAt, end, n)) });
+    }
+    return out;
+  };
+
   const slots = rows
     .filter((r) => offerVisible(r.offer, r.offer.company, r.offer.product))
     // Зал, снятый надзором или удалённый, занятие не представляет: место названо было бы
@@ -240,7 +292,7 @@ export async function readProductSchedule(
         companyName: r.offer.company.displayName,
         logoUrl: r.offer.company.logoUrl,
         // Цена сеанса (JF): у аренды «за час» двухчасовой сеанс стоит две цены часа.
-        price: sessionPrice(Number(r.offer.price), sessionUnits(r.offer.unit, r.startsAt, r.endsAt)),
+        price: sessionPrice(Number(r.offer.price), sessionUnits(r.offer.unit, r.startsAt, r.endsAt, r.spanCount)),
         currency: r.offer.currency,
         unit: r.offer.unit,
         startsAt: r.startsAt,
@@ -271,6 +323,7 @@ export async function readProductSchedule(
         providerCancelTerms: r.offer.providerCancelTerms,
         cancelPolicy: r.offer.cancelPolicy,
         waiting: waitingOf.get(r.id) ?? 0,
+        spans: spansOf(r),
         // Можно ли заплатить онлайн (слайс FZ). Правило одно (`payMethodsFor`) на экран и
         // на действие: вторая копия в браузере разошлась бы с первой.
         ...(() => {
@@ -279,7 +332,7 @@ export async function readProductSchedule(
               r.offer.priceMode === "NEGOTIABLE" || r.offer.priceMode === "ON_REQUEST"
                 ? null
                 : {
-                    amount: sessionPrice(Number(r.offer.price), sessionUnits(r.offer.unit, r.startsAt, r.endsAt)),
+                    amount: sessionPrice(Number(r.offer.price), sessionUnits(r.offer.unit, r.startsAt, r.endsAt, r.spanCount)),
                     currency: r.offer.currency,
                   },
             payLink: r.offer.company.payLink,
@@ -331,6 +384,9 @@ export async function readCompanySchedule(
   const rows = await prisma.classSlot.findMany({
     where: {
       companyId,
+      // Поглощённый склейкой сеанс (слайс JM) — часть чужой записи, а не отменённое
+      // занятие: продавцу его не показываем, иначе он читался бы как отмена.
+      mergedIntoId: null,
       startsAt: { gte: opts.from ?? new Date(Date.now() - 24 * 3600 * 1000) },
       ...(opts.onlyMineUserId ? { instructorUserId: opts.onlyMineUserId } : {}),
       ...(opts.scope.length > 0 ? { pointId: { in: [...opts.scope] } } : {}),
@@ -530,6 +586,7 @@ export async function readMyBookings(userId: string, take = 50) {
           liveUrl: true,
           capacity: true,
           bookedSeats: true,
+          spanCount: true,
           point: { select: { id: true, name: true, city: true } },
           product: { select: BOOKING_PRODUCT_SELECT },
           // Преподаватель (слайс FK): его имя и дверь «написать» открываются двумя

@@ -8787,6 +8787,7 @@
       "PRODUCT_VARIANT_ADDED": "Variante añadida",
       "PRODUCT_VARIANT_UPDATED": "Variante actualizada",
       "CLASS_SLOTS_CANCELLED": "Clases canceladas por un período",
+      "SESSION_SPAN_SET": "Se cambió el límite de sesiones seguidas",
       "COURSE_LESSON_ADDED": "Lección del curso agregada",
       "COURSE_LESSON_UPDATED": "Lección del curso editada",
       "COURSE_LESSON_DELETED": "Lección del curso eliminada",
@@ -11460,7 +11461,13 @@
         "too_soon": "Se contó una visita hace unos minutos.",
         "wrong_product": "Este pase es para otra clase.",
         "not_active": "El pase no está activo.",
-        "pay_method_unavailable": "Este estudio no acepta ese método de pago"
+        "pay_method_unavailable": "Este estudio no acepta ese método de pago",
+        "span_unavailable": "Las siguientes sesiones ya no están libres seguidas: elige una reserva más corta."
+      },
+      "span": {
+        "title": "Cuántas sesiones seguidas",
+        "option": "×{count} · hasta {until}",
+        "chosen": "Una reserva, un ticket, total {price}."
       },
       "withPass": "Usar mi pase ({pass})",
       "shareName": "Mostrar mi nombre a quien dirige la clase (en lugar de mi @username)",
@@ -11531,6 +11538,7 @@
         "not_booked": "Esta reserva no está activa.",
         "slot_started": "La clase ya ha comenzado.",
         "already_moved": "Ya has movido esta reserva una vez.",
+        "span_no_move": "Una reserva de varias sesiones seguidas no se puede mover. Cancélala y vuelve a reservar.",
         "same_slot": "Esa es la misma clase.",
         "other_offer": "Esa clase pertenece a otra oferta.",
         "target_cancelled": "Esa clase ha sido cancelada.",
@@ -11542,6 +11550,7 @@
       "rescheduleHint": "Elige otra clase de la misma oferta. Tu entrada se mantiene y una visita del pase no se consume dos veces. Un cambio por reserva.",
       "wasMoved": "Movida desde otra clase — una reserva puede moverse una vez.",
       "rescheduleTooLate": "Demasiado tarde para mover esta reserva: el periodo de cancelación gratuita ya pasó. Aún puedes cancelarla o asistir según lo reservado.",
+      "spanNoMove": "Sesiones seguidas: {count}. Una reserva así no se puede mover: cancélala y vuelve a reservar.",
       "payFailed": "El pago no se realizó: tu lugar está reservado, intenta pagar de nuevo."
     },
     "seatsAny": "Las plazas no están limitadas",
@@ -15447,6 +15456,19 @@
     "pending": "Guardados sin conexión: {count}. Se enviarán tan pronto como vuelva la conexión."
   },
   "serviceComposer": {
+    "span": {
+      "label": "Sesiones seguidas en una reserva, hasta",
+      "hint": "Vacío: una reserva es una sola sesión. Un número del 2 al 8 permite al comprador tomar varias sesiones seguidas como una sola reserva: un ticket, un precio.",
+      "save": "Guardar el límite",
+      "saved": "Guardado",
+      "error": {
+        "unauth": "Inicia sesión primero",
+        "forbidden": "No puedes gestionar este horario",
+        "offer_not_found": "Configura el precio primero",
+        "not_a_session": "Solo para un servicio o un alquiler",
+        "span_invalid": "Introduce un número del 2 al 8 o deja el campo vacío"
+      }
+    },
     "crumb": "Servicios y clases",
     "title": "Nueva clase",
     "subtitle": "Una sección por pantalla: complétala y continúa, o salta a cualquier sección que ya hayas hecho. El borrador se guarda después de cada sección.",

@@ -140,14 +140,17 @@ export type RescheduleReason =
   | "other_offer"
   | "target_cancelled"
   | "target_started"
-  | "target_full";
+  | "target_full"
+  /** Запись на несколько сеансов подряд (слайс JM): у цели своя длина и свои соседи. */
+  | "span_no_move";
 
 export function rescheduleAllowed(
   booking: { status: "BOOKED" | "CANCELLED" | "ATTENDED" | "NO_SHOW"; movedFromSlotId: string | null },
-  from: { id: string; startsAt: Date; offerId: string },
+  from: { id: string; startsAt: Date; offerId: string; spanCount?: number },
   opts: { now: Date; late: boolean },
 ): { ok: true } | { ok: false; reason: RescheduleReason } {
   if (booking.status !== "BOOKED") return { ok: false, reason: "not_booked" };
+  if ((from.spanCount ?? 1) > 1) return { ok: false, reason: "span_no_move" };
   if (from.startsAt.getTime() <= opts.now.getTime()) return { ok: false, reason: "slot_started" };
   if (booking.movedFromSlotId) return { ok: false, reason: "already_moved" };
   if (opts.late) return { ok: false, reason: "too_late" };

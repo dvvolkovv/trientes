@@ -63,7 +63,7 @@ export default async function MyClassesPage({
   // запрос на каждую из пятидесяти строк (дефект производительности AD).
   const movable = rows.filter(
     (r) =>
-      rescheduleAllowed(r, { id: r.slot.id, startsAt: r.slot.startsAt, offerId: r.slot.offerId }, {
+      rescheduleAllowed(r, { id: r.slot.id, startsAt: r.slot.startsAt, offerId: r.slot.offerId, spanCount: r.slot.spanCount }, {
         now,
         late: isLateCancel(r.slot, r.slot.offer.cancelCutoffHours, now),
       }).ok && r.slot.status === "SCHEDULED",
@@ -385,8 +385,12 @@ export default async function MyClassesPage({
                 {/* Кнопки переноса нет, а почему — сказано словами: исчезнувшее действие
                     без объяснения читается как «ничего не произошло» (дефект, который
                     живой прогон BG нашёл у погасшей кнопки рассылки). */}
+                {row.status === "BOOKED" && slot.status === "SCHEDULED" && slot.spanCount > 1 ? (
+                  <p className="mt-1 text-[12.5px] text-muted">{t("myBookings.spanNoMove", { count: slot.spanCount })}</p>
+                ) : null}
                 {row.status === "BOOKED" &&
                 slot.status === "SCHEDULED" &&
+                slot.spanCount <= 1 &&
                 !row.movedFromSlotId &&
                 !targets.has(row.id) &&
                 isLateCancel(slot, slot.offer.cancelCutoffHours, now) ? (

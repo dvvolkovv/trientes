@@ -8787,6 +8787,7 @@
       "PRODUCT_VARIANT_ADDED": "Variante ajoutée",
       "PRODUCT_VARIANT_UPDATED": "Variante mise à jour",
       "CLASS_SLOTS_CANCELLED": "Cours annulés pour une période",
+      "SESSION_SPAN_SET": "Limite de sessions consécutives modifiée",
       "COURSE_LESSON_ADDED": "Leçon de cours ajoutée",
       "COURSE_LESSON_UPDATED": "Leçon de cours modifiée",
       "COURSE_LESSON_DELETED": "Leçon de cours supprimée",
@@ -11460,7 +11461,13 @@
         "too_soon": "Une visite a été comptabilisée il y a quelques minutes.",
         "wrong_product": "Ce pass est pour un autre cours.",
         "not_active": "Le pass n'est pas actif.",
-        "pay_method_unavailable": "Ce studio n’accepte pas ce moyen de paiement"
+        "pay_method_unavailable": "Ce studio n’accepte pas ce moyen de paiement",
+        "span_unavailable": "Les prochaines sessions ne sont plus gratuites à la suite — choisissez une réservation plus courte."
+      },
+      "span": {
+        "title": "Combien de sessions consécutives",
+        "option": "×{count} · jusqu’au {until}",
+        "chosen": "Une réservation, un billet, total {price}."
       },
       "withPass": "Utiliser mon pass ({pass})",
       "shareName": "Afficher mon nom à la personne qui dirige le cours (au lieu de mon @username)",
@@ -11531,6 +11538,7 @@
         "not_booked": "Cette réservation n'est pas active.",
         "slot_started": "Le cours a déjà commencé.",
         "already_moved": "Vous avez déjà déplacé cette réservation une fois.",
+        "span_no_move": "Une réservation de plusieurs sessions consécutives ne peut pas être déplacée. Annulez-la et réservez à nouveau.",
         "same_slot": "C'est le même cours.",
         "other_offer": "Ce cours appartient à une autre offre.",
         "target_cancelled": "Ce cours a été annulé.",
@@ -11542,6 +11550,7 @@
       "rescheduleHint": "Choisissez un autre cours de la même offre. Votre billet reste le même et une visite de votre pass n'est pas décomptée deux fois. Un seul déplacement par réservation.",
       "wasMoved": "Déplacé depuis un autre cours — une réservation peut être déplacée une fois.",
       "rescheduleTooLate": "Trop tard pour déplacer cette réservation : la période d’annulation gratuite est passée. Vous pouvez encore annuler, ou venir comme prévu.",
+      "spanNoMove": "Sessions consécutives : {count}. Une telle réservation ne peut pas être déplacée — annulez-la et réservez à nouveau.",
       "payFailed": "Le paiement n’a pas abouti — votre place est réservée, réessayez de payer."
     },
     "seatsAny": "Le nombre de places n'est pas limité",
@@ -15447,6 +15456,19 @@
     "pending": "Enregistrés sans réseau : {count}. Ils seront envoyés dès que la connexion sera rétablie."
   },
   "serviceComposer": {
+    "span": {
+      "label": "Sessions consécutives dans une réservation, jusqu’à",
+      "hint": "Vide — une réservation vaut pour une seule session. Un nombre de 2 à 8 permet à l’acheteur de prendre plusieurs sessions gratuites à la suite en une seule réservation : un billet, un prix.",
+      "save": "Enregistrer la limite",
+      "saved": "Enregistré",
+      "error": {
+        "unauth": "Connectez-vous d’abord",
+        "forbidden": "Vous ne pouvez pas gérer ce planning",
+        "offer_not_found": "Définissez d’abord le prix",
+        "not_a_session": "Uniquement pour un service ou une location",
+        "span_invalid": "Saisissez un nombre de 2 à 8, ou laissez vide"
+      }
+    },
     "crumb": "Services et cours",
     "title": "Nouveau cours",
     "subtitle": "Une section par écran : remplissez-la puis continuez, ou passez à n’importe quelle section que vous avez déjà faite. Le brouillon est enregistré après chaque section.",

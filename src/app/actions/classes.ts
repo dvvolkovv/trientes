@@ -11,6 +11,8 @@ import { logCompanyAction } from "@/lib/company-team/journal";
 import { isKnownTimezone } from "@/lib/timezones";
 import { offerVisible } from "@/lib/products/offers-rules";
 import { isSchedulable, sessionKind } from "@/lib/products/kinds";
+import { parseSpanMax, spanChain } from "@/lib/classes/span";
+import { unmergeSlot } from "@/lib/classes/span-write";
 import { MAX_SESSION, overlapsAny, splitIntoSessions, validSession } from "@/lib/classes/time-blocks";
 import {
   MAX_FUTURE_SLOTS,
@@ -309,6 +311,40 @@ export async function createClassSlots(input: {
  * Отменить занятие. Слот не удаляется: записавшиеся уже строили планы, и причина им
  * причитается. Все записи переходят в `CANCELLED` с пометкой «отменил продавец».
  */
+/**
+ * Предел «сеансов подряд одной записью» (слайс JM). Это настройка расписания услуги, а не
+ * цены: ставит тот, кто ведёт расписание (`classes: EDIT`). Пусто — выбора длины нет.
+ */
+export async function setSessionSpan(input: {
+  companyId: string;
+  productId: string;
+  max: string | number | null;
+}): Promise<{ ok: true; max: number | null } | Fail<"offer_not_found" | "not_a_session" | "span_invalid">> {
+  const g = await scheduleGate(input.companyId);
+  if (!g.userId) return { ok: false, reason: "unauth" };
+  if (!g.company || !g.canEdit) return { ok: false, reason: "forbidden" };
+  const parsed = parseSpanMax(input.max);
+  if (!parsed.ok) return { ok: false, reason: "span_invalid" };
+  const offer = await prisma.productOffer.findUnique({
+    where: { companyId_productId: { companyId: g.company.id, productId: input.productId } },
+    select: { id: true, sessionMaxSpan: true, product: { select: { kind: true, slug: true } } },
+  });
+  if (!offer) return { ok: false, reason: "offer_not_found" };
+  if (!sessionKind(offer.product.kind)) return { ok: false, reason: "not_a_session" };
+  if (offer.sessionMaxSpan !== parsed.value) {
+    await prisma.productOffer.update({ where: { id: offer.id }, data: { sessionMaxSpan: parsed.value } });
+    await logCompanyAction({
+      companyId: g.company.id,
+      actorUserId: g.userId,
+      action: "SESSION_SPAN_SET",
+      subject: offer.product.slug,
+      meta: { max: parsed.value },
+    });
+  }
+  revalidatePath(`/product/${offer.product.slug}`);
+  return { ok: true, max: parsed.value };
+}
+
 export async function cancelClassSlot(input: {
   slotId: string;
   reason: string;
@@ -497,6 +533,11 @@ export async function bookClassSlot(input: {
    * способ не назван, и денег никто не ждёт (старые записи и бесплатные занятия).
    */
   payMethod?: string | null;
+  /**
+   * Сколько сеансов подряд взять одной записью (слайс JM). Только у услуги и аренды и
+   * только в пределе продавца: соседи склеиваются в одну запись с одним билетом.
+   */
+  span?: number | null;
 }): Promise<
   | { ok: true; ticket: string; passLeft?: number | null; bookingId: string; payMethod: ClassPayMethodValue | null }
   | Fail<
@@ -508,6 +549,7 @@ export async function bookClassSlot(input: {
       | MarkReason
       | "pass_not_found"
       | "pay_method_unavailable"
+      | "span_unavailable"
     >
 > {
   const userId = await viewer();
@@ -524,8 +566,17 @@ export async function bookClassSlot(input: {
       bookedSeats: true,
       companyId: true,
       productId: true,
+      offerId: true,
+      timezone: true,
+      pointId: true,
+      room: true,
+      instructorUserId: true,
+      online: true,
+      spanCount: true,
+      mergedIntoId: true,
       offer: {
         select: {
+          sessionMaxSpan: true,
           unit: true,
           status: true,
           recallHoldAt: true,
@@ -546,7 +597,7 @@ export async function bookClassSlot(input: {
               payLink: { select: { linkId: true, unit: true, coinSymbol: true, hiddenAt: true } },
             },
           },
-          product: { select: { publishedAt: true, suspendedAt: true, deletedAt: true, mergedIntoId: true, slug: true } },
+          product: { select: { publishedAt: true, suspendedAt: true, deletedAt: true, mergedIntoId: true, slug: true, kind: true } },
         },
       },
     },
@@ -610,13 +661,48 @@ export async function bookClassSlot(input: {
     if (!okPass.ok) return { ok: false, reason: okPass.reason };
   }
 
+  // Длина записи (слайс JM). Цепочка соседей сверяется до записи, чтобы отказать словами;
+  // решающей проверкой остаётся условное поглощение внутри транзакции.
+  const want = input.span == null ? 1 : Math.floor(Number(input.span));
+  let chain: { id: string; endsAt: Date }[] = [];
+  if (want !== 1) {
+    const max = slot.offer.sessionMaxSpan ?? 0;
+    if (!sessionKind(slot.offer.product.kind) || !Number.isFinite(want) || want < 2 || want > max || pass) {
+      return { ok: false, reason: "span_unavailable" };
+    }
+    const pool = await prisma.classSlot.findMany({
+      where: { offerId: slot.offerId, status: "SCHEDULED", mergedIntoId: null, startsAt: { gte: slot.endsAt } },
+      orderBy: [{ startsAt: "asc" }],
+      take: want * 4,
+      select: {
+        id: true,
+        startsAt: true,
+        endsAt: true,
+        timezone: true,
+        pointId: true,
+        room: true,
+        instructorUserId: true,
+        online: true,
+        capacity: true,
+        bookedSeats: true,
+        status: true,
+        spanCount: true,
+        mergedIntoId: true,
+      },
+    });
+    const found = spanChain(slot, pool, want);
+    if (!found) return { ok: false, reason: "span_unavailable" };
+    chain = found;
+  }
+  const spanEnd = chain.length > 0 ? chain[chain.length - 1].endsAt : slot.endsAt;
+
   // Способ оплаты (слайс FZ). Абонемент называет себя сам: записался по нему — значит
   // место покрыто посещением, и просить второй ответ незачем (правило BI).
   const priced =
     slot.offer.priceMode === "NEGOTIABLE" || slot.offer.priceMode === "ON_REQUEST"
       ? null
       : {
-          amount: sessionPrice(Number(slot.offer.price), sessionUnits(slot.offer.unit, slot.startsAt, slot.endsAt)),
+          amount: sessionPrice(Number(slot.offer.price), sessionUnits(slot.offer.unit, slot.startsAt, spanEnd, want === 1 ? slot.spanCount : want)),
           currency: slot.offer.currency,
         };
   const offered = payMethodsFor({
@@ -646,9 +732,27 @@ export async function bookClassSlot(input: {
   let bookingIdOut = "";
   try {
     await prisma.$transaction(async (tx) => {
+      // Склейка (слайс JM): соседи поглощаются условно — только если всё ещё свободны.
+      // Кто-то успел записаться на соседа — поглощено меньше, чем нужно, и запись не идёт.
+      if (chain.length > 0) {
+        const absorbed = await tx.classSlot.updateMany({
+          where: {
+            id: { in: chain.map((c) => c.id) },
+            status: "SCHEDULED",
+            bookedSeats: 0,
+            mergedIntoId: null,
+            spanCount: 1,
+          },
+          data: { status: "CANCELLED", mergedIntoId: slot.id, cancelledAt: new Date() },
+        });
+        if (absorbed.count !== chain.length) throw new Error("span_unavailable");
+      }
       const updated = await tx.classSlot.update({
         where: { id: slot.id },
-        data: { bookedSeats: { increment: 1 } },
+        data: {
+          bookedSeats: { increment: 1 },
+          ...(chain.length > 0 ? { endsAt: spanEnd, baseEndsAt: slot.endsAt, spanCount: want } : {}),
+        },
         select: { bookedSeats: true, capacity: true, status: true },
       });
       // Проверка после применения: `UPDATE … increment` строку блокирует, поэтому два
@@ -733,6 +837,7 @@ export async function bookClassSlot(input: {
     });
   } catch (e) {
     if (e instanceof Error && e.message === "slot_full") return { ok: false, reason: "slot_full" };
+    if (e instanceof Error && e.message === "span_unavailable") return { ok: false, reason: "span_unavailable" };
     if (e instanceof Error && e.message === "used_up") return { ok: false, reason: "used_up" };
     throw e;
   }
@@ -812,6 +917,9 @@ export async function cancelClassBooking(input: {
     // Место идёт первому в очереди, и тогда счётчик **не уменьшается**: оно перешло из
     // записи в удержание, то есть занято по-прежнему (слайс EA). Передать некому —
     // освобождаем обычным путём; счётчик не уходит в минус (правило сверки BC).
+    // Склеенная запись (слайс JM) расклеивается до передачи места: ждущему в очереди
+    // достаётся обычный сеанс, а соседи возвращаются в расписание свободными.
+    await unmergeSlot(tx, booking.slot.id);
     const seat = await handoffSeat(tx, booking.slot, now);
     if (seat.kind === "offered") {
       handoff = { userId: seat.userId, holdUntil: seat.holdUntil };
@@ -899,6 +1007,7 @@ export async function rescheduleClassBooking(input: {
           capacity: true,
           bookedSeats: true,
           offerId: true,
+          spanCount: true,
           product: { select: { name: true } },
           company: { select: { displayName: true } },
           offer: { select: { cancelCutoffHours: true } },
@@ -910,7 +1019,7 @@ export async function rescheduleClassBooking(input: {
 
   const now = new Date();
   const late = isLateCancel(booking.slot, booking.slot.offer.cancelCutoffHours, now);
-  const may = rescheduleAllowed(booking, { id: booking.slot.id, startsAt: booking.slot.startsAt, offerId: booking.slot.offerId }, { now, late });
+  const may = rescheduleAllowed(booking, { id: booking.slot.id, startsAt: booking.slot.startsAt, offerId: booking.slot.offerId, spanCount: booking.slot.spanCount }, { now, late });
   if (!may.ok) return { ok: false, reason: may.reason };
 
   const target = await prisma.classSlot.findUnique({

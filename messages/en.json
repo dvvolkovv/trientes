@@ -8787,6 +8787,7 @@
       "PRODUCT_VARIANT_ADDED": "Variant added",
       "PRODUCT_VARIANT_UPDATED": "Variant updated",
       "CLASS_SLOTS_CANCELLED": "Classes cancelled for a period",
+      "SESSION_SPAN_SET": "Sessions-in-a-row limit changed",
       "COURSE_LESSON_ADDED": "Course lesson added",
       "COURSE_LESSON_UPDATED": "Course lesson edited",
       "COURSE_LESSON_DELETED": "Course lesson removed",
@@ -11460,7 +11461,13 @@
         "too_soon": "A visit was counted a few minutes ago.",
         "wrong_product": "This pass is for another class.",
         "not_active": "The pass is not active.",
-        "pay_method_unavailable": "This studio does not take that payment method"
+        "pay_method_unavailable": "This studio does not take that payment method",
+        "span_unavailable": "The next sessions are no longer free in a row — choose a shorter booking."
+      },
+      "span": {
+        "title": "How many sessions in a row",
+        "option": "×{count} · until {until}",
+        "chosen": "One booking, one ticket, total {price}."
       },
       "withPass": "Use my pass ({pass})",
       "shareName": "Show my name to whoever runs the class (instead of my @username)",
@@ -11531,6 +11538,7 @@
         "not_booked": "This booking is not active.",
         "slot_started": "The class has already started.",
         "already_moved": "You have already moved this booking once.",
+        "span_no_move": "A booking of several sessions in a row cannot be moved. Cancel it and book again.",
         "same_slot": "That is the same class.",
         "other_offer": "That class belongs to another offer.",
         "target_cancelled": "That class has been cancelled.",
@@ -11542,6 +11550,7 @@
       "rescheduleHint": "Pick another class of the same offer. Your ticket stays the same, and a pass visit is not spent twice. One move per booking.",
       "wasMoved": "Moved from another class — a booking can be moved once.",
       "rescheduleTooLate": "Too late to move this booking: free cancellation has passed. You can still cancel, or come as booked.",
+      "spanNoMove": "Sessions in a row: {count}. Such a booking cannot be moved — cancel it and book again.",
       "payFailed": "The payment did not go through — your place is held, try paying again."
     },
     "seatsAny": "Places are not limited",
@@ -15447,6 +15456,19 @@
     "pending": "Saved without network: {count}. They will be sent as soon as the connection is back."
   },
   "serviceComposer": {
+    "span": {
+      "label": "Sessions in a row in one booking, up to",
+      "hint": "Empty — a booking is one session. A number from 2 to 8 lets the buyer take several free sessions in a row as one booking: one ticket, one price.",
+      "save": "Save the limit",
+      "saved": "Saved",
+      "error": {
+        "unauth": "Sign in first",
+        "forbidden": "You cannot manage this schedule",
+        "offer_not_found": "Set the price first",
+        "not_a_session": "Only for a service or a rental",
+        "span_invalid": "Enter a number from 2 to 8, or leave it empty"
+      }
+    },
     "crumb": "Services and classes",
     "title": "New class",
     "subtitle": "One section per screen: fill it in and go on, or jump to any section you have done. The draft is saved after each section.",

@@ -67,6 +67,7 @@ export async function recordClassPayment(input: {
           pointId: true,
           startsAt: true,
           endsAt: true,
+          spanCount: true,
           offer: { select: { id: true, priceMode: true, unit: true } },
         },
       },
@@ -92,7 +93,7 @@ export async function recordClassPayment(input: {
 
   // Единиц цены в сеансе (JF): аренда «за час» на два часа — две единицы. Снимок хранит
   // цену сеанса целиком, касса — цену единицы, поэтому сравниваем за единицу.
-  const units = sessionUnits(booking.slot.offer.unit, booking.slot.startsAt, booking.slot.endsAt);
+  const units = sessionUnits(booking.slot.offer.unit, booking.slot.startsAt, booking.slot.endsAt, booking.slot.spanCount);
   const snapshotTotal = booking.payAmount === null ? sessionPrice(offer.listPrice, units) : Number(booking.payAmount);
   const perUnit = chargeAmount(Math.round((snapshotTotal / units) * 100) / 100, offer.listPrice);
   const amount = sessionPrice(perUnit, units);
