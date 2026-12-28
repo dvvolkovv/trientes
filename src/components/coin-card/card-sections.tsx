@@ -1,5 +1,8 @@
 import type { PublicCoinCard } from "@/lib/coin-card-public";
 import { declaredProviderView, declaredVolumeView } from "@/lib/coin-card-declared-volume";
+import { previewDeclaredVolume } from "@/lib/coin-card-volume-preview";
+import { auth } from "@/auth";
+import { isStaffRole, type ViewerRole } from "@/lib/authz/policy";
 import { ContractsSection } from "./sections/contracts-section";
 import { TokenomicsSection } from "./sections/tokenomics-section";
 import { MarketsSection } from "./sections/markets-section";
@@ -19,7 +22,7 @@ import { TranslatedBadge } from "./translated-badge";
  * existing Coin page and standalone, for cards that have no external feed
  * behind them at all.
  */
-export function CoinCardSections({
+export async function CoinCardSections({
   card,
   translated = false,
   originalHref,
@@ -39,6 +42,11 @@ export function CoinCardSections({
     ? <TranslatedBadge originalHref={originalHref} />
     : null;
   const priceUsd = card.priceIndex?.priceUsd ?? fallbackPriceUsd;
+  const session = await auth();
+  const role = (session?.user as { role?: string } | undefined)?.role;
+  const storedVolume = declaredVolumeView(card.declaredVolume, card.declaredVolumeAt);
+  const declaredVolume =
+    role && isStaffRole(role as ViewerRole) ? previewDeclaredVolume(storedVolume) : storedVolume;
   const turnover = (
     <ChainTurnoverSection chainKey={card.nativeChain} symbol={card.symbol} priceUsd={priceUsd} />
   );
@@ -67,7 +75,7 @@ export function CoinCardSections({
         provenance={card.provenance}
         dexVolumes={card.dexVolumes}
         symbol={card.symbol}
-        declaredVolume={declaredVolumeView(card.declaredVolume, card.declaredVolumeAt)}
+        declaredVolume={declaredVolume}
         declaredProvider={declaredProviderView(card.declaredVolumeProvider)}
       />
       {/* Оборот в сети стоит рядом с объёмом обмена и подписан своими словами:
