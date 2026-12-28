@@ -5,6 +5,8 @@ import { csrfToken } from "@/lib/csrf";
 import { normalizePairCode, PAIRING_BURNED, pairingState, pairingTargetOf } from "@/lib/pay-link/pairing";
 import { readPairingByCode } from "@/lib/pay-link/pairing-store";
 import { payCabinetHref } from "@/lib/pay-link/parse";
+import { fetchPayLink } from "@/lib/pay-link/service";
+import { proposalView } from "@/lib/pay-link/proposal-view";
 import { WalletPairFinish } from "@/components/cabinet/wallet-pair-finish";
 
 export const dynamic = "force-dynamic";
@@ -41,6 +43,14 @@ export default async function WalletPairPage({
   // (правило DH).
   const bad = !code || !row || !mine || !target;
 
+  // Что прислал кошелёк, называет служба оплаты, а не кошелёк (условие С-1′): имя магазина
+  // и номер m_… читаются здесь, до нажатия. Службу спрашиваем только владелец живого кода —
+  // посторонний сюда не доходит, и бесплатного запроса к чужой службе у него нет (IG).
+  const proposalInfo =
+    !bad && state === "live" && row!.proposedLinkId
+      ? proposalView(await fetchPayLink(row!.proposedLinkId), row!.code)
+      : null;
+
   return (
     <main className="mx-auto w-full max-w-[560px] overflow-x-clip px-4 py-8 md:px-6">
       <h1 className="text-[22px] font-bold tracking-[-0.02em]">{t("page.title")}</h1>
@@ -65,6 +75,7 @@ export default async function WalletPairPage({
           <WalletPairFinish
             code={row!.code}
             proposed={row!.proposedLinkId}
+            proposalInfo={proposalInfo}
             csrf={csrf ?? ""}
             cabinetHref={payCabinetHref(locale)}
             doneHref={

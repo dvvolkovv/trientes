@@ -7,6 +7,7 @@ import { ADMIN_BUTTON, ADMIN_BUTTON_SECONDARY } from "@/lib/admin-ui";
 import { finishWalletPairing } from "@/app/actions/wallet-pair";
 import { GUARD_ERRORS, ReasonPicker } from "@/components/cabinet/payout-guard";
 import type { PayoutReason } from "@/lib/pay-link/payout-change-rules";
+import type { ProposalView } from "@/lib/pay-link/proposal-view";
 
 /**
  * Применить платёжную ссылку (слайс ID, починка IG) — **единственная** дверь, где она
@@ -19,6 +20,7 @@ import type { PayoutReason } from "@/lib/pay-link/payout-change-rules";
 export function WalletPairFinish({
   code,
   proposed,
+  proposalInfo,
   csrf,
   cabinetHref,
   doneHref,
@@ -26,6 +28,8 @@ export function WalletPairFinish({
   code: string;
   /** Что прислал кошелёк; `null` — он ещё не приходил. */
   proposed: string | null;
+  /** Что о предложенной ссылке ответила служба оплаты (С-1′); `null` — предложения нет. */
+  proposalInfo: ProposalView | null;
   csrf: string;
   cabinetHref: string;
   doneHref: string;
@@ -103,10 +107,41 @@ export function WalletPairFinish({
         <div className="rounded-2xl border border-accent/40 bg-accent/5 p-4">
           <p className="text-[15px] font-bold">{t("proposal.title")}</p>
           <p className="mt-1 text-[13px] leading-snug text-muted">{t("proposal.leadHere")}</p>
-          <p className="num mt-2 break-all text-[13px] font-semibold">{proposed}</p>
-          <button type="button" className={`${ADMIN_BUTTON} mt-3`} onClick={() => onSave("")} disabled={busy}>
-            {busy ? t("page.saving") : t("proposal.confirm")}
-          </button>
+          {proposalInfo?.kind === "ok" ? (
+            <dl className="mt-3 grid gap-1 text-[13px]">
+              <div className="flex flex-wrap gap-x-2">
+                <dt className="text-muted">{t("proposal.shop")}</dt>
+                <dd className="min-w-0 break-words font-semibold">{proposalInfo.merchant}</dd>
+              </div>
+              <div className="flex flex-wrap gap-x-2">
+                <dt className="text-muted">{t("proposal.merchantId")}</dt>
+                <dd className="num min-w-0 break-all">{proposalInfo.merchantId}</dd>
+              </div>
+              {proposalInfo.title ? (
+                <div className="flex flex-wrap gap-x-2">
+                  <dt className="text-muted">{t("proposal.linkTitle")}</dt>
+                  <dd className="min-w-0 break-words">{proposalInfo.title}</dd>
+                </div>
+              ) : null}
+              <div className="flex flex-wrap gap-x-2">
+                <dt className="text-muted">{t("proposal.linkId")}</dt>
+                <dd className="num min-w-0 break-all">{proposed}</dd>
+              </div>
+            </dl>
+          ) : (
+            <p className="num mt-2 break-all text-[13px] font-semibold">{proposed}</p>
+          )}
+          {proposalInfo && proposalInfo.kind !== "ok" ? (
+            <p className="mt-3 text-[13px] leading-snug text-down">{t(`proposal.state.${proposalInfo.kind}`)}</p>
+          ) : null}
+          {proposalInfo?.kind === "ok" ? (
+            <>
+              <p className="mt-3 text-[12px] leading-snug text-muted">{t("proposal.fromService")}</p>
+              <button type="button" className={`${ADMIN_BUTTON} mt-3`} onClick={() => onSave("")} disabled={busy}>
+                {busy ? t("page.saving") : t("proposal.confirm")}
+              </button>
+            </>
+          ) : null}
           {error ? <p className="mt-3 text-[13px] text-down">{error}</p> : null}
         </div>
       ) : null}

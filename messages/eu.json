@@ -15195,8 +15195,19 @@
     "proposal": {
       "title": "Zorroak esteka bat bidali du",
       "lead": "Zorroak ordainketa-esteka bat proposatu du. Ez da ezer konektatuko hemen baieztatu arte — horri esker, zure kodea ikusi duen ezezagun batek ezin du ordainketak bere buruarengana bideratu.",
-      "leadHere": "Egiaztatu beheko esteka-zenbakia eta baieztatu. Hori egin arte, ez da ezer konektatuko.",
-      "confirm": "Konektatzea baieztatu"
+      "leadHere": "Begiratu beheko dendari eta berretsi. Hori egin arte, ez da ezer konektatuko.",
+      "confirm": "Konektatzea baieztatu",
+      "shop": "Denda:",
+      "merchantId": "Denda-zenbakia:",
+      "linkTitle": "Esteka:",
+      "linkId": "Esteka-zenbakia:",
+      "fromService": "Dendaren izena eta zenbakia ordainketa-zerbitzuak ematen ditu, ez zorroak.",
+      "state": {
+        "no_code": "Zure kodea ez dago esteka honen lotura-eremuan, eta, beraz, ezin da konektatu. Ireki ordainketa-kontua, jarri kodea estekan eta eskaneatu berriro.",
+        "missing": "Ordainketa-zerbitzuak ez du esteka hau ezagutzen. Ez da ezer konektatu.",
+        "off": "Esteka hau desgaituta dago ordainketa-kontuan. Gaitu eta kargatu berriro orri hau.",
+        "later": "Ordainketa-zerbitzuak ez du erantzun, eta, beraz, ezin dizugu erakutsi zein den denda hau. Kargatu berriro orria minutu batean."
+      }
     }
   },
   "cardWizard": {

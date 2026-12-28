@@ -15195,8 +15195,19 @@
     "proposal": {
       "title": "The wallet sent a link",
       "lead": "Your wallet proposed a payment link. Nothing is connected until you confirm it here — that is what keeps a stranger who saw your code from pointing payments at themselves.",
-      "leadHere": "Check the link number below and confirm. Until you do, nothing is connected.",
-      "confirm": "Confirm connection"
+      "leadHere": "Check the shop below and confirm. Until you do, nothing is connected.",
+      "confirm": "Confirm connection",
+      "shop": "Shop:",
+      "merchantId": "Shop number:",
+      "linkTitle": "Link:",
+      "linkId": "Link number:",
+      "fromService": "The shop name and number come from the payment service, not from the wallet.",
+      "state": {
+        "no_code": "Your code is not in this link’s bind field, so it cannot be connected. Open the payment cabinet, put the code in the link, and scan again.",
+        "missing": "The payment service does not know this link. Nothing has been connected.",
+        "off": "This link is switched off in the payment cabinet. Turn it on and reload this page.",
+        "later": "The payment service did not answer, so we cannot show which shop this is. Reload the page in a minute."
+      }
     }
   },
   "cardWizard": {

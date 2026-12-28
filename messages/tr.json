@@ -15195,8 +15195,19 @@
     "proposal": {
       "title": "Cüzdan bir bağlantı gönderdi",
       "lead": "Cüzdanınız bir ödeme bağlantısı önerdi. Burada onaylayana kadar hiçbir şey bağlanmaz — bu da kodunuzu gören bir yabancının ödemeleri kendi hesabına yönlendirmesini engeller.",
-      "leadHere": "Aşağıdaki bağlantı numarasını kontrol edin ve onaylayın. Bunu yapana kadar hiçbir şey bağlanmaz.",
-      "confirm": "Bağlantıyı onayla"
+      "leadHere": "Aşağıdaki dükkânı kontrol edin ve onaylayın. Bunu yapana kadar hiçbir şey bağlanmaz.",
+      "confirm": "Bağlantıyı onayla",
+      "shop": "Dükkân:",
+      "merchantId": "Dükkân numarası:",
+      "linkTitle": "Bağlantı:",
+      "linkId": "Bağlantı numarası:",
+      "fromService": "Dükkân adı ve numarası cüzdandan değil, ödeme servisinden gelir.",
+      "state": {
+        "no_code": "Kodunuz bu bağlantının bağlama alanında değil, bu yüzden bağlanamaz. Ödeme panelini açın, kodu bağlantıya ekleyin ve tekrar taratın.",
+        "missing": "Ödeme servisi bu bağlantıyı bilmiyor. Hiçbir şey bağlanmadı.",
+        "off": "Bu bağlantı ödeme panelinde kapalı. Açın ve bu sayfayı yeniden yükleyin.",
+        "later": "Ödeme servisi cevap vermedi, bu yüzden bunun hangi dükkân olduğunu gösteremiyoruz. Bir dakika içinde sayfayı yeniden yükleyin."
+      }
     }
   },
   "cardWizard": {

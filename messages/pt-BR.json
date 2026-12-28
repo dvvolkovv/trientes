@@ -15195,8 +15195,19 @@
     "proposal": {
       "title": "A carteira enviou um link",
       "lead": "Sua carteira propôs um link de pagamento. Nada fica conectado até você confirmar aqui — é isso que impede que um estranho que viu seu código aponte os pagamentos para si mesmo.",
-      "leadHere": "Confira o número do link abaixo e confirme. Até você fazer isso, nada fica conectado.",
-      "confirm": "Confirmar conexão"
+      "leadHere": "Confira a loja abaixo e confirme. Até você fazer isso, nada estará conectado.",
+      "confirm": "Confirmar conexão",
+      "shop": "Loja:",
+      "merchantId": "Número da loja:",
+      "linkTitle": "Link:",
+      "linkId": "Número do link:",
+      "fromService": "O nome e o número da loja vêm do serviço de pagamento, não da carteira.",
+      "state": {
+        "no_code": "Seu código não está no campo de vinculação deste link, então ele não pode ser conectado. Abra o painel de pagamentos, coloque o código no link e escaneie novamente.",
+        "missing": "O serviço de pagamento não conhece este link. Nada foi conectado.",
+        "off": "Este link está desativado no painel de pagamentos. Ative-o e recarregue esta página.",
+        "later": "O serviço de pagamento não respondeu, então não podemos mostrar qual loja é esta. Recarregue a página em um minuto."
+      }
     }
   },
   "cardWizard": {

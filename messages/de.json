@@ -15195,8 +15195,19 @@
     "proposal": {
       "title": "Das Wallet hat einen Link gesendet",
       "lead": "Dein Wallet hat einen Zahlungslink vorgeschlagen. Nichts ist verbunden, bis du das hier bestätigst – so verhindern wir, dass eine fremde Person, die deinen Code gesehen hat, Zahlungen auf sich selbst umleitet.",
-      "leadHere": "Überprüfe unten die Linknummer und bestätige sie. Solange du das nicht tust, ist nichts verbunden.",
-      "confirm": "Verbindung bestätigen"
+      "leadHere": "Überprüfe den Shop unten und bestätige. Solange du das nicht tust, wird nichts verbunden.",
+      "confirm": "Verbindung bestätigen",
+      "shop": "Shop:",
+      "merchantId": "Shop-Nummer:",
+      "linkTitle": "Link:",
+      "linkId": "Link-Nummer:",
+      "fromService": "Shopname und -nummer kommen vom Zahlungsdienst, nicht aus der Wallet.",
+      "state": {
+        "no_code": "Dein Code steht nicht im Bindungsfeld dieses Links und kann deshalb nicht verbunden werden. Öffne das Zahlungsportal, trage den Code in den Link ein und scanne noch einmal.",
+        "missing": "Der Zahlungsdienst kennt diesen Link nicht. Es wurde nichts verbunden.",
+        "off": "Dieser Link ist im Zahlungsportal ausgeschaltet. Schalte ihn ein und lade diese Seite neu.",
+        "later": "Der Zahlungsdienst hat nicht geantwortet, daher können wir nicht anzeigen, welcher Shop das ist. Lade die Seite in einer Minute neu."
+      }
     }
   },
   "cardWizard": {

@@ -15195,8 +15195,19 @@
     "proposal": {
       "title": "Le portefeuille a envoyé un lien",
       "lead": "Votre portefeuille a proposé un lien de paiement. Rien n’est connecté tant que vous ne l’avez pas confirmé ici — c’est ce qui empêche un inconnu ayant vu votre code de rediriger les paiements vers lui.",
-      "leadHere": "Vérifiez le numéro du lien ci‑dessous et confirmez. Tant que vous ne l’avez pas fait, rien n’est connecté.",
-      "confirm": "Confirmer la connexion"
+      "leadHere": "Vérifiez la boutique ci-dessous et confirmez. Tant que vous ne le faites pas, rien n’est connecté.",
+      "confirm": "Confirmer la connexion",
+      "shop": "Boutique :",
+      "merchantId": "Numéro de boutique :",
+      "linkTitle": "Lien :",
+      "linkId": "Numéro de lien :",
+      "fromService": "Le nom et le numéro de la boutique viennent du service de paiement, pas du wallet.",
+      "state": {
+        "no_code": "Votre code n’est pas dans le champ de liaison de ce lien, il ne peut donc pas être connecté. Ouvrez l’espace de paiement, mettez le code dans le lien, puis scannez à nouveau.",
+        "missing": "Le service de paiement ne connaît pas ce lien. Rien n’a été connecté.",
+        "off": "Ce lien est désactivé dans l’espace de paiement. Activez-le et rechargez cette page.",
+        "later": "Le service de paiement n’a pas répondu, nous ne pouvons donc pas afficher de quelle boutique il s’agit. Rechargez la page dans une minute."
+      }
     }
   },
   "cardWizard": {

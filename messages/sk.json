@@ -15195,8 +15195,19 @@
     "proposal": {
       "title": "Peňaženka poslala odkaz",
       "lead": "Vaša peňaženka navrhla platobný odkaz. Nič sa neprepojí, kým to tu nepotvrdíte — práve to zabráni cudziemu, ktorý videl váš kód, presmerovať platby na seba.",
-      "leadHere": "Skontrolujte nižšie číslo odkazu a potvrďte. Kým to neurobíte, nič nie je prepojené.",
-      "confirm": "Potvrdiť prepojenie"
+      "leadHere": "Skontrolujte obchod nižšie a potvrďte. Kým tak neurobíte, nič nebude prepojené.",
+      "confirm": "Potvrdiť prepojenie",
+      "shop": "Obchod:",
+      "merchantId": "Číslo obchodu:",
+      "linkTitle": "Odkaz:",
+      "linkId": "Číslo odkazu:",
+      "fromService": "Názov a číslo obchodu pochádzajú z platobnej služby, nie z peňaženky.",
+      "state": {
+        "no_code": "Väzobné pole tohto odkazu neobsahuje váš kód, takže ho nemožno prepojiť. Otvorte platobný môj účet, vložte kód do odkazu a naskenujte znova.",
+        "missing": "Platobná služba tento odkaz nepozná. Nič nebolo prepojené.",
+        "off": "Tento odkaz je v platobnom mojom účte vypnutý. Zapnite ho a znovu načítajte túto stránku.",
+        "later": "Platobná služba neodpovedala, takže nemôžeme zobraziť, o ktorý obchod ide. O minútu stránku znovu načítajte."
+      }
     }
   },
   "cardWizard": {

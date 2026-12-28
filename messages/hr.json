@@ -15195,8 +15195,19 @@
     "proposal": {
       "title": "Novčanik je poslao poveznicu",
       "lead": "Vaš novčanik je predložio poveznicu za plaćanje. Ništa nije povezano dok to ovdje ne potvrdite — upravo to sprječava stranca koji je vidio vaš kôd da usmjeri plaćanja na sebe.",
-      "leadHere": "Provjerite broj poveznice u nastavku i potvrdite. Dok to ne učinite, ništa nije povezano.",
-      "confirm": "Potvrditi povezivanje"
+      "leadHere": "Provjerite trgovinu u nastavku i potvrdite. Dok to ne učinite, ništa nije povezano.",
+      "confirm": "Potvrditi povezivanje",
+      "shop": "Trgovina:",
+      "merchantId": "Broj trgovine:",
+      "linkTitle": "Poveznica:",
+      "linkId": "Broj poveznice:",
+      "fromService": "Naziv i broj trgovine dolaze od platne usluge, a ne iz novčanika.",
+      "state": {
+        "no_code": "Vaš kôd nije u polju za povezivanje ove poveznice, pa se ne može povezati. Otvorite platni moj račun, umetnite kôd u poveznicu i ponovno skenirajte.",
+        "missing": "Platna usluga ne poznaje ovu poveznicu. Ništa nije povezano.",
+        "off": "Ova je poveznica isključena u platnom mojem računu. Uključite je i ponovno učitajte ovu stranicu.",
+        "later": "Platna usluga nije odgovorila, pa ne možemo prikazati koja je ovo trgovina. Ponovno učitajte stranicu za minutu."
+      }
     }
   },
   "cardWizard": {

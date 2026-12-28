@@ -15195,8 +15195,19 @@
     "proposal": {
       "title": "Portfel wysłał link",
       "lead": "Twój portfel zaproponował link płatniczy. Nic nie zostanie połączone, dopóki tego tutaj nie potwierdzisz — to właśnie chroni przed tym, żeby ktoś obcy, kto zobaczył Twój kod, nie przekierował płatności na siebie.",
-      "leadHere": "Sprawdź poniżej numer linku i potwierdź. Dopóki tego nie zrobisz, nic nie jest połączone.",
-      "confirm": "Potwierdź połączenie"
+      "leadHere": "Sprawdź poniższy sklep i potwierdź. Dopóki tego nie zrobisz, nic nie będzie połączone.",
+      "confirm": "Potwierdź połączenie",
+      "shop": "Sklep:",
+      "merchantId": "Numer sklepu:",
+      "linkTitle": "Link:",
+      "linkId": "Numer linku:",
+      "fromService": "Nazwa i numer sklepu pochodzą z usługi płatniczej, a nie z portfela.",
+      "state": {
+        "no_code": "Twój kod nie znajduje się w polu powiązania tego linku, więc nie może zostać połączony. Otwórz panel płatności, wstaw kod do linku i zeskanuj ponownie.",
+        "missing": "Usługa płatnicza nie zna tego linku. Nic nie zostało połączone.",
+        "off": "Ten link jest wyłączony w panelu płatności. Włącz go i przeładuj tę stronę.",
+        "later": "Usługa płatnicza nie odpowiedziała, więc nie możemy pokazać, który to sklep. Przeładuj stronę za minutę."
+      }
     }
   },
   "cardWizard": {

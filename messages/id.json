@@ -15195,8 +15195,19 @@
     "proposal": {
       "title": "Dompet mengirim tautan",
       "lead": "Dompet Anda mengusulkan tautan pembayaran. Tidak ada yang terhubung sampai Anda mengonfirmasinya di sini — inilah yang mencegah orang asing yang melihat kode Anda mengarahkan pembayaran ke dirinya sendiri.",
-      "leadHere": "Periksa nomor tautan di bawah dan konfirmasikan. Sampai Anda melakukannya, tidak ada yang terhubung.",
-      "confirm": "Konfirmasi koneksi"
+      "leadHere": "Periksa toko di bawah ini dan konfirmasikan. Sampai Anda melakukannya, tidak ada yang terhubung.",
+      "confirm": "Konfirmasi koneksi",
+      "shop": "Toko:",
+      "merchantId": "Nomor toko:",
+      "linkTitle": "Tautan:",
+      "linkId": "Nomor tautan:",
+      "fromService": "Nama dan nomor toko berasal dari layanan pembayaran, bukan dari dompet.",
+      "state": {
+        "no_code": "Kode Anda tidak ada di isian bind tautan ini, jadi tidak dapat dihubungkan. Buka akun pembayaran, masukkan kode ke dalam tautan, lalu pindai lagi.",
+        "missing": "Layanan pembayaran tidak mengenali tautan ini. Tidak ada yang telah terhubung.",
+        "off": "Tautan ini dimatikan di akun pembayaran. Nyalakan dan muat ulang halaman ini.",
+        "later": "Layanan pembayaran tidak memberikan jawaban, jadi kami tidak dapat menampilkan toko yang mana ini. Muat ulang halaman dalam satu menit."
+      }
     }
   },
   "cardWizard": {

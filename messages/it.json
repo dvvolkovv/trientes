@@ -15195,8 +15195,19 @@
     "proposal": {
       "title": "Il portafoglio ha inviato un link",
       "lead": "Il tuo portafoglio ha proposto un link di pagamento. Nulla è collegato finché non lo confermi qui — è questo che impedisce a uno sconosciuto che ha visto il tuo codice di indirizzare i pagamenti verso di sé.",
-      "leadHere": "Controlla qui sotto il numero del link e conferma. Finché non lo fai, nulla è collegato.",
-      "confirm": "Conferma collegamento"
+      "leadHere": "Controlla il negozio qui sotto e conferma. Finché non lo fai, niente viene collegato.",
+      "confirm": "Conferma collegamento",
+      "shop": "Negozio:",
+      "merchantId": "Numero del negozio:",
+      "linkTitle": "Link:",
+      "linkId": "Numero del link:",
+      "fromService": "Il nome e il numero del negozio arrivano dal servizio di pagamento, non dal portafoglio.",
+      "state": {
+        "no_code": "Il tuo codice non è nel campo di associazione di questo link, quindi non può essere collegato. Apri l’area pagamenti, inserisci il codice nel link e scansiona di nuovo.",
+        "missing": "Il servizio di pagamento non conosce questo link. Non è stato collegato niente.",
+        "off": "Questo link è disattivato nell’area pagamenti. Attivalo e ricarica questa pagina.",
+        "later": "Il servizio di pagamento non ha risposto, quindi non possiamo mostrare di quale negozio si tratta. Ricarica la pagina tra un minuto."
+      }
     }
   },
   "cardWizard": {

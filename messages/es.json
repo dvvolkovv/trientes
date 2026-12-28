@@ -15195,8 +15195,19 @@
     "proposal": {
       "title": "El monedero envió un enlace",
       "lead": "Tu monedero propuso un enlace de pago. Nada se conecta hasta que lo confirmes aquí; eso es lo que evita que un desconocido que haya visto tu código desvíe los pagos hacia sí mismo.",
-      "leadHere": "Comprueba el número de enlace abajo y confirma. Hasta que lo hagas, nada se conecta.",
-      "confirm": "Confirmar conexión"
+      "leadHere": "Revisa la tienda de abajo y confirma. Hasta que lo hagas, nada estará conectado.",
+      "confirm": "Confirmar conexión",
+      "shop": "Tienda:",
+      "merchantId": "Número de tienda:",
+      "linkTitle": "Enlace:",
+      "linkId": "Número de enlace:",
+      "fromService": "El nombre y número de la tienda vienen del servicio de pagos, no del monedero.",
+      "state": {
+        "no_code": "Tu código no está en el campo de vinculación de este enlace, así que no se puede conectar. Abre el panel de pagos, pon el código en el enlace y vuelve a escanear.",
+        "missing": "El servicio de pagos no reconoce este enlace. No se ha conectado nada.",
+        "off": "Este enlace está desactivado en el panel de pagos. Actívalo y recarga esta página.",
+        "later": "El servicio de pagos no respondió, así que no podemos mostrar de qué tienda se trata. Recarga la página en un minuto."
+      }
     }
   },
   "cardWizard": {
