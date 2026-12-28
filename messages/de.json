@@ -15813,7 +15813,10 @@
       "place": "Ort",
       "note": "Notiz",
       "save": "Markierung speichern",
-      "needSomething": "Nimm deinen Standort, benenne den Ort oder schreib eine Notiz."
+      "needSomething": "Nimm deinen Standort auf, benenne den Ort, schreibe eine Notiz oder füge ein Foto hinzu.",
+      "photo": "Foto hinzufügen",
+      "photoRemove": "Foto entfernen",
+      "photoPrivate": "Nur du siehst das Foto. Es wird in einem geteilten Reiselink nicht angezeigt."
     },
     "disable": {
       "lead": "Beim Ausschalten werden deine Markierungen und deine Versteckliste gelöscht. Belege, Buchungen und Geschenke bleiben, wo sie sind.",
@@ -15824,14 +15827,17 @@
     "error": {
       "coords_invalid": "Der Standort konnte nicht gelesen werden. Versuch es noch einmal.",
       "note_too_long": "Die Notiz ist zu lang.",
-      "mark_empty": "Nimm deinen Standort, benenne den Ort oder schreib eine Notiz.",
+      "mark_empty": "Nimm deinen Standort auf, benenne den Ort, schreibe eine Notiz oder füge ein Foto hinzu.",
       "too_many_today": "Das sind viele Markierungen für einen Tag – versuch es morgen noch einmal.",
       "disabled": "Schalte den Bereich zuerst ein.",
       "not_found": "Dieses Ereignis ist nicht mehr vorhanden.",
       "kind_invalid": "Dieses Ereignis kann nicht versteckt werden.",
-      "unauth": "Melde dich erneut an.",
-      "verify_first": "Bestätige zuerst deinen zweiten Faktor.",
-      "failed": "Konnte nicht gespeichert werden. Versuch es noch einmal."
+      "unauth": "Melde dich zuerst an.",
+      "verify_first": "Bestätige zuerst den Code aus deiner Authenticator-App.",
+      "failed": "Konnte nicht gespeichert werden. Versuch es noch einmal.",
+      "bad_type": "Nur PNG-, JPEG- oder WebP-Fotos.",
+      "too_large": "Das Foto ist größer als 8 MB.",
+      "bad_form": "Das Formular konnte nicht gelesen werden – versuche es erneut."
     },
     "recap": {
       "open": "Erinnerungen, Summen und Abzeichen",

@@ -6,9 +6,12 @@
  * действие вызывается прямым запросом (дыра BA).
  */
 import { revalidatePath } from "next/cache";
+import { rm } from "node:fs/promises";
+import { join } from "node:path";
+import { isSafeAttachmentName, lifeRoot } from "@/lib/life/files";
 import { prisma } from "@/lib/prisma";
 import { requireOwnAccount } from "@/lib/account/gate";
-import { LIFE_CONSENT_VERSION, MARKS_PER_DAY, isHideableKind, parseMark } from "@/lib/life/rules";
+import { LIFE_CONSENT_VERSION, isHideableKind } from "@/lib/life/rules";
 import { ownsLifeSource } from "@/lib/life/read";
 import { dayKey, lifeTimezone } from "@/lib/life/rules";
 import { SUPPORTED_LOCALES } from "@/lib/locales";
@@ -51,19 +54,7 @@ export async function disableLife(): Promise<Result> {
     prisma.lifeTrip.deleteMany({ where: { userId: me.userId } }),
     prisma.user.update({ where: { id: me.userId }, data: { lifeEnabledAt: null, lifeConsentVersion: null } }),
   ]);
-  touch();
-  return { ok: true };
-}
-
-export async function addLifeMark(raw: { lat?: unknown; lon?: unknown; placeLabel?: unknown; note?: unknown }): Promise<Result> {
-  const me = await enabledUser();
-  if (!me.ok) return me;
-  const parsed = parseMark(raw);
-  if (!parsed.ok) return parsed;
-  const since = new Date(Date.now() - 24 * 3600 * 1000);
-  const today = await prisma.lifeMark.count({ where: { userId: me.userId, createdAt: { gte: since } } });
-  if (today >= MARKS_PER_DAY) return { ok: false, reason: "too_many_today" };
-  await prisma.lifeMark.create({ data: { userId: me.userId, ...parsed.value } });
+  await rm(join(lifeRoot(), me.userId), { recursive: true, force: true }).catch(() => {});
   touch();
   return { ok: true };
 }
@@ -72,8 +63,13 @@ export async function deleteLifeMark(id: unknown): Promise<Result> {
   const me = await enabledUser();
   if (!me.ok) return me;
   if (typeof id !== "string") return { ok: false, reason: "not_found" };
-  const r = await prisma.lifeMark.deleteMany({ where: { id, userId: me.userId } });
-  if (r.count === 0) return { ok: false, reason: "not_found" };
+  const row = await prisma.lifeMark.findFirst({ where: { id, userId: me.userId }, select: { photoName: true } });
+  if (!row) return { ok: false, reason: "not_found" };
+  await prisma.lifeMark.delete({ where: { id } });
+  // Фото уходит вместе с отметкой — только под нашим корнем (приём CF).
+  if (row.photoName && isSafeAttachmentName(row.photoName)) {
+    await rm(join(lifeRoot(), me.userId, row.photoName), { force: true }).catch(() => {});
+  }
   touch();
   return { ok: true };
 }

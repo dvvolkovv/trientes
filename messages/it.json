@@ -15813,7 +15813,10 @@
       "place": "Luogo",
       "note": "Nota",
       "save": "Salva il simbolo",
-      "needSomething": "Prendi la tua posizione, dai un nome al luogo o scrivi una nota."
+      "needSomething": "Prendi la tua posizione, dai un nome al luogo, scrivi una nota o aggiungi una foto.",
+      "photo": "Aggiungi una foto",
+      "photoRemove": "Rimuovi foto",
+      "photoPrivate": "Solo tu vedi la foto. Non viene mostrata nel link del viaggio condiviso."
     },
     "disable": {
       "lead": "Disattivando, cancelli i tuoi simboli e la tua lista nascosta. Scontrini, prenotazioni e regali restano dove sono.",
@@ -15824,14 +15827,17 @@
     "error": {
       "coords_invalid": "La posizione non può essere letta. Riprova.",
       "note_too_long": "La nota è troppo lunga.",
-      "mark_empty": "Prendi la tua posizione, dai un nome al luogo o scrivi una nota.",
+      "mark_empty": "Prendi la tua posizione, dai un nome al luogo, scrivi una nota o aggiungi una foto.",
       "too_many_today": "Sono tanti simboli per un solo giorno — riprova domani.",
       "disabled": "Attiva prima la sezione.",
       "not_found": "Questo evento non è più qui.",
       "kind_invalid": "Questo evento non può essere nascosto.",
-      "unauth": "Accedi di nuovo.",
-      "verify_first": "Conferma prima il tuo secondo fattore.",
-      "failed": "Impossibile salvare. Riprova."
+      "unauth": "Accedi prima.",
+      "verify_first": "Conferma prima il codice dalla tua app di autenticazione.",
+      "failed": "Impossibile salvare. Riprova.",
+      "bad_type": "Solo foto PNG, JPEG o WebP.",
+      "too_large": "La foto è più grande di 8 MB.",
+      "bad_form": "Impossibile leggere il modulo — riprova."
     },
     "recap": {
       "open": "Ricordi, totali e badge",

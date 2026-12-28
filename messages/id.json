@@ -15813,7 +15813,10 @@
       "place": "Tempat",
       "note": "Catatan",
       "save": "Simpan penanda",
-      "needSomething": "Ambil lokasi Anda, beri nama tempat atau tulis catatan."
+      "needSomething": "Ambil lokasi Anda, beri nama tempatnya, tulis catatan atau tambahkan foto.",
+      "photo": "Tambahkan foto",
+      "photoRemove": "Hapus foto",
+      "photoPrivate": "Hanya Anda yang dapat melihat foto ini. Foto tidak ditampilkan pada tautan perjalanan bersama."
     },
     "disable": {
       "lead": "Mematikan akan menghapus penanda dan daftar tersembunyi Anda. Struk, pemesanan, dan hadiah tetap ada.",
@@ -15824,14 +15827,17 @@
     "error": {
       "coords_invalid": "Lokasi tidak dapat dibaca. Coba lagi.",
       "note_too_long": "Catatan terlalu panjang.",
-      "mark_empty": "Ambil lokasi Anda, beri nama tempat atau tulis catatan.",
+      "mark_empty": "Ambil lokasi Anda, beri nama tempatnya, tulis catatan atau tambahkan foto.",
       "too_many_today": "Itu banyak penanda untuk satu hari — coba lagi besok.",
       "disabled": "Nyalakan bagian ini terlebih dahulu.",
       "not_found": "Event ini sudah tidak ada di sini.",
       "kind_invalid": "Event ini tidak dapat disembunyikan.",
-      "unauth": "Masuk lagi.",
-      "verify_first": "Konfirmasi faktor kedua Anda terlebih dahulu.",
-      "failed": "Tidak dapat menyimpan. Coba lagi."
+      "unauth": "Masuk terlebih dahulu.",
+      "verify_first": "Konfirmasikan dulu kode dari aplikasi autentikator Anda.",
+      "failed": "Tidak dapat menyimpan. Coba lagi.",
+      "bad_type": "Hanya foto PNG, JPEG, atau WebP.",
+      "too_large": "Foto lebih besar dari 8 MB.",
+      "bad_form": "Formulir tidak dapat dibaca — coba lagi."
     },
     "recap": {
       "open": "Kenangan, total dan lencana",

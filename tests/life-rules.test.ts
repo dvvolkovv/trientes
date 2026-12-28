@@ -75,3 +75,11 @@ describe("летопись «Моя жизнь»", () => {
     expect(parseMark({ placeLabel: "Вена" }).ok).toBe(true);
   });
 });
+
+describe("отметка с фото", () => {
+  it("одно фото делает отметку непустой", async () => {
+    const { parseMark } = await import("@/lib/life/rules");
+    expect(parseMark({}).ok).toBe(false);
+    expect(parseMark({ hasPhoto: true }).ok).toBe(true);
+  });
+});

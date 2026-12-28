@@ -3,6 +3,7 @@
  * занятия, подарки и свои отметки. Каждый источник читается своим условием, и чужой
  * человек сюда не попадает по построению: все выборки идут по `userId` смотрящего.
  */
+import { lifePhotoUrl } from "./files";
 import { prisma } from "@/lib/prisma";
 import { zonedStartOfDay } from "@/lib/reports/period";
 import { shiftMonth, type LifeEvent, type HideableKind } from "./rules";
@@ -137,6 +138,7 @@ export async function readLifeRange(
       amount: null,
       attendance: null,
       href: null,
+      photo: m.photoName ? lifePhotoUrl(m.id, m.photoName) : null,
     });
   }
 

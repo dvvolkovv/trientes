@@ -10,6 +10,7 @@
  * выходит само, а новый секрет (`*Hash`, `*Token`, `*Secret`) отсекается по имени.
  * Чужие люди вычёркиваются там, где у строки две стороны (`drop`).
  */
+import { lifePhotoUrl } from "@/lib/life/files";
 import { Prisma } from "@prisma/client";
 import type { ReferralLink, ServiceOrder } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
@@ -283,7 +284,10 @@ export async function collectMyData(userId: string, now: Date): Promise<MyData> 
   ]);
   // «Моя жизнь» (слайс JH): отдельными запросами, а не в общем списке — тот
   // позиционный, и сдвиг имён в нём уже однажды перепутал разделы (находка GI).
-  const lifeMarks = await prisma.lifeMark.findMany({ where: { userId }, take, orderBy: { at: "asc" } });
+  // Фото — адресом, а не именем файла: имя в выгрузке ничего не открывает (решение FP).
+  const lifeMarks = (await prisma.lifeMark.findMany({ where: { userId }, take, orderBy: { at: "asc" } })).map(
+    ({ photoName, ...m }) => ({ ...m, photo: photoName ? lifePhotoUrl(m.id, photoName) : null }),
+  );
   const lifeHidden = await prisma.lifeHidden.findMany({ where: { userId }, take });
   const lifeTrips = await prisma.lifeTrip.findMany({
     where: { userId },

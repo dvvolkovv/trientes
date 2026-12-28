@@ -15813,7 +15813,10 @@
       "place": "Miejsce",
       "note": "Notatka",
       "save": "Zapisz znak",
-      "needSomething": "Pobierz swoją lokalizację, nazwij miejsce albo napisz notatkę."
+      "needSomething": "Weź swoją lokalizację, nazwij miejsce, napisz notatkę lub dodaj zdjęcie.",
+      "photo": "Dodaj zdjęcie",
+      "photoRemove": "Usuń zdjęcie",
+      "photoPrivate": "Tylko Ty widzisz to zdjęcie. Nie jest pokazywane w udostępnionym linku do wycieczki."
     },
     "disable": {
       "lead": "Wyłączenie usunie Twoje znaki i Twoją ukrytą listę. Paragony, rezerwacje i prezenty pozostaną na swoim miejscu.",
@@ -15824,14 +15827,17 @@
     "error": {
       "coords_invalid": "Nie udało się odczytać lokalizacji. Spróbuj ponownie.",
       "note_too_long": "Notatka jest za długa.",
-      "mark_empty": "Pobierz swoją lokalizację, nazwij miejsce albo napisz notatkę.",
+      "mark_empty": "Weź swoją lokalizację, nazwij miejsce, napisz notatkę lub dodaj zdjęcie.",
       "too_many_today": "Dużo jak na jeden dzień — spróbuj jutro.",
       "disabled": "Najpierw włącz tę sekcję.",
       "not_found": "To zdarzenie już tu nie istnieje.",
       "kind_invalid": "Tego zdarzenia nie można ukryć.",
-      "unauth": "Zaloguj się ponownie.",
-      "verify_first": "Najpierw potwierdź swój drugi składnik.",
-      "failed": "Nie udało się zapisać. Spróbuj ponownie."
+      "unauth": "Najpierw się zaloguj.",
+      "verify_first": "Najpierw potwierdź kod z aplikacji uwierzytelniającej.",
+      "failed": "Nie udało się zapisać. Spróbuj ponownie.",
+      "bad_type": "Tylko zdjęcia PNG, JPEG lub WebP.",
+      "too_large": "Zdjęcie jest większe niż 8 MB.",
+      "bad_form": "Nie udało się odczytać formularza — spróbuj ponownie."
     },
     "recap": {
       "open": "Wspomnienia, podsumowania i odznaki",

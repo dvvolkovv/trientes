@@ -9227,6 +9227,9 @@ model LifeMark {
   lon        Float?
   placeLabel String?
   note       String?  @db.Text
+  /// Фото отметки (после слайса JH): имя файла в приватном корне `LIFE_MEDIA_ROOT`,
+  /// отдаёт его только хозяину. Наружу по ссылке поездки (JL) не уходит.
+  photoName  String?
   createdAt  DateTime @default(now())
 
   @@index([userId, at])

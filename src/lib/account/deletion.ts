@@ -15,6 +15,7 @@ import { prisma } from "@/lib/prisma";
 import { avatarFilePath, avatarRoot } from "@/lib/avatar";
 import { dossierRoot } from "@/lib/specialists/dossier-files";
 import { selfEmployedRoot } from "@/lib/self-employed/files";
+import { lifeRoot } from "@/lib/life/files";
 import { proChatRoot } from "@/lib/specialists/chat-media-root";
 import { NOT_DELETED } from "@/lib/soft-delete";
 
@@ -165,6 +166,7 @@ export async function collectFilesToErase(userId: string): Promise<FilesToErase>
   const dirs = [
     join(avatarRoot(), userId),
     join(dossierRoot(), userId),
+    join(lifeRoot(), userId),
     ...orders.map((o) => join(orderRoot, o.id)),
     ...threads.map((t) => join(proChatRoot(), t.id)),
     ...(selfEmployed ? [join(selfEmployedRoot(), selfEmployed.id)] : []),

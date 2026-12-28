@@ -15813,7 +15813,10 @@
       "place": "Yer",
       "note": "Not",
       "save": "İşareti kaydet",
-      "needSomething": "Konumunuzu alın, yere bir ad verin veya bir not yazın."
+      "needSomething": "Konumunuzu alın, mekana bir ad verin, not yazın veya fotoğraf ekleyin.",
+      "photo": "Fotoğraf ekle",
+      "photoRemove": "Fotoğrafı kaldır",
+      "photoPrivate": "Fotoğrafı sadece siz görürsünüz. Paylaşılan gezi bağlantısında gösterilmez."
     },
     "disable": {
       "lead": "Kapatmak işaretlerinizi ve gizli listenizi siler. Makbuzlar, rezervasyonlar ve hediyeler yerinde kalır.",
@@ -15824,14 +15827,17 @@
     "error": {
       "coords_invalid": "Konum okunamadı. Tekrar deneyin.",
       "note_too_long": "Not çok uzun.",
-      "mark_empty": "Konumunuzu alın, yere bir ad verin veya bir not yazın.",
+      "mark_empty": "Konumunuzu alın, mekana bir ad verin, not yazın veya fotoğraf ekleyin.",
       "too_many_today": "Bir gün için çok fazla işaret — yarın tekrar deneyin.",
       "disabled": "Önce bölümü açın.",
       "not_found": "Bu etkinlik artık burada değil.",
       "kind_invalid": "Bu etkinlik gizlenemez.",
-      "unauth": "Tekrar oturum açın.",
-      "verify_first": "Önce ikinci faktörünüzü onaylayın.",
-      "failed": "Kaydedilemedi. Tekrar deneyin."
+      "unauth": "Önce oturum açın.",
+      "verify_first": "Önce doğrulama uygulamanızdaki kodu onaylayın.",
+      "failed": "Kaydedilemedi. Tekrar deneyin.",
+      "bad_type": "Sadece PNG, JPEG veya WebP fotoğraflar.",
+      "too_large": "Fotoğraf 8 MB'tan büyük.",
+      "bad_form": "Form okunamadı — tekrar deneyin."
     },
     "recap": {
       "open": "Anılar, toplamlar ve rozetler",

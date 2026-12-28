@@ -37,6 +37,8 @@ export type LifeEvent = {
   /** У занятия: отметил ли продавец приход. Неотмеченный — не «пришёл» (правило BD). */
   attendance: "attended" | "unmarked" | null;
   href: string | null;
+  /** Адрес фото отметки — только хозяину; у прочих событий фото нет. */
+  photo?: string | null;
 };
 
 /** Месяц летописи — `YYYY-MM`; негодное значение читается как текущий (правило DC). */
@@ -131,6 +133,8 @@ export function parseMark(raw: {
   lon?: unknown;
   placeLabel?: unknown;
   note?: unknown;
+  /** Фото к отметке: само по себе отметку не пустой делает. */
+  hasPhoto?: boolean;
 }): { ok: true; value: MarkInput } | { ok: false; reason: string } {
   const num = (v: unknown) => (typeof v === "number" && Number.isFinite(v) ? v : null);
   let lat = num(raw.lat);
@@ -150,8 +154,8 @@ export function parseMark(raw: {
   const placeLabel = str(raw.placeLabel, MARK_PLACE_MAX);
   const note = typeof raw.note === "string" && raw.note.trim().length > MARK_NOTE_MAX ? "too_long" : str(raw.note, MARK_NOTE_MAX);
   if (note === "too_long") return { ok: false, reason: "note_too_long" };
-  if (lat === null && !note && !placeLabel) return { ok: false, reason: "mark_empty" };
+  if (lat === null && !note && !placeLabel && !raw.hasPhoto) return { ok: false, reason: "mark_empty" };
   return { ok: true, value: { lat, lon, placeLabel, note } };
 }
 
-export const LIFE_REASONS = ["coords_invalid", "note_too_long", "mark_empty", "too_many_today", "disabled", "not_found", "kind_invalid"] as const;
+export const LIFE_REASONS = ["coords_invalid", "note_too_long", "mark_empty", "too_many_today", "disabled", "not_found", "kind_invalid", "bad_type", "too_large", "bad_form", "unauth", "verify_first"] as const;

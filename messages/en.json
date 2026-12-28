@@ -15813,7 +15813,10 @@
       "place": "Place",
       "note": "Note",
       "save": "Save the mark",
-      "needSomething": "Take your location, name the place or write a note."
+      "needSomething": "Take your location, name the place, write a note or add a photo.",
+      "photo": "Add a photo",
+      "photoRemove": "Remove photo",
+      "photoPrivate": "Only you see the photo. It is not shown on a shared trip link."
     },
     "disable": {
       "lead": "Switching off erases your marks and your hidden list. Receipts, bookings and gifts stay where they are.",
@@ -15824,14 +15827,17 @@
     "error": {
       "coords_invalid": "The location could not be read. Try again.",
       "note_too_long": "The note is too long.",
-      "mark_empty": "Take your location, name the place or write a note.",
+      "mark_empty": "Take your location, name the place, write a note or add a photo.",
       "too_many_today": "That is a lot of marks for one day — try again tomorrow.",
       "disabled": "Turn the section on first.",
       "not_found": "This event is no longer here.",
       "kind_invalid": "This event cannot be hidden.",
-      "unauth": "Sign in again.",
-      "verify_first": "Confirm your second factor first.",
-      "failed": "Could not save. Try again."
+      "unauth": "Sign in first.",
+      "verify_first": "Confirm the code from your authenticator app first.",
+      "failed": "Could not save. Try again.",
+      "bad_type": "Only PNG, JPEG or WebP photos.",
+      "too_large": "The photo is larger than 8 MB.",
+      "bad_form": "Could not read the form — try again."
     },
     "recap": {
       "open": "Memories, totals and badges",

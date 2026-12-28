@@ -15813,7 +15813,10 @@
       "place": "Local",
       "note": "Nota",
       "save": "Salvar marca",
-      "needSomething": "Pegue sua localização, dê um nome ao local ou escreva uma nota."
+      "needSomething": "Pegue sua localização, dê um nome ao lugar, escreva uma nota ou adicione uma foto.",
+      "photo": "Adicionar foto",
+      "photoRemove": "Remover foto",
+      "photoPrivate": "Só você vê a foto. Ela não é exibida em um link de viagem compartilhado."
     },
     "disable": {
       "lead": "Desativar apaga suas marcas e sua lista oculta. Recibos, reservas e presentes continuam onde estão.",
@@ -15824,14 +15827,17 @@
     "error": {
       "coords_invalid": "Não foi possível ler a localização. Tente novamente.",
       "note_too_long": "A nota é muito longa.",
-      "mark_empty": "Pegue sua localização, dê um nome ao local ou escreva uma nota.",
+      "mark_empty": "Pegue sua localização, dê um nome ao lugar, escreva uma nota ou adicione uma foto.",
       "too_many_today": "São muitas marcas para um dia só — tente novamente amanhã.",
       "disabled": "Ative a seção primeiro.",
       "not_found": "Este evento não está mais aqui.",
       "kind_invalid": "Este evento não pode ser ocultado.",
-      "unauth": "Entre novamente.",
-      "verify_first": "Confirme seu segundo fator primeiro.",
-      "failed": "Não foi possível salvar. Tente novamente."
+      "unauth": "Faça login primeiro.",
+      "verify_first": "Confirme primeiro o código do seu app autenticador.",
+      "failed": "Não foi possível salvar. Tente novamente.",
+      "bad_type": "Apenas fotos PNG, JPEG ou WebP.",
+      "too_large": "A foto é maior que 8 MB.",
+      "bad_form": "Não foi possível ler o formulário — tente novamente."
     },
     "recap": {
       "open": "Memórias, totais e medalhas",

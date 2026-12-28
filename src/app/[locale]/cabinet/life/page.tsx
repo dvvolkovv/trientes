@@ -126,6 +126,10 @@ export default async function LifePage({
         </div>
         {e.title ? <p className="break-words font-semibold">{e.title}</p> : null}
         {e.detail ? <p className="whitespace-pre-line break-words text-sm text-muted">{e.detail}</p> : null}
+        {e.photo ? (
+          // eslint-disable-next-line @next/next/no-img-element -- приватный маршрут, оптимизатор Next его не прочтёт
+          <img src={e.photo} alt="" loading="lazy" className="max-h-72 w-full rounded-[12px] object-cover" />
+        ) : null}
         <p className="break-words text-sm text-muted">
           {[e.place, e.city].filter(Boolean).join(" · ") || (e.lat === null ? t("event.noPlace") : null)}
           {e.amount ? <span className="num ms-2 text-foreground">{amountFmt(e.amount)}</span> : null}

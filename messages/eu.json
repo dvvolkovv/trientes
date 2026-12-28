@@ -15813,7 +15813,10 @@
       "place": "Gunea",
       "note": "Oharra",
       "save": "Gorde marka",
-      "needSomething": "Hartu zure kokapena, eman izena guneari edo idatzi ohar bat."
+      "needSomething": "Hartu zure kokapena, jarri tokiari izena, idatzi ohar bat edo gehitu argazki bat.",
+      "photo": "Gehitu argazkia",
+      "photoRemove": "Kendu argazkia",
+      "photoPrivate": "Zuk bakarrik ikusiko duzu argazkia. Ez da bistaratzen partekatutako bidaiaren estekan."
     },
     "disable": {
       "lead": "Desaktibatzean zure markak eta ezkutuko zerrenda ezabatuko dira. Tiketak, erreserbak eta opariak bere horretan geratzen dira.",
@@ -15824,14 +15827,17 @@
     "error": {
       "coords_invalid": "Kokapena ezin izan da irakurri. Saiatu berriro.",
       "note_too_long": "Oharra luzeegia da.",
-      "mark_empty": "Hartu zure kokapena, eman izena guneari edo idatzi ohar bat.",
+      "mark_empty": "Hartu zure kokapena, jarri tokiari izena, idatzi ohar bat edo gehitu argazki bat.",
       "too_many_today": "Egun bakarrerako marka asko dira — saiatu berriro bihar.",
       "disabled": "Aktibatu atala lehenengo.",
       "not_found": "Gertaera hau ez dago gehiago hemen.",
       "kind_invalid": "Gertaera hau ezin da ezkutatu.",
-      "unauth": "Hasi saioa berriro.",
-      "verify_first": "Baieztatu lehenik bigarren faktorea.",
-      "failed": "Ezin izan da gorde. Saiatu berriro."
+      "unauth": "Hasi saioa lehenik.",
+      "verify_first": "Berretsi lehenik egiaztatzaile aplikazioko kodea.",
+      "failed": "Ezin izan da gorde. Saiatu berriro.",
+      "bad_type": "Soilik PNG, JPEG edo WebP argazkiak.",
+      "too_large": "Argazkia 8 MB baino handiagoa da.",
+      "bad_form": "Ezin izan da inprimakia irakurri — saiatu berriro."
     },
     "recap": {
       "open": "Oroitzapenak, totalak eta bereizgarriak",

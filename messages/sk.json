@@ -15813,7 +15813,10 @@
       "place": "Miesto",
       "note": "Poznámka",
       "save": "Uložiť značku",
-      "needSomething": "Zoberte si svoju polohu, pomenujte miesto alebo napíšte poznámku."
+      "needSomething": "Zaznamenajte svoju polohu, pomenujte miesto, napíšte poznámku alebo pridajte fotku.",
+      "photo": "Pridať fotku",
+      "photoRemove": "Odstrániť fotku",
+      "photoPrivate": "Fotku vidíte iba vy. Nezobrazuje sa v zdieľanom odkaze na cestu."
     },
     "disable": {
       "lead": "Vypnutím vymažete svoje značky a skrytý zoznam. Účtenky, rezervácie a darčeky zostanú tam, kde sú.",
@@ -15824,14 +15827,17 @@
     "error": {
       "coords_invalid": "Poloha sa nedala načítať. Skúste znova.",
       "note_too_long": "Poznámka je príliš dlhá.",
-      "mark_empty": "Zoberte si svoju polohu, pomenujte miesto alebo napíšte poznámku.",
+      "mark_empty": "Zaznamenajte svoju polohu, pomenujte miesto, napíšte poznámku alebo pridajte fotku.",
       "too_many_today": "To je veľa značiek na jeden deň — skúste znova zajtra.",
       "disabled": "Najprv zapnite túto sekciu.",
       "not_found": "Táto udalosť tu už nie je.",
       "kind_invalid": "Túto udalosť nemožno skryť.",
-      "unauth": "Prihláste sa znova.",
-      "verify_first": "Najprv potvrďte svoj druhý faktor.",
-      "failed": "Nepodarilo sa uložiť. Skúste znova."
+      "unauth": "Najprv sa prihláste.",
+      "verify_first": "Najprv potvrďte kód z aplikácie autentifikátora.",
+      "failed": "Nepodarilo sa uložiť. Skúste znova.",
+      "bad_type": "Iba fotky PNG, JPEG alebo WebP.",
+      "too_large": "Fotka je väčšia ako 8 MB.",
+      "bad_form": "Formulár sa nepodarilo prečítať — skúste znova."
     },
     "recap": {
       "open": "Spomienky, súhrny a odznaky",

@@ -1,12 +1,13 @@
 "use client";
 
-import { useState, useTransition } from "react";
+import { useEffect, useMemo, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { ADMIN_BUTTON, ADMIN_BUTTON_DANGER, ADMIN_BUTTON_SECONDARY, ADMIN_PILL, adminChoiceLook } from "@/lib/admin-ui";
 import { LineIcon } from "@/components/icons/line-icon";
 import { VoiceInput } from "@/components/voice/voice-input";
-import { addLifeMark, deleteLifeMark, disableLife, enableLife, setLifeHidden } from "@/app/actions/life";
+import { FilePicker } from "@/components/common/file-picker";
+import { deleteLifeMark, disableLife, enableLife, setLifeHidden } from "@/app/actions/life";
 
 function useAct() {
   const router = useRouter();
@@ -64,7 +65,10 @@ export function LifeMarkForm({ locale }: { locale: string }) {
   const [place, setPlace] = useState("");
   const [note, setNote] = useState("");
   const [geoState, setGeoState] = useState<"idle" | "asking" | "denied" | "got">("idle");
+  const [photo, setPhoto] = useState<File | null>(null);
   const { pending, err, run } = useAct();
+  const preview = useMemo(() => (photo ? URL.createObjectURL(photo) : null), [photo]);
+  useEffect(() => () => { if (preview) URL.revokeObjectURL(preview); }, [preview]);
 
   const locate = () => {
     if (!("geolocation" in navigator)) {
@@ -90,13 +94,28 @@ export function LifeMarkForm({ locale }: { locale: string }) {
     );
   };
 
+  // Отметка с фото уходит одной дверью — маршрутом, а не серверным действием: файл и строка
+  // пишутся вместе (правило BI).
   const save = () =>
     run(
-      () => addLifeMark({ lat: coords?.lat ?? null, lon: coords?.lon ?? null, placeLabel: place, note }),
+      async () => {
+        const body = new FormData();
+        if (coords) {
+          body.set("lat", String(coords.lat));
+          body.set("lon", String(coords.lon));
+        }
+        body.set("placeLabel", place);
+        body.set("note", note);
+        if (photo) body.set("file", photo);
+        const res = await fetch("/api/life-mark", { method: "POST", body });
+        const data = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string };
+        return data.ok ? { ok: true } : { ok: false, reason: data.error ?? "failed" };
+      },
       () => {
         setCoords(null);
         setPlace("");
         setNote("");
+        setPhoto(null);
         setGeoState("idle");
       },
     );
@@ -130,15 +149,27 @@ export function LifeMarkForm({ locale }: { locale: string }) {
         />
       </label>
       <VoiceInput value={note} onChange={setNote} />
+      {preview ? (
+        <div className="space-y-2">
+          {/* eslint-disable-next-line @next/next/no-img-element -- предпросмотр своего файла до загрузки */}
+          <img src={preview} alt="" className="max-h-60 w-full rounded-[12px] object-cover" />
+          <button type="button" className={ADMIN_BUTTON_SECONDARY} onClick={() => setPhoto(null)}>
+            {t("mark.photoRemove")}
+          </button>
+        </div>
+      ) : (
+        <FilePicker label={t("mark.photo")} accept="image/png,image/jpeg,image/webp" onFiles={(f) => setPhoto(f[0] ?? null)} />
+      )}
+      <p className="text-xs text-muted">{t("mark.photoPrivate")}</p>
       <button
         type="button"
         className={ADMIN_BUTTON}
-        disabled={pending || (!coords && !note.trim() && !place.trim())}
+        disabled={pending || (!coords && !note.trim() && !place.trim() && !photo)}
         onClick={save}
       >
         {t("mark.save")}
       </button>
-      {!coords && !note.trim() && !place.trim() ? <p className="text-sm text-muted">{t("mark.needSomething")}</p> : null}
+      {!coords && !note.trim() && !place.trim() && !photo ? <p className="text-sm text-muted">{t("mark.needSomething")}</p> : null}
       {err ? <p className="text-sm text-down">{t(`error.${err}` as never)}</p> : null}
     </div>
   );

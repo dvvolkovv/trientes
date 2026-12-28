@@ -15813,7 +15813,10 @@
       "place": "地点",
       "note": "备注",
       "save": "保存标记",
-      "needSomething": "获取你的位置、为地点命名或写一条备注。"
+      "needSomething": "获取你的位置、给地点命名、写一条备注或添加一张照片。",
+      "photo": "添加照片",
+      "photoRemove": "删除照片",
+      "photoPrivate": "只有你能看到这张照片。它不会显示在共享行程链接中。"
     },
     "disable": {
       "lead": "关闭将会清除你的标记和隐藏列表。收据、预订和礼物不会受影响。",
@@ -15824,14 +15827,17 @@
     "error": {
       "coords_invalid": "无法读取该位置。请重试。",
       "note_too_long": "备注太长。",
-      "mark_empty": "获取你的位置、为地点命名或写一条备注。",
+      "mark_empty": "获取你的位置、给地点命名、写一条备注或添加一张照片。",
       "too_many_today": "今天的标记太多了——请明天再试。",
       "disabled": "请先打开此分区。",
       "not_found": "该事件已不存在。",
       "kind_invalid": "此事件无法被隐藏。",
-      "unauth": "请重新登录。",
-      "verify_first": "请先完成你的第二重验证。",
-      "failed": "无法保存。请重试。"
+      "unauth": "请先登录。",
+      "verify_first": "请先确认来自验证器应用的验证码。",
+      "failed": "无法保存。请重试。",
+      "bad_type": "只支持 PNG、JPEG 或 WebP 照片。",
+      "too_large": "照片大小超过 8 MB。",
+      "bad_form": "无法读取表单——请重试。"
     },
     "recap": {
       "open": "回忆、统计和徽章",

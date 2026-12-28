@@ -15813,7 +15813,10 @@
       "place": "Lieu",
       "note": "Note",
       "save": "Enregistrer le marqueur",
-      "needSomething": "Prenez votre localisation, nommez le lieu ou écrivez une note."
+      "needSomething": "Prenez votre position, nommez l’endroit, écrivez une note ou ajoutez une photo.",
+      "photo": "Ajouter une photo",
+      "photoRemove": "Supprimer la photo",
+      "photoPrivate": "Vous seul voyez la photo. Elle n’apparaît pas sur un lien de trajet partagé."
     },
     "disable": {
       "lead": "La désactivation efface vos marqueurs et votre liste masquée. Les reçus, réservations et cadeaux restent où ils sont.",
@@ -15824,14 +15827,17 @@
     "error": {
       "coords_invalid": "La localisation n’a pas pu être lue. Réessayez.",
       "note_too_long": "La note est trop longue.",
-      "mark_empty": "Prenez votre localisation, nommez le lieu ou écrivez une note.",
+      "mark_empty": "Prenez votre position, nommez l’endroit, écrivez une note ou ajoutez une photo.",
       "too_many_today": "Cela fait beaucoup de marqueurs pour une seule journée — réessayez demain.",
       "disabled": "Activez d’abord la section.",
       "not_found": "Cet événement n’est plus disponible.",
       "kind_invalid": "Cet événement ne peut pas être masqué.",
-      "unauth": "Reconnectez-vous.",
-      "verify_first": "Confirmez d’abord votre second facteur.",
-      "failed": "Enregistrement impossible. Réessayez."
+      "unauth": "Connectez-vous d’abord.",
+      "verify_first": "Confirmez d’abord le code de votre application d’authentification.",
+      "failed": "Enregistrement impossible. Réessayez.",
+      "bad_type": "Uniquement des photos PNG, JPEG ou WebP.",
+      "too_large": "La photo dépasse 8 Mo.",
+      "bad_form": "Impossible de lire le formulaire — réessayez."
     },
     "recap": {
       "open": "Souvenirs, totaux et badges",

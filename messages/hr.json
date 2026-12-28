@@ -15813,7 +15813,10 @@
       "place": "Lokacija",
       "note": "Bilješka",
       "save": "Spremiti oznaku",
-      "needSomething": "Preuzeti lokaciju, imenovati mjesto ili napisati bilješku."
+      "needSomething": "Preuzeti svoju lokaciju, imenovati mjesto, napisati bilješku ili dodati fotografiju.",
+      "photo": "Dodati fotografiju",
+      "photoRemove": "Ukloniti fotografiju",
+      "photoPrivate": "Samo vi vidite fotografiju. Ne prikazuje se na dijeljenoj poveznici putovanja."
     },
     "disable": {
       "lead": "Isključivanjem se brišu vaše oznake i vaš skriveni popis. Računi, rezervacije i darovi ostaju gdje jesu.",
@@ -15824,14 +15827,17 @@
     "error": {
       "coords_invalid": "Lokaciju nije bilo moguće očitati. Pokušati ponovno.",
       "note_too_long": "Bilješka je preduga.",
-      "mark_empty": "Preuzeti lokaciju, imenovati mjesto ili napisati bilješku.",
+      "mark_empty": "Preuzeti svoju lokaciju, imenovati mjesto, napisati bilješku ili dodati fotografiju.",
       "too_many_today": "To je mnogo oznaka za jedan dan — pokušati ponovno sutra.",
       "disabled": "Najprije uključiti odjeljak.",
       "not_found": "Ovaj događaj više nije ovdje.",
       "kind_invalid": "Ovaj događaj se ne može sakriti.",
-      "unauth": "Prijaviti se ponovno.",
-      "verify_first": "Najprije potvrditi drugi faktor.",
-      "failed": "Nije bilo moguće spremiti. Pokušati ponovno."
+      "unauth": "Najprije se prijaviti.",
+      "verify_first": "Najprije potvrditi kod iz aplikacije za autentifikaciju.",
+      "failed": "Nije bilo moguće spremiti. Pokušati ponovno.",
+      "bad_type": "Samo PNG, JPEG ili WebP fotografije.",
+      "too_large": "Fotografija je veća od 8 MB.",
+      "bad_form": "Nije moguće pročitati obrazac — pokušati ponovno."
     },
     "recap": {
       "open": "Sjećanja, sažeci i značke",
