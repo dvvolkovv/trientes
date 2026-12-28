@@ -3177,7 +3177,7 @@
         "findPro": "Špecialisti na mape",
         "orders": "Výjazdy, ponuky a odovzdávacie protokoly",
         "dossier": "Diplomy a povolenia, ktoré sprístupníte zamestnávateľom",
-        "classes": "Kurzy, na ktoré ste sa zaregistrovali, a ich vstupenky",
+        "classes": "Hodiny a stretnutia, ktoré ste si rezervovali, s ich lístkami",
         "passes": "Preukazy, ktoré ste aktivovali",
         "minis": "Predajte niečo svoje v okolí",
         "courses": "Videokurzy, ktoré ste si kúpili",
@@ -11520,7 +11520,7 @@
     },
     "myBookings": {
       "kicker": "Môj účet",
-      "title": "Moje hodiny",
+      "title": "Moje rezervácie",
       "back": "Môj účet",
       "empty": "Zatiaľ nemáte žiadne rezervácie.",
       "past": "Hodina už prebehla",
@@ -11565,7 +11565,7 @@
       },
       "publicHint": "Online lekcia: odkaz na stream sa objaví vo vašom účte {min} min pred začiatkom.",
       "publicNoLink": "Online hodina: predajca zatiaľ neposkytol odkaz na stream.",
-      "ticketHint": "Odkaz na stream je vo vašom účte, v časti „Moje lekcie“, {min} min pred začiatkom — nie na tejto vstupenke."
+      "ticketHint": "Odkaz na stream je vo vašom účte, v časti „Moje rezervácie“, {min} min pred začiatkom — nie na tomto lístku."
     },
     "cancelBy": "Bezplatné zrušenie do {at} ({hours} h pred začiatkom)",
     "cancel": {
@@ -11619,8 +11619,8 @@
     "askStudio": "Opýtať sa štúdia",
     "ics": {
       "one": "Pridať do kalendára",
-      "all": "Všetky moje lekcie v kalendári",
-      "calendarName": "Moje lekcie — Trientes"
+      "all": "Všetky moje rezervácie v kalendári",
+      "calendarName": "Moje rezervácie — Trientes"
     },
     "teacher": "Učiteľ:",
     "writeTeacher": {
@@ -14826,7 +14826,7 @@
         "s3": "Vypnite ponuky úplne jedným prepínačom — je silnejší než ktorýkoľvek obchod."
       },
       "me-classes": {
-        "why": "Kurzy, na ktoré ste sa prihlásili, ich vstupenky, živý odkaz a čo si priniesť.",
+        "why": "Hodiny a stretnutia, ktoré ste si rezervovali, ich lístky, odkaz na live a čo si priniesť.",
         "s1": "Prihláste sa z stránky kurzu a zvoľte spôsob platby.",
         "s2": "Pri dverách otvorte vstupenku — štúdio naskenuje jej QR.",
         "s3": "Zrušte alebo presuňte rezerváciu, kým je zrušenie ešte bez poplatku."

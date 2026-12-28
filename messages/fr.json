@@ -3177,7 +3177,7 @@
         "findPro": "Spécialistes sur la carte",
         "orders": "Appels, devis et actes d'acceptation",
         "dossier": "Diplômes et autorisations que vous rendez visibles aux employeurs",
-        "classes": "Cours réservés et leurs billets",
+        "classes": "Cours et rendez-vous que vous avez réservés, avec leurs billets",
         "passes": "Passes que vous avez activés",
         "minis": "Vendez quelque chose près de chez vous",
         "courses": "Cours vidéo que vous avez achetés",
@@ -11520,7 +11520,7 @@
     },
     "myBookings": {
       "kicker": "Espace personnel",
-      "title": "Mes cours",
+      "title": "Mes réservations",
       "back": "Espace",
       "empty": "Vous n'avez pas encore de réservations.",
       "past": "Le cours est terminé",
@@ -11565,7 +11565,7 @@
       },
       "publicHint": "Cours en ligne : le lien de diffusion apparaît dans votre espace personnel {min} min avant le début.",
       "publicNoLink": "Cours en ligne : le vendeur n’a pas encore fourni de lien de diffusion.",
-      "ticketHint": "Le lien de diffusion est dans votre espace personnel, sous « Mes cours », {min} min avant le début — pas sur ce billet."
+      "ticketHint": "Le lien du direct est dans votre espace personnel, sous « Mes réservations », {min} min avant le début — pas sur ce billet."
     },
     "cancelBy": "Annulation gratuite jusqu’au {at} ({hours} h avant le début)",
     "cancel": {
@@ -11619,8 +11619,8 @@
     "askStudio": "Demander au studio",
     "ics": {
       "one": "Ajouter au calendrier",
-      "all": "Tous mes cours dans le calendrier",
-      "calendarName": "Mes cours — Trientes"
+      "all": "Toutes mes réservations dans le calendrier",
+      "calendarName": "Mes réservations — Trientes"
     },
     "teacher": "Professeur :",
     "writeTeacher": {
@@ -14826,7 +14826,7 @@
         "s3": "Couper totalement les offres avec un seul interrupteur — il est plus fort que n’importe quelle boutique."
       },
       "me-classes": {
-        "why": "Cours auxquels vous vous êtes inscrit, leurs billets, le lien du live et ce qu’il faut apporter.",
+        "why": "Cours et rendez-vous que vous avez réservés, leurs billets, le lien du direct et ce qu’il faut apporter.",
         "s1": "Vous inscrire depuis la page d’un cours et choisir comment vous payez.",
         "s2": "Ouvrir le billet à l’entrée — le studio scanne son QR.",
         "s3": "Annulez ou déplacez votre réservation tant que l’annulation est encore gratuite."

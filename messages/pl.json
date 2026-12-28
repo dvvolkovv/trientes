@@ -3177,7 +3177,7 @@
         "findPro": "Specjaliści na mapie",
         "orders": "Wezwania, wyceny i protokoły odbioru",
         "dossier": "Dyplomy i zezwolenia, które udostępniasz pracodawcom",
-        "classes": "Zajęcia, na które się zapisałeś, i ich bilety",
+        "classes": "Zajęcia i wizyty, które zarezerwowałeś, wraz z ich biletami",
         "passes": "Karnety, które aktywowałeś",
         "minis": "Sprzedaj coś swojego w okolicy",
         "courses": "Kursy wideo, które kupiłeś",
@@ -11520,7 +11520,7 @@
     },
     "myBookings": {
       "kicker": "Panel",
-      "title": "Moje zajęcia",
+      "title": "Moje rezerwacje",
       "back": "Panel",
       "empty": "Nie masz jeszcze żadnych rezerwacji.",
       "past": "Zajęcia już się odbyły",
@@ -11565,7 +11565,7 @@
       },
       "publicHint": "Zajęcia online: link do streamu pojawi się w Twoim panelu {min} min przed startem.",
       "publicNoLink": "Zajęcia online: sprzedawca nie podał jeszcze linku do transmisji.",
-      "ticketHint": "Link do streamu jest w Twoim panelu, w „Moje zajęcia”, {min} min przed startem — nie na tym bilecie."
+      "ticketHint": "Link do transmisji jest w Twoim panelu, w „Moich rezerwacjach”, {min} min przed rozpoczęciem — nie na tym bilecie."
     },
     "cancelBy": "Darmowe anulowanie do {at} ({hours} h przed rozpoczęciem)",
     "cancel": {
@@ -11619,8 +11619,8 @@
     "askStudio": "Zapytaj studio",
     "ics": {
       "one": "Dodaj do kalendarza",
-      "all": "Wszystkie moje zajęcia w kalendarzu",
-      "calendarName": "Moje zajęcia — Trientes"
+      "all": "Wszystkie moje rezerwacje w kalendarzu",
+      "calendarName": "Moje rezerwacje — Trientes"
     },
     "teacher": "Prowadzący:",
     "writeTeacher": {
@@ -14826,7 +14826,7 @@
         "s3": "Wyłącz oferty całkowicie jednym przełącznikiem — jest silniejszy niż każdy sklep."
       },
       "me-classes": {
-        "why": "Zajęcia, na które się zapisałeś, ich bilety, link do transmisji na żywo i informacja, co zabrać.",
+        "why": "Zajęcia i wizyty, które zarezerwowałeś, ich bilety, link do transmisji na żywo oraz informacje, co zabrać.",
         "s1": "Zapisz się ze strony zajęć i wybierz sposób płatności.",
         "s2": "Otwórz bilet przy wejściu — studio zeskanuje jego kod QR.",
         "s3": "Anuluj lub przenieś swoją rezerwację, dopóki odwołanie jest jeszcze bezpłatne."

@@ -3177,7 +3177,7 @@
         "findPro": "Haritadaki uzmanlar",
         "orders": "Çağrılar, teklifler ve kabul tutanakları",
         "dossier": "İşverenlere açtığınız diplomalar ve izinler",
-        "classes": "Kayıt olduğunuz dersler ve biletleri",
+        "classes": "Aldığınız dersler ve randevular, bunlara ait biletlerle birlikte",
         "passes": "Etkinleştirdiğiniz geçişler",
         "minis": "Yakınında kendine ait bir şey sat",
         "courses": "Satın aldığınız video kursları",
@@ -11520,7 +11520,7 @@
     },
     "myBookings": {
       "kicker": "Panel",
-      "title": "Derslerim",
+      "title": "Rezervasyonlarım",
       "back": "Panel",
       "empty": "Henüz rezervasyonunuz yok.",
       "past": "Ders sona erdi",
@@ -11565,7 +11565,7 @@
       },
       "publicHint": "Çevrimiçi ders: yayın linki dersten {min} dk önce panelinizde görünür.",
       "publicNoLink": "Çevrimiçi ders: satıcı henüz bir akış bağlantısı vermedi.",
-      "ticketHint": "Yayın linki bilette değil, dersten {min} dk önce panelinizde “Derslerim” altında."
+      "ticketHint": "Yayın bağlantısı panelinizde, “Rezervasyonlarım” altında, başlangıçtan {min} dk önce yer alır — bu bilette değil."
     },
     "cancelBy": "Ücretsiz iptal {at} tarihine kadar (başlangıçtan {hours} sa önce)",
     "cancel": {
@@ -11619,8 +11619,8 @@
     "askStudio": "Stüdyoya sor",
     "ics": {
       "one": "Takvime ekle",
-      "all": "Takvimdeki tüm derslerim",
-      "calendarName": "Derslerim — Trientes"
+      "all": "Takvimdeki tüm rezervasyonlarım",
+      "calendarName": "Rezervasyonlarım — Trientes"
     },
     "teacher": "Öğretmen:",
     "writeTeacher": {
@@ -14826,7 +14826,7 @@
         "s3": "Teklifleri tek bir düğmeyle tamamen kapatın — bu, herhangi bir mağazadan daha güçlüdür."
       },
       "me-classes": {
-        "why": "Kaydolduğunuz sınıflar, biletleri, canlı yayın bağlantısı ve yanınızda getirmeniz gerekenler.",
+        "why": "Aldığınız dersler ve randevular, bunların biletleri, canlı yayın bağlantısı ve getirmeniz gerekenler.",
         "s1": "Bir sınıf sayfasından kaydolun ve nasıl ödeme yapacağınızı seçin.",
         "s2": "Kapıda bileti açın — stüdyo QR’ını tarar.",
         "s3": "İptal hâlâ ücretsizken rezervasyonunuzu iptal edin veya erteleyin."

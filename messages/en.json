@@ -3177,7 +3177,7 @@
         "findPro": "Specialists on the map",
         "orders": "Call-outs, quotes and acceptance acts",
         "dossier": "Diplomas and permits you open to employers",
-        "classes": "Classes you signed up for and their tickets",
+        "classes": "Classes and appointments you booked, with their tickets",
         "passes": "Passes you activated",
         "minis": "Sell something of your own nearby",
         "courses": "Video courses you bought",
@@ -11520,7 +11520,7 @@
     },
     "myBookings": {
       "kicker": "Cabinet",
-      "title": "My classes",
+      "title": "My bookings",
       "back": "Cabinet",
       "empty": "You have no bookings yet.",
       "past": "Class has passed",
@@ -11565,7 +11565,7 @@
       },
       "publicHint": "Online class: the stream link appears in your cabinet {min} min before the start.",
       "publicNoLink": "Online class: the seller has not given a stream link yet.",
-      "ticketHint": "The stream link is in your cabinet, under “My classes”, {min} min before the start — not on this ticket."
+      "ticketHint": "The stream link is in your cabinet, under “My bookings”, {min} min before the start — not on this ticket."
     },
     "cancelBy": "Free cancellation until {at} ({hours} h before the start)",
     "cancel": {
@@ -11619,8 +11619,8 @@
     "askStudio": "Ask the studio",
     "ics": {
       "one": "Add to calendar",
-      "all": "All my classes in calendar",
-      "calendarName": "My classes — Trientes"
+      "all": "All my bookings in the calendar",
+      "calendarName": "My bookings — Trientes"
     },
     "teacher": "Teacher:",
     "writeTeacher": {
@@ -14826,7 +14826,7 @@
         "s3": "Switch offers off entirely with one switch — it is stronger than any shop."
       },
       "me-classes": {
-        "why": "Classes you signed up for, their tickets, the live link, and what to bring.",
+        "why": "Classes and appointments you booked, their tickets, the live link, and what to bring.",
         "s1": "Sign up from a class page and choose how you pay.",
         "s2": "Open the ticket at the door — the studio scans its QR.",
         "s3": "Cancel or move your booking while cancelling is still free."

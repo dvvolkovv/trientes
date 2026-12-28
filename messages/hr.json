@@ -3177,7 +3177,7 @@
         "findPro": "Stručnjaci na karti",
         "orders": "Izlasci na teren, ponude i zapisnici o primopredaji",
         "dossier": "Diplome i dozvole koje otvarate poslodavcima",
-        "classes": "Tečajevi na koje ste se registrirali i njihove ulaznice",
+        "classes": "Tečajevi i termini koje ste rezervirali, s njihovim ulaznicama",
         "passes": "Propusnice koje ste aktivirali",
         "minis": "Prodajte nešto svoje u blizini",
         "courses": "Video tečajevi koje ste kupili",
@@ -11520,7 +11520,7 @@
     },
     "myBookings": {
       "kicker": "Moj račun",
-      "title": "Moji satovi",
+      "title": "Moje rezervacije",
       "back": "Moj račun",
       "empty": "Još nemate rezervacija.",
       "past": "Sat je prošao",
@@ -11565,7 +11565,7 @@
       },
       "publicHint": "Online nastava: poveznica za prijenos pojavljuje se u Vašem moj račun prostoru {min} min prije početka.",
       "publicNoLink": "Online predavanje: prodavatelj još nije dao poveznicu na stream.",
-      "ticketHint": "Poveznica za prijenos nalazi se u Vašem moj račun prostoru, pod „Moje nastave“, {min} min prije početka — ne na ovoj ulaznici."
+      "ticketHint": "Poveznica za prijenos nalazi se u vašem računu, pod „Moje rezervacije“, {min} min prije početka — ne na ovoj ulaznici."
     },
     "cancelBy": "Besplatno otkazivanje do {at} ({hours} h prije početka)",
     "cancel": {
@@ -11619,8 +11619,8 @@
     "askStudio": "Pitajte studio",
     "ics": {
       "one": "Dodati u kalendar",
-      "all": "Svi moji sati u kalendaru",
-      "calendarName": "Moji sati — Trientes"
+      "all": "Sve moje rezervacije u kalendaru",
+      "calendarName": "Moje rezervacije — Trientes"
     },
     "teacher": "Predavač:",
     "writeTeacher": {
@@ -14826,7 +14826,7 @@
         "s3": "Isključiti ponude u potpunosti jednim prekidačem — jači je od bilo koje trgovine."
       },
       "me-classes": {
-        "why": "Sati na koje ste se prijavili, njihove ulaznice, poveznica za prijenos uživo i što ponijeti.",
+        "why": "Tečajevi i termini koje ste rezervirali, njihove ulaznice, poveznica za prijenos i što ponijeti.",
         "s1": "Prijaviti se sa stranice sata i odabrati način plaćanja.",
         "s2": "Otvoriti ulaznicu na ulazu — studio skenira njezin QR.",
         "s3": "Otkazati ili pomaknuti rezervaciju dok je otkazivanje još besplatno."

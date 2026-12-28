@@ -3177,7 +3177,7 @@
         "findPro": "Espezialistak mapan",
         "orders": "Deiak, aurrekontuak eta onarpen-aktak",
         "dossier": "Enplegatzaileei irekitzen dizkien diplomak eta baimenak",
-        "classes": "Izena eman dituzun eskolak eta haien tiketak",
+        "classes": "Erreserbatu dituzun eskolak eta hitzorduak, eta horien tiketak",
         "passes": "Aktibatu dituzun bonuak",
         "minis": "Saldu zure zerbait inguruan",
         "courses": "Erosi dituzun bideo-ikastaroak",
@@ -11520,7 +11520,7 @@
     },
     "myBookings": {
       "kicker": "Nire kontua",
-      "title": "Nire eskolak",
+      "title": "Nire erreserbak",
       "back": "Nire kontua",
       "empty": "Oraindik ez duzu erreserbarik.",
       "past": "Eskola pasa da",
@@ -11565,7 +11565,7 @@
       },
       "publicHint": "Online eskola: emisorako esteka zure nire kontuan agertuko da hasiera baino {min} min lehenago.",
       "publicNoLink": "Online eskola: saltzaileak oraindik ez du emisorako estekarik eman.",
-      "ticketHint": "Emisorako esteka zure nire kontuan egongo da, “Nire eskolak” atalean, hasiera baino {min} min lehenago — ez tiketa honetan."
+      "ticketHint": "Streaming-esteka zure nire kontua atalean dago, “Nire erreserbak” barruan, hasiera baino {min} min lehenago — ez tiketa honetan."
     },
     "cancelBy": "Doako ezeztatzea data honetara arte: {at} (hasiera baino {hours} ordu lehenago)",
     "cancel": {
@@ -11619,8 +11619,8 @@
     "askStudio": "Galdetu estudioari",
     "ics": {
       "one": "Gehitu egutegira",
-      "all": "Nire eskola guztiak egutegian",
-      "calendarName": "Nire eskolak — Trientes"
+      "all": "Nire erreserba guztiak egutegian",
+      "calendarName": "Nire erreserbak — Trientes"
     },
     "teacher": "Irakaslea:",
     "writeTeacher": {
@@ -14826,7 +14826,7 @@
         "s3": "Itzali eskaintzak osorik etengailu bakar batekin — edozein dendak baino indartsuagoa da."
       },
       "me-classes": {
-        "why": "Izena eman duzun eskolak, haien tiketak, zuzeneko esteka eta eraman behar duzuna.",
+        "why": "Erreserbatu dituzun eskolak eta hitzorduak, haien tiketak, zuzeneko esteka eta eraman beharrekoa.",
         "s1": "Eman izena eskolaren orritik eta aukeratu nola ordaindu.",
         "s2": "Ireki tiketa atean — estudioak haren QR kodea eskaneatzen du.",
         "s3": "Utzi edo aldatu zure erreserba, uztea oraindik doan den bitartean."

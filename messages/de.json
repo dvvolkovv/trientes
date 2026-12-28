@@ -3177,7 +3177,7 @@
         "findPro": "Spezialisten auf der Karte",
         "orders": "Einsätze, Angebote und Abnahmeprotokolle",
         "dossier": "Diplome und Genehmigungen, die Sie Arbeitgebern freigeben",
-        "classes": "Kurse, für die Sie sich angemeldet haben, und deren Tickets",
+        "classes": "Kurse und Termine, die du gebucht hast, mit ihren Tickets",
         "passes": "Pässe, die du aktiviert hast",
         "minis": "Verkaufe etwas Eigenes in deiner Nähe",
         "courses": "Gekaufte Videokurse",
@@ -11520,7 +11520,7 @@
     },
     "myBookings": {
       "kicker": "Konto",
-      "title": "Meine Kurse",
+      "title": "Meine Buchungen",
       "back": "Konto",
       "empty": "Sie haben noch keine Buchungen.",
       "past": "Kurs ist vorbei",
@@ -11565,7 +11565,7 @@
       },
       "publicHint": "Onlinekurs: Der Stream-Link erscheint {min} Min vor Beginn in deinem Konto.",
       "publicNoLink": "Online-Kurs: Der Verkäufer hat noch keinen Stream-Link angegeben.",
-      "ticketHint": "Der Stream-Link ist {min} Min vor Beginn in deinem Konto unter „Meine Kurse“ – nicht auf diesem Ticket."
+      "ticketHint": "Der Stream-Link ist in deinem Konto unter „Meine Buchungen“ {min} Min vor dem Start — nicht auf diesem Ticket."
     },
     "cancelBy": "Kostenlose Stornierung bis {at} ({hours} Std. vor Beginn)",
     "cancel": {
@@ -11619,8 +11619,8 @@
     "askStudio": "Studio fragen",
     "ics": {
       "one": "Zum Kalender hinzufügen",
-      "all": "Alle meine Kurse im Kalender",
-      "calendarName": "Meine Kurse — Trientes"
+      "all": "Alle meine Buchungen im Kalender",
+      "calendarName": "Meine Buchungen — Trientes"
     },
     "teacher": "Lehrer:",
     "writeTeacher": {
@@ -14826,7 +14826,7 @@
         "s3": "Schalte Angebote komplett mit einem Schalter aus – er ist stärker als jeder Shop."
       },
       "me-classes": {
-        "why": "Kurse, für die du dich angemeldet hast, ihre Tickets, der Live-Link und was du mitbringen sollst.",
+        "why": "Kurse und Termine, die du gebucht hast, ihre Tickets, der Live-Link und was du mitbringen musst.",
         "s1": "Melde dich auf einer Kursseite an und wähle, wie du bezahlst.",
         "s2": "Öffne das Ticket an der Tür – das Studio scannt dessen QR.",
         "s3": "Storniere oder verschiebe deine Buchung, solange Stornieren noch kostenlos ist."

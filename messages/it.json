@@ -3177,7 +3177,7 @@
         "findPro": "Specialisti sulla mappa",
         "orders": "Interventi, preventivi e verbali di consegna",
         "dossier": "Diplomi e permessi che mostri ai datori di lavoro",
-        "classes": "Lezioni a cui ti sei iscritto e i relativi ticket",
+        "classes": "Lezioni e appuntamenti che hai prenotato, con i relativi biglietti",
         "passes": "Abbonamenti che hai attivato",
         "minis": "Vendi qualcosa di tuo nelle vicinanze",
         "courses": "Video corsi che hai comprato",
@@ -11520,7 +11520,7 @@
     },
     "myBookings": {
       "kicker": "Area personale",
-      "title": "Le mie lezioni",
+      "title": "Le mie prenotazioni",
       "back": "Area personale",
       "empty": "Non hai ancora prenotazioni.",
       "past": "La lezione è passata",
@@ -11565,7 +11565,7 @@
       },
       "publicHint": "Lezione online: il link allo streaming compare nella tua area personale {min} min prima dell’inizio.",
       "publicNoLink": "Lezione online: il venditore non ha ancora fornito un link per la diretta.",
-      "ticketHint": "Il link allo streaming è nella tua area personale, sotto “Le mie lezioni”, {min} min prima dell’inizio — non su questo biglietto."
+      "ticketHint": "Il link per la diretta è nella tua area personale, sotto “Le mie prenotazioni”, {min} min prima dell’inizio — non su questo biglietto."
     },
     "cancelBy": "Annullamento gratuito fino alle {at} ({hours} h prima dell'inizio)",
     "cancel": {
@@ -11619,8 +11619,8 @@
     "askStudio": "Chiedi allo studio",
     "ics": {
       "one": "Aggiungi al calendario",
-      "all": "Tutte le mie lezioni in calendario",
-      "calendarName": "Le mie lezioni — Trientes"
+      "all": "Tutte le mie prenotazioni nel calendario",
+      "calendarName": "Le mie prenotazioni — Trientes"
     },
     "teacher": "Insegnante:",
     "writeTeacher": {
@@ -14826,7 +14826,7 @@
         "s3": "Disattiva del tutto le offerte con un solo interruttore — è più forte di qualsiasi negozio."
       },
       "me-classes": {
-        "why": "Le lezioni a cui ti sei iscritto, i relativi biglietti, il link alla diretta e cosa portare.",
+        "why": "Lezioni e appuntamenti che hai prenotato, i relativi biglietti, il link per la diretta e cosa portare.",
         "s1": "Iscriviti dalla pagina di una lezione e scegli come pagare.",
         "s2": "Apri il biglietto alla porta — lo studio ne scansiona il QR.",
         "s3": "Annulla o sposta la tua prenotazione finché l’annullamento è ancora gratuito."

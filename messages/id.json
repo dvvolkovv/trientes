@@ -3177,7 +3177,7 @@
         "findPro": "Spesialis di peta",
         "orders": "Panggilan, penawaran harga, dan berita acara serah terima",
         "dossier": "Ijazah dan izin yang Anda buka ke pemberi kerja",
-        "classes": "Kelas yang Anda daftar dan tiketnya",
+        "classes": "Kelas dan janji temu yang Anda pesan, beserta tiketnya",
         "passes": "Paket kunjungan yang Anda aktifkan",
         "minis": "Jual sesuatu milik Anda di sekitar",
         "courses": "Kursus video yang Anda beli",
@@ -11520,7 +11520,7 @@
     },
     "myBookings": {
       "kicker": "Akun saya",
-      "title": "Kelas saya",
+      "title": "Pemesanan saya",
       "back": "Akun saya",
       "empty": "Anda belum memiliki pemesanan.",
       "past": "Kelas sudah lewat",
@@ -11565,7 +11565,7 @@
       },
       "publicHint": "Kelas online: tautan siaran muncul di akun Anda {min} menit sebelum mulai.",
       "publicNoLink": "Kelas online: penjual belum memberikan tautan siaran.",
-      "ticketHint": "Tautan siaran ada di akun Anda, di bawah “Kelas saya”, {min} menit sebelum mulai — bukan di tiket ini."
+      "ticketHint": "Tautan siaran ada di akun Anda, di bawah “Pemesanan saya”, {min} menit sebelum mulai — bukan pada tiket ini."
     },
     "cancelBy": "Pembatalan gratis hingga {at} ({hours} jam sebelum mulai)",
     "cancel": {
@@ -11619,8 +11619,8 @@
     "askStudio": "Tanya studio",
     "ics": {
       "one": "Tambahkan ke kalender",
-      "all": "Semua kelas saya di kalender",
-      "calendarName": "Kelas saya — Trientes"
+      "all": "Semua pemesanan saya di kalender",
+      "calendarName": "Pemesanan saya — Trientes"
     },
     "teacher": "Pengajar:",
     "writeTeacher": {
@@ -14826,7 +14826,7 @@
         "s3": "Matikan penawaran sepenuhnya dengan satu sakelar — ini lebih kuat daripada toko mana pun."
       },
       "me-classes": {
-        "why": "Kelas yang Anda daftarkan, tiketnya, tautan live, dan apa yang perlu dibawa.",
+        "why": "Kelas dan janji temu yang Anda pesan, tiketnya, tautan live, dan apa yang perlu dibawa.",
         "s1": "Daftar dari halaman kelas dan pilih cara Anda membayar.",
         "s2": "Buka tiket di pintu — studio memindai QR-nya.",
         "s3": "Batalkan atau pindahkan pemesanan Anda selagi pembatalan masih gratis."

@@ -3176,7 +3176,7 @@
         "findPro": "Especialistas no mapa",
         "orders": "Chamados, cotações e termos de aceite",
         "dossier": "Diplomas e licenças que abre para empregadores",
-        "classes": "Aulas em que se inscreveu e os seus bilhetes",
+        "classes": "Aulas e consultas que reservou, com os seus bilhetes",
         "passes": "Passes que você ativou",
         "minis": "Venda algo seu por perto",
         "courses": "Cursos em vídeo que comprou",
@@ -11519,7 +11519,7 @@
     },
     "myBookings": {
       "kicker": "Painel",
-      "title": "As minhas aulas",
+      "title": "As minhas reservas",
       "back": "Painel",
       "empty": "Ainda não tem reservas.",
       "past": "A aula já passou",
@@ -11564,7 +11564,7 @@
       },
       "publicHint": "Aula online: o link da transmissão aparece no o seu painel {min} min antes do início.",
       "publicNoLink": "Aula online: o vendedor ainda não forneceu um link de transmissão.",
-      "ticketHint": "O link da transmissão está no o seu painel, em “As minhas aulas”, {min} min antes do início — não neste ingresso."
+      "ticketHint": "O link da transmissão está no seu painel, em “As minhas reservas”, {min} min antes do início — não neste bilhete."
     },
     "cancelBy": "Cancelamento grátis até {at} ({hours} h antes do início)",
     "cancel": {
@@ -11618,8 +11618,8 @@
     "askStudio": "Pergunte ao estúdio",
     "ics": {
       "one": "Adicionar ao calendário",
-      "all": "Todas as minhas aulas no calendário",
-      "calendarName": "As minhas aulas — Trientes"
+      "all": "Todas as minhas reservas no calendário",
+      "calendarName": "As minhas reservas — Trientes"
     },
     "teacher": "Professor:",
     "writeTeacher": {
@@ -14824,7 +14824,7 @@
         "s3": "Desative ofertas por completo com um único controle — ele é mais forte que qualquer loja."
       },
       "me-classes": {
-        "why": "Aulas em que você se inscreveu, seus ingressos, o link da transmissão ao vivo e o que levar.",
+        "why": "Aulas e consultas que reservou, os seus bilhetes, o link ao vivo e o que levar.",
         "s1": "Inscreva-se a partir da página de uma aula e escolha como pagar.",
         "s2": "Abra o ingresso na porta — o estúdio escaneia o QR dele.",
         "s3": "Cancele ou mova a sua reserva enquanto o cancelamento ainda é gratuito."
