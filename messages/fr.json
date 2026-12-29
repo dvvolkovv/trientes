@@ -8101,7 +8101,52 @@
     "openComposer": "Ouvrir l’écran de cours : prix, horaires des cours, paiement",
     "createPass": "Nouveau pass",
     "createService": "Nouveau service ou location",
-    "openComposerService": "Ouvrir l’écran de service : prix, paiement, publication"
+    "openComposerService": "Ouvrir l’écran de service : prix, paiement, publication",
+    "pult": {
+      "heading": "Stocks et emplacements",
+      "available": "Disponible à la vente",
+      "onShelf": "Sur les étagères",
+      "blocked": "Non disponible à la vente (périmé ou rappelé)",
+      "inTransit": "En transit",
+      "expected": "prévu le {date}",
+      "noPlaces": "Vous n’avez pas encore d’entrepôts ni d’étagères. Créez-les, et ce produit pourra être réceptionné et mis en rayon.",
+      "toWarehouses": "Tous les entrepôts",
+      "order": "Commander auprès d’un fournisseur",
+      "onlineShelf": "Étagère en ligne",
+      "noLot": "Sans lot",
+      "state": {
+        "recalled": "rappelé par le producteur",
+        "expired": "périmé le {date}",
+        "until": "à consommer de préférence avant le {date}",
+        "noExpiry": "aucune date de péremption"
+      },
+      "action": {
+        "receive": "Réceptionner",
+        "shelf": "Mettre en rayon",
+        "recount": "Recompter"
+      },
+      "submit": {
+        "receive": "Réceptionner le stock entrant",
+        "shelf": "Déplacer vers l’étagère",
+        "recount": "Enregistrer le comptage"
+      },
+      "hint": {
+        "receive": "Les marchandises sont arrivées à cet emplacement. Indiquez combien sont arrivées.",
+        "shelf": "Déplacez des marchandises de cet entrepôt vers une étagère où elles sont vendues.",
+        "recount": "Indiquez combien vous avez réellement compté. Seule la différence est enregistrée, avec votre motif."
+      },
+      "toShelf": "Vers l’étagère",
+      "lot": "Lot",
+      "lotCode": "Code du lot",
+      "lotExpiresAt": "À consommer de préférence avant",
+      "qty": "Quantité",
+      "counted": "Compté (enregistré : {qty})",
+      "reason": "Motif de l’écart",
+      "error": {
+        "recount_same": "Le comptage correspond à l’enregistrement — rien à modifier.",
+        "qty_invalid": "Saisissez la quantité sous forme de nombre."
+      }
+    }
   },
   "scanner": {
     "open": "Scanner",

@@ -72,6 +72,7 @@
  "cabinetProducts.sale.notePlaceholder": "Lote con fecha de vencimiento 15 dic",
  "cabinetProducts.photosHint": "La primera imagen es la portada: se muestra en el catálogo y al compartir el enlace. Selecciona varios archivos a la vez; las flechas cambian el orden.",
  "cabinetProducts.image.addPhoto": "Agregar como nueva foto",
+ "cabinetProducts.pult.error.qty_invalid": "Ingresa la cantidad como un número.",
  "offers.taxNeedsReview": "Esta tasa no está entre las tasas de tu país — necesita una revisión por tu contador. Nosotros no cambiamos nada.",
  "offers.error.cashback_forbidden": "Tu política empresarial no permite cashback en las ofertas.",
  "offers.error.cashback_out_of_range": "Tu política empresarial permite un rango de cashback diferente — consulta la política antes de cambiar la tasa.",

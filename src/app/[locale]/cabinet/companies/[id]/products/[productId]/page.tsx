@@ -61,8 +61,8 @@ import { RecallSellerNotice } from "@/components/product/recall-seller-notice";
 import { canSellerClearHold } from "@/lib/products/lifecycle";
 import { readOwnLots, readRecalledLots } from "@/lib/products/recall-read";
 import { readOfferForCabinet, readOfferCountryTerms } from "@/lib/products/offers-read";
-import { readStockByProduct, readShelfOutOptions } from "@/lib/warehouse/read";
-import { ShelfOutForm } from "@/components/warehouse/shelf-out-form";
+import { readStockByProduct, readProductPult } from "@/lib/warehouse/read";
+import { StockPult } from "@/components/warehouse/stock-pult";
 import { readCompanyRates } from "@/lib/loyalty/read";
 import { effectiveCashback } from "@/lib/loyalty/rates";
 import { productLadder, ladderProgress } from "@/lib/products/ladder";
@@ -249,10 +249,9 @@ export default async function CompanyProductEditor({
   // «Выложить на полку» (слайс IP): только тому, кто вправе вести склады всего
   // предприятия. Участок сужает склады по точкам, а оптовый склад точки не имеет —
   // сотруднику участка перемещение с него и так запрещено (`movementScopeAllows`).
-  const shelfOut =
-    product && canEditSection(permissions, "warehouses") && pointScope.length === 0
-      ? await readShelfOutOptions(company.id, product.id)
-      : null;
+  // Пульт товара (слайс JP): места с партиями и груз в пути. Участок сужает места
+  // тем же правилом, что и запись.
+  const pult = product ? await readProductPult(company.id, product.id, pointScope) : null;
 
   // Политика, из которой берутся умолчания **нового** предложения (слайс ES). Своя
   // политика паспорта сильнее категории, но только своя: чужой стюард не вправе
@@ -490,13 +489,10 @@ export default async function CompanyProductEditor({
     schedule: canEditSection(permissions, "classes") ? `${companyBase}/classes` : undefined,
     warehouse: canEditSection(permissions, "warehouses") ? `${companyBase}/warehouses` : undefined,
     shelf:
-      // Форма «выложить на полку» стоит внутри блока цены: без права на цену якорь
-      // вёл бы в пустоту, и тогда шаг ведёт в склады.
-      shelfOut && shelfOut.sources.length > 0 && shelfOut.shelves.length > 0 && canEditSection(permissions, "pricing") && product
+      // «На полку» живёт на пульте товара (слайс JP) — вкладка «Наличие».
+      product && canEditSection(permissions, "warehouses")
         ? cardTabHref(`${companyBase}/products/${product.id}`, "stock", "stock")
-        : canEditSection(permissions, "warehouses")
-          ? `${companyBase}/warehouses`
-          : undefined,
+        : undefined,
   };
 
   // Варианты модели (ТЗ WPP 12.1, слайс DT). Подписи осей — из шаблона, то есть из
@@ -1038,45 +1034,19 @@ export default async function CompanyProductEditor({
           хвостом блока цены. У услуги, занятия и абонемента склада нет (правило BC). */}
       {tab === "stock" && product && stockShown ? (
         <section id="stock" className="mt-10 scroll-mt-20 border border-hairline rounded-lg p-4">
-          <h2 className="text-xs uppercase tracking-[0.2em] text-muted mb-3">{t("stockHeading")}</h2>
-            {stock && stock.byWarehouse.length > 0 ? (
-              <ul className="text-[13px] flex flex-col gap-1">
-                {stock.byWarehouse.map((row) => (
-                  <li key={row.warehouseId}>
-                    <Link
-                      href={`/${locale}/cabinet/companies/${company.id}/warehouses/${row.warehouseId}`}
-                      className="hover:text-accent"
-                    >
-                      {row.name}
-                    </Link>
-                    <span className="num text-muted"> · {row.qty}</span>
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <p className="text-[13px] text-muted">{t("stockEmpty")}</p>
-            )}
-            {stock && stock.inTransit !== 0 ? (
-              <p className="text-[13px] text-muted mt-1 num">{t("inTransit", { qty: stock.inTransit })}</p>
-            ) : null}
-            {shelfOut && shelfOut.sources.length > 0 ? (
-              shelfOut.shelves.length > 0 ? (
-                <ShelfOutForm
-                  companyId={company.id}
-                  productId={product!.id}
-                  sources={shelfOut.sources}
-                  shelves={shelfOut.shelves}
-                />
-              ) : (
-                <p className="text-[13px] text-muted mt-3">{t("shelfOut.noShelves")}</p>
-              )
-            ) : null}
-            <Link
-              href={`/${locale}/cabinet/companies/${company.id}/warehouses`}
-              className="inline-flex items-center h-12 px-4 mt-3 rounded-md border border-hairline text-sm"
-            >
-              {t("toWarehouses")}
-            </Link>
+          <h2 className="text-xs uppercase tracking-[0.2em] text-muted mb-3">{t("pult.heading")}</h2>
+          {pult ? (
+            <StockPult
+              companyId={company.id}
+              productId={product.id}
+              places={pult.places}
+              transit={pult.transit}
+              lotTracking={Boolean(offer?.lotTracking)}
+              canEdit={canEditSection(permissions, "warehouses")}
+              orderHref={canEditSection(permissions, "supply") ? `/${locale}/cabinet/companies/${company.id}/supply` : null}
+              warehousesHref={`/${locale}/cabinet/companies/${company.id}/warehouses`}
+            />
+          ) : null}
         </section>
       ) : null}
 

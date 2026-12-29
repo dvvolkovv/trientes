@@ -5,6 +5,8 @@
 import { prisma } from "@/lib/prisma";
 import { firstPhotoUrl } from "@/lib/products/read";
 import { transitTotals } from "@/lib/warehouse/rules";
+import { sortLots, sortPlaces, type PultPlace, type PultTransit } from "@/lib/warehouse/pult";
+import { pointScopeAllows } from "@/lib/company-team/permissions";
 import { availableStockWhere, lotState, type LotState } from "@/lib/warehouse/lots";
 
 export type WarehouseRow = {
@@ -464,5 +466,80 @@ export async function readShelfOutOptions(companyId: string, productId: string) 
       qty: Number(r.qty),
     })),
     shelves,
+  };
+}
+
+/**
+ * Пульт товара (слайс JP): все живые места предприятия для одной позиции — с партиями,
+ * их сроками и состоянием, — плюс груз в пути. Места без остатка тоже идут: на пустой
+ * полке надо уметь «принять» и «пересчитать». Участок сотрудника сужает места тем же
+ * правилом, что и запись (`pointScopeAllows`).
+ */
+export async function readProductPult(
+  companyId: string,
+  productId: string,
+  pointScope: readonly string[],
+): Promise<{ places: PultPlace[]; transit: PultTransit[] }> {
+  const now = new Date();
+  const [warehouses, balances, transit] = await Promise.all([
+    prisma.warehouse.findMany({
+      where: { companyId, archivedAt: null },
+      select: { id: true, name: true, kind: true, online: true, pointId: true, point: { select: { name: true } } },
+    }),
+    // stock-all: пульт показывает и просроченное, и отозванное — своими состояниями.
+    prisma.stockBalance.findMany({
+      where: { productId, warehouse: { companyId, archivedAt: null } },
+      select: {
+        warehouseId: true,
+        qty: true,
+        lotId: true,
+        recalledAt: true,
+        lot: { select: { code: true, expiresAt: true } },
+      },
+    }),
+    prisma.stockMovement.findMany({
+      where: { companyId, productId, status: "IN_TRANSIT" },
+      orderBy: { createdAt: "asc" },
+      select: { id: true, qty: true, carrierName: true, expectedAt: true, toWarehouse: { select: { name: true } } },
+    }),
+  ]);
+  const places = new Map<string, PultPlace>();
+  for (const w of warehouses) {
+    if (!pointScopeAllows(pointScope, w.pointId)) continue;
+    places.set(w.id, {
+      warehouseId: w.id,
+      name: w.name,
+      kind: w.kind as PultPlace["kind"],
+      online: w.online,
+      pointName: w.point?.name ?? null,
+      lots: [],
+    });
+  }
+  for (const b of balances) {
+    const place = places.get(b.warehouseId);
+    if (!place) continue;
+    const qty = Number(b.qty);
+    // Строку партии с нулём не показываем: она осталась от прошлого прихода и ничего
+    // не говорит. Остаток без партии с нулём — тоже.
+    if (qty === 0) continue;
+    const expiresAt = b.lot?.expiresAt ?? null;
+    place.lots.push({
+      lotId: b.lotId,
+      code: b.lot?.code ?? null,
+      expiresAt,
+      qty,
+      state: lotState({ expiresAt, recallId: b.recalledAt ? "recalled" : null }, now),
+    });
+  }
+  const list = sortPlaces([...places.values()]).map((p) => ({ ...p, lots: sortLots(p.lots) }));
+  return {
+    places: list,
+    transit: transit.map((t) => ({
+      movementId: t.id,
+      qty: Number(t.qty),
+      toName: t.toWarehouse?.name ?? null,
+      carrierName: t.carrierName,
+      expectedAt: t.expectedAt,
+    })),
   };
 }

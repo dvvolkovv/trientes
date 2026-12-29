@@ -10,6 +10,8 @@ import { logCompanyAction } from "@/lib/company-team/journal";
 import { NegativeBalance, applyDeltas } from "@/lib/warehouse/apply";
 import { writeMovement } from "@/lib/warehouse/movement-write";
 import { ensureDefaultWarehouses } from "@/lib/warehouse/defaults-write";
+import { stockKey } from "@/lib/warehouse/lots";
+import { recountDelta } from "@/lib/warehouse/pult";
 import {
   DAILY_MOVEMENTS,
   canArchiveWarehouse,
@@ -392,4 +394,58 @@ export async function createDefaultWarehouses(companyId: string, locale: string)
   const r = await ensureDefaultWarehouses({ companyId, actorUserId: userId, locale });
   revalidatePath(`/[locale]/cabinet/companies/${companyId}/warehouses`, "page");
   return { ok: true as const, created: r.created, overflow: r.overflow };
+}
+
+/**
+ * Пересчёт с пульта товара (слайс JP): человек называет, сколько насчитал, а поправкой
+ * проводится только разница. Записанное число читается здесь, на сервере, — иначе два
+ * пересчёта подряд с одной открытой страницы провели бы разницу дважды. Пишет та же
+ * дверь `writeMovement`, что форма поправки на странице склада (правило BI), и причина
+ * обязательна там же.
+ */
+export async function recountStock(
+  companyId: string,
+  input: { productId: string; warehouseId: string; lotId: string | null; counted: string; reason: string },
+) {
+  const userId = await requireUser();
+  if (!userId) return fail("unauth");
+  const gate = await editorCompany(companyId, userId);
+  if (!canWrite(gate, "warehouses")) return fail("forbidden");
+
+  // stock-all: пересчёт сверяет с записанным числом строки — годным или нет.
+  const balance = await prisma.stockBalance.findFirst({
+    where: {
+      productId: input.productId,
+      warehouseId: input.warehouseId,
+      lotKey: stockKey(input.lotId),
+      warehouse: { companyId },
+    },
+    select: { qty: true },
+  });
+  const d = recountDelta(Number(balance?.qty ?? 0), input.counted);
+  if (!d.ok) return fail(d.reason === "same" ? "recount_same" : d.reason);
+
+  const r = await writeMovement({
+    companyId,
+    actor: { kind: "user", userId, name: gate?.displayName ?? null },
+    pointScope: gate!.pointScope,
+    movement: {
+      kind: "ADJUST",
+      productId: input.productId,
+      fromWarehouseId: null,
+      toWarehouseId: input.warehouseId,
+      qty: d.delta,
+      carrierName: null,
+      trackingCode: null,
+      expectedAt: null,
+      note: input.reason,
+      lotId: input.lotId,
+      lotCode: null,
+      lotExpiresAt: null,
+    },
+  });
+  if (!r.ok) return fail(r.reason);
+  revalidatePath(`/[locale]/cabinet/companies/${companyId}/warehouses`, "page");
+  revalidatePath(`/[locale]/product/${r.slug}`, "page");
+  return { ok: true as const, delta: d.delta };
 }

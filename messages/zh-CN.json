@@ -8101,7 +8101,52 @@
     "openComposer": "打开课程页面：价格、上课时间、支付",
     "createPass": "新通行证",
     "createService": "新增服务或租赁",
-    "openComposerService": "打开服务页面：定价、收款、发布"
+    "openComposerService": "打开服务页面：定价、收款、发布",
+    "pult": {
+      "heading": "库存与位置",
+      "available": "可售数量",
+      "onShelf": "货架上",
+      "blocked": "不可销售（过期或召回）",
+      "inTransit": "在途",
+      "expected": "预计 {date}",
+      "noPlaces": "你还没有仓库或货架。创建后，此商品即可入库并上架。",
+      "toWarehouses": "全部仓库",
+      "order": "向供应商订货",
+      "onlineShelf": "线上货架",
+      "noLot": "无批次",
+      "state": {
+        "recalled": "生产商已召回",
+        "expired": "已过期 {date}",
+        "until": "保质期至 {date}",
+        "noExpiry": "无保质期"
+      },
+      "action": {
+        "receive": "收货",
+        "shelf": "上架",
+        "recount": "复点"
+      },
+      "submit": {
+        "receive": "接收入库",
+        "shelf": "移至货架",
+        "recount": "保存数量"
+      },
+      "hint": {
+        "receive": "货物已到达该位置。请输入到货数量。",
+        "shelf": "将商品从此仓库移至销售用货架。",
+        "recount": "请输入实际清点数量。系统只会记录差额及你的原因。"
+      },
+      "toShelf": "到货架",
+      "lot": "批次",
+      "lotCode": "批次代码",
+      "lotExpiresAt": "保质期",
+      "qty": "数量",
+      "counted": "已清点（记录：{qty}）",
+      "reason": "差异原因",
+      "error": {
+        "recount_same": "清点结果与记录一致——无需更改。",
+        "qty_invalid": "请将数量填写为数字。"
+      }
+    }
   },
   "scanner": {
     "open": "扫描",

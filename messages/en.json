@@ -8101,7 +8101,52 @@
     "openComposer": "Open the class screen: price, class times, payment",
     "createPass": "New pass",
     "createService": "New service or rental",
-    "openComposerService": "Open the service screen: price, payment, publishing"
+    "openComposerService": "Open the service screen: price, payment, publishing",
+    "pult": {
+      "heading": "Stock and places",
+      "available": "Available to sell",
+      "onShelf": "On shelves",
+      "blocked": "Not for sale (expired or recalled)",
+      "inTransit": "In transit",
+      "expected": "expected {date}",
+      "noPlaces": "You have no warehouses or shelves yet. Create them, and this product can be received and put on a shelf.",
+      "toWarehouses": "All warehouses",
+      "order": "Order from a supplier",
+      "onlineShelf": "Online shelf",
+      "noLot": "Without a batch",
+      "state": {
+        "recalled": "recalled by the producer",
+        "expired": "expired {date}",
+        "until": "best before {date}",
+        "noExpiry": "no expiry date"
+      },
+      "action": {
+        "receive": "Receive",
+        "shelf": "Put on a shelf",
+        "recount": "Recount"
+      },
+      "submit": {
+        "receive": "Receive incoming stock",
+        "shelf": "Move to the shelf",
+        "recount": "Save the count"
+      },
+      "hint": {
+        "receive": "Goods arrived at this place. Enter how many came in.",
+        "shelf": "Move goods from this warehouse to a shelf where they are sold.",
+        "recount": "Enter how many you actually counted. Only the difference is recorded, with your reason."
+      },
+      "toShelf": "To shelf",
+      "lot": "Batch",
+      "lotCode": "Batch code",
+      "lotExpiresAt": "Best before",
+      "qty": "Quantity",
+      "counted": "Counted (recorded: {qty})",
+      "reason": "Reason for the difference",
+      "error": {
+        "recount_same": "The count matches the record — nothing to change.",
+        "qty_invalid": "Enter the quantity as a number."
+      }
+    }
   },
   "scanner": {
     "open": "Scan",

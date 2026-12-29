@@ -8101,7 +8101,52 @@
     "openComposer": "Otwórz ekran zajęć: cena, terminy zajęć, płatność",
     "createPass": "Nowy karnet",
     "createService": "Nowa usługa lub wynajem",
-    "openComposerService": "Otwórz ekran usługi: cena, płatność, publikacja"
+    "openComposerService": "Otwórz ekran usługi: cena, płatność, publikacja",
+    "pult": {
+      "heading": "Stan magazynowy i miejsca",
+      "available": "Dostępne do sprzedaży",
+      "onShelf": "Na półkach",
+      "blocked": "Niedostępne do sprzedaży (po terminie lub wycofane)",
+      "inTransit": "W transporcie",
+      "expected": "oczekiwane {date}",
+      "noPlaces": "Nie masz jeszcze magazynów ani półek. Utwórz je, a ten produkt będzie można przyjąć i odłożyć na półkę.",
+      "toWarehouses": "Wszystkie magazyny",
+      "order": "Zamów u dostawcy",
+      "onlineShelf": "Półka online",
+      "noLot": "Bez partii",
+      "state": {
+        "recalled": "wycofane przez producenta",
+        "expired": "po terminie {date}",
+        "until": "najlepiej spożyć przed {date}",
+        "noExpiry": "bez daty ważności"
+      },
+      "action": {
+        "receive": "Przyjmij",
+        "shelf": "Odłóż na półkę",
+        "recount": "Przelicz"
+      },
+      "submit": {
+        "receive": "Przyjmij dostawę",
+        "shelf": "Przenieś na półkę",
+        "recount": "Zapisz przeliczenie"
+      },
+      "hint": {
+        "receive": "Towar dotarł do tego miejsca. Podaj, ile sztuk przyjechało.",
+        "shelf": "Przenieś towar z tego magazynu na półkę, na której jest sprzedawany.",
+        "recount": "Wpisz, ile faktycznie przeliczyłeś(-aś). Zapisana będzie tylko różnica, wraz z Twoim powodem."
+      },
+      "toShelf": "Na półkę",
+      "lot": "Partia",
+      "lotCode": "Kod partii",
+      "lotExpiresAt": "Najlepiej spożyć przed",
+      "qty": "Ilość",
+      "counted": "Przeliczono (zapisano: {qty})",
+      "reason": "Powód różnicy",
+      "error": {
+        "recount_same": "Stan się zgadza — nie ma czego zmieniać.",
+        "qty_invalid": "Wpisz ilość jako liczbę."
+      }
+    }
   },
   "scanner": {
     "open": "Skanuj",

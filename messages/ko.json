@@ -8101,7 +8101,52 @@
     "openComposer": "수업 화면 열기: 가격, 수업 시간, 결제",
     "createPass": "새 이용권",
     "createService": "새 서비스 또는 대여",
-    "openComposerService": "서비스 화면 열기: 가격, 결제, 공개 설정"
+    "openComposerService": "서비스 화면 열기: 가격, 결제, 공개 설정",
+    "pult": {
+      "heading": "재고 및 보관 위치",
+      "available": "판매 가능",
+      "onShelf": "진열 중",
+      "blocked": "판매 불가(유통기한 경과 또는 회수됨)",
+      "inTransit": "운송 중",
+      "expected": "{date} 입고 예정",
+      "noPlaces": "아직 창고나 진열대가 없습니다. 먼저 생성하면 이 상품을 입고하고 진열할 수 있습니다.",
+      "toWarehouses": "전체 창고",
+      "order": "공급처에 주문",
+      "onlineShelf": "온라인 진열대",
+      "noLot": "배치 없음",
+      "state": {
+        "recalled": "제조사에 의해 회수됨",
+        "expired": "유통기한 경과 {date}",
+        "until": "유통기한 {date}까지",
+        "noExpiry": "유통기한 없음"
+      },
+      "action": {
+        "receive": "입고",
+        "shelf": "진열",
+        "recount": "재고조사"
+      },
+      "submit": {
+        "receive": "입고 처리",
+        "shelf": "진열대로 이동",
+        "recount": "수량 저장"
+      },
+      "hint": {
+        "receive": "해당 위치로 상품이 도착했습니다. 입고된 수량을 입력하세요.",
+        "shelf": "이 창고에서 판매 중인 진열대로 상품을 이동하세요.",
+        "recount": "실제로 센 수량을 입력하세요. 차이만 이유와 함께 기록됩니다."
+      },
+      "toShelf": "진열대로",
+      "lot": "배치",
+      "lotCode": "배치 코드",
+      "lotExpiresAt": "유통기한",
+      "qty": "수량",
+      "counted": "실사 수량(기록됨: {qty})",
+      "reason": "차이 발생 사유",
+      "error": {
+        "recount_same": "실사 수량이 기존 기록과 같아서 변경할 내용이 없습니다.",
+        "qty_invalid": "수량을 숫자로 입력하세요."
+      }
+    }
   },
   "scanner": {
     "open": "스캔",

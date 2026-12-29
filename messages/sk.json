@@ -8101,7 +8101,52 @@
     "openComposer": "Otvorte obrazovku kurzu: cena, časy lekcií, platba",
     "createPass": "Nová permanentka",
     "createService": "Nová služba alebo prenájom",
-    "openComposerService": "Otvoriť obrazovku služby: cena, platba, publikovanie"
+    "openComposerService": "Otvoriť obrazovku služby: cena, platba, publikovanie",
+    "pult": {
+      "heading": "Sklad a miesta",
+      "available": "Dostupné na predaj",
+      "onShelf": "Na policiach",
+      "blocked": "Nie je na predaj (po záruke alebo stiahnuté)",
+      "inTransit": "Na ceste",
+      "expected": "očakávané {date}",
+      "noPlaces": "Zatiaľ nemáte žiadne sklady ani police. Vytvorte ich a tento produkt bude možné prijímať a ukladať na policu.",
+      "toWarehouses": "Všetky sklady",
+      "order": "Objednať od dodávateľa",
+      "onlineShelf": "Online polica",
+      "noLot": "Bez šarže",
+      "state": {
+        "recalled": "stiahnuté výrobcom",
+        "expired": "po záruke od {date}",
+        "until": "minimálna trvanlivosť do {date}",
+        "noExpiry": "bez dátumu spotreby"
+      },
+      "action": {
+        "receive": "Prijať",
+        "shelf": "Uložiť na policu",
+        "recount": "Prepočítať"
+      },
+      "submit": {
+        "receive": "Prijať dodané zásoby",
+        "shelf": "Presunúť na policu",
+        "recount": "Uložiť počet"
+      },
+      "hint": {
+        "receive": "Tovar dorazil na toto miesto. Zadajte, koľko prišlo.",
+        "shelf": "Presuňte tovar z tohto skladu na policu, kde sa predáva.",
+        "recount": "Zadajte, koľko ste v skutočnosti napočítali. Zaznamená sa len rozdiel spolu s vaším dôvodom."
+      },
+      "toShelf": "Na policu",
+      "lot": "Šarža",
+      "lotCode": "Kód šarže",
+      "lotExpiresAt": "Minimálna trvanlivosť do",
+      "qty": "Množstvo",
+      "counted": "Spočítané (zaznamenané: {qty})",
+      "reason": "Dôvod rozdielu",
+      "error": {
+        "recount_same": "Počet sa zhoduje so záznamom — nič netreba meniť.",
+        "qty_invalid": "Zadajte množstvo ako číslo."
+      }
+    }
   },
   "scanner": {
     "open": "Skenovať",

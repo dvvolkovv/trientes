@@ -8101,7 +8101,52 @@
     "openComposer": "Apri la schermata della lezione: prezzo, orari della lezione, pagamento",
     "createPass": "Nuovo abbonamento",
     "createService": "Nuovo servizio o noleggio",
-    "openComposerService": "Apri la schermata del servizio: prezzo, pagamento, pubblicazione"
+    "openComposerService": "Apri la schermata del servizio: prezzo, pagamento, pubblicazione",
+    "pult": {
+      "heading": "Giacenza e luoghi",
+      "available": "Disponibile alla vendita",
+      "onShelf": "Sugli scaffali",
+      "blocked": "Non in vendita (scaduto o ritirato)",
+      "inTransit": "In transito",
+      "expected": "previsto per il {date}",
+      "noPlaces": "Non hai ancora magazzini o scaffali. Creali e questo prodotto potrà essere ricevuto e messo su uno scaffale.",
+      "toWarehouses": "Tutti i magazzini",
+      "order": "Ordina da un fornitore",
+      "onlineShelf": "Scaffale online",
+      "noLot": "Senza lotto",
+      "state": {
+        "recalled": "ritirato dal produttore",
+        "expired": "scaduto il {date}",
+        "until": "da consumarsi preferibilmente entro il {date}",
+        "noExpiry": "nessuna data di scadenza"
+      },
+      "action": {
+        "receive": "Ricevi",
+        "shelf": "Metti su uno scaffale",
+        "recount": "Riconteggia"
+      },
+      "submit": {
+        "receive": "Ricevi la giacenza in arrivo",
+        "shelf": "Sposta sullo scaffale",
+        "recount": "Salva il conteggio"
+      },
+      "hint": {
+        "receive": "La merce è arrivata in questo luogo. Inserisci quanta ne è arrivata.",
+        "shelf": "Sposta la merce da questo magazzino a uno scaffale in cui viene venduta.",
+        "recount": "Inserisci quanto hai effettivamente contato. Viene registrata solo la differenza, insieme al tuo motivo."
+      },
+      "toShelf": "A scaffale",
+      "lot": "Lotto",
+      "lotCode": "Codice lotto",
+      "lotExpiresAt": "Da consumarsi preferibilmente entro",
+      "qty": "Quantità",
+      "counted": "Conteggiato (registrato: {qty})",
+      "reason": "Motivo della differenza",
+      "error": {
+        "recount_same": "Il conteggio corrisponde al dato registrato — niente da modificare.",
+        "qty_invalid": "Inserisci la quantità come numero."
+      }
+    }
   },
   "scanner": {
     "open": "Scansiona",

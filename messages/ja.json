@@ -8101,7 +8101,52 @@
     "openComposer": "クラス画面を開く：料金、クラス時間、支払い",
     "createPass": "新しいパス",
     "createService": "新しいサービスまたはレンタル",
-    "openComposerService": "サービス画面を開く：価格、支払い、公開"
+    "openComposerService": "サービス画面を開く：価格、支払い、公開",
+    "pult": {
+      "heading": "在庫と保管場所",
+      "available": "販売可能",
+      "onShelf": "棚に陳列中",
+      "blocked": "販売対象外（期限切れまたは回収）",
+      "inTransit": "輸送中",
+      "expected": "{date}に入荷予定",
+      "noPlaces": "まだ倉庫や棚がありません。作成すると、この商品を受け入れて棚に並べられます。",
+      "toWarehouses": "すべての倉庫",
+      "order": "仕入れを発注",
+      "onlineShelf": "オンライン棚",
+      "noLot": "ロットなし",
+      "state": {
+        "recalled": "メーカーによる回収",
+        "expired": "{date}に期限切れ",
+        "until": "{date}までにお召し上がりください",
+        "noExpiry": "賞味期限なし"
+      },
+      "action": {
+        "receive": "入荷登録",
+        "shelf": "棚へ移動",
+        "recount": "再カウント"
+      },
+      "submit": {
+        "receive": "入荷在庫を登録",
+        "shelf": "棚へ移動する",
+        "recount": "数量を保存する"
+      },
+      "hint": {
+        "receive": "この場所に商品が到着しました。入荷した数量を入力してください。",
+        "shelf": "この倉庫から販売用の棚へ商品を移動します。",
+        "recount": "実際に数えた数量を入力してください。差分のみが理由とともに記録されます。"
+      },
+      "toShelf": "棚へ",
+      "lot": "ロット",
+      "lotCode": "ロットコード",
+      "lotExpiresAt": "賞味期限",
+      "qty": "数量",
+      "counted": "カウント済み（記録：{qty}）",
+      "reason": "差分の理由",
+      "error": {
+        "recount_same": "カウントが記録どおりのため、変更はありません。",
+        "qty_invalid": "数量は数値で入力してください."
+      }
+    }
   },
   "scanner": {
     "open": "スキャン",

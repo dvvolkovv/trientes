@@ -8101,7 +8101,52 @@
     "openComposer": "Ireki eskolaren pantaila: prezioa, eskolaren ordutegiak, ordainketa",
     "createPass": "Bono berria",
     "createService": "Zerbitzu edo alokairu berria",
-    "openComposerService": "Ireki zerbitzu-pantaila: prezioa, ordainketa, argitaratzea"
+    "openComposerService": "Ireki zerbitzu-pantaila: prezioa, ordainketa, argitaratzea",
+    "pult": {
+      "heading": "Stocka eta guneak",
+      "available": "Salgai erabilgarri",
+      "onShelf": "Apaletan",
+      "blocked": "Ez dago salmentan (iraungita edo erretiratuta)",
+      "inTransit": "Bidean",
+      "expected": "espero {date}",
+      "noPlaces": "Oraindik ez duzu biltegirik edo apalik. Sortu itzazu, eta produktu hau jaso eta apal batean jarri ahal izango da.",
+      "toWarehouses": "Biltegi guztiak",
+      "order": "Eskatu hornitzaileari",
+      "onlineShelf": "Online apala",
+      "noLot": "Loterik gabe",
+      "state": {
+        "recalled": "ekoizleak erretiratua",
+        "expired": "iraungita {date}",
+        "until": "hobeto konsumitu {date} baino lehen",
+        "noExpiry": "ez du iraungitze-datarik"
+      },
+      "action": {
+        "receive": "Jaso",
+        "shelf": "Jarri apalean",
+        "recount": "Birkontatu"
+      },
+      "submit": {
+        "receive": "Jaso sarrerako stocka",
+        "shelf": "Eraman apalera",
+        "recount": "Gorde zenbaketa"
+      },
+      "hint": {
+        "receive": "Ondasunak gune honetara iritsi dira. Sartu zenbat iritsi diren.",
+        "shelf": "Eraman ondasunak biltegi honetatik saltzen diren apal batera.",
+        "recount": "Sartu benetan zenbat zenbatu duzun. Aldea bakarrik erregistratzen da, zure arrazoiarekin."
+      },
+      "toShelf": "Apalera",
+      "lot": "Lotea",
+      "lotCode": "Lote-kodea",
+      "lotExpiresAt": "Hobeto kontsumitu",
+      "qty": "Kopurua",
+      "counted": "Zenbatua (erregistratua: {qty})",
+      "reason": "Aldearen arrazoia",
+      "error": {
+        "recount_same": "Zenbatu duzuna erregistroarekin bat dator — ez dago aldaketarik.",
+        "qty_invalid": "Sartu kopurua zenbaki gisa."
+      }
+    }
   },
   "scanner": {
     "open": "Eskaneatu",

@@ -8100,7 +8100,52 @@
     "openComposer": "Abrir o ecrã da aula: preço, horários da aula, pagamento",
     "createPass": "Novo passe",
     "createService": "Novo serviço ou aluguer",
-    "openComposerService": "Abrir o ecrã de serviço: preço, pagamento, publicação"
+    "openComposerService": "Abrir o ecrã de serviço: preço, pagamento, publicação",
+    "pult": {
+      "heading": "Stock e locais",
+      "available": "Disponível para venda",
+      "onShelf": "Nas prateleiras",
+      "blocked": "Não disponível para venda (vencido ou recolhido)",
+      "inTransit": "Em trânsito",
+      "expected": "esperado em {date}",
+      "noPlaces": "Ainda não tem armazéns ou prateleiras. Crie-os, e esse produto poderá ser recebido e colocado numa prateleira.",
+      "toWarehouses": "Todos os armazéns",
+      "order": "Pedido ao fornecedor",
+      "onlineShelf": "Prateleira online",
+      "noLot": "Sem lote",
+      "state": {
+        "recalled": "recolhido pelo produtor",
+        "expired": "vencido em {date}",
+        "until": "de preferência antes de {date}",
+        "noExpiry": "sem data de validade"
+      },
+      "action": {
+        "receive": "Receber",
+        "shelf": "Colocar na prateleira",
+        "recount": "Recontar"
+      },
+      "submit": {
+        "receive": "Receber stock de entrada",
+        "shelf": "Mover para a prateleira",
+        "recount": "Guardar a contagem"
+      },
+      "hint": {
+        "receive": "Mercadorias chegaram a este local. Indique quantas chegaram.",
+        "shelf": "Mova mercadorias deste armazém para uma prateleira onde são vendidas.",
+        "recount": "Indique quantas realmente contou. Apenas a diferença é registada, com o seu motivo."
+      },
+      "toShelf": "Para a prateleira",
+      "lot": "Lote",
+      "lotCode": "Código do lote",
+      "lotExpiresAt": "Validade",
+      "qty": "Quantidade",
+      "counted": "Contado (registado: {qty})",
+      "reason": "Motivo da diferença",
+      "error": {
+        "recount_same": "A contagem corresponde ao registo — nada a alterar.",
+        "qty_invalid": "Indique a quantidade como um número."
+      }
+    }
   },
   "scanner": {
     "open": "Digitalizar",

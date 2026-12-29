@@ -8100,7 +8100,52 @@
     "openComposer": "Abrir la pantalla de la clase: precio, horarios de la clase, pago",
     "createPass": "Nuevo pase",
     "createService": "Nuevo servicio o alquiler",
-    "openComposerService": "Abrir la pantalla del servicio: precio, pago, publicación"
+    "openComposerService": "Abrir la pantalla del servicio: precio, pago, publicación",
+    "pult": {
+      "heading": "Existencias y ubicaciones",
+      "available": "Disponible para vender",
+      "onShelf": "En estantes",
+      "blocked": "No a la venta (vencido o retirado)",
+      "inTransit": "En tránsito",
+      "expected": "esperado el {date}",
+      "noPlaces": "Todavía no tienes almacenes ni estantes. Créalos y este producto podrá recibirse y colocarse en un estante.",
+      "toWarehouses": "Todos los almacenes",
+      "order": "Pedir a un proveedor",
+      "onlineShelf": "Estante en línea",
+      "noLot": "Sin lote",
+      "state": {
+        "recalled": "retirado por el productor",
+        "expired": "vencido el {date}",
+        "until": "consumir antes del {date}",
+        "noExpiry": "sin fecha de vencimiento"
+      },
+      "action": {
+        "receive": "Recibir",
+        "shelf": "Poner en un estante",
+        "recount": "Recontar"
+      },
+      "submit": {
+        "receive": "Recibir existencias entrantes",
+        "shelf": "Mover al estante",
+        "recount": "Guardar el recuento"
+      },
+      "hint": {
+        "receive": "La mercancía llegó a esta ubicación. Indica cuántas unidades llegaron.",
+        "shelf": "Mueve mercancía desde este almacén a un estante donde se vende.",
+        "recount": "Indica cuántas unidades contaste realmente. Solo se registra la diferencia, con tu motivo."
+      },
+      "toShelf": "Al estante",
+      "lot": "Lote",
+      "lotCode": "Código de lote",
+      "lotExpiresAt": "Consumir antes de",
+      "qty": "Cantidad",
+      "counted": "Contadas (registradas: {qty})",
+      "reason": "Motivo de la diferencia",
+      "error": {
+        "recount_same": "El recuento coincide con el registro; nada que cambiar.",
+        "qty_invalid": "Ingresa la cantidad como un número."
+      }
+    }
   },
   "scanner": {
     "open": "Escanear",

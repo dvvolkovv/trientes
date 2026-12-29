@@ -8101,7 +8101,52 @@
     "openComposer": "Sınıf ekranını aç: fiyat, ders saatleri, ödeme",
     "createPass": "Yeni giriş kartı",
     "createService": "Yeni hizmet veya kiralama",
-    "openComposerService": "Hizmet ekranını aç: fiyat, ödeme, yayınlama"
+    "openComposerService": "Hizmet ekranını aç: fiyat, ödeme, yayınlama",
+    "pult": {
+      "heading": "Stok ve yerler",
+      "available": "Satışa hazır",
+      "onShelf": "Raflarda",
+      "blocked": "Satışta değil (süresi dolmuş veya geri çağrılmış)",
+      "inTransit": "Yolda",
+      "expected": "{date} tarihinde bekleniyor",
+      "noPlaces": "Henüz deponuz veya rafınız yok. Bunları oluşturun, böylece bu ürün teslim alınıp rafa konabilir.",
+      "toWarehouses": "Tüm depolar",
+      "order": "Tedarikçiden sipariş et",
+      "onlineShelf": "Çevrimiçi raf",
+      "noLot": "Partisiz",
+      "state": {
+        "recalled": "üretici tarafından geri çağrıldı",
+        "expired": "{date} tarihinde süresi doldu",
+        "until": "{date} tarihine kadar tavsiye edilir",
+        "noExpiry": "son kullanma tarihi yok"
+      },
+      "action": {
+        "receive": "Teslim al",
+        "shelf": "Rafa koy",
+        "recount": "Tekrar say"
+      },
+      "submit": {
+        "receive": "Gelen stoğu teslim al",
+        "shelf": "Rafa taşı",
+        "recount": "Sayımı kaydet"
+      },
+      "hint": {
+        "receive": "Ürünler bu yere ulaştı. Kaç adet geldiğini girin.",
+        "shelf": "Ürünleri bu depodan, satıldıkları bir rafa taşıyın.",
+        "recount": "Gerçekte kaç adet saydığınızı girin. Yalnızca fark, belirttiğiniz nedenle birlikte kaydedilir."
+      },
+      "toShelf": "Rafa",
+      "lot": "Parti",
+      "lotCode": "Parti kodu",
+      "lotExpiresAt": "Tavsiye edilen tüketim tarihi",
+      "qty": "Miktar",
+      "counted": "Sayılmış (kaydedilen: {qty})",
+      "reason": "Farkın nedeni",
+      "error": {
+        "recount_same": "Sayım kayıtla aynı — değiştirilecek bir şey yok.",
+        "qty_invalid": "Miktarı bir sayı olarak girin."
+      }
+    }
   },
   "scanner": {
     "open": "Tara",

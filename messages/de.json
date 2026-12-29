@@ -8101,7 +8101,52 @@
     "openComposer": "Öffne den Kursbildschirm: Preis, Kurszeiten, Bezahlung",
     "createPass": "Neuer Pass",
     "createService": "Neuer Service oder neue Vermietung",
-    "openComposerService": "Serviceansicht öffnen: Preis, Zahlung, Veröffentlichung"
+    "openComposerService": "Serviceansicht öffnen: Preis, Zahlung, Veröffentlichung",
+    "pult": {
+      "heading": "Bestand und Plätze",
+      "available": "Verfügbar zum Verkauf",
+      "onShelf": "Im Regal",
+      "blocked": "Nicht zum Verkauf (abgelaufen oder zurückgerufen)",
+      "inTransit": "Unterwegs",
+      "expected": "erwartet am {date}",
+      "noPlaces": "Du hast noch keine Lager oder Regale. Erstelle sie, dann kann dieses Produkt empfangen und ins Regal gelegt werden.",
+      "toWarehouses": "Alle Lager",
+      "order": "Beim Lieferanten bestellen",
+      "onlineShelf": "Online-Regal",
+      "noLot": "Ohne Charge",
+      "state": {
+        "recalled": "vom Hersteller zurückgerufen",
+        "expired": "abgelaufen am {date}",
+        "until": "mindestens haltbar bis {date}",
+        "noExpiry": "kein Haltbarkeitsdatum"
+      },
+      "action": {
+        "receive": "Wareneingang",
+        "shelf": "Ins Regal legen",
+        "recount": "Nachzählen"
+      },
+      "submit": {
+        "receive": "Wareneingang buchen",
+        "shelf": "Ins Regal verschieben",
+        "recount": "Zählung speichern"
+      },
+      "hint": {
+        "receive": "An diesem Ort sind Waren eingetroffen. Gib ein, wie viele angekommen sind.",
+        "shelf": "Verschiebe Waren von diesem Lager in ein Regal, in dem sie verkauft werden.",
+        "recount": "Gib ein, wie viele du tatsächlich gezählt hast. Es wird nur die Differenz mit deinem Grund erfasst."
+      },
+      "toShelf": "Zum Regal",
+      "lot": "Charge",
+      "lotCode": "Chargencode",
+      "lotExpiresAt": "Mindestens haltbar bis",
+      "qty": "Menge",
+      "counted": "Gezählt (erfasst: {qty})",
+      "reason": "Grund für die Abweichung",
+      "error": {
+        "recount_same": "Die Zählung stimmt mit dem Bestand überein – nichts zu ändern.",
+        "qty_invalid": "Gib die Menge als Zahl ein."
+      }
+    }
   },
   "scanner": {
     "open": "Scannen",

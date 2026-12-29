@@ -8101,7 +8101,52 @@
     "openComposer": "Buka layar kelas: harga, jadwal kelas, pembayaran",
     "createPass": "Paket kunjungan baru",
     "createService": "Layanan baru atau sewa",
-    "openComposerService": "Buka layar layanan: harga, pembayaran, publikasi"
+    "openComposerService": "Buka layar layanan: harga, pembayaran, publikasi",
+    "pult": {
+      "heading": "Stok dan lokasi",
+      "available": "Tersedia untuk dijual",
+      "onShelf": "Di rak",
+      "blocked": "Tidak untuk dijual (kedaluwarsa atau ditarik)",
+      "inTransit": "Dalam pengiriman",
+      "expected": "diperkirakan {date}",
+      "noPlaces": "Anda belum memiliki gudang atau rak. Buat terlebih dahulu, lalu produk ini dapat diterima dan diletakkan di rak.",
+      "toWarehouses": "Semua gudang",
+      "order": "Pesan dari pemasok",
+      "onlineShelf": "Rak online",
+      "noLot": "Tanpa batch",
+      "state": {
+        "recalled": "ditarik oleh produsen",
+        "expired": "kedaluwarsa {date}",
+        "until": "baik sebelum {date}",
+        "noExpiry": "tanpa tanggal kedaluwarsa"
+      },
+      "action": {
+        "receive": "Terima",
+        "shelf": "Letakkan di rak",
+        "recount": "Hitung ulang"
+      },
+      "submit": {
+        "receive": "Terima stok masuk",
+        "shelf": "Pindahkan ke rak",
+        "recount": "Simpan jumlah"
+      },
+      "hint": {
+        "receive": "Barang tiba di lokasi ini. Masukkan berapa banyak yang datang.",
+        "shelf": "Pindahkan barang dari gudang ini ke rak tempat barang dijual.",
+        "recount": "Masukkan berapa banyak yang benar-benar Anda hitung. Hanya selisihnya yang dicatat, beserta alasan Anda."
+      },
+      "toShelf": "Ke rak",
+      "lot": "Batch",
+      "lotCode": "Kode batch",
+      "lotExpiresAt": "Baik sebelum",
+      "qty": "Kuantitas",
+      "counted": "Dihitung (tercatat: {qty})",
+      "reason": "Alasan perbedaan",
+      "error": {
+        "recount_same": "Jumlahnya sama dengan catatan — tidak ada yang perlu diubah.",
+        "qty_invalid": "Masukkan kuantitas sebagai angka."
+      }
+    }
   },
   "scanner": {
     "open": "Pindai",

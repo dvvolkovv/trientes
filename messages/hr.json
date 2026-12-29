@@ -8101,7 +8101,52 @@
     "openComposer": "Otvoriti zaslon tečaja: cijena, termini tečaja, plaćanje",
     "createPass": "Novi paket",
     "createService": "Nova usluga ili najam",
-    "openComposerService": "Otvoriti zaslon usluge: cijena, plaćanje, objava"
+    "openComposerService": "Otvoriti zaslon usluge: cijena, plaćanje, objava",
+    "pult": {
+      "heading": "Zalihe i mjesta",
+      "available": "Dostupno za prodaju",
+      "onShelf": "Na policama",
+      "blocked": "Nije za prodaju (isteklo ili povučeno)",
+      "inTransit": "U prijevozu",
+      "expected": "očekivano {date}",
+      "noPlaces": "Još nemate skladišta ni polica. Kreirajte ih pa će se ovaj proizvod moći zaprimiti i staviti na policu.",
+      "toWarehouses": "Sva skladišta",
+      "order": "Narudžba dobavljaču",
+      "onlineShelf": "Online polica",
+      "noLot": "Bez partije",
+      "state": {
+        "recalled": "povukao proizvođač",
+        "expired": "isteklo {date}",
+        "until": "upotrijebiti prije {date}",
+        "noExpiry": "bez roka trajanja"
+      },
+      "action": {
+        "receive": "Zaprimiti",
+        "shelf": "Staviti na policu",
+        "recount": "Prebrojati"
+      },
+      "submit": {
+        "receive": "Zaprimiti dolaznu zalihu",
+        "shelf": "Premjestiti na policu",
+        "recount": "Spremiti prebrojano"
+      },
+      "hint": {
+        "receive": "Roba je stigla na ovo mjesto. Unesite koliko je stiglo.",
+        "shelf": "Premjestite robu iz ovog skladišta na policu na kojoj se prodaje.",
+        "recount": "Unesite koliko ste stvarno izbrojali. Bilježi se samo razlika, zajedno s vašim razlogom."
+      },
+      "toShelf": "Na policu",
+      "lot": "Partija",
+      "lotCode": "Šifra partije",
+      "lotExpiresAt": "Rok trajanja",
+      "qty": "Količina",
+      "counted": "Prebrojano (zapisano: {qty})",
+      "reason": "Razlog razlike",
+      "error": {
+        "recount_same": "Broj se podudara sa stanjem — nema što mijenjati.",
+        "qty_invalid": "Unesite količinu kao broj."
+      }
+    }
   },
   "scanner": {
     "open": "Skenirati",
