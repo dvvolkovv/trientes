@@ -62,7 +62,7 @@ import { ADMIN_BUTTON, ADMIN_BUTTON_SECONDARY, ADMIN_FILTER_GRID, ADMIN_TILE_CHO
 import { ProductAudioStudio, type StudioChapter } from "@/components/product/audio-studio";
 import { loadProductAudio } from "@/app/actions/product-audio";
 import { KindTiles } from "@/components/product/kind-tiles";
-import { findRubricById, rubricFields, type RubricNode } from "@/lib/rubrics/tree";
+import { branchTree, findRubricById, rubricFields, type RubricNode } from "@/lib/rubrics/tree";
 import { MediaRightsConsent } from "@/components/media/rights-consent";
 
 export type WizardTarget = {
@@ -262,7 +262,10 @@ export function ProductWizard({
       ? { companyId, productId: passport.id, remaining: imageAiRemaining }
       : null;
   const kindOrder = kindsForBusiness(companyCategory, companyIndustry);
-  const axis = axisFor(shownKind);
+  // Пустая товарная ветка (справочник ещё не засеян) — та же группа каталога, что до
+  // дерева: экран-обманка с пустыми плитками хуже прежнего выбора (правило BI).
+  const rawAxis = axisFor(shownKind);
+  const axis = rawAxis === "tree" && branchTree(rubricTree, "GOODS").length === 0 ? "category" : rawAxis;
   // Действующая политика (слайс ES). У «как в политике предприятия» считаем ту же
   // цепочку, что посчитает сервер: шаблон категории → умолчание предприятия. Поэтому
   // человек видит на экране ровно то, что запишется.
@@ -828,9 +831,22 @@ export function ProductWizard({
           {step === "category" ? (
             <div className="space-y-4">
               <p className="text-[13px] text-muted">
-                {axis === "direction" ? t("wizard.category.directionHint") : t("wizard.category.hint")}
+                {axis === "direction"
+                  ? t("wizard.category.directionHint")
+                  : axis === "tree"
+                    ? t("wizard.category.treeHint")
+                    : t("wizard.category.hint")}
               </p>
-              {axis === "direction" ? (
+              {axis === "tree" ? (
+                <RubricSection
+                  v={v}
+                  set={set}
+                  tree={rubricTree}
+                  locale={locale}
+                  compact
+                  fallback={<CategoryTiles v={v} set={set} />}
+                />
+              ) : axis === "direction" ? (
                 <>
                   <RubricSection v={v} set={set} tree={rubricTree} locale={locale} compact />
                   {v.rubricId ? <p className="text-[12px] text-muted">{t("wizard.category.autoGroup")}</p> : null}

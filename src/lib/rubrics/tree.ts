@@ -24,6 +24,43 @@ export function isRubricFormat(v: unknown): v is RubricFormat {
   return typeof v === "string" && (RUBRIC_FORMATS as readonly string[]).includes(v);
 }
 
+/**
+ * Ветка дерева (слайс JR). Товары и услуги — одно дерево и одна разметка выбора, но
+ * тип позиции решает, из какой ветки её описывать: у чая не бывает «хатхи», а у занятия
+ * — «срока годности». Ветку несёт раздел; направление и вид берут её у родителя.
+ */
+export const RUBRIC_BRANCHES = ["GOODS", "SERVICES"] as const;
+export type RubricBranch = (typeof RUBRIC_BRANCHES)[number];
+
+export function isRubricBranch(v: unknown): v is RubricBranch {
+  return typeof v === "string" && (RUBRIC_BRANCHES as readonly string[]).includes(v);
+}
+
+/**
+ * Из какой ветки описывается позиция этого типа. Услуга и аренда — `null`: у них ось —
+ * группа каталога (FX, JE), и рубрику у них не спрашиваем вовсе.
+ */
+const BRANCH_OF_KIND: Record<string, RubricBranch> = {
+  GOODS: "GOODS",
+  DIGITAL: "GOODS",
+  CLASS: "SERVICES",
+  PASS: "SERVICES",
+};
+
+export function rubricBranchOfKind(kind: string): RubricBranch | null {
+  return Object.prototype.hasOwnProperty.call(BRANCH_OF_KIND, kind) ? BRANCH_OF_KIND[kind] : null;
+}
+
+/** Сколько видов можно отметить: у вещи вид один, занятие бывает и хатхой, и йин. */
+export function maxStylesFor(branch: RubricBranch): number {
+  return branch === "GOODS" ? 1 : MAX_PRODUCT_STYLES;
+}
+
+/** Разделы одной ветки — ровно то, из чего позиция этого типа вправе выбирать. */
+export function branchTree(tree: readonly RubricNode[], branch: RubricBranch | null): RubricNode[] {
+  return branch ? tree.filter((s) => s.branch === branch) : [];
+}
+
 export function isRubricLevel(v: unknown): v is RubricLevel {
   return typeof v === "string" && (RUBRIC_LEVELS as readonly string[]).includes(v);
 }
@@ -49,6 +86,7 @@ export type RubricRow = {
   id: string;
   slug: string;
   level: RubricLevel;
+  branch: string;
   parentId: string | null;
   names: unknown;
   naceCode: string | null;
@@ -64,6 +102,7 @@ export type RubricNode = {
   id: string;
   slug: string;
   level: RubricLevel;
+  branch: RubricBranch;
   parentId: string | null;
   names: RubricNames;
   naceCode: string | null;
@@ -157,6 +196,8 @@ export function customKey(label: string): string {
 export type RubricInput = {
   slug?: unknown;
   level?: unknown;
+  /** Ветка: у раздела её выбирает владелец, у детей её подставляет действие от родителя. */
+  branch?: unknown;
   parentId?: unknown;
   names?: unknown;
   naceCode?: unknown;
@@ -169,6 +210,7 @@ export type RubricInput = {
 export type RubricData = {
   slug: string;
   level: RubricLevel;
+  branch: RubricBranch;
   parentId: string | null;
   names: RubricNames;
   naceCode: string | null;
@@ -180,6 +222,7 @@ export type RubricData = {
 
 export type RubricReason =
   | "slug_invalid"
+  | "branch_invalid"
   | "level_invalid"
   | "parent_required"
   | "parent_forbidden"
@@ -196,6 +239,8 @@ export function validateRubricInput(input: RubricInput): { ok: true; data: Rubri
 
   const level = input.level;
   if (!isRubricLevel(level)) return { ok: false, reason: "level_invalid" };
+  const branch = input.branch;
+  if (!isRubricBranch(branch)) return { ok: false, reason: "branch_invalid" };
 
   const parentId = typeof input.parentId === "string" && input.parentId.trim() ? input.parentId.trim() : null;
   const needsParent = parentLevelOf(level) !== null;
@@ -212,15 +257,25 @@ export function validateRubricInput(input: RubricInput): { ok: true; data: Rubri
   // формы нет, а стиль — значение, а не позиция. Присланное у чужого уровня не молчим, а
   // просто не принимаем: иначе в базе лежали бы поля, которых никто не читает.
   if (level !== "DIRECTION") {
+    // Исключение одно: товарный раздел вправе назвать группу каталога (слайс JR). Паспорт
+    // без рубрики с этой группой каталог кладёт в этот раздел — иначе «Продукты питания»
+    // стояли бы двумя плитками: рубричной и категорийной.
+    let sectionCategory: string | null = null;
+    if (level === "SECTION" && branch === "GOODS") {
+      const raw = typeof input.categoryKey === "string" ? input.categoryKey.trim() : "";
+      if (raw && !isProductCategory(raw)) return { ok: false, reason: "category_invalid" };
+      sectionCategory = raw || null;
+    }
     return {
       ok: true,
       data: {
         slug,
         level,
+        branch,
         parentId,
         names,
         naceCode: naceRaw || null,
-        categoryKey: null,
+        categoryKey: sectionCategory,
         fieldKeys: [],
         customFields: [],
         formats: [],
@@ -248,10 +303,12 @@ export function validateRubricInput(input: RubricInput): { ok: true; data: Rubri
     if (!isRubricFormat(f)) return { ok: false, reason: "formats_invalid" };
     if (!formats.includes(f)) formats.push(f);
   }
-  // Направление без единого вида продать нельзя ничем — это не настройка, а опечатка.
-  if (!formats.length) return { ok: false, reason: "formats_invalid" };
+  // Виды (очно, онлайн, курс) — свойство занятия: у товарного направления их нет вовсе.
+  if (branch === "GOODS") formats.length = 0;
+  // Направление занятий без единого вида продать нельзя ничем — это не настройка, а опечатка.
+  else if (!formats.length) return { ok: false, reason: "formats_invalid" };
 
-  return { ok: true, data: { slug, level, parentId, names, naceCode: naceRaw || null, categoryKey, fieldKeys, customFields, formats } };
+  return { ok: true, data: { slug, level, branch, parentId, names, naceCode: naceRaw || null, categoryKey, fieldKeys, customFields, formats } };
 }
 
 function toNode(row: RubricRow): RubricNode | null {
@@ -262,6 +319,7 @@ function toNode(row: RubricRow): RubricNode | null {
     id: row.id,
     slug: row.slug,
     level: row.level,
+    branch: isRubricBranch(row.branch) ? row.branch : "SERVICES",
     parentId: row.parentId,
     names,
     naceCode: row.naceCode,
@@ -402,7 +460,15 @@ export function sectionOf(tree: readonly RubricNode[], node: RubricNode): Rubric
   return parent.level === "SECTION" ? parent : findRubricById(tree, parent.parentId);
 }
 
-export type RubricFilter = { directionIds: string[]; styleId: string | null };
+export type RubricFilter = {
+  directionIds: string[];
+  styleId: string | null;
+  /**
+   * Товарный раздел с группой каталога (слайс JR): паспорт без рубрики с этой группой
+   * лежит в этом же разделе — иначе он пропадал бы из выдачи по разделу, где его плитка.
+   */
+  fallbackCategory?: string;
+};
 
 /**
  * Отбор каталога по рубрике. Раздел означает «все его направления», направление — себя,
@@ -412,7 +478,12 @@ export type RubricFilter = { directionIds: string[]; styleId: string | null };
 export function resolveRubricFilter(tree: readonly RubricNode[], slug: string): RubricFilter | null {
   const node = findRubricBySlug(tree, slug.trim());
   if (!node) return null;
-  if (node.level === "SECTION") return { directionIds: node.children.map((c) => c.id), styleId: null };
+  if (node.level === "SECTION") {
+    const directionIds = node.children.map((c) => c.id);
+    return node.branch === "GOODS" && node.categoryKey
+      ? { directionIds, styleId: null, fallbackCategory: node.categoryKey }
+      : { directionIds, styleId: null };
+  }
   if (node.level === "DIRECTION") return { directionIds: [node.id], styleId: null };
   return { directionIds: node.parentId ? [node.parentId] : [], styleId: node.id };
 }

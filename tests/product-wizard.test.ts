@@ -146,8 +146,9 @@ describe("stepBlocker", () => {
     const cls = { ...ready, kind: "CLASS", category: "", rubricId: null };
     expect(stepBlocker("category", cls)).toBe("direction");
     expect(stepBlocker("category", { ...cls, rubricId: "r1" })).toBeNull();
-    // И наоборот: у товара направления не бывает, его держит группа.
-    expect(stepBlocker("category", { ...ready, category: "", rubricId: "r1" })).toBe("category");
+    // У товара с слайса JR своё дерево: держит либо его направление, либо общая группа.
+    expect(stepBlocker("category", { ...ready, category: "", rubricId: "r1" })).toBeNull();
+    expect(stepBlocker("category", { ...ready, category: "", rubricId: null })).toBe("category");
   });
 
   it("шаги после имени пишут в паспорт, а паспорта ещё нет", () => {
@@ -164,7 +165,8 @@ describe("ось вопроса «что это»", () => {
   it("у занятия и абонемента — направление, у прочего — группа каталога", () => {
     expect(axisFor("CLASS")).toBe("direction");
     expect(axisFor("PASS")).toBe("direction");
-    for (const kind of ["GOODS", "DIGITAL", "SERVICE", "BOOKING"]) expect(axisFor(kind)).toBe("category");
+    for (const kind of ["GOODS", "DIGITAL"]) expect(axisFor(kind)).toBe("tree");
+    for (const kind of ["SERVICE", "BOOKING"]) expect(axisFor(kind)).toBe("category");
   });
 
   it("незнакомый тип спрашивает группу: пустого экрана не бывает", () => {

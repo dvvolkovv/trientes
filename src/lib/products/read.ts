@@ -95,7 +95,7 @@ export async function readCatalog(opts: {
    * себя, стиль — паспорта направления с отмеченным стилем. Разрешает его чистая
    * `resolveRubricFilter`; выдуманный ключ отбором не считается (правило DC).
    */
-  rubric?: { directionIds: string[]; styleId: string | null } | null;
+  rubric?: { directionIds: string[]; styleId: string | null; fallbackCategory?: string } | null;
   /**
    * Отбор по виду, полям шаблона, языку, цене и кэшбэку (слайс EB). Разбирает его чистая
    * `parseCatalogFilters`: негодное значение сюда не доходит, то есть «без отбора» и
@@ -127,10 +127,22 @@ export async function readCatalog(opts: {
   if (opts.branch) where.kind = { in: kindsOfBranch(opts.branch) };
   const section = parseSectionKey(opts.section);
   if (section?.kind === "category") where.category = section.key;
+  let sectionOr: Prisma.ProductWhereInput | null = null;
   if (opts.rubric) {
     // Пустой список направлений означает «ни одного», а не «все»: у раздела без
     // направлений паспортов нет (тот же разбор, что у фильтра товара на карте, BC).
-    where.rubricId = { in: opts.rubric.directionIds };
+    if (opts.rubric.fallbackCategory) {
+      // Товарный раздел с группой каталога (слайс JR): его паспорта — и с рубрикой из
+      // раздела, и без рубрики с этой группой. Через `AND`: `OR` занят поиском по слову.
+      sectionOr = {
+        OR: [
+          { rubricId: { in: opts.rubric.directionIds } },
+          { rubricId: null, category: opts.rubric.fallbackCategory, kind: { in: kindsOfBranch("goods") } },
+        ],
+      };
+    } else {
+      where.rubricId = { in: opts.rubric.directionIds };
+    }
     if (opts.rubric.styleId) where.rubricStyleIds = { has: opts.rubric.styleId };
   }
   // Каталог показывает только модели: двенадцать размеров одной футболки двенадцатью
@@ -142,7 +154,7 @@ export async function readCatalog(opts: {
   // уже занят поиском по слову: второй `OR` перезаписал бы первый (та же ловушка, о
   // которой предупреждает `LIVE_CARD_COMPANY`).
   const f = opts.filters ?? NO_FILTERS;
-  const and: Prisma.ProductWhereInput[] = [];
+  const and: Prisma.ProductWhereInput[] = sectionOr ? [sectionOr] : [];
   const liveVariant = { deletedAt: null, suspendedAt: null, publishedAt: { not: null } } as const;
   if (f.format) {
     // Вид — значение заповедной оси в `variantValues` (слайс DY), то есть jsonb: отбор

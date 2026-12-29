@@ -1580,8 +1580,17 @@
         "not_found": "Diese Rubrik ist nicht mehr vorhanden.",
         "already_archived": "Sie ist bereits archiviert.",
         "not_archived": "Sie ist nicht archiviert.",
-        "no_neighbour": "Es ist bereits am Rand."
-      }
+        "no_neighbour": "Es ist bereits am Rand.",
+        "branch_invalid": "Wähle die Sparte: Waren oder Dienstleistungen."
+      },
+      "branch": "Sparte",
+      "branchName": {
+        "GOODS": "Waren",
+        "SERVICES": "Dienstleistungen und Kurse"
+      },
+      "sectionCategory": "Kataloggruppe des Bereichs",
+      "sectionCategoryNone": "Keine",
+      "sectionCategoryHint": "Artikel ohne Kategorie, die in dieser Kataloggruppe liegen, erscheinen in diesem Bereich des Katalogs."
     },
     "countryProfiles": {
       "title": "Länderprofile",
@@ -6529,7 +6538,8 @@
       "sizeMeasureLabel": "Bezeichnung des Maßes",
       "materials": "Rohstoffe",
       "supplyChain": "Lieferkette",
-      "referralPercent": "Referral-Rate"
+      "referralPercent": "Referral-Rate",
+      "rubricGoods": "Kategorie"
     },
     "category": {
       "food": "Lebensmittel",
@@ -6628,7 +6638,13 @@
       "origin_row_empty": "Benennen Sie das Material oder wählen Sie eine Stufe — eine leere Zeile sagt nichts aus.",
       "origin_country_invalid": "Wählen Sie ein Land aus der Liste.",
       "supply_stage_invalid": "Wählen Sie eine Stufe der Lieferkette aus der Liste.",
-      "referral_invalid": "Die Referral-Rate muss zwischen 0,1 und 50 Prozent liegen oder leer sein."
+      "referral_invalid": "Die Referral-Rate muss zwischen 0,1 und 50 Prozent liegen oder leer sein.",
+      "rubric_not_found": "Diese Kategorie existiert nicht mehr – wähle eine andere.",
+      "rubric_not_direction": "Wähle einen Bereich, nicht eine ganze Rubrik.",
+      "rubric_archived": "Diese Kategorie wurde entfernt – wähle eine andere.",
+      "style_not_in_rubric": "Diese Art gehört zu einem anderen Bereich – wähle erneut.",
+      "too_many_styles": "Zu viele Arten ausgewählt.",
+      "rubric_wrong_branch": "Diese Kategorie ist für eine andere Art von Artikel: Waren werden in der Waren-Sparte beschrieben, Kurse in der Kurs-Sparte."
     },
     "info": {
       "gtin_free": "Noch kein Pass mit diesem Barcode — Sie sind die/der Erste.",
@@ -6837,7 +6853,8 @@
         "directionHint": "Die Ausrichtung bestimmt, was wir als Nächstes fragen: Niveau, Dauer, was mitzubringen ist.",
         "autoGroup": "Die Kataloggruppe füllt sich von selbst aus — wir fragen sie nicht doppelt ab.",
         "noDirections": "Kursausrichtungen werden hier nicht angezeigt: Sie gibt es nur für Kurse und Pässe.",
-        "title": "Kataloggruppe"
+        "title": "Kataloggruppe",
+        "treeHint": "Finde die Kategorie oder öffne eine Rubrik. Dadurch wird festgelegt, welche Attribute wir als Nächstes abfragen."
       },
       "offer": {
         "hint": "Preis, Einheit und Cashback gehören nur dir: Der Pass bleibt geteilt."
@@ -7176,6 +7193,15 @@
     "rubricStyles": "Stile — wähle so viele aus, wie zutreffen",
     "rubricClear": "Andere Rubrik wählen",
     "rubricNothing": "Nichts gefunden. Eine Richtung, die noch nicht im Verzeichnis steht, wird von Trientes hinzugefügt — schreib uns.",
+    "rubricHintGoods": "Rubrik › Bereich › Art. Deine Auswahl bestimmt die Kataloggruppe und die Felder, die wir als Nächstes abfragen.",
+    "rubricSearchGoods": "Finde eine Kategorie — zum Beispiel „grüner Tee“ oder „Smartphone“",
+    "rubricNothingGoods": "Nichts gefunden. Wähle unten die allgemeine Kataloggruppe — der Artikel erscheint trotzdem im Katalog.",
+    "rubricKind": "Art – wähle eine",
+    "rubricAllSections": "Alle Rubriken",
+    "rubricDirectionsCount": "Bereiche: {count}",
+    "rubricKindsCount": "Arten: {count}",
+    "rubricLeaf": "Endkategorie",
+    "rubricFallback": "Nicht in der Liste? Wähle die allgemeine Kataloggruppe:",
     "blocks": {
       "general": "Grundlagen",
       "description": "Beschreibung",

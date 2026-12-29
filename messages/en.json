@@ -1580,8 +1580,17 @@
         "not_found": "That rubric is gone.",
         "already_archived": "It is already archived.",
         "not_archived": "It is not archived.",
-        "no_neighbour": "It is already at the edge."
-      }
+        "no_neighbour": "It is already at the edge.",
+        "branch_invalid": "Choose the branch: goods or services."
+      },
+      "branch": "Branch",
+      "branchName": {
+        "GOODS": "Goods",
+        "SERVICES": "Services and classes"
+      },
+      "sectionCategory": "Catalogue group of the section",
+      "sectionCategoryNone": "None",
+      "sectionCategoryHint": "Items without a category that sit in this catalogue group show up in this section of the catalogue."
     },
     "countryProfiles": {
       "title": "Country profiles",
@@ -6529,7 +6538,8 @@
       "sizeMeasureLabel": "Measurement name",
       "materials": "Raw materials",
       "supplyChain": "Supply chain",
-      "referralPercent": "Referral rate"
+      "referralPercent": "Referral rate",
+      "rubricGoods": "Category"
     },
     "category": {
       "food": "Food",
@@ -6628,7 +6638,13 @@
       "origin_row_empty": "Name the material, or pick a stage — an empty row says nothing.",
       "origin_country_invalid": "Pick a country from the list.",
       "supply_stage_invalid": "Pick a supply chain stage from the list.",
-      "referral_invalid": "The referral rate must be between 0.1 and 50 percent, or empty."
+      "referral_invalid": "The referral rate must be between 0.1 and 50 percent, or empty.",
+      "rubric_not_found": "This category no longer exists — pick another one.",
+      "rubric_not_direction": "Pick a direction, not a whole section.",
+      "rubric_archived": "This category has been retired — pick another one.",
+      "style_not_in_rubric": "This kind belongs to another direction — pick again.",
+      "too_many_styles": "Too many kinds selected.",
+      "rubric_wrong_branch": "This category is for another type of item: goods are described by the goods branch, classes by the classes branch."
     },
     "info": {
       "gtin_free": "No passport with this barcode yet — you are the first.",
@@ -6837,7 +6853,8 @@
         "directionHint": "The direction decides what we ask next: level, duration, what to bring.",
         "autoGroup": "The catalogue group fills itself in — we do not ask for it twice.",
         "noDirections": "Class directions are not shown here: they only exist for classes and passes.",
-        "title": "Catalogue group"
+        "title": "Catalogue group",
+        "treeHint": "Find the category or open a section. It decides which attributes we ask for next."
       },
       "offer": {
         "hint": "Price, unit and cashback are yours alone: the passport stays shared."
@@ -7176,6 +7193,15 @@
     "rubricStyles": "Styles — pick as many as apply",
     "rubricClear": "Pick another rubric",
     "rubricNothing": "Nothing found. A direction that is not in the directory yet is added by Trientes — write to us.",
+    "rubricHintGoods": "Section › direction › kind. The choice sets the catalogue group and the fields we ask about next.",
+    "rubricSearchGoods": "Find a category — for example “green tea” or “smartphone”",
+    "rubricNothingGoods": "Nothing found. Pick the general catalogue group below — the item goes into the catalogue all the same.",
+    "rubricKind": "Kind — pick one",
+    "rubricAllSections": "All sections",
+    "rubricDirectionsCount": "Directions: {count}",
+    "rubricKindsCount": "Kinds: {count}",
+    "rubricLeaf": "Final category",
+    "rubricFallback": "Not in the list? Pick the general catalogue group:",
     "blocks": {
       "general": "Basics",
       "description": "Description",

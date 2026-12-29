@@ -1580,8 +1580,17 @@
         "not_found": "Questa rubrica non esiste più",
         "already_archived": "È già archiviata",
         "not_archived": "Non è archiviata",
-        "no_neighbour": "È già al limite."
-      }
+        "no_neighbour": "È già al limite.",
+        "branch_invalid": "Scegli il ramo: beni o servizi."
+      },
+      "branch": "Ramo",
+      "branchName": {
+        "GOODS": "Beni",
+        "SERVICES": "Servizi e lezioni"
+      },
+      "sectionCategory": "Gruppo di catalogo della sezione",
+      "sectionCategoryNone": "Nessuno",
+      "sectionCategoryHint": "Gli articoli senza categoria che fanno parte di questo gruppo di catalogo compaiono in questa sezione del catalogo."
     },
     "countryProfiles": {
       "title": "Profili paese",
@@ -6529,7 +6538,8 @@
       "sizeMeasureLabel": "Nome della misurazione",
       "materials": "Materie prime",
       "supplyChain": "Catena di fornitura",
-      "referralPercent": "Percentuale di segnalazione"
+      "referralPercent": "Percentuale di segnalazione",
+      "rubricGoods": "Categoria"
     },
     "category": {
       "food": "Alimenti",
@@ -6628,7 +6638,13 @@
       "origin_row_empty": "Indica il materiale o scegli una fase — una riga vuota non dice nulla.",
       "origin_country_invalid": "Scegli un paese dall’elenco.",
       "supply_stage_invalid": "Scegli una fase della supply chain dall’elenco.",
-      "referral_invalid": "La percentuale di segnalazione deve essere tra 0,1 e 50 percento, oppure essere vuota."
+      "referral_invalid": "La percentuale di segnalazione deve essere tra 0,1 e 50 percento, oppure essere vuota.",
+      "rubric_not_found": "Questa categoria non esiste più — scegline un'altra.",
+      "rubric_not_direction": "Scegli una direzione, non un'intera sezione.",
+      "rubric_archived": "Questa categoria è stata ritirata — scegline un'altra.",
+      "style_not_in_rubric": "Questo tipo appartiene a un'altra direzione — scegli di nuovo.",
+      "too_many_styles": "Troppi tipi selezionati.",
+      "rubric_wrong_branch": "Questa categoria è per un altro tipo di articolo: i beni sono descritti dal ramo beni, le lezioni dal ramo lezioni."
     },
     "info": {
       "gtin_free": "Non esiste ancora un passaporto con questo codice a barre — sei il primo.",
@@ -6837,7 +6853,8 @@
         "directionHint": "La direzione decide cosa chiediamo dopo: livello, durata, cosa portare.",
         "autoGroup": "Il gruppo di catalogo si compila da solo: non lo chiediamo due volte.",
         "noDirections": "Le direzioni delle lezioni non sono mostrate qui: esistono solo per lezioni e abbonamenti.",
-        "title": "Gruppo di catalogo"
+        "title": "Gruppo di catalogo",
+        "treeHint": "Trova la categoria o apri una sezione. Da qui dipendono gli attributi che ti chiediamo dopo."
       },
       "offer": {
         "hint": "Prezzo, unità e cashback sono solo tuoi: il passaporto resta condiviso."
@@ -7176,6 +7193,15 @@
     "rubricStyles": "Stili — seleziona tutti quelli che si applicano",
     "rubricClear": "Scegli un’altra rubrica",
     "rubricNothing": "Nessun risultato. Una direzione che non è ancora nella directory viene aggiunta da Trientes — scrivici.",
+    "rubricHintGoods": "Sezione › direzione › tipo. La scelta definisce il gruppo di catalogo e i campi che ti chiediamo dopo.",
+    "rubricSearchGoods": "Trova una categoria — per esempio “tè verde” o “smartphone”",
+    "rubricNothingGoods": "Nessun risultato. Scegli qui sotto il gruppo di catalogo generale — l'articolo entrerà comunque nel catalogo.",
+    "rubricKind": "Tipo — scegline uno",
+    "rubricAllSections": "Tutte le sezioni",
+    "rubricDirectionsCount": "Direzioni: {count}",
+    "rubricKindsCount": "Tipi: {count}",
+    "rubricLeaf": "Categoria finale",
+    "rubricFallback": "Non è nell'elenco? Scegli il gruppo di catalogo generale:",
     "blocks": {
       "general": "Basi",
       "description": "Descrizione",

@@ -205,7 +205,7 @@ export async function createProduct(
 
   // Рубрика разрешается **до** проверки: от неё зависят и шаблон характеристик, и
   // категория каталога (выбор направления её подставляет — ось не раздваивается).
-  const rubric = await resolveRubricAttach(input.rubricId, input.rubricStyleIds);
+  const rubric = await resolveRubricAttach(input.rubricId, input.rubricStyleIds, null, typeof input.kind === "string" ? input.kind : null);
   if (!rubric.ok) return fail(rubric.reason);
 
   const v = validateProductInput(
@@ -314,7 +314,12 @@ export async function updateProduct(companyId: string, productId: string, input:
   const kind = editKind(product, company, membership);
   if (kind === "forbidden") return fail("forbidden");
 
-  const rubric = await resolveRubricAttach(input.rubricId, input.rubricStyleIds, product.rubricId);
+  const rubric = await resolveRubricAttach(
+    input.rubricId,
+    input.rubricStyleIds,
+    product.rubricId,
+    typeof input.kind === "string" ? input.kind : product.kind,
+  );
   if (!rubric.ok) return fail(rubric.reason);
 
   const v = validateProductInput(

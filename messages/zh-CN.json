@@ -1580,8 +1580,17 @@
         "not_found": "该分类已不存在。",
         "already_archived": "已归档。",
         "not_archived": "未归档。",
-        "no_neighbour": "已在边缘位置。"
-      }
+        "no_neighbour": "已在边缘位置。",
+        "branch_invalid": "请选择分支：商品或服务。"
+      },
+      "branch": "分支",
+      "branchName": {
+        "GOODS": "商品",
+        "SERVICES": "服务和课程"
+      },
+      "sectionCategory": "栏目目录组",
+      "sectionCategoryNone": "无",
+      "sectionCategoryHint": "位于此目录组中且未分配类别的条目，会显示在目录的这个栏目中。"
     },
     "countryProfiles": {
       "title": "国家配置文件",
@@ -6529,7 +6538,8 @@
       "sizeMeasureLabel": "测量名称",
       "materials": "原材料",
       "supplyChain": "供应链",
-      "referralPercent": "推荐佣金比例"
+      "referralPercent": "推荐佣金比例",
+      "rubricGoods": "类别"
     },
     "category": {
       "food": "食品",
@@ -6628,7 +6638,13 @@
       "origin_row_empty": "请填写材料名称或选择阶段——空行无法提供信息。",
       "origin_country_invalid": "请从列表中选择国家。",
       "supply_stage_invalid": "请从列表中选择供应链阶段。",
-      "referral_invalid": "推荐佣金比例必须在 0.1 到 50 之间，或留空。"
+      "referral_invalid": "推荐佣金比例必须在 0.1 到 50 之间，或留空。",
+      "rubric_not_found": "此类别已不存在 — 请重新选择。",
+      "rubric_not_direction": "请选择方向，而不是整个栏目。",
+      "rubric_archived": "此类别已下架 — 请重新选择。",
+      "style_not_in_rubric": "此品类属于其他方向 — 请重新选择。",
+      "too_many_styles": "选择的品类过多。",
+      "rubric_wrong_branch": "此类别属于其他项目类型：商品用商品分支描述，课程用课程分支描述。"
     },
     "info": {
       "gtin_free": "该条形码尚无护照——您是第一个。",
@@ -6837,7 +6853,8 @@
         "directionHint": "方向决定我们接下来要问什么：级别、时长、需要携带什么。",
         "autoGroup": "目录分组会自动填写——我们不会让你重复选择。",
         "noDirections": "这里不显示课程方向：它们只适用于课程和通行证。",
-        "title": "目录组"
+        "title": "目录组",
+        "treeHint": "查找类别或展开栏目。该选择决定接下来要填写的属性。"
       },
       "offer": {
         "hint": "价格、单位和返现仅属于你；护照仍是共享的。"
@@ -7176,6 +7193,15 @@
     "rubricStyles": "风格 — 可多选",
     "rubricClear": "选择其他栏目",
     "rubricNothing": "未找到。目录中尚未收录的方向将由 Trientes 添加 — 请写信联系我们。",
+    "rubricHintGoods": "栏目 › 方向 › 品类。该选择会决定目录组和接下来要填写的字段。",
+    "rubricSearchGoods": "查找类别，例如“绿茶”或“智能手机”",
+    "rubricNothingGoods": "未找到结果。请在下方选择通用目录组 — 条目仍会被加入目录。",
+    "rubricKind": "品类 — 请选择一个",
+    "rubricAllSections": "所有栏目",
+    "rubricDirectionsCount": "方向：{count}",
+    "rubricKindsCount": "品类：{count}",
+    "rubricLeaf": "最终类别",
+    "rubricFallback": "列表中没有？请选择一个通用目录组：",
     "blocks": {
       "general": "基础",
       "description": "描述",

@@ -10,6 +10,7 @@ const SELECT = {
   id: true,
   slug: true,
   level: true,
+  branch: true,
   parentId: true,
   names: true,
   naceCode: true,

@@ -1580,8 +1580,17 @@
         "not_found": "Esa rúbrica ya no existe.",
         "already_archived": "Ya está archivada.",
         "not_archived": "No está archivada.",
-        "no_neighbour": "Ya está en el extremo."
-      }
+        "no_neighbour": "Ya está en el extremo.",
+        "branch_invalid": "Elige el tipo: bienes o servicios."
+      },
+      "branch": "Tipo",
+      "branchName": {
+        "GOODS": "Bienes",
+        "SERVICES": "Servicios y clases"
+      },
+      "sectionCategory": "Grupo de catálogo de la sección",
+      "sectionCategoryNone": "Ninguno",
+      "sectionCategoryHint": "Los elementos sin categoría que están en este grupo de catálogo aparecen en esta sección del catálogo."
     },
     "countryProfiles": {
       "title": "Perfiles de países",
@@ -6529,7 +6538,8 @@
       "sizeMeasureLabel": "Nombre de la medida",
       "materials": "Materias primas",
       "supplyChain": "Cadena de suministro",
-      "referralPercent": "Tasa de referidos"
+      "referralPercent": "Tasa de referidos",
+      "rubricGoods": "Categoría"
     },
     "category": {
       "food": "Alimentos",
@@ -6628,7 +6638,13 @@
       "origin_row_empty": "Indica el material o elige una etapa — una fila vacía no dice nada.",
       "origin_country_invalid": "Elige un país de la lista.",
       "supply_stage_invalid": "Elige una etapa de la cadena de suministro de la lista.",
-      "referral_invalid": "La tasa de referidos debe estar entre 0,1 y 50 por ciento, o vacía."
+      "referral_invalid": "La tasa de referidos debe estar entre 0,1 y 50 por ciento, o vacía.",
+      "rubric_not_found": "Esta categoría ya no existe — elige otra.",
+      "rubric_not_direction": "Elige una dirección, no una sección entera.",
+      "rubric_archived": "Esta categoría se ha retirado — elige otra.",
+      "style_not_in_rubric": "Este tipo pertenece a otra dirección — vuelve a elegir.",
+      "too_many_styles": "Demasiados tipos seleccionados.",
+      "rubric_wrong_branch": "Esta categoría es para otro tipo de elemento: los bienes se describen en el tipo de bienes, las clases en el tipo de clases."
     },
     "info": {
       "gtin_free": "Aún no hay un pasaporte con este código de barras — eres el primero.",
@@ -6837,7 +6853,8 @@
         "directionHint": "La dirección determina qué preguntaremos después: nivel, duración, qué llevar.",
         "autoGroup": "El grupo de catálogo se completa solo: no lo pedimos dos veces.",
         "noDirections": "Las direcciones de clases no se muestran aquí: solo existen para clases y pases.",
-        "title": "Grupo de catálogo"
+        "title": "Grupo de catálogo",
+        "treeHint": "Encuentra la categoría o abre una sección. Determina qué atributos pediremos a continuación."
       },
       "offer": {
         "hint": "El precio, la unidad y el cashback son solo tuyos: el pasaporte permanece compartido."
@@ -7176,6 +7193,15 @@
     "rubricStyles": "Estilos — elige todos los que apliquen",
     "rubricClear": "Elige otra rúbrica",
     "rubricNothing": "No se encontró nada. Si una dirección aún no está en el directorio, Trientes la añadirá — escríbenos.",
+    "rubricHintGoods": "Sección › dirección › tipo. La elección define el grupo de catálogo y los campos que pediremos después.",
+    "rubricSearchGoods": "Encuentra una categoría — por ejemplo “té verde” o “smartphone”",
+    "rubricNothingGoods": "No se ha encontrado nada. Elige abajo el grupo general de catálogo — el elemento irá al catálogo igualmente.",
+    "rubricKind": "Tipo — elige uno",
+    "rubricAllSections": "Todas las secciones",
+    "rubricDirectionsCount": "Direcciones: {count}",
+    "rubricKindsCount": "Tipos: {count}",
+    "rubricLeaf": "Categoría final",
+    "rubricFallback": "¿No está en la lista? Elige el grupo general de catálogo:",
     "blocks": {
       "general": "Básicos",
       "description": "Descripción",

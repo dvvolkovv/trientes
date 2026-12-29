@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { FilePicker } from "@/components/common/file-picker";
 import { useLocale, useTranslations } from "next-intl";
 import { PRODUCT_CATEGORIES } from "@/lib/products/categories";
@@ -13,7 +13,7 @@ import { MAX_SOCIALS, SOCIAL_NETWORKS, networkOf } from "@/lib/products/socials"
 import { KindTiles } from "@/components/product/kind-tiles";
 import { RubricPicker } from "@/components/product/rubric-picker";
 import type { AttrField } from "@/lib/products/attr-field";
-import type { RubricNode } from "@/lib/rubrics/tree";
+import { rubricBranchOfKind, type RubricNode } from "@/lib/rubrics/tree";
 import { AttrFields } from "@/components/product/attr-fields";
 import { DictateButton } from "@/components/product/dictate-button";
 import { BarcodeScanButton } from "@/components/barcode/scan-button";
@@ -654,16 +654,28 @@ export function RubricSection({
   tree,
   locale,
   compact,
-}: Base & { tree: RubricNode[]; locale: string; compact?: boolean }) {
+  fallback,
+}: Base & { tree: RubricNode[]; locale: string; compact?: boolean; fallback?: ReactNode }) {
+  // Ветка следует из типа позиции (слайс JR): у услуги и аренды рубрики нет вовсе — их
+  // ось группа каталога (FX, JE), — и куска тогда нет, кроме уже стоящей рубрики.
+  const branch = rubricBranchOfKind(v.kind);
+  if (!branch && !v.rubricId) return fallback ? <>{fallback}</> : null;
   return (
     <RubricPicker
       tree={tree}
+      branch={branch ?? "SERVICES"}
       locale={locale}
       compact={compact}
       rubricId={v.rubricId}
       styleIds={v.rubricStyleIds}
-      onPick={(id) => set("rubricId", id)}
+      onPick={(id, categoryKey) => {
+        set("rubricId", id);
+        // Группу каталога подставляет и сервер; здесь — чтобы шаблон характеристик и
+        // шаг мастера увидели её сразу, а не после сохранения.
+        if (categoryKey) set("category", categoryKey);
+      }}
       onStyles={(ids) => set("rubricStyleIds", ids)}
+      fallback={fallback}
     />
   );
 }

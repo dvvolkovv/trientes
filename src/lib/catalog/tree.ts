@@ -77,8 +77,20 @@ function allNodes(tree: readonly RubricNode[], out: RubricNode[] = []): RubricNo
   return out;
 }
 
-/** Раздел позиции: рубрика сильнее категории, но её может не быть вовсе. */
-export function sectionKeyOf(tree: readonly RubricNode[], rubricId: string | null, category: string): string {
+/**
+ * Раздел позиции: рубрика сильнее категории, но её может не быть вовсе.
+ *
+ * Товар без рубрики встаёт в **товарный раздел с той же группой каталога** (слайс JR):
+ * иначе «Продукты питания» стояли бы двумя плитками — рубричной и категорийной, — и
+ * половина еды жила бы в одной, половина в другой. Нет такого раздела — плитка группы,
+ * как до дерева.
+ */
+export function sectionKeyOf(
+  tree: readonly RubricNode[],
+  rubricId: string | null,
+  category: string,
+  kind: string | null = null,
+): string {
   if (rubricId) {
     const nodes = allNodes(tree);
     const direction = nodes.find((n) => n.id === rubricId);
@@ -86,6 +98,10 @@ export function sectionKeyOf(tree: readonly RubricNode[], rubricId: string | nul
       const section = direction.level === "SECTION" ? direction : nodes.find((n) => n.id === direction.parentId);
       if (section) return `r:${section.slug}`;
     }
+  }
+  if (kind && branchOfKind(kind) === "goods") {
+    const home = tree.find((s) => s.branch === "GOODS" && !s.archived && s.categoryKey === category);
+    if (home) return `r:${home.slug}`;
   }
   return `c:${category}`;
 }
@@ -114,7 +130,7 @@ export function buildSectionTiles(
   for (const c of combos) {
     const b = branchOfKind(c.kind);
     if (!b || (branch && b !== branch)) continue;
-    const key = sectionKeyOf(tree, c.rubricId, c.category);
+    const key = sectionKeyOf(tree, c.rubricId, c.category, c.kind);
     sums.set(key, (sums.get(key) ?? 0) + c.count);
   }
   const tiles: SectionTile[] = [];

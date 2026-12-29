@@ -1580,8 +1580,17 @@
         "not_found": "해당 루브릭이 사라졌습니다.",
         "already_archived": "이미 보관되었습니다.",
         "not_archived": "보관되지 않았습니다.",
-        "no_neighbour": "이미 끝에 있습니다."
-      }
+        "no_neighbour": "이미 끝에 있습니다.",
+        "branch_invalid": "분류를 선택하세요: 상품 또는 서비스."
+      },
+      "branch": "분류",
+      "branchName": {
+        "GOODS": "상품",
+        "SERVICES": "서비스 및 수업"
+      },
+      "sectionCategory": "섹션의 카탈로그 그룹",
+      "sectionCategoryNone": "없음",
+      "sectionCategoryHint": "이 카탈로그 그룹에 속하지만 별도 카테고리가 없는 항목들은 카탈로그의 이 섹션에 표시됩니다."
     },
     "countryProfiles": {
       "title": "국가 프로필",
@@ -6529,7 +6538,8 @@
       "sizeMeasureLabel": "측정 항목 이름",
       "materials": "원자재",
       "supplyChain": "공급망",
-      "referralPercent": "추천 수수료율"
+      "referralPercent": "추천 수수료율",
+      "rubricGoods": "카테고리"
     },
     "category": {
       "food": "식품",
@@ -6628,7 +6638,13 @@
       "origin_row_empty": "자재 이름을 입력하거나 단계를 선택하세요 — 빈 행은 의미가 없습니다.",
       "origin_country_invalid": "목록에서 국가를 선택하세요.",
       "supply_stage_invalid": "목록에서 공급망 단계를 선택하세요.",
-      "referral_invalid": "추천 수수료율은 0.1% 이상 50% 이하이거나 비워 두어야 합니다."
+      "referral_invalid": "추천 수수료율은 0.1% 이상 50% 이하이거나 비워 두어야 합니다.",
+      "rubric_not_found": "이 카테고리는 더 이상 존재하지 않습니다 — 다른 카테고리를 선택하세요.",
+      "rubric_not_direction": "전체 섹션이 아니라 방향을 선택하세요.",
+      "rubric_archived": "이 카테고리는 사용이 중단되었습니다 — 다른 카테고리를 선택하세요.",
+      "style_not_in_rubric": "이 종류는 다른 방향에 속합니다 — 다시 선택하세요.",
+      "too_many_styles": "선택한 종류가 너무 많습니다.",
+      "rubric_wrong_branch": "이 카테고리는 다른 유형의 항목용입니다: 상품은 상품 분류로, 수업은 수업 분류로 설명해야 합니다."
     },
     "info": {
       "gtin_free": "이 바코드의 패스포트는 아직 없습니다 — 귀하가 처음입니다.",
@@ -6837,7 +6853,8 @@
         "directionHint": "방향에 따라 이후에 묻는 것들(수준, 기간, 가져올 것)이 달라져요.",
         "autoGroup": "카탈로그 그룹은 자동으로 채워져요 — 두 번 묻지 않아요.",
         "noDirections": "수업 방향은 여기 표시되지 않아요: 수업과 이용권에만 있어요.",
-        "title": "카탈로그 그룹"
+        "title": "카탈로그 그룹",
+        "treeHint": "카테고리를 찾거나 섹션을 여세요. 이 선택에 따라 이후에 요청되는 속성이 달라집니다."
       },
       "offer": {
         "hint": "가격, 단위, 캐시백은 판매자 고유입니다: 패스포트는 공유로 유지됩니다."
@@ -7176,6 +7193,15 @@
     "rubricStyles": "스타일 — 해당하는 만큼 선택",
     "rubricClear": "다른 루브릭 선택",
     "rubricNothing": "결과가 없습니다. 디렉터리에 아직 없는 방향은 Trientes가 추가합니다 — 문의해 주세요.",
+    "rubricHintGoods": "섹션 › 방향 › 종류. 이 선택에 따라 카탈로그 그룹과 이후에 질문할 입력 항목이 정해집니다.",
+    "rubricSearchGoods": "카테고리를 찾아보세요 — 예: “녹차” 또는 “스마트폰”",
+    "rubricNothingGoods": "검색 결과가 없습니다. 아래에서 일반 카탈로그 그룹을 선택해 주세요 — 그래도 항목은 카탈로그에 등록됩니다.",
+    "rubricKind": "종류 — 하나를 선택하세요",
+    "rubricAllSections": "모든 섹션",
+    "rubricDirectionsCount": "방향: {count}",
+    "rubricKindsCount": "종류: {count}",
+    "rubricLeaf": "최종 카테고리",
+    "rubricFallback": "목록에 없나요? 일반 카탈로그 그룹을 선택하세요:",
     "blocks": {
       "general": "기본",
       "description": "설명",

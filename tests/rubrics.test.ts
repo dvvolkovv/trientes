@@ -27,6 +27,7 @@ import { ADMIN_TABS } from "@/lib/admin-tabs";
 import { SUPPORTED_LOCALES } from "@/lib/locales";
 
 const row = (over: Partial<RubricRow> & Pick<RubricRow, "id" | "slug" | "level">): RubricRow => ({
+  branch: "SERVICES",
   parentId: null,
   names: { en: over.slug },
   naceCode: null,
@@ -110,7 +111,7 @@ describe("имя рубрики", () => {
 });
 
 describe("проверка ввода администратора", () => {
-  const base = { slug: "boxing", names: { en: "Boxing" } };
+  const base = { slug: "boxing", names: { en: "Boxing" }, branch: "SERVICES" };
 
   it("раздел заводится без родителя, направление — с ним", () => {
     expect(validateRubricInput({ ...base, level: "SECTION" }).ok).toBe(true);

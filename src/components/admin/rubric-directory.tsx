@@ -5,8 +5,10 @@ import { useTranslations } from "next-intl";
 import { PRODUCT_CATEGORIES } from "@/lib/products/categories";
 import { RUBRIC_FIELD_LIBRARY } from "@/lib/rubrics/field-library";
 import {
+  RUBRIC_BRANCHES,
   RUBRIC_FORMATS,
   rubricName,
+  type RubricBranch,
   type CustomRubricField,
   type RubricNode,
 } from "@/lib/rubrics/tree";
@@ -35,18 +37,20 @@ type Draft = {
   fieldKeys: string[];
   customFields: CustomRubricField[];
   formats: string[];
+  branch: RubricBranch;
 };
 
-function draftFrom(node: RubricNode | null, locale: string): Draft {
+function draftFrom(node: RubricNode | null, locale: string, branch: RubricBranch = "SERVICES"): Draft {
   return {
     slug: node?.slug ?? "",
     nameEn: node?.names.en ?? "",
     nameLocal: node ? ((node.names as Record<string, string | undefined>)[locale] ?? "") : "",
     naceCode: node?.naceCode ?? "",
-    categoryKey: node?.categoryKey ?? "services",
+    categoryKey: node ? (node.categoryKey ?? "") : branch === "GOODS" ? "" : "services",
     fieldKeys: node ? [...node.fieldKeys] : [],
     customFields: node ? node.customFields.map((c) => ({ ...c })) : [],
-    formats: node ? [...node.formats] : ["onsite"],
+    formats: node ? [...node.formats] : branch === "GOODS" ? [] : ["onsite"],
+    branch: node?.branch ?? branch,
   };
 }
 
@@ -89,6 +93,7 @@ export function RubricDirectory({
           <div className="flex flex-wrap items-baseline gap-2">
             <h2 className="text-[20px] font-bold tracking-[-0.02em]">{rubricName(section.names, locale)}</h2>
             <span className="num text-[11px] uppercase tracking-[0.18em] text-muted">{section.slug}</span>
+            <span className="text-[12px] text-muted">{t(`branchName.${section.branch}`)}</span>
             {section.naceCode ? <span className="text-[12px] text-muted">NACE {section.naceCode}</span> : null}
             {section.archived ? <span className="text-[12px] font-semibold text-down">{t("archived")}</span> : null}
           </div>
@@ -135,7 +140,10 @@ export function RubricDirectory({
           {adding === `dir:${section.id}` ? (
             <RubricForm
               kind="DIRECTION"
-              draft={draftFrom(null, locale)}
+              draft={{
+                ...draftFrom(null, locale, section.branch),
+                categoryKey: section.categoryKey ?? (section.branch === "GOODS" ? "other" : "services"),
+              }}
               locale={locale}
               pending={pending}
               onCancel={() => setAdding(null)}
@@ -237,7 +245,7 @@ export function RubricDirectory({
                   {adding === `style:${direction.id}` ? (
                     <RubricForm
                       kind="STYLE"
-                      draft={draftFrom(null, locale)}
+                      draft={draftFrom(null, locale, section.branch)}
                       locale={locale}
                       pending={pending}
                       onCancel={() => setAdding(null)}
@@ -286,7 +294,8 @@ export function RubricDirectory({
         {adding === "section" ? (
           <RubricForm
             kind="SECTION"
-            draft={draftFrom(null, locale)}
+            draft={draftFrom(null, locale, "GOODS")}
+            chooseBranch
             locale={locale}
             pending={pending}
             onCancel={() => setAdding(null)}
@@ -305,7 +314,8 @@ export function RubricDirectory({
 function toInput(d: Draft, level: "SECTION" | "DIRECTION" | "STYLE", locale: string) {
   const names: Record<string, string> = { en: d.nameEn.trim() };
   if (locale !== "en" && d.nameLocal.trim()) names[locale] = d.nameLocal.trim();
-  const base = { slug: d.slug.trim(), level, names, naceCode: d.naceCode.trim() };
+  const base = { slug: d.slug.trim(), level, names, naceCode: d.naceCode.trim(), branch: d.branch };
+  if (level === "SECTION") return { ...base, categoryKey: d.categoryKey };
   if (level !== "DIRECTION") return base;
   return {
     ...base,
@@ -324,8 +334,11 @@ function RubricForm({
   onSave,
   onCancel,
   extra,
+  chooseBranch = false,
 }: {
   kind: "SECTION" | "DIRECTION" | "STYLE";
+  /** Ветку выбирают только при заведении раздела: правкой она не меняется (JR). */
+  chooseBranch?: boolean;
   draft: Draft;
   locale: string;
   pending: boolean;
@@ -366,6 +379,40 @@ function RubricForm({
           <span className="block text-[11px] text-muted">{t("naceHint")}</span>
         </label>
       </div>
+
+      {kind === "SECTION" && chooseBranch ? (
+        <div className="space-y-2">
+          <span className={LABEL}>{t("branch")}</span>
+          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+            {RUBRIC_BRANCHES.map((b) => (
+              <button
+                key={b}
+                type="button"
+                aria-pressed={d.branch === b}
+                onClick={() => setD((prev) => ({ ...prev, branch: b, formats: b === "GOODS" ? [] : prev.formats, categoryKey: b === "GOODS" ? "" : prev.categoryKey }))}
+                className={`${ADMIN_TILE_CHOICE} ${d.branch === b ? "border-accent" : ""}`}
+              >
+                <span className="font-medium">{t(`branchName.${b}`)}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+      ) : null}
+
+      {kind === "SECTION" && d.branch === "GOODS" ? (
+        <label className="block space-y-1">
+          <span className={LABEL}>{t("sectionCategory")}</span>
+          <select value={d.categoryKey} onChange={(e) => set("categoryKey", e.target.value)} className={INPUT}>
+            <option value="">{t("sectionCategoryNone")}</option>
+            {PRODUCT_CATEGORIES.map((c) => (
+              <option key={c} value={c}>
+                {tp(`category.${c}`)}
+              </option>
+            ))}
+          </select>
+          <span className="block text-[11px] text-muted">{t("sectionCategoryHint")}</span>
+        </label>
+      ) : null}
 
       {kind === "DIRECTION" ? (
         <>
@@ -465,6 +512,7 @@ function RubricForm({
             </button>
           </div>
 
+          {d.branch === "GOODS" ? null : (
           <div className="space-y-2">
             <span className={LABEL}>{t("formats")}</span>
             <span className="block text-[11px] text-muted">{t("formatsHint")}</span>
@@ -482,6 +530,7 @@ function RubricForm({
               ))}
             </div>
           </div>
+          )}
         </>
       ) : null}
 

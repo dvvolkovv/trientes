@@ -1580,8 +1580,17 @@
         "not_found": "O rubrik artık yok.",
         "already_archived": "Zaten arşivlendi.",
         "not_archived": "Arşivlenmemiş.",
-        "no_neighbour": "Zaten kenarda."
-      }
+        "no_neighbour": "Zaten kenarda.",
+        "branch_invalid": "Dalı seçin: ürünler veya hizmetler."
+      },
+      "branch": "Dal",
+      "branchName": {
+        "GOODS": "Ürünler",
+        "SERVICES": "Hizmetler ve dersler"
+      },
+      "sectionCategory": "Bölümün katalog grubu",
+      "sectionCategoryNone": "Yok",
+      "sectionCategoryHint": "Bu katalog grubunda yer alıp da kategorisi olmayan öğeler, kataloğun bu bölümünde görüntülenir."
     },
     "countryProfiles": {
       "title": "Ülke profilleri",
@@ -6529,7 +6538,8 @@
       "sizeMeasureLabel": "Ölçü adı",
       "materials": "Hammaddeler",
       "supplyChain": "Tedarik zinciri",
-      "referralPercent": "Yönlendirme oranı"
+      "referralPercent": "Yönlendirme oranı",
+      "rubricGoods": "Kategori"
     },
     "category": {
       "food": "Gıda",
@@ -6628,7 +6638,13 @@
       "origin_row_empty": "Malzemenin adını yazın ya da bir aşama seçin — boş bir satır hiçbir şey söylemez.",
       "origin_country_invalid": "Listeden bir ülke seçin.",
       "supply_stage_invalid": "Listeden bir tedarik zinciri aşaması seçin.",
-      "referral_invalid": "Yönlendirme oranı 0,1 ile 50 yüzde arasında olmalı veya boş bırakılmalıdır."
+      "referral_invalid": "Yönlendirme oranı 0,1 ile 50 yüzde arasında olmalı veya boş bırakılmalıdır.",
+      "rubric_not_found": "Bu kategori artık yok — başka birini seçin.",
+      "rubric_not_direction": "Tüm bir bölüm değil, bir yön seçin.",
+      "rubric_archived": "Bu kategori kullanım dışı bırakıldı — başka birini seçin.",
+      "style_not_in_rubric": "Bu tür başka bir yöne ait — tekrar seçin.",
+      "too_many_styles": "Çok fazla tür seçildi.",
+      "rubric_wrong_branch": "Bu kategori başka bir öğe türü için: ürünler ürünler dalıyla, dersler dersler dalıyla açıklanır."
     },
     "info": {
       "gtin_free": "Bu barkodla henüz pasaport yok — ilk sizsiniz.",
@@ -6837,7 +6853,8 @@
         "directionHint": "Yön, sonraki soruları belirler: seviye, süre, ne getirilmeli.",
         "autoGroup": "Katalog grubu kendiliğinden doldurulur — bunu iki kez sormuyoruz.",
         "noDirections": "Ders yönleri burada gösterilmez: yalnızca dersler ve çoklu girişler için geçerlidir.",
-        "title": "Katalog grubu"
+        "title": "Katalog grubu",
+        "treeHint": "Kategoriyi bulun veya bir bölümü açın. Bu, sonraki adımda hangi nitelikleri soracağımızı belirler."
       },
       "offer": {
         "hint": "Fiyat, birim ve cashback yalnızca size aittir: pasaport paylaşımlı kalır."
@@ -7176,6 +7193,15 @@
     "rubricStyles": "Stiller — geçerli olanları seç",
     "rubricClear": "Başka bir rubrik seç",
     "rubricNothing": "Hiçbir şey bulunamadı. Dizde henüz olmayan bir yön Trientes tarafından eklenir — bize yazın.",
+    "rubricHintGoods": "Bölüm › yön › tür. Seçim, katalog grubunu ve sonraki adımda soracağımız alanları belirler.",
+    "rubricSearchGoods": "Bir kategori bulun — örneğin “yeşil çay” veya “akıllı telefon”",
+    "rubricNothingGoods": "Hiçbir şey bulunamadı. Aşağıdan genel katalog grubunu seçin — öğe yine de kataloğa girer.",
+    "rubricKind": "Tür — birini seçin",
+    "rubricAllSections": "Tüm bölümler",
+    "rubricDirectionsCount": "Yönler: {count}",
+    "rubricKindsCount": "Türler: {count}",
+    "rubricLeaf": "Son kategori",
+    "rubricFallback": "Listede yok mu? Genel katalog grubunu seçin:",
     "blocks": {
       "general": "Temel bilgiler",
       "description": "Açıklama",

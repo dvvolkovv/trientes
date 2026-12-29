@@ -15,6 +15,7 @@
  * с решением «что ему предлагать», а не пустой строкой на экране.
  */
 import { PRODUCT_KINDS, type ProductKind } from "@/lib/products/kinds";
+import { rubricBranchOfKind } from "@/lib/rubrics/tree";
 
 /** Порядок, когда о роде занятий не известно ничего. */
 const GENERAL: readonly ProductKind[] = ["GOODS", "SERVICE", "CLASS", "PASS", "DIGITAL", "BOOKING"];
@@ -90,6 +91,12 @@ export function kindsForBusiness(category: string | null, industry: string | nul
  * подставляет само направление (`Rubric.categoryKey`), и спросить второй раз значило бы
  * иметь двух авторов одного факта (правило BI).
  */
-export function axisFor(kind: string): "direction" | "category" {
-  return kind === "CLASS" || kind === "PASS" ? "direction" : "category";
+export function axisFor(kind: string): "direction" | "tree" | "category" {
+  // Ветку рубрики решает один реестр (`rubricBranchOfKind`). Товар и цифровой товар
+  // (слайс JR) — дерево товарной ветки: раздел › направление › вид; не нашлось нужного —
+  // та же группа каталога, что была до дерева, поэтому позиция встаёт в каталог всегда.
+  const branch = rubricBranchOfKind(kind);
+  if (branch === "SERVICES") return "direction";
+  if (branch === "GOODS") return "tree";
+  return "category";
 }

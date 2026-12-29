@@ -1580,8 +1580,17 @@
         "not_found": "Atal hori ez dago jada.",
         "already_archived": "Dagoeneko artxibatuta dago.",
         "not_archived": "Ez dago artxibatuta.",
-        "no_neighbour": "Dagoeneko ertzean dago."
-      }
+        "no_neighbour": "Dagoeneko ertzean dago.",
+        "branch_invalid": "Aukeratu adarra: ondasunak edo zerbitzuak."
+      },
+      "branch": "Adarra",
+      "branchName": {
+        "GOODS": "Ondasunak",
+        "SERVICES": "Zerbitzuak eta eskolak"
+      },
+      "sectionCategory": "Atal honetako katalogo-multzoa",
+      "sectionCategoryNone": "Bat ere ez",
+      "sectionCategoryHint": "Kategoriarik gabe eta katalogo-multzo honetan dauden elementuak katalogoko atal honetakoan agertzen dira."
     },
     "countryProfiles": {
       "title": "Herrialde-profilak",
@@ -6529,7 +6538,8 @@
       "sizeMeasureLabel": "Neurriaren izena",
       "materials": "Lehengaiak",
       "supplyChain": "Horniketa-katea",
-      "referralPercent": "Gomendio-tasa"
+      "referralPercent": "Gomendio-tasa",
+      "rubricGoods": "Kategoria"
     },
     "category": {
       "food": "Elikagaiak",
@@ -6628,7 +6638,13 @@
       "origin_row_empty": "Eman materialari izena, edo aukeratu fase bat — errenkada huts batek ez du ezer esaten.",
       "origin_country_invalid": "Aukeratu herrialde bat zerrendatik.",
       "supply_stage_invalid": "Aukeratu horniketa-kateko fase bat zerrendatik.",
-      "referral_invalid": "Gomendio-tasa 0,1 eta 50 ehuneko artean egon behar da, edo hutsik."
+      "referral_invalid": "Gomendio-tasa 0,1 eta 50 ehuneko artean egon behar da, edo hutsik.",
+      "rubric_not_found": "Kategoria hau ez dago gehiago — aukeratu beste bat.",
+      "rubric_not_direction": "Hautatu norabidea, ez atal osoa.",
+      "rubric_archived": "Kategoria hau erretiratu egin da — aukeratu beste bat.",
+      "style_not_in_rubric": "Mota hau beste norabide batekoa da — hautatu berriro.",
+      "too_many_styles": "Mota gehiegi hautatu dituzu.",
+      "rubric_wrong_branch": "Kategoria hau beste elementu mota baterako da: ondasunak ondasunen adarrean deskribatzen dira, eskolak eskolen adarrean."
     },
     "info": {
       "gtin_free": "Oraindik ez dago pasaporterik barra-kode honekin — zu zara lehena.",
@@ -6837,7 +6853,8 @@
         "directionHint": "Norabideak erabakiko du zer galdetuko dizugun hurrena: maila, iraupena, zer ekarri.",
         "autoGroup": "Katalogoko taldea automatikoki betetzen da — ez dizugu bi aldiz eskatuko.",
         "noDirections": "Eskola-norabideak ez dira hemen agertzen: eskolentzat eta bonuentzat bakarrik daude.",
-        "title": "Katalogoko taldea"
+        "title": "Katalogoko taldea",
+        "treeHint": "Bilatu kategoria edo ireki atal bat. Horrek eskatuko dizkizugun hurrengo atributuak zehazten ditu."
       },
       "offer": {
         "hint": "Prezioa, unitatea eta cashback zureak bakarrik dira: pasaportea partekatua da."
@@ -7176,6 +7193,15 @@
     "rubricStyles": "Estiloak — hautatu dagokion guztia",
     "rubricClear": "Hautatu beste izenburu bat",
     "rubricNothing": "Ez da ezer aurkitu. Oraindik direktorioan ez dagoen norabide bat Trientes-ek gehitzen du — idatzi guri.",
+    "rubricHintGoods": "Atala › norabidea › mota. Hautapenak katalogo-multzoa eta hurrengoan eskatuko dizkizugun eremuak ezartzen ditu.",
+    "rubricSearchGoods": "Aurkitu kategoria bat — adibidez “te berdea” edo “smartphone”",
+    "rubricNothingGoods": "Ez da ezer aurkitu. Aukeratu beheko katalogo-multzo orokorra — elementua hala ere katalogoan sartuko da.",
+    "rubricKind": "Mota — hautatu bat",
+    "rubricAllSections": "Atal guztiak",
+    "rubricDirectionsCount": "Norabideak: {count}",
+    "rubricKindsCount": "Motak: {count}",
+    "rubricLeaf": "Azken kategoria",
+    "rubricFallback": "Zerrendan ez dago? Aukeratu katalogo-multzo orokorra:",
     "blocks": {
       "general": "Oinarrizkoak",
       "description": "Deskribapena",

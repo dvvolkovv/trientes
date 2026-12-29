@@ -1580,8 +1580,17 @@
         "not_found": "Cette rubrique a disparu.",
         "already_archived": "Elle est déjà archivée.",
         "not_archived": "Elle n’est pas archivée.",
-        "no_neighbour": "Elle est déjà en bout de liste."
-      }
+        "no_neighbour": "Elle est déjà en bout de liste.",
+        "branch_invalid": "Choisissez la branche : biens ou services."
+      },
+      "branch": "Branche",
+      "branchName": {
+        "GOODS": "Biens",
+        "SERVICES": "Services et cours"
+      },
+      "sectionCategory": "Groupe de catalogue de la section",
+      "sectionCategoryNone": "Aucun",
+      "sectionCategoryHint": "Les articles sans catégorie qui se trouvent dans ce groupe de catalogue apparaissent dans cette section du catalogue."
     },
     "countryProfiles": {
       "title": "Profils par pays",
@@ -6529,7 +6538,8 @@
       "sizeMeasureLabel": "Nom de la mesure",
       "materials": "Matières premières",
       "supplyChain": "Chaîne d’approvisionnement",
-      "referralPercent": "Taux de parrainage"
+      "referralPercent": "Taux de parrainage",
+      "rubricGoods": "Catégorie"
     },
     "category": {
       "food": "Alimentation",
@@ -6628,7 +6638,13 @@
       "origin_row_empty": "Nommez la matière ou choisissez une étape — une ligne vide ne dit rien.",
       "origin_country_invalid": "Choisissez un pays dans la liste.",
       "supply_stage_invalid": "Choisissez une étape de la chaîne d’approvisionnement dans la liste.",
-      "referral_invalid": "Le taux de parrainage doit être entre 0,1 et 50 %, ou vide."
+      "referral_invalid": "Le taux de parrainage doit être entre 0,1 et 50 %, ou vide.",
+      "rubric_not_found": "Cette catégorie n’existe plus — choisissez-en une autre.",
+      "rubric_not_direction": "Choisissez une direction, pas une section entière.",
+      "rubric_archived": "Cette catégorie a été retirée — choisissez-en une autre.",
+      "style_not_in_rubric": "Cette sorte appartient à une autre direction — choisissez de nouveau.",
+      "too_many_styles": "Trop de sortes sélectionnées.",
+      "rubric_wrong_branch": "Cette catégorie est destinée à un autre type d’article : les biens sont décrits par la branche biens, les cours par la branche cours."
     },
     "info": {
       "gtin_free": "Aucun passeport avec ce code-barres pour le moment — vous êtes le premier.",
@@ -6837,7 +6853,8 @@
         "directionHint": "L’orientation détermine ce que nous demandons ensuite : niveau, durée, quoi apporter.",
         "autoGroup": "Le groupe de catalogue se remplit automatiquement — nous ne le demandons pas deux fois.",
         "noDirections": "Les orientations de cours ne sont pas affichées ici : elles existent uniquement pour les cours et les abonnements.",
-        "title": "Groupe de catalogue"
+        "title": "Groupe de catalogue",
+        "treeHint": "Trouvez la catégorie ou ouvrez une section. Cela détermine les attributs que nous demanderons ensuite."
       },
       "offer": {
         "hint": "Le prix, l’unité et le cashback n’engagent que vous : le passeport reste partagé."
@@ -7176,6 +7193,15 @@
     "rubricStyles": "Styles — sélectionnez tous ceux qui s’appliquent",
     "rubricClear": "Choisir une autre rubrique",
     "rubricNothing": "Aucun résultat. Une thématique qui n’est pas encore dans l’annuaire est ajoutée par Trientes — écrivez‑nous.",
+    "rubricHintGoods": "Section › direction › sorte. Le choix définit le groupe de catalogue et les champs que nous demanderons ensuite.",
+    "rubricSearchGoods": "Trouvez une catégorie — par exemple « thé vert » ou « smartphone »",
+    "rubricNothingGoods": "Aucun résultat. Choisissez ci-dessous le groupe de catalogue général — l’article sera tout de même ajouté au catalogue.",
+    "rubricKind": "Sorte — choisissez-en une",
+    "rubricAllSections": "Toutes les sections",
+    "rubricDirectionsCount": "Directions : {count}",
+    "rubricKindsCount": "Sortes : {count}",
+    "rubricLeaf": "Catégorie finale",
+    "rubricFallback": "Pas dans la liste ? Choisissez le groupe de catalogue général :",
     "blocks": {
       "general": "Informations de base",
       "description": "Description",

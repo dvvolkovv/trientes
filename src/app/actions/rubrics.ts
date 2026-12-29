@@ -17,6 +17,7 @@ function data(d: ReturnType<typeof validateRubricInput> & { ok: true }): Prisma.
   return {
     slug: d.data.slug,
     level: d.data.level,
+    branch: d.data.branch,
     parentId: d.data.parentId,
     names: d.data.names as unknown as Prisma.InputJsonValue,
     naceCode: d.data.naceCode,
@@ -30,17 +31,19 @@ function data(d: ReturnType<typeof validateRubricInput> & { ok: true }): Prisma.
 export async function createRubric(input: RubricInput) {
   const admin = await requireOwner();
   if (!admin.ok) return { ok: false as const, reason: admin.reason };
-  const parsed = validateRubricInput(input);
+  // Ветку раздела выбирает владелец, у детей её задаёт родитель (слайс JR): направление
+  // занятий внутри товарного раздела дало бы паспорту путь, по которому его не найти.
+  const parentId = typeof input.parentId === "string" && input.parentId.trim() ? input.parentId.trim() : null;
+  const parent = parentId
+    ? await prisma.rubric.findUnique({ where: { id: parentId }, select: { level: true, archivedAt: true, branch: true } })
+    : null;
+  const parsed = validateRubricInput({ ...input, branch: parent ? parent.branch : input.branch });
   if (!parsed.ok) return { ok: false as const, reason: parsed.reason };
 
   // Родитель обязан быть **нужного уровня**: «стиль внутри раздела» дало бы путь
   // «Спорт › Хатха», который ни о чём не говорит.
   const needParent = parentLevelOf(parsed.data.level);
   if (needParent) {
-    const parent = await prisma.rubric.findUnique({
-      where: { id: parsed.data.parentId! },
-      select: { level: true, archivedAt: true },
-    });
     if (!parent) return { ok: false as const, reason: "parent_not_found" };
     if (parent.level !== needParent) return { ok: false as const, reason: "parent_level" };
     if (parent.archivedAt) return { ok: false as const, reason: "parent_archived" };
@@ -73,12 +76,12 @@ export async function createRubric(input: RubricInput) {
 export async function updateRubric(id: string, input: RubricInput) {
   const admin = await requireOwner();
   if (!admin.ok) return { ok: false as const, reason: admin.reason };
-  const existing = await prisma.rubric.findUnique({ where: { id }, select: { level: true, parentId: true } });
+  const existing = await prisma.rubric.findUnique({ where: { id }, select: { level: true, parentId: true, branch: true } });
   if (!existing) return { ok: false as const, reason: "not_found" };
 
-  // Уровень и родитель правкой не меняются: перенос направления в другой раздел — это
-  // смена пути у живых паспортов, и просить его надо отдельным действием, когда понадобится.
-  const parsed = validateRubricInput({ ...input, level: existing.level, parentId: existing.parentId });
+  // Уровень, родитель и ветка правкой не меняются: перенос направления в другой раздел —
+  // это смена пути у живых паспортов, и просить его надо отдельным действием.
+  const parsed = validateRubricInput({ ...input, level: existing.level, parentId: existing.parentId, branch: existing.branch });
   if (!parsed.ok) return { ok: false as const, reason: parsed.reason };
 
   const taken = await prisma.rubric.findUnique({ where: { slug: parsed.data.slug }, select: { id: true } });

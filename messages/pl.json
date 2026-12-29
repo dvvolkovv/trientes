@@ -1580,8 +1580,17 @@
         "not_found": "Ta rubryka została usunięta.",
         "already_archived": "Jest już zarchiwizowana.",
         "not_archived": "Nie jest zarchiwizowana.",
-        "no_neighbour": "Jest już na skraju."
-      }
+        "no_neighbour": "Jest już na skraju.",
+        "branch_invalid": "Wybierz gałąź: towary lub usługi."
+      },
+      "branch": "Gałąź",
+      "branchName": {
+        "GOODS": "Towary",
+        "SERVICES": "Usługi i zajęcia"
+      },
+      "sectionCategory": "Grupa katalogowa sekcji",
+      "sectionCategoryNone": "Brak",
+      "sectionCategoryHint": "Pozycje bez kategorii, które należą do tej grupy katalogowej, pojawią się w tej sekcji katalogu."
     },
     "countryProfiles": {
       "title": "Profile krajów",
@@ -6529,7 +6538,8 @@
       "sizeMeasureLabel": "Nazwa wymiaru",
       "materials": "Surowce",
       "supplyChain": "Łańcuch dostaw",
-      "referralPercent": "Stawka za polecenie"
+      "referralPercent": "Stawka za polecenie",
+      "rubricGoods": "Kategoria"
     },
     "category": {
       "food": "Żywność",
@@ -6628,7 +6638,13 @@
       "origin_row_empty": "Nazwij materiał lub wybierz etap — pusty wiersz nic nie mówi.",
       "origin_country_invalid": "Wybierz kraj z listy.",
       "supply_stage_invalid": "Wybierz etap łańcucha dostaw z listy.",
-      "referral_invalid": "Stawka polecenia musi być między 0,1 a 50 procent lub pusta."
+      "referral_invalid": "Stawka polecenia musi być między 0,1 a 50 procent lub pusta.",
+      "rubric_not_found": "Ta kategoria już nie istnieje — wybierz inną.",
+      "rubric_not_direction": "Wybierz kierunek, nie całą sekcję.",
+      "rubric_archived": "Ta kategoria została wycofana — wybierz inną.",
+      "style_not_in_rubric": "Ten rodzaj należy do innego kierunku — wybierz ponownie.",
+      "too_many_styles": "Wybrano zbyt wiele rodzajów.",
+      "rubric_wrong_branch": "Ta kategoria jest dla innego typu pozycji: towary opisuje gałąź towarów, zajęcia — gałąź zajęć."
     },
     "info": {
       "gtin_free": "Nie ma jeszcze paszportu z tym kodem kreskowym — jesteś pierwszy.",
@@ -6837,7 +6853,8 @@
         "directionHint": "Kierunek decyduje, o co zapytamy dalej: poziom, czas trwania, co zabrać.",
         "autoGroup": "Grupa katalogowa uzupełnia się sama — nie pytamy o nią dwa razy.",
         "noDirections": "Kierunki zajęć nie są tu pokazywane: istnieją tylko dla zajęć i karnetów.",
-        "title": "Grupa katalogowa"
+        "title": "Grupa katalogowa",
+        "treeHint": "Znajdź kategorię lub otwórz sekcję. To określa, o jakie atrybuty zapytamy dalej."
       },
       "offer": {
         "hint": "Cena, jednostka i cashback należą tylko do Ciebie: paszport pozostaje wspólny."
@@ -7176,6 +7193,15 @@
     "rubricStyles": "Style — wybierz tyle, ile pasuje",
     "rubricClear": "Wybierz inną rubrykę",
     "rubricNothing": "Nic nie znaleziono. Kierunek, którego nie ma jeszcze w katalogu, dodaje Trientes — napisz do nas.",
+    "rubricHintGoods": "Sekcja › kierunek › rodzaj. Wybór ustawia grupę katalogową i pola, o które zapytamy dalej.",
+    "rubricSearchGoods": "Znajdź kategorię — na przykład „zielona herbata” lub „smartfon”",
+    "rubricNothingGoods": "Nic nie znaleziono. Wybierz poniżej ogólną grupę katalogową — pozycja i tak trafi do katalogu.",
+    "rubricKind": "Rodzaj — wybierz jeden",
+    "rubricAllSections": "Wszystkie sekcje",
+    "rubricDirectionsCount": "Kierunki: {count}",
+    "rubricKindsCount": "Rodzaje: {count}",
+    "rubricLeaf": "Kategoria końcowa",
+    "rubricFallback": "Nie ma na liście? Wybierz ogólną grupę katalogową:",
     "blocks": {
       "general": "Podstawy",
       "description": "Opis",

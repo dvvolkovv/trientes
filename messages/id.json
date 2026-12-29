@@ -1580,8 +1580,17 @@
         "not_found": "Rubrik tersebut sudah tidak ada.",
         "already_archived": "Rubrik ini sudah diarsipkan.",
         "not_archived": "Rubrik ini belum diarsipkan.",
-        "no_neighbour": "Rubrik ini sudah berada di tepi."
-      }
+        "no_neighbour": "Rubrik ini sudah berada di tepi.",
+        "branch_invalid": "Pilih cabangnya: barang atau layanan."
+      },
+      "branch": "Cabang",
+      "branchName": {
+        "GOODS": "Barang",
+        "SERVICES": "Layanan dan kelas"
+      },
+      "sectionCategory": "Kelompok katalog dari seksi",
+      "sectionCategoryNone": "Tidak ada",
+      "sectionCategoryHint": "Item tanpa kategori yang berada di kelompok katalog ini akan muncul di seksi ini dalam katalog."
     },
     "countryProfiles": {
       "title": "Profil negara",
@@ -6529,7 +6538,8 @@
       "sizeMeasureLabel": "Nama ukuran",
       "materials": "Bahan baku",
       "supplyChain": "Rantai pasok",
-      "referralPercent": "Persentase rekomendasi"
+      "referralPercent": "Persentase rekomendasi",
+      "rubricGoods": "Kategori"
     },
     "category": {
       "food": "Makanan",
@@ -6628,7 +6638,13 @@
       "origin_row_empty": "Beri nama material, atau pilih tahap — baris kosong tidak berisi apa pun.",
       "origin_country_invalid": "Pilih negara dari daftar.",
       "supply_stage_invalid": "Pilih tahap rantai pasok dari daftar.",
-      "referral_invalid": "Tarif rekomendasi harus antara 0,1 dan 50 persen, atau kosong."
+      "referral_invalid": "Tarif rekomendasi harus antara 0,1 dan 50 persen, atau kosong.",
+      "rubric_not_found": "Kategori ini sudah tidak ada — pilih yang lain.",
+      "rubric_not_direction": "Pilih sebuah arah, bukan keseluruhan seksi.",
+      "rubric_archived": "Kategori ini sudah dihentikan — pilih yang lain.",
+      "style_not_in_rubric": "Jenis ini termasuk ke arah lain — pilih lagi.",
+      "too_many_styles": "Terlalu banyak jenis yang dipilih.",
+      "rubric_wrong_branch": "Kategori ini untuk jenis item lain: barang dijelaskan oleh cabang barang, kelas oleh cabang kelas."
     },
     "info": {
       "gtin_free": "Belum ada paspor dengan barcode ini — Anda yang pertama.",
@@ -6837,7 +6853,8 @@
         "directionHint": "Arah menentukan apa yang kami tanyakan selanjutnya: level, durasi, apa yang perlu dibawa.",
         "autoGroup": "Grup katalog terisi sendiri — kami tidak menanyakannya dua kali.",
         "noDirections": "Arah kelas tidak ditampilkan di sini: arah hanya ada untuk kelas dan paket kunjungan.",
-        "title": "Grup katalog"
+        "title": "Grup katalog",
+        "treeHint": "Cari kategori atau buka sebuah seksi. Pilihan ini menentukan atribut apa yang kami minta selanjutnya."
       },
       "offer": {
         "hint": "Harga, satuan, dan cashback sepenuhnya milik Anda: paspor tetap digunakan bersama."
@@ -7176,6 +7193,15 @@
     "rubricStyles": "Gaya — pilih sebanyak yang sesuai",
     "rubricClear": "Pilih rubrik lain",
     "rubricNothing": "Tidak ditemukan. Arah yang belum ada di direktori akan ditambahkan oleh Trientes — tulis kepada kami.",
+    "rubricHintGoods": "Seksi › arah › jenis. Pilihan ini menentukan kelompok katalog dan kolom yang kami minta selanjutnya.",
+    "rubricSearchGoods": "Cari kategori — misalnya “teh hijau” atau “smartphone”",
+    "rubricNothingGoods": "Tidak ditemukan. Pilih kelompok katalog umum di bawah — item tetap akan dimasukkan ke katalog.",
+    "rubricKind": "Jenis — pilih satu",
+    "rubricAllSections": "Semua seksi",
+    "rubricDirectionsCount": "Arah: {count}",
+    "rubricKindsCount": "Jenis: {count}",
+    "rubricLeaf": "Kategori final",
+    "rubricFallback": "Tidak ada di daftar? Pilih kelompok katalog umum:",
     "blocks": {
       "general": "Dasar",
       "description": "Deskripsi",

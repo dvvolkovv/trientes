@@ -192,7 +192,9 @@ export function stepBlocker(step: WizardStep, state: WizardState): WizardBlocker
   if (step === "kind" && !state.kind.trim()) return "kind";
   if (step === "category") {
     // Одна ось на экране: у занятия спрашивается направление, у прочего — группа.
-    if (axisFor(state.kind) === "direction") return state.rubricId ? null : "direction";
+    const axis = axisFor(state.kind);
+    if (axis === "direction") return state.rubricId ? null : "direction";
+    if (axis === "tree") return state.rubricId || state.category.trim() ? null : "category";
     return state.category.trim() ? null : "category";
   }
   if (step === "photos" && state.photoCount < 1) return "photos";

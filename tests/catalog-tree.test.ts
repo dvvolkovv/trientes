@@ -12,7 +12,7 @@ import {
 import type { RubricNode } from "@/lib/rubrics/tree";
 
 const node = (over: Partial<RubricNode> & { id: string; slug: string }): RubricNode => ({
-  level: "SECTION", parentId: null, names: { en: over.slug, ru: over.slug }, naceCode: null,
+  level: "SECTION", branch: "SERVICES", parentId: null, names: { en: over.slug, ru: over.slug }, naceCode: null,
   categoryKey: null, fieldKeys: [], customFields: [], formats: [], sortOrder: 0, archived: false,
   children: [], ...over,
 } as RubricNode);

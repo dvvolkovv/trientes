@@ -1580,8 +1580,17 @@
         "not_found": "そのルーブリックは存在しません。",
         "already_archived": "すでにアーカイブ済みです。",
         "not_archived": "アーカイブされていません。",
-        "no_neighbour": "すでに端にあります。"
-      }
+        "no_neighbour": "すでに端にあります。",
+        "branch_invalid": "区分を選択してください：商品かサービス。"
+      },
+      "branch": "区分",
+      "branchName": {
+        "GOODS": "商品",
+        "SERVICES": "サービス・教室"
+      },
+      "sectionCategory": "セクションのカタロググループ",
+      "sectionCategoryNone": "なし",
+      "sectionCategoryHint": "このカタロググループに属しながらカテゴリー未設定の商品は、カタログのこのセクションに表示されます。"
     },
     "countryProfiles": {
       "title": "国別プロファイル",
@@ -6529,7 +6538,8 @@
       "sizeMeasureLabel": "寸法名",
       "materials": "原材料",
       "supplyChain": "サプライチェーン",
-      "referralPercent": "紹介率"
+      "referralPercent": "紹介率",
+      "rubricGoods": "カテゴリー"
     },
     "category": {
       "food": "食品",
@@ -6628,7 +6638,13 @@
       "origin_row_empty": "材料名を入力するか、工程を選択してください—空の行では何も伝わりません。",
       "origin_country_invalid": "リストから国を選択してください。",
       "supply_stage_invalid": "供給網の工程をリストから選択してください。",
-      "referral_invalid": "紹介率は0.1〜50パーセントの範囲か、空欄である必要があります。"
+      "referral_invalid": "紹介率は0.1〜50パーセントの範囲か、空欄である必要があります。",
+      "rubric_not_found": "このカテゴリーはすでに存在しません — 別のものを選択してください。",
+      "rubric_not_direction": "セクション全体ではなく、方向を選択してください。",
+      "rubric_archived": "このカテゴリーは廃止されました — 別のものを選択してください。",
+      "style_not_in_rubric": "この種類は別の方向に属しています — 選び直してください。",
+      "too_many_styles": "選択された種類が多すぎます。",
+      "rubric_wrong_branch": "このカテゴリーは別の種別向けです：商品は「商品」区分で、教室は「教室」区分で設定してください。"
     },
     "info": {
       "gtin_free": "このバーコードのパスポートはまだありません — あなたが最初です。",
@@ -6837,7 +6853,8 @@
         "directionHint": "方向性によって、次に聞く内容（レベル、期間、持ち物）が決まります。",
         "autoGroup": "カタロググループは自動入力されます ― 同じことは2度お聞きしません。",
         "noDirections": "クラスの方向性はここには表示されません。クラスと回数券にのみ存在します。",
-        "title": "カタロググループ"
+        "title": "カタロググループ",
+        "treeHint": "カテゴリーを見つけるか、セクションを開いてください。ここでの選択により、このあと入力する属性が決まります。"
       },
       "offer": {
         "hint": "価格、単位、キャッシュバックはあなた専用：パスポートは共有のままです。"
@@ -7176,6 +7193,15 @@
     "rubricStyles": "スタイル — 該当するものを複数選択",
     "rubricClear": "別のルーブリックを選択",
     "rubricNothing": "見つかりませんでした。ディレクトリにまだない方向性はTrientesが追加します — ご連絡ください。",
+    "rubricHintGoods": "セクション › 方向 › 種類。ここでの選択により、カタロググループと、このあと入力する項目が決まります。",
+    "rubricSearchGoods": "カテゴリーを検索 — 例：「緑茶」や「スマートフォン」",
+    "rubricNothingGoods": "見つかりませんでした。下の汎用カタロググループを選択してください — 商品はそのままカタログに掲載されます。",
+    "rubricKind": "種類 — 1つ選択",
+    "rubricAllSections": "すべてのセクション",
+    "rubricDirectionsCount": "方向: {count}",
+    "rubricKindsCount": "種類: {count}",
+    "rubricLeaf": "最下層カテゴリー",
+    "rubricFallback": "一覧にありませんか？汎用カタロググループを選択してください:",
     "blocks": {
       "general": "基本",
       "description": "説明",

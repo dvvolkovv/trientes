@@ -1580,8 +1580,17 @@
         "not_found": "Tá rubrika už neexistuje.",
         "already_archived": "Už je archivovaná.",
         "not_archived": "Nie je archivovaná.",
-        "no_neighbour": "Už je na okraji."
-      }
+        "no_neighbour": "Už je na okraji.",
+        "branch_invalid": "Vyberte odvetvie: tovary alebo služby."
+      },
+      "branch": "Odvetvie",
+      "branchName": {
+        "GOODS": "Tovary",
+        "SERVICES": "Služby a kurzy"
+      },
+      "sectionCategory": "Katalógová skupina sekcie",
+      "sectionCategoryNone": "Žiadna",
+      "sectionCategoryHint": "Položky bez kategórie, ktoré patria do tejto katalógovej skupiny, sa zobrazia v tejto sekcii katalógu."
     },
     "countryProfiles": {
       "title": "Profily krajín",
@@ -6529,7 +6538,8 @@
       "sizeMeasureLabel": "Názov merania",
       "materials": "Suroviny",
       "supplyChain": "Dodávateľský reťazec",
-      "referralPercent": "Výška provízie"
+      "referralPercent": "Výška provízie",
+      "rubricGoods": "Kategória"
     },
     "category": {
       "food": "Potraviny",
@@ -6628,7 +6638,13 @@
       "origin_row_empty": "Pomenujte materiál alebo vyberte etapu — prázdny riadok nič nehovorí.",
       "origin_country_invalid": "Vyberte krajinu zo zoznamu.",
       "supply_stage_invalid": "Vyberte etapu dodávateľského reťazca zo zoznamu.",
-      "referral_invalid": "Výška provízie musí byť medzi 0,1 a 50 percentami alebo prázdna."
+      "referral_invalid": "Výška provízie musí byť medzi 0,1 a 50 percentami alebo prázdna.",
+      "rubric_not_found": "Táto kategória už neexistuje — vyberte inú.",
+      "rubric_not_direction": "Vyberte smer, nie celú sekciu.",
+      "rubric_archived": "Táto kategória bola zrušená — vyberte inú.",
+      "style_not_in_rubric": "Tento druh patrí do iného smeru — vyberte znova.",
+      "too_many_styles": "Vybraných je príliš veľa druhov.",
+      "rubric_wrong_branch": "Táto kategória je určená pre iný typ položky: tovary patria do odvetvia tovarov, kurzy do odvetvia kurzov."
     },
     "info": {
       "gtin_free": "S týmto čiarovým kódom zatiaľ neexistuje žiadny pas — ste prví.",
@@ -6837,7 +6853,8 @@
         "directionHint": "Smer určuje, na čo sa budeme ďalej pýtať: úroveň, trvanie, čo si priniesť.",
         "autoGroup": "Skupina v katalógu sa vyplní sama — nepýtame sa na ňu dvakrát.",
         "noDirections": "Smery kurzov sa tu nezobrazujú: existujú iba pre kurzy a permanentky.",
-        "title": "Katalógová skupina"
+        "title": "Katalógová skupina",
+        "treeHint": "Nájdite kategóriu alebo otvorte sekciu. Tá určí, na ktoré atribúty sa budeme ďalej pýtať."
       },
       "offer": {
         "hint": "Cena, jednotka a cashback sú len vaše: pas zostáva zdieľaný."
@@ -7176,6 +7193,15 @@
     "rubricStyles": "Štýly — vyberte ľubovoľný počet",
     "rubricClear": "Vyberte inú rubriku",
     "rubricNothing": "Nič sa nenašlo. Smer, ktorý ešte nie je v adresári, pridáva Trientes — napíšte nám.",
+    "rubricHintGoods": "Sekcia › smer › druh. Výber určuje katalógovú skupinu a polia, na ktoré sa budeme ďalej pýtať.",
+    "rubricSearchGoods": "Nájdite kategóriu — napríklad „zelený čaj“ alebo „smartfón“",
+    "rubricNothingGoods": "Nič sa nenašlo. Nižšie vyberte všeobecnú katalógovú skupinu — položka sa do katalógu aj tak zaradí.",
+    "rubricKind": "Druh — vyberte jeden",
+    "rubricAllSections": "Všetky sekcie",
+    "rubricDirectionsCount": "Smery: {count}",
+    "rubricKindsCount": "Druhy: {count}",
+    "rubricLeaf": "Konečná kategória",
+    "rubricFallback": "Nie je v zozname? Vyberte všeobecnú katalógovú skupinu:",
     "blocks": {
       "general": "Základy",
       "description": "Popis",

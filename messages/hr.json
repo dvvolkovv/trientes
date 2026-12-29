@@ -1580,8 +1580,17 @@
         "not_found": "Ta rubrika više ne postoji.",
         "already_archived": "Već je arhivirano.",
         "not_archived": "Nije arhivirano.",
-        "no_neighbour": "Već je na rubu."
-      }
+        "no_neighbour": "Već je na rubu.",
+        "branch_invalid": "Odaberite granu: roba ili usluge."
+      },
+      "branch": "Grana",
+      "branchName": {
+        "GOODS": "Roba",
+        "SERVICES": "Usluge i tečajevi"
+      },
+      "sectionCategory": "Kataloška grupa odjeljka",
+      "sectionCategoryNone": "Bez",
+      "sectionCategoryHint": "Stavke bez kategorije koje su u ovoj kataloškoj grupi prikazuju se u ovom odjeljku kataloga."
     },
     "countryProfiles": {
       "title": "Profili država",
@@ -6529,7 +6538,8 @@
       "sizeMeasureLabel": "Naziv mjere",
       "materials": "Sirovine",
       "supplyChain": "Opskrbni lanac",
-      "referralPercent": "Referral postotak"
+      "referralPercent": "Referral postotak",
+      "rubricGoods": "Kategorija"
     },
     "category": {
       "food": "Hrana",
@@ -6628,7 +6638,13 @@
       "origin_row_empty": "Navedite materijal ili odaberite fazu — prazan redak ne govori ništa.",
       "origin_country_invalid": "Odaberite državu s popisa.",
       "supply_stage_invalid": "Odaberite fazu opskrbnog lanca s popisa.",
-      "referral_invalid": "Referral postotak mora biti između 0,1 i 50 posto ili prazan."
+      "referral_invalid": "Referral postotak mora biti između 0,1 i 50 posto ili prazan.",
+      "rubric_not_found": "Ova kategorija više ne postoji — odaberite neku drugu.",
+      "rubric_not_direction": "Odaberite smjer, a ne cijeli odjeljak.",
+      "rubric_archived": "Ova je kategorija zatvorena — odaberite neku drugu.",
+      "style_not_in_rubric": "Ova vrsta pripada drugom smjeru — odaberite ponovno.",
+      "too_many_styles": "Odabrano je previše vrsta.",
+      "rubric_wrong_branch": "Ova je kategorija za drugu vrstu stavke: roba je opisana granom za robu, tečajevi granom za tečajeve."
     },
     "info": {
       "gtin_free": "Još nema putovnice s ovim barkodom — vi ste prvi.",
@@ -6837,7 +6853,8 @@
         "directionHint": "Smjer određuje što ćemo dalje pitati: razinu, trajanje, što ponijeti.",
         "autoGroup": "Grupa kataloga popunjava se sama — ne tražimo je dvaput.",
         "noDirections": "Smjerovi tečajeva se ovdje ne prikazuju: postoje samo za tečajeve i propusnice.",
-        "title": "Kataloška grupa"
+        "title": "Kataloška grupa",
+        "treeHint": "Pronaći kategoriju ili otvoriti odjeljak. Ovaj odabir određuje koja svojstva dalje tražimo."
       },
       "offer": {
         "hint": "Cijena, jedinica i povrat novca su samo vaši: putovnica ostaje zajednička."
@@ -7176,6 +7193,15 @@
     "rubricStyles": "Stilovi — odabrati sve koji se primjenjuju",
     "rubricClear": "Odabrati drugu rubriku",
     "rubricNothing": "Ništa nije pronađeno. Smjer koji još nije u imeniku dodaje Trientes — pišite nam.",
+    "rubricHintGoods": "Odjeljak › smjer › vrsta. Odabir postavlja katalošku grupu i polja o kojima dalje pitamo.",
+    "rubricSearchGoods": "Pronaći kategoriju — na primjer „zeleni čaj” ili „smartphone”",
+    "rubricNothingGoods": "Ništa nije pronađeno. Odaberite opću katalošku grupu ispod — stavka će svejedno ući u katalog.",
+    "rubricKind": "Vrsta — odabrati jednu",
+    "rubricAllSections": "Svi odjeljci",
+    "rubricDirectionsCount": "Smjerovi: {count}",
+    "rubricKindsCount": "Vrste: {count}",
+    "rubricLeaf": "Završna kategorija",
+    "rubricFallback": "Nema na popisu? Odaberite opću katalošku grupu:",
     "blocks": {
       "general": "Osnove",
       "description": "Opis",

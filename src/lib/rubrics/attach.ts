@@ -6,14 +6,15 @@
  */
 import { prisma } from "@/lib/prisma";
 import type { AttrField } from "@/lib/products/attr-field";
-import { MAX_PRODUCT_STYLES, isRubricFormat, parseCustomFields, rubricFields } from "@/lib/rubrics/tree";
+import { MAX_PRODUCT_STYLES, isRubricFormat, maxStylesFor, parseCustomFields, rubricBranchOfKind, rubricFields } from "@/lib/rubrics/tree";
 
 export type RubricAttachReason =
   | "rubric_not_found"
   | "rubric_not_direction"
   | "rubric_archived"
   | "style_not_in_rubric"
-  | "too_many_styles";
+  | "too_many_styles"
+  | "rubric_wrong_branch";
 
 export type RubricAttach = {
   rubricId: string | null;
@@ -34,6 +35,12 @@ export async function resolveRubricAttach(
   rawRubricId: unknown,
   rawStyleIds: unknown,
   previousRubricId: string | null = null,
+  /**
+   * Тип позиции (слайс JR): товар описывается товарной веткой, занятие — веткой услуг.
+   * Уже стоящую рубрику правило не трогает — вид модели DY с курсом (`DIGITAL`) наследует
+   * направление занятия, и запирать его правку значило бы запереть чужую карточку.
+   */
+  kind: string | null = null,
 ): Promise<{ ok: true; data: RubricAttach } | { ok: false; reason: RubricAttachReason }> {
   const rubricId = typeof rawRubricId === "string" && rawRubricId.trim() ? rawRubricId.trim() : null;
   if (!rubricId) return { ok: true, data: EMPTY };
@@ -48,6 +55,7 @@ export async function resolveRubricAttach(
     select: {
       id: true,
       level: true,
+      branch: true,
       archivedAt: true,
       categoryKey: true,
       fieldKeys: true,
@@ -58,6 +66,9 @@ export async function resolveRubricAttach(
   if (!row) return { ok: false, reason: "rubric_not_found" };
   if (row.level !== "DIRECTION") return { ok: false, reason: "rubric_not_direction" };
   if (row.archivedAt && rubricId !== previousRubricId) return { ok: false, reason: "rubric_archived" };
+  const wanted = kind ? rubricBranchOfKind(kind) : null;
+  if (kind && rubricId !== previousRubricId && wanted !== row.branch) return { ok: false, reason: "rubric_wrong_branch" };
+  if (styleIds.length > maxStylesFor(row.branch)) return { ok: false, reason: "too_many_styles" };
 
   const own = new Map(row.children.map((c) => [c.id, c]));
   for (const id of styleIds) {
