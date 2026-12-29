@@ -1590,7 +1590,44 @@
       },
       "sectionCategory": "Kataloška grupa odjeljka",
       "sectionCategoryNone": "Bez",
-      "sectionCategoryHint": "Stavke bez kategorije koje su u ovoj kataloškoj grupi prikazuju se u ovom odjeljku kataloga."
+      "sectionCategoryHint": "Stavke bez kategorije koje su u ovoj kataloškoj grupi prikazuju se u ovom odjeljku kataloga.",
+      "proposals": {
+        "title": "Predložene grane: {count}",
+        "intro": "Prodavači predlažu što nedostaje u stablu. Slični prijedlozi se spajaju. Odobrenje dodaje granu u stablo i premješta artikle trgovina koje su je tražile u nju.",
+        "empty": "Nema prijedloga na čekanju.",
+        "asked": "Trgovine koje traže: {count}",
+        "where": "Gdje: {path}",
+        "approve": "Odobriti",
+        "reject": "Odbiti",
+        "nameEn": "Naziv na engleskom (obavezno)",
+        "nameLocal": "Naziv na jeziku prodavača ({lang})",
+        "slug": "Adresni ključ",
+        "approveHint": "Polja nove grane su prazna — dodati ih u imeniku ispod nakon odobrenja.",
+        "confirmApprove": "Dodati granu u stablo",
+        "confirmReject": "Odbiti s ovim obrazloženjem",
+        "reason": "Obrazloženje (prodavači će ga pročitati)",
+        "cancel": "Odustati",
+        "approved": "Grana je dodana. Premještenih artikala: {count}.",
+        "rejected": "Odbijeno; prodavači su obaviješteni.",
+        "decidedTitle": "Nedavno odlučeno: {count}",
+        "status": {
+          "APPROVED": "odobreno",
+          "REJECTED": "odbijeno",
+          "PENDING": "na čekanju"
+        },
+        "error": {
+          "generic": "Spremanje nije uspjelo.",
+          "not_found": "Prijedlog nije pronađen.",
+          "already_decided": "Netko je već donio odluku o tome.",
+          "slug_invalid": "Adresni ključ: latinična slova, znamenke i crtice, 2–40.",
+          "slug_taken": "Ovaj adresni ključ je zauzet.",
+          "name_required": "Navedite naziv na engleskom.",
+          "already_exists": "Takva grana tamo već postoji.",
+          "parent_invalid": "Nadređena grana je arhivirana ili uklonjena.",
+          "reason_required": "Objasnite obrazloženje — najmanje tri znaka.",
+          "no_access": "Ovdje odluku donosi samo vlasnik platforme."
+        }
+      }
     },
     "countryProfiles": {
       "title": "Profili država",
@@ -5405,6 +5442,16 @@
           "subject": "Odluka o otpisu br. {number} odbijena",
           "text": "❌ Odluka br. {number} za „{name}” je odbijena: roba je vraćena na svoje mjesto.\nRazlog: {reason}"
         }
+      },
+      "rubricProposal": {
+        "approved": {
+          "subject": "Grana „{name}” je dodana u stablo",
+          "text": "✅ Grana „{name}” koju ste predložili sada je u stablu. Vaš je artikl premješten u nju."
+        },
+        "rejected": {
+          "subject": "Grana „{name}” nije dodana",
+          "text": "❌ Grana „{name}” koju ste predložili nije dodana. Artikl ostaje gdje je bio.\nObrazloženje: {reason}"
+        }
       }
     },
     "teamInvite": {
@@ -8208,6 +8255,35 @@
       "writeOffDone": {
         "pending": "Odluka br. {number} je izrađena i poslana na odobrenje. Roba je u karanteni.",
         "done": "Odluka br. {number} je izrađena: roba je otpisana."
+      }
+    },
+    "proposeBranch": {
+      "open": "Nema u popisu? Predložiti novu granu",
+      "title": "Predložiti novu granu stabla",
+      "intro": "Ne treba čekati odluku: artikl ostaje u najbližoj grani ili općoj grupi kataloga i nastavlja se prodavati. Kada moderator odobri granu, sami ćemo ga premjestiti ondje.",
+      "where": "Gdje ide",
+      "whereDirection": "Novi smjer u „{name}”",
+      "whereKind": "Nova vrsta u „{name}”",
+      "name": "Naziv nove grane",
+      "note": "Kako se razlikuje od susjednih (za moderatora)",
+      "keepsSelling": "Stavka ostaje gdje je sada i nastavlja se prodavati do odluke.",
+      "keepsSellingNew": "Najprije spremiti stavku kako bismo je nakon odobrenja mogli premjestiti u granu.",
+      "merges": "Slični prijedlozi drugih prodavača spajaju se u jedan — moderator vidi koliko je trgovina tražilo.",
+      "decision": "Odluka stiže kao obavijest; odbijanje dolazi s obrazloženjem.",
+      "send": "Poslati prijedlog",
+      "close": "Zatvoriti",
+      "sent": "Poslano moderatoru.",
+      "sentMerged": "Pridruženo postojećem prijedlogu. Trgovina traži: {count}.",
+      "error": {
+        "name_short": "Navedite naziv grane — najmanje dva znaka.",
+        "name_long": "Naziv je predug — do 60 znakova.",
+        "note_long": "Obrazloženje je predugo — do 500 znakova.",
+        "has_link": "Ukloniti poveznicu: moderator čita riječi, a ne adresu.",
+        "parent_invalid": "Odaberite gdje ide grana.",
+        "already_exists": "Takva grana tamo već postoji — odaberite je s popisa.",
+        "too_many": "Vaše poduzeće već ima 10 prijedloga na čekanju. Pričekajte odluku o njima.",
+        "unauth": "Prijavite se ponovno.",
+        "forbidden": "Nemate dopuštenje za uređivanje stavki ovog poduzeća."
       }
     }
   },

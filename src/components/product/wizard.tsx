@@ -843,12 +843,13 @@ export function ProductWizard({
                   set={set}
                   tree={rubricTree}
                   locale={locale}
+                  companyId={companyId}
                   compact
                   fallback={<CategoryTiles v={v} set={set} />}
                 />
               ) : axis === "direction" ? (
                 <>
-                  <RubricSection v={v} set={set} tree={rubricTree} locale={locale} compact />
+                  <RubricSection v={v} set={set} tree={rubricTree} locale={locale} companyId={companyId} compact />
                   {v.rubricId ? <p className="text-[12px] text-muted">{t("wizard.category.autoGroup")}</p> : null}
                 </>
               ) : (

@@ -1,6 +1,7 @@
 import { getFormatter, getTranslations } from "next-intl/server";
 import { CARD_HEADING, CARD_PANEL } from "@/lib/company-card-ui";
 import { readProductHistory } from "@/lib/products/read";
+import { fieldLabelKey } from "@/lib/products/field-label";
 
 /**
  * Блок 9 карточки покупателя (ТЗ WPP, раздел 10): «История паспорта — кто создал, кто
@@ -44,7 +45,7 @@ export async function PassportStory({ productId }: { productId: string }) {
             <span className="num text-muted">{day(r.createdAt)}</span>
             <span>
               {r.revertOfId ? `${tf("reverted")} ` : ""}
-              {tf(`field.${r.field}`)}
+              {tf(`field.${fieldLabelKey(r.field)}`)}
             </span>
             {r.company ? <span className="text-muted">· {r.company.displayName}</span> : null}
           </li>

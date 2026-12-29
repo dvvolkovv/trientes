@@ -1590,7 +1590,44 @@
       },
       "sectionCategory": "栏目目录组",
       "sectionCategoryNone": "无",
-      "sectionCategoryHint": "位于此目录组中且未分配类别的条目，会显示在目录的这个栏目中。"
+      "sectionCategoryHint": "位于此目录组中且未分配类别的条目，会显示在目录的这个栏目中。",
+      "proposals": {
+        "title": "建议的分支：{count}",
+        "intro": "卖家会建议树状结构中缺少的分支。相似的建议会被合并。通过后，该分支会被加入树中，并将提出建议的店铺的商品移动到该分支中。",
+        "empty": "当前没有待处理的建议。",
+        "asked": "提出申请的店铺：{count}",
+        "where": "位置：{path}",
+        "approve": "通过",
+        "reject": "拒绝",
+        "nameEn": "英文名称（必填）",
+        "nameLocal": "卖家使用语言的名称（{lang}）",
+        "slug": "地址键",
+        "approveHint": "新分支的字段为空——通过后请在下方的目录中补充。",
+        "confirmApprove": "将该分支加入树中",
+        "confirmReject": "以此理由拒绝",
+        "reason": "理由（卖家可见）",
+        "cancel": "取消",
+        "approved": "已添加分支。已移动的商品数：{count}。",
+        "rejected": "已拒绝；已通知卖家。",
+        "decidedTitle": "最近已处理：{count}",
+        "status": {
+          "APPROVED": "已通过",
+          "REJECTED": "已拒绝",
+          "PENDING": "待处理"
+        },
+        "error": {
+          "generic": "无法保存。",
+          "not_found": "未找到该建议。",
+          "already_decided": "已有人对此做出了决定。",
+          "slug_invalid": "地址键：拉丁字母、数字和连字符，长度 2–40。",
+          "slug_taken": "该地址键已被占用。",
+          "name_required": "请填写英文名称。",
+          "already_exists": "该位置已存在这样的分支。",
+          "parent_invalid": "上级分支已归档或不存在。",
+          "reason_required": "请说明理由——至少三个字符。",
+          "no_access": "只有平台所有者可以在此做决定。"
+        }
+      }
     },
     "countryProfiles": {
       "title": "国家配置文件",
@@ -5405,6 +5442,16 @@
           "subject": "报废单第 {number} 号已被驳回",
           "text": "❌ “{name}”的第 {number} 号报废单已被驳回：商品已返回原位。\n原因：{reason}"
         }
+      },
+      "rubricProposal": {
+        "approved": {
+          "subject": "分支“{name}”已加入树中",
+          "text": "✅ 你提出的分支“{name}”已加入树中。你的商品已被移动到该分支。"
+        },
+        "rejected": {
+          "subject": "分支“{name}”未被加入",
+          "text": "❌ 你提出的分支“{name}”未被加入。该商品将保持在原位置。\n理由：{reason}"
+        }
       }
     },
     "teamInvite": {
@@ -8208,6 +8255,35 @@
       "writeOffDone": {
         "pending": "第 {number} 号报废单已创建并提交审批。商品已被隔离。",
         "done": "第 {number} 号报废单已创建：商品已报废。"
+      }
+    },
+    "proposeBranch": {
+      "open": "列表里没有？建议新分支",
+      "title": "建议树状结构中的新分支",
+      "intro": "无需等待审核结果：商品会暂时保留在最近的分支或总目录分组中，继续销售。当版主通过该分支后，我们会自动将商品移入新分支。",
+      "where": "将放置的位置",
+      "whereDirection": "“{name}”中的新方向",
+      "whereKind": "“{name}”中的新类别",
+      "name": "新分支的名称",
+      "note": "与相邻分支有何不同（供审核员参考）",
+      "keepsSelling": "此商品会保留在当前位置并继续销售，直到作出决定。",
+      "keepsSellingNew": "请先保存此商品，以便在审核通过后我们能将其移入该分支。",
+      "merges": "来自其他卖家的相似建议会合并为一个——审核员可以看到有多少店铺提出了该建议。",
+      "decision": "审核结果会以通知形式发送；若被拒绝，会附上原因。",
+      "send": "发送建议",
+      "close": "关闭",
+      "sent": "已发送给审核员。",
+      "sentMerged": "已并入现有建议。提出该建议的店铺数：{count}。",
+      "error": {
+        "name_short": "请为分支命名——至少两个字符。",
+        "name_long": "名称过长——最多 60 个字符。",
+        "note_long": "说明过长——最多 500 个字符。",
+        "has_link": "请删除链接：审核员只看文字，不看地址。",
+        "parent_invalid": "请选择此分支要归入的位置。",
+        "already_exists": "该位置已存在这样的分支——请从列表中选择。",
+        "too_many": "你的企业已有 10 条待审核的建议。请先等待这些结果。",
+        "unauth": "请重新登录。",
+        "forbidden": "你无权编辑此企业的商品。"
       }
     }
   },

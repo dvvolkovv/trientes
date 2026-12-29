@@ -40,3 +40,27 @@ export async function readRubricUsage(): Promise<Map<string, number>> {
   });
   return new Map(rows.filter((r) => r.rubricId).map((r) => [r.rubricId as string, r._count._all]));
 }
+
+/** Предложения веток для экрана владельца (слайс JS): ждущие и последние решённые. */
+export async function readRubricProposals() {
+  const [pending, decided] = await Promise.all([
+    prisma.rubricProposal.findMany({
+      where: { status: "PENDING" },
+      orderBy: { createdAt: "asc" },
+      take: 100,
+      include: {
+        supports: {
+          orderBy: { createdAt: "asc" },
+          select: { note: true, createdAt: true, productId: true, company: { select: { id: true, displayName: true } } },
+        },
+      },
+    }),
+    prisma.rubricProposal.findMany({
+      where: { status: { not: "PENDING" } },
+      orderBy: { decidedAt: "desc" },
+      take: 10,
+      select: { id: true, name: true, status: true, decisionReason: true, decidedAt: true, parentId: true, _count: { select: { supports: true } } },
+    }),
+  ]);
+  return { pending, decided };
+}

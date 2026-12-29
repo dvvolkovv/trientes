@@ -226,7 +226,7 @@ export function ProductForm({
         <KindSection v={v} set={set} />
         <GtinSection v={v} set={set} onCheck={(raw) => void checkGtin(raw)} duplicateSlug={duplicateSlug} locale={locale} />
         <NameSection v={v} set={set} />
-        <RubricSection v={v} set={set} tree={rubricTree} locale={locale} />
+        <RubricSection v={v} set={set} tree={rubricTree} locale={locale} companyId={companyId} />
         {/* Категория спрашивается, только когда рубрика не выбрана: у направления она своя
             и подставляется сервером — ось каталога не раздваивается (слайс DX). */}
         <BrandSection v={v} set={set} withCategory={!v.rubricId} />

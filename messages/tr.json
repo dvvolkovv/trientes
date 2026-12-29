@@ -1590,7 +1590,44 @@
       },
       "sectionCategory": "Bölümün katalog grubu",
       "sectionCategoryNone": "Yok",
-      "sectionCategoryHint": "Bu katalog grubunda yer alıp da kategorisi olmayan öğeler, kataloğun bu bölümünde görüntülenir."
+      "sectionCategoryHint": "Bu katalog grubunda yer alıp da kategorisi olmayan öğeler, kataloğun bu bölümünde görüntülenir.",
+      "proposals": {
+        "title": "Önerilen dallar: {count}",
+        "intro": "Satıcılar ağaçta eksik olanları önerir. Benzer öneriler birleştirilir. Onay, dalı ağaca ekler ve isteyen mağazaların ürünlerini oraya taşır.",
+        "empty": "Bekleyen hiç öneri yok.",
+        "asked": "İsteyen mağazalar: {count}",
+        "where": "Konum: {path}",
+        "approve": "Onayla",
+        "reject": "Reddet",
+        "nameEn": "İngilizce ad (zorunlu)",
+        "nameLocal": "Satıcının dilinde adı ({lang})",
+        "slug": "Adres anahtarı",
+        "approveHint": "Yeni dalın alanları boş — onaydan sonra aşağıdaki dizinde ekleyin.",
+        "confirmApprove": "Dal ekle",
+        "confirmReject": "Bu gerekçeyle reddet",
+        "reason": "Gerekçe (satıcılar okuyacak)",
+        "cancel": "Vazgeç",
+        "approved": "Dal eklendi. Taşınan ürün sayısı: {count}.",
+        "rejected": "Reddedildi; satıcılara bildirildi.",
+        "decidedTitle": "Yakın zamanda karara bağlananlar: {count}",
+        "status": {
+          "APPROVED": "onaylandı",
+          "REJECTED": "reddedildi",
+          "PENDING": "beklemede"
+        },
+        "error": {
+          "generic": "Kaydedilemedi.",
+          "not_found": "Öneri bulunamadı.",
+          "already_decided": "Biri bununla ilgili zaten karar vermiş.",
+          "slug_invalid": "Adres anahtarı: latin harfler, rakamlar ve tire; 2–40.",
+          "slug_taken": "Bu adres anahtarı kullanılıyor.",
+          "name_required": "İngilizce ad verin.",
+          "already_exists": "Orada böyle bir dal zaten var.",
+          "parent_invalid": "Üst dal arşivlenmiş veya silinmiş.",
+          "reason_required": "Gerekçeyi açıklayın — en az üç karakter.",
+          "no_access": "Burada sadece platform sahibi karar verir."
+        }
+      }
     },
     "countryProfiles": {
       "title": "Ülke profilleri",
@@ -5405,6 +5442,16 @@
           "subject": "No. {number} tasfiye tutanağı reddedildi",
           "text": "❌ “{name}” için No. {number} tutanak reddedildi: ürünler yerlerine geri döndü.\nNeden: {reason}"
         }
+      },
+      "rubricProposal": {
+        "approved": {
+          "subject": "“{name}” dalı ağaca eklendi",
+          "text": "✅ Önerdiğiniz “{name}” dalı artık ağaçta. Ürününüz oraya taşındı."
+        },
+        "rejected": {
+          "subject": "“{name}” dalı eklenmedi",
+          "text": "❌ Önerdiğiniz “{name}” dalı eklenmedi. Ürün bulunduğu yerde kalıyor.\nGerekçe: {reason}"
+        }
       }
     },
     "teamInvite": {
@@ -8208,6 +8255,35 @@
       "writeOffDone": {
         "pending": "No. {number} tutanak oluşturuldu ve onaya gönderildi. Ürünler karantinadadır.",
         "done": "No. {number} tutanak oluşturuldu: tasfiye edildi."
+      }
+    },
+    "proposeBranch": {
+      "open": "Listede yok mu? Yeni bir dal önerin",
+      "title": "Ağacın yeni bir dalını önerin",
+      "intro": "Kararı beklemeyin: ürün en yakın dalda veya genel katalog grubunda kalır ve satmaya devam eder. Moderatör dalı onayladığında, ürünü kendimiz oraya taşırız.",
+      "where": "Nereye gidecek",
+      "whereDirection": "“{name}” içinde yeni yön",
+      "whereKind": "“{name}” içinde yeni tür",
+      "name": "Yeni dalın adı",
+      "note": "Komşulardan nasıl farklı (moderasyon için)",
+      "keepsSelling": "Bu ürün şu anki yerinde kalır ve karara kadar satılmaya devam eder.",
+      "keepsSellingNew": "Onaydan sonra dal içine taşıyabilelim diye ürünü önce kaydedin.",
+      "merges": "Diğer satıcılardan benzer öneriler tek birinde birleştirilir — moderatör kaç mağazanın istediğini görür.",
+      "decision": "Karar bir bildirim olarak gelir; ret durumunda gerekçe ile birlikte.",
+      "send": "Öneriyi gönder",
+      "close": "Kapat",
+      "sent": "Moderatöre gönderildi.",
+      "sentMerged": "Mevcut bir öneriyle birleştirildi. İsteyen mağaza sayısı: {count}.",
+      "error": {
+        "name_short": "Dalı adlandırın — en az iki karakter.",
+        "name_long": "İsim çok uzun — en fazla 60 karakter.",
+        "note_long": "Açıklama çok uzun — en fazla 500 karakter.",
+        "has_link": "Bağlantıyı kaldırın: moderatör adresi değil, metni okur.",
+        "parent_invalid": "Dalı nereye ekleyeceğinizi seçin.",
+        "already_exists": "Orada böyle bir dal zaten var — listeden seçin.",
+        "too_many": "İşletmenizin zaten bekleyen 10 önerisi var. Onlar için verilecek kararı bekleyin.",
+        "unauth": "Tekrar oturum açın.",
+        "forbidden": "Bu işletmenin ürünlerini düzenleme izniniz yok."
       }
     }
   },

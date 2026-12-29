@@ -12,6 +12,7 @@ import {
   type RubricBranch,
   type RubricNode,
 } from "@/lib/rubrics/tree";
+import { RubricPropose } from "@/components/product/rubric-propose";
 import { ADMIN_BUTTON_SECONDARY, ADMIN_PILL, ADMIN_TILE_CHOICE, adminChoiceLook } from "@/lib/admin-ui";
 
 const INPUT = "w-full bg-card border border-hairline rounded-md px-3 py-2 text-base md:text-sm";
@@ -27,7 +28,7 @@ const LABEL = "text-[12px] uppercase tracking-[0.14em] text-muted";
  * полей характеристик — то есть это решение, а не настройка, и стоит он первым.
  *
  * `fallback` — общий раздел каталога для того, чего в дереве нет: позиция обязана встать
- * в каталог всегда, а предложение новой ветки — следующий слайс.
+ * в каталог всегда, а новую ветку продавец предлагает модератору (`propose`, слайс JS).
  */
 export function RubricPicker({
   tree: fullTree,
@@ -39,6 +40,7 @@ export function RubricPicker({
   onStyles,
   compact = false,
   fallback,
+  propose,
 }: {
   tree: RubricNode[];
   branch: RubricBranch;
@@ -53,6 +55,8 @@ export function RubricPicker({
    */
   compact?: boolean;
   fallback?: ReactNode;
+  /** Предприятие и позиция для «предложить ветку» (слайс JS); нет — двери нет. */
+  propose?: { companyId: string; productId: string | null } | null;
 }) {
   const t = useTranslations("cabinetProducts");
   const tree = useMemo(() => branchTree(fullTree, branch), [fullTree, branch]);
@@ -205,6 +209,17 @@ export function RubricPicker({
           ) : null}
         </>
       )}
+      {propose ? (
+        <RubricPropose
+          tree={tree}
+          locale={locale}
+          companyId={propose.companyId}
+          productId={propose.productId}
+          sectionId={sectionId}
+          direction={chosen && chosen.level === "DIRECTION" ? chosen : null}
+          initialName={searching && !hits.length ? query.trim() : undefined}
+        />
+      ) : null}
     </section>
   );
 }

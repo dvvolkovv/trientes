@@ -1590,7 +1590,44 @@
       },
       "sectionCategory": "Groupe de catalogue de la section",
       "sectionCategoryNone": "Aucun",
-      "sectionCategoryHint": "Les articles sans catégorie qui se trouvent dans ce groupe de catalogue apparaissent dans cette section du catalogue."
+      "sectionCategoryHint": "Les articles sans catégorie qui se trouvent dans ce groupe de catalogue apparaissent dans cette section du catalogue.",
+      "proposals": {
+        "title": "Branches suggérées : {count}",
+        "intro": "Les vendeurs suggèrent ce qui manque dans l’arborescence. Les suggestions similaires sont fusionnées. L’approbation ajoute la branche à l’arborescence et y déplace les articles des boutiques qui l’avaient demandée.",
+        "empty": "Aucune suggestion en attente.",
+        "asked": "Boutiques demandeuses : {count}",
+        "where": "Emplacement : {path}",
+        "approve": "Approuver",
+        "reject": "Rejeter",
+        "nameEn": "Nom en anglais (obligatoire)",
+        "nameLocal": "Nom dans la langue du vendeur ({lang})",
+        "slug": "Clé d’adresse",
+        "approveHint": "Les champs de la nouvelle branche sont vides — ajoutez-les dans l’annuaire ci-dessous après approbation.",
+        "confirmApprove": "Ajouter la branche à l’arborescence",
+        "confirmReject": "Rejeter avec ce motif",
+        "reason": "Motif (les vendeurs le liront)",
+        "cancel": "Annuler",
+        "approved": "Branche ajoutée. Articles déplacés : {count}.",
+        "rejected": "Rejetée ; les vendeurs ont été informés.",
+        "decidedTitle": "Décidées récemment : {count}",
+        "status": {
+          "APPROVED": "approuvée",
+          "REJECTED": "rejetée",
+          "PENDING": "en attente"
+        },
+        "error": {
+          "generic": "Enregistrement impossible.",
+          "not_found": "La suggestion est introuvable.",
+          "already_decided": "Quelqu’un a déjà tranché.",
+          "slug_invalid": "Clé d’adresse : lettres latines, chiffres et tirets, 2–40.",
+          "slug_taken": "Cette clé d’adresse est déjà utilisée.",
+          "name_required": "Indiquez le nom en anglais.",
+          "already_exists": "Une telle branche existe déjà à cet endroit.",
+          "parent_invalid": "La branche parente est archivée ou supprimée.",
+          "reason_required": "Expliquez le motif — au moins trois caractères.",
+          "no_access": "Seul le propriétaire de la plateforme décide ici."
+        }
+      }
     },
     "countryProfiles": {
       "title": "Profils par pays",
@@ -5405,6 +5442,16 @@
           "subject": "Acte de dépréciation n° {number} rejeté",
           "text": "❌ L’acte n° {number} pour « {name} » est rejeté : les marchandises ont été remises à leur place.\nRaison : {reason}"
         }
+      },
+      "rubricProposal": {
+        "approved": {
+          "subject": "Branche « {name} » ajoutée à l’arborescence",
+          "text": "✅ La branche « {name} » que vous avez suggérée est maintenant dans l’arborescence. Votre article y a été déplacé."
+        },
+        "rejected": {
+          "subject": "Branche « {name} » non ajoutée",
+          "text": "❌ La branche « {name} » que vous avez suggérée n’a pas été ajoutée. L’article reste où il était.\nMotif : {reason}"
+        }
       }
     },
     "teamInvite": {
@@ -8208,6 +8255,35 @@
       "writeOffDone": {
         "pending": "Acte n° {number} créé et envoyé pour approbation. Les marchandises sont en quarantaine.",
         "done": "Acte n° {number} créé : dépréciation effectuée."
+      }
+    },
+    "proposeBranch": {
+      "open": "Pas dans la liste ? Suggérer une nouvelle branche",
+      "title": "Suggérer une nouvelle branche de l’arborescence",
+      "intro": "N’attendez pas la décision : l’article reste dans la branche la plus proche ou dans le groupe général du catalogue et continue à se vendre. Quand le modérateur approuve la branche, nous le déplaçons nous-mêmes.",
+      "where": "Où elle ira",
+      "whereDirection": "Nouvelle direction dans « {name} »",
+      "whereKind": "Nouveau type dans « {name} »",
+      "name": "Nom de la nouvelle branche",
+      "note": "En quoi elle diffère des voisines (pour le modérateur)",
+      "keepsSelling": "Cet article reste à son emplacement actuel et continue à se vendre jusqu’à la décision.",
+      "keepsSellingNew": "Enregistrez d’abord l’article afin que nous puissions le déplacer dans la branche après approbation.",
+      "merges": "Des suggestions similaires d’autres vendeurs sont fusionnées en une seule — le modérateur voit combien de boutiques ont fait la demande.",
+      "decision": "La décision arrive sous forme de notification ; un refus est accompagné d’un motif.",
+      "send": "Envoyer la suggestion",
+      "close": "Fermer",
+      "sent": "Envoyé au modérateur.",
+      "sentMerged": "Rattaché à une suggestion existante. Boutiques ayant fait la demande : {count}.",
+      "error": {
+        "name_short": "Nommez la branche — au moins deux caractères.",
+        "name_long": "Le nom est trop long — jusqu’à 60 caractères.",
+        "note_long": "L’explication est trop longue — jusqu’à 500 caractères.",
+        "has_link": "Retirez le lien : le modérateur lit les mots, pas l’adresse.",
+        "parent_invalid": "Choisissez où va la branche.",
+        "already_exists": "Une telle branche existe déjà là — sélectionnez-la dans la liste.",
+        "too_many": "Votre entreprise a déjà 10 suggestions en attente. Attendez leur décision.",
+        "unauth": "Connectez-vous à nouveau.",
+        "forbidden": "Vous n’êtes pas autorisé à modifier les articles de cette entreprise."
       }
     }
   },

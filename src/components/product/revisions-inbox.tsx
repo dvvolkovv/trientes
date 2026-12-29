@@ -4,6 +4,7 @@ import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { decideRevision } from "@/app/actions/products";
+import { fieldLabelKey } from "@/lib/products/field-label";
 
 export type RevisionRow = {
   id: string;
@@ -43,7 +44,7 @@ export function RevisionsInbox({ companyId, rows }: { companyId: string; rows: R
           <ul className="text-sm mb-3 list-disc list-inside">
             {r.patch.map((p) => (
               <li key={p.field}>
-                {t(`field.${p.field}`)}: <span className="text-muted">{String(p.after).slice(0, 120)}</span>
+                {t(`field.${fieldLabelKey(p.field)}`)}: <span className="text-muted">{String(p.after).slice(0, 120)}</span>
               </li>
             ))}
           </ul>

@@ -235,13 +235,4 @@ export function parsePatch(raw: unknown): ChangeEntry[] {
   return out;
 }
 
-/**
- * Подпись поля для экрана согласования — из того же набора, которым читается история
- * паспорта: второй список тех же слов разошёлся бы с первым (болезнь AU). У рубрики и её
- * стилей подпись одна: человеку это одно утверждение («рубрика»), а не два поля.
- * Граница — `tests/product-edit-labels.test.ts`.
- */
-export function fieldLabelKey(field: string): string {
-  if (field === "rubricId" || field === "rubricStyleIds") return "rubric";
-  return field;
-}
+export { fieldLabelKey } from "@/lib/products/field-label";

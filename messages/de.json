@@ -1590,7 +1590,44 @@
       },
       "sectionCategory": "Kataloggruppe des Bereichs",
       "sectionCategoryNone": "Keine",
-      "sectionCategoryHint": "Artikel ohne Kategorie, die in dieser Kataloggruppe liegen, erscheinen in diesem Bereich des Katalogs."
+      "sectionCategoryHint": "Artikel ohne Kategorie, die in dieser Kataloggruppe liegen, erscheinen in diesem Bereich des Katalogs.",
+      "proposals": {
+        "title": "Vorgeschlagene Zweige: {count}",
+        "intro": "Verkäufer schlagen vor, was im Baum fehlt. Ähnliche Vorschläge werden zusammengeführt. Eine Freigabe fügt den Zweig dem Baum hinzu und verschiebt die Artikel der Shops, die ihn angefragt haben, dorthin.",
+        "empty": "Keine Vorschläge warten.",
+        "asked": "Anfragende Shops: {count}",
+        "where": "Wo: {path}",
+        "approve": "Freigeben",
+        "reject": "Ablehnen",
+        "nameEn": "Name auf Englisch (Pflichtfeld)",
+        "nameLocal": "Name in der Sprache des Verkäufers ({lang})",
+        "slug": "Adressschlüssel",
+        "approveHint": "Felder des neuen Zweigs sind leer – füge sie nach der Freigabe im Verzeichnis unten hinzu.",
+        "confirmApprove": "Zweig zum Baum hinzufügen",
+        "confirmReject": "Mit diesem Grund ablehnen",
+        "reason": "Grund (Verkäufer sehen das)",
+        "cancel": "Abbrechen",
+        "approved": "Zweig hinzugefügt. Verschobene Artikel: {count}.",
+        "rejected": "Abgelehnt; Verkäufer wurden benachrichtigt.",
+        "decidedTitle": "Kürzlich entschieden: {count}",
+        "status": {
+          "APPROVED": "freigegeben",
+          "REJECTED": "abgelehnt",
+          "PENDING": "wartend"
+        },
+        "error": {
+          "generic": "Konnte nicht gespeichert werden.",
+          "not_found": "Der Vorschlag wurde nicht gefunden.",
+          "already_decided": "Jemand hat schon darüber entschieden.",
+          "slug_invalid": "Adressschlüssel: lateinische Buchstaben, Ziffern und Bindestriche, 2–40.",
+          "slug_taken": "Dieser Adressschlüssel ist bereits vergeben.",
+          "name_required": "Gib den englischen Namen an.",
+          "already_exists": "Ein solcher Zweig existiert dort bereits.",
+          "parent_invalid": "Der übergeordnete Zweig ist archiviert oder nicht mehr vorhanden.",
+          "reason_required": "Erkläre den Grund – mindestens drei Zeichen.",
+          "no_access": "Nur der Plattform-Eigentümer entscheidet hier."
+        }
+      }
     },
     "countryProfiles": {
       "title": "Länderprofile",
@@ -5405,6 +5442,16 @@
           "subject": "Abschreibungsbeleg Nr. {number} abgelehnt",
           "text": "❌ Beleg Nr. {number} für „{name}“ ist abgelehnt: Die Waren sind an ihren Platz zurückgegangen.\nGrund: {reason}"
         }
+      },
+      "rubricProposal": {
+        "approved": {
+          "subject": "Zweig „{name}“ zum Baum hinzugefügt",
+          "text": "✅ Der von dir vorgeschlagene Zweig „{name}“ ist jetzt im Baum. Dein Artikel wurde dorthin verschoben."
+        },
+        "rejected": {
+          "subject": "Zweig „{name}“ nicht hinzugefügt",
+          "text": "❌ Der von dir vorgeschlagene Zweig „{name}“ wurde nicht hinzugefügt. Der Artikel bleibt, wo er war.\nGrund: {reason}"
+        }
       }
     },
     "teamInvite": {
@@ -8208,6 +8255,35 @@
       "writeOffDone": {
         "pending": "Beleg Nr. {number} erstellt und zur Genehmigung gesendet. Die Waren sind in Quarantäne.",
         "done": "Beleg Nr. {number} erstellt: abgeschrieben."
+      }
+    },
+    "proposeBranch": {
+      "open": "Nicht in der Liste? Schlag einen neuen Zweig vor",
+      "title": "Einen neuen Zweig des Baums vorschlagen",
+      "intro": "Warte nicht auf die Entscheidung: Der Artikel bleibt im nächstgelegenen Zweig oder in der allgemeinen Kataloggruppe und wird weiter verkauft. Wenn der Moderator den Zweig freigibt, verschieben wir ihn selbst dorthin.",
+      "where": "Wohin er kommt",
+      "whereDirection": "Neue Richtung in „{name}“",
+      "whereKind": "Neue Art in „{name}“",
+      "name": "Name des neuen Zweigs",
+      "note": "Worin sie sich von den Nachbarn unterscheidet (für den Moderator)",
+      "keepsSelling": "Dieser Artikel bleibt vorerst, wo er ist, und wird weiter verkauft, bis entschieden wurde.",
+      "keepsSellingNew": "Speichere den Artikel zuerst, damit wir ihn nach der Freigabe in den Zweig verschieben können.",
+      "merges": "Ähnliche Vorschläge anderer Verkäufer werden zusammengefasst – der Moderator sieht, wie viele Shops gefragt haben.",
+      "decision": "Die Entscheidung kommt als Benachrichtigung; eine Ablehnung kommt mit Begründung.",
+      "send": "Vorschlag senden",
+      "close": "Schließen",
+      "sent": "An den Moderator gesendet.",
+      "sentMerged": "Einem bestehenden Vorschlag angeschlossen. Fragende Shops: {count}.",
+      "error": {
+        "name_short": "Benenne den Zweig – mindestens zwei Zeichen.",
+        "name_long": "Der Name ist zu lang – bis zu 60 Zeichen.",
+        "note_long": "Die Erläuterung ist zu lang – bis zu 500 Zeichen.",
+        "has_link": "Entferne den Link: Der Moderator liest die Worte, nicht die Adresse.",
+        "parent_invalid": "Wähle, wohin der Zweig gehört.",
+        "already_exists": "So ein Zweig existiert dort bereits – wähle ihn aus der Liste.",
+        "too_many": "Dein Unternehmen hat bereits 10 Vorschläge in der Warteschlange. Warte die Entscheidung dazu ab.",
+        "unauth": "Melde dich erneut an.",
+        "forbidden": "Du darfst Artikel dieses Unternehmens nicht bearbeiten."
       }
     }
   },

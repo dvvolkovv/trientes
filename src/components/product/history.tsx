@@ -4,6 +4,7 @@ import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { revertProductEdit } from "@/app/actions/products";
+import { fieldLabelKey } from "@/lib/products/field-label";
 
 export type HistoryRow = {
   id: string;
@@ -41,7 +42,7 @@ export function ProductHistory({
             </span>
             <span className="flex-1 min-w-0 truncate">
               {r.isRevert ? `${t("reverted")} ` : ""}
-              {t(`field.${r.field}`)}
+              {t(`field.${fieldLabelKey(r.field)}`)}
             </span>
             <span className="text-muted text-[12px] truncate max-w-[160px]">{r.author}</span>
             {canRevert && !r.isRevert && r.field !== "created" ? (

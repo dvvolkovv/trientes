@@ -1590,7 +1590,44 @@
       },
       "sectionCategory": "Kelompok katalog dari seksi",
       "sectionCategoryNone": "Tidak ada",
-      "sectionCategoryHint": "Item tanpa kategori yang berada di kelompok katalog ini akan muncul di seksi ini dalam katalog."
+      "sectionCategoryHint": "Item tanpa kategori yang berada di kelompok katalog ini akan muncul di seksi ini dalam katalog.",
+      "proposals": {
+        "title": "Cabang yang disarankan: {count}",
+        "intro": "Penjual menyarankan apa yang kurang di pohon. Saran yang mirip digabungkan. Persetujuan akan menambahkan cabang ke pohon dan memindahkan item dari toko yang memintanya ke cabang tersebut.",
+        "empty": "Tidak ada saran yang menunggu.",
+        "asked": "Toko yang meminta: {count}",
+        "where": "Lokasi: {path}",
+        "approve": "Setujui",
+        "reject": "Tolak",
+        "nameEn": "Nama dalam bahasa Inggris (wajib)",
+        "nameLocal": "Nama dalam bahasa penjual ({lang})",
+        "slug": "Kunci alamat",
+        "approveHint": "Kolom cabang baru masih kosong — tambahkan di direktori di bawah setelah disetujui.",
+        "confirmApprove": "Tambahkan cabang ke pohon",
+        "confirmReject": "Tolak dengan alasan ini",
+        "reason": "Alasan (penjual akan membacanya)",
+        "cancel": "Batal",
+        "approved": "Cabang ditambahkan. Item yang dipindahkan: {count}.",
+        "rejected": "Ditolak; penjual telah diberi tahu.",
+        "decidedTitle": "Baru saja diputuskan: {count}",
+        "status": {
+          "APPROVED": "disetujui",
+          "REJECTED": "ditolak",
+          "PENDING": "menunggu"
+        },
+        "error": {
+          "generic": "Tidak dapat menyimpan.",
+          "not_found": "Saran tidak ditemukan.",
+          "already_decided": "Seseorang sudah memutuskan ini.",
+          "slug_invalid": "Kunci alamat: huruf latin, angka, dan tanda minus, 2–40.",
+          "slug_taken": "Kunci alamat ini sudah digunakan.",
+          "name_required": "Berikan nama dalam bahasa Inggris.",
+          "already_exists": "Cabang seperti itu sudah ada di sana.",
+          "parent_invalid": "Cabang induk diarsipkan atau sudah tidak ada.",
+          "reason_required": "Jelaskan alasannya — minimal tiga karakter.",
+          "no_access": "Hanya pemilik platform yang dapat memutuskan di sini."
+        }
+      }
     },
     "countryProfiles": {
       "title": "Profil negara",
@@ -5405,6 +5442,16 @@
           "subject": "Akta penghapusan No. {number} ditolak",
           "text": "❌ Akta No. {number} untuk “{name}” ditolak: barang dikembalikan ke tempatnya.\nAlasan: {reason}"
         }
+      },
+      "rubricProposal": {
+        "approved": {
+          "subject": "Cabang “{name}” ditambahkan ke pohon",
+          "text": "✅ Cabang “{name}” yang Anda sarankan sekarang ada di pohon. Item Anda telah dipindahkan ke sana."
+        },
+        "rejected": {
+          "subject": "Cabang “{name}” tidak ditambahkan",
+          "text": "❌ Cabang “{name}” yang Anda sarankan tidak ditambahkan. Item tetap di tempat semula.\nAlasan: {reason}"
+        }
       }
     },
     "teamInvite": {
@@ -8208,6 +8255,35 @@
       "writeOffDone": {
         "pending": "Akta No. {number} dibuat dan dikirim untuk disetujui. Barang berada dalam karantina.",
         "done": "Akta No. {number} dibuat: telah dihapuskan."
+      }
+    },
+    "proposeBranch": {
+      "open": "Tidak ada di daftar? Sarankan cabang baru",
+      "title": "Sarankan cabang baru dari pohon",
+      "intro": "Jangan menunggu keputusan: item akan tetap berada di cabang terdekat atau grup katalog umum dan tetap dijual. Ketika moderator menyetujui cabang tersebut, kami akan memindahkannya ke sana.",
+      "where": "Akan ditempatkan di mana",
+      "whereDirection": "Arah baru di “{name}”",
+      "whereKind": "Jenis baru di “{name}”",
+      "name": "Nama cabang baru",
+      "note": "Apa bedanya dengan yang di sekitarnya (untuk moderator)",
+      "keepsSelling": "Item ini tetap berada di tempatnya sekarang dan tetap dijual sampai ada keputusan.",
+      "keepsSellingNew": "Simpan item terlebih dulu agar kami dapat memindahkannya ke cabang setelah disetujui.",
+      "merges": "Saran serupa dari penjual lain digabung menjadi satu — moderator melihat berapa banyak toko yang meminta.",
+      "decision": "Keputusan datang sebagai notifikasi; penolakan disertai alasan.",
+      "send": "Kirim saran",
+      "close": "Tutup",
+      "sent": "Dikirim ke moderator.",
+      "sentMerged": "Digabungkan dengan saran yang sudah ada. Toko yang meminta: {count}.",
+      "error": {
+        "name_short": "Beri nama cabang — minimal dua karakter.",
+        "name_long": "Nama terlalu panjang — maksimal 60 karakter.",
+        "note_long": "Penjelasan terlalu panjang — maksimal 500 karakter.",
+        "has_link": "Hapus tautannya: moderator membaca kata-kata, bukan alamat.",
+        "parent_invalid": "Pilih ke mana cabang ini akan ditempatkan.",
+        "already_exists": "Cabang seperti itu sudah ada di sana — pilih dari daftar.",
+        "too_many": "Usaha Anda sudah memiliki 10 saran yang menunggu. Tunggu keputusan untuk saran-saran itu.",
+        "unauth": "Masuk lagi.",
+        "forbidden": "Anda tidak diizinkan mengedit item usaha ini."
       }
     }
   },

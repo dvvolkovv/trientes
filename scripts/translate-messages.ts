@@ -507,6 +507,7 @@ const GLOSSARY: Record<string, string> = {
     "manufacturer claim → заявка производителя (never «жалоба», never «претензия»)",
     "trademark → товарный знак; registry (trademark office) → реестр",
     "moderator / reviewer → проверяющий (never «согласующий» вне раздела согласования)",
+    "branch (of the category tree) → ветка (never «ветвь»)",
     "item type → тип позиции; basics (first wizard step) → основное",
     // Там же: «Preview and publish» прогон перевёл как «Предпросмотр и опубликовать» —
     // в названии шага обе части обязаны быть существительными.

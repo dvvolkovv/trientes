@@ -30,6 +30,7 @@ export async function logAdminAction(input: {
     | "LoyaltyLevel"
     | "AmlSignal"
     | "PayoutChange"
+    | "RubricProposal"
     | "LoyaltyProgram";
   targetId: string;
   details?: Record<string, unknown>;

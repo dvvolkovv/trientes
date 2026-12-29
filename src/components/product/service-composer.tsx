@@ -539,7 +539,7 @@ export function ServiceComposer({
                           }}
                         />
                       ) : (
-                        <RubricSection v={v} set={set} tree={rubricTree} locale={locale} compact />
+                        <RubricSection v={v} set={set} tree={rubricTree} locale={locale} companyId={companyId} compact />
                       )}
                       <p className="text-[12.5px] text-muted">{t("what.noOwnQuestion")}</p>
                       <Next

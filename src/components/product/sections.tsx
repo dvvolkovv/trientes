@@ -655,7 +655,8 @@ export function RubricSection({
   locale,
   compact,
   fallback,
-}: Base & { tree: RubricNode[]; locale: string; compact?: boolean; fallback?: ReactNode }) {
+  companyId,
+}: Base & { tree: RubricNode[]; locale: string; compact?: boolean; fallback?: ReactNode; companyId?: string }) {
   // Ветка следует из типа позиции (слайс JR): у услуги и аренды рубрики нет вовсе — их
   // ось группа каталога (FX, JE), — и куска тогда нет, кроме уже стоящей рубрики.
   const branch = rubricBranchOfKind(v.kind);
@@ -676,6 +677,7 @@ export function RubricSection({
       }}
       onStyles={(ids) => set("rubricStyleIds", ids)}
       fallback={fallback}
+      propose={companyId && branch ? { companyId, productId: v.id ?? null } : null}
     />
   );
 }

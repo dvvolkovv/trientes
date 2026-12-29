@@ -1590,7 +1590,44 @@
       },
       "sectionCategory": "Catalogue group of the section",
       "sectionCategoryNone": "None",
-      "sectionCategoryHint": "Items without a category that sit in this catalogue group show up in this section of the catalogue."
+      "sectionCategoryHint": "Items without a category that sit in this catalogue group show up in this section of the catalogue.",
+      "proposals": {
+        "title": "Suggested branches: {count}",
+        "intro": "Sellers suggest what is missing in the tree. Similar suggestions are merged. Approval adds the branch to the tree and moves the items of the shops that asked into it.",
+        "empty": "No suggestions are waiting.",
+        "asked": "Shops asking: {count}",
+        "where": "Where: {path}",
+        "approve": "Approve",
+        "reject": "Reject",
+        "nameEn": "Name in English (required)",
+        "nameLocal": "Name in the seller's language ({lang})",
+        "slug": "Address key",
+        "approveHint": "Fields of the new branch are empty — add them in the directory below after approval.",
+        "confirmApprove": "Add the branch to the tree",
+        "confirmReject": "Reject with this reason",
+        "reason": "Reason (sellers will read it)",
+        "cancel": "Cancel",
+        "approved": "Branch added. Items moved: {count}.",
+        "rejected": "Rejected; sellers were notified.",
+        "decidedTitle": "Recently decided: {count}",
+        "status": {
+          "APPROVED": "approved",
+          "REJECTED": "rejected",
+          "PENDING": "waiting"
+        },
+        "error": {
+          "generic": "Could not save.",
+          "not_found": "The suggestion was not found.",
+          "already_decided": "Someone has already decided on it.",
+          "slug_invalid": "Address key: latin letters, digits and hyphens, 2–40.",
+          "slug_taken": "This address key is taken.",
+          "name_required": "Give the English name.",
+          "already_exists": "Such a branch already exists there.",
+          "parent_invalid": "The parent branch is archived or gone.",
+          "reason_required": "Explain the reason — at least three characters.",
+          "no_access": "Only the platform owner decides here."
+        }
+      }
     },
     "countryProfiles": {
       "title": "Country profiles",
@@ -5405,6 +5442,16 @@
           "subject": "Write-off act No. {number} rejected",
           "text": "❌ Act No. {number} for “{name}” is rejected: the goods went back to their place.\nReason: {reason}"
         }
+      },
+      "rubricProposal": {
+        "approved": {
+          "subject": "Branch “{name}” added to the tree",
+          "text": "✅ The branch “{name}” you suggested is in the tree now. Your item was moved into it."
+        },
+        "rejected": {
+          "subject": "Branch “{name}” not added",
+          "text": "❌ The branch “{name}” you suggested was not added. The item stays where it was.\nReason: {reason}"
+        }
       }
     },
     "teamInvite": {
@@ -8208,6 +8255,35 @@
       "writeOffDone": {
         "pending": "Act No. {number} created and sent for approval. The goods are in quarantine.",
         "done": "Act No. {number} created: written off."
+      }
+    },
+    "proposeBranch": {
+      "open": "Not in the list? Suggest a new branch",
+      "title": "Suggest a new branch of the tree",
+      "intro": "Don't wait for the decision: the item stays in the nearest branch or general catalogue group and keeps selling. When the moderator approves the branch, we move it there ourselves.",
+      "where": "Where it goes",
+      "whereDirection": "New direction in “{name}”",
+      "whereKind": "New kind in “{name}”",
+      "name": "Name of the new branch",
+      "note": "How it differs from the neighbours (for the moderator)",
+      "keepsSelling": "This item stays where it is now and keeps selling until the decision.",
+      "keepsSellingNew": "Save the item first so that we can move it into the branch after approval.",
+      "merges": "Similar suggestions from other sellers merge into one — the moderator sees how many shops asked.",
+      "decision": "The decision comes as a notification; a refusal comes with a reason.",
+      "send": "Send the suggestion",
+      "close": "Close",
+      "sent": "Sent to the moderator.",
+      "sentMerged": "Joined an existing suggestion. Shops asking: {count}.",
+      "error": {
+        "name_short": "Name the branch — at least two characters.",
+        "name_long": "The name is too long — up to 60 characters.",
+        "note_long": "The explanation is too long — up to 500 characters.",
+        "has_link": "Remove the link: the moderator reads the words, not the address.",
+        "parent_invalid": "Choose where the branch goes.",
+        "already_exists": "Such a branch already exists there — pick it from the list.",
+        "too_many": "Your business already has 10 suggestions waiting. Wait for the decision on them.",
+        "unauth": "Sign in again.",
+        "forbidden": "You are not allowed to edit items of this business."
       }
     }
   },

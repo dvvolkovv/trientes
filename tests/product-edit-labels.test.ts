@@ -14,7 +14,7 @@
 import { describe, expect, it } from "vitest";
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { TRACKED_FIELDS } from "@/lib/products/validate";
-import { fieldLabelKey } from "@/lib/products/approval";
+import { fieldLabelKey } from "@/lib/products/field-label";
 import { join } from "node:path";
 
 const ROOT = join(process.cwd(), "src");
@@ -49,7 +49,7 @@ describe("история паспорта читается словами", () =
     // Обход должен хоть что-то найти: пустой список сделал бы тест декорацией.
     expect(fields.length).toBeGreaterThan(2);
     for (const field of fields) {
-      expect(en.cabinetProducts.field[field], field).toBeTruthy();
+      expect(en.cabinetProducts.field[fieldLabelKey(field)], field).toBeTruthy();
     }
   });
 
@@ -57,7 +57,7 @@ describe("история паспорта читается словами", () =
     // `general` пишет правка формы, `published` — подпись согласия (DH), остальные —
     // варианты (DT) и загрузка пачкой (DU).
     for (const field of ["created", "general", "published", "variant_created", "variant_values"]) {
-      expect(en.cabinetProducts.field[field], field).toBeTruthy();
+      expect(en.cabinetProducts.field[fieldLabelKey(field)], field).toBeTruthy();
     }
   });
 });

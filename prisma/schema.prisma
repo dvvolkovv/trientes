@@ -315,6 +315,8 @@ model User {
   accountingCloses         AccountingPeriodClose[]  @relation("AccountingPeriodCloser")
   accountingReopens        AccountingPeriodClose[]  @relation("AccountingPeriodReopener")
   loyaltyProgramEdits      LoyaltyProgram[]         @relation("LoyaltyProgramEditor")
+  rubricProposalsDecided   RubricProposal[]         @relation("RubricProposalDecider")
+  rubricProposalSupports   RubricProposalSupport[]  @relation("RubricProposalAuthor")
 }
 
 model PushSubscription {
@@ -1056,6 +1058,9 @@ enum AdminAction {
   UPDATE_RUBRIC
   ARCHIVE_RUBRIC
   RESTORE_RUBRIC
+  // Слайс JS: решение по предложенной продавцами ветке дерева.
+  APPROVE_RUBRIC_PROPOSAL
+  REJECT_RUBRIC_PROPOSAL
   SET_COUNTRY_PROFILE
   APPROVE_COMPANY_AD
   REJECT_COMPANY_AD
@@ -1520,21 +1525,22 @@ model Company {
   /// реестра `BUSINESS_ACTIVITIES`. Пустой список означает «показываем все модули», а не
   /// «ничего не нужно»: иначе выкладка молча отняла бы кабинет у живых предприятий,
   /// которые видов деятельности не называли никогда (fail-open, приём FV).
-  saleTerms           CompanyTerms[]
-  returnRequests      ReturnRequest[]
+  saleTerms              CompanyTerms[]
+  returnRequests         ReturnRequest[]
   /// Трудовые договоры предприятия и сквозной номер договора (приём `saleSeq` в CK).
-  employmentContracts EmploymentContract[]
-  contractSeq         Int                  @default(0)
+  employmentContracts    EmploymentContract[]
+  contractSeq            Int                     @default(0)
   /// Отметки рабочего времени сотрудников (слайс HL).
-  workEntries         WorkEntry[]
-  activities          String[]             @default([])
+  workEntries            WorkEntry[]
+  activities             String[]                @default([])
   /// Поимённые «вкл» и «выкл» модулей владельцем поверх автоматического набора. Готовый
   /// набор модулей тут не храним: новый модуль, дописанный в реестр, не пришёл бы ни одной
   /// живой компании (критерий приёмки 6 ТЗ).
-  moduleOverrides     Json?
-  supportTickets      SupportTicket[]
-  AmlSignal           AmlSignal[]
-  payoutChanges       PayoutChange[]
+  moduleOverrides        Json?
+  supportTickets         SupportTicket[]
+  AmlSignal              AmlSignal[]
+  payoutChanges          PayoutChange[]
+  rubricProposalSupports RubricProposalSupport[]
 
   @@index([ownerUserId])
   @@index([status, createdAt])
@@ -3366,47 +3372,48 @@ model Product {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  edits          ProductEdit[]
-  claims         ProductClaim[]
-  revisions      ProductRevision[]
-  reports        ProductReport[]
-  offers         ProductOffer[]
-  shopOrders     ShopOrder[]
-  referralLinks  ReferralLink[]
-  passes         Pass[]                 @relation("PassProduct")
-  passesFor      Pass[]                 @relation("PassAppliesTo")
-  offerPassFor   ProductOffer[]         @relation("OfferPassAppliesTo")
-  classSlots     ClassSlot[]
-  balances       StockBalance[]
-  tasks          CompanyTask[]
-  movements      StockMovement[]
-  promos         MerchantPromo[]
+  edits                  ProductEdit[]
+  claims                 ProductClaim[]
+  revisions              ProductRevision[]
+  reports                ProductReport[]
+  offers                 ProductOffer[]
+  shopOrders             ShopOrder[]
+  referralLinks          ReferralLink[]
+  passes                 Pass[]                  @relation("PassProduct")
+  passesFor              Pass[]                  @relation("PassAppliesTo")
+  offerPassFor           ProductOffer[]          @relation("OfferPassAppliesTo")
+  classSlots             ClassSlot[]
+  balances               StockBalance[]
+  tasks                  CompanyTask[]
+  movements              StockMovement[]
+  promos                 MerchantPromo[]
   /// Акции продавцов по этому паспорту (слайс EU).
-  offerPromos    OfferPromo[]
-  ads            CompanyAd[]
-  supplyLines    SupplyOrderLine[]
-  reorderRules   ReorderRule[]
-  saleLines      SaleLine[]
-  audio          ProductAudio[]
-  reviews        ProductReview[]
-  questions      ProductQuestion[]
-  aiCheck        ProductAiCheck?
-  importRows     ProductImportRow[]     @relation("ImportRowProduct")
-  recalls        ProductRecall[]
-  lots           ProductLot[]
-  lessons        CourseLesson[]
-  courseAccess   CourseAccess[]
-  members        ProductMember[]
-  memberInvites  ProductMemberInvite[]
-  accessRequests SellerAccessRequest[]
-  blockApprovers ProductBlockApprover[]
-  blockChanges   ProductBlockChange[]
-  blockVersions  ProductBlockVersion[]
-  attestations   ProductAttestation[]
-  notes          ProductNote[]
-  wholesale      WholesalePrice[]
-  priceRequests  PriceRequest[]
-  imageJobs      ProductImageJob[]
+  offerPromos            OfferPromo[]
+  ads                    CompanyAd[]
+  supplyLines            SupplyOrderLine[]
+  reorderRules           ReorderRule[]
+  saleLines              SaleLine[]
+  audio                  ProductAudio[]
+  reviews                ProductReview[]
+  questions              ProductQuestion[]
+  aiCheck                ProductAiCheck?
+  importRows             ProductImportRow[]      @relation("ImportRowProduct")
+  recalls                ProductRecall[]
+  lots                   ProductLot[]
+  lessons                CourseLesson[]
+  courseAccess           CourseAccess[]
+  members                ProductMember[]
+  memberInvites          ProductMemberInvite[]
+  accessRequests         SellerAccessRequest[]
+  blockApprovers         ProductBlockApprover[]
+  blockChanges           ProductBlockChange[]
+  blockVersions          ProductBlockVersion[]
+  attestations           ProductAttestation[]
+  notes                  ProductNote[]
+  wholesale              WholesalePrice[]
+  priceRequests          PriceRequest[]
+  imageJobs              ProductImageJob[]
+  rubricProposalSupports RubricProposalSupport[]
 
   @@index([category, createdAt])
   @@index([ownerCompanyId])
@@ -3480,12 +3487,69 @@ model Rubric {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  products Product[] @relation("ProductRubric")
+  products        Product[]        @relation("ProductRubric")
+  proposalsInside RubricProposal[] @relation("RubricProposalParent")
+  proposalsMade   RubricProposal[] @relation("RubricProposalResult")
 
   @@index([level, sortOrder])
   @@index([parentId, sortOrder])
   @@index([archivedAt])
   @@index([branch, level])
+}
+
+enum RubricProposalStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+/// Предложение новой ветки дерева (слайс JS). Одно на (родитель, нормализованное имя):
+/// похожие просьбы разных продавцов сливаются, и модератор видит, сколько магазинов
+/// просили. Позиция при этом не ждёт — она уже стоит в ближайшей ветке или группе.
+model RubricProposal {
+  id       String               @id @default(cuid())
+  branch   RubricBranch
+  /// Раздел (предлагают направление) или направление (предлагают вид).
+  parentId String
+  parent   Rubric               @relation("RubricProposalParent", fields: [parentId], references: [id], onDelete: Cascade)
+  /// Слова первого предложившего, на его языке; модератор даёт английское имя сам.
+  name     String
+  nameLang String
+  /// Ключ слияния: имя без регистра, диакритики и лишних пробелов.
+  nameKey  String
+  status   RubricProposalStatus @default(PENDING)
+
+  createdRubricId String?
+  createdRubric   Rubric?   @relation("RubricProposalResult", fields: [createdRubricId], references: [id], onDelete: SetNull)
+  decidedById     String?
+  decidedBy       User?     @relation("RubricProposalDecider", fields: [decidedById], references: [id], onDelete: SetNull)
+  decidedAt       DateTime?
+  decisionReason  String?
+
+  createdAt DateTime                @default(now())
+  supports  RubricProposalSupport[]
+
+  @@index([status, createdAt])
+  @@index([parentId, nameKey, status])
+}
+
+/// Кто просил: одно предприятие — одна строка на предложение.
+model RubricProposalSupport {
+  id         String         @id @default(cuid())
+  proposalId String
+  proposal   RubricProposal @relation(fields: [proposalId], references: [id], onDelete: Cascade)
+  companyId  String
+  company    Company        @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  userId     String?
+  user       User?          @relation("RubricProposalAuthor", fields: [userId], references: [id], onDelete: SetNull)
+  /// Позиция, которую надо переложить в новую ветку после одобрения.
+  productId  String?
+  product    Product?       @relation(fields: [productId], references: [id], onDelete: SetNull)
+  note       String?
+  createdAt  DateTime       @default(now())
+
+  @@unique([proposalId, companyId])
+  @@index([companyId, createdAt])
 }
 
 model ProductEdit {

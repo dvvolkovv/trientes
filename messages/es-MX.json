@@ -1590,7 +1590,44 @@
       },
       "sectionCategory": "Grupo de catálogo de la sección",
       "sectionCategoryNone": "Ninguno",
-      "sectionCategoryHint": "Los elementos sin categoría que están en este grupo de catálogo aparecen en esta sección del catálogo."
+      "sectionCategoryHint": "Los elementos sin categoría que están en este grupo de catálogo aparecen en esta sección del catálogo.",
+      "proposals": {
+        "title": "Ramas sugeridas: {count}",
+        "intro": "Los vendedores sugieren qué falta en el árbol. Las sugerencias similares se fusionan. La aprobación añade la rama al árbol y mueve los artículos de las tiendas que la pidieron a ella.",
+        "empty": "No hay sugerencias en espera.",
+        "asked": "Tiendas que la piden: {count}",
+        "where": "Dónde: {path}",
+        "approve": "Aprobar",
+        "reject": "Rechazar",
+        "nameEn": "Nombre en inglés (obligatorio)",
+        "nameLocal": "Nombre en el idioma del vendedor ({lang})",
+        "slug": "Clave de dirección",
+        "approveHint": "Los campos de la nueva rama están vacíos: añádelos en el directorio de abajo después de aprobar.",
+        "confirmApprove": "Añadir la rama al árbol",
+        "confirmReject": "Rechazar con este motivo",
+        "reason": "Motivo (los vendedores lo verán)",
+        "cancel": "Cancelar",
+        "approved": "Rama añadida. Artículos movidos: {count}.",
+        "rejected": "Rechazada; se notificó a los vendedores.",
+        "decidedTitle": "Recientemente decididas: {count}",
+        "status": {
+          "APPROVED": "aprobada",
+          "REJECTED": "rechazada",
+          "PENDING": "en espera"
+        },
+        "error": {
+          "generic": "No se pudo guardar.",
+          "not_found": "No se encontró la sugerencia.",
+          "already_decided": "Alguien ya ha decidido sobre ella.",
+          "slug_invalid": "Clave de dirección: letras latinas, dígitos y guiones, 2–40.",
+          "slug_taken": "Esta clave de dirección ya está en uso.",
+          "name_required": "Indica el nombre en inglés.",
+          "already_exists": "Ya existe una rama así ahí.",
+          "parent_invalid": "La rama padre está archivada o ha desaparecido.",
+          "reason_required": "Explica el motivo: al menos tres caracteres.",
+          "no_access": "Solo el propietario de la plataforma decide aquí."
+        }
+      }
     },
     "countryProfiles": {
       "title": "Perfiles de países",
@@ -5404,6 +5441,16 @@
           "subject": "Acta de baja n.º {number} rechazada",
           "text": "❌ El acta n.º {number} para “{name}” está rechazada: la mercancía ha vuelto a su sitio.\nMotivo: {reason}"
         }
+      },
+      "rubricProposal": {
+        "approved": {
+          "subject": "Rama “{name}” añadida al árbol",
+          "text": "✅ La rama “{name}” que sugeriste ya está en el árbol. Tu artículo ha sido movido a ella."
+        },
+        "rejected": {
+          "subject": "Rama “{name}” no añadida",
+          "text": "❌ La rama “{name}” que sugeriste no se añadió. El artículo se queda donde estaba.\nMotivo: {reason}"
+        }
       }
     },
     "teamInvite": {
@@ -8207,6 +8254,35 @@
       "writeOffDone": {
         "pending": "Acta n.º {number} creada y enviada para aprobación. La mercancía está en cuarentena.",
         "done": "Acta n.º {number} creada: dada de baja."
+      }
+    },
+    "proposeBranch": {
+      "open": "¿No está en la lista? Sugiere una nueva rama",
+      "title": "Sugerir una nueva rama del árbol",
+      "intro": "No esperes la decisión: el artículo se queda en la rama más cercana o en el grupo general del catálogo y sigue vendiéndose. Cuando el moderador apruebe la rama, lo moveremos allí nosotros mismos.",
+      "where": "Adónde va",
+      "whereDirection": "Nueva dirección en “{name}”",
+      "whereKind": "Nuevo tipo en «{name}»",
+      "name": "Nombre de la nueva rama",
+      "note": "En qué se diferencia de las vecinas (para el moderador)",
+      "keepsSelling": "Este artículo se queda donde está ahora y sigue vendiéndose hasta la decisión.",
+      "keepsSellingNew": "Primero guarda el artículo para que podamos moverlo a la rama tras la aprobación.",
+      "merges": "Sugerencias similares de otros vendedores se fusionan en una: el moderador ve cuántas tiendas lo han pedido.",
+      "decision": "La decisión llega como una notificación; un rechazo llega con un motivo.",
+      "send": "Enviar la sugerencia",
+      "close": "Cerrar",
+      "sent": "Enviado al moderador.",
+      "sentMerged": "Unida a una sugerencia existente. Tiendas que lo piden: {count}.",
+      "error": {
+        "name_short": "Pon nombre a la rama: al menos dos caracteres.",
+        "name_long": "El nombre es demasiado largo: hasta 60 caracteres.",
+        "note_long": "La explicación es demasiado larga: hasta 500 caracteres.",
+        "has_link": "Elimina el enlace: el moderador lee las palabras, no la dirección.",
+        "parent_invalid": "Elige adónde va la rama.",
+        "already_exists": "Ya existe una rama así ahí: elígela de la lista.",
+        "too_many": "Tu empresa ya tiene 10 sugerencias en espera. Espera la decisión sobre ellas.",
+        "unauth": "Inicia sesión de nuevo.",
+        "forbidden": "No tienes permiso para editar artículos de esta empresa."
       }
     }
   },

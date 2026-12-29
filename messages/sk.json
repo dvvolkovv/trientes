@@ -1590,7 +1590,44 @@
       },
       "sectionCategory": "Katalógová skupina sekcie",
       "sectionCategoryNone": "Žiadna",
-      "sectionCategoryHint": "Položky bez kategórie, ktoré patria do tejto katalógovej skupiny, sa zobrazia v tejto sekcii katalógu."
+      "sectionCategoryHint": "Položky bez kategórie, ktoré patria do tejto katalógovej skupiny, sa zobrazia v tejto sekcii katalógu.",
+      "proposals": {
+        "title": "Navrhnuté vetvy: {count}",
+        "intro": "Predajcovia navrhujú, čo v strome chýba. Podobné návrhy sa spájajú. Schválenie pridá vetvu do stromu a presunie do nej položky obchodov, ktoré o ňu požiadali.",
+        "empty": "Nečakajú žiadne návrhy.",
+        "asked": "Obchody, ktoré žiadajú: {count}",
+        "where": "Kde: {path}",
+        "approve": "Schváliť",
+        "reject": "Zamietnuť",
+        "nameEn": "Názov v angličtine (povinné)",
+        "nameLocal": "Názov v jazyku predajcu ({lang})",
+        "slug": "Adresný kľúč",
+        "approveHint": "Polia novej vetvy sú prázdne — po schválení ich doplňte v adresári nižšie.",
+        "confirmApprove": "Pridať vetvu do stromu",
+        "confirmReject": "Zamietnuť s týmto dôvodom",
+        "reason": "Dôvod (predajcovia si ho prečítajú)",
+        "cancel": "Zrušiť",
+        "approved": "Vetva pridaná. Presunuté položky: {count}.",
+        "rejected": "Zamietnuté; predajcovia boli upozornení.",
+        "decidedTitle": "Nedávno rozhodnuté: {count}",
+        "status": {
+          "APPROVED": "schválené",
+          "REJECTED": "zamietnuté",
+          "PENDING": "čaká"
+        },
+        "error": {
+          "generic": "Nepodarilo sa uložiť.",
+          "not_found": "Návrh nebol nájdený.",
+          "already_decided": "Niekto o tom už rozhodol.",
+          "slug_invalid": "Adresný kľúč: latinské písmená, číslice a pomlčky, 2–40.",
+          "slug_taken": "Tento adresný kľúč je už použitý.",
+          "name_required": "Zadajte anglický názov.",
+          "already_exists": "Taká vetva tam už existuje.",
+          "parent_invalid": "Nadradená vetva je archivovaná alebo neexistuje.",
+          "reason_required": "Vysvetlite dôvod — aspoň tri znaky.",
+          "no_access": "Tu rozhoduje iba vlastník platformy."
+        }
+      }
     },
     "countryProfiles": {
       "title": "Profily krajín",
@@ -5405,6 +5442,16 @@
           "subject": "Inventúrny odpis č. {number} zamietnutý",
           "text": "❌ Inventúrny odpis č. {number} pre „{name}“ je zamietnutý: tovar sa vrátil na svoje miesto.\nDôvod: {reason}"
         }
+      },
+      "rubricProposal": {
+        "approved": {
+          "subject": "Vetva „{name}“ pridaná do stromu",
+          "text": "✅ Vetva „{name}“, ktorú ste navrhli, je teraz v strome. Vaša položka bola do nej presunutá."
+        },
+        "rejected": {
+          "subject": "Vetva „{name}“ nebola pridaná",
+          "text": "❌ Vetva „{name}“, ktorú ste navrhli, nebola pridaná. Položka zostáva tam, kde bola.\nDôvod: {reason}"
+        }
       }
     },
     "teamInvite": {
@@ -8208,6 +8255,35 @@
       "writeOffDone": {
         "pending": "Inventúrny odpis č. {number} vytvorený a odoslaný na schválenie. Tovar je v karanténe.",
         "done": "Inventúrny odpis č. {number} vytvorený: odpísané."
+      }
+    },
+    "proposeBranch": {
+      "open": "Nie je v zozname? Navrhnite novú vetvu",
+      "title": "Navrhnite novú vetvu stromu",
+      "intro": "Nečakajte na rozhodnutie: položka zostáva v najbližšej vetve alebo všeobecnej skupine katalógu a naďalej sa predáva. Keď moderátor vetvu schváli, presunieme ju tam sami.",
+      "where": "Kam pôjde",
+      "whereDirection": "Nový smer v „{name}“",
+      "whereKind": "Nový druh v „{name}“",
+      "name": "Názov novej vetvy",
+      "note": "Čím sa líši od susedov (pre moderátora)",
+      "keepsSelling": "Táto položka zostane tam, kde je teraz, a bude sa predávať až do rozhodnutia.",
+      "keepsSellingNew": "Najprv položku uložte, aby sme ju po schválení mohli presunúť do vetvy.",
+      "merges": "Podobné návrhy od iných predajcov sa zlúčia do jedného — moderátor vidí, koľko obchodov žiadalo.",
+      "decision": "Rozhodnutie príde ako upozornenie; zamietnutie príde s odôvodnením.",
+      "send": "Poslať návrh",
+      "close": "Zavrieť",
+      "sent": "Odoslané moderátorovi.",
+      "sentMerged": "Pripojené k existujúcemu návrhu. Počet obchodov, ktoré žiadajú: {count}.",
+      "error": {
+        "name_short": "Pomenujte vetvu — aspoň dvoma znakmi.",
+        "name_long": "Názov je príliš dlhý — najviac 60 znakov.",
+        "note_long": "Vysvetlenie je príliš dlhé — najviac 500 znakov.",
+        "has_link": "Odstráňte odkaz: moderátor číta slová, nie adresu.",
+        "parent_invalid": "Vyberte, kam vetva patrí.",
+        "already_exists": "Taká vetva tam už existuje — vyberte ju zo zoznamu.",
+        "too_many": "Vaše podnikanie už má 10 čakajúcich návrhov. Počkajte na rozhodnutie o nich.",
+        "unauth": "Prihláste sa znova.",
+        "forbidden": "Nemáte oprávnenie upravovať položky tohto podniku."
       }
     }
   },

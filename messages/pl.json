@@ -1590,7 +1590,44 @@
       },
       "sectionCategory": "Grupa katalogowa sekcji",
       "sectionCategoryNone": "Brak",
-      "sectionCategoryHint": "Pozycje bez kategorii, które należą do tej grupy katalogowej, pojawią się w tej sekcji katalogu."
+      "sectionCategoryHint": "Pozycje bez kategorii, które należą do tej grupy katalogowej, pojawią się w tej sekcji katalogu.",
+      "proposals": {
+        "title": "Sugerowane gałęzie: {count}",
+        "intro": "Sprzedawcy sugerują, czego brakuje w drzewie. Podobne sugestie są łączone. Zatwierdzenie dodaje gałąź do drzewa i przenosi do niej pozycje sklepów, które o nią prosiły.",
+        "empty": "Brak oczekujących sugestii.",
+        "asked": "Sklepy proszące: {count}",
+        "where": "Gdzie: {path}",
+        "approve": "Zatwierdź",
+        "reject": "Odrzuć",
+        "nameEn": "Nazwa po angielsku (wymagane)",
+        "nameLocal": "Nazwa w języku sprzedawcy ({lang})",
+        "slug": "Klucz adresu",
+        "approveHint": "Pola nowej gałęzi są puste — dodaj je w katalogu poniżej po zatwierdzeniu.",
+        "confirmApprove": "Dodaj gałąź do drzewa",
+        "confirmReject": "Odrzuć z tym powodem",
+        "reason": "Powód (sprzedawcy go przeczytają)",
+        "cancel": "Anuluj",
+        "approved": "Gałąź dodana. Przeniesione pozycje: {count}.",
+        "rejected": "Odrzucono; sprzedawcy zostali powiadomieni.",
+        "decidedTitle": "Ostatnio rozstrzygnięte: {count}",
+        "status": {
+          "APPROVED": "zatwierdzono",
+          "REJECTED": "odrzucono",
+          "PENDING": "oczekuje"
+        },
+        "error": {
+          "generic": "Nie udało się zapisać.",
+          "not_found": "Sugestia nie została znaleziona.",
+          "already_decided": "Ktoś już o tym zdecydował.",
+          "slug_invalid": "Klucz adresu: litery łacińskie, cyfry i myślniki, 2–40.",
+          "slug_taken": "Ten klucz adresu jest zajęty.",
+          "name_required": "Podaj angielską nazwę.",
+          "already_exists": "Taka gałąź już tam istnieje.",
+          "parent_invalid": "Gałąź nadrzędna jest zarchiwizowana lub zniknęła.",
+          "reason_required": "Wyjaśnij powód — co najmniej trzy znaki.",
+          "no_access": "Tylko właściciel platformy decyduje tutaj."
+        }
+      }
     },
     "countryProfiles": {
       "title": "Profile krajów",
@@ -5405,6 +5442,16 @@
           "subject": "Protokół odpisu nr {number} odrzucony",
           "text": "❌ Protokół nr {number} dla „{name}” został odrzucony: towary wróciły na swoje miejsce.\nPowód: {reason}"
         }
+      },
+      "rubricProposal": {
+        "approved": {
+          "subject": "Gałąź „{name}” dodana do drzewa",
+          "text": "✅ Zaproponowana przez Ciebie gałąź „{name}” jest już w drzewie. Twoja pozycja została do niej przeniesiona."
+        },
+        "rejected": {
+          "subject": "Gałąź „{name}” nie została dodana",
+          "text": "❌ Zaproponowana przez Ciebie gałąź „{name}” nie została dodana. Pozycja pozostaje tam, gdzie była.\nPowód: {reason}"
+        }
       }
     },
     "teamInvite": {
@@ -8208,6 +8255,35 @@
       "writeOffDone": {
         "pending": "Protokół nr {number} utworzony i wysłany do zatwierdzenia. Towary są w kwarantannie.",
         "done": "Protokół nr {number} utworzony: odpis wykonany."
+      }
+    },
+    "proposeBranch": {
+      "open": "Nie ma na liście? Zaproponuj nową gałąź",
+      "title": "Zaproponuj nową gałąź drzewa",
+      "intro": "Nie czekaj na decyzję: pozycja pozostaje w najbliższej gałęzi lub ogólnej grupie katalogu i nadal się sprzedaje. Gdy moderator zatwierdzi gałąź, sami ją tam przeniesiemy.",
+      "where": "Gdzie trafi",
+      "whereDirection": "Nowy kierunek w „{name}”",
+      "whereKind": "Nowy rodzaj w „{name}”",
+      "name": "Nazwa nowej gałęzi",
+      "note": "Czym różni się od sąsiednich (dla moderatora)",
+      "keepsSelling": "Ten produkt zostaje na swoim miejscu i dalej się sprzedaje do czasu decyzji.",
+      "keepsSellingNew": "Najpierw zapisz produkt, żebyśmy mogli przenieść go do gałęzi po akceptacji.",
+      "merges": "Podobne zgłoszenia od innych sprzedawców łączą się w jedno — moderator widzi, ile sklepów prosiło.",
+      "decision": "Decyzja przyjdzie jako powiadomienie; odmowa będzie z podaniem powodu.",
+      "send": "Wyślij propozycję",
+      "close": "Zamknij",
+      "sent": "Wysłano do moderatora.",
+      "sentMerged": "Dołączono do istniejącej propozycji. Sklepy proszące: {count}.",
+      "error": {
+        "name_short": "Nazwij gałąź — co najmniej dwa znaki.",
+        "name_long": "Nazwa jest za długa — maksymalnie 60 znaków.",
+        "note_long": "Wyjaśnienie jest za długie — maksymalnie 500 znaków.",
+        "has_link": "Usuń link: moderator czyta słowa, nie adres.",
+        "parent_invalid": "Wybierz, gdzie ma trafić gałąź.",
+        "already_exists": "Taka gałąź już tam istnieje — wybierz ją z listy.",
+        "too_many": "Twoja firma ma już 10 oczekujących propozycji. Poczekaj na decyzję w ich sprawie.",
+        "unauth": "Zaloguj się ponownie.",
+        "forbidden": "Nie możesz edytować produktów tej firmy."
       }
     }
   },

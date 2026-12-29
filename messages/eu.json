@@ -1590,7 +1590,44 @@
       },
       "sectionCategory": "Atal honetako katalogo-multzoa",
       "sectionCategoryNone": "Bat ere ez",
-      "sectionCategoryHint": "Kategoriarik gabe eta katalogo-multzo honetan dauden elementuak katalogoko atal honetakoan agertzen dira."
+      "sectionCategoryHint": "Kategoriarik gabe eta katalogo-multzo honetan dauden elementuak katalogoko atal honetakoan agertzen dira.",
+      "proposals": {
+        "title": "Adar proposatuak: {count}",
+        "intro": "Saltzaileek zuhaitzean falta dena proposatzen dute. Antzeko proposamenak bateratu egiten dira. Onartutakoan adarra zuhaitzera gehitzen da eta eskatu duten dendako elementuak hara eramaten dira.",
+        "empty": "Ez dago proposamenik zain.",
+        "asked": "Eskatzen duten dendak: {count}",
+        "where": "Non: {path}",
+        "approve": "Onartu",
+        "reject": "Ukatu",
+        "nameEn": "Izenburua ingelesez (beharrezkoa)",
+        "nameLocal": "Saltzailearen hizkuntzako izena ({lang})",
+        "slug": "Helbide-gakoa",
+        "approveHint": "Adar berriko eremuak hutsik daude — gehitu beheko direktorioan onartu ondoren.",
+        "confirmApprove": "Gehitu adarra zuhaitzera",
+        "confirmReject": "Ukatu arrazoi honekin",
+        "reason": "Arrazoia (saltzaileek irakurriko dute)",
+        "cancel": "Utzi",
+        "approved": "Adarra gehitu da. Mugitutako elementuak: {count}.",
+        "rejected": "Ukatuta; saltzaileei jakinarazi zaie.",
+        "decidedTitle": "Duela gutxi erabakita: {count}",
+        "status": {
+          "APPROVED": "onartuta",
+          "REJECTED": "ukatuta",
+          "PENDING": "zain"
+        },
+        "error": {
+          "generic": "Ezin izan da gorde.",
+          "not_found": "Proposamena ez da aurkitu.",
+          "already_decided": "Norbaitek dagoeneko erabakia hartu du.",
+          "slug_invalid": "Helbide-gakoa: letra latindarrak, digituak eta marratxoa, 2–40.",
+          "slug_taken": "Helbide-gako hori erabilita dago.",
+          "name_required": "Eman izena ingelesez.",
+          "already_exists": "Halako adar bat dago jada han.",
+          "parent_invalid": "Guraso-adarra artxibatuta dago edo ez dago.",
+          "reason_required": "Azaldu arrazoia — gutxienez hiru karaktere.",
+          "no_access": "Plataformako jabeak bakarrik erabakitzen du hemen."
+        }
+      }
     },
     "countryProfiles": {
       "title": "Herrialde-profilak",
@@ -5405,6 +5442,16 @@
           "subject": "Baja-agiria zk. {number} ezetsia",
           "text": "❌ “{name}” generorako agiria zk. {number} ezetsi da: generoa bere lekura itzuli da.\nArrazoia: {reason}"
         }
+      },
+      "rubricProposal": {
+        "approved": {
+          "subject": "“{name}” adarra zuhaitzera gehitu da",
+          "text": "✅ Zuk proposatutako “{name}” adarra orain zuhaitzean dago. Zure elementua hara eraman da."
+        },
+        "rejected": {
+          "subject": "“{name}” adarra ez da gehitu",
+          "text": "❌ Zuk proposatutako “{name}” adarra ez da gehitu. Elementua zegoen tokian geratzen da.\nArrazoia: {reason}"
+        }
       }
     },
     "teamInvite": {
@@ -8208,6 +8255,35 @@
       "writeOffDone": {
         "pending": "Agiria zk. {number} sortu eta onarpenaren zain bidali da. Generoa kuarentenan dago.",
         "done": "Agiria zk. {number} sortua: bajan eman da."
+      }
+    },
+    "proposeBranch": {
+      "open": "Ez dago zerrendan? Proposatu adar berri bat",
+      "title": "Proposatu zuhaitzaren adar berri bat",
+      "intro": "Ez itxaron erabakia: elementua inguruko adarrean edo katalogo orokorreko taldean geratzen da eta saltzen jarraitzen du. Moderatzaileak adarra onartzen duenean, guk geuk eramango dugu hara.",
+      "where": "Nora joango den",
+      "whereDirection": "Norabide berria “{name}” barruan",
+      "whereKind": "Mota berria “{name}” barruan",
+      "name": "Adar berriaren izena",
+      "note": "Zertan bereizten den ingurukoengandik (moderatzailearentzat)",
+      "keepsSelling": "Elementu honek orain dagoen lekuan jarraitzen du eta saltzen jarraitzen du erabakia iritsi arte.",
+      "keepsSellingNew": "Gorde elementua lehenik, onartu ondoren adarrera eraman ahal izateko.",
+      "merges": "Beste saltzaileen antzeko proposamenak batean biltzen dira — moderatzaileak zenbat dendak eskatu duten ikusten du.",
+      "decision": "Erabakia jakinarazpen gisa iritsiko da; ezezkoarekin batera arrazoia jasoko duzu.",
+      "send": "Bidali proposamena",
+      "close": "Itxi",
+      "sent": "Moderatzaileari bidalia.",
+      "sentMerged": "Dagoen proposamen batera batu da. Eskaera egin duten dendak: {count}.",
+      "error": {
+        "name_short": "Jarri adarraren izena — gutxienez bi karaktere.",
+        "name_long": "Izenburua luzeegia da — gehienez 60 karaktere.",
+        "note_long": "Azalpena luzeegia da — gehienez 500 karaktere.",
+        "has_link": "Kendu esteka: moderatzaileak hitzak irakurtzen ditu, ez helbidea.",
+        "parent_invalid": "Aukeratu adarra nora joango den.",
+        "already_exists": "Halako adarra dagoeneko badago han — hautatu zerrendatik.",
+        "too_many": "Zure enpresak dagoeneko 10 proposamen zain ditu. Itxaron haietako erabakia iritsi arte.",
+        "unauth": "Hasi saioa berriro.",
+        "forbidden": "Ez duzu enpresa honetako elementuak editatzeko baimenik."
       }
     }
   },

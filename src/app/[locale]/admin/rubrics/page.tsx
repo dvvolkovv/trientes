@@ -3,7 +3,8 @@ import { setRequestLocale, getTranslations } from "next-intl/server";
 import { requireOwner } from "@/lib/authz/guard";
 import { AdminNav } from "@/components/admin/nav";
 import { RubricDirectory } from "@/components/admin/rubric-directory";
-import { readRubricTree, readRubricUsage } from "@/lib/rubrics/read";
+import { readRubricProposals, readRubricTree, readRubricUsage } from "@/lib/rubrics/read";
+import { RubricProposals } from "@/components/admin/rubric-proposals";
 import { ADMIN_COLUMN } from "@/lib/admin-ui";
 
 export const dynamic = "force-dynamic";
@@ -21,7 +22,11 @@ export default async function AdminRubricsPage({ params }: { params: Promise<{ l
   const t = await getTranslations("admin.rubrics");
   const tk = await getTranslations("common");
   // Архивные показываем владельцу: иначе возврат из архива сделать нечем.
-  const [tree, usage] = await Promise.all([readRubricTree({ includeArchived: true }), readRubricUsage()]);
+  const [tree, usage, proposals] = await Promise.all([
+    readRubricTree({ includeArchived: true }),
+    readRubricUsage(),
+    readRubricProposals(),
+  ]);
 
   return (
     <>
@@ -32,6 +37,26 @@ export default async function AdminRubricsPage({ params }: { params: Promise<{ l
           <h1 className="text-[36px] md:text-[44px] font-bold tracking-[-0.03em] mb-2">{t("title")}</h1>
           <p className="text-muted">{t("subtitle")}</p>
         </header>
+        <RubricProposals
+          tree={tree}
+          locale={locale}
+          pending={proposals.pending.map((p) => ({
+            id: p.id,
+            name: p.name,
+            nameLang: p.nameLang,
+            parentId: p.parentId,
+            createdAt: p.createdAt.toISOString(),
+            supports: p.supports.map((s) => ({ note: s.note, productId: s.productId, company: s.company })),
+          }))}
+          decided={proposals.decided.map((d) => ({
+            id: d.id,
+            name: d.name,
+            status: d.status,
+            decisionReason: d.decisionReason,
+            parentId: d.parentId,
+            supporters: d._count.supports,
+          }))}
+        />
         <RubricDirectory tree={tree} usage={Object.fromEntries(usage)} locale={locale} />
       </div>
     </>
