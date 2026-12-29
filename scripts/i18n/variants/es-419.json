@@ -170,5 +170,9 @@
  "serviceComposer.session.tplOne": "Días hábiles 10:00–18:00",
  "serviceComposer.session.tplSplit": "Días hábiles y sábado diferentes",
  "lifeTrip.state.expired": "El enlace ha vencido.",
- "lifeTrip.gone": "Puede que haya vencido o que su autor lo haya revocado."
+ "lifeTrip.gone": "Puede que haya vencido o que su autor lo haya revocado.",
+ "writeOffs.subtitle": "Cada baja es un acta numerada con un motivo y su costo. Una falta, o un acta por más de 50 € de costo, la aprueba una segunda persona; hasta entonces la mercancía está en cuarentena.",
+ "writeOffs.valueUnknown": "costo desconocido",
+ "writeOffs.field.cost": "Costo",
+ "writeOffs.hold.over_limit": "El acta tiene un costo de más de 50 €, así que la aprueba una segunda persona."
 }

@@ -296,6 +296,16 @@ export type MovementRow = {
   saleId: string | null;
   saleNumber: number | null;
   supplierName: string | null;
+  /** Акт списания (слайс JQ): журнал проводок решает по его состоянию, а не по движению. */
+  writeOff: {
+    id: string;
+    number: number;
+    status: "PENDING" | "DONE" | "REJECTED";
+    reason: string;
+    unitCost: number | null;
+    costCurrency: string | null;
+    supplierName: string | null;
+  } | null;
 };
 
 export async function readMovements(
@@ -351,6 +361,17 @@ export async function readMovements(
       saleId: true,
       sale: { select: { number: true } },
       supplyLine: { select: { order: { select: { supplier: { select: { name: true } } } } } },
+      writeOff: {
+        select: {
+          id: true,
+          number: true,
+          status: true,
+          reason: true,
+          unitCost: true,
+          costCurrency: true,
+          supplier: { select: { name: true } },
+        },
+      },
     },
   });
   return rows.map((m) => ({
@@ -376,6 +397,17 @@ export async function readMovements(
     saleId: m.saleId,
     saleNumber: m.sale?.number ?? null,
     supplierName: m.supplyLine?.order.supplier.name ?? null,
+    writeOff: m.writeOff
+      ? {
+          id: m.writeOff.id,
+          number: m.writeOff.number,
+          status: m.writeOff.status,
+          reason: m.writeOff.reason,
+          unitCost: m.writeOff.unitCost === null ? null : Number(m.writeOff.unitCost),
+          costCurrency: m.writeOff.costCurrency,
+          supplierName: m.writeOff.supplier?.name ?? null,
+        }
+      : null,
   }));
 }
 

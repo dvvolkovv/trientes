@@ -9,6 +9,8 @@ import { CabinetBackButton } from "@/components/cabinet/back-button";
 import { DefaultWarehousesButton } from "@/components/warehouse/default-warehouses-button";
 import { defaultWarehousePlan } from "@/lib/warehouse/defaults";
 import { prisma } from "@/lib/prisma";
+import { countPendingWriteOffs } from "@/lib/warehouse/write-off-read";
+import { ADMIN_BUTTON_SECONDARY } from "@/lib/admin-ui";
 
 export const dynamic = "force-dynamic";
 
@@ -27,10 +29,11 @@ export default async function CompanyWarehousesPage({
   if (!canSeeSection(permissions, "warehouses")) notFound();
   const editable = canEditSection(permissions, "warehouses");
 
-  const [rows, points, transit] = await Promise.all([
+  const [rows, points, transit, pendingActs] = await Promise.all([
     readWarehouses(company.id, pointScope),
     readShelfPoints(company.id, pointScope),
     readMovements(company.id, { status: "IN_TRANSIT", take: 50, scope: pointScope }),
+    countPendingWriteOffs(company.id, pointScope),
   ]);
   // Сколько складов предприятие получило бы само (слайс IP). Считается по всему
   // предприятию, а не по участку: кнопка заводит склады на все точки сразу, и сотруднику
@@ -63,6 +66,12 @@ export default async function CompanyWarehousesPage({
       <header className="mb-6">
         <h1 className="text-[28px] font-bold tracking-[-0.02em] mb-1">{t("title")}</h1>
         <p className="text-muted text-sm">{t("subtitle")}</p>
+        <Link
+          href={`/${locale}/cabinet/companies/${company.id}/write-offs`}
+          className={`${ADMIN_BUTTON_SECONDARY} md:w-auto mt-4`}
+        >
+          {pendingActs > 0 ? t("writeOff.linkPending", { count: pendingActs }) : t("writeOff.link")}
+        </Link>
       </header>
 
       {!listed ? (

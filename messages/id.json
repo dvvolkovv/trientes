@@ -5382,6 +5382,20 @@
           "subject": "Ditambahkan ke {name}",
           "text": "🪙 Anda telah ditambahkan ke kartu koin “{name}” sebagai {role}."
         }
+      },
+      "writeOff": {
+        "pending": {
+          "subject": "Akta penghapusan No. {number} menunggu persetujuan",
+          "text": "Akta No. {number} untuk “{name}” menunggu persetujuan Anda. Barang berada dalam karantina sampai ada keputusan."
+        },
+        "approved": {
+          "subject": "Akta penghapusan No. {number} disetujui",
+          "text": "✅ Akta No. {number} untuk “{name}” disetujui: barang telah dihapuskan."
+        },
+        "rejected": {
+          "subject": "Akta penghapusan No. {number} ditolak",
+          "text": "❌ Akta No. {number} untuk “{name}” ditolak: barang dikembalikan ke tempatnya.\nAlasan: {reason}"
+        }
       }
     },
     "teamInvite": {
@@ -8123,17 +8137,20 @@
       "action": {
         "receive": "Terima",
         "shelf": "Letakkan di rak",
-        "recount": "Hitung ulang"
+        "recount": "Hitung ulang",
+        "writeoff": "Hapuskan"
       },
       "submit": {
         "receive": "Terima stok masuk",
         "shelf": "Pindahkan ke rak",
-        "recount": "Simpan jumlah"
+        "recount": "Simpan jumlah",
+        "writeoff": "Hapuskan"
       },
       "hint": {
         "receive": "Barang tiba di lokasi ini. Masukkan berapa banyak yang datang.",
         "shelf": "Pindahkan barang dari gudang ini ke rak tempat barang dijual.",
-        "recount": "Masukkan berapa banyak yang benar-benar Anda hitung. Hanya selisihnya yang dicatat, beserta alasan Anda."
+        "recount": "Masukkan jumlah yang benar-benar Anda hitung. Kelebihan dicatat sebagai koreksi dengan alasan Anda; kekurangan menjadi akta penghapusan yang disetujui oleh orang kedua.",
+        "writeoff": "Rusak, kedaluwarsa, hilang atau dikembalikan ke pemasok. Kekurangan, atau penghapusan senilai lebih dari €50, menunggu orang kedua — sampai saat itu barang berada dalam karantina dan tidak dijual."
       },
       "toShelf": "Ke rak",
       "lot": "Batch",
@@ -8144,7 +8161,27 @@
       "reason": "Alasan perbedaan",
       "error": {
         "recount_same": "Jumlahnya sama dengan catatan — tidak ada yang perlu diubah.",
-        "qty_invalid": "Masukkan kuantitas sebagai angka."
+        "qty_invalid": "Masukkan kuantitas sebagai angka.",
+        "reason_invalid": "Pilih alasan dari daftar.",
+        "note_required": "Jelaskan apa yang terjadi (minimal 3 karakter).",
+        "note_too_long": "Penjelasan terlalu panjang (maksimal 500 karakter).",
+        "supplier_required": "Pilih pemasok yang akan menerima barang kembali.",
+        "supplier_unknown": "Pemasok ini tidak ditemukan."
+      },
+      "quarantine": {
+        "title": "Dalam karantina: {qty}",
+        "row": "Akta penghapusan No. {number} · {qty} · {place}",
+        "hint": "Barang-barang ini tidak dijual sampai akta disetujui atau ditolak."
+      },
+      "writeOffs": "Akta penghapusan",
+      "writeReason": "Alasan",
+      "supplier": "Pemasok",
+      "noteRequired": "Penjelasan (wajib)",
+      "noteOptional": "Komentar (opsional)",
+      "pickReason": "Pilih alasan.",
+      "writeOffDone": {
+        "pending": "Akta No. {number} dibuat dan dikirim untuk disetujui. Barang berada dalam karantina.",
+        "done": "Akta No. {number} dibuat: telah dihapuskan."
       }
     }
   },
@@ -8555,6 +8592,21 @@
       "createdOverflow": "Gudang dibuat: {created}. Tidak dibuat karena batas: {overflow}.",
       "main": "Gudang utama",
       "shelf": "Rak · {point}"
+    },
+    "writeOff": {
+      "link": "Akta penghapusan",
+      "linkPending": "Akta penghapusan · menunggu persetujuan: {count}",
+      "reason": {
+        "damaged": "Rusak",
+        "expired": "Kedaluwarsa",
+        "recalled": "Batch ditarik",
+        "lost": "Hilang atau dicuri",
+        "shortage": "Kekurangan setelah penghitungan",
+        "own_use": "Dipakai oleh usaha",
+        "sample": "Sampel dan pencicipan",
+        "return_supplier": "Dikembalikan ke pemasok",
+        "other": "Lainnya"
+      }
     }
   },
   "loyalty": {
@@ -8923,7 +8975,10 @@
       "ACCOUNTING_PERIOD_CLOSED": "Bulan akuntansi ditutup",
       "ACCOUNTING_PERIOD_REOPENED": "Bulan akuntansi dibuka kembali",
       "CERTIFICATE_ISSUED": "Sertifikat hadiah diterbitkan",
-      "CERTIFICATE_CANCELLED": "Sertifikat hadiah dibatalkan"
+      "CERTIFICATE_CANCELLED": "Sertifikat hadiah dibatalkan",
+      "WRITE_OFF_CREATED": "Akta penghapusan dibuat",
+      "WRITE_OFF_APPROVED": "Akta penghapusan disetujui",
+      "WRITE_OFF_REJECTED": "Akta penghapusan ditolak"
     },
     "platformActor": "Keputusan Trientes"
   },
@@ -13915,7 +13970,9 @@
       "CRYPTO_CONVERSION": "Koin dikonversi",
       "CRYPTO_WITHDRAWAL": "Koin ditarik",
       "CERT_ISSUE": "Sertifikat hadiah diterbitkan",
-      "CERT_CANCEL": "Sertifikat hadiah dibatalkan"
+      "CERT_CANCEL": "Sertifikat hadiah dibatalkan",
+      "WRITE_OFF": "Akta penghapusan",
+      "WRITE_OFF_RETURN": "Penghapusan ditolak: barang dikembalikan"
     },
     "reason": {
       "revenue": "pendapatan",
@@ -13928,7 +13985,9 @@
       "crypto_out": "koin dipindahkan keluar",
       "cert_issue": "sertifikat terjual",
       "cert_redeem": "dibayar dengan sertifikat",
-      "cert_cancel": "saldo sertifikat dikembalikan"
+      "cert_cancel": "saldo sertifikat dikembalikan",
+      "write_off": "dihapuskan melalui akta",
+      "return_supplier": "dikembalikan ke pemasok"
     },
     "posting": {
       "line": "{debit} ← {credit}"
@@ -13946,7 +14005,9 @@
       "transfer_no_effect": "Kedua sisi adalah stok: akuntansi tidak berubah.",
       "cogs_via_sale": "Sudah dikeluarkan melalui harga pokok penjualan pada struk.",
       "cancelled": "Dibatalkan: pergerakan lawan yang sesuai memuat pencatatannya.",
-      "cost_unknown_lines": "Beberapa baris tidak memiliki harga pembelian yang diketahui — tidak ada yang dikeluarkan dari stok untuk baris-baris tersebut."
+      "cost_unknown_lines": "Beberapa baris tidak memiliki harga pembelian yang diketahui — tidak ada yang dikeluarkan dari stok untuk baris-baris tersebut.",
+      "write_off_pending": "Akta menunggu persetujuan: barang dalam karantina, belum menjadi kerugian.",
+      "write_off_returned": "Akta ditolak dan barang kembali: pencatatan tidak berubah."
     },
     "docs": {
       "heading": "Dokumen sumber",
@@ -15976,6 +16037,73 @@
       "purchase": "Toko",
       "class": "Kelas",
       "mark": "Lokasi"
+    }
+  },
+  "writeOffs": {
+    "title": "Akta penghapusan",
+    "subtitle": "Setiap penghapusan adalah akta bernomor dengan alasan dan biayanya. Kekurangan, atau akta dengan nilai lebih dari €50, disetujui oleh orang kedua; sampai saat itu barang dalam karantina.",
+    "pendingTitle": "Menunggu persetujuan",
+    "pendingEmpty": "Tidak ada yang menunggu persetujuan.",
+    "recentTitle": "Akta terbaru",
+    "recentEmpty": "Belum ada akta. Anda menghapuskan barang dari panel kontrol produk, tab “Stok”.",
+    "rowTitle": "No. {number} · {name}",
+    "valueUnknown": "biaya tidak diketahui",
+    "status": {
+      "PENDING": "Menunggu persetujuan · dalam karantina",
+      "DONE": "Sudah dihapuskan",
+      "REJECTED": "Ditolak · barang dikembalikan"
+    },
+    "actNumber": "Akta No. {number}",
+    "actTitle": "Akta penghapusan No. {number}",
+    "field": {
+      "product": "Produk",
+      "place": "Lokasi",
+      "lot": "Batch",
+      "qty": "Kuantitas",
+      "reason": "Alasan",
+      "supplier": "Pemasok",
+      "note": "Penjelasan",
+      "cost": "Biaya",
+      "author": "Disusun oleh",
+      "approvedBy": "Disetujui oleh",
+      "rejectedBy": "Ditolak oleh",
+      "decisionNote": "Catatan keputusan"
+    },
+    "costLine": "{unit} per unit · total {total}",
+    "removed": "akun dihapus",
+    "sole": "disetujui oleh satu orang, tidak ada orang kedua",
+    "autoApproved": "langsung dihapuskan: di bawah ambang persetujuan",
+    "hold": {
+      "shortage": "Kekurangan dikonfirmasi oleh orang kedua: barang hilang, dan orang lain harus melihat itu.",
+      "over_limit": "Nilai akta ini lebih dari €50 menurut biaya, sehingga orang kedua menyetujuinya.",
+      "cost_unknown": "Harga beli batch ini tidak dicantumkan, sehingga jumlahnya tidak dapat dicek terhadap ambang €50 — orang kedua menyetujuinya.",
+      "currency": "Harga beli dalam mata uang lain. Kami tidak mengonversi dengan kurs kami sendiri, sehingga orang kedua menyetujuinya."
+    },
+    "quarantineNote": "Sampai ada keputusan, barang tidak dijual. Persetujuan akan menghapusnya secara permanen; penolakan akan mengembalikannya ke tempat dan batch yang sama.",
+    "cannotDecide": {
+      "own": "Anda yang menyusun akta ini — orang lain dengan hak atas stok harus menyetujuinya.",
+      "rights": "Anda tidak memiliki hak untuk memutuskan penghapusan stok di lokasi ini."
+    },
+    "rejectedNote": "Akta ditolak: barang dikembalikan ke tempat asal pengambilannya.",
+    "doneSupplier": "Barang dikembalikan ke pemasok: dalam pembukuan ini mengurangi jumlah yang Anda hutang kepada mereka.",
+    "doneLoss": "Barang dihapuskan: dalam pembukuan ini merupakan kerugian sebesar harga pokok.",
+    "signAuthor": "Disusun oleh (tanda tangan)",
+    "signApprover": "Disetujui oleh (tanda tangan)",
+    "print": "Cetak akta",
+    "soleHint": "Tidak ada orang lain dengan hak atas stok, jadi Anda menyetujuinya sendiri — akta akan mencantumkannya.",
+    "decisionNote": "Catatan keputusan",
+    "approve": "Setujui penghapusan",
+    "reject": "Tolak dan kembalikan barang",
+    "rejectNeedsNote": "Untuk menolak, tuliskan alasannya (minimal 3 karakter): penyusun akan membacanya.",
+    "error": {
+      "failed": "Tidak dapat menyimpan. Coba lagi.",
+      "forbidden": "Anda tidak memiliki hak untuk melakukan ini.",
+      "own_write_off": "Anda yang menyusun akta ini — orang lain harus menyetujuinya.",
+      "already_decided": "Akta ini sudah diputuskan.",
+      "decision_note_required": "Tuliskan alasannya (minimal 3 karakter).",
+      "period_closed": "Bulan akta ini sudah ditutup dalam pembukuan — keputusan akan mengubahnya.",
+      "not_found": "Akta tidak ditemukan.",
+      "unauth": "Masuk lagi."
     }
   }
 }

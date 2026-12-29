@@ -36,11 +36,11 @@ describe("пульт товара: состояния", () => {
 describe("пульт товара: кнопки", () => {
   it("«на полку» — только у склада с годным остатком и при живой полке", () => {
     const store = place({ lots: [{ lotId: null, code: null, expiresAt: null, qty: 5, state: "live" }] });
-    expect(placeActions(store, { shelfCount: 1 })).toEqual(["receive", "shelf", "recount"]);
-    expect(placeActions(store, { shelfCount: 0 })).toEqual(["receive", "recount"]);
-    expect(placeActions(place({ kind: "SHELF", lots: store.lots }), { shelfCount: 2 })).toEqual(["receive", "recount"]);
+    expect(placeActions(store, { shelfCount: 1 })).toEqual(["receive", "shelf", "recount", "writeoff"]);
+    expect(placeActions(store, { shelfCount: 0 })).toEqual(["receive", "recount", "writeoff"]);
+    expect(placeActions(place({ kind: "SHELF", lots: store.lots }), { shelfCount: 2 })).toEqual(["receive", "recount", "writeoff"]);
     const expiredOnly = place({ lots: [{ lotId: null, code: null, expiresAt: null, qty: 5, state: "expired" }] });
-    expect(placeActions(expiredOnly, { shelfCount: 1 })).toEqual(["receive", "recount"]);
+    expect(placeActions(expiredOnly, { shelfCount: 1 })).toEqual(["receive", "recount", "writeoff"]);
   });
 });
 

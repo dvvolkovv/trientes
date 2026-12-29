@@ -45,6 +45,10 @@ const SEMANTIC = [
   "destructive-foreground",
   "popover",
   "popover-foreground",
+  // «Опасно» и «готово» — имена, которыми проза кабинета зовёт `down` и `up`. Их не было
+  // в теме, и 32 файла рисовали предупреждения обычным цветом (найдено слайсом JQ).
+  "danger",
+  "success",
 ];
 
 const PREFIXES = [

@@ -5382,6 +5382,20 @@
           "subject": "已加入 {name}",
           "text": "🪙 您已被添加到“{name}”代币卡片中，角色为 {role}。"
         }
+      },
+      "writeOff": {
+        "pending": {
+          "subject": "报废单第 {number} 号等待审批",
+          "text": "“{name}”的第 {number} 号报废单正在等待你审批。在作出决定前，商品将处于隔离状态。"
+        },
+        "approved": {
+          "subject": "报废单第 {number} 号已审批通过",
+          "text": "✅ “{name}”的第 {number} 号报废单已审批通过：商品已报废。"
+        },
+        "rejected": {
+          "subject": "报废单第 {number} 号已被驳回",
+          "text": "❌ “{name}”的第 {number} 号报废单已被驳回：商品已返回原位。\n原因：{reason}"
+        }
       }
     },
     "teamInvite": {
@@ -8123,17 +8137,20 @@
       "action": {
         "receive": "收货",
         "shelf": "上架",
-        "recount": "复点"
+        "recount": "复点",
+        "writeoff": "报废"
       },
       "submit": {
         "receive": "接收入库",
         "shelf": "移至货架",
-        "recount": "保存数量"
+        "recount": "保存数量",
+        "writeoff": "报废"
       },
       "hint": {
         "receive": "货物已到达该位置。请输入到货数量。",
         "shelf": "将商品从此仓库移至销售用货架。",
-        "recount": "请输入实际清点数量。系统只会记录差额及你的原因。"
+        "recount": "输入你实际清点到的数量。多出的部分将作为更正记录并附上你的原因说明；短缺的部分会生成报废单，由第二个人审批。",
+        "writeoff": "已损坏、已过期、丢失，或退回供应商。存在短缺，或报废金额超过 50 欧元时，将等待第二个人审批——在此之前，商品会被隔离，不参与销售。"
       },
       "toShelf": "到货架",
       "lot": "批次",
@@ -8144,7 +8161,27 @@
       "reason": "差异原因",
       "error": {
         "recount_same": "清点结果与记录一致——无需更改。",
-        "qty_invalid": "请将数量填写为数字。"
+        "qty_invalid": "请将数量填写为数字。",
+        "reason_invalid": "从列表中选择原因。",
+        "note_required": "说明发生了什么（至少 3 个字符）。",
+        "note_too_long": "说明过长（最多 500 个字符）。",
+        "supplier_required": "选择商品要退回的供应商。",
+        "supplier_unknown": "未找到该供应商。"
+      },
+      "quarantine": {
+        "title": "隔离中：{qty}",
+        "row": "报废单第 {number} 号 · {qty} · {place}",
+        "hint": "在报废单被审批通过或驳回前，这些商品将停止销售。"
+      },
+      "writeOffs": "报废单",
+      "writeReason": "原因",
+      "supplier": "供应商",
+      "noteRequired": "说明（必填）",
+      "noteOptional": "备注（可选）",
+      "pickReason": "请选择原因。",
+      "writeOffDone": {
+        "pending": "第 {number} 号报废单已创建并提交审批。商品已被隔离。",
+        "done": "第 {number} 号报废单已创建：商品已报废。"
       }
     }
   },
@@ -8555,6 +8592,21 @@
       "createdOverflow": "已创建仓库：{created}。因数量上限未创建：{overflow}。",
       "main": "主仓库",
       "shelf": "货架 · {point}"
+    },
+    "writeOff": {
+      "link": "报废单",
+      "linkPending": "报废单 · 等待审批：{count}",
+      "reason": {
+        "damaged": "损坏",
+        "expired": "过期",
+        "recalled": "批次召回",
+        "lost": "丢失或被盗",
+        "shortage": "盘点后短缺",
+        "own_use": "企业自用",
+        "sample": "样品与试吃",
+        "return_supplier": "退回供应商",
+        "other": "其他"
+      }
     }
   },
   "loyalty": {
@@ -8923,7 +8975,10 @@
       "ACCOUNTING_PERIOD_CLOSED": "会计月份已关闭",
       "ACCOUNTING_PERIOD_REOPENED": "会计月份已重新开启",
       "CERTIFICATE_ISSUED": "已发放礼品券",
-      "CERTIFICATE_CANCELLED": "已取消礼品券"
+      "CERTIFICATE_CANCELLED": "已取消礼品券",
+      "WRITE_OFF_CREATED": "已开具报废单",
+      "WRITE_OFF_APPROVED": "报废单已审批通过",
+      "WRITE_OFF_REJECTED": "报废单已被驳回"
     },
     "platformActor": "Trientes 决策"
   },
@@ -13915,7 +13970,9 @@
       "CRYPTO_CONVERSION": "币已兑换",
       "CRYPTO_WITHDRAWAL": "币已提走",
       "CERT_ISSUE": "已发放礼品券",
-      "CERT_CANCEL": "已取消礼品券"
+      "CERT_CANCEL": "已取消礼品券",
+      "WRITE_OFF": "报废单",
+      "WRITE_OFF_RETURN": "报废被驳回：货物已退回"
     },
     "reason": {
       "revenue": "收入",
@@ -13928,7 +13985,9 @@
       "crypto_out": "币转出",
       "cert_issue": "售出礼品券",
       "cert_redeem": "使用礼品券支付",
-      "cert_cancel": "礼品券余额已退回"
+      "cert_cancel": "礼品券余额已退回",
+      "write_off": "按报废单报废",
+      "return_supplier": "退回供应商"
     },
     "posting": {
       "line": "{debit} ← {credit}"
@@ -13946,7 +14005,9 @@
       "transfer_no_effect": "双方都是库存：会计记录不变。",
       "cogs_via_sale": "已通过小票中的销售成本核销。",
       "cancelled": "已取消：对应的逆向流水承载分录。",
-      "cost_unknown_lines": "有些分录行没有已知的购入价格——这些分录行均未做存货核销。"
+      "cost_unknown_lines": "有些分录行没有已知的购入价格——这些分录行均未做存货核销。",
+      "write_off_pending": "该报废单正等待审批：货物处于隔离状态，尚未计为损失。",
+      "write_off_returned": "该报废单已被驳回且货物已退回：会计核算不变。"
     },
     "docs": {
       "heading": "源单据",
@@ -15976,6 +16037,73 @@
       "purchase": "商店",
       "class": "课程",
       "mark": "地点"
+    }
+  },
+  "writeOffs": {
+    "title": "报废单",
+    "subtitle": "每一笔报废都是一张带有编号、原因及其成本的报废单。若发生短缺，或单据成本超过 €50，则须由第二人审批；在此之前，货物处于隔离状态。",
+    "pendingTitle": "等待审批",
+    "pendingEmpty": "当前没有等待审批的内容。",
+    "recentTitle": "最近的报废单",
+    "recentEmpty": "目前还没有报废单。你可以在商品控制面板的“库存”标签页执行报废操作。",
+    "rowTitle": "编号 {number} · {name}",
+    "valueUnknown": "成本未知",
+    "status": {
+      "PENDING": "等待审批 · 隔离中",
+      "DONE": "已报废",
+      "REJECTED": "已驳回 · 货物已退回"
+    },
+    "actNumber": "报废单编号 {number}",
+    "actTitle": "报废单编号 {number}",
+    "field": {
+      "product": "商品",
+      "place": "存放位置",
+      "lot": "批次",
+      "qty": "数量",
+      "reason": "原因",
+      "supplier": "供应商",
+      "note": "说明",
+      "cost": "成本",
+      "author": "制单人",
+      "approvedBy": "审批人",
+      "rejectedBy": "驳回人",
+      "decisionNote": "决策备注"
+    },
+    "costLine": "{unit} 每件 · 共计 {total}",
+    "removed": "账户已删除",
+    "sole": "由一人审批，未指定第二审批人",
+    "autoApproved": "直接报废：低于审批门槛",
+    "hold": {
+      "shortage": "短缺须由第二人确认：货物确实缺失，需要他人核实。",
+      "over_limit": "该报废单按成本计算超过 €50，因此须由第二人审批。",
+      "cost_unknown": "该批次的进货成本未填写，因此无法与 €50 门槛进行比对——需要第二人审批。",
+      "currency": "进货成本使用的是其他币种。我们不会按自定汇率折算，因此须由第二人审批。"
+    },
+    "quarantineNote": "在做出决定前，这些货物将暂停销售。若审批通过，则永久报废；若被驳回，则退回到原来的位置和批次。",
+    "cannotDecide": {
+      "own": "此单据由你拟制——必须由另一位拥有库存权限的人批准。",
+      "rights": "你没有权限在此地点决定报损。"
+    },
+    "rejectedNote": "单据已被驳回：货品已退回至其被取走的地点。",
+    "doneSupplier": "货品已退回供应商：在会计处理中，这会减少你对其的应付账款。",
+    "doneLoss": "货品已报损：在会计处理中，这将按成本计入损失。",
+    "signAuthor": "拟制人（签字）",
+    "signApprover": "批准人（签字）",
+    "print": "打印单据",
+    "soleHint": "没有其他拥有库存权限的人，因此由你自行批准——单据上会注明这一点。",
+    "decisionNote": "决定说明",
+    "approve": "批准报损",
+    "reject": "驳回并退回货品",
+    "rejectNeedsNote": "如要驳回，请说明原因（至少 3 个字符）：拟制人会看到。",
+    "error": {
+      "failed": "无法保存。请重试。",
+      "forbidden": "你没有权限执行此操作。",
+      "own_write_off": "此单据由你拟制——必须由另一人批准。",
+      "already_decided": "该单据已作出决定。",
+      "decision_note_required": "请说明原因（至少 3 个字符）。",
+      "period_closed": "该单据所属月份在会计中已结账——新的决定会改变已结账数据。",
+      "not_found": "未找到该单据。",
+      "unauth": "请重新登录。"
     }
   }
 }

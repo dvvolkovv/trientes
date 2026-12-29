@@ -5,6 +5,8 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useFormatter, useTranslations } from "next-intl";
 import { recordMovement, recountStock } from "@/app/actions/warehouses";
+import { createWriteOffAction } from "@/app/actions/write-offs";
+import { WRITE_OFF_REASONS } from "@/lib/warehouse/write-off";
 import { ADMIN_BUTTON, ADMIN_BUTTON_SECONDARY } from "@/lib/admin-ui";
 import {
   placeActions,
@@ -32,6 +34,9 @@ export function StockPult({
   canEdit,
   orderHref,
   warehousesHref,
+  suppliers,
+  quarantine,
+  writeOffsHref,
 }: {
   companyId: string;
   productId: string;
@@ -41,6 +46,10 @@ export function StockPult({
   canEdit: boolean;
   orderHref: string | null;
   warehousesHref: string;
+  suppliers: { id: string; name: string }[];
+  /** Акты этого товара, ждущие утверждения: товар в карантине (слайс JQ). */
+  quarantine: { id: string; number: number; qty: number; warehouseName: string | null; href: string }[];
+  writeOffsHref: string;
 }) {
   const t = useTranslations("cabinetProducts.pult");
   const tw = useTranslations("warehouses");
@@ -66,13 +75,31 @@ export function StockPult({
         </div>
         <div className={tile}>
           <p className="text-[12px] text-muted">{t("blocked")}</p>
-          <p className={`num text-2xl font-semibold ${totals.blocked > 0 ? "text-danger" : ""}`}>{totals.blocked}</p>
+          <p className={`num text-2xl font-semibold ${totals.blocked > 0 ? "text-down" : ""}`}>{totals.blocked}</p>
         </div>
         <div className={tile}>
           <p className="text-[12px] text-muted">{t("inTransit")}</p>
           <p className="num text-2xl font-semibold">{totals.inTransit}</p>
         </div>
       </div>
+
+      {quarantine.length > 0 ? (
+        <div className="rounded-lg border border-amber-500/40 p-3 space-y-1">
+          <p className="text-[13px] font-semibold">
+            {t("quarantine.title", { qty: quarantine.reduce((sum, q) => sum + q.qty, 0) })}
+          </p>
+          <ul className="text-[13px] space-y-1">
+            {quarantine.map((q) => (
+              <li key={q.id}>
+                <Link href={q.href} className="underline underline-offset-2">
+                  {t("quarantine.row", { number: q.number, qty: q.qty, place: q.warehouseName ?? "—" })}
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <p className="text-[12px] text-muted">{t("quarantine.hint")}</p>
+        </div>
+      ) : null}
 
       {transit.length > 0 ? (
         <ul className="text-[13px] space-y-1">
@@ -151,6 +178,7 @@ export function StockPult({
                     place={place}
                     shelves={shelves}
                     lotTracking={lotTracking}
+                    suppliers={suppliers}
                     onDone={() => setOpen(null)}
                   />
                 ) : null}
@@ -169,6 +197,9 @@ export function StockPult({
         <Link href={warehousesHref} className={`${ADMIN_BUTTON_SECONDARY} md:w-auto`}>
           {t("toWarehouses")}
         </Link>
+        <Link href={writeOffsHref} className={`${ADMIN_BUTTON_SECONDARY} md:w-auto`}>
+          {t("writeOffs")}
+        </Link>
       </div>
     </div>
   );
@@ -177,7 +208,7 @@ export function StockPult({
 function LotRow({ lot, date }: { lot: PultLot; date: (d: Date) => string }) {
   const t = useTranslations("cabinetProducts.pult");
   const tone =
-    lot.state === "expired" || lot.state === "recalled" ? "text-danger" : lot.state === "soon" ? "text-amber-500" : "text-muted";
+    lot.state === "expired" || lot.state === "recalled" ? "text-down" : lot.state === "soon" ? "text-amber-500" : "text-muted";
   return (
     <li className="flex justify-between gap-3 min-w-0">
       <span className="min-w-0 [overflow-wrap:anywhere]">
@@ -205,6 +236,7 @@ function ActionForm({
   place,
   shelves,
   lotTracking,
+  suppliers,
   onDone,
 }: {
   action: PultAction;
@@ -213,6 +245,7 @@ function ActionForm({
   place: PultPlace;
   shelves: PultPlace[];
   lotTracking: boolean;
+  suppliers: { id: string; name: string }[];
   onDone: () => void;
 }) {
   const t = useTranslations("cabinetProducts.pult");
@@ -224,8 +257,12 @@ function ActionForm({
   const [lotCode, setLotCode] = useState("");
   const [lotExpiresAt, setLotExpiresAt] = useState("");
   const [reason, setReason] = useState("");
+  const [writeReason, setWriteReason] = useState<string>("");
+  const [supplierId, setSupplierId] = useState(suppliers[0]?.id ?? "");
+  const [notice, setNotice] = useState<string | null>(null);
   const sellable = place.lots.filter((l) => sellableState(l.state) && l.qty > 0);
-  const lots = action === "shelf" ? sellable : place.lots;
+  const lots =
+    action === "shelf" ? sellable : action === "writeoff" ? place.lots.filter((l) => l.qty > 0) : place.lots;
   const [lotIndex, setLotIndex] = useState(0);
   const [shelfId, setShelfId] = useState(shelves.find((s) => s.warehouseId !== place.warehouseId)?.warehouseId ?? "");
 
@@ -236,8 +273,18 @@ function ActionForm({
   const submit = () =>
     start(async () => {
       setError(null);
-      let r: { ok: boolean; reason?: string };
-      if (action === "recount") {
+      let r: { ok: boolean; reason?: string; pending?: boolean; number?: number; writeOff?: { number: number; pending: boolean } };
+      if (action === "writeoff") {
+        r = await createWriteOffAction(companyId, {
+          productId,
+          warehouseId: place.warehouseId,
+          lotId: lot?.lotId ?? null,
+          reason: writeReason,
+          note: reason,
+          qty,
+          supplierId: writeReason === "return_supplier" ? supplierId || null : null,
+        });
+      } else if (action === "recount") {
         r = await recountStock(companyId, {
           productId,
           warehouseId: place.warehouseId,
@@ -264,6 +311,12 @@ function ActionForm({
       if (!r.ok) {
         const key = r.reason ?? "failed";
         setError(t.has(`error.${key}`) ? t(`error.${key}`) : tw.has(`error.${key}`) ? tw(`error.${key}`) : tw("error.failed"));
+        return;
+      }
+      const act = action === "writeoff" && r.number !== undefined ? { number: r.number, pending: Boolean(r.pending) } : r.writeOff;
+      if (act) {
+        setNotice(t(act.pending ? "writeOffDone.pending" : "writeOffDone.done", { number: act.number }));
+        router.refresh();
         return;
       }
       onDone();
@@ -322,9 +375,47 @@ function ActionForm({
         <input className={field} inputMode="decimal" value={qty} onChange={(e) => setQty(e.target.value)} />
       </label>
 
-      {action === "recount" ? (
+      {action === "writeoff" ? (
+        <div className="space-y-1">
+          <span className={label}>{t("writeReason")}</span>
+          <div className="flex flex-wrap gap-2">
+            {WRITE_OFF_REASONS.filter((k) => k !== "return_supplier" || suppliers.length > 0).map((k) => (
+              <button
+                key={k}
+                type="button"
+                aria-pressed={writeReason === k}
+                className={`min-h-11 rounded-full border px-3 text-[13px] ${
+                  writeReason === k ? "border-accent text-foreground bg-accent/10" : "border-hairline text-muted"
+                }`}
+                onClick={() => setWriteReason(k)}
+              >
+                {tw(`writeOff.reason.${k}`)}
+              </button>
+            ))}
+          </div>
+        </div>
+      ) : null}
+
+      {action === "writeoff" && writeReason === "return_supplier" ? (
         <label className="block space-y-1">
-          <span className={label}>{t("reason")}</span>
+          <span className={label}>{t("supplier")}</span>
+          <select className={field} value={supplierId} onChange={(e) => setSupplierId(e.target.value)}>
+            {suppliers.map((s) => (
+              <option key={s.id} value={s.id}>
+                {s.name}
+              </option>
+            ))}
+          </select>
+        </label>
+      ) : null}
+
+      {action === "recount" || action === "writeoff" ? (
+        <label className="block space-y-1">
+          <span className={label}>
+            {action === "writeoff"
+              ? t(writeReason === "other" || writeReason === "shortage" ? "noteRequired" : "noteOptional")
+              : t("reason")}
+          </span>
           <input className={field} value={reason} onChange={(e) => setReason(e.target.value)} />
         </label>
       ) : null}
@@ -332,12 +423,14 @@ function ActionForm({
       <button
         type="button"
         className={ADMIN_BUTTON}
-        disabled={pending || !qty.trim() || (action === "shelf" && !shelfId)}
+        disabled={pending || !qty.trim() || (action === "shelf" && !shelfId) || (action === "writeoff" && !writeReason) || Boolean(notice)}
         onClick={submit}
       >
         {t(`submit.${action}`)}
       </button>
-      {error ? <p className="text-[13px] text-danger">{error}</p> : null}
+      {action === "writeoff" && !writeReason ? <p className="text-[12px] text-muted">{t("pickReason")}</p> : null}
+      {error ? <p className="text-[13px] text-down">{error}</p> : null}
+      {notice ? <p className="text-[13px] text-up">{notice}</p> : null}
     </div>
   );
 }

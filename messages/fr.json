@@ -5382,6 +5382,20 @@
           "subject": "Ajouté à {name}",
           "text": "🪙 Vous avez été ajouté à la fiche « {name} » en tant que {role}."
         }
+      },
+      "writeOff": {
+        "pending": {
+          "subject": "Acte de dépréciation n° {number} en attente d’approbation",
+          "text": "L’acte n° {number} pour « {name} » est en attente de votre approbation. Les marchandises sont en quarantaine jusqu’à la décision."
+        },
+        "approved": {
+          "subject": "Acte de dépréciation n° {number} approuvé",
+          "text": "✅ L’acte n° {number} pour « {name} » est approuvé : les marchandises sont dépréciées."
+        },
+        "rejected": {
+          "subject": "Acte de dépréciation n° {number} rejeté",
+          "text": "❌ L’acte n° {number} pour « {name} » est rejeté : les marchandises ont été remises à leur place.\nRaison : {reason}"
+        }
       }
     },
     "teamInvite": {
@@ -8123,17 +8137,20 @@
       "action": {
         "receive": "Réceptionner",
         "shelf": "Mettre en rayon",
-        "recount": "Recompter"
+        "recount": "Recompter",
+        "writeoff": "Déprécier"
       },
       "submit": {
         "receive": "Réceptionner le stock entrant",
         "shelf": "Déplacer vers l’étagère",
-        "recount": "Enregistrer le comptage"
+        "recount": "Enregistrer le comptage",
+        "writeoff": "Déprécier"
       },
       "hint": {
         "receive": "Les marchandises sont arrivées à cet emplacement. Indiquez combien sont arrivées.",
         "shelf": "Déplacez des marchandises de cet entrepôt vers une étagère où elles sont vendues.",
-        "recount": "Indiquez combien vous avez réellement compté. Seule la différence est enregistrée, avec votre motif."
+        "recount": "Indiquez combien vous avez réellement compté. Un surplus est enregistré comme correction avec votre motif ; un manque devient un acte de dépréciation qu’une deuxième personne approuve.",
+        "writeoff": "Abîmé, périmé, manquant ou retourné au fournisseur. Un manque, ou une dépréciation d’une valeur de plus de 50 €, attend une deuxième personne — d’ici là les marchandises sont en quarantaine et ne sont pas vendues."
       },
       "toShelf": "Vers l’étagère",
       "lot": "Lot",
@@ -8144,7 +8161,27 @@
       "reason": "Motif de l’écart",
       "error": {
         "recount_same": "Le comptage correspond à l’enregistrement — rien à modifier.",
-        "qty_invalid": "Saisissez la quantité sous forme de nombre."
+        "qty_invalid": "Saisissez la quantité sous forme de nombre.",
+        "reason_invalid": "Choisissez une raison dans la liste.",
+        "note_required": "Expliquez ce qui s’est passé (au moins 3 caractères).",
+        "note_too_long": "L’explication est trop longue (jusqu’à 500 caractères).",
+        "supplier_required": "Choisissez le fournisseur vers lequel les marchandises sont renvoyées.",
+        "supplier_unknown": "Ce fournisseur est introuvable."
+      },
+      "quarantine": {
+        "title": "En quarantaine : {qty}",
+        "row": "Acte de dépréciation n° {number} · {qty} · {place}",
+        "hint": "Ces marchandises sont retirées de la vente jusqu’à ce que l’acte soit approuvé ou rejeté."
+      },
+      "writeOffs": "Actes de dépréciation",
+      "writeReason": "Raison",
+      "supplier": "Fournisseur",
+      "noteRequired": "Explication (obligatoire)",
+      "noteOptional": "Commentaire (facultatif)",
+      "pickReason": "Choisissez une raison.",
+      "writeOffDone": {
+        "pending": "Acte n° {number} créé et envoyé pour approbation. Les marchandises sont en quarantaine.",
+        "done": "Acte n° {number} créé : dépréciation effectuée."
       }
     }
   },
@@ -8555,6 +8592,21 @@
       "createdOverflow": "Entrepôts créés : {created}. Non créés en raison de la limite : {overflow}.",
       "main": "Entrepôt principal",
       "shelf": "Étagère · {point}"
+    },
+    "writeOff": {
+      "link": "Actes de dépréciation",
+      "linkPending": "Actes de dépréciation · en attente d’approbation : {count}",
+      "reason": {
+        "damaged": "Abîmé",
+        "expired": "Périmé",
+        "recalled": "Lot rappelé",
+        "lost": "Perdu ou volé",
+        "shortage": "Manque après inventaire",
+        "own_use": "Utilisé par l’entreprise",
+        "sample": "Échantillons et dégustations",
+        "return_supplier": "Retour au fournisseur",
+        "other": "Autre"
+      }
     }
   },
   "loyalty": {
@@ -8923,7 +8975,10 @@
       "ACCOUNTING_PERIOD_CLOSED": "Mois comptable clôturé",
       "ACCOUNTING_PERIOD_REOPENED": "Mois comptable rouvert",
       "CERTIFICATE_ISSUED": "Chèque cadeau émis",
-      "CERTIFICATE_CANCELLED": "Chèque cadeau annulé"
+      "CERTIFICATE_CANCELLED": "Chèque cadeau annulé",
+      "WRITE_OFF_CREATED": "Acte de dépréciation établi",
+      "WRITE_OFF_APPROVED": "Acte de dépréciation approuvé",
+      "WRITE_OFF_REJECTED": "Acte de dépréciation rejeté"
     },
     "platformActor": "Décision Trientes"
   },
@@ -13915,7 +13970,9 @@
       "CRYPTO_CONVERSION": "Coin converti",
       "CRYPTO_WITHDRAWAL": "Coin retiré",
       "CERT_ISSUE": "Chèque cadeau émis",
-      "CERT_CANCEL": "Chèque cadeau annulé"
+      "CERT_CANCEL": "Chèque cadeau annulé",
+      "WRITE_OFF": "Acte de dépréciation",
+      "WRITE_OFF_RETURN": "Dépréciation rejetée : marchandises retournées"
     },
     "reason": {
       "revenue": "revenu",
@@ -13928,7 +13985,9 @@
       "crypto_out": "coin sorti",
       "cert_issue": "chèque cadeau vendu",
       "cert_redeem": "paiement par chèque cadeau",
-      "cert_cancel": "solde du certificat restitué"
+      "cert_cancel": "solde du certificat restitué",
+      "write_off": "dépréciées par acte",
+      "return_supplier": "retournées au fournisseur"
     },
     "posting": {
       "line": "{debit} ← {credit}"
@@ -13946,7 +14005,9 @@
       "transfer_no_effect": "Les deux côtés sont du stock : la comptabilité ne change pas.",
       "cogs_via_sale": "Déjà sorti via le coût des marchandises vendues sur le ticket.",
       "cancelled": "Annulé : le mouvement opposé correspondant porte l’écriture.",
-      "cost_unknown_lines": "Certaines lignes n'ont pas de prix d'achat connu — aucun stock n'est sorti pour celles-ci."
+      "cost_unknown_lines": "Certaines lignes n'ont pas de prix d'achat connu — aucun stock n'est sorti pour celles-ci.",
+      "write_off_pending": "L’acte attend une approbation : les marchandises sont en quarantaine, pas encore une perte.",
+      "write_off_returned": "L’acte a été rejeté et les marchandises sont revenues : la comptabilité ne change pas."
     },
     "docs": {
       "heading": "Documents sources",
@@ -15976,6 +16037,73 @@
       "purchase": "Magasin",
       "class": "Cours",
       "mark": "Lieu"
+    }
+  },
+  "writeOffs": {
+    "title": "Actes de dépréciation",
+    "subtitle": "Chaque dépréciation est un acte numéroté avec un motif et son coût. Un manquant, ou un acte d’une valeur supérieure à 50 € au coût, est approuvé par une deuxième personne ; jusque-là les marchandises sont en quarantaine.",
+    "pendingTitle": "En attente d’approbation",
+    "pendingEmpty": "Rien n’est en attente d’approbation.",
+    "recentTitle": "Actes récents",
+    "recentEmpty": "Il n’y a pas encore d’actes. Vous dépréciez les marchandises depuis le panneau de contrôle du produit, onglet « Stock ».",
+    "rowTitle": "N° {number} · {name}",
+    "valueUnknown": "coût inconnu",
+    "status": {
+      "PENDING": "En attente d’approbation · en quarantaine",
+      "DONE": "Déprécié",
+      "REJECTED": "Rejeté · marchandises retournées"
+    },
+    "actNumber": "Acte n° {number}",
+    "actTitle": "Acte de dépréciation n° {number}",
+    "field": {
+      "product": "Produit",
+      "place": "Emplacement",
+      "lot": "Lot",
+      "qty": "Quantité",
+      "reason": "Motif",
+      "supplier": "Fournisseur",
+      "note": "Explication",
+      "cost": "Coût",
+      "author": "Établi par",
+      "approvedBy": "Approuvé par",
+      "rejectedBy": "Rejeté par",
+      "decisionNote": "Note de décision"
+    },
+    "costLine": "{unit} par unité · total {total}",
+    "removed": "compte supprimé",
+    "sole": "approuvé par une seule personne, il n’y avait pas de deuxième",
+    "autoApproved": "déprécié immédiatement : en dessous du seuil d’approbation",
+    "hold": {
+      "shortage": "Un manquant est confirmé par une deuxième personne : les marchandises sont absentes, et quelqu’un d’autre doit le constater.",
+      "over_limit": "L’acte vaut plus de 50 € au coût, donc une deuxième personne l’approuve.",
+      "cost_unknown": "Le prix d’achat de ce lot n’est pas indiqué, donc le montant ne peut pas être vérifié par rapport au seuil de 50 € — une deuxième personne l’approuve.",
+      "currency": "Le prix d’achat est dans une autre devise. Nous ne convertissons pas selon notre propre taux, donc une deuxième personne l’approuve."
+    },
+    "quarantineNote": "En attendant la décision les marchandises sont retirées de la vente. L’approbation les déprécie définitivement ; le rejet les renvoie au même emplacement et au même lot.",
+    "cannotDecide": {
+      "own": "Vous avez rédigé cet acte — une autre personne ayant des droits sur le stock doit l’approuver.",
+      "rights": "Vous n’avez pas le droit de décider des sorties de stock à cet endroit."
+    },
+    "rejectedNote": "L’acte a été refusé : les marchandises sont retournées à l’endroit d’où elles ont été prises.",
+    "doneSupplier": "Les marchandises sont retournées au fournisseur : en comptabilité, cela réduit ce que vous lui devez.",
+    "doneLoss": "Les marchandises sont passées en perte : en comptabilité, c’est une perte au coût.",
+    "signAuthor": "Rédigé par (signature)",
+    "signApprover": "Approuvé par (signature)",
+    "print": "Imprimer l’acte",
+    "soleHint": "Personne d’autre n’a de droits sur le stock, donc vous l’approuvez vous-même — l’acte l’indiquera.",
+    "decisionNote": "Note de décision",
+    "approve": "Approuver la sortie de stock",
+    "reject": "Refuser et retourner les marchandises",
+    "rejectNeedsNote": "Pour refuser, indiquez pourquoi (au moins 3 caractères) : l’auteur la lira.",
+    "error": {
+      "failed": "Enregistrement impossible. Réessayez.",
+      "forbidden": "Vous n’avez pas le droit de faire cela.",
+      "own_write_off": "Vous avez rédigé cet acte — une autre personne doit l’approuver.",
+      "already_decided": "L’acte a déjà été décidé.",
+      "decision_note_required": "Indiquez pourquoi (au moins 3 caractères).",
+      "period_closed": "Le mois de cet acte est clôturé en comptabilité — la décision le modifierait.",
+      "not_found": "L’acte est introuvable.",
+      "unauth": "Reconnectez-vous."
     }
   }
 }

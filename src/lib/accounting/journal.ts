@@ -15,6 +15,7 @@
  * - **кэшбэк проводкой не идёт**: начисления в проекте нет, кошелька платформы нет, и
  *   «вам начислено» было бы обещанием денег (BD, CK). Число стоит в сводке отчётности.
  */
+import { writeOffLedger } from "@/lib/warehouse/write-off";
 import type { LedgerAccount, LedgerDocKind, LedgerGap } from "@/lib/accounting/accounts";
 import { lineCost, type CostedLine } from "@/lib/warehouse/cost";
 
@@ -32,6 +33,8 @@ export type JournalPosting = {
     | "stock_in"
     | "stock_out"
     | "stock_adjust"
+    | "write_off"
+    | "return_supplier"
     | "crypto_in"
     | "crypto_out"
     | "cert_issue"
@@ -138,6 +141,16 @@ export type JournalMovement = {
   /** Поставщик, если приход пришёл по заказу (слайс BI). */
   supplierName: string | null;
   note: string | null;
+  /** Акт списания (слайс JQ): проводку решает его состояние. */
+  writeOff?: {
+    id: string;
+    number: number;
+    status: "PENDING" | "DONE" | "REJECTED";
+    reason: string;
+    unitCost: number | null;
+    costCurrency: string | null;
+    supplierName: string | null;
+  } | null;
 };
 
 /** Операция криптоучёта (слайс CR) в том виде, в каком её отдаёт книга. */
@@ -246,7 +259,46 @@ function saleDoc(sale: JournalSale, cancelled: boolean): JournalDoc {
   };
 }
 
+function writeOffDoc(move: JournalMovement): JournalDoc {
+  const w = move.writeOff!;
+  const returned = move.kind === "RECEIPT";
+  const unitCost = w.unitCost ?? move.unitCost;
+  const currency = w.costCurrency ?? move.costCurrency;
+  const value = unitCost === null || !currency ? null : round2(Math.abs(move.qty) * unitCost);
+  const postings: JournalPosting[] = [];
+  const gaps: LedgerGap[] = [];
+  const ledger = writeOffLedger({ status: w.status, reason: w.reason });
+  if (returned || ledger.kind === "returned") {
+    gaps.push("write_off_returned");
+  } else if (ledger.kind === "pending") {
+    gaps.push("write_off_pending");
+  } else if (value === null || value === 0) {
+    gaps.push("cost_unknown");
+  } else {
+    postings.push({
+      debit: ledger.kind === "supplier" ? "payable" : "inventoryDiff",
+      credit: "inventory",
+      amount: value,
+      currency: currency as string,
+      reason: ledger.kind === "supplier" ? "return_supplier" : "write_off",
+    });
+  }
+  return {
+    id: `move:${move.id}`,
+    kind: returned ? "WRITE_OFF_RETURN" : "WRITE_OFF",
+    number: `№ ${w.number}`,
+    at: move.createdAt,
+    currency: value === null ? null : currency,
+    amount: value,
+    party: w.reason === "return_supplier" ? (w.supplierName ?? move.fromName) : (move.fromName ?? move.toName),
+    ref: { movementId: move.id, productId: move.productId, productName: move.productName },
+    postings,
+    gaps,
+  };
+}
+
 function movementDoc(move: JournalMovement): JournalDoc {
+  if (move.writeOff) return writeOffDoc(move);
   const kind: LedgerDocKind =
     move.kind === "RECEIPT"
       ? "STOCK_IN"

@@ -5381,6 +5381,20 @@
           "subject": "Añadido a {name}",
           "text": "🪙 Has sido añadido a la tarjeta de moneda “{name}” como {role}."
         }
+      },
+      "writeOff": {
+        "pending": {
+          "subject": "El acta de baja n.º {number} espera aprobación",
+          "text": "El acta n.º {number} para “{name}” espera tu aprobación. La mercancía está en cuarentena hasta la decisión."
+        },
+        "approved": {
+          "subject": "Acta de baja n.º {number} aprobada",
+          "text": "✅ El acta n.º {number} para “{name}” está aprobada: la mercancía se ha dado de baja."
+        },
+        "rejected": {
+          "subject": "Acta de baja n.º {number} rechazada",
+          "text": "❌ El acta n.º {number} para “{name}” está rechazada: la mercancía ha vuelto a su sitio.\nMotivo: {reason}"
+        }
       }
     },
     "teamInvite": {
@@ -8122,17 +8136,20 @@
       "action": {
         "receive": "Recibir",
         "shelf": "Poner en un estante",
-        "recount": "Recontar"
+        "recount": "Recontar",
+        "writeoff": "Dar de baja"
       },
       "submit": {
         "receive": "Recibir existencias entrantes",
         "shelf": "Mover al estante",
-        "recount": "Guardar el recuento"
+        "recount": "Guardar el recuento",
+        "writeoff": "Dar de baja"
       },
       "hint": {
         "receive": "La mercancía llegó a esta ubicación. Indica cuántas unidades llegaron.",
         "shelf": "Mueve mercancía desde este almacén a un estante donde se vende.",
-        "recount": "Indica cuántas unidades contaste realmente. Solo se registra la diferencia, con tu motivo."
+        "recount": "Indica cuántas unidades contaste realmente. Un excedente se registra como corrección con tu motivo; una falta se convierte en un acta de baja que aprueba una segunda persona.",
+        "writeoff": "Dañado, caducado, faltante o que vuelve al proveedor. Una falta, o una baja por un valor superior a 50 €, espera a una segunda persona; hasta entonces la mercancía está en cuarentena y no se vende."
       },
       "toShelf": "Al estante",
       "lot": "Lote",
@@ -8143,7 +8160,27 @@
       "reason": "Motivo de la diferencia",
       "error": {
         "recount_same": "El recuento coincide con el registro; nada que cambiar.",
-        "qty_invalid": "Ingresa la cantidad como un número."
+        "qty_invalid": "Ingresa la cantidad como un número.",
+        "reason_invalid": "Elige un motivo de la lista.",
+        "note_required": "Explica qué pasó (al menos 3 caracteres).",
+        "note_too_long": "La explicación es demasiado larga (hasta 500 caracteres).",
+        "supplier_required": "Elige el proveedor al que vuelve la mercancía.",
+        "supplier_unknown": "No se encontró este proveedor."
+      },
+      "quarantine": {
+        "title": "En cuarentena: {qty}",
+        "row": "Acta de baja n.º {number} · {qty} · {place}",
+        "hint": "Esta mercancía está fuera de venta hasta que el acta se apruebe o se rechace."
+      },
+      "writeOffs": "Actas de baja",
+      "writeReason": "Motivo",
+      "supplier": "Proveedor",
+      "noteRequired": "Explicación (obligatoria)",
+      "noteOptional": "Comentario (opcional)",
+      "pickReason": "Elige un motivo.",
+      "writeOffDone": {
+        "pending": "Acta n.º {number} creada y enviada para aprobación. La mercancía está en cuarentena.",
+        "done": "Acta n.º {number} creada: dada de baja."
       }
     }
   },
@@ -8554,6 +8591,21 @@
       "createdOverflow": "Almacenes creados: {created}. No creados por el límite: {overflow}.",
       "main": "Almacén principal",
       "shelf": "Estantería · {point}"
+    },
+    "writeOff": {
+      "link": "Actas de baja",
+      "linkPending": "Actas de baja · en espera de aprobación: {count}",
+      "reason": {
+        "damaged": "Dañado",
+        "expired": "Caducado",
+        "recalled": "Lote retirado",
+        "lost": "Perdido o robado",
+        "shortage": "Falta tras un conteo",
+        "own_use": "Uso por parte del negocio",
+        "sample": "Muestras y degustaciones",
+        "return_supplier": "Devolución al proveedor",
+        "other": "Otro"
+      }
     }
   },
   "loyalty": {
@@ -8922,7 +8974,10 @@
       "ACCOUNTING_PERIOD_CLOSED": "Mes contable cerrado",
       "ACCOUNTING_PERIOD_REOPENED": "Mes contable reabierto",
       "CERTIFICATE_ISSUED": "Certificado de regalo emitido",
-      "CERTIFICATE_CANCELLED": "Certificado de regalo cancelado"
+      "CERTIFICATE_CANCELLED": "Certificado de regalo cancelado",
+      "WRITE_OFF_CREATED": "Acta de baja emitida",
+      "WRITE_OFF_APPROVED": "Acta de baja aprobada",
+      "WRITE_OFF_REJECTED": "Acta de baja rechazada"
     },
     "platformActor": "Decisión de Trientes"
   },
@@ -13914,7 +13969,9 @@
       "CRYPTO_CONVERSION": "Moneda convertida",
       "CRYPTO_WITHDRAWAL": "Moneda retirada",
       "CERT_ISSUE": "Certificado de regalo emitido",
-      "CERT_CANCEL": "Certificado de regalo cancelado"
+      "CERT_CANCEL": "Certificado de regalo cancelado",
+      "WRITE_OFF": "Acta de baja",
+      "WRITE_OFF_RETURN": "Acta rechazada: mercancía devuelta"
     },
     "reason": {
       "revenue": "ingresos",
@@ -13927,7 +13984,9 @@
       "crypto_out": "moneda retirada",
       "cert_issue": "certificado vendido",
       "cert_redeem": "pagado con un certificado",
-      "cert_cancel": "saldo del certificado devuelto"
+      "cert_cancel": "saldo del certificado devuelto",
+      "write_off": "dado de baja por acta",
+      "return_supplier": "devuelto al proveedor"
     },
     "posting": {
       "line": "{debit} ← {credit}"
@@ -13945,7 +14004,9 @@
       "transfer_no_effect": "Ambos lados son inventario: la contabilidad no cambia.",
       "cogs_via_sale": "Ya dado de baja mediante el coste de mercancías vendidas en el recibo.",
       "cancelled": "Cancelado: el movimiento de signo contrario correspondiente lleva el asiento.",
-      "cost_unknown_lines": "Algunas líneas no tienen precio de compra conocido — no se da de baja del inventario para esas."
+      "cost_unknown_lines": "Algunas líneas no tienen precio de compra conocido — no se da de baja del inventario para esas.",
+      "write_off_pending": "El acta espera aprobación: la mercancía está en cuarentena, aún no es una pérdida.",
+      "write_off_returned": "El acta fue rechazada y la mercancía volvió: la contabilidad no cambia."
     },
     "docs": {
       "heading": "Documentos fuente",
@@ -15974,6 +16035,73 @@
       "purchase": "Tienda",
       "class": "Clase",
       "mark": "Lugar"
+    }
+  },
+  "writeOffs": {
+    "title": "Actas de baja",
+    "subtitle": "Cada baja es un acta numerada con un motivo y su costo. Una falta, o un acta por más de 50 € de costo, la aprueba una segunda persona; hasta entonces la mercancía está en cuarentena.",
+    "pendingTitle": "Pendiente de aprobación",
+    "pendingEmpty": "Nada está esperando aprobación.",
+    "recentTitle": "Actas recientes",
+    "recentEmpty": "Aún no hay actas. Das de baja mercancía desde el panel de control de producto, pestaña «Existencias».",
+    "rowTitle": "N.º {number} · {name}",
+    "valueUnknown": "costo desconocido",
+    "status": {
+      "PENDING": "Pendiente de aprobación · en cuarentena",
+      "DONE": "Dado de baja",
+      "REJECTED": "Rechazada · mercancía devuelta"
+    },
+    "actNumber": "Acta n.º {number}",
+    "actTitle": "Acta de baja n.º {number}",
+    "field": {
+      "product": "Producto",
+      "place": "Lugar",
+      "lot": "Lote",
+      "qty": "Cantidad",
+      "reason": "Motivo",
+      "supplier": "Proveedor",
+      "note": "Explicación",
+      "cost": "Costo",
+      "author": "Elaborado por",
+      "approvedBy": "Aprobado por",
+      "rejectedBy": "Rechazado por",
+      "decisionNote": "Nota sobre la decisión"
+    },
+    "costLine": "{unit} por unidad · total {total}",
+    "removed": "cuenta eliminada",
+    "sole": "aprobado por una sola persona, no hubo segunda",
+    "autoApproved": "dado de baja de inmediato: por debajo del umbral de aprobación",
+    "hold": {
+      "shortage": "Una falta la confirma una segunda persona: la mercancía falta y alguien más tiene que comprobarlo.",
+      "over_limit": "El acta tiene un costo de más de 50 €, así que la aprueba una segunda persona.",
+      "cost_unknown": "No consta el precio de compra de este lote, así que no se puede comparar el importe con el umbral de 50 €: lo aprueba una segunda persona.",
+      "currency": "El precio de compra está en otra divisa. No convertimos con nuestro propio tipo de cambio, así que lo aprueba una segunda persona."
+    },
+    "quarantineNote": "Hasta la decisión la mercancía está fuera de venta. La aprobación la da de baja definitivamente; el rechazo la devuelve al mismo lugar y lote.",
+    "cannotDecide": {
+      "own": "Tú elaboraste este acta: otra persona con derechos de existencias tiene que aprobarla.",
+      "rights": "No tienes derecho a decidir sobre bajas en este lugar."
+    },
+    "rejectedNote": "El acta fue rechazada: la mercancía volvió al lugar de donde se tomó.",
+    "doneSupplier": "La mercancía volvió al proveedor: en contabilidad esto reduce lo que le debes.",
+    "doneLoss": "La mercancía está dada de baja: en contabilidad esto es una pérdida al costo.",
+    "signAuthor": "Elaborado por (firma)",
+    "signApprover": "Aprobado por (firma)",
+    "print": "Imprimir el acta",
+    "soleHint": "No hay nadie más con derechos de existencias, así que tú mismo la apruebas: el acta lo indicará.",
+    "decisionNote": "Nota de decisión",
+    "approve": "Aprobar la baja",
+    "reject": "Rechazar y devolver la mercancía",
+    "rejectNeedsNote": "Para rechazar, escribe el motivo (al menos 3 caracteres): el autor lo leerá.",
+    "error": {
+      "failed": "No se pudo guardar. Intenta de nuevo.",
+      "forbidden": "No tienes derecho a hacer esto.",
+      "own_write_off": "Tú elaboraste este acta: otra persona tiene que aprobarla.",
+      "already_decided": "El acta ya ha sido decidida.",
+      "decision_note_required": "Escribe el motivo (al menos 3 caracteres).",
+      "period_closed": "El mes de este acta está cerrado en contabilidad: la decisión lo cambiaría.",
+      "not_found": "El acta no se encuentra.",
+      "unauth": "Vuelve a iniciar sesión."
     }
   }
 }

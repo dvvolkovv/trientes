@@ -108,6 +108,10 @@ export const COMPANY_ACTIONS = [
   "MOVEMENT_RECORDED",
   "MOVEMENT_RECEIVED",
   "MOVEMENT_CANCELLED",
+  // Слайс JQ: акт списания — составлен, утверждён, отклонён (товар вернулся).
+  "WRITE_OFF_CREATED",
+  "WRITE_OFF_APPROVED",
+  "WRITE_OFF_REJECTED",
   "MEMBER_ADDED",
   "MEMBER_ROLE_SET",
   "MEMBER_POINTS_SET",

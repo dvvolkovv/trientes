@@ -90,7 +90,7 @@ export function sortPlaces(places: readonly PultPlace[]): PultPlace[] {
   return [...places].sort((a, b) => rank(a) - rank(b) || placeQty(b) - placeQty(a) || a.name.localeCompare(b.name));
 }
 
-export type PultAction = "receive" | "shelf" | "recount";
+export type PultAction = "receive" | "shelf" | "recount" | "writeoff";
 
 /**
  * Какие кнопки у места. Кнопка, которой нечего сделать, не рисуется (правило BI):
@@ -102,6 +102,9 @@ export function placeActions(place: PultPlace, ctx: { shelfCount: number }): Pul
   const sellable = place.lots.some((l) => sellableState(l.state) && l.qty > 0);
   if (place.kind !== "SHELF" && sellable && ctx.shelfCount > 0) actions.push("shelf");
   actions.push("recount");
+  // Списать можно любую партию с остатком — просроченную и отозванную как раз и списывают
+  // (слайс JQ).
+  if (place.lots.some((l) => l.qty > 0)) actions.push("writeoff");
   return actions;
 }
 

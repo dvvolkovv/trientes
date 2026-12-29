@@ -294,6 +294,8 @@ model User {
   supplyOrdersAssigned     SupplyOrder[]            @relation("SupplyOrderAssignee")
   supplyOrdersApprovals    SupplyOrder[]            @relation("SupplyOrderApprovalBy")
   supplyOrdersApproved     SupplyOrder[]            @relation("SupplyOrderApprovedBy")
+  writeOffsCreated         StockWriteOff[]          @relation("WriteOffAuthor")
+  writeOffsDecided         StockWriteOff[]          @relation("WriteOffDecider")
   supplyResponsible        SupplyResponsible[]
   supplyMessages           SupplyOrderMessage[]     @relation("SupplyMessageAuthor")
   payLinksSet              CompanyPayLink[]         @relation("PayLinkInstaller")
@@ -1445,6 +1447,9 @@ model Company {
   /// Сквозная нумерация подарочных сертификатов (слайс IU).
   certSeq          Int                     @default(0)
   giftCertificates GiftCertificate[]
+  /// Сквозная нумерация актов списания (слайс JQ).
+  writeOffSeq      Int                     @default(0)
+  writeOffs        StockWriteOff[]
   passes           Pass[]                  @relation("PassIssuer")
   reviews          ProductReview[]         @relation("CompanyReviews")
   questionAnswers  ProductQuestionAnswer[] @relation("CompanyQuestionAnswers")
@@ -3142,11 +3147,12 @@ enum ProductKind {
 }
 
 model Product {
-  id   String  @id @default(cuid())
-  slug String  @unique
+  id        String          @id @default(cuid())
+  writeOffs StockWriteOff[]
+  slug      String          @unique
   /// EAN-13 или EAN-8 с проверенной контрольной цифрой (`parseGtin`). Null — товар без
   /// упаковки: услуга, развес, ручная работа.
-  gtin String? @unique
+  gtin      String?         @unique
 
   /// Тип позиции. Умолчание — товар: все паспорта, заведённые до слайса DG, описывают
   /// вещь в штуках, и переносить их в другой тип значило бы угадывать за продавца.
@@ -3784,9 +3790,10 @@ enum StockVisibility {
 }
 
 model Warehouse {
-  id        String        @id @default(cuid())
+  id        String          @id @default(cuid())
+  writeOffs StockWriteOff[]
   companyId String
-  company   Company       @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  company   Company         @relation(fields: [companyId], references: [id], onDelete: Cascade)
   kind      WarehouseKind
   name      String
 
@@ -3870,11 +3877,12 @@ model StockBalance {
 /// продавцов одной вещи партии разные. Поле одно (`code`) — «партия или серия, как её
 /// называет производитель»: два кода на одну строку дали бы два разных опознания.
 model ProductLot {
-  id        String  @id @default(cuid())
+  id        String          @id @default(cuid())
+  writeOffs StockWriteOff[]
   companyId String
-  company   Company @relation("CompanyProductLots", fields: [companyId], references: [id], onDelete: Cascade)
+  company   Company         @relation("CompanyProductLots", fields: [companyId], references: [id], onDelete: Cascade)
   productId String
-  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+  product   Product         @relation(fields: [productId], references: [id], onDelete: Cascade)
 
   code String
 
@@ -3985,6 +3993,11 @@ model StockMovement {
   lotId String?
   lot   ProductLot? @relation(fields: [lotId], references: [id], onDelete: SetNull)
 
+  /// Акт списания (слайс JQ): расход по акту и встречный приход при отказе. Журнал
+  /// проводок решает по самому акту — пока он ждёт утверждения, расхода в учёте нет.
+  writeOffId String?
+  writeOff   StockWriteOff? @relation("WriteOffMovements", fields: [writeOffId], references: [id], onDelete: SetNull)
+
   createdById String?
   createdBy   User?   @relation("StockMovementAuthor", fields: [createdById], references: [id], onDelete: SetNull)
 
@@ -3998,6 +4011,62 @@ model StockMovement {
   /// расхождение всплыло первым же `migrate diff` (он предлагал его снести).
   @@index([saleId])
   @@index([lotId])
+  @@index([writeOffId])
+}
+
+/// Акт списания (слайс JQ). Документ, а не поправка: у него номер, причина из закрытого
+/// списка, себестоимость снимком и решение второго человека. Товар уходит из продаж в
+/// миг составления акта — это и есть карантин: продать его нельзя, а расходом в учёте он
+/// станет только после утверждения. Отказ возвращает товар встречным приходом.
+model StockWriteOff {
+  id        String  @id @default(cuid())
+  companyId String
+  company   Company @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  number    Int
+
+  productId   String
+  product     Product     @relation(fields: [productId], references: [id], onDelete: Cascade)
+  warehouseId String?
+  warehouse   Warehouse?  @relation(fields: [warehouseId], references: [id], onDelete: SetNull)
+  lotId       String?
+  lot         ProductLot? @relation(fields: [lotId], references: [id], onDelete: SetNull)
+
+  qty        Decimal   @db.Decimal(18, 3)
+  /// Ключ из `WRITE_OFF_REASONS` (`src/lib/warehouse/write-off.ts`).
+  reason     String
+  reasonNote String?   @db.Text
+  supplierId String?
+  supplier   Supplier? @relation(fields: [supplierId], references: [id], onDelete: SetNull)
+
+  /// Себестоимость партии на миг акта (слайс HI) — снимок, как строка чека.
+  unitCost     Decimal? @db.Decimal(18, 6)
+  costCurrency String?
+
+  status       WriteOffStatus @default(PENDING)
+  /// Почему акт ждал утверждения: `shortage`, `over_limit`, `cost_unknown`, `currency`.
+  holdReason   String?
+  createdById  String?
+  createdBy    User?          @relation("WriteOffAuthor", fields: [createdById], references: [id], onDelete: SetNull)
+  decidedById  String?
+  decidedBy    User?          @relation("WriteOffDecider", fields: [decidedById], references: [id], onDelete: SetNull)
+  decidedAt    DateTime?
+  decisionNote String?        @db.Text
+  /// Утверждено тем же человеком, потому что второго с правом не было (приём AP).
+  soleSignOff  Boolean        @default(false)
+
+  movements StockMovement[] @relation("WriteOffMovements")
+
+  createdAt DateTime @default(now())
+
+  @@unique([companyId, number])
+  @@index([companyId, status])
+  @@index([productId])
+}
+
+enum WriteOffStatus {
+  PENDING
+  DONE
+  REJECTED
 }
 
 enum OfferStatus {
@@ -4569,9 +4638,10 @@ model PromoClick {
 /// запись-контакт без портала вовсе. Приглашение ссылкой заводило бы `Company` в обход
 /// очереди модерации.
 model Supplier {
-  id        String  @id @default(cuid())
+  id        String          @id @default(cuid())
+  writeOffs StockWriteOff[]
   companyId String
-  company   Company @relation("SupplierOwner", fields: [companyId], references: [id], onDelete: Cascade)
+  company   Company         @relation("SupplierOwner", fields: [companyId], references: [id], onDelete: Cascade)
 
   name String
 

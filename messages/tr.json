@@ -5382,6 +5382,20 @@
           "subject": "{name} kartına eklendiniz",
           "text": "🪙 “{name}” coin kartına {role} olarak eklendiniz."
         }
+      },
+      "writeOff": {
+        "pending": {
+          "subject": "No. {number} tasfiye tutanağı onay bekliyor",
+          "text": "“{name}” için No. {number} tutanak onayınızı bekliyor. Karar verilene kadar ürünler karantinadadır."
+        },
+        "approved": {
+          "subject": "No. {number} tasfiye tutanağı onaylandı",
+          "text": "✅ “{name}” için No. {number} tutanak onaylandı: ürünler tasfiye edildi."
+        },
+        "rejected": {
+          "subject": "No. {number} tasfiye tutanağı reddedildi",
+          "text": "❌ “{name}” için No. {number} tutanak reddedildi: ürünler yerlerine geri döndü.\nNeden: {reason}"
+        }
       }
     },
     "teamInvite": {
@@ -8123,17 +8137,20 @@
       "action": {
         "receive": "Teslim al",
         "shelf": "Rafa koy",
-        "recount": "Tekrar say"
+        "recount": "Tekrar say",
+        "writeoff": "Tasfiye et"
       },
       "submit": {
         "receive": "Gelen stoğu teslim al",
         "shelf": "Rafa taşı",
-        "recount": "Sayımı kaydet"
+        "recount": "Sayımı kaydet",
+        "writeoff": "Tasfiye et"
       },
       "hint": {
         "receive": "Ürünler bu yere ulaştı. Kaç adet geldiğini girin.",
         "shelf": "Ürünleri bu depodan, satıldıkları bir rafa taşıyın.",
-        "recount": "Gerçekte kaç adet saydığınızı girin. Yalnızca fark, belirttiğiniz nedenle birlikte kaydedilir."
+        "recount": "Gerçekte kaç adet saydığınızı girin. Fazlalık, nedeninizle birlikte bir düzeltme olarak kaydedilir; eksik çıkarsa, ikinci bir kişinin onaylayacağı bir tasfiye tutanağına dönüşür.",
+        "writeoff": "Hasarlı, son kullanma tarihi geçmiş, kayıp ya da tedarikçiye geri giden ürünler. Bir eksik sayım ya da 50 €’dan daha yüksek bir tasfiye tutanağı ikinci bir kişiyi bekler — o zamana kadar ürünler karantinadadır ve satılmaz."
       },
       "toShelf": "Rafa",
       "lot": "Parti",
@@ -8144,7 +8161,27 @@
       "reason": "Farkın nedeni",
       "error": {
         "recount_same": "Sayım kayıtla aynı — değiştirilecek bir şey yok.",
-        "qty_invalid": "Miktarı bir sayı olarak girin."
+        "qty_invalid": "Miktarı bir sayı olarak girin.",
+        "reason_invalid": "Listeden bir neden seçin.",
+        "note_required": "Ne olduğunu açıklayın (en az 3 karakter).",
+        "note_too_long": "Açıklama çok uzun (en fazla 500 karakter).",
+        "supplier_required": "Ürünlerin geri gideceği tedarikçiyi seçin.",
+        "supplier_unknown": "Bu tedarikçi bulunamadı."
+      },
+      "quarantine": {
+        "title": "Karantinada: {qty}",
+        "row": "No. {number} tasfiye tutanağı · {qty} · {place}",
+        "hint": "Bu ürünler, tutanak onaylanana veya reddedilene kadar satış dışıdır."
+      },
+      "writeOffs": "Tasfiye tutanakları",
+      "writeReason": "Neden",
+      "supplier": "Tedarikçi",
+      "noteRequired": "Açıklama (zorunlu)",
+      "noteOptional": "Yorum (isteğe bağlı)",
+      "pickReason": "Bir neden seçin.",
+      "writeOffDone": {
+        "pending": "No. {number} tutanak oluşturuldu ve onaya gönderildi. Ürünler karantinadadır.",
+        "done": "No. {number} tutanak oluşturuldu: tasfiye edildi."
       }
     }
   },
@@ -8555,6 +8592,21 @@
       "createdOverflow": "Oluşturulan depolar: {created}. Sınır nedeniyle oluşturulamayanlar: {overflow}.",
       "main": "Ana depo",
       "shelf": "Raf · {point}"
+    },
+    "writeOff": {
+      "link": "Tasfiye tutanakları",
+      "linkPending": "Tasfiye tutanakları · onay bekleyen: {count}",
+      "reason": {
+        "damaged": "Hasarlı",
+        "expired": "Son kullanma tarihi geçmiş",
+        "recalled": "Parti geri çağrıldı",
+        "lost": "Kayıp veya çalınmış",
+        "shortage": "Sayım sonrası eksik",
+        "own_use": "İşletme tarafından kullanıldı",
+        "sample": "Numune ve tadımlar",
+        "return_supplier": "Tedarikçiye iade",
+        "other": "Diğer"
+      }
     }
   },
   "loyalty": {
@@ -8923,7 +8975,10 @@
       "ACCOUNTING_PERIOD_CLOSED": "Muhasebe ayı kapatıldı",
       "ACCOUNTING_PERIOD_REOPENED": "Muhasebe ayı yeniden açıldı",
       "CERTIFICATE_ISSUED": "Hediye sertifikası verildi",
-      "CERTIFICATE_CANCELLED": "Hediye sertifikası iptal edildi"
+      "CERTIFICATE_CANCELLED": "Hediye sertifikası iptal edildi",
+      "WRITE_OFF_CREATED": "Tasfiye tutanağı düzenlendi",
+      "WRITE_OFF_APPROVED": "Tasfiye tutanağı onaylandı",
+      "WRITE_OFF_REJECTED": "Tasfiye tutanağı reddedildi"
     },
     "platformActor": "Trientes kararı"
   },
@@ -13915,7 +13970,9 @@
       "CRYPTO_CONVERSION": "Coin dönüştürüldü",
       "CRYPTO_WITHDRAWAL": "Coin çekildi",
       "CERT_ISSUE": "Hediye sertifikası verildi",
-      "CERT_CANCEL": "Hediye sertifikası iptal edildi"
+      "CERT_CANCEL": "Hediye sertifikası iptal edildi",
+      "WRITE_OFF": "Stoktan düşme tutanağı",
+      "WRITE_OFF_RETURN": "Stoktan düşme reddedildi: ürünler iade edildi"
     },
     "reason": {
       "revenue": "gelir",
@@ -13928,7 +13985,9 @@
       "crypto_out": "coin çıkışı",
       "cert_issue": "sertifika satıldı",
       "cert_redeem": "sertifika ile ödendi",
-      "cert_cancel": "sertifika bakiyesi iade edildi"
+      "cert_cancel": "sertifika bakiyesi iade edildi",
+      "write_off": "tutanakla stoktan düşüldü",
+      "return_supplier": "tedarikçiye iade edildi"
     },
     "posting": {
       "line": "{debit} ← {credit}"
@@ -13946,7 +14005,9 @@
       "transfer_no_effect": "Her iki taraf da envanterdir: muhasebe değişmez.",
       "cogs_via_sale": "Zaten fişte satılan malın maliyetiyle düşüldü.",
       "cancelled": "İptal edildi: karşı yönlü hareket kaydı taşır.",
-      "cost_unknown_lines": "Bazı satırların bilinen bir satın alma fiyatı yoktur — bunlar için envanterden herhangi bir düşüm yapılmaz."
+      "cost_unknown_lines": "Bazı satırların bilinen bir satın alma fiyatı yoktur — bunlar için envanterden herhangi bir düşüm yapılmaz.",
+      "write_off_pending": "Tutanak onay bekliyor: ürünler karantinada, henüz zarar yazılmadı.",
+      "write_off_returned": "Tutanak reddedildi ve ürünler geri geldi: muhasebe değişmez."
     },
     "docs": {
       "heading": "Kaynak belgeler",
@@ -15976,6 +16037,73 @@
       "purchase": "Mağaza",
       "class": "Ders",
       "mark": "Yer"
+    }
+  },
+  "writeOffs": {
+    "title": "Stoktan düşme tutanakları",
+    "subtitle": "Her stoktan düşme, gerekçesi ve maliyeti olan numaralı bir tutanaktır. Bir eksik, ya da maliyeti 50 €’yu aşan bir tutanak, ikinci bir kişi tarafından onaylanır; o zamana kadar ürünler karantinadadır.",
+    "pendingTitle": "Onay bekleyenler",
+    "pendingEmpty": "Onay bekleyen hiçbir şey yok.",
+    "recentTitle": "Son tutanaklar",
+    "recentEmpty": "Henüz hiç tutanak yok. Ürünleri ürün kontrol panelindeki “Stok” sekmesinden stoktan düşersiniz.",
+    "rowTitle": "No. {number} · {name}",
+    "valueUnknown": "maliyet bilinmiyor",
+    "status": {
+      "PENDING": "Onay bekliyor · karantinada",
+      "DONE": "Stoktan düşüldü",
+      "REJECTED": "Reddedildi · ürünler iade edildi"
+    },
+    "actNumber": "Tutanak No. {number}",
+    "actTitle": "Stoktan düşme tutanağı No. {number}",
+    "field": {
+      "product": "Ürün",
+      "place": "Yer",
+      "lot": "Parti",
+      "qty": "Miktar",
+      "reason": "Gerekçe",
+      "supplier": "Tedarikçi",
+      "note": "Açıklama",
+      "cost": "Maliyet",
+      "author": "Tutanağı düzenleyen",
+      "approvedBy": "Onaylayan",
+      "rejectedBy": "Reddeden",
+      "decisionNote": "Karar notu"
+    },
+    "costLine": "Birim başına {unit} · toplam {total}",
+    "removed": "hesap kaldırıldı",
+    "sole": "tek kişi tarafından onaylandı, ikinci yoktu",
+    "autoApproved": "hemen stoktan düşüldü: onay eşiğinin altında",
+    "hold": {
+      "shortage": "Bir eksik, ikinci bir kişi tarafından onaylanır: ürünler yoktur ve bunu başka birinin görmesi gerekir.",
+      "over_limit": "Tutanağın maliyeti 50 €’dan yüksek, bu yüzden ikinci bir kişi onaylar.",
+      "cost_unknown": "Bu partinin alış fiyatı belirtilmemiş, bu yüzden tutar 50 € eşiğiyle karşılaştırılamaz — ikinci bir kişi onaylar.",
+      "currency": "Alış fiyatı başka bir para biriminde. Kendi kurumuzdan çevirmiyoruz, bu yüzden ikinci bir kişi onaylar."
+    },
+    "quarantineNote": "Karar verilene kadar ürünler satıştan kalkar. Onay, onları kesin olarak stoktan düşer; ret, onları aynı yere ve partiye geri gönderir.",
+    "cannotDecide": {
+      "own": "Bu tutanağı siz düzenlediniz — stok haklarına sahip başka bir kişinin bunu onaylaması gerekiyor.",
+      "rights": "Bu yerde silme işlemleri hakkında karar verme hakkınız yok."
+    },
+    "rejectedNote": "Tutanak reddedildi: ürünler alındıkları yere geri döndü.",
+    "doneSupplier": "Ürünler tedarikçiye geri gitti: muhasebede bu, onlara olan borcunuzu azaltır.",
+    "doneLoss": "Ürünler silindi: muhasebede bu, maliyet bedeli üzerinden bir zarardır.",
+    "signAuthor": "Düzenleyen (imza)",
+    "signApprover": "Onaylayan (imza)",
+    "print": "Tutanağı yazdır",
+    "soleHint": "Stok haklarına sahip başka kimse yok, bu yüzden kendiniz onaylıyorsunuz — tutanakta böyle yazacak.",
+    "decisionNote": "Karar notu",
+    "approve": "Silme işlemini onayla",
+    "reject": "Reddet ve ürünleri geri gönder",
+    "rejectNeedsNote": "Reddetmek için nedenini yazın (en az 3 karakter): yazar bunu okuyacak.",
+    "error": {
+      "failed": "Kaydedilemedi. Tekrar deneyin.",
+      "forbidden": "Bunu yapma hakkınız yok.",
+      "own_write_off": "Bu tutanağı siz düzenlediniz — başka bir kişinin bunu onaylaması gerekiyor.",
+      "already_decided": "Tutanak hakkında zaten karar verilmiş.",
+      "decision_note_required": "Nedenini yazın (en az 3 karakter).",
+      "period_closed": "Bu tutanağın ait olduğu ay muhasebede kapatılmış — karar bunu değiştirecekti.",
+      "not_found": "Tutanak bulunamadı.",
+      "unauth": "Tekrar oturum açın."
     }
   }
 }

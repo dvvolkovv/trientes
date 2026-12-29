@@ -5382,6 +5382,20 @@
           "subject": "Pridané do {name}",
           "text": "🪙 Boli ste pridaný do karty mince „{name}“ ako {role}."
         }
+      },
+      "writeOff": {
+        "pending": {
+          "subject": "Inventúrny odpis č. {number} čaká na schválenie",
+          "text": "Inventúrny odpis č. {number} pre „{name}“ čaká na vaše schválenie. Tovar je do rozhodnutia v karanténe."
+        },
+        "approved": {
+          "subject": "Inventúrny odpis č. {number} schválený",
+          "text": "✅ Inventúrny odpis č. {number} pre „{name}“ je schválený: tovar je odpísaný."
+        },
+        "rejected": {
+          "subject": "Inventúrny odpis č. {number} zamietnutý",
+          "text": "❌ Inventúrny odpis č. {number} pre „{name}“ je zamietnutý: tovar sa vrátil na svoje miesto.\nDôvod: {reason}"
+        }
       }
     },
     "teamInvite": {
@@ -8123,17 +8137,20 @@
       "action": {
         "receive": "Prijať",
         "shelf": "Uložiť na policu",
-        "recount": "Prepočítať"
+        "recount": "Prepočítať",
+        "writeoff": "Odpísať"
       },
       "submit": {
         "receive": "Prijať dodané zásoby",
         "shelf": "Presunúť na policu",
-        "recount": "Uložiť počet"
+        "recount": "Uložiť počet",
+        "writeoff": "Odpísať"
       },
       "hint": {
         "receive": "Tovar dorazil na toto miesto. Zadajte, koľko prišlo.",
         "shelf": "Presuňte tovar z tohto skladu na policu, kde sa predáva.",
-        "recount": "Zadajte, koľko ste v skutočnosti napočítali. Zaznamená sa len rozdiel spolu s vaším dôvodom."
+        "recount": "Zadajte, koľko ste v skutočnosti spočítali. Prebytok sa zaeviduje ako oprava s vaším dôvodom; manko sa zmení na inventúrny odpis, ktorý schvaľuje druhá osoba.",
+        "writeoff": "Poškodený, expirovaný, chýbajúci tovar alebo tovar vracaný dodávateľovi. Manko alebo odpis v hodnote nad 50 € čaká na druhú osobu — dovtedy je tovar v karanténe a nepredáva sa."
       },
       "toShelf": "Na policu",
       "lot": "Šarža",
@@ -8144,7 +8161,27 @@
       "reason": "Dôvod rozdielu",
       "error": {
         "recount_same": "Počet sa zhoduje so záznamom — nič netreba meniť.",
-        "qty_invalid": "Zadajte množstvo ako číslo."
+        "qty_invalid": "Zadajte množstvo ako číslo.",
+        "reason_invalid": "Vyberte dôvod zo zoznamu.",
+        "note_required": "Vysvetlite, čo sa stalo (aspoň 3 znaky).",
+        "note_too_long": "Vysvetlenie je príliš dlhé (maximálne 500 znakov).",
+        "supplier_required": "Vyberte dodávateľa, ktorému sa tovar vracia.",
+        "supplier_unknown": "Tohto dodávateľa sa nepodarilo nájsť."
+      },
+      "quarantine": {
+        "title": "V karanténe: {qty}",
+        "row": "Inventúrny odpis č. {number} · {qty} · {place}",
+        "hint": "Tento tovar je mimo predaja, kým nebude odpis schválený alebo zamietnutý."
+      },
+      "writeOffs": "Inventúrne odpisy",
+      "writeReason": "Dôvod",
+      "supplier": "Dodávateľ",
+      "noteRequired": "Vysvetlenie (povinné)",
+      "noteOptional": "Komentár (nepovinné)",
+      "pickReason": "Vyberte dôvod.",
+      "writeOffDone": {
+        "pending": "Inventúrny odpis č. {number} vytvorený a odoslaný na schválenie. Tovar je v karanténe.",
+        "done": "Inventúrny odpis č. {number} vytvorený: odpísané."
       }
     }
   },
@@ -8555,6 +8592,21 @@
       "createdOverflow": "Vytvorené sklady: {created}. Nevytvorené kvôli limitu: {overflow}.",
       "main": "Hlavný sklad",
       "shelf": "Polica · {point}"
+    },
+    "writeOff": {
+      "link": "Inventúrne odpisy",
+      "linkPending": "Inventúrne odpisy · čakajú na schválenie: {count}",
+      "reason": {
+        "damaged": "Poškodený",
+        "expired": "Expirovaný",
+        "recalled": "Stiahnutie šarže",
+        "lost": "Stratený alebo odcudzený",
+        "shortage": "Manko po inventúre",
+        "own_use": "Použité firmou",
+        "sample": "Vzorky a ochutnávky",
+        "return_supplier": "Vrátenie dodávateľovi",
+        "other": "Iné"
+      }
     }
   },
   "loyalty": {
@@ -8923,7 +8975,10 @@
       "ACCOUNTING_PERIOD_CLOSED": "Účtovný mesiac uzavretý",
       "ACCOUNTING_PERIOD_REOPENED": "Účtovný mesiac znovu otvorený",
       "CERTIFICATE_ISSUED": "Vydaný darčekový poukaz",
-      "CERTIFICATE_CANCELLED": "Zrušený darčekový poukaz"
+      "CERTIFICATE_CANCELLED": "Zrušený darčekový poukaz",
+      "WRITE_OFF_CREATED": "Inventúrny odpis vystavený",
+      "WRITE_OFF_APPROVED": "Inventúrny odpis schválený",
+      "WRITE_OFF_REJECTED": "Inventúrny odpis zamietnutý"
     },
     "platformActor": "Rozhodnutie Trientes"
   },
@@ -13915,7 +13970,9 @@
       "CRYPTO_CONVERSION": "Minca zamenená",
       "CRYPTO_WITHDRAWAL": "Minca odoslaná",
       "CERT_ISSUE": "Vydaný darčekový poukaz",
-      "CERT_CANCEL": "Zrušený darčekový poukaz"
+      "CERT_CANCEL": "Zrušený darčekový poukaz",
+      "WRITE_OFF": "Protokol o vyradení",
+      "WRITE_OFF_RETURN": "Vyradenie zamietnuté: tovar vrátený"
     },
     "reason": {
       "revenue": "tržby",
@@ -13928,7 +13985,9 @@
       "crypto_out": "minca odoslaná",
       "cert_issue": "poukaz predaný",
       "cert_redeem": "uhradené certifikátom",
-      "cert_cancel": "zostatok certifikátu vrátený"
+      "cert_cancel": "zostatok certifikátu vrátený",
+      "write_off": "vyradené protokolom",
+      "return_supplier": "vrátené dodávateľovi"
     },
     "posting": {
       "line": "{debit} ← {credit}"
@@ -13946,7 +14005,9 @@
       "transfer_no_effect": "Obe strany sú zásoby: účtovníctvo sa nemení.",
       "cogs_via_sale": "Už vyradené cez náklady na predaný tovar na pokladničnom doklade.",
       "cancelled": "Zrušené: zaúčtovanie nesie zodpovedajúci proti-pohyb.",
-      "cost_unknown_lines": "Niektoré riadky nemajú známu nákupnú cenu — zásoby sa pri nich neodpisujú."
+      "cost_unknown_lines": "Niektoré riadky nemajú známu nákupnú cenu — zásoby sa pri nich neodpisujú.",
+      "write_off_pending": "Protokol čaká na schválenie: tovar je v karanténe, ešte nie je stratou.",
+      "write_off_returned": "Protokol bol zamietnutý a tovar sa vrátil: účtovníctvo sa nemení."
     },
     "docs": {
       "heading": "Zdrojové dokumenty",
@@ -15976,6 +16037,73 @@
       "purchase": "Obchod",
       "class": "Kurz",
       "mark": "Miesto"
+    }
+  },
+  "writeOffs": {
+    "title": "Protokoly o vyradení",
+    "subtitle": "Každé vyradenie je očíslovaný protokol s dôvodom a jeho cenou. Manko alebo protokol v hodnote viac ako 50 € schvaľuje druhá osoba; dovtedy je tovar v karanténe.",
+    "pendingTitle": "Čaká na schválenie",
+    "pendingEmpty": "Nič nečaká na schválenie.",
+    "recentTitle": "Nedávne protokoly",
+    "recentEmpty": "Zatiaľ nemáte žiadne protokoly. Tovar vyradíte z ovládacieho panela produktu, na karte „Sklad“.",
+    "rowTitle": "Č. {number} · {name}",
+    "valueUnknown": "cena neznáma",
+    "status": {
+      "PENDING": "Čaká na schválenie · v karanténe",
+      "DONE": "Vyradené",
+      "REJECTED": "Zamietnuté · tovar vrátený"
+    },
+    "actNumber": "Protokol č. {number}",
+    "actTitle": "Protokol o vyradení č. {number}",
+    "field": {
+      "product": "Produkt",
+      "place": "Miesto",
+      "lot": "Šarža",
+      "qty": "Množstvo",
+      "reason": "Dôvod",
+      "supplier": "Dodávateľ",
+      "note": "Vysvetlenie",
+      "cost": "Cena",
+      "author": "Vypracoval",
+      "approvedBy": "Schválil",
+      "rejectedBy": "Zamietol",
+      "decisionNote": "Poznámka k rozhodnutiu"
+    },
+    "costLine": "{unit} za kus · spolu {total}",
+    "removed": "účet odstránený",
+    "sole": "schválila jedna osoba, druhá nebola",
+    "autoApproved": "vyradené naraz: pod hranicou na schválenie",
+    "hold": {
+      "shortage": "Manko potvrdzuje druhá osoba: tovar chýba a niekto iný to musí vidieť.",
+      "over_limit": "Protokol má obstarávaciu cenu vyššiu ako 50 €, preto ho schvaľuje druhá osoba.",
+      "cost_unknown": "Obstarávacia cena tejto šarže nie je uvedená, takže sumu nemožno porovnať s hranicou 50 € — schvaľuje ju druhá osoba.",
+      "currency": "Obstarávacia cena je v inej mene. Neprevádzame podľa vlastného kurzu, preto ju schvaľuje druhá osoba."
+    },
+    "quarantineNote": "Do rozhodnutia je tovar vyradený z predaja. Schválenie ho definitívne vyradí; zamietnutie ho vráti na to isté miesto a do tej istej šarže.",
+    "cannotDecide": {
+      "own": "Tento doklad ste vystavili vy — musí ho schváliť iná osoba s právami na sklad.",
+      "rights": "Nemáte právo rozhodovať o odpisoch na tomto mieste."
+    },
+    "rejectedNote": "Doklad bol zamietnutý: tovar sa vrátil na miesto, odkiaľ bol vzatý.",
+    "doneSupplier": "Tovar sa vrátil dodávateľovi: v účtovníctve sa tým znižuje vaša pohľadávka voči nemu.",
+    "doneLoss": "Tovar je odpísaný: v účtovníctve ide o náklad vo výške obstarávacej ceny.",
+    "signAuthor": "Vystavil (podpis)",
+    "signApprover": "Schválil (podpis)",
+    "print": "Vytlačiť doklad",
+    "soleHint": "Nikto iný nemá práva na sklad, preto ho schvaľujete sami — doklad to uvedie.",
+    "decisionNote": "Poznámka k rozhodnutiu",
+    "approve": "Schváliť odpis",
+    "reject": "Zamietnuť a vrátiť tovar",
+    "rejectNeedsNote": "Na zamietnutie napíšte dôvod (aspoň 3 znaky): autor si ho prečíta.",
+    "error": {
+      "failed": "Nepodarilo sa uložiť. Skúste znova.",
+      "forbidden": "Nemáte právo to urobiť.",
+      "own_write_off": "Tento doklad ste vystavili vy — musí ho schváliť iná osoba.",
+      "already_decided": "O doklade už bolo rozhodnuté.",
+      "decision_note_required": "Napíšte dôvod (aspoň 3 znaky).",
+      "period_closed": "Mesiac tohto dokladu je v účtovníctve uzavretý — rozhodnutie by ho zmenilo.",
+      "not_found": "Doklad sa nenašiel.",
+      "unauth": "Prihláste sa znova."
     }
   }
 }

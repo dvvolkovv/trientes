@@ -5382,6 +5382,20 @@
           "subject": "Added to {name}",
           "text": "🪙 You were added to the “{name}” coin card as {role}."
         }
+      },
+      "writeOff": {
+        "pending": {
+          "subject": "Write-off act No. {number} awaits approval",
+          "text": "Act No. {number} for “{name}” awaits your approval. The goods are in quarantine until the decision."
+        },
+        "approved": {
+          "subject": "Write-off act No. {number} approved",
+          "text": "✅ Act No. {number} for “{name}” is approved: the goods are written off."
+        },
+        "rejected": {
+          "subject": "Write-off act No. {number} rejected",
+          "text": "❌ Act No. {number} for “{name}” is rejected: the goods went back to their place.\nReason: {reason}"
+        }
       }
     },
     "teamInvite": {
@@ -8123,17 +8137,20 @@
       "action": {
         "receive": "Receive",
         "shelf": "Put on a shelf",
-        "recount": "Recount"
+        "recount": "Recount",
+        "writeoff": "Write off"
       },
       "submit": {
         "receive": "Receive incoming stock",
         "shelf": "Move to the shelf",
-        "recount": "Save the count"
+        "recount": "Save the count",
+        "writeoff": "Write off"
       },
       "hint": {
         "receive": "Goods arrived at this place. Enter how many came in.",
         "shelf": "Move goods from this warehouse to a shelf where they are sold.",
-        "recount": "Enter how many you actually counted. Only the difference is recorded, with your reason."
+        "recount": "Enter how many you actually counted. A surplus is recorded as a correction with your reason; a shortage becomes a write-off act that a second person approves.",
+        "writeoff": "Damaged, expired, missing or going back to the supplier. A shortage, or a write-off worth more than €50, waits for a second person — until then the goods are in quarantine and are not sold."
       },
       "toShelf": "To shelf",
       "lot": "Batch",
@@ -8144,7 +8161,27 @@
       "reason": "Reason for the difference",
       "error": {
         "recount_same": "The count matches the record — nothing to change.",
-        "qty_invalid": "Enter the quantity as a number."
+        "qty_invalid": "Enter the quantity as a number.",
+        "reason_invalid": "Choose a reason from the list.",
+        "note_required": "Explain what happened (at least 3 characters).",
+        "note_too_long": "The explanation is too long (up to 500 characters).",
+        "supplier_required": "Choose the supplier the goods are going back to.",
+        "supplier_unknown": "This supplier is not found."
+      },
+      "quarantine": {
+        "title": "In quarantine: {qty}",
+        "row": "Write-off act No. {number} · {qty} · {place}",
+        "hint": "These goods are off sale until the act is approved or rejected."
+      },
+      "writeOffs": "Write-off acts",
+      "writeReason": "Reason",
+      "supplier": "Supplier",
+      "noteRequired": "Explanation (required)",
+      "noteOptional": "Comment (optional)",
+      "pickReason": "Choose a reason.",
+      "writeOffDone": {
+        "pending": "Act No. {number} created and sent for approval. The goods are in quarantine.",
+        "done": "Act No. {number} created: written off."
       }
     }
   },
@@ -8555,6 +8592,21 @@
       "createdOverflow": "Warehouses created: {created}. Not created because of the limit: {overflow}.",
       "main": "Main warehouse",
       "shelf": "Shelf · {point}"
+    },
+    "writeOff": {
+      "link": "Write-off acts",
+      "linkPending": "Write-off acts · awaiting approval: {count}",
+      "reason": {
+        "damaged": "Damaged",
+        "expired": "Expired",
+        "recalled": "Batch recalled",
+        "lost": "Lost or stolen",
+        "shortage": "Shortage after a count",
+        "own_use": "Used by the business",
+        "sample": "Samples and tastings",
+        "return_supplier": "Return to supplier",
+        "other": "Other"
+      }
     }
   },
   "loyalty": {
@@ -8923,7 +8975,10 @@
       "ACCOUNTING_PERIOD_CLOSED": "Accounting month closed",
       "ACCOUNTING_PERIOD_REOPENED": "Accounting month opened back",
       "CERTIFICATE_ISSUED": "Gift certificate issued",
-      "CERTIFICATE_CANCELLED": "Gift certificate cancelled"
+      "CERTIFICATE_CANCELLED": "Gift certificate cancelled",
+      "WRITE_OFF_CREATED": "Write-off act drawn up",
+      "WRITE_OFF_APPROVED": "Write-off act approved",
+      "WRITE_OFF_REJECTED": "Write-off act rejected"
     },
     "platformActor": "Trientes decision"
   },
@@ -13915,7 +13970,9 @@
       "CRYPTO_CONVERSION": "Coin converted",
       "CRYPTO_WITHDRAWAL": "Coin withdrawn",
       "CERT_ISSUE": "Gift certificate issued",
-      "CERT_CANCEL": "Gift certificate cancelled"
+      "CERT_CANCEL": "Gift certificate cancelled",
+      "WRITE_OFF": "Write-off act",
+      "WRITE_OFF_RETURN": "Write-off rejected: goods returned"
     },
     "reason": {
       "revenue": "revenue",
@@ -13928,7 +13985,9 @@
       "crypto_out": "coin moved out",
       "cert_issue": "certificate sold",
       "cert_redeem": "paid with a certificate",
-      "cert_cancel": "certificate balance returned"
+      "cert_cancel": "certificate balance returned",
+      "write_off": "written off by act",
+      "return_supplier": "returned to supplier"
     },
     "posting": {
       "line": "{debit} ← {credit}"
@@ -13946,7 +14005,9 @@
       "transfer_no_effect": "Both sides are inventory: accounting does not change.",
       "cogs_via_sale": "Already written off through cost of goods sold on the receipt.",
       "cancelled": "Cancelled: the matching counter-movement carries the posting.",
-      "cost_unknown_lines": "Some lines have no known purchase price — nothing is written off inventory for those."
+      "cost_unknown_lines": "Some lines have no known purchase price — nothing is written off inventory for those.",
+      "write_off_pending": "The act awaits approval: the goods are in quarantine, not yet a loss.",
+      "write_off_returned": "The act was rejected and the goods came back: accounting does not change."
     },
     "docs": {
       "heading": "Source documents",
@@ -15976,6 +16037,73 @@
       "purchase": "Shop",
       "class": "Class",
       "mark": "Place"
+    }
+  },
+  "writeOffs": {
+    "title": "Write-off acts",
+    "subtitle": "Every write-off is a numbered act with a reason and its cost. A shortage, or an act worth more than €50, is approved by a second person; until then the goods are in quarantine.",
+    "pendingTitle": "Awaiting approval",
+    "pendingEmpty": "Nothing is waiting for approval.",
+    "recentTitle": "Recent acts",
+    "recentEmpty": "There are no acts yet. You write goods off from the product control panel, the “Stock” tab.",
+    "rowTitle": "No. {number} · {name}",
+    "valueUnknown": "cost unknown",
+    "status": {
+      "PENDING": "Awaiting approval · in quarantine",
+      "DONE": "Written off",
+      "REJECTED": "Rejected · goods returned"
+    },
+    "actNumber": "Act No. {number}",
+    "actTitle": "Write-off act No. {number}",
+    "field": {
+      "product": "Product",
+      "place": "Place",
+      "lot": "Batch",
+      "qty": "Quantity",
+      "reason": "Reason",
+      "supplier": "Supplier",
+      "note": "Explanation",
+      "cost": "Cost",
+      "author": "Drawn up by",
+      "approvedBy": "Approved by",
+      "rejectedBy": "Rejected by",
+      "decisionNote": "Decision note"
+    },
+    "costLine": "{unit} per unit · total {total}",
+    "removed": "account removed",
+    "sole": "approved by one person, there was no second",
+    "autoApproved": "written off at once: below the approval threshold",
+    "hold": {
+      "shortage": "A shortage is confirmed by a second person: the goods are missing, and someone else has to see that.",
+      "over_limit": "The act is worth more than €50 at cost, so a second person approves it.",
+      "cost_unknown": "The purchase price of this batch is not stated, so the amount cannot be checked against the €50 threshold — a second person approves it.",
+      "currency": "The purchase price is in another currency. We do not convert at our own rate, so a second person approves it."
+    },
+    "quarantineNote": "Until the decision the goods are off sale. Approval writes them off for good; rejection returns them to the same place and batch.",
+    "cannotDecide": {
+      "own": "You drew up this act — another person with stock rights has to approve it.",
+      "rights": "You do not have the right to decide on write-offs at this place."
+    },
+    "rejectedNote": "The act was rejected: the goods went back to the place they were taken from.",
+    "doneSupplier": "The goods went back to the supplier: in accounting this reduces what you owe them.",
+    "doneLoss": "The goods are written off: in accounting this is a loss at cost.",
+    "signAuthor": "Drawn up by (signature)",
+    "signApprover": "Approved by (signature)",
+    "print": "Print the act",
+    "soleHint": "There is nobody else with stock rights, so you approve it yourself — the act will say so.",
+    "decisionNote": "Decision note",
+    "approve": "Approve the write-off",
+    "reject": "Reject and return the goods",
+    "rejectNeedsNote": "To reject, write why (at least 3 characters): the author will read it.",
+    "error": {
+      "failed": "Could not save. Try again.",
+      "forbidden": "You do not have the right to do this.",
+      "own_write_off": "You drew up this act — another person has to approve it.",
+      "already_decided": "The act has already been decided.",
+      "decision_note_required": "Write why (at least 3 characters).",
+      "period_closed": "The month of this act is closed in accounting — the decision would change it.",
+      "not_found": "The act is not found.",
+      "unauth": "Sign in again."
     }
   }
 }

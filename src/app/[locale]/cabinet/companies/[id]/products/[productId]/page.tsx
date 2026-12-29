@@ -63,6 +63,7 @@ import { readOwnLots, readRecalledLots } from "@/lib/products/recall-read";
 import { readOfferForCabinet, readOfferCountryTerms } from "@/lib/products/offers-read";
 import { readStockByProduct, readProductPult } from "@/lib/warehouse/read";
 import { StockPult } from "@/components/warehouse/stock-pult";
+import { readWriteOffs } from "@/lib/warehouse/write-off-read";
 import { readCompanyRates } from "@/lib/loyalty/read";
 import { effectiveCashback } from "@/lib/loyalty/rates";
 import { productLadder, ladderProgress } from "@/lib/products/ladder";
@@ -252,6 +253,20 @@ export default async function CompanyProductEditor({
   // Пульт товара (слайс JP): места с партиями и груз в пути. Участок сужает места
   // тем же правилом, что и запись.
   const pult = product ? await readProductPult(company.id, product.id, pointScope) : null;
+  // Карантин (слайс JQ): акты этого товара, ждущие утверждения, и поставщики для
+  // возврата — только на вкладке наличия, остальным вкладкам они не нужны.
+  const [quarantine, suppliers] =
+    product && sp.tab === "stock"
+      ? await Promise.all([
+          readWriteOffs(company.id, { scope: pointScope, status: "PENDING", productId: product.id, take: 20 }),
+          prisma.supplier.findMany({
+            where: { companyId: company.id, archivedAt: null },
+            orderBy: { name: "asc" },
+            take: 100,
+            select: { id: true, name: true },
+          }),
+        ])
+      : [[], []];
 
   // Политика, из которой берутся умолчания **нового** предложения (слайс ES). Своя
   // политика паспорта сильнее категории, но только своя: чужой стюард не вправе
@@ -1045,6 +1060,15 @@ export default async function CompanyProductEditor({
               canEdit={canEditSection(permissions, "warehouses")}
               orderHref={canEditSection(permissions, "supply") ? `/${locale}/cabinet/companies/${company.id}/supply` : null}
               warehousesHref={`/${locale}/cabinet/companies/${company.id}/warehouses`}
+              writeOffsHref={`/${locale}/cabinet/companies/${company.id}/write-offs`}
+              suppliers={suppliers}
+              quarantine={quarantine.map((w) => ({
+                id: w.id,
+                number: w.number,
+                qty: w.qty,
+                warehouseName: w.warehouseName,
+                href: `/${locale}/cabinet/companies/${company.id}/write-offs/${w.id}`,
+              }))}
             />
           ) : null}
         </section>

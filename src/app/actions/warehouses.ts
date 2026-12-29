@@ -12,6 +12,7 @@ import { writeMovement } from "@/lib/warehouse/movement-write";
 import { ensureDefaultWarehouses } from "@/lib/warehouse/defaults-write";
 import { stockKey } from "@/lib/warehouse/lots";
 import { recountDelta } from "@/lib/warehouse/pult";
+import { createWriteOff } from "@/lib/warehouse/write-off-write";
 import {
   DAILY_MOVEMENTS,
   canArchiveWarehouse,
@@ -424,6 +425,29 @@ export async function recountStock(
   });
   const d = recountDelta(Number(balance?.qty ?? 0), input.counted);
   if (!d.ok) return fail(d.reason === "same" ? "recount_same" : d.reason);
+
+  // Недостача — акт списания, а не поправка (слайс JQ): товара нет, и это подтверждает
+  // второй человек; до решения разница в продаже не числится. Излишек — поправка, как был.
+  if (d.delta < 0) {
+    if (input.reason.trim().length < 3) return fail("reason_required");
+    const w = await createWriteOff({
+      companyId,
+      userId,
+      gate: gate!,
+      productId: input.productId,
+      warehouseId: input.warehouseId,
+      lotId: input.lotId,
+      reason: "shortage",
+      note: input.reason,
+      qty: String(-d.delta),
+      supplierId: null,
+    });
+    if (!w.ok) return fail(w.reason);
+    revalidatePath(`/[locale]/cabinet/companies/${companyId}/warehouses`, "page");
+    revalidatePath(`/[locale]/cabinet/companies/${companyId}/write-offs`, "page");
+    revalidatePath(`/[locale]/product/${w.slug}`, "page");
+    return { ok: true as const, delta: d.delta, writeOff: { id: w.id, number: w.number, pending: w.pending } };
+  }
 
   const r = await writeMovement({
     companyId,

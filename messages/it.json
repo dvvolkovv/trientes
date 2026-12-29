@@ -5382,6 +5382,20 @@
           "subject": "Aggiunto a {name}",
           "text": "🪙 Sei stato aggiunto alla scheda della moneta “{name}” come {role}."
         }
+      },
+      "writeOff": {
+        "pending": {
+          "subject": "Verbale di scarico n. {number} in attesa di approvazione",
+          "text": "Il verbale n. {number} per “{name}” è in attesa della tua approvazione. La merce è in quarantena fino alla decisione."
+        },
+        "approved": {
+          "subject": "Verbale di scarico n. {number} approvato",
+          "text": "✅ Il verbale n. {number} per “{name}” è approvato: la merce è stata scaricata."
+        },
+        "rejected": {
+          "subject": "Verbale di scarico n. {number} rifiutato",
+          "text": "❌ Il verbale n. {number} per “{name}” è stato rifiutato: la merce è tornata al suo posto.\nMotivo: {reason}"
+        }
       }
     },
     "teamInvite": {
@@ -8123,17 +8137,20 @@
       "action": {
         "receive": "Ricevi",
         "shelf": "Metti su uno scaffale",
-        "recount": "Riconteggia"
+        "recount": "Riconteggia",
+        "writeoff": "Scarica"
       },
       "submit": {
         "receive": "Ricevi la giacenza in arrivo",
         "shelf": "Sposta sullo scaffale",
-        "recount": "Salva il conteggio"
+        "recount": "Salva il conteggio",
+        "writeoff": "Scarica"
       },
       "hint": {
         "receive": "La merce è arrivata in questo luogo. Inserisci quanta ne è arrivata.",
         "shelf": "Sposta la merce da questo magazzino a uno scaffale in cui viene venduta.",
-        "recount": "Inserisci quanto hai effettivamente contato. Viene registrata solo la differenza, insieme al tuo motivo."
+        "recount": "Inserisci quante ne hai effettivamente conteggiate. Un surplus viene registrato come correzione con il tuo motivo; una mancanza diventa un verbale di scarico che una seconda persona approva.",
+        "writeoff": "Danneggiata, scaduta, mancante o in reso al fornitore. Una mancanza, o uno scarico di valore superiore a 50 €, attende una seconda persona — fino ad allora la merce è in quarantena e non viene venduta."
       },
       "toShelf": "A scaffale",
       "lot": "Lotto",
@@ -8144,7 +8161,27 @@
       "reason": "Motivo della differenza",
       "error": {
         "recount_same": "Il conteggio corrisponde al dato registrato — niente da modificare.",
-        "qty_invalid": "Inserisci la quantità come numero."
+        "qty_invalid": "Inserisci la quantità come numero.",
+        "reason_invalid": "Scegli un motivo dall'elenco.",
+        "note_required": "Spiega cosa è successo (almeno 3 caratteri).",
+        "note_too_long": "La spiegazione è troppo lunga (massimo 500 caratteri).",
+        "supplier_required": "Scegli il fornitore a cui la merce sta tornando.",
+        "supplier_unknown": "Questo fornitore non è stato trovato."
+      },
+      "quarantine": {
+        "title": "In quarantena: {qty}",
+        "row": "Verbale di scarico n. {number} · {qty} · {place}",
+        "hint": "Questa merce è fuori vendita finché il verbale non viene approvato o rifiutato."
+      },
+      "writeOffs": "Verbali di scarico",
+      "writeReason": "Motivo",
+      "supplier": "Fornitore",
+      "noteRequired": "Spiegazione (obbligatoria)",
+      "noteOptional": "Commento (facoltativo)",
+      "pickReason": "Scegli un motivo.",
+      "writeOffDone": {
+        "pending": "Verbale n. {number} creato e inviato per l'approvazione. La merce è in quarantena.",
+        "done": "Verbale n. {number} creato: scaricata."
       }
     }
   },
@@ -8555,6 +8592,21 @@
       "createdOverflow": "Magazzini creati: {created}. Non creati a causa del limite: {overflow}.",
       "main": "Magazzino principale",
       "shelf": "Scaffale · {point}"
+    },
+    "writeOff": {
+      "link": "Verbali di scarico",
+      "linkPending": "Verbali di scarico · in attesa di approvazione: {count}",
+      "reason": {
+        "damaged": "Danneggiata",
+        "expired": "Scaduta",
+        "recalled": "Lotto ritirato",
+        "lost": "Persa o rubata",
+        "shortage": "Mancanza dopo un conteggio",
+        "own_use": "Usata dall'azienda",
+        "sample": "Campioni e degustazioni",
+        "return_supplier": "Reso al fornitore",
+        "other": "Altro"
+      }
     }
   },
   "loyalty": {
@@ -8923,7 +8975,10 @@
       "ACCOUNTING_PERIOD_CLOSED": "Mese contabile chiuso",
       "ACCOUNTING_PERIOD_REOPENED": "Mese contabile riaperto",
       "CERTIFICATE_ISSUED": "Buono regalo emesso",
-      "CERTIFICATE_CANCELLED": "Buono regalo annullato"
+      "CERTIFICATE_CANCELLED": "Buono regalo annullato",
+      "WRITE_OFF_CREATED": "Verbale di scarico compilato",
+      "WRITE_OFF_APPROVED": "Verbale di scarico approvato",
+      "WRITE_OFF_REJECTED": "Verbale di scarico rifiutato"
     },
     "platformActor": "Decisione di Trientes"
   },
@@ -13915,7 +13970,9 @@
       "CRYPTO_CONVERSION": "Moneta convertita",
       "CRYPTO_WITHDRAWAL": "Moneta prelevata",
       "CERT_ISSUE": "Buono regalo emesso",
-      "CERT_CANCEL": "Buono regalo annullato"
+      "CERT_CANCEL": "Buono regalo annullato",
+      "WRITE_OFF": "Verbale di scarico",
+      "WRITE_OFF_RETURN": "Verbale respinto: merce restituita"
     },
     "reason": {
       "revenue": "ricavo",
@@ -13928,7 +13985,9 @@
       "crypto_out": "moneta uscita",
       "cert_issue": "buono venduto",
       "cert_redeem": "pagato con un certificato",
-      "cert_cancel": "saldo del certificato restituito"
+      "cert_cancel": "saldo del certificato restituito",
+      "write_off": "scaricato con verbale",
+      "return_supplier": "restituito al fornitore"
     },
     "posting": {
       "line": "{debit} ← {credit}"
@@ -13946,7 +14005,9 @@
       "transfer_no_effect": "Entrambi i lati sono inventario: la contabilità non cambia.",
       "cogs_via_sale": "Già stornato tramite costo del venduto sullo scontrino.",
       "cancelled": "Annullato: il movimento inverso corrispondente porta la registrazione.",
-      "cost_unknown_lines": "Alcune righe non hanno un prezzo di acquisto noto — per queste non viene stornata alcuna giacenza."
+      "cost_unknown_lines": "Alcune righe non hanno un prezzo di acquisto noto — per queste non viene stornata alcuna giacenza.",
+      "write_off_pending": "Il verbale è in attesa di approvazione: la merce è in quarantena, non ancora una perdita.",
+      "write_off_returned": "Il verbale è stato respinto e la merce è tornata: la contabilità non cambia."
     },
     "docs": {
       "heading": "Documenti di origine",
@@ -15976,6 +16037,73 @@
       "purchase": "Negozio",
       "class": "Lezione",
       "mark": "Luogo"
+    }
+  },
+  "writeOffs": {
+    "title": "Verbali di scarico",
+    "subtitle": "Ogni scarico è un verbale numerato con un motivo e il relativo costo. Una mancanza, o un verbale di valore superiore a €50, viene approvato da una seconda persona; fino ad allora la merce è in quarantena.",
+    "pendingTitle": "In attesa di approvazione",
+    "pendingEmpty": "Nulla è in attesa di approvazione.",
+    "recentTitle": "Verbali recenti",
+    "recentEmpty": "Non ci sono ancora verbali. Scarichi la merce dal pannello di controllo del prodotto, nella scheda «Giacenza».",
+    "rowTitle": "N. {number} · {name}",
+    "valueUnknown": "costo sconosciuto",
+    "status": {
+      "PENDING": "In attesa di approvazione · in quarantena",
+      "DONE": "Scaricato",
+      "REJECTED": "Respinto · merce restituita"
+    },
+    "actNumber": "Verbale n. {number}",
+    "actTitle": "Verbale di scarico n. {number}",
+    "field": {
+      "product": "Prodotto",
+      "place": "Luogo",
+      "lot": "Lotto",
+      "qty": "Quantità",
+      "reason": "Motivo",
+      "supplier": "Fornitore",
+      "note": "Spiegazione",
+      "cost": "Costo",
+      "author": "Redatto da",
+      "approvedBy": "Approvato da",
+      "rejectedBy": "Respinto da",
+      "decisionNote": "Nota sulla decisione"
+    },
+    "costLine": "{unit} per unità · totale {total}",
+    "removed": "account eliminato",
+    "sole": "approvato da una sola persona, non c’era una seconda",
+    "autoApproved": "scaricato subito: sotto la soglia di approvazione",
+    "hold": {
+      "shortage": "Una mancanza è confermata da una seconda persona: la merce manca, e qualcun altro deve verificarlo.",
+      "over_limit": "Il verbale vale più di €50 al costo, quindi una seconda persona lo approva.",
+      "cost_unknown": "Il prezzo di acquisto di questo lotto non è indicato, quindi l’importo non può essere confrontato con la soglia di €50 — una seconda persona lo approva.",
+      "currency": "Il prezzo di acquisto è in un’altra valuta. Non convertiamo con un nostro tasso, quindi una seconda persona lo approva."
+    },
+    "quarantineNote": "Fino alla decisione la merce è fuori vendita. L’approvazione la scarica definitivamente; il rifiuto la restituisce allo stesso luogo e lotto.",
+    "cannotDecide": {
+      "own": "Hai redatto tu questo verbale — un'altra persona con diritti sulla giacenza deve approvarlo.",
+      "rights": "Non hai il diritto di decidere sugli scarichi in questo luogo."
+    },
+    "rejectedNote": "Il verbale è stato rifiutato: la merce è tornata al luogo da cui era stata prelevata.",
+    "doneSupplier": "La merce è tornata al fornitore: in contabilità questo riduce ciò che gli devi.",
+    "doneLoss": "La merce è stata scaricata: in contabilità questo è una perdita al costo.",
+    "signAuthor": "Redatto da (firma)",
+    "signApprover": "Approvato da (firma)",
+    "print": "Stampa il verbale",
+    "soleHint": "Non c'è nessun altro con diritti sulla giacenza, quindi approvi tu stesso — il verbale lo indicherà.",
+    "decisionNote": "Nota sulla decisione",
+    "approve": "Approva lo scarico",
+    "reject": "Rifiuta e restituisci la merce",
+    "rejectNeedsNote": "Per rifiutare, scrivi il motivo (almeno 3 caratteri): l'autore lo leggerà.",
+    "error": {
+      "failed": "Impossibile salvare. Riprova.",
+      "forbidden": "Non hai il diritto di farlo.",
+      "own_write_off": "Hai redatto tu questo verbale — un'altra persona deve approvarlo.",
+      "already_decided": "Il verbale è già stato deciso.",
+      "decision_note_required": "Scrivi il motivo (almeno 3 caratteri).",
+      "period_closed": "Il mese di questo verbale è chiuso in contabilità — la decisione lo modificherebbe.",
+      "not_found": "Il verbale non è stato trovato.",
+      "unauth": "Accedi di nuovo."
     }
   }
 }

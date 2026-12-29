@@ -5382,6 +5382,20 @@
           "subject": "{name}에 추가됨",
           "text": "🪙 귀하는 “{name}” 코인 카드에 {role}(으)로 추가되었습니다."
         }
+      },
+      "writeOff": {
+        "pending": {
+          "subject": "폐기 처리 문서 번호 {number}가 승인 대기 중입니다",
+          "text": "“{name}”의 문서 번호 {number}가 승인 대기 중입니다. 승인 결정 전까지 상품은 검역 상태입니다."
+        },
+        "approved": {
+          "subject": "폐기 처리 문서 번호 {number}가 승인되었습니다",
+          "text": "✅ “{name}”의 문서 번호 {number}가 승인되었습니다: 해당 상품이 폐기 처리되었습니다."
+        },
+        "rejected": {
+          "subject": "폐기 처리 문서 번호 {number}가 반려되었습니다",
+          "text": "❌ “{name}”의 문서 번호 {number}가 반려되었습니다: 상품은 원래 위치로 되돌아갔습니다.\n사유: {reason}"
+        }
       }
     },
     "teamInvite": {
@@ -8123,17 +8137,20 @@
       "action": {
         "receive": "입고",
         "shelf": "진열",
-        "recount": "재고조사"
+        "recount": "재고조사",
+        "writeoff": "폐기 처리"
       },
       "submit": {
         "receive": "입고 처리",
         "shelf": "진열대로 이동",
-        "recount": "수량 저장"
+        "recount": "수량 저장",
+        "writeoff": "폐기 처리"
       },
       "hint": {
         "receive": "해당 위치로 상품이 도착했습니다. 입고된 수량을 입력하세요.",
         "shelf": "이 창고에서 판매 중인 진열대로 상품을 이동하세요.",
-        "recount": "실제로 센 수량을 입력하세요. 차이만 이유와 함께 기록됩니다."
+        "recount": "실제로 세어 본 수량을 입력하세요. 초과분은 사유와 함께 수량 조정으로 기록되고, 부족분은 다른 담당자가 승인하는 폐기 처리 문서가 됩니다.",
+        "writeoff": "파손, 유통기한 경과, 분실 또는 공급사 반품용입니다. 재고 부족이거나, 50유로를 초과하는 폐기 처리는 다른 담당자의 승인을 기다립니다 — 그때까지 상품은 검역 상태이며 판매되지 않습니다."
       },
       "toShelf": "진열대로",
       "lot": "배치",
@@ -8144,7 +8161,27 @@
       "reason": "차이 발생 사유",
       "error": {
         "recount_same": "실사 수량이 기존 기록과 같아서 변경할 내용이 없습니다.",
-        "qty_invalid": "수량을 숫자로 입력하세요."
+        "qty_invalid": "수량을 숫자로 입력하세요.",
+        "reason_invalid": "목록에서 사유를 선택하세요.",
+        "note_required": "무슨 일이 있었는지 설명하세요(최소 3자).",
+        "note_too_long": "설명이 너무 깁니다(최대 500자).",
+        "supplier_required": "상품을 반품할 공급사를 선택하세요.",
+        "supplier_unknown": "해당 공급사를 찾을 수 없습니다."
+      },
+      "quarantine": {
+        "title": "검역 중: {qty}",
+        "row": "폐기 처리 문서 번호 {number} · {qty} · {place}",
+        "hint": "문서가 승인되거나 반려될 때까지 이 상품은 판매되지 않습니다."
+      },
+      "writeOffs": "폐기 처리 문서",
+      "writeReason": "사유",
+      "supplier": "공급사",
+      "noteRequired": "설명(필수)",
+      "noteOptional": "코멘트(선택)",
+      "pickReason": "사유를 선택하세요.",
+      "writeOffDone": {
+        "pending": "문서 번호 {number}가 생성되어 승인 요청이 전송되었습니다. 상품은 검역 상태입니다.",
+        "done": "문서 번호 {number}가 생성되었습니다: 폐기 처리 완료."
       }
     }
   },
@@ -8555,6 +8592,21 @@
       "createdOverflow": "생성된 창고: {created}. 한도 때문에 생성되지 않은 창고: {overflow}.",
       "main": "기본 창고",
       "shelf": "진열대 · {point}"
+    },
+    "writeOff": {
+      "link": "폐기 처리 문서",
+      "linkPending": "폐기 처리 문서 · 승인 대기: {count}",
+      "reason": {
+        "damaged": "파손",
+        "expired": "유통기한 경과",
+        "recalled": "리콜된 배치",
+        "lost": "분실 또는 도난",
+        "shortage": "재고 실사 후 부족",
+        "own_use": "사업장 자체 사용",
+        "sample": "샘플 및 시음용",
+        "return_supplier": "공급사 반품",
+        "other": "기타"
+      }
     }
   },
   "loyalty": {
@@ -8923,7 +8975,10 @@
       "ACCOUNTING_PERIOD_CLOSED": "회계 월 마감됨",
       "ACCOUNTING_PERIOD_REOPENED": "회계 월 재오픈됨",
       "CERTIFICATE_ISSUED": "상품권 발급",
-      "CERTIFICATE_CANCELLED": "상품권 취소"
+      "CERTIFICATE_CANCELLED": "상품권 취소",
+      "WRITE_OFF_CREATED": "폐기 처리 문서 작성됨",
+      "WRITE_OFF_APPROVED": "폐기 처리 문서 승인됨",
+      "WRITE_OFF_REJECTED": "폐기 처리 문서 반려됨"
     },
     "platformActor": "Trientes 결정"
   },
@@ -13915,7 +13970,9 @@
       "CRYPTO_CONVERSION": "코인 전환",
       "CRYPTO_WITHDRAWAL": "코인 출금",
       "CERT_ISSUE": "상품권 발급",
-      "CERT_CANCEL": "상품권 취소"
+      "CERT_CANCEL": "상품권 취소",
+      "WRITE_OFF": "폐기 처리 문서",
+      "WRITE_OFF_RETURN": "폐기 거부: 상품 반품"
     },
     "reason": {
       "revenue": "매출",
@@ -13928,7 +13985,9 @@
       "crypto_out": "코인 출고",
       "cert_issue": "상품권 판매",
       "cert_redeem": "상품권으로 결제",
-      "cert_cancel": "증서 잔액 반환"
+      "cert_cancel": "증서 잔액 반환",
+      "write_off": "문서에 따라 폐기됨",
+      "return_supplier": "공급업체에 반품됨"
     },
     "posting": {
       "line": "{debit} ← {credit}"
@@ -13946,7 +14005,9 @@
       "transfer_no_effect": "양쪽 모두 재고이므로 회계는 변하지 않습니다.",
       "cogs_via_sale": "영수증의 매출원가로 이미 차감되었습니다.",
       "cancelled": "취소됨: 상계 반대 거래에 분개가 있습니다.",
-      "cost_unknown_lines": "일부 품목에 매입 단가가 없어, 해당 품목은 재고가 출고 처리되지 않습니다."
+      "cost_unknown_lines": "일부 품목에 매입 단가가 없어, 해당 품목은 재고가 출고 처리되지 않습니다.",
+      "write_off_pending": "문서가 승인 대기 중입니다: 상품은 격리 상태이며, 아직 손실로 처리되지 않았습니다.",
+      "write_off_returned": "문서가 거부되어 상품이 되돌아왔습니다: 회계 처리에는 변동이 없습니다."
     },
     "docs": {
       "heading": "원시 문서",
@@ -15976,6 +16037,73 @@
       "purchase": "상점",
       "class": "수업",
       "mark": "장소"
+    }
+  },
+  "writeOffs": {
+    "title": "폐기 처리 문서",
+    "subtitle": "각 폐기 처리는 사유와 금액이 적힌 번호 있는 문서입니다. 부족분이 있거나, 문서 금액이 50유로를 초과하면 다른 한 사람이 승인하며, 그 전까지는 상품이 격리 상태에 있습니다.",
+    "pendingTitle": "승인 대기",
+    "pendingEmpty": "승인 대기 중인 항목이 없습니다.",
+    "recentTitle": "최근 문서",
+    "recentEmpty": "아직 문서가 없습니다. 상품은 상품 관리 패널의 “재고” 탭에서 폐기 처리합니다.",
+    "rowTitle": "번호 {number} · {name}",
+    "valueUnknown": "금액 미확인",
+    "status": {
+      "PENDING": "승인 대기 · 격리 중",
+      "DONE": "폐기 완료",
+      "REJECTED": "거부됨 · 상품 반품"
+    },
+    "actNumber": "문서 번호 {number}",
+    "actTitle": "폐기 처리 문서 번호 {number}",
+    "field": {
+      "product": "상품",
+      "place": "위치",
+      "lot": "입고 분할",
+      "qty": "수량",
+      "reason": "사유",
+      "supplier": "공급업체",
+      "note": "설명",
+      "cost": "금액",
+      "author": "작성자",
+      "approvedBy": "승인자",
+      "rejectedBy": "거부자",
+      "decisionNote": "결정 메모"
+    },
+    "costLine": "개당 {unit} · 총 {total}",
+    "removed": "계정 삭제됨",
+    "sole": "한 사람이 승인함, 두 번째 승인자는 없음",
+    "autoApproved": "바로 폐기 처리됨: 승인 기준 미만",
+    "hold": {
+      "shortage": "부족분은 다른 한 사람이 확인합니다: 상품이 실제로 없으며, 이를 다른 사람도 확인해야 합니다.",
+      "over_limit": "문서의 원가 합계가 50유로를 초과하므로, 다른 한 사람이 이를 승인합니다.",
+      "cost_unknown": "이 입고 분할의 매입가가 기재되지 않아 50유로 기준과 금액을 대조할 수 없습니다 — 다른 한 사람이 이를 승인합니다.",
+      "currency": "매입가가 다른 통화로 적혀 있습니다. 자체 환율로 환산하지 않으므로, 다른 한 사람이 이를 승인합니다."
+    },
+    "quarantineNote": "결정이 날 때까지 상품은 판매 중지 상태입니다. 승인되면 최종적으로 폐기 처리되며, 거부되면 동일한 위치와 입고 분할로 되돌아갑니다.",
+    "cannotDecide": {
+      "own": "이 전표는 사용자가 작성했습니다 — 재고 권한이 있는 다른 사람이 승인해야 합니다.",
+      "rights": "이 지점에서의 폐기에 대해 결정할 권한이 없습니다."
+    },
+    "rejectedNote": "전표가 반려되었습니다: 상품은 가져왔던 지점으로 되돌아갔습니다.",
+    "doneSupplier": "상품이 공급업체로 반환되었습니다: 회계상으로는 이로 인해 공급업체에 대한 미지급액이 줄어듭니다.",
+    "doneLoss": "상품이 폐기되었습니다: 회계상으로는 원가 기준 손실로 처리됩니다.",
+    "signAuthor": "작성자 (서명)",
+    "signApprover": "승인자 (서명)",
+    "print": "전표 인쇄",
+    "soleHint": "재고 권한이 있는 사람이 사용자 한 명뿐이므로, 사용자가 직접 승인하게 됩니다 — 전표에 이렇게 표시됩니다.",
+    "decisionNote": "결정 메모",
+    "approve": "폐기 승인",
+    "reject": "반려하고 상품 되돌리기",
+    "rejectNeedsNote": "반려하려면 사유를 적어 주세요(최소 3자): 작성자가 확인합니다.",
+    "error": {
+      "failed": "저장할 수 없습니다. 다시 시도해 주세요.",
+      "forbidden": "이 작업을 할 권한이 없습니다.",
+      "own_write_off": "이 전표는 사용자가 작성했습니다 — 다른 사람이 승인해야 합니다.",
+      "already_decided": "이미 결정이 내려진 전표입니다.",
+      "decision_note_required": "사유를 적어 주세요(최소 3자).",
+      "period_closed": "이 전표의 해당 월은 회계상 마감되었습니다 — 결정을 바꾸면 마감 내역이 변경됩니다.",
+      "not_found": "전표를 찾을 수 없습니다.",
+      "unauth": "다시 로그인해 주세요."
     }
   }
 }

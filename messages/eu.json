@@ -5382,6 +5382,20 @@
           "subject": "{name}-ra gehituta",
           "text": "🪙 “{name}” txanpon-txartelera gehitu zaituzte {role} gisa."
         }
+      },
+      "writeOff": {
+        "pending": {
+          "subject": "Baja-agiria zk. {number} onartzearen zain",
+          "text": "“{name}” generorako agiria zk. {number} zure onarpenaren zain dago. Generoa kuarentenan dago erabakia hartu arte."
+        },
+        "approved": {
+          "subject": "Baja-agiria zk. {number} onartua",
+          "text": "✅ “{name}” generorako agiria zk. {number} onartua dago: generoa bajan eman da."
+        },
+        "rejected": {
+          "subject": "Baja-agiria zk. {number} ezetsia",
+          "text": "❌ “{name}” generorako agiria zk. {number} ezetsi da: generoa bere lekura itzuli da.\nArrazoia: {reason}"
+        }
       }
     },
     "teamInvite": {
@@ -8123,17 +8137,20 @@
       "action": {
         "receive": "Jaso",
         "shelf": "Jarri apalean",
-        "recount": "Birkontatu"
+        "recount": "Birkontatu",
+        "writeoff": "Eman baja"
       },
       "submit": {
         "receive": "Jaso sarrerako stocka",
         "shelf": "Eraman apalera",
-        "recount": "Gorde zenbaketa"
+        "recount": "Gorde zenbaketa",
+        "writeoff": "Eman baja"
       },
       "hint": {
         "receive": "Ondasunak gune honetara iritsi dira. Sartu zenbat iritsi diren.",
         "shelf": "Eraman ondasunak biltegi honetatik saltzen diren apal batera.",
-        "recount": "Sartu benetan zenbat zenbatu duzun. Aldea bakarrik erregistratzen da, zure arrazoiarekin."
+        "recount": "Idatzi benetan zenbat zenbatu duzun. Soberakina zuzenketa gisa erregistratzen da zure arrazoiarekin; faltarekin, berriz, beste pertsona batek onartu beharko duen baja-agiria sortzen da.",
+        "writeoff": "Hondatuta, iraungita, galduta edo hornitzaileari itzultzeko. Faltak, edo 50 €-tik gorako balioa duen bajak, beste pertsona baten zain egoten dira — bien bitartean generoa kuarentenan egongo da eta ez da salduko."
       },
       "toShelf": "Apalera",
       "lot": "Lotea",
@@ -8144,7 +8161,27 @@
       "reason": "Aldearen arrazoia",
       "error": {
         "recount_same": "Zenbatu duzuna erregistroarekin bat dator — ez dago aldaketarik.",
-        "qty_invalid": "Sartu kopurua zenbaki gisa."
+        "qty_invalid": "Sartu kopurua zenbaki gisa.",
+        "reason_invalid": "Aukeratu arrazoi bat zerrendatik.",
+        "note_required": "Azaldu zer gertatu den (gutxienez 3 karaktere).",
+        "note_too_long": "Azalpena luzeegia da (gehienez 500 karaktere).",
+        "supplier_required": "Aukeratu generoa itzuliko zaion hornitzailea.",
+        "supplier_unknown": "Hornitzaile hau ez da aurkitu."
+      },
+      "quarantine": {
+        "title": "Kuarentenan: {qty}",
+        "row": "Baja-agiria zk. {number} · {qty} · {place}",
+        "hint": "Genero hauek salmentatik kanpo daude agiria onartu edo ezetsi arte."
+      },
+      "writeOffs": "Baja-agiriak",
+      "writeReason": "Arrazoia",
+      "supplier": "Hornitzailea",
+      "noteRequired": "Azalpena (derrigorrezkoa)",
+      "noteOptional": "Iruzkina (aukerakoa)",
+      "pickReason": "Aukeratu arrazoi bat.",
+      "writeOffDone": {
+        "pending": "Agiria zk. {number} sortu eta onarpenaren zain bidali da. Generoa kuarentenan dago.",
+        "done": "Agiria zk. {number} sortua: bajan eman da."
       }
     }
   },
@@ -8555,6 +8592,21 @@
       "createdOverflow": "Sortutako biltegiak: {created}. Muga dela eta sortu ez direnak: {overflow}.",
       "main": "Biltegi nagusia",
       "shelf": "Apala · {point}"
+    },
+    "writeOff": {
+      "link": "Baja-agiriak",
+      "linkPending": "Baja-agiriak · onartzearen zain: {count}",
+      "reason": {
+        "damaged": "Hondatuta",
+        "expired": "Iraungita",
+        "recalled": "Lotea erretiratua",
+        "lost": "Galduta edo lapurtuta",
+        "shortage": "Inbentarioaren ondorengo falta",
+        "own_use": "Enpresak erabilita",
+        "sample": "Laginak eta dastaketak",
+        "return_supplier": "Hornitzaileari itzulketa",
+        "other": "Bestelakoa"
+      }
     }
   },
   "loyalty": {
@@ -8923,7 +8975,10 @@
       "ACCOUNTING_PERIOD_CLOSED": "Kontabilitate-hila itxi da",
       "ACCOUNTING_PERIOD_REOPENED": "Kontabilitate-hila berriz ireki da",
       "CERTIFICATE_ISSUED": "Opari-ziurtagiria jaulki da",
-      "CERTIFICATE_CANCELLED": "Opari-ziurtagiria ezeztatu da"
+      "CERTIFICATE_CANCELLED": "Opari-ziurtagiria ezeztatu da",
+      "WRITE_OFF_CREATED": "Baja-agiria egin da",
+      "WRITE_OFF_APPROVED": "Baja-agiria onartu da",
+      "WRITE_OFF_REJECTED": "Baja-agiria ezetsi da"
     },
     "platformActor": "Trientes-en erabakia"
   },
@@ -13915,7 +13970,9 @@
       "CRYPTO_CONVERSION": "Bihurtutako txanpona",
       "CRYPTO_WITHDRAWAL": "Ateratako txanpona",
       "CERT_ISSUE": "Emandako opari-ziurtagiria",
-      "CERT_CANCEL": "Bertan behera utzitako opari-ziurtagiria"
+      "CERT_CANCEL": "Bertan behera utzitako opari-ziurtagiria",
+      "WRITE_OFF": "Baja-agiria",
+      "WRITE_OFF_RETURN": "Baja ezetsita: salgaiak itzuli dira"
     },
     "reason": {
       "revenue": "diru-sarrerak",
@@ -13928,7 +13985,9 @@
       "crypto_out": "atera den txanpona",
       "cert_issue": "saldu den ziurtagiria",
       "cert_redeem": "ziurtagiriarekin ordainduta",
-      "cert_cancel": "ziurtagiriaren saldoa itzulita"
+      "cert_cancel": "ziurtagiriaren saldoa itzulita",
+      "write_off": "agiri bidez baja emanda",
+      "return_supplier": "hornitzaileari itzulita"
     },
     "posting": {
       "line": "{debit} ← {credit}"
@@ -13946,7 +14005,9 @@
       "transfer_no_effect": "Bi aldeak stocka dira: kontabilitatea ez da aldatzen.",
       "cogs_via_sale": "Jada kenduta dago tiketako saldutako merkantzien kostuaren bidez.",
       "cancelled": "Bertan behera utzita: kontrako mugimendu parekatuak darama zirriborroa.",
-      "cost_unknown_lines": "Lerro batzuetan ez dago erosketa-prezio ezagunik — haietan ez da ezer kentzen stocketik."
+      "cost_unknown_lines": "Lerro batzuetan ez dago erosketa-prezio ezagunik — haietan ez da ezer kentzen stocketik.",
+      "write_off_pending": "Agiria onarpenaren zain dago: salgaiak berrogeialdian daude, oraindik ez dira galera.",
+      "write_off_returned": "Agiria ezetsi da eta salgaiak itzuli dira: kontabilitatea ez da aldatzen."
     },
     "docs": {
       "heading": "Jatorrizko dokumentuak",
@@ -15976,6 +16037,73 @@
       "purchase": "Denda",
       "class": "Eskola",
       "mark": "Lekua"
+    }
+  },
+  "writeOffs": {
+    "title": "Baja-agiriak",
+    "subtitle": "Baja bakoitza zenbakitutako agiri bat da, arrazoi eta kostuarekin. Falta bat, edo 50 €-tik gorako balioa duen agiri bat, beste pertsona batek onartzen du; bitartean, salgaiak berrogeialdian daude.",
+    "pendingTitle": "Onarpenaren zain",
+    "pendingEmpty": "Ez dago ezer onarpenaren zain.",
+    "recentTitle": "Azken agiriak",
+    "recentEmpty": "Oraindik ez dago agiririk. Salgaiak produktuaren kontrol-paneletik ematen dituzu bajan, \"Stocka\" fitxan.",
+    "rowTitle": "N. {number} · {name}",
+    "valueUnknown": "kostua ezezaguna",
+    "status": {
+      "PENDING": "Onarpenaren zain · berrogeialdian",
+      "DONE": "Baja emanda",
+      "REJECTED": "Ezetsita · salgaiak itzuli dira"
+    },
+    "actNumber": "{number}. baja-agiria",
+    "actTitle": "{number}. baja-agiria",
+    "field": {
+      "product": "Produktua",
+      "place": "Gunea",
+      "lot": "Lotea",
+      "qty": "Kopurua",
+      "reason": "Arrazoia",
+      "supplier": "Hornitzailea",
+      "note": "Azalpena",
+      "cost": "Kostua",
+      "author": "Nork egin",
+      "approvedBy": "Nork onartu",
+      "rejectedBy": "Nork ezetsi",
+      "decisionNote": "Erabaki-oharra"
+    },
+    "costLine": "{unit} unitateko · guztira {total}",
+    "removed": "kontua kenduta",
+    "sole": "pertsona bakarrak onartuta, ez zegoen bigarrenik",
+    "autoApproved": "berehala baja emanda: onarpen-mugaren azpitik",
+    "hold": {
+      "shortage": "Falta bat beste pertsona batek baieztatzen du: salgaiak falta dira, eta beste norbaitek hori ikusi behar du.",
+      "over_limit": "Agiriaren kostua 50 €-tik gorakoa da, beraz bigarren pertsona batek onartzen du.",
+      "cost_unknown": "Lote honen erosketa-prezioa ez dago zehaztuta, beraz ezin da zenbatekoa 50 €-ko mugarekin alderatu — bigarren pertsona batek onartzen du.",
+      "currency": "Erosketa-prezioa beste moneta batean dago. Ez dugu gure kabuz trukatze-tasarik aplikatzen, beraz bigarren pertsona batek onartzen du."
+    },
+    "quarantineNote": "Erabakia hartu arte, salgaiak salgaietatik kanpo daude. Onarpenak betiko baja emango die; ezespenak jatorrizko leku eta lotera itzuliko ditu.",
+    "cannotDecide": {
+      "own": "Zu izan zara aktaren egilea — stock-eskubideak dituen beste pertsona batek onartu behar du.",
+      "rights": "Ez duzu leku honetan bajak erabakitzeko eskubiderik."
+    },
+    "rejectedNote": "Akta ezetsi da: salgaiak atera ziren lekura itzuli dira.",
+    "doneSupplier": "Salgaiak hornitzailearengana itzuli dira: kontabilitatean horrek haiei zor diezun kopurua gutxitzen du.",
+    "doneLoss": "Salgaiak bajan eman dira: kontabilitatean hori kostuan galera da.",
+    "signAuthor": "Egilea (sinadura)",
+    "signApprover": "Onartzailea (sinadura)",
+    "print": "Akta inprimatu",
+    "soleHint": "Ez dago stock-eskubideak dituen beste inor, beraz zuk zeuk onartuko duzu — aktak hala adieraziko du.",
+    "decisionNote": "Erabaki-oharra",
+    "approve": "Baja onartu",
+    "reject": "Ezeztatu eta salgaiak itzuli",
+    "rejectNeedsNote": "Ezesteko, idatzi zergatik (gutxienez 3 karaktere): egileak irakurriko du.",
+    "error": {
+      "failed": "Ezin izan da gorde. Saiatu berriro.",
+      "forbidden": "Ez duzu hau egiteko eskubiderik.",
+      "own_write_off": "Zu izan zara aktaren egilea — beste pertsona batek onartu behar du.",
+      "already_decided": "Akta dagoeneko erabakita dago.",
+      "decision_note_required": "Idatzi zergatik (gutxienez 3 karaktere).",
+      "period_closed": "Akta honen hilabetea itxita dago kontabilitatean — erabakiak hori aldatuko luke.",
+      "not_found": "Akta ez da aurkitu.",
+      "unauth": "Hasi saioa berriro."
     }
   }
 }

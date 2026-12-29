@@ -5382,6 +5382,20 @@
           "subject": "Dodani ste u {name}",
           "text": "🪙 Dodani ste na karticu kovanice „{name}” kao {role}."
         }
+      },
+      "writeOff": {
+        "pending": {
+          "subject": "Odlukom o otpisu br. {number} čeka odobrenje",
+          "text": "Odluka br. {number} za „{name}” čeka vaše odobrenje. Roba je u karanteni do odluke."
+        },
+        "approved": {
+          "subject": "Odluka o otpisu br. {number} odobrena",
+          "text": "✅ Odluka br. {number} za „{name}” je odobrena: roba je otpisana."
+        },
+        "rejected": {
+          "subject": "Odluka o otpisu br. {number} odbijena",
+          "text": "❌ Odluka br. {number} za „{name}” je odbijena: roba je vraćena na svoje mjesto.\nRazlog: {reason}"
+        }
       }
     },
     "teamInvite": {
@@ -8123,17 +8137,20 @@
       "action": {
         "receive": "Zaprimiti",
         "shelf": "Staviti na policu",
-        "recount": "Prebrojati"
+        "recount": "Prebrojati",
+        "writeoff": "Otpisati"
       },
       "submit": {
         "receive": "Zaprimiti dolaznu zalihu",
         "shelf": "Premjestiti na policu",
-        "recount": "Spremiti prebrojano"
+        "recount": "Spremiti prebrojano",
+        "writeoff": "Otpisati"
       },
       "hint": {
         "receive": "Roba je stigla na ovo mjesto. Unesite koliko je stiglo.",
         "shelf": "Premjestite robu iz ovog skladišta na policu na kojoj se prodaje.",
-        "recount": "Unesite koliko ste stvarno izbrojali. Bilježi se samo razlika, zajedno s vašim razlogom."
+        "recount": "Unijeti koliko ste stvarno prebrojali. Višak se evidentira kao ispravak s vašim obrazloženjem; manjak postaje odluka o otpisu koju odobrava druga osoba.",
+        "writeoff": "Oštećena, istekla, nestala roba ili roba koja se vraća dobavljaču. Manjak ili otpis veći od 50 € čeka drugu osobu — do tada je roba u karanteni i ne prodaje se."
       },
       "toShelf": "Na policu",
       "lot": "Partija",
@@ -8144,7 +8161,27 @@
       "reason": "Razlog razlike",
       "error": {
         "recount_same": "Broj se podudara sa stanjem — nema što mijenjati.",
-        "qty_invalid": "Unesite količinu kao broj."
+        "qty_invalid": "Unesite količinu kao broj.",
+        "reason_invalid": "Odabrati razlog s popisa.",
+        "note_required": "Objasniti što se dogodilo (najmanje 3 znaka).",
+        "note_too_long": "Obrazloženje je predugačko (do 500 znakova).",
+        "supplier_required": "Odabrati dobavljača kojem se roba vraća.",
+        "supplier_unknown": "Taj dobavljač nije pronađen."
+      },
+      "quarantine": {
+        "title": "U karanteni: {qty}",
+        "row": "Odluka o otpisu br. {number} · {qty} · {place}",
+        "hint": "Ova roba je isključena iz prodaje dok se odluka ne odobri ili odbije."
+      },
+      "writeOffs": "Odluke o otpisu",
+      "writeReason": "Razlog",
+      "supplier": "Dobavljač",
+      "noteRequired": "Obrazloženje (obvezno)",
+      "noteOptional": "Komentar (neobvezno)",
+      "pickReason": "Odabrati razlog.",
+      "writeOffDone": {
+        "pending": "Odluka br. {number} je izrađena i poslana na odobrenje. Roba je u karanteni.",
+        "done": "Odluka br. {number} je izrađena: roba je otpisana."
       }
     }
   },
@@ -8555,6 +8592,21 @@
       "createdOverflow": "Skladišta izrađena: {created}. Nije izrađeno zbog ograničenja: {overflow}.",
       "main": "Glavno skladište",
       "shelf": "Polica · {point}"
+    },
+    "writeOff": {
+      "link": "Odluke o otpisu",
+      "linkPending": "Odluke o otpisu · čeka odobrenje: {count}",
+      "reason": {
+        "damaged": "Oštećena",
+        "expired": "Istekao rok",
+        "recalled": "Povučena serija",
+        "lost": "Izgubljena ili ukradena",
+        "shortage": "Manjak nakon inventure",
+        "own_use": "Potrošnja za potrebe poslovanja",
+        "sample": "Uzroci i degustacije",
+        "return_supplier": "Povrat dobavljaču",
+        "other": "Drugo"
+      }
     }
   },
   "loyalty": {
@@ -8923,7 +8975,10 @@
       "ACCOUNTING_PERIOD_CLOSED": "Računovodstveni mjesec zatvoren",
       "ACCOUNTING_PERIOD_REOPENED": "Računovodstveni mjesec ponovno otvoren",
       "CERTIFICATE_ISSUED": "Izdavanje poklon bona",
-      "CERTIFICATE_CANCELLED": "Poništavanje poklon bona"
+      "CERTIFICATE_CANCELLED": "Poništavanje poklon bona",
+      "WRITE_OFF_CREATED": "Sastavljena odluka o otpisu",
+      "WRITE_OFF_APPROVED": "Odobrena odluka o otpisu",
+      "WRITE_OFF_REJECTED": "Odbijena odluka o otpisu"
     },
     "platformActor": "Odluka Trientesa"
   },
@@ -13915,7 +13970,9 @@
       "CRYPTO_CONVERSION": "Konvertirana kovanica",
       "CRYPTO_WITHDRAWAL": "Povučena kovanica",
       "CERT_ISSUE": "Izdavanje poklon bona",
-      "CERT_CANCEL": "Poništavanje poklon bona"
+      "CERT_CANCEL": "Poništavanje poklon bona",
+      "WRITE_OFF": "Zapisnik o otpisu",
+      "WRITE_OFF_RETURN": "Otpis odbijen: roba vraćena"
     },
     "reason": {
       "revenue": "prihod",
@@ -13928,7 +13985,9 @@
       "crypto_out": "kovanica izdana",
       "cert_issue": "bon prodan",
       "cert_redeem": "plaćeno bonom",
-      "cert_cancel": "povrat stanja certifikata"
+      "cert_cancel": "povrat stanja certifikata",
+      "write_off": "otpisano zapisnikom",
+      "return_supplier": "vraćeno dobavljaču"
     },
     "posting": {
       "line": "{debit} ← {credit}"
@@ -13946,7 +14005,9 @@
       "transfer_no_effect": "Obje strane su zalihe: knjigovodstvo se ne mijenja.",
       "cogs_via_sale": "Već otpisano kroz trošak prodane robe na računu.",
       "cancelled": "Stornirano: odgovarajuće protukretanje nosi knjiženje.",
-      "cost_unknown_lines": "Neki redci nemaju poznatu закупочная цена, себестоимость единицы — za njih se ništa ne otpisuje iz zaliha."
+      "cost_unknown_lines": "Neki redci nemaju poznatu закупочная цена, себестоимость единицы — za njih se ništa ne otpisuje iz zaliha.",
+      "write_off_pending": "Zapisnik čeka odobrenje: roba je u karanteni, još nije gubitak.",
+      "write_off_returned": "Zapisnik je odbijen i roba se vratila: računovodstvo se ne mijenja."
     },
     "docs": {
       "heading": "Izvorni dokumenti",
@@ -15976,6 +16037,73 @@
       "purchase": "Trgovina",
       "class": "Tečaj",
       "mark": "Mjesto"
+    }
+  },
+  "writeOffs": {
+    "title": "Zapisnici o otpisu",
+    "subtitle": "Svaki otpis je numerirani zapisnik s razlogom i njegovim troškom. Manjak, ili zapisnik vrijedan više od €50, odobrava druga osoba; do tada je roba u karanteni.",
+    "pendingTitle": "Čeka odobrenje",
+    "pendingEmpty": "Ništa ne čeka na odobrenje.",
+    "recentTitle": "Nedavni zapisnici",
+    "recentEmpty": "Još nema zapisnika. Robu otpisujete iz upravljačke ploče proizvoda, na kartici „Zalihe”.",
+    "rowTitle": "Br. {number} · {name}",
+    "valueUnknown": "trošak nepoznat",
+    "status": {
+      "PENDING": "Čeka odobrenje · u karanteni",
+      "DONE": "Otpisano",
+      "REJECTED": "Odbijeno · roba vraćena"
+    },
+    "actNumber": "Zapisnik br. {number}",
+    "actTitle": "Zapisnik o otpisu br. {number}",
+    "field": {
+      "product": "Proizvod",
+      "place": "Lokacija",
+      "lot": "Partija",
+      "qty": "Količina",
+      "reason": "Razlog",
+      "supplier": "Dobavljač",
+      "note": "Obrazloženje",
+      "cost": "Trošak",
+      "author": "Sastavio/la",
+      "approvedBy": "Odobrio/la",
+      "rejectedBy": "Odbio/la",
+      "decisionNote": "Napomena uz odluku"
+    },
+    "costLine": "{unit} po jedinici · ukupno {total}",
+    "removed": "račun uklonjen",
+    "sole": "odobren od jedne osobe, druge nije bilo",
+    "autoApproved": "odmah otpisano: ispod praga za odobrenje",
+    "hold": {
+      "shortage": "Manjak potvrđuje druga osoba: robe nema, i netko drugi to mora vidjeti.",
+      "over_limit": "Zapisnik vrijedi više od €50 po trošku, pa ga odobrava druga osoba.",
+      "cost_unknown": "Nabavna cijena ove partije nije navedena, pa se iznos ne može provjeriti u odnosu na prag od €50 — odobrava ga druga osoba.",
+      "currency": "Nabavna cijena je u drugoj valuti. Ne preračunavamo po vlastitom tečaju, pa ga odobrava druga osoba."
+    },
+    "quarantineNote": "Do odluke roba je isključena iz prodaje. Odobrenje je konačno otpisuje; odbijanje je vraća na istu lokaciju i u istu partiju.",
+    "cannotDecide": {
+      "own": "Vi ste sastavili ovaj akt — mora ga odobriti druga osoba s pravima na zalihe.",
+      "rights": "Nemate pravo odlučivati o otpisima na ovoj lokaciji."
+    },
+    "rejectedNote": "Akt je odbijen: roba je vraćena na lokaciju s koje je uzeta.",
+    "doneSupplier": "Roba je vraćena dobavljaču: u računovodstvu se time smanjuje vaš dug prema njemu.",
+    "doneLoss": "Roba je otpisana: u računovodstvu je to gubitak po nabavnoj cijeni.",
+    "signAuthor": "Sastavio (potpis)",
+    "signApprover": "Odobrio (potpis)",
+    "print": "Ispisati akt",
+    "soleHint": "Nitko drugi nema prava na zalihe, pa ga odobravate sami — u aktu će to biti navedeno.",
+    "decisionNote": "Bilješka o odluci",
+    "approve": "Odobriti otpis",
+    "reject": "Odbiti i vratiti robu",
+    "rejectNeedsNote": "Da biste odbili, napišite razlog (najmanje 3 znaka): autor će to pročitati.",
+    "error": {
+      "failed": "Nije bilo moguće spremiti. Pokušajte ponovno.",
+      "forbidden": "Nemate pravo to učiniti.",
+      "own_write_off": "Vi ste sastavili ovaj akt — mora ga odobriti druga osoba.",
+      "already_decided": "O aktu je već odlučeno.",
+      "decision_note_required": "Napišite razlog (najmanje 3 znaka).",
+      "period_closed": "Mjesec ovog akta je zatvoren u računovodstvu — odluka bi ga promijenila.",
+      "not_found": "Akt nije pronađen.",
+      "unauth": "Prijavite se ponovno."
     }
   }
 }

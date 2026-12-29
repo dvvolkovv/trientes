@@ -5381,6 +5381,20 @@
           "subject": "Adicionado a {name}",
           "text": "🪙 Foi adicionado ao card da moeda “{name}” como {role}."
         }
+      },
+      "writeOff": {
+        "pending": {
+          "subject": "Ato de baixa nº {number} aguarda aprovação",
+          "text": "O ato nº {number} de “{name}” aguarda a sua aprovação. As mercadorias ficam em quarentena até a decisão."
+        },
+        "approved": {
+          "subject": "Ato de baixa nº {number} aprovado",
+          "text": "✅ O ato nº {number} de “{name}” foi aprovado: as mercadorias foram baixadas."
+        },
+        "rejected": {
+          "subject": "Ato de baixa nº {number} rejeitado",
+          "text": "❌ O ato nº {number} de “{name}” foi rejeitado: as mercadorias voltaram para o seu lugar.\nMotivo: {reason}"
+        }
       }
     },
     "teamInvite": {
@@ -8122,17 +8136,20 @@
       "action": {
         "receive": "Receber",
         "shelf": "Colocar na prateleira",
-        "recount": "Recontar"
+        "recount": "Recontar",
+        "writeoff": "Baixar"
       },
       "submit": {
         "receive": "Receber stock de entrada",
         "shelf": "Mover para a prateleira",
-        "recount": "Guardar a contagem"
+        "recount": "Guardar a contagem",
+        "writeoff": "Baixar"
       },
       "hint": {
         "receive": "Mercadorias chegaram a este local. Indique quantas chegaram.",
         "shelf": "Mova mercadorias deste armazém para uma prateleira onde são vendidas.",
-        "recount": "Indique quantas realmente contou. Apenas a diferença é registada, com o seu motivo."
+        "recount": "Indique quantas realmente contou. Um excedente é registado como correção com o seu motivo; uma falta vira um ato de baixa que uma segunda pessoa aprova.",
+        "writeoff": "Danificado, vencido, faltando ou retornando ao fornecedor. Uma falta, ou uma baixa acima de €50, espera uma segunda pessoa — até lá, as mercadorias ficam em quarentena e não são vendidas."
       },
       "toShelf": "Para a prateleira",
       "lot": "Lote",
@@ -8143,7 +8160,27 @@
       "reason": "Motivo da diferença",
       "error": {
         "recount_same": "A contagem corresponde ao registo — nada a alterar.",
-        "qty_invalid": "Indique a quantidade como um número."
+        "qty_invalid": "Indique a quantidade como um número.",
+        "reason_invalid": "Escolha um motivo na lista.",
+        "note_required": "Explique o que aconteceu (pelo menos 3 caracteres).",
+        "note_too_long": "A explicação é demasiado longa (até 500 caracteres).",
+        "supplier_required": "Escolha o fornecedor para o qual as mercadorias estão a voltar.",
+        "supplier_unknown": "Este fornecedor não foi encontrado."
+      },
+      "quarantine": {
+        "title": "Em quarentena: {qty}",
+        "row": "Ato de baixa nº {number} · {qty} · {place}",
+        "hint": "Essas mercadorias ficam fora de venda até o ato ser aprovado ou rejeitado."
+      },
+      "writeOffs": "Atos de baixa",
+      "writeReason": "Motivo",
+      "supplier": "Fornecedor",
+      "noteRequired": "Explicação (obrigatória)",
+      "noteOptional": "Comentário (opcional)",
+      "pickReason": "Escolha um motivo.",
+      "writeOffDone": {
+        "pending": "Ato nº {number} criado e enviado para aprovação. As mercadorias estão em quarentena.",
+        "done": "Ato nº {number} criado: baixa realizada."
       }
     }
   },
@@ -8554,6 +8591,21 @@
       "createdOverflow": "Armazéns criados: {created}. Não criados por causa do limite: {overflow}.",
       "main": "Armazém principal",
       "shelf": "Prateleira · {point}"
+    },
+    "writeOff": {
+      "link": "Atos de baixa",
+      "linkPending": "Atos de baixa · aguardando aprovação: {count}",
+      "reason": {
+        "damaged": "Danificado",
+        "expired": "Vencido",
+        "recalled": "Lote recolhido",
+        "lost": "Perdido ou roubado",
+        "shortage": "Falta após conferência",
+        "own_use": "Uso pela empresa",
+        "sample": "Amostras e degustações",
+        "return_supplier": "Devolução ao fornecedor",
+        "other": "Outro"
+      }
     }
   },
   "loyalty": {
@@ -8922,7 +8974,10 @@
       "ACCOUNTING_PERIOD_CLOSED": "Mês contábil fechado",
       "ACCOUNTING_PERIOD_REOPENED": "Mês contábil reaberto",
       "CERTIFICATE_ISSUED": "Vale-presente emitido",
-      "CERTIFICATE_CANCELLED": "Vale-presente cancelado"
+      "CERTIFICATE_CANCELLED": "Vale-presente cancelado",
+      "WRITE_OFF_CREATED": "Ato de baixa emitido",
+      "WRITE_OFF_APPROVED": "Ato de baixa aprovado",
+      "WRITE_OFF_REJECTED": "Ato de baixa rejeitado"
     },
     "platformActor": "Decisão da Trientes"
   },
@@ -13914,7 +13969,9 @@
       "CRYPTO_CONVERSION": "Moeda convertida",
       "CRYPTO_WITHDRAWAL": "Moeda retirada",
       "CERT_ISSUE": "Vale-presente emitido",
-      "CERT_CANCEL": "Vale-presente cancelado"
+      "CERT_CANCEL": "Vale-presente cancelado",
+      "WRITE_OFF": "Ato de baixa",
+      "WRITE_OFF_RETURN": "Baixa rejeitada: mercadorias devolvidas"
     },
     "reason": {
       "revenue": "receita",
@@ -13927,7 +13984,9 @@
       "crypto_out": "moeda enviada",
       "cert_issue": "vale-presente vendido",
       "cert_redeem": "pago com certificado",
-      "cert_cancel": "saldo do certificado devolvido"
+      "cert_cancel": "saldo do certificado devolvido",
+      "write_off": "baixado por ato",
+      "return_supplier": "devolvido ao fornecedor"
     },
     "posting": {
       "line": "{debit} ← {credit}"
@@ -13945,7 +14004,9 @@
       "transfer_no_effect": "Ambos os lados são stock: a contabilidade não muda.",
       "cogs_via_sale": "Já baixado pelo custo das mercadorias vendidas no recibo.",
       "cancelled": "Cancelado: o contramovimento correspondente carrega o lançamento.",
-      "cost_unknown_lines": "Algumas linhas não têm preço de compra conhecido — nada é baixado do stock para elas."
+      "cost_unknown_lines": "Algumas linhas não têm preço de compra conhecido — nada é baixado do stock para elas.",
+      "write_off_pending": "O ato aguarda aprovação: as mercadorias estão em quarentena, ainda não são prejuízo.",
+      "write_off_returned": "O ato foi rejeitado e as mercadorias voltaram: a contabilidade não muda."
     },
     "docs": {
       "heading": "Documentos fonte",
@@ -15974,6 +16035,73 @@
       "purchase": "Loja",
       "class": "Aula",
       "mark": "Lugar"
+    }
+  },
+  "writeOffs": {
+    "title": "Atos de baixa",
+    "subtitle": "Cada baixa é um ato numerado com um motivo e seu custo. Uma quebra, ou um ato acima de €50 em custo, é aprovado por uma segunda pessoa; até lá as mercadorias ficam em quarentena.",
+    "pendingTitle": "Aguardando aprovação",
+    "pendingEmpty": "Nada está a aguardar aprovação.",
+    "recentTitle": "Atos recentes",
+    "recentEmpty": "Ainda não há atos. As mercadorias são baixadas a partir do painel de controle do produto, na aba “Estoque”.",
+    "rowTitle": "Nº {number} · {name}",
+    "valueUnknown": "custo desconhecido",
+    "status": {
+      "PENDING": "A aguardar aprovação · em quarentena",
+      "DONE": "Baixado",
+      "REJECTED": "Rejeitado · mercadorias devolvidas"
+    },
+    "actNumber": "Ato nº {number}",
+    "actTitle": "Ato de baixa nº {number}",
+    "field": {
+      "product": "Produto",
+      "place": "Local",
+      "lot": "Lote",
+      "qty": "Quantidade",
+      "reason": "Motivo",
+      "supplier": "Fornecedor",
+      "note": "Explicação",
+      "cost": "Custo",
+      "author": "Elaborado por",
+      "approvedBy": "Aprovado por",
+      "rejectedBy": "Rejeitado por",
+      "decisionNote": "Observação da decisão"
+    },
+    "costLine": "{unit} por unidade · total {total}",
+    "removed": "conta removida",
+    "sole": "aprovado por uma pessoa, não havia segunda",
+    "autoApproved": "baixado de imediato: abaixo do limite de aprovação",
+    "hold": {
+      "shortage": "Uma quebra é confirmada por uma segunda pessoa: as mercadorias estão em falta, e outra pessoa precisa verificar isso.",
+      "over_limit": "O ato vale mais de €50 em custo, então uma segunda pessoa o aprova.",
+      "cost_unknown": "O preço de compra deste lote não foi informado, então o valor não pode ser conferido em relação ao limite de €50 — uma segunda pessoa o aprova.",
+      "currency": "O preço de compra está em outra moeda. Não convertemos com nossa própria taxa, então uma segunda pessoa o aprova."
+    },
+    "quarantineNote": "Até a decisão, as mercadorias ficam fora de venda. A aprovação as baixa em definitivo; a rejeição as devolve para o mesmo local e lote.",
+    "cannotDecide": {
+      "own": "Elaborou este ato — outra pessoa com direitos de stock precisa aprová-lo.",
+      "rights": "Não tem direito de decidir sobre baixas neste local."
+    },
+    "rejectedNote": "O ato foi rejeitado: as mercadorias voltaram para o local de onde foram tiradas.",
+    "doneSupplier": "As mercadorias voltaram para o fornecedor: na contabilidade isso reduz o que lhe deve.",
+    "doneLoss": "As mercadorias foram baixadas: na contabilidade isso é uma perda a custo.",
+    "signAuthor": "Elaborado por (assinatura)",
+    "signApprover": "Aprovado por (assinatura)",
+    "print": "Imprimir o ato",
+    "soleHint": "Não há mais ninguém com direitos de stock, então aprova-o — o ato vai dizer isso.",
+    "decisionNote": "Observação sobre a decisão",
+    "approve": "Aprovar a baixa",
+    "reject": "Rejeitar e devolver as mercadorias",
+    "rejectNeedsNote": "Para rejeitar, escreva o motivo (pelo menos 3 caracteres): o autor vai ler.",
+    "error": {
+      "failed": "Não foi possível guardar. Tente novamente.",
+      "forbidden": "Não tem direito de fazer isso.",
+      "own_write_off": "Elaborou este ato — outra pessoa precisa aprová-lo.",
+      "already_decided": "O ato já foi decidido.",
+      "decision_note_required": "Escreva o motivo (pelo menos 3 caracteres).",
+      "period_closed": "O mês deste ato está fechado na contabilidade — a decisão o alteraria.",
+      "not_found": "O ato não foi encontrado.",
+      "unauth": "Inicie sessão novamente."
     }
   }
 }

@@ -5382,6 +5382,20 @@
           "subject": "Dodano do {name}",
           "text": "🪙 Dodano Cię do karty monety „{name}” jako {role}."
         }
+      },
+      "writeOff": {
+        "pending": {
+          "subject": "Protokół odpisu nr {number} czeka na zatwierdzenie",
+          "text": "Protokół nr {number} dla „{name}” czeka na Twoje zatwierdzenie. Towary są w kwarantannie do czasu decyzji."
+        },
+        "approved": {
+          "subject": "Protokół odpisu nr {number} zatwierdzony",
+          "text": "✅ Protokół nr {number} dla „{name}” został zatwierdzony: towary zostały odpisane."
+        },
+        "rejected": {
+          "subject": "Protokół odpisu nr {number} odrzucony",
+          "text": "❌ Protokół nr {number} dla „{name}” został odrzucony: towary wróciły na swoje miejsce.\nPowód: {reason}"
+        }
       }
     },
     "teamInvite": {
@@ -8123,17 +8137,20 @@
       "action": {
         "receive": "Przyjmij",
         "shelf": "Odłóż na półkę",
-        "recount": "Przelicz"
+        "recount": "Przelicz",
+        "writeoff": "Odpisz"
       },
       "submit": {
         "receive": "Przyjmij dostawę",
         "shelf": "Przenieś na półkę",
-        "recount": "Zapisz przeliczenie"
+        "recount": "Zapisz przeliczenie",
+        "writeoff": "Odpisz"
       },
       "hint": {
         "receive": "Towar dotarł do tego miejsca. Podaj, ile sztuk przyjechało.",
         "shelf": "Przenieś towar z tego magazynu na półkę, na której jest sprzedawany.",
-        "recount": "Wpisz, ile faktycznie przeliczyłeś(-aś). Zapisana będzie tylko różnica, wraz z Twoim powodem."
+        "recount": "Wpisz, ile faktycznie policzyłeś. Nadwyżka jest zapisywana jako korekta z Twoim powodem; niedobór staje się protokołem odpisu, który zatwierdza druga osoba.",
+        "writeoff": "Uszkodzone, przeterminowane, zaginione lub wracające do dostawcy. Niedobór lub odpis o wartości powyżej 50 € czeka na drugą osobę — do tego czasu towary są w kwarantannie i nie są sprzedawane."
       },
       "toShelf": "Na półkę",
       "lot": "Partia",
@@ -8144,7 +8161,27 @@
       "reason": "Powód różnicy",
       "error": {
         "recount_same": "Stan się zgadza — nie ma czego zmieniać.",
-        "qty_invalid": "Wpisz ilość jako liczbę."
+        "qty_invalid": "Wpisz ilość jako liczbę.",
+        "reason_invalid": "Wybierz powód z listy.",
+        "note_required": "Wyjaśnij, co się stało (co najmniej 3 znaki).",
+        "note_too_long": "Wyjaśnienie jest za długie (maksymalnie 500 znaków).",
+        "supplier_required": "Wybierz dostawcę, do którego towary wracają.",
+        "supplier_unknown": "Nie znaleziono takiego dostawcy."
+      },
+      "quarantine": {
+        "title": "W kwarantannie: {qty}",
+        "row": "Protokół odpisu nr {number} · {qty} · {place}",
+        "hint": "Te towary są wyłączone ze sprzedaży, dopóki protokół nie zostanie zatwierdzony lub odrzucony."
+      },
+      "writeOffs": "Protokoły odpisu",
+      "writeReason": "Powód",
+      "supplier": "Dostawca",
+      "noteRequired": "Wyjaśnienie (wymagane)",
+      "noteOptional": "Komentarz (opcjonalnie)",
+      "pickReason": "Wybierz powód.",
+      "writeOffDone": {
+        "pending": "Protokół nr {number} utworzony i wysłany do zatwierdzenia. Towary są w kwarantannie.",
+        "done": "Protokół nr {number} utworzony: odpis wykonany."
       }
     }
   },
@@ -8555,6 +8592,21 @@
       "createdOverflow": "Utworzone magazyny: {created}. Nie utworzono z powodu limitu: {overflow}.",
       "main": "Główny magazyn",
       "shelf": "Półka · {point}"
+    },
+    "writeOff": {
+      "link": "Protokoły odpisu",
+      "linkPending": "Protokoły odpisu · oczekujące na zatwierdzenie: {count}",
+      "reason": {
+        "damaged": "Uszkodzone",
+        "expired": "Przeterminowane",
+        "recalled": "Partia wycofana",
+        "lost": "Zagubione lub skradzione",
+        "shortage": "Niedobór po inwentaryzacji",
+        "own_use": "Zużyte na potrzeby firmy",
+        "sample": "Próbki i degustacje",
+        "return_supplier": "Zwrot do dostawcy",
+        "other": "Inne"
+      }
     }
   },
   "loyalty": {
@@ -8923,7 +8975,10 @@
       "ACCOUNTING_PERIOD_CLOSED": "Miesiąc księgowy zamknięty",
       "ACCOUNTING_PERIOD_REOPENED": "Miesiąc księgowy ponownie otwarty",
       "CERTIFICATE_ISSUED": "Wystawiono bon podarunkowy",
-      "CERTIFICATE_CANCELLED": "Anulowano bon podarunkowy"
+      "CERTIFICATE_CANCELLED": "Anulowano bon podarunkowy",
+      "WRITE_OFF_CREATED": "Sporządzono protokół odpisu",
+      "WRITE_OFF_APPROVED": "Zatwierdzono protokół odpisu",
+      "WRITE_OFF_REJECTED": "Odrzucono protokół odpisu"
     },
     "platformActor": "Decyzja Trientes"
   },
@@ -13915,7 +13970,9 @@
       "CRYPTO_CONVERSION": "Moneta wymieniona",
       "CRYPTO_WITHDRAWAL": "Moneta wypłacona",
       "CERT_ISSUE": "Wystawiono bon podarunkowy",
-      "CERT_CANCEL": "Anulowano bon podarunkowy"
+      "CERT_CANCEL": "Anulowano bon podarunkowy",
+      "WRITE_OFF": "Protokół odpisu",
+      "WRITE_OFF_RETURN": "Protokół odrzucony: towar zwrócony"
     },
     "reason": {
       "revenue": "przychód",
@@ -13928,7 +13985,9 @@
       "crypto_out": "moneta wyszła",
       "cert_issue": "sprzedano bon",
       "cert_redeem": "zapłacono bonem",
-      "cert_cancel": "zwrócono saldo certyfikatu"
+      "cert_cancel": "zwrócono saldo certyfikatu",
+      "write_off": "spisano w straty protokołem",
+      "return_supplier": "zwrócono do dostawcy"
     },
     "posting": {
       "line": "{debit} ← {credit}"
@@ -13946,7 +14005,9 @@
       "transfer_no_effect": "Obie strony to magazyn: księgowania się nie zmieniają.",
       "cogs_via_sale": "Już zdjęto z magazynu jako koszt własny sprzedaży na paragonie.",
       "cancelled": "Anulowany: odpowiadający mu ruch przeciwny niesie księgowanie.",
-      "cost_unknown_lines": "Niektóre pozycje nie mają znanej ceny zakupu — dla nich nic nie jest zdejmowane ze stanów magazynowych."
+      "cost_unknown_lines": "Niektóre pozycje nie mają znanej ceny zakupu — dla nich nic nie jest zdejmowane ze stanów magazynowych.",
+      "write_off_pending": "Protokół czeka na akceptację: towar jest w kwarantannie, jeszcze nie jest stratą.",
+      "write_off_returned": "Protokół został odrzucony i towar wrócił: księgowość się nie zmienia."
     },
     "docs": {
       "heading": "Dokumenty źródłowe",
@@ -15976,6 +16037,73 @@
       "purchase": "Sklep",
       "class": "Zajęcia",
       "mark": "Miejsce"
+    }
+  },
+  "writeOffs": {
+    "title": "Protokoły odpisu",
+    "subtitle": "Każdy odpis to ponumerowany protokół z powodem i jego kosztem. Niedobór lub protokół o wartości ponad 50 € akceptuje druga osoba; do tego czasu towar jest w kwarantannie.",
+    "pendingTitle": "Czekają na akceptację",
+    "pendingEmpty": "Nic nie czeka na akceptację.",
+    "recentTitle": "Ostatnie protokoły",
+    "recentEmpty": "Nie ma jeszcze żadnych protokołów. Towar spisujesz w straty z panelu produktu, zakładka „Stan magazynowy”.",
+    "rowTitle": "Nr {number} · {name}",
+    "valueUnknown": "koszt nieznany",
+    "status": {
+      "PENDING": "Czeka na akceptację · w kwarantannie",
+      "DONE": "Spisano w straty",
+      "REJECTED": "Odrzucono · towar zwrócony"
+    },
+    "actNumber": "Protokół nr {number}",
+    "actTitle": "Protokół odpisu nr {number}",
+    "field": {
+      "product": "Produkt",
+      "place": "Miejsce",
+      "lot": "Partia",
+      "qty": "Ilość",
+      "reason": "Powód",
+      "supplier": "Dostawca",
+      "note": "Wyjaśnienie",
+      "cost": "Koszt",
+      "author": "Sporządził",
+      "approvedBy": "Zatwierdził",
+      "rejectedBy": "Odrzucił",
+      "decisionNote": "Uzasadnienie decyzji"
+    },
+    "costLine": "{unit} za sztukę · razem {total}",
+    "removed": "konto usunięte",
+    "sole": "zatwierdziła jedna osoba, nie było drugiej",
+    "autoApproved": "spisano w straty od razu: poniżej progu akceptacji",
+    "hold": {
+      "shortage": "Niedobór potwierdza druga osoba: towaru brakuje i ktoś inny musi to zobaczyć.",
+      "over_limit": "Protokół jest wart w koszcie więcej niż 50 €, więc zatwierdza go druga osoba.",
+      "cost_unknown": "Cena zakupu tej partii nie jest podana, więc kwoty nie da się porównać z progiem 50 € — zatwierdza ją druga osoba.",
+      "currency": "Cena zakupu jest w innej walucie. Nie przeliczamy po własnym kursie, więc zatwierdza ją druga osoba."
+    },
+    "quarantineNote": "Do czasu decyzji towar jest wyłączony ze sprzedaży. Zatwierdzenie spisuje go w straty na stałe; odrzucenie zwraca go w to samo miejsce i do tej samej partii.",
+    "cannotDecide": {
+      "own": "To Ty sporządziłeś ten protokół — musi go zatwierdzić inna osoba z prawami do stanów magazynowych.",
+      "rights": "Nie masz prawa decydować o odpisach w tym miejscu."
+    },
+    "rejectedNote": "Protokół został odrzucony: towary wróciły do miejsca, z którego je pobrano.",
+    "doneSupplier": "Towary wróciły do dostawcy: w księgowości zmniejsza to Twoje zobowiązanie wobec niego.",
+    "doneLoss": "Towary zostały odpisane: w księgowości jest to strata w koszcie własnym.",
+    "signAuthor": "Sporządził (podpis)",
+    "signApprover": "Zatwierdził (podpis)",
+    "print": "Drukuj protokół",
+    "soleHint": "Nikt inny nie ma praw do stanów magazynowych, więc zatwierdzasz to sam — protokół to odnotuje.",
+    "decisionNote": "Notatka do decyzji",
+    "approve": "Zatwierdź odpis",
+    "reject": "Odrzuć i zwróć towary",
+    "rejectNeedsNote": "Aby odrzucić, napisz dlaczego (co najmniej 3 znaki): autor to przeczyta.",
+    "error": {
+      "failed": "Nie udało się zapisać. Spróbuj ponownie.",
+      "forbidden": "Nie masz prawa tego zrobić.",
+      "own_write_off": "To Ty sporządziłeś ten protokół — musi go zatwierdzić inna osoba.",
+      "already_decided": "Protokół został już rozstrzygnięty.",
+      "decision_note_required": "Napisz dlaczego (co najmniej 3 znaki).",
+      "period_closed": "Miesiąc tego protokołu jest zamknięty w księgowości — decyzja by go zmieniła.",
+      "not_found": "Nie znaleziono protokołu.",
+      "unauth": "Zaloguj się ponownie."
     }
   }
 }

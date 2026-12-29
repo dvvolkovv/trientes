@@ -251,6 +251,7 @@ export const PERSONAL_SURFACE: Record<string, SurfaceEntry> = {
   CompanyPayLinkCode: { included: false, why: "secret" },
   MerchantApiKey: { included: false, why: "secret" },
   StockMovement: { included: false, why: "journal" },
+  StockWriteOff: { included: false, why: "journal" },
   ProductLot: { included: false, why: "journal" },
   ProductEdit: { included: false, why: "journal" },
   ProductNote: { included: false, why: "journal" },

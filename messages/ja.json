@@ -5382,6 +5382,20 @@
           "subject": "{name} に追加されました",
           "text": "🪙 あなたは「{name}」のコインカードに {role} として追加されました。"
         }
+      },
+      "writeOff": {
+        "pending": {
+          "subject": "帳簿整理処理番号 {number} が承認待ちです",
+          "text": "「{name}」の帳簿整理処理番号 {number} があなたの承認待ちです。決定されるまで、この商品は隔離中です。"
+        },
+        "approved": {
+          "subject": "帳簿整理処理番号 {number} が承認されました",
+          "text": "✅ 「{name}」の帳簿整理処理番号 {number} が承認されました。商品は帳簿から除外されました。"
+        },
+        "rejected": {
+          "subject": "帳簿整理処理番号 {number} が却下されました",
+          "text": "❌ 「{name}」の帳簿整理処理番号 {number} が却下されました。商品は元の保管場所に戻されました。\n理由: {reason}"
+        }
       }
     },
     "teamInvite": {
@@ -8123,17 +8137,20 @@
       "action": {
         "receive": "入荷登録",
         "shelf": "棚へ移動",
-        "recount": "再カウント"
+        "recount": "再カウント",
+        "writeoff": "帳簿整理"
       },
       "submit": {
         "receive": "入荷在庫を登録",
         "shelf": "棚へ移動する",
-        "recount": "数量を保存する"
+        "recount": "数量を保存する",
+        "writeoff": "帳簿整理"
       },
       "hint": {
         "receive": "この場所に商品が到着しました。入荷した数量を入力してください。",
         "shelf": "この倉庫から販売用の棚へ商品を移動します。",
-        "recount": "実際に数えた数量を入力してください。差分のみが理由とともに記録されます。"
+        "recount": "実際に数えた数量を入力してください。余剰分はあなたの理由付きで修正として記録され、不足分は別の担当者が承認する帳簿整理処理になります。",
+        "writeoff": "破損、期限切れ、不明在庫、仕入先への返品の場合です。不足分、または 50€ を超える帳簿整理は別の担当者の確認待ちとなり、その間商品は隔離され販売されません。"
       },
       "toShelf": "棚へ",
       "lot": "ロット",
@@ -8144,7 +8161,27 @@
       "reason": "差分の理由",
       "error": {
         "recount_same": "カウントが記録どおりのため、変更はありません。",
-        "qty_invalid": "数量は数値で入力してください."
+        "qty_invalid": "数量は数値で入力してください.",
+        "reason_invalid": "一覧から理由を選択してください。",
+        "note_required": "何が起きたかを説明してください（3文字以上）。",
+        "note_too_long": "説明が長すぎます（500文字まで）。",
+        "supplier_required": "商品を返品する仕入先を選択してください。",
+        "supplier_unknown": "この仕入先は見つかりません。"
+      },
+      "quarantine": {
+        "title": "隔離中: {qty}",
+        "row": "帳簿整理処理番号 {number} · {qty} · {place}",
+        "hint": "この商品は、処理が承認または却下されるまで販売停止となります。"
+      },
+      "writeOffs": "帳簿整理処理",
+      "writeReason": "理由",
+      "supplier": "仕入先",
+      "noteRequired": "説明（必須）",
+      "noteOptional": "コメント（任意）",
+      "pickReason": "理由を選択してください。",
+      "writeOffDone": {
+        "pending": "処理番号 {number} を作成し、承認依頼を送信しました。商品は隔離中です。",
+        "done": "処理番号 {number} を作成しました。商品は帳簿から除外されました。"
       }
     }
   },
@@ -8555,6 +8592,21 @@
       "createdOverflow": "作成された倉庫: {created}。上限により作成されなかった数: {overflow}。",
       "main": "メイン倉庫",
       "shelf": "棚 · {point}"
+    },
+    "writeOff": {
+      "link": "帳簿整理処理",
+      "linkPending": "帳簿整理処理 · 承認待ち: {count}",
+      "reason": {
+        "damaged": "破損",
+        "expired": "期限切れ",
+        "recalled": "ロット回収",
+        "lost": "紛失・盗難",
+        "shortage": "棚卸後の不足",
+        "own_use": "事業での自家使用",
+        "sample": "試供品・試飲試食",
+        "return_supplier": "仕入先返品",
+        "other": "その他"
+      }
     }
   },
   "loyalty": {
@@ -8923,7 +8975,10 @@
       "ACCOUNTING_PERIOD_CLOSED": "会計月を締めました",
       "ACCOUNTING_PERIOD_REOPENED": "会計月の締めを解除しました",
       "CERTIFICATE_ISSUED": "ギフト券を発行",
-      "CERTIFICATE_CANCELLED": "ギフト券を取消"
+      "CERTIFICATE_CANCELLED": "ギフト券を取消",
+      "WRITE_OFF_CREATED": "帳簿整理処理を作成",
+      "WRITE_OFF_APPROVED": "帳簿整理処理を承認",
+      "WRITE_OFF_REJECTED": "帳簿整理処理を却下"
     },
     "platformActor": "Trientes の決定"
   },
@@ -13915,7 +13970,9 @@
       "CRYPTO_CONVERSION": "コイン両替",
       "CRYPTO_WITHDRAWAL": "コイン出金",
       "CERT_ISSUE": "ギフト券を発行",
-      "CERT_CANCEL": "ギフト券を取消"
+      "CERT_CANCEL": "ギフト券を取消",
+      "WRITE_OFF": "廃棄処理書類",
+      "WRITE_OFF_RETURN": "廃棄処理が却下されました: 商品は返品されました"
     },
     "reason": {
       "revenue": "売上",
@@ -13928,7 +13985,9 @@
       "crypto_out": "コイン払出し",
       "cert_issue": "ギフト券を販売",
       "cert_redeem": "ギフト券で支払済み",
-      "cert_cancel": "証書残高の返金"
+      "cert_cancel": "証書残高の返金",
+      "write_off": "書類に基づき廃棄済み",
+      "return_supplier": "仕入先へ返品"
     },
     "posting": {
       "line": "{debit} ← {credit}"
@@ -13946,7 +14005,9 @@
       "transfer_no_effect": "両方とも在庫勘定のため、会計は変化しません。",
       "cogs_via_sale": "すでにレシート上の売上原価として払出し済みです。",
       "cancelled": "キャンセル済み: 符合する反対仕訳側に仕訳が乗っています。",
-      "cost_unknown_lines": "一部の行では仕入価格が不明のため、それらについては在庫の償却が行われていません。"
+      "cost_unknown_lines": "一部の行では仕入価格が不明のため、それらについては在庫の償却が行われていません。",
+      "write_off_pending": "書類は承認待ちです: 商品は隔離中で、まだ損失にはなっていません。",
+      "write_off_returned": "書類は却下され、商品は戻されました: 会計上の処理は変わりません。"
     },
     "docs": {
       "heading": "元帳票",
@@ -15976,6 +16037,73 @@
       "purchase": "ショップ",
       "class": "クラス",
       "mark": "場所"
+    }
+  },
+  "writeOffs": {
+    "title": "廃棄処理書類一覧",
+    "subtitle": "すべての廃棄処理は、理由と原価が記載された通し番号付き書類です。不足や、原価が50€を超える書類は、2人目の担当者が承認します。それまでは商品は隔離状態になります。",
+    "pendingTitle": "承認待ち",
+    "pendingEmpty": "承認待ちのものはありません。",
+    "recentTitle": "最近の書類",
+    "recentEmpty": "まだ書類はありません。商品は商品管理パネルの「在庫」タブから廃棄処理します。",
+    "rowTitle": "No. {number} · {name}",
+    "valueUnknown": "原価不明",
+    "status": {
+      "PENDING": "承認待ち · 隔離中",
+      "DONE": "廃棄済み",
+      "REJECTED": "却下 · 商品を返品"
+    },
+    "actNumber": "書類 No. {number}",
+    "actTitle": "廃棄処理書類 No. {number}",
+    "field": {
+      "product": "商品",
+      "place": "保管場所",
+      "lot": "ロット",
+      "qty": "数量",
+      "reason": "理由",
+      "supplier": "仕入先",
+      "note": "説明",
+      "cost": "原価",
+      "author": "作成者",
+      "approvedBy": "承認者",
+      "rejectedBy": "却下者",
+      "decisionNote": "決定メモ"
+    },
+    "costLine": "単価 {unit} · 合計 {total}",
+    "removed": "アカウント削除済み",
+    "sole": "1人のみの承認: 2人目は不在",
+    "autoApproved": "即時に廃棄処理: 承認閾値未満",
+    "hold": {
+      "shortage": "不足は2人目の担当者が確認します: 商品が見当たらないため、別の人がそれを確認する必要があります。",
+      "over_limit": "この書類の原価は50€を超えるため、2人目の担当者が承認します。",
+      "cost_unknown": "このロットの仕入原価が不明なため、金額が50€の閾値を超えるかどうか確認できません — そのため2人目の担当者が承認します。",
+      "currency": "仕入原価が別の通貨で記載されています。自社レートでの換算は行わないため、2人目の担当者が承認します。"
+    },
+    "quarantineNote": "決定が出るまで、商品は販売停止（隔離）となります。承認されると完全に廃棄され、却下されると同じ保管場所とロットに戻されます。",
+    "cannotDecide": {
+      "own": "この帳票はあなたが作成したため、在庫権限を持つ別の担当者が承認する必要があります。",
+      "rights": "この場所での在庫の減耗決定を行う権限がありません。"
+    },
+    "rejectedNote": "帳票は却下されました。商品は引き出された元の場所に戻されました。",
+    "doneSupplier": "商品は仕入先に返品されました。会計上は、仕入先への未払額の減少として処理されます。",
+    "doneLoss": "商品は減耗計上されました。会計上は、原価ベースの損失として処理されます。",
+    "signAuthor": "作成者（署名）",
+    "signApprover": "承認者（署名）",
+    "print": "帳票を印刷",
+    "soleHint": "他に在庫権限を持つ担当者がいないため、あなた自身が承認します。その旨が帳票に記載されます。",
+    "decisionNote": "決定メモ",
+    "approve": "減耗を承認",
+    "reject": "却下して商品を戻す",
+    "rejectNeedsNote": "却下するには理由を記入してください（3文字以上）。作成者が確認します。",
+    "error": {
+      "failed": "保存できませんでした。もう一度お試しください。",
+      "forbidden": "この操作を行う権限がありません。",
+      "own_write_off": "この帳票はあなたが作成したため、別の担当者が承認する必要があります。",
+      "already_decided": "この帳票はすでに決定済みです。",
+      "decision_note_required": "理由を記入してください（3文字以上）。",
+      "period_closed": "この帳票の対象月は会計上すでに締められています。決定を変更すると会計が変わってしまいます。",
+      "not_found": "帳票が見つかりません。",
+      "unauth": "再度サインインしてください."
     }
   }
 }

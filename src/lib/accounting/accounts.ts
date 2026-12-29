@@ -56,6 +56,9 @@ export const LEDGER_DOC_KINDS = [
   "CERT_ISSUE",
   /** Отмена сертификата: остаток возвращён вне платформы, обязательство погашено. */
   "CERT_CANCEL",
+  /** Акт списания (слайс JQ): расход по акту и встречный приход при отказе. */
+  "WRITE_OFF",
+  "WRITE_OFF_RETURN",
 ] as const;
 
 export type LedgerDocKind = (typeof LEDGER_DOC_KINDS)[number];
@@ -82,6 +85,10 @@ export const LEDGER_GAPS = [
   "cogs_via_sale",
   /** Отменённое движение: его гасит встречное, и проводку даёт оно. */
   "cancelled",
+  /** Акт ждёт утверждения: товар в карантине, потерей он ещё не стал (слайс JQ). */
+  "write_off_pending",
+  /** Акт отклонён: товар вернулся встречным приходом, учёт не меняется. */
+  "write_off_returned",
 ] as const;
 
 export type LedgerGap = (typeof LEDGER_GAPS)[number];

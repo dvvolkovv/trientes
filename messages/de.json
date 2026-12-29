@@ -5382,6 +5382,20 @@
           "subject": "Zu {name} hinzugefügt",
           "text": "🪙 Du wurdest der „{name}“-Coin-Karte als {role} hinzugefügt."
         }
+      },
+      "writeOff": {
+        "pending": {
+          "subject": "Abschreibungsbeleg Nr. {number} wartet auf Genehmigung",
+          "text": "Beleg Nr. {number} für „{name}“ wartet auf deine Genehmigung. Die Waren sind bis zur Entscheidung in Quarantäne."
+        },
+        "approved": {
+          "subject": "Abschreibungsbeleg Nr. {number} genehmigt",
+          "text": "✅ Beleg Nr. {number} für „{name}“ ist genehmigt: Die Waren sind abgeschrieben."
+        },
+        "rejected": {
+          "subject": "Abschreibungsbeleg Nr. {number} abgelehnt",
+          "text": "❌ Beleg Nr. {number} für „{name}“ ist abgelehnt: Die Waren sind an ihren Platz zurückgegangen.\nGrund: {reason}"
+        }
       }
     },
     "teamInvite": {
@@ -8123,17 +8137,20 @@
       "action": {
         "receive": "Wareneingang",
         "shelf": "Ins Regal legen",
-        "recount": "Nachzählen"
+        "recount": "Nachzählen",
+        "writeoff": "Abschreiben"
       },
       "submit": {
         "receive": "Wareneingang buchen",
         "shelf": "Ins Regal verschieben",
-        "recount": "Zählung speichern"
+        "recount": "Zählung speichern",
+        "writeoff": "Abschreiben"
       },
       "hint": {
         "receive": "An diesem Ort sind Waren eingetroffen. Gib ein, wie viele angekommen sind.",
         "shelf": "Verschiebe Waren von diesem Lager in ein Regal, in dem sie verkauft werden.",
-        "recount": "Gib ein, wie viele du tatsächlich gezählt hast. Es wird nur die Differenz mit deinem Grund erfasst."
+        "recount": "Gib ein, wie viele du tatsächlich gezählt hast. Ein Überschuss wird als Korrektur mit deiner Begründung erfasst; ein Fehlbestand wird zu einem Abschreibungsbeleg, den eine zweite Person genehmigt.",
+        "writeoff": "Beschädigt, abgelaufen, fehlend oder Rücksendung an den Lieferanten. Ein Fehlbestand oder eine Abschreibung mit einem Wert von mehr als 50 € wartet auf eine zweite Person – bis dahin sind die Waren in Quarantäne und werden nicht verkauft."
       },
       "toShelf": "Zum Regal",
       "lot": "Charge",
@@ -8144,7 +8161,27 @@
       "reason": "Grund für die Abweichung",
       "error": {
         "recount_same": "Die Zählung stimmt mit dem Bestand überein – nichts zu ändern.",
-        "qty_invalid": "Gib die Menge als Zahl ein."
+        "qty_invalid": "Gib die Menge als Zahl ein.",
+        "reason_invalid": "Wähle einen Grund aus der Liste.",
+        "note_required": "Erkläre, was passiert ist (mindestens 3 Zeichen).",
+        "note_too_long": "Die Erklärung ist zu lang (maximal 500 Zeichen).",
+        "supplier_required": "Wähle den Lieferanten, an den die Waren zurückgehen.",
+        "supplier_unknown": "Dieser Lieferant wurde nicht gefunden."
+      },
+      "quarantine": {
+        "title": "In Quarantäne: {qty}",
+        "row": "Abschreibungsbeleg Nr. {number} · {qty} · {place}",
+        "hint": "Diese Waren sind aus dem Verkauf, bis der Beleg genehmigt oder abgelehnt ist."
+      },
+      "writeOffs": "Abschreibungsbelege",
+      "writeReason": "Grund",
+      "supplier": "Lieferant",
+      "noteRequired": "Erklärung (erforderlich)",
+      "noteOptional": "Kommentar (optional)",
+      "pickReason": "Wähle einen Grund.",
+      "writeOffDone": {
+        "pending": "Beleg Nr. {number} erstellt und zur Genehmigung gesendet. Die Waren sind in Quarantäne.",
+        "done": "Beleg Nr. {number} erstellt: abgeschrieben."
       }
     }
   },
@@ -8555,6 +8592,21 @@
       "createdOverflow": "Lager erstellt: {created}. Wegen des Limits nicht erstellt: {overflow}.",
       "main": "Hauptlager",
       "shelf": "Regal · {point}"
+    },
+    "writeOff": {
+      "link": "Abschreibungsbelege",
+      "linkPending": "Abschreibungsbelege · warten auf Genehmigung: {count}",
+      "reason": {
+        "damaged": "Beschädigt",
+        "expired": "Abgelaufen",
+        "recalled": "Charge zurückgerufen",
+        "lost": "Verloren oder gestohlen",
+        "shortage": "Fehlbestand nach einer Zählung",
+        "own_use": "Vom Unternehmen verbraucht",
+        "sample": "Muster und Verkostungen",
+        "return_supplier": "Rücksendung an Lieferanten",
+        "other": "Sonstiges"
+      }
     }
   },
   "loyalty": {
@@ -8923,7 +8975,10 @@
       "ACCOUNTING_PERIOD_CLOSED": "Buchungsmonat geschlossen",
       "ACCOUNTING_PERIOD_REOPENED": "Buchungsmonat wieder geöffnet",
       "CERTIFICATE_ISSUED": "Geschenkgutschein ausgestellt",
-      "CERTIFICATE_CANCELLED": "Geschenkgutschein storniert"
+      "CERTIFICATE_CANCELLED": "Geschenkgutschein storniert",
+      "WRITE_OFF_CREATED": "Abschreibungsbeleg erstellt",
+      "WRITE_OFF_APPROVED": "Abschreibungsbeleg genehmigt",
+      "WRITE_OFF_REJECTED": "Abschreibungsbeleg abgelehnt"
     },
     "platformActor": "Entscheidung von Trientes"
   },
@@ -13915,7 +13970,9 @@
       "CRYPTO_CONVERSION": "Coin umgetauscht",
       "CRYPTO_WITHDRAWAL": "Coin abgehoben",
       "CERT_ISSUE": "Geschenkgutschein ausgestellt",
-      "CERT_CANCEL": "Geschenkgutschein storniert"
+      "CERT_CANCEL": "Geschenkgutschein storniert",
+      "WRITE_OFF": "Ausbuchungsbeleg",
+      "WRITE_OFF_RETURN": "Ausbuchung abgelehnt: Ware zurückgegeben"
     },
     "reason": {
       "revenue": "Umsatz",
@@ -13928,7 +13985,9 @@
       "crypto_out": "Coin abgegangen",
       "cert_issue": "Gutschein verkauft",
       "cert_redeem": "mit Gutschein bezahlt",
-      "cert_cancel": "Zertifikatsguthaben zurückgegeben"
+      "cert_cancel": "Zertifikatsguthaben zurückgegeben",
+      "write_off": "per Beleg ausgebucht",
+      "return_supplier": "an Lieferanten zurückgegeben"
     },
     "posting": {
       "line": "{debit} ← {credit}"
@@ -13946,7 +14005,9 @@
       "transfer_no_effect": "Beide Seiten sind Bestand: die Buchhaltung ändert sich nicht.",
       "cogs_via_sale": "Bereits über die Wareneinsatzkosten auf dem Beleg ausgebucht.",
       "cancelled": "Storniert: die entsprechende Gegenbewegung enthält die Buchung.",
-      "cost_unknown_lines": "Einige Positionen haben keinen bekannten Einkaufspreis — für diese wird kein Lagerabgang gebucht."
+      "cost_unknown_lines": "Einige Positionen haben keinen bekannten Einkaufspreis — für diese wird kein Lagerabgang gebucht.",
+      "write_off_pending": "Der Beleg wartet auf Freigabe: Die Ware ist in Quarantäne, noch kein Verlust.",
+      "write_off_returned": "Der Beleg wurde abgelehnt und die Ware kam zurück: Die Buchhaltung ändert sich nicht."
     },
     "docs": {
       "heading": "Belegquellen",
@@ -15976,6 +16037,73 @@
       "purchase": "Einkauf",
       "class": "Kurs",
       "mark": "Ort"
+    }
+  },
+  "writeOffs": {
+    "title": "Ausbuchungsbelege",
+    "subtitle": "Jede Ausbuchung ist ein nummerierter Beleg mit Grund und Wert. Ein Schwund oder ein Beleg über mehr als 50 € wird von einer zweiten Person freigegeben; bis dahin ist die Ware in Quarantäne.",
+    "pendingTitle": "Warten auf Freigabe",
+    "pendingEmpty": "Nichts wartet auf Freigabe.",
+    "recentTitle": "Aktuelle Belege",
+    "recentEmpty": "Es gibt noch keine Belege. Du buchst Ware im Produkt-Panel unter dem Tab „Bestand“ aus.",
+    "rowTitle": "Nr. {number} · {name}",
+    "valueUnknown": "Wert unbekannt",
+    "status": {
+      "PENDING": "Warten auf Freigabe · in Quarantäne",
+      "DONE": "Ausgebucht",
+      "REJECTED": "Abgelehnt · Ware zurückgegeben"
+    },
+    "actNumber": "Beleg Nr. {number}",
+    "actTitle": "Ausbuchungsbeleg Nr. {number}",
+    "field": {
+      "product": "Produkt",
+      "place": "Ort",
+      "lot": "Charge",
+      "qty": "Menge",
+      "reason": "Grund",
+      "supplier": "Lieferant",
+      "note": "Erläuterung",
+      "cost": "Wert",
+      "author": "Erstellt von",
+      "approvedBy": "Freigegeben von",
+      "rejectedBy": "Abgelehnt von",
+      "decisionNote": "Entscheidungsnotiz"
+    },
+    "costLine": "{unit} pro Stück · gesamt {total}",
+    "removed": "Konto gelöscht",
+    "sole": "von einer Person freigegeben, es gab keine zweite",
+    "autoApproved": "sofort ausgebucht: unter der Freigabeschwelle",
+    "hold": {
+      "shortage": "Ein Schwund wird von einer zweiten Person bestätigt: Die Ware fehlt, und das muss jemand anderes sehen.",
+      "over_limit": "Der Beleg ist zum Einstandswert mehr als 50 € wert, daher wird er von einer zweiten Person freigegeben.",
+      "cost_unknown": "Der Einkaufspreis dieser Charge ist nicht hinterlegt, daher kann der Betrag nicht mit der 50-€-Schwelle abgeglichen werden – eine zweite Person gibt ihn frei.",
+      "currency": "Der Einkaufspreis ist in einer anderen Währung. Wir rechnen nicht zu einem eigenen Kurs um, daher gibt eine zweite Person ihn frei."
+    },
+    "quarantineNote": "Bis zur Entscheidung ist die Ware aus dem Verkauf genommen. Eine Freigabe bucht sie endgültig aus; eine Ablehnung bringt sie an denselben Ort und in dieselbe Charge zurück.",
+    "cannotDecide": {
+      "own": "Du hast diesen Vorgang erstellt – eine andere Person mit Bestandsrechten muss ihn genehmigen.",
+      "rights": "Du hast nicht das Recht, an diesem Ort über Abschreibungen zu entscheiden."
+    },
+    "rejectedNote": "Der Vorgang wurde abgelehnt: Die Ware ging an den Ort zurück, von dem sie entnommen wurde.",
+    "doneSupplier": "Die Ware ging an den Lieferanten zurück: In der Buchhaltung verringert das deine Verbindlichkeiten ihm gegenüber.",
+    "doneLoss": "Die Ware wurde abgeschrieben: In der Buchhaltung ist das ein Verlust zum Einstandspreis.",
+    "signAuthor": "Erstellt von (Unterschrift)",
+    "signApprover": "Genehmigt von (Unterschrift)",
+    "print": "Vorgang drucken",
+    "soleHint": "Es gibt niemanden sonst mit Bestandsrechten, also genehmigst du selbst – der Vorgang wird das so ausweisen.",
+    "decisionNote": "Entscheidungsnotiz",
+    "approve": "Abschreibung genehmigen",
+    "reject": "Ablehnen und Ware zurückgeben",
+    "rejectNeedsNote": "Um abzulehnen, schreibe den Grund (mindestens 3 Zeichen): Die Autorin/der Autor liest das.",
+    "error": {
+      "failed": "Konnte nicht gespeichert werden. Versuche es noch einmal.",
+      "forbidden": "Du hast nicht das Recht, dies zu tun.",
+      "own_write_off": "Du hast diesen Vorgang erstellt – eine andere Person muss ihn genehmigen.",
+      "already_decided": "Über den Vorgang wurde bereits entschieden.",
+      "decision_note_required": "Schreibe den Grund (mindestens 3 Zeichen).",
+      "period_closed": "Der Monat dieses Vorgangs ist in der Buchhaltung abgeschlossen – die Entscheidung würde ihn verändern.",
+      "not_found": "Der Vorgang wurde nicht gefunden.",
+      "unauth": "Melde dich erneut an."
     }
   }
 }

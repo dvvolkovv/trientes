@@ -41,6 +41,8 @@
   --color-secondary-foreground: var(--color-foreground);
   --color-destructive: var(--color-down);
   --color-destructive-foreground: var(--color-foreground);
+  --color-danger: var(--color-down);
+  --color-success: var(--color-up);
 
   --font-sans: var(--font-inter), system-ui, sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, monospace;

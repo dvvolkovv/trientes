@@ -197,6 +197,8 @@ describe("охранник стоит в самих дверях записи", 
   const DOORS = [
     "src/lib/sales/cancel.ts",
     "src/app/actions/crypto-ledger.ts",
+    // Слайс JQ: решение по акту списания меняет проводку месяца, в котором акт составлен.
+    "src/lib/warehouse/write-off-write.ts",
   ];
 
   it("отмена чека и книга монет спрашивают закрытый месяц", () => {

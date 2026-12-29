@@ -102,6 +102,7 @@ export async function readJournal(
     saleNumber: m.saleNumber,
     supplierName: m.supplierName,
     note: m.note,
+    writeOff: m.writeOff,
   }));
 
   return buildJournal(
