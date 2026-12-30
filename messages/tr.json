@@ -9114,6 +9114,7 @@
       "SALE_TERMS_SAVED": "Satış koşulları düzenlendi",
       "SALE_TERMS_PUBLISHED": "Satış koşulları yayınlandı",
       "ACCOUNTING_CURRENCY_SET": "Muhasebe para birimi ayarlandı",
+      "DATEV_SETTINGS_SET": "DATEV dışa aktarma ayarları değiştirildi",
       "ACCOUNTING_EXPORTED": "Muhasebe günlüğü dışa aktarıldı",
       "WORK_ENTRY_SET": "Çalışma süresi kaydedildi",
       "WORK_ENTRY_CLEARED": "Çalışma süresi kaydı silindi",
@@ -14222,6 +14223,42 @@
         "forbidden": "Bu işletmenin vergi ayarlarına erişiminiz yok.",
         "unauth": "Yeniden oturum açın",
         "reason_required": "Ayı neden yeniden açtığınızı kısaca belirtin."
+      }
+    },
+    "datev": {
+      "heading": "DATEV (Almanya ve Avusturya)",
+      "hint": "DATEV biçiminde, sürüm 700, bir kayıt yığını: danışmanınız bunu DATEV'e veya bu biçimi okuyan herhangi bir programa aktarır. Yalnızca euro cinsinden kayıtlar; hesap planı bize değil, danışmanınız tarafından adlandırılır.",
+      "chart": "Hesap planı",
+      "chartOwn": "Kendi hesap planı",
+      "advisor": "Danışman numarası",
+      "client": "Müşteri numarası",
+      "fiscalStart": "Mali yılın başladığı ay",
+      "accounts": "Bizim hesabımız → DATEV'deki hesap numarası",
+      "fillHints": "Boş alanları {chart} üzerinden doldur",
+      "used": "kayıtları var",
+      "accountsNote": "İpuçları yalnızca numarası standart olan hesapları kapsar. Hasılat, otomatik KDV'si olmayan bir hesaba gider: vergiyi ayrı bir satır olarak kaydederiz ve otomatik bir hesap bunu iki kez sayardı. Kripto varlıklar, stok farkları ve hediye sertifikaları danışmanınız tarafından adlandırılır.",
+      "save": "DATEV ayarlarını kaydet",
+      "saved": "Kaydedildi",
+      "allSaved": "Hepsi kaydedildi",
+      "clear": "DATEV ayarlarını kaldır",
+      "summary": "{chart} · danışman {advisor} · müşteri {client}",
+      "download": "DATEV için indir",
+      "block": {
+        "settings_missing": "DATEV'e dışa aktarmak için danışmanınızın numarasını, müşteri numarasını ve hesapları girin. Bu, vergi ayarlarını yöneten kişi tarafından yapılır.",
+        "currency_not_eur": "DATEV muhasebeyi euro cinsinden tutar: yukarıdan muhasebe para birimini EUR olarak ayarlayın.",
+        "accounts_missing": "Şu hesaplar için hesap numaralarını adlandırın: {accounts}. Bu dönemde bunlarda kayıtlar var.",
+        "crosses_fiscal_year": "Bir DATEV yığını tek bir mali yıl içinde kalır. Mali yıl başlangıcını aşmayan bir dönem seçin.",
+        "nothing_to_export": "Bu dönemde euro cinsinden kayıt yok — dışa aktarılacak bir şey yok."
+      },
+      "error": {
+        "unauth": "Yeniden oturum açın.",
+        "forbidden": "Bunu yalnızca vergi ayarlarına düzenleme erişimi olan biri değiştirebilir.",
+        "chart_invalid": "Bir hesap planı seçin.",
+        "advisor_invalid": "Danışman numarası 1001 ile 9999999 arasında bir sayıdır.",
+        "client_invalid": "Müşteri numarası 1 ile 99999 arasında bir sayıdır.",
+        "fiscal_invalid": "Mali yıl 1 ile 12 arasındaki bir ayda başlar.",
+        "account_invalid": "\"{account}\" için hesap 4 ila 8 haneli olmalıdır.",
+        "account_length": "Tüm hesap numaralarının aynı uzunlukta olması gerekir: DATEV hesap uzunluğunu dosya başlığından okur."
       }
     }
   },

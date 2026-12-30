@@ -9114,6 +9114,7 @@
       "SALE_TERMS_SAVED": "販売条件を編集しました",
       "SALE_TERMS_PUBLISHED": "販売条件を公開しました",
       "ACCOUNTING_CURRENCY_SET": "会計通貨を設定",
+      "DATEV_SETTINGS_SET": "DATEV エクスポート設定が変更されました",
       "ACCOUNTING_EXPORTED": "仕訳帳をエクスポート",
       "WORK_ENTRY_SET": "勤務時間を記録しました",
       "WORK_ENTRY_CLEARED": "勤務時間の記録を削除しました",
@@ -14222,6 +14223,42 @@
         "forbidden": "この事業の税務設定へのアクセス権がありません。",
         "unauth": "もう一度サインインしてください。",
         "reason_required": "なぜこの月を再度オープンするのか、短く記入してください。"
+      }
+    },
+    "datev": {
+      "heading": "DATEV（ドイツおよびオーストリア）",
+      "hint": "DATEV フォーマット（バージョン 700）の仕訳バッチです。あなたの顧問が DATEV またはこの形式を読み込める任意のプログラムにインポートします。仕訳はユーロ建てのみです。勘定科目表の名称は当社ではなく、あなたの顧問が決めます。",
+      "chart": "勘定科目表",
+      "chartOwn": "独自の勘定科目表",
+      "advisor": "顧問番号",
+      "client": "クライアント番号",
+      "fiscalStart": "会計年度開始月",
+      "accounts": "当社の勘定 → DATEV の勘定番号",
+      "fillHints": "空の項目を {chart} から補完",
+      "used": "仕訳あり",
+      "accountsNote": "ヒントは、番号が標準である勘定にのみ適用されます。売上は自動 VAT なしの勘定に計上されます。当社は税金を別行として計上するため、自動勘定にすると二重計上されてしまいます。暗号資産、在庫差額、ギフト券の勘定科目名は、あなたの顧問が決めます。",
+      "save": "DATEV 設定を保存",
+      "saved": "保存しました",
+      "allSaved": "すべて保存しました",
+      "clear": "DATEV 設定を削除",
+      "summary": "{chart} · 顧問 {advisor} · クライアント {client}",
+      "download": "DATEV 用にダウンロード",
+      "block": {
+        "settings_missing": "DATEV 用にエクスポートするには、顧問番号、クライアント番号、および勘定を入力してください。これは税務設定を担当する人が行います。",
+        "currency_not_eur": "DATEV の帳簿はユーロ建てです。上で会計通貨を EUR に設定してください。",
+        "accounts_missing": "次の勘定に対して勘定番号を指定してください: {accounts}。この期間中にこれらに仕訳があります。",
+        "crosses_fiscal_year": "1 つの DATEV バッチは 1 会計年度内で完結している必要があります。会計年度の開始日をまたがない期間を選択してください。",
+        "nothing_to_export": "この期間にはユーロ建ての仕訳がありません — エクスポートするものがありません。"
+      },
+      "error": {
+        "unauth": "もう一度サインインしてください。",
+        "forbidden": "税務設定を編集できる権限を持つ人だけが、これを変更できます。",
+        "chart_invalid": "勘定科目表を選択してください。",
+        "advisor_invalid": "顧問番号は 1001 から 9999999 までの数字です。",
+        "client_invalid": "クライアント番号は 1 から 99999 までの数字です。",
+        "fiscal_invalid": "会計年度開始月は 1 から 12 までの月です。",
+        "account_invalid": "「{account}」の勘定は 4〜8 桁の数字でなければなりません。",
+        "account_length": "すべての勘定番号は同じ桁数でなければなりません。DATEV は勘定の桁数をファイルヘッダーから読み取ります。"
       }
     }
   },

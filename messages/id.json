@@ -9114,6 +9114,7 @@
       "SALE_TERMS_SAVED": "Syarat penjualan diedit",
       "SALE_TERMS_PUBLISHED": "Syarat penjualan diterbitkan",
       "ACCOUNTING_CURRENCY_SET": "Mata uang akuntansi disetel",
+      "DATEV_SETTINGS_SET": "Pengaturan ekspor DATEV diubah",
       "ACCOUNTING_EXPORTED": "Jurnal pencatatan diekspor",
       "WORK_ENTRY_SET": "Waktu kerja dicatat",
       "WORK_ENTRY_CLEARED": "Entri waktu kerja dihapus",
@@ -14222,6 +14223,42 @@
         "forbidden": "Anda tidak memiliki akses ke pengaturan pajak untuk usaha ini.",
         "unauth": "Masuk lagi.",
         "reason_required": "Jelaskan secara singkat mengapa Anda membuka kembali bulan ini."
+      }
+    },
+    "datev": {
+      "heading": "DATEV (Jerman dan Austria)",
+      "hint": "Batch pencatatan dalam format DATEV, versi 700: penasihat Anda mengimpornya ke DATEV atau program apa pun yang membaca format ini. Pencatatan hanya dalam euro; bagan akun dinamai oleh penasihat Anda, bukan oleh kami.",
+      "chart": "Bagan akun",
+      "chartOwn": "Bagan sendiri",
+      "advisor": "Nomor penasihat",
+      "client": "Nomor klien",
+      "fiscalStart": "Tahun fiskal dimulai pada bulan",
+      "accounts": "Akun kami → nomor akun di DATEV",
+      "fillHints": "Isi kolom kosong dari {chart}",
+      "used": "memiliki pencatatan",
+      "accountsNote": "Petunjuk hanya mencakup akun yang nomornya standar. Pendapatan masuk ke akun tanpa PPN otomatis: kami mencatat pajak sebagai baris terpisah, dan akun otomatis akan menghitungnya dua kali. Aset kripto, selisih stok, dan sertifikat hadiah dinamai oleh penasihat Anda.",
+      "save": "Simpan pengaturan DATEV",
+      "saved": "Tersimpan",
+      "allSaved": "Semua tersimpan",
+      "clear": "Hapus pengaturan DATEV",
+      "summary": "{chart} · penasihat {advisor} · klien {client}",
+      "download": "Unduh untuk DATEV",
+      "block": {
+        "settings_missing": "Untuk mengekspor ke DATEV, masukkan nomor penasihat Anda, nomor klien, dan akun-akunnya. Ini dilakukan oleh pihak yang menangani pengaturan pajak.",
+        "currency_not_eur": "DATEV membukukan dalam euro: atur mata uang pembukuan ke EUR di atas.",
+        "accounts_missing": "Cantumkan nomor akun untuk: {accounts}. Ada pencatatan pada akun-akun tersebut dalam periode ini.",
+        "crosses_fiscal_year": "Satu batch DATEV berada dalam satu tahun fiskal. Pilih periode yang tidak melintasi awal tahun fiskal.",
+        "nothing_to_export": "Tidak ada pencatatan dalam euro pada periode ini — tidak ada yang dapat diekspor."
+      },
+      "error": {
+        "unauth": "Silakan masuk lagi.",
+        "forbidden": "Hanya pihak dengan akses edit ke pengaturan pajak yang dapat mengubah ini.",
+        "chart_invalid": "Pilih bagan akun.",
+        "advisor_invalid": "Nomor penasihat adalah angka dari 1001 hingga 9999999.",
+        "client_invalid": "Nomor klien adalah angka dari 1 hingga 99999.",
+        "fiscal_invalid": "Tahun fiskal dimulai pada bulan dari 1 hingga 12.",
+        "account_invalid": "Akun untuk \"{account}\" harus terdiri dari 4 hingga 8 digit.",
+        "account_length": "Semua nomor akun harus memiliki panjang yang sama: DATEV membaca panjang akun dari header file."
       }
     }
   },

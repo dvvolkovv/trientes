@@ -9114,6 +9114,7 @@
       "SALE_TERMS_SAVED": "판매 조건이 수정됨",
       "SALE_TERMS_PUBLISHED": "판매 조건이 게시됨",
       "ACCOUNTING_CURRENCY_SET": "회계 통화 설정",
+      "DATEV_SETTINGS_SET": "DATEV 내보내기 설정이 변경되었습니다",
       "ACCOUNTING_EXPORTED": "분개장 내보냄",
       "WORK_ENTRY_SET": "근무 시간이 기록되었습니다",
       "WORK_ENTRY_CLEARED": "근무 시간 기록이 삭제되었습니다",
@@ -14222,6 +14223,42 @@
         "forbidden": "이 비즈니스의 세무 설정에 접근 권한이 없습니다.",
         "unauth": "다시 로그인하세요.",
         "reason_required": "이 달을 다시 여는 이유를 한두 줄로 적어 주세요."
+      }
+    },
+    "datev": {
+      "heading": "DATEV (독일 및 오스트리아)",
+      "hint": "DATEV 포맷(버전 700)의 전표 묶음입니다. 귀하의 담당자가 이 파일을 DATEV나 이 포맷을 읽는 프로그램에 가져옵니다. 전표는 유로로만 작성되며, 계정과목표 이름은 저희가 아니라 귀하의 담당자가 정합니다.",
+      "chart": "계정과목표",
+      "chartOwn": "자체 계정과목표",
+      "advisor": "담당자 번호",
+      "client": "고객 번호",
+      "fiscalStart": "회계연도 시작 월",
+      "accounts": "당사 계정 → DATEV 계정 번호",
+      "fillHints": "빈 필드를 {chart}에서 채우기",
+      "used": "전표가 있습니다",
+      "accountsNote": "힌트는 번호가 표준인 계정에만 적용됩니다. 매출은 자동 부가세가 없는 계정으로 가며, 저희는 세금을 별도 행으로 기입합니다. 자동 계정을 쓰면 세금이 두 번 계산됩니다. 암호화폐 자산, 재고차이 및 상품권 계정 이름은 귀하의 담당자가 정합니다.",
+      "save": "DATEV 설정 저장",
+      "saved": "저장되었습니다",
+      "allSaved": "모두 저장되었습니다",
+      "clear": "DATEV 설정 제거",
+      "summary": "{chart} · 담당자 {advisor} · 고객 {client}",
+      "download": "DATEV용 다운로드",
+      "block": {
+        "settings_missing": "DATEV로 내보내려면 담당자 번호, 고객 번호, 계정을 입력해야 합니다. 이는 세무 설정을 담당하는 사람이 설정합니다.",
+        "currency_not_eur": "DATEV는 장부를 유로로 관리합니다. 위에서 회계 통화를 EUR로 설정하세요.",
+        "accounts_missing": "다음 항목에 대한 계정 번호를 지정하세요: {accounts}. 이 기간에 해당 계정에 전표가 있습니다.",
+        "crosses_fiscal_year": "하나의 DATEV 배치는 하나의 회계연도 안에 있어야 합니다. 회계연도 시작을 넘지 않는 기간을 선택하세요.",
+        "nothing_to_export": "이 기간에는 유로 전표가 없습니다 — 내보낼 내용이 없습니다."
+      },
+      "error": {
+        "unauth": "다시 로그인하세요.",
+        "forbidden": "세무 설정을 편집할 수 있는 권한이 있는 사람만 이 내용을 변경할 수 있습니다.",
+        "chart_invalid": "계정과목표를 선택하세요.",
+        "advisor_invalid": "담당자 번호는 1001부터 9999999까지의 숫자입니다.",
+        "client_invalid": "고객 번호는 1부터 99999까지의 숫자입니다.",
+        "fiscal_invalid": "회계연도 시작 월은 1부터 12까지의 숫자입니다.",
+        "account_invalid": "\"{account}\" 계정 번호는 4~8자리여야 합니다.",
+        "account_length": "모든 계정 번호는 길이가 같아야 합니다. DATEV는 파일 헤더에서 계정 번호 길이를 읽습니다."
       }
     }
   },

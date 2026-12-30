@@ -9114,6 +9114,7 @@
       "SALE_TERMS_SAVED": "Podmienky predaja upravené",
       "SALE_TERMS_PUBLISHED": "Podmienky predaja zverejnené",
       "ACCOUNTING_CURRENCY_SET": "Účtovná mena nastavená",
+      "DATEV_SETTINGS_SET": "Nastavenia exportu DATEV boli zmenené",
       "ACCOUNTING_EXPORTED": "Účtovný denník exportovaný",
       "WORK_ENTRY_SET": "Pracovný čas zaznamenaný",
       "WORK_ENTRY_CLEARED": "Záznam pracovného času odstránený",
@@ -14222,6 +14223,42 @@
         "forbidden": "Nemáte prístup k daňovým nastaveniam tohto podniku.",
         "unauth": "Prihláste sa znova.",
         "reason_required": "V niekoľkých slovách uveďte, prečo mesiac znova otvárate."
+      }
+    },
+    "datev": {
+      "heading": "DATEV (Nemecko a Rakúsko)",
+      "hint": "Dávka účtovných zápisov vo formáte DATEV, verzia 700: váš poradca ju importuje do DATEV alebo do akéhokoľvek programu, ktorý tento formát číta. Zápisy len v eurách; účtovú osnovu pomenúva váš poradca, nie my.",
+      "chart": "Účtová osnova",
+      "chartOwn": "Vlastná účtová osnova",
+      "advisor": "Číslo poradcu",
+      "client": "Číslo klienta",
+      "fiscalStart": "Účtovný rok začína v mesiaci",
+      "accounts": "Náš účet → číslo účtu v DATEV",
+      "fillHints": "Vyplniť prázdne polia z {chart}",
+      "used": "má zápisy",
+      "accountsNote": "Tipy sa týkajú iba účtov, ktorých číslo je štandardné. Tržby idú na účet bez automatickej DPH: daň účtujeme v samostatnom riadku a automatický účet by ju započítal dvakrát. Krypto aktíva, inventarizačné rozdiely a darčekové poukážky pomenúva váš poradca.",
+      "save": "Uložiť nastavenia DATEV",
+      "saved": "Uložené",
+      "allSaved": "Všetko uložené",
+      "clear": "Odstrániť nastavenia DATEV",
+      "summary": "{chart} · poradca {advisor} · klient {client}",
+      "download": "Stiahnuť pre DATEV",
+      "block": {
+        "settings_missing": "Na export pre DATEV zadajte číslo svojho poradcu, číslo klienta a účty. Toto vykonáva ten, kto spravuje daňové nastavenia.",
+        "currency_not_eur": "DATEV vedie účtovníctvo v eurách: vyššie nastavte účtovnú menu na EUR.",
+        "accounts_missing": "Zadajte čísla účtov pre: {accounts}. V tomto období na nich sú účtovné zápisy.",
+        "crosses_fiscal_year": "Dávka DATEV musí ležať v rámci jedného účtovného roka. Vyberte obdobie, ktoré nepresahuje začiatok účtovného roka.",
+        "nothing_to_export": "V tomto období nie sú žiadne účtovné zápisy v eurách — nie je čo exportovať."
+      },
+      "error": {
+        "unauth": "Prihláste sa znova.",
+        "forbidden": "Zmeniť to môže iba ten, kto má prístup na úpravu daňových nastavení.",
+        "chart_invalid": "Vyberte účtovú osnovu.",
+        "advisor_invalid": "Číslo poradcu je číslo od 1001 do 9999999.",
+        "client_invalid": "Číslo klienta je číslo od 1 do 99999.",
+        "fiscal_invalid": "Účtovný rok začína v mesiaci od 1 do 12.",
+        "account_invalid": "Účet pre „{account}“ musí mať 4 až 8 číslic.",
+        "account_length": "Všetky čísla účtov musia mať rovnakú dĺžku: DATEV číta dĺžku účtu z hlavičky súboru."
       }
     }
   },

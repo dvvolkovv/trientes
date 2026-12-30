@@ -9114,6 +9114,7 @@
       "SALE_TERMS_SAVED": "Uvjeti prodaje uređeni",
       "SALE_TERMS_PUBLISHED": "Uvjeti prodaje objavljeni",
       "ACCOUNTING_CURRENCY_SET": "Valuta knjigovodstva postavljena",
+      "DATEV_SETTINGS_SET": "Postavke izvoza za DATEV su promijenjene",
       "ACCOUNTING_EXPORTED": "Dnevnik knjiženja izvezen",
       "WORK_ENTRY_SET": "Radno vrijeme je evidentirano",
       "WORK_ENTRY_CLEARED": "Evidencija radnog vremena je uklonjena",
@@ -14222,6 +14223,42 @@
         "forbidden": "Nemate pristup poreznim postavkama ovog poslovanja.",
         "unauth": "Prijavite se ponovno",
         "reason_required": "U nekoliko riječi navedite zašto ponovno otvarate mjesec."
+      }
+    },
+    "datev": {
+      "heading": "DATEV (Njemačka i Austrija)",
+      "hint": "Paket knjiženja u formatu DATEV, verzija 700: vaš savjetnik ga uvozi u DATEV ili bilo koji program koji čita ovaj format. Knjiženja samo u eurima; kontni plan određuje vaš savjetnik, ne mi.",
+      "chart": "Kontni plan",
+      "chartOwn": "Vlastiti kontni plan",
+      "advisor": "Broj savjetnika",
+      "client": "Broj klijenta",
+      "fiscalStart": "Početak fiskalne godine (mjesec)",
+      "accounts": "Naš račun → broj računa u DATEV-u",
+      "fillHints": "Popuniti prazna polja iz {chart}",
+      "used": "ima knjiženja",
+      "accountsNote": "Savjeti pokrivaju samo račune sa standardnim brojevima. Prihod ide na račun bez automatskog PDV-a: porez knjižimo kao poseban redak, a automatski račun bi ga obračunao dvaput. Kriptoimovinu, razlike na zalihama i poklon-bonove imenuje vaš savjetnik.",
+      "save": "Spremiti postavke za DATEV",
+      "saved": "Spremljeno",
+      "allSaved": "Sve spremljeno",
+      "clear": "Ukloniti postavke za DATEV",
+      "summary": "{chart} · savjetnik {advisor} · klijent {client}",
+      "download": "Preuzeti za DATEV",
+      "block": {
+        "settings_missing": "Za izvoz za DATEV unesite broj svog savjetnika, broj klijenta i račune. Ovo obavlja osoba koja podešava porezne postavke.",
+        "currency_not_eur": "DATEV vodi knjige u eurima: iznad postaviti valutu učtovanja na EUR.",
+        "accounts_missing": "Navesti brojeve računa za: {accounts}. Na njima ima knjiženja u ovom razdoblju.",
+        "crosses_fiscal_year": "Paket za DATEV obuhvaća jedno fiskalno razdoblje. Odabrati razdoblje koje ne prelazi početak fiskalne godine.",
+        "nothing_to_export": "U ovom razdoblju nema knjiženja u eurima — ništa se ne može izvesti."
+      },
+      "error": {
+        "unauth": "Ponovno se prijaviti.",
+        "forbidden": "Samo osoba s pravom uređivanja poreznih postavki može ovo mijenjati.",
+        "chart_invalid": "Odabrati kontni plan.",
+        "advisor_invalid": "Broj savjetnika je broj od 1001 do 9999999.",
+        "client_invalid": "Broj klijenta je broj od 1 do 99999.",
+        "fiscal_invalid": "Fiskalna godina počinje u mjesecu od 1 do 12.",
+        "account_invalid": "Račun za \"{account}\" mora imati od 4 do 8 znamenki.",
+        "account_length": "Svi brojevi računa moraju imati istu duljinu: DATEV čita duljinu računa iz zaglavlja datoteke."
       }
     }
   },

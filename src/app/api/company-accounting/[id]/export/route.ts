@@ -2,7 +2,8 @@ import { NextResponse } from "next/server";
 import { getViewerCompanyById } from "@/lib/business";
 import { can } from "@/lib/company-team/permissions";
 import { logCompanyAction } from "@/lib/company-team/journal";
-import { readAccountingCurrency, readJournal } from "@/lib/accounting/read";
+import { readAccountingCurrency, readCompanyDatevSettings, readJournal } from "@/lib/accounting/read";
+import { buildDatev, datevBlock, datevFileName, encodeCp1252 } from "@/lib/accounting/datev";
 import { accountingEnabled } from "@/lib/accounting/gate";
 import { journalCsv, journalFileName } from "@/lib/accounting/csv";
 import { reportTimezone } from "@/lib/reports/read";
@@ -47,6 +48,40 @@ export async function GET(req: Request, { params }: { params: Promise<{ id: stri
     scope: pointScope,
     accountingCurrency,
   });
+
+  // Формат DATEV (слайс JZ): то же право и тот же журнал, другой файл. Нельзя выгрузить —
+  // отказ с той же причиной, которую экран называет до нажатия (одно правило — `datevBlock`).
+  if (url.searchParams.get("format") === "datev") {
+    const settings = await readCompanyDatevSettings(company.id);
+    const block = datevBlock({ settings, accountingCurrency, journal, fromDay: period.fromDay, toDay: period.toDay });
+    if (block || !settings) return NextResponse.json({ error: block?.reason ?? "settings_missing", ...block }, { status: 409 });
+    const file = buildDatev({
+      journal,
+      settings,
+      tz,
+      fromDay: period.fromDay,
+      toDay: period.toDay,
+      now: new Date(),
+      companyName: company.displayName,
+    });
+    await logCompanyAction({
+      companyId: company.id,
+      actorUserId: userId,
+      action: "ACCOUNTING_EXPORTED",
+      subject: `DATEV ${period.fromDay}…${period.toDay}`,
+      meta: { format: "datev", from: period.fromDay, to: period.toDay, lines: file.lines, skipped: file.skippedOtherCurrency },
+    });
+    return new NextResponse(Buffer.from(encodeCp1252(file.body)), {
+      status: 200,
+      headers: {
+        "content-type": "text/csv; charset=windows-1252",
+        "content-disposition": `attachment; filename="${datevFileName(company.displayName, period.fromDay, period.toDay)}"`,
+        "x-trientes-skipped-other-currency": String(file.skippedOtherCurrency),
+        ...(journal.truncated ? { "x-trientes-truncated": "1" } : {}),
+        "cache-control": "no-store",
+      },
+    });
+  }
 
   const body = journalCsv(journal, tz);
   const name = journalFileName(company.displayName, period.fromDay, period.toDay);

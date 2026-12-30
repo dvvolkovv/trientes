@@ -4,7 +4,9 @@ import { setRequestLocale, getTranslations } from "next-intl/server";
 import { getViewerCompanyById, canEditSection, canSeeSection } from "@/lib/business";
 import { reportTimezone } from "@/lib/reports/read";
 import { REPORT_RANGES, resolvePeriod, type ReportRange } from "@/lib/reports/period";
-import { readAccountingCurrency, readJournal } from "@/lib/accounting/read";
+import { readAccountingCurrency, readCompanyDatevSettings, readJournal } from "@/lib/accounting/read";
+import { datevBlock, usedAccounts } from "@/lib/accounting/datev";
+import { DatevPanel } from "@/components/accounting/datev-panel";
 import { readCountryTaxView } from "@/lib/tax/company-tax-read";
 import { OFFER_CURRENCIES } from "@/lib/products/offers-rules";
 import { accountingEnabled } from "@/lib/accounting/gate";
@@ -62,7 +64,7 @@ export default async function CompanyAccountingPage({
   const { tz, mixed } = await reportTimezone(company.id);
   const period = resolvePeriod({ range: one("range"), from: one("from"), to: one("to"), tz });
   const accountingCurrency = await readAccountingCurrency(company.id);
-  const [journal, taxView, periods] = await Promise.all([
+  const [journal, taxView, periods, datevSettings] = await Promise.all([
     readJournal(company.id, {
       from: period.from,
       to: period.to,
@@ -71,7 +73,15 @@ export default async function CompanyAccountingPage({
     }),
     readCountryTaxView(company.countryCode, company.activities),
     readPeriods(company.id, tz),
+    readCompanyDatevSettings(company.id),
   ]);
+  const datev = datevBlock({
+    settings: datevSettings,
+    accountingCurrency,
+    journal,
+    fromDay: period.fromDay,
+    toDay: period.toDay,
+  });
 
   const money = (value: number, currency: string) =>
     new Intl.NumberFormat(intlLocale(locale), { style: "currency", currency }).format(value);
@@ -309,6 +319,15 @@ export default async function CompanyAccountingPage({
             {t("export.forbidden")}
           </p>
         )}
+        <DatevPanel
+          companyId={company.id}
+          settings={datevSettings}
+          canWrite={canTax}
+          canExport={canExport}
+          block={datev}
+          used={usedAccounts(journal)}
+          exportHref={`${exportHref}&format=datev`}
+        />
       </section>
 
       <section className="mt-9">

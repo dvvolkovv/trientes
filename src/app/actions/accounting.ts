@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
+import { Prisma } from "@prisma/client";
 import { getViewerCompanyById, canEditSection } from "@/lib/business";
 import { logCompanyAction } from "@/lib/company-team/journal";
 import { OFFER_CURRENCIES } from "@/lib/products/offers-rules";
@@ -11,6 +12,8 @@ import { readAccountingCurrency, readJournal } from "@/lib/accounting/read";
 import { reportTimezone } from "@/lib/reports/read";
 import { checkClose, checkReopenReason, monthRange, type CloseReason, type CloseSnapshot } from "@/lib/accounting/period";
 import { readClosedMonths } from "@/lib/accounting/period-guard";
+import { parseDatevSettings, type DatevSettingsReason } from "@/lib/accounting/datev";
+import type { LedgerAccount } from "@/lib/accounting/accounts";
 
 /**
  * Настройки бухгалтерии: валюта учёта (HJ) и закрытие месяца (HO).
@@ -193,4 +196,59 @@ export async function reopenAccountingPeriod(input: {
   });
   revalidatePath(`/cabinet/companies/${g.company.id}/accounting`);
   return { ok: true, month: row.month };
+}
+
+/**
+ * Реквизиты выгрузки в DATEV (слайс JZ). Право — `tax`, как валюта учёта: номер
+ * консультанта и план счетов — утверждение о фирме у её консультанта. Пустая форма
+ * («очистить») снимает настройки целиком: выгрузки в DATEV тогда нет.
+ */
+export async function saveDatevSettings(input: {
+  companyId: string;
+  clear?: boolean;
+  chart?: string;
+  advisor?: string;
+  client?: string;
+  fiscalStartMonth?: string;
+  accounts?: Record<string, string>;
+}): Promise<
+  | { ok: true }
+  | { ok: false; reason: "unauth" | "forbidden" | DatevSettingsReason; account?: LedgerAccount }
+> {
+  const g = await gate(input.companyId);
+  if (!g.userId) return { ok: false, reason: "unauth" };
+  if (!g.company) return { ok: false, reason: "forbidden" };
+
+  if (input.clear) {
+    await prisma.company.update({ where: { id: g.company.id }, data: { datevSettings: Prisma.DbNull } });
+    await logCompanyAction({
+      companyId: g.company.id,
+      actorUserId: g.userId,
+      action: "DATEV_SETTINGS_SET",
+      subject: "—",
+      meta: { cleared: true },
+    });
+    revalidatePath(`/cabinet/companies/${g.company.id}/accounting`);
+    return { ok: true };
+  }
+
+  const parsed = parseDatevSettings({
+    chart: input.chart,
+    advisor: input.advisor,
+    client: input.client,
+    fiscalStartMonth: input.fiscalStartMonth,
+    accounts: input.accounts,
+  });
+  if (!parsed.ok) return { ok: false, reason: parsed.reason, account: parsed.account };
+
+  await prisma.company.update({ where: { id: g.company.id }, data: { datevSettings: parsed.value as unknown as Prisma.InputJsonValue } });
+  await logCompanyAction({
+    companyId: g.company.id,
+    actorUserId: g.userId,
+    action: "DATEV_SETTINGS_SET",
+    subject: `${parsed.value.advisor}/${parsed.value.client}`,
+    meta: { chart: parsed.value.chart, accounts: Object.keys(parsed.value.accounts).length },
+  });
+  revalidatePath(`/cabinet/companies/${g.company.id}/accounting`);
+  return { ok: true };
 }

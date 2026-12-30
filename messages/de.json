@@ -9114,6 +9114,7 @@
       "SALE_TERMS_SAVED": "Verkaufsbedingungen bearbeitet",
       "SALE_TERMS_PUBLISHED": "Verkaufsbedingungen veröffentlicht",
       "ACCOUNTING_CURRENCY_SET": "Buchungswährung festgelegt",
+      "DATEV_SETTINGS_SET": "DATEV-Exporteinstellungen geändert",
       "ACCOUNTING_EXPORTED": "Buchungsjournal exportiert",
       "WORK_ENTRY_SET": "Arbeitszeit erfasst",
       "WORK_ENTRY_CLEARED": "Arbeitszeiteintrag entfernt",
@@ -14222,6 +14223,42 @@
         "forbidden": "Sie haben keinen Zugriff auf die Steuereinstellungen dieses Unternehmens.",
         "unauth": "Melden Sie sich erneut an.",
         "reason_required": "Sagen Sie in wenigen Worten, warum Sie den Monat wieder öffnen."
+      }
+    },
+    "datev": {
+      "heading": "DATEV (Deutschland und Österreich)",
+      "hint": "Ein Buchungsstapel im DATEV-Format, Version 700: Deine Beraterin oder dein Berater importiert ihn in DATEV oder ein anderes Programm, das dieses Format lesen kann. Buchungen nur in Euro; der Kontenrahmen wird von deiner Beraterin oder deinem Berater benannt, nicht von uns.",
+      "chart": "Kontenrahmen",
+      "chartOwn": "Eigener Kontenrahmen",
+      "advisor": "Beratungsnummer",
+      "client": "Kundennummer",
+      "fiscalStart": "Geschäftsjahr beginnt im Monat",
+      "accounts": "Unser Konto → Kontonummer in DATEV",
+      "fillHints": "Leere Felder aus {chart} füllen",
+      "used": "hat Buchungen",
+      "accountsNote": "Die Hinweise umfassen nur Konten mit einer Standardnummer. Umsätze gehen auf ein Konto ohne automatische USt: Wir buchen die Steuer als eigene Zeile, und ein automatisches Konto würde sie doppelt zählen. Krypto-Vermögenswerte, Bestandsveränderungen und Geschenkgutscheine werden von deiner Beraterin oder deinem Berater benannt.",
+      "save": "DATEV-Einstellungen speichern",
+      "saved": "Gespeichert",
+      "allSaved": "Alles gespeichert",
+      "clear": "DATEV-Einstellungen entfernen",
+      "summary": "{chart} · Berater {advisor} · Kunde {client}",
+      "download": "Für DATEV herunterladen",
+      "block": {
+        "settings_missing": "Um für DATEV zu exportieren, gib die Beratungsnummer, die Kundennummer und die Konten ein. Das macht die Person, die die Steuereinstellungen betreut.",
+        "currency_not_eur": "DATEV führt die Buchhaltung in Euro: Stell oben die Buchungswährung auf EUR.",
+        "accounts_missing": "Gib die Kontonummern an für: {accounts}. Es gibt in diesem Zeitraum Buchungen darauf.",
+        "crosses_fiscal_year": "Ein DATEV-Stapel liegt innerhalb eines Geschäftsjahres. Wähle einen Zeitraum, der nicht über den Beginn des Geschäftsjahres hinausgeht.",
+        "nothing_to_export": "In diesem Zeitraum gibt es keine Buchungen in Euro — es gibt nichts zu exportieren."
+      },
+      "error": {
+        "unauth": "Melde dich erneut an.",
+        "forbidden": "Nur jemand mit Bearbeitungszugriff auf Steuereinstellungen kann dies ändern.",
+        "chart_invalid": "Wähle einen Kontenrahmen.",
+        "advisor_invalid": "Die Beratungsnummer ist eine Zahl von 1001 bis 9999999.",
+        "client_invalid": "Die Kundennummer ist eine Zahl von 1 bis 99999.",
+        "fiscal_invalid": "Das Geschäftsjahr beginnt in einem Monat von 1 bis 12.",
+        "account_invalid": "Das Konto für „{account}“ muss 4 bis 8 Stellen haben.",
+        "account_length": "Alle Kontonummern müssen dieselbe Länge haben: DATEV liest die Kontolänge aus dem Dateikopf."
       }
     }
   },

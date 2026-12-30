@@ -8,6 +8,7 @@ import { prisma } from "@/lib/prisma";
 import { readReportSales, REPORT_MAX_SALES } from "@/lib/reports/read";
 import { readMovements } from "@/lib/warehouse/read";
 import { readLedgerOps } from "@/lib/crypto-ledger/read";
+import { readDatevSettings, type DatevSettings } from "@/lib/accounting/datev";
 import { buildJournal, type JournalMovement, type JournalSale, type JournalSummary } from "@/lib/accounting/journal";
 
 /** Потолок документов склада за период. Усечение называется вслух (правило BK). */
@@ -16,6 +17,12 @@ export const JOURNAL_MAX_MOVEMENTS = 2000;
 export async function readAccountingCurrency(companyId: string): Promise<string | null> {
   const row = await prisma.company.findUnique({ where: { id: companyId }, select: { accountingCurrency: true } });
   return row?.accountingCurrency ?? null;
+}
+
+/** Реквизиты DATEV (слайс JZ); негодная запись — «настроек нет». */
+export async function readCompanyDatevSettings(companyId: string): Promise<DatevSettings | null> {
+  const row = await prisma.company.findUnique({ where: { id: companyId }, select: { datevSettings: true } });
+  return readDatevSettings(row?.datevSettings ?? null);
 }
 
 export async function readJournal(

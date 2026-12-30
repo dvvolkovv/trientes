@@ -9114,6 +9114,7 @@
       "SALE_TERMS_SAVED": "Terms of sale edited",
       "SALE_TERMS_PUBLISHED": "Terms of sale published",
       "ACCOUNTING_CURRENCY_SET": "Accounting currency set",
+      "DATEV_SETTINGS_SET": "DATEV export settings changed",
       "ACCOUNTING_EXPORTED": "Posting journal exported",
       "WORK_ENTRY_SET": "Working time recorded",
       "WORK_ENTRY_CLEARED": "Working time entry removed",
@@ -14222,6 +14223,42 @@
         "forbidden": "You do not have access to tax settings of this business.",
         "unauth": "Sign in again.",
         "reason_required": "Say in a few words why you are opening the month back."
+      }
+    },
+    "datev": {
+      "heading": "DATEV (Germany and Austria)",
+      "hint": "A posting batch in the DATEV format, version 700: your adviser imports it into DATEV or any program that reads this format. Postings in euro only; the chart of accounts is named by your adviser, not by us.",
+      "chart": "Chart of accounts",
+      "chartOwn": "Own chart",
+      "advisor": "Adviser number",
+      "client": "Client number",
+      "fiscalStart": "Fiscal year starts in month",
+      "accounts": "Our account → account number in DATEV",
+      "fillHints": "Fill empty fields from {chart}",
+      "used": "has postings",
+      "accountsNote": "The hints cover only accounts whose number is standard. Revenue goes to an account without automatic VAT: we post the tax as a separate line, and an automatic account would count it twice. Crypto assets, stock differences and gift certificates are named by your adviser.",
+      "save": "Save DATEV settings",
+      "saved": "Saved",
+      "allSaved": "All saved",
+      "clear": "Remove DATEV settings",
+      "summary": "{chart} · adviser {advisor} · client {client}",
+      "download": "Download for DATEV",
+      "block": {
+        "settings_missing": "To export for DATEV, enter your adviser's number, the client number and the accounts. This is done by whoever handles tax settings.",
+        "currency_not_eur": "DATEV keeps the books in euro: set the accounting currency to EUR above.",
+        "accounts_missing": "Name the account numbers for: {accounts}. There are postings on them in this period.",
+        "crosses_fiscal_year": "A DATEV batch lies within one fiscal year. Choose a period that does not cross the start of the fiscal year.",
+        "nothing_to_export": "There are no postings in euro in this period — there is nothing to export."
+      },
+      "error": {
+        "unauth": "Sign in again.",
+        "forbidden": "Only someone with edit access to tax settings can change this.",
+        "chart_invalid": "Choose a chart of accounts.",
+        "advisor_invalid": "The adviser number is a number from 1001 to 9999999.",
+        "client_invalid": "The client number is a number from 1 to 99999.",
+        "fiscal_invalid": "The fiscal year starts in a month from 1 to 12.",
+        "account_invalid": "The account for \"{account}\" must be 4 to 8 digits.",
+        "account_length": "All account numbers must have the same length: DATEV reads the account length from the file header."
       }
     }
   },

@@ -9114,6 +9114,7 @@
       "SALE_TERMS_SAVED": "Edytowano zasady sprzedaży",
       "SALE_TERMS_PUBLISHED": "Opublikowano zasady sprzedaży",
       "ACCOUNTING_CURRENCY_SET": "Ustawiono walutę księgową",
+      "DATEV_SETTINGS_SET": "Zmieniono ustawienia eksportu DATEV",
       "ACCOUNTING_EXPORTED": "Wyeksportowano dziennik księgowań",
       "WORK_ENTRY_SET": "Czas pracy zapisany",
       "WORK_ENTRY_CLEARED": "Wpis czasu pracy usunięty",
@@ -14222,6 +14223,42 @@
         "forbidden": "Nie masz dostępu do ustawień podatkowych tej firmy.",
         "unauth": "Zaloguj się ponownie.",
         "reason_required": "Powiedz w kilku słowach, dlaczego otwierasz miesiąc wstecz."
+      }
+    },
+    "datev": {
+      "heading": "DATEV (Niemcy i Austria)",
+      "hint": "Partia księgowa w formacie DATEV, wersja 700: Twój doradca importuje ją do DATEV lub dowolnego programu, który odczytuje ten format. Księgowania tylko w euro; plan kont jest nazwany przez Twojego doradcę, nie przez nas.",
+      "chart": "Plan kont",
+      "chartOwn": "Własny plan",
+      "advisor": "Numer doradcy",
+      "client": "Numer klienta",
+      "fiscalStart": "Rok obrotowy zaczyna się w miesiącu",
+      "accounts": "Nasze konto → numer konta w DATEV",
+      "fillHints": "Uzupełnij puste pola z {chart}",
+      "used": "ma księgowania",
+      "accountsNote": "Podpowiedzi obejmują tylko konta o standardowych numerach. Przychód trafia na konto bez automatycznego VAT: podatek księgujemy jako osobną pozycję, a konto automatyczne policzyłoby go podwójnie. Aktywa krypto, różnice w stanie magazynowym i bony podarunkowe są nazywane przez Twojego doradcę.",
+      "save": "Zapisz ustawienia DATEV",
+      "saved": "Zapisano",
+      "allSaved": "Wszystko zapisane",
+      "clear": "Usuń ustawienia DATEV",
+      "summary": "{chart} · doradca {advisor} · klient {client}",
+      "download": "Pobierz dla DATEV",
+      "block": {
+        "settings_missing": "Aby eksportować dla DATEV, podaj numer swojego doradcy, numer klienta oraz konta. Robi to osoba, która zajmuje się ustawieniami podatków.",
+        "currency_not_eur": "DATEV prowadzi księgi w euro: ustaw powyżej walutę księgowości na EUR.",
+        "accounts_missing": "Podaj numery kont dla: {accounts}. W tym okresie są na nich księgowania.",
+        "crosses_fiscal_year": "Partia DATEV mieści się w jednym roku obrotowym. Wybierz okres, który nie przekracza początku roku obrotowego.",
+        "nothing_to_export": "W tym okresie nie ma księgowań w euro — nie ma czego eksportować."
+      },
+      "error": {
+        "unauth": "Zaloguj się ponownie.",
+        "forbidden": "Tylko ktoś z dostępem do edycji ustawień podatków może to zmienić.",
+        "chart_invalid": "Wybierz plan kont.",
+        "advisor_invalid": "Numer doradcy to liczba od 1001 do 9999999.",
+        "client_invalid": "Numer klienta to liczba od 1 do 99999.",
+        "fiscal_invalid": "Rok obrotowy zaczyna się w miesiącu od 1 do 12.",
+        "account_invalid": "Konto dla „{account}” musi mieć od 4 do 8 cyfr.",
+        "account_length": "Wszystkie numery kont muszą mieć tę samą długość: DATEV odczytuje długość konta z nagłówka pliku."
       }
     }
   },

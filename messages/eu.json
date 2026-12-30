@@ -9114,6 +9114,7 @@
       "SALE_TERMS_SAVED": "Salmenta-baldintzak editatu dira",
       "SALE_TERMS_PUBLISHED": "Salmenta-baldintzak argitaratu dira",
       "ACCOUNTING_CURRENCY_SET": "Kontabilitate-moneta ezarri da",
+      "DATEV_SETTINGS_SET": "DATEV esportazio-ezarpenak aldatu dira",
       "ACCOUNTING_EXPORTED": "Kontabilitate-egunkaria esportatu da",
       "WORK_ENTRY_SET": "Lan-denbora erregistratu da",
       "WORK_ENTRY_CLEARED": "Lan-denboraren sarrera kendu da",
@@ -14222,6 +14223,42 @@
         "forbidden": "Ez duzu enpresa honen zerga-ezarpenetarako sarbiderik.",
         "unauth": "Hasi saioa berriro.",
         "reason_required": "Esan hitz gutxitan zergatik irekitzen duzun hilabetea berriz."
+      }
+    },
+    "datev": {
+      "heading": "DATEV (Alemania eta Austria)",
+      "hint": "DATEV formatuan egindako idazpen-lote bat, 700 bertsioa: zure aholkulariak DATEVera edo formatu hau irakurtzen duen edozein programatan inportatzen du. Idazpenak eurotan bakarrik; kontu-planari zure aholkulariak jartzen dio izena, ez guk.",
+      "chart": "Kontu-plana",
+      "chartOwn": "Kontu-plana propioa",
+      "advisor": "Aholkulari-zenbakia",
+      "client": "Bezero-zenbakia",
+      "fiscalStart": "Zeharkako ekitaldia hasten den hilabetea",
+      "accounts": "Gure kontua → DATEVeko kontu-zenbakia",
+      "fillHints": "Bete hutsik dauden eremuak {chart} erabiliz",
+      "used": "idazpenak ditu",
+      "accountsNote": "Iradokizunak zenbaki estandarra duten kontuetara mugatzen dira. Diru-sarrerak BEZ automatikorik gabeko kontu batera joaten dira: zerga lerro bereizi gisa erregistratzen dugu, eta kontu automatiko batek behin baino gehiagotan zenbatuko luke. Aktibo kriptografikoak, stock-desberdintasunak eta opari-txekeak zure aholkulariak izendatzen ditu.",
+      "save": "Gorde DATEV ezarpenak",
+      "saved": "Gordeta",
+      "allSaved": "Dena gordeta",
+      "clear": "Kendu DATEV ezarpenak",
+      "summary": "{chart} · aholkularia {advisor} · bezeroa {client}",
+      "download": "Deskargatu DATEVerako",
+      "block": {
+        "settings_missing": "DATEVerako esportatzeko, sartu zure aholkulariaren zenbakia, bezero-zenbakia eta kontuak. Hau zergen ezarpenak kudeatzen dituenak egiten du.",
+        "currency_not_eur": "DATEVk liburuak eurotan eramaten ditu: ezarri kontabilitate-moneta EUR gainean.",
+        "accounts_missing": "Eman kontu-zenbakiak hauekentzat: {accounts}. Epe honetan idazpenak daude haietan.",
+        "crosses_fiscal_year": "DATEV lote bat zerga-ekitaldi bakar baten barruan egon behar da. Aukeratu zerga-ekitaldiaren hasiera gurutzatzen ez duen epe bat.",
+        "nothing_to_export": "Ez dago eurotan egindako idazpenik epe honetan — ez dago ezer esportatzeko."
+      },
+      "error": {
+        "unauth": "Hasi saioa berriro.",
+        "forbidden": "Zergen ezarpenetan editatzeko sarbidea duen norbaitek bakarrik alda dezake hau.",
+        "chart_invalid": "Aukeratu kontu-plana.",
+        "advisor_invalid": "Aholkulari-zenbakia 1001 eta 9999999 arteko zenbaki bat da.",
+        "client_invalid": "Bezero-zenbakia 1 eta 99999 arteko zenbaki bat da.",
+        "fiscal_invalid": "Zerga-ekitaldia 1 eta 12 arteko hilabeteren batean hasten da.",
+        "account_invalid": "\"{account}\"(r)en kontuak 4 eta 8 digitu artean izan behar ditu.",
+        "account_length": "Kontu-zenbaki guztiek luzera bera izan behar dute: DATEVk fitxategi-goiburutik irakurtzen du kontuaren luzera."
       }
     }
   },

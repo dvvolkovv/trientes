@@ -9114,6 +9114,7 @@
       "SALE_TERMS_SAVED": "Conditions de vente modifiées",
       "SALE_TERMS_PUBLISHED": "Conditions de vente publiées",
       "ACCOUNTING_CURRENCY_SET": "Devise comptable définie",
+      "DATEV_SETTINGS_SET": "Paramètres d’export DATEV modifiés",
       "ACCOUNTING_EXPORTED": "Journal des écritures exporté",
       "WORK_ENTRY_SET": "Temps de travail enregistré",
       "WORK_ENTRY_CLEARED": "Entrée de temps de travail supprimée",
@@ -14222,6 +14223,42 @@
         "forbidden": "Vous n’avez pas accès aux paramètres fiscaux de cette entreprise.",
         "unauth": "Reconnectez-vous",
         "reason_required": "Expliquez en quelques mots pourquoi vous rouvrez ce mois."
+      }
+    },
+    "datev": {
+      "heading": "DATEV (Allemagne et Autriche)",
+      "hint": "Un lot d’écritures au format DATEV, version 700 : votre conseiller l’importe dans DATEV ou dans tout programme lisant ce format. Écritures en euro uniquement ; le plan comptable est défini par votre conseiller, pas par nous.",
+      "chart": "Plan comptable",
+      "chartOwn": "Plan propre",
+      "advisor": "Numéro de conseiller",
+      "client": "Numéro de client",
+      "fiscalStart": "L’exercice commence au mois",
+      "accounts": "Notre compte → numéro de compte dans DATEV",
+      "fillHints": "Remplir les champs vides à partir de {chart}",
+      "used": "a des écritures",
+      "accountsNote": "Les indications ne couvrent que les comptes dont le numéro est standard. Les produits vont sur un compte sans TVA automatique : nous comptabilisons la taxe sur une ligne séparée, et un compte automatique la compterait deux fois. Les actifs crypto, écarts de stocks et bons cadeaux sont définis par votre conseiller.",
+      "save": "Enregistrer les paramètres DATEV",
+      "saved": "Enregistré",
+      "allSaved": "Tout est enregistré",
+      "clear": "Supprimer les paramètres DATEV",
+      "summary": "{chart} · conseiller {advisor} · client {client}",
+      "download": "Télécharger pour DATEV",
+      "block": {
+        "settings_missing": "Pour exporter vers DATEV, saisissez le numéro de votre conseiller, le numéro de client et les comptes. Ceci est fait par la personne en charge des paramètres fiscaux.",
+        "currency_not_eur": "DATEV tient la comptabilité en euro : définissez la devise comptable sur EUR ci-dessus.",
+        "accounts_missing": "Indiquez les numéros de compte pour : {accounts}. Il y a des écritures dessus sur cette période.",
+        "crosses_fiscal_year": "Un lot DATEV se situe à l’intérieur d’un seul exercice. Choisissez une période qui ne franchit pas le début de l’exercice.",
+        "nothing_to_export": "Il n’y a pas d’écritures en euro sur cette période — il n’y a rien à exporter."
+      },
+      "error": {
+        "unauth": "Connectez-vous de nouveau.",
+        "forbidden": "Seule une personne disposant de droits de modification des paramètres fiscaux peut changer ceci.",
+        "chart_invalid": "Choisissez un plan comptable.",
+        "advisor_invalid": "Le numéro de conseiller est un nombre compris entre 1001 et 9999999.",
+        "client_invalid": "Le numéro de client est un nombre compris entre 1 et 99999.",
+        "fiscal_invalid": "L’exercice commence dans un mois compris entre 1 et 12.",
+        "account_invalid": "Le compte pour « {account} » doit comporter de 4 à 8 chiffres.",
+        "account_length": "Tous les numéros de compte doivent avoir la même longueur : DATEV lit la longueur des comptes dans l’en-tête du fichier."
       }
     }
   },

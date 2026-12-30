@@ -9114,6 +9114,7 @@
       "SALE_TERMS_SAVED": "Condições de venda editadas",
       "SALE_TERMS_PUBLISHED": "Condições de venda publicadas",
       "ACCOUNTING_CURRENCY_SET": "Moeda de contabilidade definida",
+      "DATEV_SETTINGS_SET": "Configurações de exportação DATEV alteradas",
       "ACCOUNTING_EXPORTED": "Diário de lançamentos exportado",
       "WORK_ENTRY_SET": "Hora de trabalho registrada",
       "WORK_ENTRY_CLEARED": "Registro de hora de trabalho removido",
@@ -14222,6 +14223,42 @@
         "forbidden": "Você não tem acesso às configurações fiscais deste negócio.",
         "unauth": "Entre novamente.",
         "reason_required": "Explique em poucas palavras por que você está reabrindo o mês."
+      }
+    },
+    "datev": {
+      "heading": "DATEV (Alemanha e Áustria)",
+      "hint": "Um lote de lançamentos no formato DATEV, versão 700: seu consultor o importa para o DATEV ou qualquer programa que leia esse formato. Lançamentos somente em euro; o plano de contas é nomeado pelo seu consultor, não por nós.",
+      "chart": "Plano de contas",
+      "chartOwn": "Plano próprio",
+      "advisor": "Número do consultor",
+      "client": "Número do cliente",
+      "fiscalStart": "Ano fiscal começa no mês",
+      "accounts": "Nossa conta → número da conta no DATEV",
+      "fillHints": "Preencher campos vazios a partir de {chart}",
+      "used": "tem lançamentos",
+      "accountsNote": "As dicas cobrem apenas contas cujo número é padrão. A receita vai para uma conta sem IVA automático: nós lançamos o imposto como uma linha separada, e uma conta automática o contaria duas vezes. Criptoativos, diferenças de estoque e vales-presente são nomeados pelo seu consultor.",
+      "save": "Salvar configurações DATEV",
+      "saved": "Salvo",
+      "allSaved": "Tudo salvo",
+      "clear": "Remover configurações DATEV",
+      "summary": "{chart} · consultor {advisor} · cliente {client}",
+      "download": "Baixar para DATEV",
+      "block": {
+        "settings_missing": "Para exportar para o DATEV, informe o número do seu consultor, o número do cliente e as contas. Isso é feito por quem cuida das configurações fiscais.",
+        "currency_not_eur": "O DATEV mantém a escrituração em euro: defina a moeda de contabilidade como EUR acima.",
+        "accounts_missing": "Informe os números das contas para: {accounts}. Há lançamentos nelas neste período.",
+        "crosses_fiscal_year": "Um lote DATEV fica dentro de um único ano fiscal. Escolha um período que não atravesse o início do ano fiscal.",
+        "nothing_to_export": "Não há lançamentos em euro neste período — não há nada para exportar."
+      },
+      "error": {
+        "unauth": "Entre novamente.",
+        "forbidden": "Somente alguém com acesso de edição às configurações fiscais pode alterar isso.",
+        "chart_invalid": "Escolha um plano de contas.",
+        "advisor_invalid": "O número do consultor é um número de 1001 a 9999999.",
+        "client_invalid": "O número do cliente é um número de 1 a 99999.",
+        "fiscal_invalid": "O ano fiscal começa em um mês de 1 a 12.",
+        "account_invalid": "A conta para \"{account}\" deve ter de 4 a 8 dígitos.",
+        "account_length": "Todos os números de conta devem ter o mesmo comprimento: o DATEV lê o comprimento da conta no cabeçalho do arquivo."
       }
     }
   },

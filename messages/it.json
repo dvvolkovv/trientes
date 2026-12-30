@@ -9114,6 +9114,7 @@
       "SALE_TERMS_SAVED": "Condizioni di vendita modificate",
       "SALE_TERMS_PUBLISHED": "Condizioni di vendita pubblicate",
       "ACCOUNTING_CURRENCY_SET": "Valuta di contabilità impostata",
+      "DATEV_SETTINGS_SET": "Impostazioni di esportazione DATEV modificate",
       "ACCOUNTING_EXPORTED": "Registro delle registrazioni esportato",
       "WORK_ENTRY_SET": "Orario di lavoro registrato",
       "WORK_ENTRY_CLEARED": "Registrazione orario di lavoro rimossa",
@@ -14222,6 +14223,42 @@
         "forbidden": "Non hai accesso alle impostazioni fiscali di questa attività.",
         "unauth": "Accedi di nuovo.",
         "reason_required": "Spiega in poche parole perché stai riaprendo il mese."
+      }
+    },
+    "datev": {
+      "heading": "DATEV (Germania e Austria)",
+      "hint": "Un lotto di registrazioni nel formato DATEV, versione 700: il tuo consulente lo importa in DATEV o in qualsiasi programma che legga questo formato. Registrazioni solo in euro; il piano dei conti è definito dal tuo consulente, non da noi.",
+      "chart": "Piano dei conti",
+      "chartOwn": "Piano proprio",
+      "advisor": "Numero del consulente",
+      "client": "Numero del cliente",
+      "fiscalStart": "L'anno fiscale inizia nel mese",
+      "accounts": "Nostro conto → numero di conto in DATEV",
+      "fillHints": "Compila i campi vuoti da {chart}",
+      "used": "ha registrazioni",
+      "accountsNote": "I suggerimenti coprono solo i conti il cui numero è standard. I ricavi vanno a un conto senza IVA automatica: registriamo l'imposta come riga separata e un conto automatico la conterebbe due volte. Cripto-asset, differenze di magazzino e buoni regalo sono definiti dal tuo consulente.",
+      "save": "Salva impostazioni DATEV",
+      "saved": "Salvato",
+      "allSaved": "Tutto salvato",
+      "clear": "Rimuovi impostazioni DATEV",
+      "summary": "{chart} · consulente {advisor} · cliente {client}",
+      "download": "Scarica per DATEV",
+      "block": {
+        "settings_missing": "Per esportare per DATEV, inserisci il numero del tuo consulente, il numero del cliente e i conti. Questo viene fatto da chi gestisce le impostazioni fiscali.",
+        "currency_not_eur": "DATEV tiene la contabilità in euro: imposta sopra la valuta contabile su EUR.",
+        "accounts_missing": "Indica i numeri di conto per: {accounts}. Ci sono registrazioni su di essi in questo periodo.",
+        "crosses_fiscal_year": "Un lotto DATEV ricade all'interno di un solo anno fiscale. Scegli un periodo che non attraversi l'inizio dell'anno fiscale.",
+        "nothing_to_export": "Non ci sono registrazioni in euro in questo periodo — non c'è nulla da esportare."
+      },
+      "error": {
+        "unauth": "Accedi di nuovo.",
+        "forbidden": "Solo chi ha accesso in modifica alle impostazioni fiscali può cambiarle.",
+        "chart_invalid": "Scegli un piano dei conti.",
+        "advisor_invalid": "Il numero del consulente è un numero da 1001 a 9999999.",
+        "client_invalid": "Il numero del cliente è un numero da 1 a 99999.",
+        "fiscal_invalid": "L'anno fiscale inizia in un mese da 1 a 12.",
+        "account_invalid": "Il conto per \"{account}\" deve avere da 4 a 8 cifre.",
+        "account_length": "Tutti i numeri di conto devono avere la stessa lunghezza: DATEV legge la lunghezza del conto dall'intestazione del file."
       }
     }
   },

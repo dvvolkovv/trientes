@@ -9113,6 +9113,7 @@
       "SALE_TERMS_SAVED": "Términos de venta editados",
       "SALE_TERMS_PUBLISHED": "Términos de venta publicados",
       "ACCOUNTING_CURRENCY_SET": "Moneda contable establecida",
+      "DATEV_SETTINGS_SET": "Configuración de exportación DATEV cambiada",
       "ACCOUNTING_EXPORTED": "Diario de asientos exportado",
       "WORK_ENTRY_SET": "Tiempo de trabajo registrado",
       "WORK_ENTRY_CLEARED": "Registro de tiempo de trabajo eliminado",
@@ -14221,6 +14222,42 @@
         "forbidden": "No tienes acceso a la configuración de impuestos de este negocio.",
         "unauth": "Vuelve a iniciar sesión.",
         "reason_required": "Indica en pocas palabras por qué reabres el mes."
+      }
+    },
+    "datev": {
+      "heading": "DATEV (Alemania y Austria)",
+      "hint": "Un lote de asientos en formato DATEV, versión 700: tu asesor lo importa en DATEV o en cualquier programa que lea este formato. Asientos solo en euros; el plan de cuentas lo nombra tu asesor, no nosotros.",
+      "chart": "Plan de cuentas",
+      "chartOwn": "Plan propio",
+      "advisor": "Número de asesor",
+      "client": "Número de cliente",
+      "fiscalStart": "El ejercicio fiscal comienza en el mes",
+      "accounts": "Nuestra cuenta → número de cuenta en DATEV",
+      "fillHints": "Llenar campos vacíos desde {chart}",
+      "used": "tiene asientos",
+      "accountsNote": "Las sugerencias solo cubren cuentas cuyo número es estándar. Los ingresos van a una cuenta sin IVA automático: contabilizamos el impuesto como una línea separada, y una cuenta automática lo contaría dos veces. Los criptoactivos, diferencias de existencias y vales de regalo los nombra tu asesor.",
+      "save": "Guardar configuración DATEV",
+      "saved": "Guardado",
+      "allSaved": "Todo guardado",
+      "clear": "Eliminar configuración DATEV",
+      "summary": "{chart} · asesor {advisor} · cliente {client}",
+      "download": "Descargar para DATEV",
+      "block": {
+        "settings_missing": "Para exportar para DATEV, ingresa el número de tu asesor, el número de cliente y las cuentas. Esto lo hace quien gestiona la configuración fiscal.",
+        "currency_not_eur": "DATEV lleva la contabilidad en euros: establece la moneda contable en EUR arriba.",
+        "accounts_missing": "Indica los números de cuenta para: {accounts}. Hay asientos en ellas en este período.",
+        "crosses_fiscal_year": "Un lote DATEV está dentro de un solo ejercicio fiscal. Elige un período que no cruce el inicio del ejercicio fiscal.",
+        "nothing_to_export": "No hay asientos en euros en este período — no hay nada que exportar."
+      },
+      "error": {
+        "unauth": "Vuelve a iniciar sesión.",
+        "forbidden": "Solo alguien con acceso de edición a la configuración fiscal puede cambiar esto.",
+        "chart_invalid": "Elige un plan de cuentas.",
+        "advisor_invalid": "El número de asesor es un número de 1001 a 9999999.",
+        "client_invalid": "El número de cliente es un número de 1 a 99999.",
+        "fiscal_invalid": "El ejercicio fiscal comienza en un mes de 1 a 12.",
+        "account_invalid": "La cuenta para \"{account}\" debe tener de 4 a 8 dígitos.",
+        "account_length": "Todos los números de cuenta deben tener la misma longitud: DATEV lee la longitud de cuenta del encabezado del archivo."
       }
     }
   },

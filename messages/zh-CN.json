@@ -9114,6 +9114,7 @@
       "SALE_TERMS_SAVED": "销售条款已编辑",
       "SALE_TERMS_PUBLISHED": "销售条款已发布",
       "ACCOUNTING_CURRENCY_SET": "已设置记账货币",
+      "DATEV_SETTINGS_SET": "DATEV 导出设置已更改",
       "ACCOUNTING_EXPORTED": "记账日志已导出",
       "WORK_ENTRY_SET": "工作时间已记录",
       "WORK_ENTRY_CLEARED": "工作时间记录已删除",
@@ -14222,6 +14223,42 @@
         "forbidden": "你无权访问此业务的税务设置。",
         "unauth": "请重新登录",
         "reason_required": "请用几句话说明你为什么要重新打开该月份。"
+      }
+    },
+    "datev": {
+      "heading": "DATEV（德国和奥地利）",
+      "hint": "采用 DATEV 格式、版本 700 的记账批次：您的税务顾问会将其导入 DATEV 或任何可读取该格式的程序。仅包含以欧元计价的分录；会计科目表由您的税务顾问命名，而非由我们命名。",
+      "chart": "会计科目表",
+      "chartOwn": "自定义科目表",
+      "advisor": "税务顾问编号",
+      "client": "客户编号",
+      "fiscalStart": "财政年度起始月份",
+      "accounts": "我们的科目 → DATEV 中的科目编号",
+      "fillHints": "从 {chart} 填写空字段",
+      "used": "有分录",
+      "accountsNote": "提示仅涵盖科目编号为标准编号的科目。收入将归入一个不含增值税自动处理的科目：我们将税额作为单独一行入账，如果使用自动处理科目会导致税额被计算两次。加密资产、存货差异和礼品券的科目名称由您的税务顾问确定。",
+      "save": "保存 DATEV 设置",
+      "saved": "已保存",
+      "allSaved": "全部已保存",
+      "clear": "移除 DATEV 设置",
+      "summary": "{chart} · 顾问 {advisor} · 客户 {client}",
+      "download": "下载 DATEV 文件",
+      "block": {
+        "settings_missing": "要导出 DATEV 文件，请填写您的税务顾问编号、客户编号和各科目。这应由负责税务设置的人完成。",
+        "currency_not_eur": "DATEV 以欧元记账：请在上方将会计货币设为 EUR。",
+        "accounts_missing": "请为以下科目指定科目编号：{accounts}。在本期间内这些科目上有分录。",
+        "crosses_fiscal_year": "一个 DATEV 批次必须处于单一财政年度内。请选择一个不跨越财政年度起始日期的时间区间。",
+        "nothing_to_export": "本期间内没有以欧元计价的分录——没有可导出的内容。"
+      },
+      "error": {
+        "unauth": "请重新登录。",
+        "forbidden": "只有拥有税务设置编辑权限的人才能进行此更改。",
+        "chart_invalid": "请选择一套会计科目表。",
+        "advisor_invalid": "税务顾问编号为 1001 至 9999999 之间的数字。",
+        "client_invalid": "客户编号为 1 至 99999 之间的数字。",
+        "fiscal_invalid": "财政年度起始月份必须为 1 至 12 之间的月份。",
+        "account_invalid": "“{account}”对应的科目编号必须为 4 至 8 位数字。",
+        "account_length": "所有科目编号必须具有相同长度：DATEV 会从文件头中读取科目编号长度。"
       }
     }
   },
