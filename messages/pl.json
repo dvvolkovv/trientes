@@ -1634,6 +1634,23 @@
           "reason_required": "Wyjaśnij powód — co najmniej trzy znaki.",
           "no_access": "Tylko właściciel platformy decyduje tutaj."
         }
+      },
+      "suggest": {
+        "button": "Zasugeruj GS1 GPC i UNSPSC za pomocą AI",
+        "running": "Szukanie kodów…",
+        "needName": "Najpierw wpisz angielską nazwę: kody są wyszukiwane według ścieżki gałęzi.",
+        "none": "Brak kodu z wystarczającą pewnością.",
+        "verify": "To są sugestie modelu: stuknięcie w jedną tylko wypełnia pole, a zapis następuje przy zapisie formularza. Sprawdź kod w oficjalnym rejestrze przed zapisaniem:",
+        "error": {
+          "not_configured": "Asystent AI nie jest skonfigurowany.",
+          "path_required": "Najpierw wpisz angielską nazwę.",
+          "upstream": "Usługa AI nie odpowiedziała. Spróbuj ponownie.",
+          "unreadable": "Odpowiedzi AI nie można było odczytać. Spróbuj ponownie.",
+          "unauth": "Zaloguj się ponownie.",
+          "no_access": "Tylko właściciel platformy może to zrobić.",
+          "mfa_setup": "Najpierw skonfiguruj drugi składnik.",
+          "mfa_verify": "Najpierw wpisz kod drugiego składnika."
+        }
       }
     },
     "countryProfiles": {

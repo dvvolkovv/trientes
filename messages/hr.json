@@ -1634,6 +1634,23 @@
           "reason_required": "Objasnite obrazloženje — najmanje tri znaka.",
           "no_access": "Ovdje odluku donosi samo vlasnik platforme."
         }
+      },
+      "suggest": {
+        "button": "Predložiti GS1 GPC i UNSPSC uz pomoć AI",
+        "running": "Traženje kodova…",
+        "needName": "Najprije upisati naziv na engleskom: kodovi se traže po putanji grane.",
+        "none": "Nema dovoljno pouzdanog koda.",
+        "verify": "Ovo su prijedlozi modela: dodirom na neki samo se popunjava polje, a zapisuje se tek pri spremanju. Provjeriti kod u službenom registru prije spremanja:",
+        "error": {
+          "not_configured": "AI asistent nije konfiguriran.",
+          "path_required": "Najprije upisati naziv na engleskom.",
+          "upstream": "AI servis nije odgovorio. Pokušati ponovno.",
+          "unreadable": "Odgovor AI servisa nije moguće pročitati. Pokušati ponovno.",
+          "unauth": "Prijaviti se ponovno.",
+          "no_access": "Samo vlasnik platforme to može učiniti.",
+          "mfa_setup": "Najprije postaviti drugi faktor.",
+          "mfa_verify": "Najprije unijeti kod drugog faktora."
+        }
       }
     },
     "countryProfiles": {

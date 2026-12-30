@@ -1634,6 +1634,23 @@
           "reason_required": "Vysvetlite dôvod — aspoň tri znaky.",
           "no_access": "Tu rozhoduje iba vlastník platformy."
         }
+      },
+      "suggest": {
+        "button": "Navrhnúť GS1 GPC a UNSPSC pomocou AI",
+        "running": "Vyhľadávajú sa kódy…",
+        "needName": "Najprv zadajte anglický názov: kódy sa vyhľadávajú podľa cesty vetvy.",
+        "none": "Žiadny dostatočne istý kód.",
+        "verify": "Toto sú návrhy modelu: ťuknutím na jeden sa iba vyplní pole a zapíše sa pri uložení. Pred uložením si kód overte v oficiálnom registri:",
+        "error": {
+          "not_configured": "AI asistent nie je nastavený.",
+          "path_required": "Najprv zadajte anglický názov.",
+          "upstream": "Služba AI neodpovedala. Skúste znova.",
+          "unreadable": "Odpoveď AI sa nedala prečítať. Skúste znova.",
+          "unauth": "Prihláste sa znova.",
+          "no_access": "Toto môže urobiť len vlastník platformy.",
+          "mfa_setup": "Najprv si nastavte druhý faktor.",
+          "mfa_verify": "Najprv zadajte kód druhého faktora."
+        }
       }
     },
     "countryProfiles": {

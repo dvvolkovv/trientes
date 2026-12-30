@@ -14,7 +14,8 @@ import {
   type RubricNode,
 } from "@/lib/rubrics/tree";
 import { ADMIN_BUTTON, ADMIN_BUTTON_DANGER, ADMIN_BUTTON_SECONDARY, ADMIN_TILE_CHOICE } from "@/lib/admin-ui";
-import { archiveRubric, createRubric, moveRubric, restoreRubric, updateRubric } from "@/app/actions/rubrics";
+import { archiveRubric, createRubric, moveRubric, restoreRubric, suggestRubricCodes, updateRubric } from "@/app/actions/rubrics";
+import { GPC_BROWSER, UNSPSC_BROWSER, type CodeSuggestion } from "@/lib/classification/suggest";
 
 /**
  * Справочник рубрик глазами владельца (слайс DX). Экран один, потому что дерево читается
@@ -147,6 +148,7 @@ export function RubricDirectory({
 
           {adding === `dir:${section.id}` ? (
             <RubricForm
+              contextPath={rubricName(section.names, "en")}
               kind="DIRECTION"
               draft={{
                 ...draftFrom(null, locale, section.branch),
@@ -223,6 +225,7 @@ export function RubricDirectory({
                   {direction.children.map((style) =>
                     open === style.id ? (
                       <RubricForm
+                        contextPath={`${rubricName(section.names, "en")} › ${rubricName(direction.names, "en")}`}
                         key={`form-${style.id}`}
                         kind="STYLE"
                         draft={draftFrom(style, locale)}
@@ -255,6 +258,7 @@ export function RubricDirectory({
 
                   {adding === `style:${direction.id}` ? (
                     <RubricForm
+                      contextPath={`${rubricName(section.names, "en")} › ${rubricName(direction.names, "en")}`}
                       kind="STYLE"
                       draft={draftFrom(null, locale, section.branch)}
                       locale={locale}
@@ -266,6 +270,7 @@ export function RubricDirectory({
 
                   {open === direction.id ? (
                     <RubricForm
+                      contextPath={rubricName(section.names, "en")}
                       kind="DIRECTION"
                       draft={draftFrom(direction, locale)}
                       locale={locale}
@@ -346,8 +351,11 @@ function RubricForm({
   onCancel,
   extra,
   chooseBranch = false,
+  contextPath = "",
 }: {
   kind: "SECTION" | "DIRECTION" | "STYLE";
+  /** Путь родителей по-английски — помощнику кодов (слайс JW) нужна ветка целиком. */
+  contextPath?: string;
   /** Ветку выбирают только при заведении раздела: правкой она не меняется (JR). */
   chooseBranch?: boolean;
   draft: Draft;
@@ -400,6 +408,11 @@ function RubricForm({
           <input value={d.unspscCode} onChange={(e) => set("unspscCode", e.target.value)} inputMode="numeric" className={INPUT} />
           <span className="block text-[11px] text-muted">{t("classCodeHint")}</span>
         </label>
+        <CodeSuggest
+          path={[contextPath, d.nameEn.trim()].filter(Boolean).join(" › ")}
+          branch={d.branch}
+          onPick={(field, code) => set(field, code)}
+        />
       </div>
 
       {kind === "SECTION" && chooseBranch ? (
@@ -565,6 +578,82 @@ function RubricForm({
         </button>
       </div>
       {extra}
+    </div>
+  );
+}
+
+/**
+ * Помощник сопоставления (слайс JW): модель предлагает коды, нажатие кандидата лишь
+ * подставляет его в поле формы — записывает «Сохранить». Проверить код глазом
+ * обязательно: своей сверки с реестрами у нас нет, и экран говорит это словами.
+ */
+function CodeSuggest({
+  path,
+  branch,
+  onPick,
+}: {
+  path: string;
+  branch: string;
+  onPick: (field: "gpcCode" | "unspscCode", code: string) => void;
+}) {
+  const t = useTranslations("admin.rubrics.suggest");
+  const [pending, start] = useTransition();
+  const [result, setResult] = useState<CodeSuggestion | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const goods = branch === "GOODS";
+  const run = () =>
+    start(async () => {
+      setError(null);
+      const r = await suggestRubricCodes(path, branch);
+      if (r.ok) setResult({ gpc: r.gpc, unspsc: r.unspsc });
+      else {
+        setResult(null);
+        setError(r.reason);
+      }
+    });
+  const list = (field: "gpcCode" | "unspscCode", label: string, items: CodeSuggestion["gpc"]) => (
+    <div className="space-y-1">
+      <span className="block text-[11px] text-muted">{label}</span>
+      {items.length ? (
+        <div className="flex flex-wrap gap-2">
+          {items.map((c) => (
+            <button
+              key={c.code}
+              type="button"
+              onClick={() => onPick(field, c.code)}
+              className="flex min-h-11 min-w-0 items-center rounded-full border border-hairline px-3 py-1 text-start text-[12px] break-words hover:border-accent"
+            >
+              <span className="num">{c.code}</span>
+              {c.title ? <span className="ms-2 text-muted">{c.title}</span> : null}
+            </button>
+          ))}
+        </div>
+      ) : (
+        <span className="block text-[12px] text-muted">{t("none")}</span>
+      )}
+    </div>
+  );
+  return (
+    <div className="space-y-2 sm:col-span-2">
+      <button type="button" className={ADMIN_BUTTON_SECONDARY} disabled={pending || !path} onClick={run}>
+        {pending ? t("running") : t("button")}
+      </button>
+      {!path ? <span className="block text-[11px] text-muted">{t("needName")}</span> : null}
+      {error ? <span className="block text-[12px] text-danger">{t(`error.${error}`)}</span> : null}
+      {result ? (
+        <div className="space-y-2 rounded-[14px] border border-hairline p-3">
+          {goods ? list("gpcCode", "GS1 GPC", result.gpc) : null}
+          {list("unspscCode", "UNSPSC", result.unspsc)}
+          <p className="text-[11px] text-muted">
+            {t("verify")}{" "}
+            {goods ? (
+              <a href={GPC_BROWSER} target="_blank" rel="noopener noreferrer" className="underline">GS1 GPC</a>
+            ) : null}
+            {goods ? " · " : null}
+            <a href={UNSPSC_BROWSER} target="_blank" rel="noopener noreferrer" className="underline">UNSPSC</a>
+          </p>
+        </div>
+      ) : null}
     </div>
   );
 }

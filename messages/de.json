@@ -1634,6 +1634,23 @@
           "reason_required": "Erkläre den Grund – mindestens drei Zeichen.",
           "no_access": "Nur der Plattform-Eigentümer entscheidet hier."
         }
+      },
+      "suggest": {
+        "button": "GS1 GPC und UNSPSC mit KI vorschlagen",
+        "running": "Suche nach Codes…",
+        "needName": "Gib zuerst den englischen Namen ein: Die Codes werden über den Zweigpfad nachgeschlagen.",
+        "none": "Kein Code mit ausreichender Sicherheit.",
+        "verify": "Dies sind Modellvorschläge: Wenn du einen antippst, wird nur das Feld ausgefüllt; tatsächlich geschrieben wird er erst beim Speichern. Prüfe den Code vor dem Speichern im offiziellen Register:",
+        "error": {
+          "not_configured": "Der KI-Assistent ist nicht konfiguriert.",
+          "path_required": "Gib zuerst den englischen Namen ein.",
+          "upstream": "Der KI-Dienst hat nicht geantwortet. Versuch es noch einmal.",
+          "unreadable": "Die KI-Antwort konnte nicht gelesen werden. Versuch es noch einmal.",
+          "unauth": "Melde dich erneut an.",
+          "no_access": "Nur der Plattforminhaber kann das tun.",
+          "mfa_setup": "Richte zuerst den zweiten Faktor ein.",
+          "mfa_verify": "Gib zuerst deinen Code für den zweiten Faktor ein."
+        }
       }
     },
     "countryProfiles": {

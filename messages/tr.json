@@ -1634,6 +1634,23 @@
           "reason_required": "Gerekçeyi açıklayın — en az üç karakter.",
           "no_access": "Burada sadece platform sahibi karar verir."
         }
+      },
+      "suggest": {
+        "button": "Yapay zeka ile GS1 GPC ve UNSPSC öner",
+        "running": "Kodlar aranıyor…",
+        "needName": "Önce İngilizce adı yazın: kodlar dal yolu üzerinden bulunur.",
+        "none": "Yeterince güvenilir bir kod yok.",
+        "verify": "Bunlar model önerileridir: birine dokunmak yalnızca alanı doldurur ve kod yalnızca siz kaydedince yazılır. Kaydetmeden önce kodu resmi sicilde kontrol edin:",
+        "error": {
+          "not_configured": "Yapay zeka asistanı yapılandırılmamış.",
+          "path_required": "Önce İngilizce adı yazın.",
+          "upstream": "Yapay zeka hizmeti yanıt vermedi. Tekrar deneyin.",
+          "unreadable": "Yapay zekanın yanıtı okunamadı. Tekrar deneyin.",
+          "unauth": "Yeniden oturum açın.",
+          "no_access": "Bunu yalnızca platform sahibi yapabilir.",
+          "mfa_setup": "Önce ikinci faktörü kurun.",
+          "mfa_verify": "Önce ikinci faktör kodunuzu girin."
+        }
       }
     },
     "countryProfiles": {

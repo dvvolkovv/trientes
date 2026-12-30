@@ -29,7 +29,7 @@ export const ROUTE_NAMESPACES: Readonly<Record<string, readonly string[]>> = {
   "admin/queues": [],
   "admin/queues/[queue]": ["admin.queues.spam"],
   "admin/requests": ["admin"],
-  "admin/rubrics": ["admin.rubrics","admin.rubrics.proposals","products"],
+  "admin/rubrics": ["admin.rubrics","admin.rubrics.proposals","admin.rubrics.suggest","products"],
   "admin/staff": ["common.qr","common.share"],
   "admin/users": [],
   "business": [],

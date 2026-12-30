@@ -1634,6 +1634,23 @@
           "reason_required": "Explain the reason — at least three characters.",
           "no_access": "Only the platform owner decides here."
         }
+      },
+      "suggest": {
+        "button": "Suggest GS1 GPC and UNSPSC with AI",
+        "running": "Looking for codes…",
+        "needName": "Type the English name first: the codes are looked up by the branch path.",
+        "none": "No confident code.",
+        "verify": "These are model suggestions: tapping one only fills the field, and it is written when you save. Check the code in the official registry before saving:",
+        "error": {
+          "not_configured": "The AI assistant is not configured.",
+          "path_required": "Type the English name first.",
+          "upstream": "The AI service did not answer. Try again.",
+          "unreadable": "The AI answer could not be read. Try again.",
+          "unauth": "Sign in again.",
+          "no_access": "Only the platform owner can do this.",
+          "mfa_setup": "Set up the second factor first.",
+          "mfa_verify": "Enter your second-factor code first."
+        }
       }
     },
     "countryProfiles": {

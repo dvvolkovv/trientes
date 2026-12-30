@@ -1634,6 +1634,23 @@
           "reason_required": "Jelaskan alasannya — minimal tiga karakter.",
           "no_access": "Hanya pemilik platform yang dapat memutuskan di sini."
         }
+      },
+      "suggest": {
+        "button": "Sarankan GS1 GPC dan UNSPSC dengan AI",
+        "running": "Mencari kode…",
+        "needName": "Ketik nama dalam bahasa Inggris terlebih dahulu: kode dicari berdasarkan jalur cabang.",
+        "none": "Tidak ada kode yang cukup meyakinkan.",
+        "verify": "Ini adalah saran model: mengetuk salah satunya hanya mengisi kolom, dan akan ditulis saat Anda menyimpan. Periksa kode di registri resmi sebelum menyimpan:",
+        "error": {
+          "not_configured": "Asisten AI belum dikonfigurasi.",
+          "path_required": "Ketik nama dalam bahasa Inggris terlebih dahulu.",
+          "upstream": "Layanan AI tidak menjawab. Coba lagi.",
+          "unreadable": "Jawaban AI tidak dapat dibaca. Coba lagi.",
+          "unauth": "Masuk kembali.",
+          "no_access": "Hanya pemilik platform yang dapat melakukan ini.",
+          "mfa_setup": "Atur faktor kedua terlebih dahulu.",
+          "mfa_verify": "Masukkan kode faktor kedua Anda terlebih dahulu."
+        }
       }
     },
     "countryProfiles": {

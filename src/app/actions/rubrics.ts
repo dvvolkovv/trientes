@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/prisma";
 import { ensureRubricTccSafe } from "@/lib/classification/assign";
+import { suggestClassCodes } from "@/lib/classification/suggest";
 import { requireOwner } from "@/lib/authz/guard";
 import { logAdminAction } from "@/lib/admin/audit";
 import { parentLevelOf, validateRubricInput, type RubricInput } from "@/lib/rubrics/tree";
@@ -178,4 +179,15 @@ export async function moveRubric(id: string, dir: "up" | "down") {
   ]);
   revalidatePath("/", "layout");
   return { ok: true as const };
+}
+
+/**
+ * Кандидаты GS1 GPC и UNSPSC для ветки (слайс JW). Только владелец справочника — тот же,
+ * кто вправе код вписать. Ничего не пишет: кандидат подставляется в форму, а сохраняет
+ * его обычное «Сохранить» той же проверкой и тем же аудитом.
+ */
+export async function suggestRubricCodes(path: string, branch: string) {
+  const admin = await requireOwner();
+  if (!admin.ok) return { ok: false as const, reason: admin.reason };
+  return suggestClassCodes({ path: typeof path === "string" ? path : "", branch: branch === "GOODS" ? "GOODS" : "SERVICES" });
 }

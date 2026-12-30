@@ -1634,6 +1634,23 @@
           "reason_required": "请说明理由——至少三个字符。",
           "no_access": "只有平台所有者可以在此做决定。"
         }
+      },
+      "suggest": {
+        "button": "使用 AI 建议 GS1 GPC 和 UNSPSC",
+        "running": "正在查找代码…",
+        "needName": "请先输入英文名称：代码是根据分支路径来查询的。",
+        "none": "没有足够可信的代码。",
+        "verify": "这些是模型建议：点击某一项只会填充字段，只有在你保存时才会写入。保存前请在官方注册库中核对代码：",
+        "error": {
+          "not_configured": "AI 助手尚未配置。",
+          "path_required": "请先输入英文名称。",
+          "upstream": "AI 服务没有响应。请重试。",
+          "unreadable": "无法读取 AI 的回答。请重试。",
+          "unauth": "请重新登录。",
+          "no_access": "只有平台所有者可以执行此操作。",
+          "mfa_setup": "请先设置第二重验证。",
+          "mfa_verify": "请先输入你的第二重验证码。"
+        }
       }
     },
     "countryProfiles": {

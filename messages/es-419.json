@@ -1634,6 +1634,23 @@
           "reason_required": "Explica el motivo: al menos tres caracteres.",
           "no_access": "Solo el propietario de la plataforma decide aquí."
         }
+      },
+      "suggest": {
+        "button": "Sugerir GS1 GPC y UNSPSC con IA",
+        "running": "Buscando códigos…",
+        "needName": "Escribe primero el nombre en inglés: los códigos se buscan por la ruta de la rama.",
+        "none": "Ningún código con suficiente confianza.",
+        "verify": "Estas son sugerencias del modelo: al tocar una solo se rellena el campo, y se escribe cuando guardes. Verifica el código en el registro oficial antes de guardar:",
+        "error": {
+          "not_configured": "El asistente de IA no está configurado.",
+          "path_required": "Escribe primero el nombre en inglés.",
+          "upstream": "El servicio de IA no respondió. Inténtalo de nuevo.",
+          "unreadable": "No se pudo leer la respuesta de la IA. Inténtalo de nuevo.",
+          "unauth": "Vuelve a iniciar sesión.",
+          "no_access": "Solo el propietario de la plataforma puede hacer esto.",
+          "mfa_setup": "Configura primero el segundo factor.",
+          "mfa_verify": "Introduce primero tu código de segundo factor."
+        }
       }
     },
     "countryProfiles": {

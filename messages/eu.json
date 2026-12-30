@@ -1634,6 +1634,23 @@
           "reason_required": "Azaldu arrazoia — gutxienez hiru karaktere.",
           "no_access": "Plataformako jabeak bakarrik erabakitzen du hemen."
         }
+      },
+      "suggest": {
+        "button": "Iradoki GS1 GPC eta UNSPSC AI-rekin",
+        "running": "Kodeak bilatzen…",
+        "needName": "Idatzi lehenik ingelesezko izena: kodeak adar-bidearen arabera bilatzen dira.",
+        "none": "Ez dago konfiantzazko koderik.",
+        "verify": "Hauek ereduaren iradokizunak dira: batean sakatzean, eremua bakarrik betetzen da, eta zuk gordetzean idazten da. Begiratu kodea erregistro ofizialean gorde aurretik:",
+        "error": {
+          "not_configured": "AI laguntzailea ez dago konfiguratuta.",
+          "path_required": "Idatzi lehenik ingelesezko izena.",
+          "upstream": "AI zerbitzuak ez du erantzun. Saiatu berriro.",
+          "unreadable": "AI erantzuna ezin izan da irakurri. Saiatu berriro.",
+          "unauth": "Hasi saioa berriro.",
+          "no_access": "Plataformaren jabeak bakarrik egin dezake hau.",
+          "mfa_setup": "Konfiguratu lehenik bigarren faktorea.",
+          "mfa_verify": "Sartu lehenik zure bigarren faktoreko kodea."
+        }
       }
     },
     "countryProfiles": {
