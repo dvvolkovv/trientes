@@ -142,6 +142,25 @@ const TREE: Section[] = [
   },
 ];
 
+/**
+ * Коды GS1 GPC и UNSPSC (слайс JU) — **только сверенные по открытому источнику**
+ * 30.12.2026: сегмент «Food/Beverage/Tobacco» 50000000 у обоих стандартов и семейство
+ * «Beverages» 50200000 у GPC. Прочие разделы кодов не получают: вписанный по памяти код
+ * был бы нашим утверждением о чужом стандарте; их вписывает владелец в справочнике.
+ * Уже стоящий код повторный прогон не трогает.
+ */
+const VERIFIED_CODES: Record<string, { gpc?: string; unspsc?: string }> = {
+  food: { gpc: "50000000", unspsc: "50000000" },
+  "drinks-goods": { gpc: "50200000", unspsc: "50000000" },
+};
+
+async function seedCodes(id: string, slug: string) {
+  const c = VERIFIED_CODES[slug];
+  if (!c) return;
+  if (c.gpc) await prisma.rubric.updateMany({ where: { id, gpcCode: null }, data: { gpcCode: c.gpc } });
+  if (c.unspsc) await prisma.rubric.updateMany({ where: { id, unspscCode: null }, data: { unspscCode: c.unspsc } });
+}
+
 async function upsert(
   slug: string,
   level: "SECTION" | "DIRECTION" | "STYLE",
@@ -171,6 +190,7 @@ async function seed() {
   for (const section of TREE) {
     sortSection += 10;
     const sectionId = await upsert(section.slug, "SECTION", null, { en: section.en, ru: section.ru }, section.category, sortSection);
+    await seedCodes(sectionId, section.slug);
     sections += 1;
     let sortDir = 0;
     for (const dir of section.dirs) {

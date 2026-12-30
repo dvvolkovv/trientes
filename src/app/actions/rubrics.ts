@@ -21,6 +21,8 @@ function data(d: ReturnType<typeof validateRubricInput> & { ok: true }): Prisma.
     parentId: d.data.parentId,
     names: d.data.names as unknown as Prisma.InputJsonValue,
     naceCode: d.data.naceCode,
+    gpcCode: d.data.gpcCode,
+    unspscCode: d.data.unspscCode,
     categoryKey: d.data.categoryKey,
     fieldKeys: d.data.fieldKeys,
     customFields: d.data.customFields as unknown as Prisma.InputJsonValue,

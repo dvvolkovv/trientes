@@ -7,6 +7,7 @@ import {
   findRubricById,
   maxStylesFor,
   pathOf,
+  productClassification,
   rubricName,
   searchRubrics,
   type RubricBranch,
@@ -67,6 +68,13 @@ export function RubricPicker({
   const chosen = useMemo(() => findRubricById(fullTree, rubricId), [fullTree, rubricId]);
   const hits = useMemo(() => searchRubrics(tree, query), [tree, query]);
   const max = maxStylesFor(branch);
+  // Коды GS1 GPC и UNSPSC подставляются сами — ближайшие вверх по дереву (слайс JU).
+  const codes = useMemo(() => {
+    const byId = new Map<string, RubricNode>();
+    const walk = (nodes: RubricNode[]) => nodes.forEach((n) => { byId.set(n.id, n); walk(n.children); });
+    walk(fullTree);
+    return productClassification(rubricId, styleIds, byId);
+  }, [fullTree, rubricId, styleIds]);
 
   if (tree.length === 0 && !chosen) return fallback ? <>{fallback}</> : null;
 
@@ -119,6 +127,12 @@ export function RubricPicker({
                   ))}
               </div>
             </>
+          ) : null}
+          {codes.gpc || codes.unspsc ? (
+            <p className="num text-[12px] text-muted">
+              {[codes.gpc ? `GPC ${codes.gpc}` : null, codes.unspsc ? `UNSPSC ${codes.unspsc}` : null].filter(Boolean).join(" · ")}
+              <span className="block font-sans text-[11px]">{t("rubricCodesHint")}</span>
+            </p>
           ) : null}
           <button
             type="button"

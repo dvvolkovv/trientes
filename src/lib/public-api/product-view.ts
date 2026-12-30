@@ -98,7 +98,8 @@ export type PublicProduct = {
   manufacturer: string | null;
   kind: string;
   category: string;
-  rubric: { id: string; styles: string[] } | null;
+  /** `gpc`/`unspsc` — ближайшие коды вверх по дереву (слайс JU), `*_from` — какая ветка их дала. */
+  rubric: { id: string; styles: string[]; gpc: string | null; gpc_from: string | null; unspsc: string | null; unspsc_from: string | null } | null;
   language: string;
   description: string | null;
   usage: string | null;
@@ -352,6 +353,7 @@ export function publicProductView(input: {
   locale: string;
   /** Подтверждения экспертов (слайс FD): считает состояние вызывающий, тем же правилом. */
   attestations?: readonly AttestationForApi[];
+  classification?: { gpc: string | null; gpcFrom: string | null; unspsc: string | null; unspscFrom: string | null } | null;
 }): PublicProduct {
   const { product: p, origin, locale } = input;
   const recall = p.recalls[0] ?? null;
@@ -366,7 +368,16 @@ export function publicProductView(input: {
     manufacturer: p.manufacturerName,
     kind: p.kind,
     category: p.category,
-    rubric: p.rubricId ? { id: p.rubricId, styles: p.rubricStyleIds } : null,
+    rubric: p.rubricId
+      ? {
+          id: p.rubricId,
+          styles: p.rubricStyleIds,
+          gpc: input.classification?.gpc ?? null,
+          gpc_from: input.classification?.gpcFrom ?? null,
+          unspsc: input.classification?.unspsc ?? null,
+          unspsc_from: input.classification?.unspscFrom ?? null,
+        }
+      : null,
     language: p.language,
     description: p.description,
     usage: p.usage,

@@ -4,7 +4,7 @@
  * прежний состав ровно в ту минуту, когда он завёл новое направление.
  */
 import { prisma } from "@/lib/prisma";
-import { buildRubricTree, type RubricNode, type RubricRow } from "@/lib/rubrics/tree";
+import { buildRubricTree, productClassification, type RubricNode, type RubricRow } from "@/lib/rubrics/tree";
 
 const SELECT = {
   id: true,
@@ -14,6 +14,8 @@ const SELECT = {
   parentId: true,
   names: true,
   naceCode: true,
+  gpcCode: true,
+  unspscCode: true,
   categoryKey: true,
   fieldKeys: true,
   customFields: true,
@@ -63,4 +65,16 @@ export async function readRubricProposals() {
     }),
   ]);
   return { pending, decided };
+}
+
+/**
+ * Коды GS1 GPC и UNSPSC позиции (слайс JU). Читается вся таблица — она мелкая (две сотни
+ * строк), а код берётся вверх по дереву, и путь до него заранее не известен.
+ */
+export async function readProductClassification(rubricId: string | null, styleIds: readonly string[]) {
+  if (!rubricId) return null;
+  const all = await prisma.rubric.findMany({ select: { id: true, parentId: true, gpcCode: true, unspscCode: true } });
+  const byId = new Map(all.map((r) => [r.id, r]));
+  const c = productClassification(rubricId, styleIds, byId);
+  return c.gpc || c.unspsc ? c : null;
 }

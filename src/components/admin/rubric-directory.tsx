@@ -33,6 +33,8 @@ type Draft = {
   nameEn: string;
   nameLocal: string;
   naceCode: string;
+  gpcCode: string;
+  unspscCode: string;
   categoryKey: string;
   fieldKeys: string[];
   customFields: CustomRubricField[];
@@ -46,6 +48,8 @@ function draftFrom(node: RubricNode | null, locale: string, branch: RubricBranch
     nameEn: node?.names.en ?? "",
     nameLocal: node ? ((node.names as Record<string, string | undefined>)[locale] ?? "") : "",
     naceCode: node?.naceCode ?? "",
+    gpcCode: node?.gpcCode ?? "",
+    unspscCode: node?.unspscCode ?? "",
     categoryKey: node ? (node.categoryKey ?? "") : branch === "GOODS" ? "" : "services",
     fieldKeys: node ? [...node.fieldKeys] : [],
     customFields: node ? node.customFields.map((c) => ({ ...c })) : [],
@@ -95,6 +99,8 @@ export function RubricDirectory({
             <span className="num text-[11px] uppercase tracking-[0.18em] text-muted">{section.slug}</span>
             <span className="text-[12px] text-muted">{t(`branchName.${section.branch}`)}</span>
             {section.naceCode ? <span className="text-[12px] text-muted">NACE {section.naceCode}</span> : null}
+            {section.gpcCode ? <span className="num text-[12px] text-muted">GPC {section.gpcCode}</span> : null}
+            {section.unspscCode ? <span className="num text-[12px] text-muted">UNSPSC {section.unspscCode}</span> : null}
             {section.archived ? <span className="text-[12px] font-semibold text-down">{t("archived")}</span> : null}
           </div>
 
@@ -168,6 +174,8 @@ export function RubricDirectory({
                       formats: direction.formats.map((f) => t(`format.${f}`)).join(" · ") || "—",
                     })}
                     {direction.naceCode ? ` · NACE ${direction.naceCode}` : ""}
+                    {direction.gpcCode ? ` · GPC ${direction.gpcCode}` : ""}
+                    {direction.unspscCode ? ` · UNSPSC ${direction.unspscCode}` : ""}
                     {count ? ` · ${t("usage", { count })}` : ""}
                   </p>
 
@@ -314,7 +322,7 @@ export function RubricDirectory({
 function toInput(d: Draft, level: "SECTION" | "DIRECTION" | "STYLE", locale: string) {
   const names: Record<string, string> = { en: d.nameEn.trim() };
   if (locale !== "en" && d.nameLocal.trim()) names[locale] = d.nameLocal.trim();
-  const base = { slug: d.slug.trim(), level, names, naceCode: d.naceCode.trim(), branch: d.branch };
+  const base = { slug: d.slug.trim(), level, names, naceCode: d.naceCode.trim(), gpcCode: d.gpcCode.trim(), unspscCode: d.unspscCode.trim(), branch: d.branch };
   if (level === "SECTION") return { ...base, categoryKey: d.categoryKey };
   if (level !== "DIRECTION") return base;
   return {
@@ -377,6 +385,17 @@ function RubricForm({
           <span className={LABEL}>{t("nace")}</span>
           <input value={d.naceCode} onChange={(e) => set("naceCode", e.target.value)} className={INPUT} />
           <span className="block text-[11px] text-muted">{t("naceHint")}</span>
+        </label>
+        {d.branch === "GOODS" ? (
+          <label className="block space-y-1">
+            <span className={LABEL}>{t("gpc")}</span>
+            <input value={d.gpcCode} onChange={(e) => set("gpcCode", e.target.value)} inputMode="numeric" className={INPUT} />
+          </label>
+        ) : null}
+        <label className="block space-y-1">
+          <span className={LABEL}>{t("unspsc")}</span>
+          <input value={d.unspscCode} onChange={(e) => set("unspscCode", e.target.value)} inputMode="numeric" className={INPUT} />
+          <span className="block text-[11px] text-muted">{t("classCodeHint")}</span>
         </label>
       </div>
 

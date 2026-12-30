@@ -90,6 +90,8 @@ export type RubricRow = {
   parentId: string | null;
   names: unknown;
   naceCode: string | null;
+  gpcCode?: string | null;
+  unspscCode?: string | null;
   categoryKey: string | null;
   fieldKeys: string[];
   customFields: unknown;
@@ -106,6 +108,8 @@ export type RubricNode = {
   parentId: string | null;
   names: RubricNames;
   naceCode: string | null;
+  gpcCode: string | null;
+  unspscCode: string | null;
   categoryKey: string | null;
   fieldKeys: string[];
   customFields: CustomRubricField[];
@@ -201,6 +205,8 @@ export type RubricInput = {
   parentId?: unknown;
   names?: unknown;
   naceCode?: unknown;
+  gpcCode?: unknown;
+  unspscCode?: unknown;
   categoryKey?: unknown;
   fieldKeys?: unknown;
   customFields?: unknown;
@@ -214,6 +220,8 @@ export type RubricData = {
   parentId: string | null;
   names: RubricNames;
   naceCode: string | null;
+  gpcCode: string | null;
+  unspscCode: string | null;
   categoryKey: string | null;
   fieldKeys: string[];
   customFields: CustomRubricField[];
@@ -228,10 +236,57 @@ export type RubricReason =
   | "parent_forbidden"
   | "name_required"
   | "nace_too_long"
+  | "gpc_invalid"
+  | "unspsc_invalid"
   | "category_invalid"
   | "fields_invalid"
   | "custom_invalid"
   | "formats_invalid";
+
+/**
+ * Код GS1 GPC или UNSPSC (слайс JU): восемь цифр. Оба стандарта кодируют каждый уровень
+ * двумя цифрами и добивают нулями (сегмент `50000000`, семейство `50200000`), поэтому
+ * форма у всех уровней одна. Значение по реестру не сверяем — у GS1 и UNSPSC свои
+ * браузеры кодов, а частичная проверка отвергала бы верный код (разборы BV и DR).
+ * Пусто — `null`, не та форма — `false`.
+ */
+export function parseClassCode(raw: unknown): string | null | false {
+  const v = typeof raw === "string" ? raw.replace(/[\s.-]/g, "") : "";
+  if (!v) return null;
+  return /^\d{8}$/.test(v) && !/^0{8}$/.test(v) ? v : false;
+}
+
+/**
+ * Код ветки для позиции: ближайший вверх по дереву (вид → направление → раздел). Код
+ * сегмента у раздела честно описывает всё под ним, а точнее его делает тот, кто вписал
+ * код ниже. Источник называется — внешней системе важно, насколько код точен.
+ */
+export function classificationOf(
+  rubricId: string | null,
+  byId: Map<string, Pick<RubricNode, "id" | "parentId" | "gpcCode" | "unspscCode">>,
+): { gpc: string | null; gpcFrom: string | null; unspsc: string | null; unspscFrom: string | null } {
+  const out = { gpc: null as string | null, gpcFrom: null as string | null, unspsc: null as string | null, unspscFrom: null as string | null };
+  let node = rubricId ? byId.get(rubricId) : undefined;
+  for (let guard = 0; node && guard < 5; guard++) {
+    if (!out.gpc && node.gpcCode) { out.gpc = node.gpcCode; out.gpcFrom = node.id; }
+    if (!out.unspsc && node.unspscCode) { out.unspsc = node.unspscCode; out.unspscFrom = node.id; }
+    node = node.parentId ? byId.get(node.parentId) : undefined;
+  }
+  return out;
+}
+
+/**
+ * Коды позиции: от её вида, если вид один (у товара он один всегда), иначе от
+ * направления. У занятия с несколькими стилями код вида был бы произволом — какой из них.
+ */
+export function productClassification(
+  rubricId: string | null,
+  styleIds: readonly string[],
+  byId: Map<string, Pick<RubricNode, "id" | "parentId" | "gpcCode" | "unspscCode">>,
+) {
+  const start = styleIds.length === 1 && byId.get(styleIds[0])?.parentId === rubricId ? styleIds[0] : rubricId;
+  return classificationOf(start, byId);
+}
 
 export function validateRubricInput(input: RubricInput): { ok: true; data: RubricData } | { ok: false; reason: RubricReason } {
   const slug = typeof input.slug === "string" ? input.slug.trim().toLowerCase() : "";
@@ -252,6 +307,12 @@ export function validateRubricInput(input: RubricInput): { ok: true; data: Rubri
 
   const naceRaw = typeof input.naceCode === "string" ? input.naceCode.trim() : "";
   if (naceRaw.length > MAX_NACE) return { ok: false, reason: "nace_too_long" };
+  // GPC классифицирует только товары: у ветки услуг поле не принимаем, как формы у товара.
+  const gpcParsed = parseClassCode(input.gpcCode);
+  if (gpcParsed === false) return { ok: false, reason: "gpc_invalid" };
+  const gpc = branch === "GOODS" ? gpcParsed : null;
+  const unspsc = parseClassCode(input.unspscCode);
+  if (unspsc === false) return { ok: false, reason: "unspsc_invalid" };
 
   // Категория, поля, свои поля и форматы принадлежат **направлению**: у раздела своей
   // формы нет, а стиль — значение, а не позиция. Присланное у чужого уровня не молчим, а
@@ -275,6 +336,8 @@ export function validateRubricInput(input: RubricInput): { ok: true; data: Rubri
         parentId,
         names,
         naceCode: naceRaw || null,
+        gpcCode: gpc,
+        unspscCode: unspsc,
         categoryKey: sectionCategory,
         fieldKeys: [],
         customFields: [],
@@ -308,7 +371,7 @@ export function validateRubricInput(input: RubricInput): { ok: true; data: Rubri
   // Направление занятий без единого вида продать нельзя ничем — это не настройка, а опечатка.
   else if (!formats.length) return { ok: false, reason: "formats_invalid" };
 
-  return { ok: true, data: { slug, level, branch, parentId, names, naceCode: naceRaw || null, categoryKey, fieldKeys, customFields, formats } };
+  return { ok: true, data: { slug, level, branch, parentId, names, naceCode: naceRaw || null, gpcCode: gpc, unspscCode: unspsc, categoryKey, fieldKeys, customFields, formats } };
 }
 
 function toNode(row: RubricRow): RubricNode | null {
@@ -323,6 +386,8 @@ function toNode(row: RubricRow): RubricNode | null {
     parentId: row.parentId,
     names,
     naceCode: row.naceCode,
+    gpcCode: row.gpcCode ?? null,
+    unspscCode: row.unspscCode ?? null,
     categoryKey: row.categoryKey,
     fieldKeys: row.fieldKeys.filter(isLibraryField),
     customFields: parseCustomFields(row.customFields) ?? [],

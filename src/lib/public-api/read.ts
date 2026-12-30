@@ -15,6 +15,7 @@ import { VISIBLE_PRODUCT, readProductBySlug } from "@/lib/products/read";
 import { readProductOffers } from "@/lib/products/offers-read";
 import { publicAttestations, readProductAttestations } from "@/lib/products/attestation-read";
 import { readReviewSummaries } from "@/lib/reviews/read";
+import { readProductClassification } from "@/lib/rubrics/read";
 import { parseGtin } from "@/lib/products/gtin";
 import { publicProductView, type ProductSource, type PublicProduct } from "@/lib/public-api/product-view";
 
@@ -50,12 +51,13 @@ export async function readPublicProduct(input: {
   // паспорт, чтобы страница показала пометку и 308 — наружу они не идут.
   if (!detail || !detail.publishedAt || detail.suspendedAt || detail.mergedIntoId) return null;
 
-  const [offers, ratings, attestations] = await Promise.all([
+  const [offers, ratings, attestations, classification] = await Promise.all([
     readProductOffers(detail.id, { country: input.country ?? null }),
     readReviewSummaries([detail.id]),
     // Подтверждения экспертов (слайс FD): состояние считает то же правило, что на
     // странице, — второй набор правил разошёлся бы с первым (урок BX).
     readProductAttestations(detail.id).then(publicAttestations),
+    readProductClassification(detail.rubricId ?? null, detail.rubricStyleIds ?? []),
   ]);
   const rating = ratings.get(detail.id) ?? null;
 
@@ -68,5 +70,6 @@ export async function readPublicProduct(input: {
     origin: input.origin,
     locale: input.locale,
     attestations,
+    classification,
   });
 }
