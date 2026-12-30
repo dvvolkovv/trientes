@@ -14297,6 +14297,19 @@
         "tax_rate_invalid": "Informe o nome da alíquota sem imposto, com até 50 caracteres, sem vírgulas ou aspas.",
         "account_invalid": "A conta para \"{account}\" não é válida: um código no Xero tem até 10 letras ou dígitos, um nome no QuickBooks tem até 100 caracteres."
       }
+    },
+    "saft": {
+      "heading": "SAF-T (arquivo de auditoria para impostos)",
+      "hint": "Seu razão geral como um arquivo OECD SAF-T 2.00: nosso plano de contas, cada documento como uma transação, linhas de débito e crédito. É entregue a um auditor fiscal; não é necessário fazer mapeamento de contas.",
+      "note": "Este é o formato base da OCDE apenas com o razão geral. Versões nacionais (Áustria, Noruega, Polônia e outras) têm seus próprios esquemas e campos obrigatórios, e não verificamos o arquivo em relação a eles — pergunte ao seu consultor se o formato base é aceito. Apenas lançamentos na moeda de contabilidade entram no arquivo; clientes e fornecedores não são listados.",
+      "download": "Baixar SAF-T",
+      "editCard": "Abrir o cartão da empresa",
+      "block": {
+        "currency_missing": "Defina a moeda de contabilidade acima: o arquivo é mantido nessa moeda.",
+        "country_missing": "O arquivo indica o país da empresa: defina-o no cartão da empresa.",
+        "registration_missing": "O arquivo identifica a empresa pelo seu número de registro ou fiscal: adicione um no cartão da empresa.",
+        "nothing_to_export": "Não há lançamentos na moeda de contabilidade neste período — não há nada para exportar."
+      }
     }
   },
   "employment": {

@@ -14297,6 +14297,19 @@
         "tax_rate_invalid": "Inserisci il nome dell’aliquota senza imposta, fino a 50 caratteri, senza virgole o virgolette.",
         "account_invalid": "Il conto per \"{account}\" non è valido: un codice Xero è fino a 10 lettere o cifre, un nome QuickBooks è fino a 100 caratteri."
       }
+    },
+    "saft": {
+      "heading": "SAF-T (file di audit fiscale)",
+      "hint": "Il tuo libro mastro generale come file OECD SAF-T 2.00: il nostro piano dei conti, ogni documento come transazione, righe di dare e avere. Viene consegnato a un revisore fiscale; non è necessario alcun mapping dei conti.",
+      "note": "Questo è il formato base OECD solo con il libro mastro generale. Le versioni nazionali (Austria, Norvegia, Polonia e altre) hanno i propri schemi e campi obbligatori, e non abbiamo verificato il file rispetto a essi — chiedi al tuo consulente se il formato base è accettato. Solo le registrazioni in valuta contabile finiscono nel file; acquirenti e fornitori non sono elencati.",
+      "download": "Scarica SAF-T",
+      "editCard": "Apri la scheda azienda",
+      "block": {
+        "currency_missing": "Imposta sopra la valuta contabile: il file viene tenuto in quella valuta.",
+        "country_missing": "Il file indica il paese dell’azienda: impostalo nella scheda azienda.",
+        "registration_missing": "Il file indica l’azienda tramite il numero di registrazione o il numero fiscale: aggiungine uno nella scheda azienda.",
+        "nothing_to_export": "Non ci sono registrazioni in valuta contabile in questo periodo — non c’è nulla da esportare."
+      }
     }
   },
   "employment": {

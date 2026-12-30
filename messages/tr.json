@@ -14297,6 +14297,19 @@
         "tax_rate_invalid": "Vergisiz vergi oranının adını girin, en fazla 50 karakter, virgül veya tırnak olmadan.",
         "account_invalid": "\"{account}\" için hesap geçerli değil: bir Xero kodu en fazla 10 harf veya rakam, bir QuickBooks adı en fazla 100 karakterdir."
       }
+    },
+    "saft": {
+      "heading": "SAF-T (vergi için denetim dosyası)",
+      "hint": "Genel muhasebe defteriniz OECD SAF-T 2.00 dosyası olarak: bizim hesap planımız, her belge bir muhasebe fişi, borç ve alacak satırları. Vergi denetçisine verilir; hesap eşleştirmeye gerek yoktur.",
+      "note": "Bu, yalnızca genel muhasebe defterini içeren temel OECD formatıdır. Ulusal versiyonların (Avusturya, Norveç, Polonya ve diğerleri) kendi şemaları ve zorunlu alanları vardır ve dosyayı bunlara göre kontrol etmedik — temel formatın kabul edilip edilmediğini danışmanınıza sorun. Dosyaya yalnızca muhasebe para birimindeki kayıtlar girer; müşteriler ve tedarikçiler listelenmez.",
+      "download": "SAF-T indir",
+      "editCard": "Şirket kartını aç",
+      "block": {
+        "currency_missing": "Yukarıdan muhasebe para birimini ayarlayın: dosya o para biriminde tutulur.",
+        "country_missing": "Dosyada şirketin ülkesi belirtilir: bunu şirket kartında ayarlayın.",
+        "registration_missing": "Dosyada şirket, kayıt veya vergi numarasıyla adlandırılır: şirket kartına bir tane ekleyin.",
+        "nothing_to_export": "Bu dönemde muhasebe para biriminde hiçbir kayıt yok — dışa aktarılacak bir şey yok."
+      }
     }
   },
   "employment": {

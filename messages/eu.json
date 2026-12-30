@@ -14297,6 +14297,19 @@
         "tax_rate_invalid": "Sartu zergarik gabeko zerga-tasaren izena, gehienez 50 karaktere, komarik edo komatxorik gabe.",
         "account_invalid": "\"{account}\"(r)en kontua ez da baliozkoa: Xero kode bat gehienez 10 letra edo digitu da, QuickBooks izen bat gehienez 100 karaktere."
       }
+    },
+    "saft": {
+      "heading": "SAF-T (ikuskaritza-fitxategia zergentzat)",
+      "hint": "Zure liburu nagusia OECD SAF-T 2.00 fitxategi gisa: gure kontu-esparrua, dokumentu bakoitza transakzio moduan, zordun eta hartzekodun lerroak. Zerga-ikuskatzaile bati ematen zaio; ez da kontuak mapatu beharrik.",
+      "note": "Hau da OECDren oinarrizko formatua, liburu nagusia bakarrik duena. Bertsio nazionalek (Austria, Norvegia, Polonia eta beste batzuek) euren eskemak eta derrigorrezko eremuak dituzte, eta ez dugu fitxategia horien aurka egiaztatu — galdetu zure aholkulariari ea oinarrizko formatua onartzen den. Kontabilitate-monetan dauden idazpenak bakarrik sartzen dira fitxategian; erosleak eta hornitzaileak ez dira zerrendatzen.",
+      "download": "Deskargatu SAF-T",
+      "editCard": "Ireki enpresaren fitxa",
+      "block": {
+        "currency_missing": "Ezarri goian kontabilitate-moneta: fitxategia moneta horretan mantentzen da.",
+        "country_missing": "Fitxategiak enpresaren herrialdea adierazten du: ezarri enpresaren fitxan.",
+        "registration_missing": "Fitxategiak enpresa bere izen-emate edo zerga-zenbakiaren bidez adierazten du: gehitu bat enpresaren fitxan.",
+        "nothing_to_export": "Ez dago kontabilitate-monetan egindako idazpenik epe honetan — ez dago esportatzeko ezer."
+      }
     }
   },
   "employment": {

@@ -7,6 +7,7 @@ import {
   readCompanyDatevSettings,
   readCompanyLedgerExportSettings,
   readJournal,
+  readSaftCompany,
 } from "@/lib/accounting/read";
 import {
   buildLedgerExport,
@@ -14,6 +15,7 @@ import {
   ledgerExportBlock,
   ledgerExportFileName,
 } from "@/lib/accounting/ledger-export";
+import { buildSaft, saftBlock, saftFileName } from "@/lib/accounting/saft";
 import { buildDatev, datevBlock, datevFileName, encodeCp1252 } from "@/lib/accounting/datev";
 import { accountingEnabled } from "@/lib/accounting/gate";
 import { journalCsv, journalFileName } from "@/lib/accounting/csv";
@@ -87,6 +89,31 @@ export async function GET(req: Request, { params }: { params: Promise<{ id: stri
       headers: {
         "content-type": "text/csv; charset=windows-1252",
         "content-disposition": `attachment; filename="${datevFileName(company.displayName, period.fromDay, period.toDay)}"`,
+        "x-trientes-skipped-other-currency": String(file.skippedOtherCurrency),
+        ...(journal.truncated ? { "x-trientes-truncated": "1" } : {}),
+        "cache-control": "no-store",
+      },
+    });
+  }
+
+  // SAF-T (слайс KB): план счетов наш, соответствия не нужно — нужны только реквизиты фирмы.
+  if (url.searchParams.get("format") === "saft") {
+    const saftCompany = await readSaftCompany(company.id);
+    const block = saftBlock({ company: saftCompany, accountingCurrency, journal });
+    if (block || !accountingCurrency) return NextResponse.json({ error: block?.reason ?? "currency_missing" }, { status: 409 });
+    const file = buildSaft({ journal, company: saftCompany, accountingCurrency, tz, fromDay: period.fromDay, toDay: period.toDay, now: new Date() });
+    await logCompanyAction({
+      companyId: company.id,
+      actorUserId: userId,
+      action: "ACCOUNTING_EXPORTED",
+      subject: `SAF-T ${period.fromDay}…${period.toDay}`,
+      meta: { format: "saft", from: period.fromDay, to: period.toDay, transactions: file.transactions, skipped: file.skippedOtherCurrency },
+    });
+    return new NextResponse(file.body, {
+      status: 200,
+      headers: {
+        "content-type": "application/xml; charset=utf-8",
+        "content-disposition": `attachment; filename="${saftFileName(company.displayName, period.fromDay, period.toDay)}"`,
         "x-trientes-skipped-other-currency": String(file.skippedOtherCurrency),
         ...(journal.truncated ? { "x-trientes-truncated": "1" } : {}),
         "cache-control": "no-store",

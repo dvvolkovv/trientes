@@ -14297,6 +14297,19 @@
         "tax_rate_invalid": "Unesite naziv stope poreza bez poreza, do 50 znakova, bez zareza i navodnika.",
         "account_invalid": "Račun za \"{account}\" nije valjan: Xero šifra ima do 10 slova ili znamenki, a QuickBooks naziv do 100 znakova."
       }
+    },
+    "saft": {
+      "heading": "SAF-T (revizijska datoteka za porez)",
+      "hint": "Vaša glavna knjiga kao OECD SAF-T 2.00 datoteka: naš kontni plan, svaki dokument kao transakcija, stavke duguje i potražuje. Predaje se poreznom revizoru; mapiranje računa nije potrebno.",
+      "note": "Ovo je osnovni OECD format samo s glavnom knjigom. Nacionalne verzije (Austrija, Norveška, Poljska i druge) imaju vlastite sheme i obvezna polja, a mi nismo provjeravali datoteku u odnosu na njih — pitati svojeg savjetnika prihvaća li se osnovni format. U datoteku ulaze samo knjiženja u valuti knjiženja; kupci i dobavljači nisu navedeni.",
+      "download": "Preuzeti SAF-T",
+      "editCard": "Otvori karticu tvrtke",
+      "block": {
+        "currency_missing": "Iznad postaviti valutu knjiženja: datoteka se vodi u toj valuti.",
+        "country_missing": "Datoteka navodi državu tvrtke: postaviti je u kartici tvrtke.",
+        "registration_missing": "Datoteka navodi tvrtku prema njezinom registracijskom ili poreznom broju: dodati ga u kartici tvrtke.",
+        "nothing_to_export": "U tom razdoblju nema knjiženja u valuti knjiženja — nema se što izvesti."
+      }
     }
   },
   "employment": {

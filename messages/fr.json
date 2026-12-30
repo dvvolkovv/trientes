@@ -14297,6 +14297,19 @@
         "tax_rate_invalid": "Saisissez le nom du taux de taxe sans taxe, jusqu’à 50 caractères, sans virgules ni guillemets.",
         "account_invalid": "Le compte pour « {account} » n’est pas valide : un code Xero comporte jusqu’à 10 lettres ou chiffres, un nom QuickBooks jusqu’à 100 caractères."
       }
+    },
+    "saft": {
+      "heading": "SAF-T (fichier d’audit fiscal)",
+      "hint": "Votre grand livre général au format fichier OECD SAF-T 2.00 : notre plan comptable, chaque document comme une écriture, lignes de débit et de crédit. Il est remis à un auditeur fiscal ; aucun rapprochement de comptes n’est nécessaire.",
+      "note": "Il s’agit du format de base de l’OCDE avec le seul grand livre général. Les versions nationales (Autriche, Norvège, Pologne et autres) ont leurs propres schémas et champs obligatoires, et nous n’avons pas vérifié le fichier par rapport à ceux‑ci — demandez à votre conseiller si le format de base est accepté. Seules les écritures en devise comptable sont intégrées au fichier ; les clients et fournisseurs ne sont pas listés.",
+      "download": "Télécharger le SAF-T",
+      "editCard": "Ouvrir la fiche de l’entreprise",
+      "block": {
+        "currency_missing": "Définissez la devise comptable ci‑dessus : le fichier est tenu dans cette devise.",
+        "country_missing": "Le fichier indique le pays de l’entreprise : définissez‑le dans la fiche de l’entreprise.",
+        "registration_missing": "Le fichier identifie l’entreprise par son numéro d’immatriculation ou son numéro fiscal : ajoutez‑en un dans la fiche de l’entreprise.",
+        "nothing_to_export": "Il n’y a aucune écriture en devise comptable sur cette période — il n’y a rien à exporter."
+      }
     }
   },
   "employment": {

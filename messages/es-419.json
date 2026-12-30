@@ -14296,6 +14296,19 @@
         "tax_rate_invalid": "Introduce el nombre del tipo impositivo sin impuesto, de hasta 50 caracteres, sin comas ni comillas.",
         "account_invalid": "La cuenta para \"{account}\" no es válida: un código de Xero tiene hasta 10 letras o dígitos, un nombre de QuickBooks tiene hasta 100 caracteres."
       }
+    },
+    "saft": {
+      "heading": "SAF-T (archivo de auditoría para impuestos)",
+      "hint": "Su libro mayor general como un archivo OECD SAF-T 2.00: nuestro plan de cuentas, cada documento como un asiento, líneas de debe y haber. Se entrega a un auditor fiscal; no se necesita mapear cuentas.",
+      "note": "Este es el formato base de la OCDE solo con el libro mayor general. Las versiones nacionales (Austria, Noruega, Polonia y otros) tienen sus propios esquemas y campos obligatorios, y no hemos comprobado el archivo frente a ellos — pregunte a su asesor si se acepta el formato base. Solo los asientos en la moneda contable se incluyen en el archivo; los clientes y proveedores no se listan.",
+      "download": "Descargar SAF-T",
+      "editCard": "Abrir la ficha de la empresa",
+      "block": {
+        "currency_missing": "Defina la moneda contable arriba: el archivo se mantiene en esa moneda.",
+        "country_missing": "El archivo indica el país de la empresa: defínalo en la ficha de la empresa.",
+        "registration_missing": "El archivo identifica la empresa por su número de registro o fiscal: añada uno en la ficha de la empresa.",
+        "nothing_to_export": "No hay asientos en la moneda contable en este período — no hay nada que exportar."
+      }
     }
   },
   "employment": {

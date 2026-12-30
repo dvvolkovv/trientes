@@ -14297,6 +14297,19 @@
         "tax_rate_invalid": "Masukkan nama tarif pajak tanpa pajak, maksimal 50 karakter, tanpa koma atau tanda kutip.",
         "account_invalid": "Akun untuk \"{account}\" tidak valid: kode Xero maksimal 10 huruf atau angka, nama QuickBooks maksimal 100 karakter."
       }
+    },
+    "saft": {
+      "heading": "SAF-T (file audit untuk pajak)",
+      "hint": "Buku besar umum Anda sebagai file OECD SAF-T 2.00: bagan akun kami, setiap dokumen sebagai transaksi, baris debit dan kredit. File ini diserahkan kepada auditor pajak; tidak perlu pemetaan akun.",
+      "note": "Ini adalah format dasar OECD hanya dengan buku besar umum. Versi nasional (Austria, Norwegia, Polandia dan lainnya) memiliki skema dan kolom wajib sendiri, dan kami belum memeriksa file ini terhadap versi tersebut — tanyakan kepada penasihat Anda apakah format dasar ini diterima. Hanya pencatatan dalam mata uang akuntansi yang dimasukkan ke dalam file; pembeli dan pemasok tidak dicantumkan.",
+      "download": "Unduh SAF-T",
+      "editCard": "Buka kartu perusahaan",
+      "block": {
+        "currency_missing": "Atur mata uang akuntansi di atas: file disimpan dalam mata uang tersebut.",
+        "country_missing": "File menyebutkan negara perusahaan: atur di kartu perusahaan.",
+        "registration_missing": "File menyebutkan perusahaan berdasarkan nomor registrasi atau pajak: tambahkan di kartu perusahaan.",
+        "nothing_to_export": "Tidak ada pencatatan dalam mata uang akuntansi pada periode ini — tidak ada yang dapat diekspor."
+      }
     }
   },
   "employment": {

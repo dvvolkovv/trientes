@@ -14297,6 +14297,19 @@
         "tax_rate_invalid": "Gib den Namen des Steuersatzes ohne Steuer ein, bis zu 50 Zeichen, ohne Kommas oder Anführungszeichen.",
         "account_invalid": "Das Konto für „{account}“ ist ungültig: Ein Xero-Code hat bis zu 10 Buchstaben oder Ziffern, ein QuickBooks-Name bis zu 100 Zeichen."
       }
+    },
+    "saft": {
+      "heading": "SAF-T (Prüfdatei für die Steuer)",
+      "hint": "Deine Hauptbuchhaltung als OECD-SAF-T-2.00-Datei: unser Kontenplan, jedes Dokument als Buchung, Soll- und Habenzeilen. Sie wird einem Betriebsprüfer übergeben; eine Kontenzuordnung ist nicht nötig.",
+      "note": "Dies ist das Basis-OECD-Format nur mit dem Hauptbuch. Nationale Varianten (Österreich, Norwegen, Polen und andere) haben eigene Schemata und Pflichtfelder, und wir haben die Datei nicht dagegen geprüft — frag deine Beraterin oder deinen Berater, ob das Basisformat akzeptiert wird. Nur Buchungen in der Buchhaltungswährung kommen in die Datei; Kund:innen und Lieferant:innen werden nicht aufgeführt.",
+      "download": "SAF-T herunterladen",
+      "editCard": "Unternehmenskarte öffnen",
+      "block": {
+        "currency_missing": "Lege oben die Buchhaltungswährung fest: Die Datei wird in dieser Währung geführt.",
+        "country_missing": "Die Datei nennt das Land des Unternehmens: Lege es in der Unternehmenskarte fest.",
+        "registration_missing": "Die Datei bezeichnet das Unternehmen mit seiner Registernummer oder Steuernummer: Trag eine davon in der Unternehmenskarte ein.",
+        "nothing_to_export": "In diesem Zeitraum gibt es keine Buchungen in der Buchhaltungswährung — es gibt nichts zu exportieren."
+      }
     }
   },
   "employment": {

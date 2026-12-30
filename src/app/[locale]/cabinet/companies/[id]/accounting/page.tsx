@@ -9,7 +9,10 @@ import {
   readCompanyDatevSettings,
   readCompanyLedgerExportSettings,
   readJournal,
+  readSaftCompany,
 } from "@/lib/accounting/read";
+import { saftBlock } from "@/lib/accounting/saft";
+import { SaftPanel } from "@/components/accounting/saft-panel";
 import { LEDGER_EXPORT_TARGETS, ledgerExportBlock, usedAccountsIn } from "@/lib/accounting/ledger-export";
 import { LedgerExportPanel } from "@/components/accounting/ledger-export-panel";
 import { datevBlock, usedAccounts } from "@/lib/accounting/datev";
@@ -71,7 +74,7 @@ export default async function CompanyAccountingPage({
   const { tz, mixed } = await reportTimezone(company.id);
   const period = resolvePeriod({ range: one("range"), from: one("from"), to: one("to"), tz });
   const accountingCurrency = await readAccountingCurrency(company.id);
-  const [journal, taxView, periods, datevSettings, ledgerExport] = await Promise.all([
+  const [journal, taxView, periods, datevSettings, ledgerExport, saftCompany] = await Promise.all([
     readJournal(company.id, {
       from: period.from,
       to: period.to,
@@ -82,6 +85,7 @@ export default async function CompanyAccountingPage({
     readPeriods(company.id, tz),
     readCompanyDatevSettings(company.id),
     readCompanyLedgerExportSettings(company.id),
+    readSaftCompany(company.id),
   ]);
   const datev = datevBlock({
     settings: datevSettings,
@@ -349,6 +353,12 @@ export default async function CompanyAccountingPage({
             exportHref={`${exportHref}&format=${target}`}
           />
         ))}
+        <SaftPanel
+          block={saftBlock({ company: saftCompany, accountingCurrency, journal })}
+          canExport={canExport}
+          exportHref={`${exportHref}&format=saft`}
+          editHref={`${base}?edit=1`}
+        />
       </section>
 
       <section className="mt-9">

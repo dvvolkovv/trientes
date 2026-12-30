@@ -144,3 +144,31 @@ export async function readJournal(
 }
 
 export { REPORT_MAX_SALES };
+
+/** Реквизиты фирмы для SAF-T (слайс KB): одно чтение на экран и маршрут. */
+export async function readSaftCompany(companyId: string): Promise<import("@/lib/accounting/saft").SaftCompany> {
+  const row = await prisma.company.findUnique({
+    where: { id: companyId },
+    select: {
+      displayName: true,
+      legalName: true,
+      registrationNumber: true,
+      taxNumber: true,
+      countryCode: true,
+      city: true,
+      street: true,
+      houseNumber: true,
+      postalCode: true,
+    },
+  });
+  return {
+    name: row?.displayName ?? "",
+    legalName: row?.legalName ?? "",
+    registrationNumber: row?.registrationNumber ?? null,
+    taxNumber: row?.taxNumber ?? null,
+    countryCode: row?.countryCode ?? null,
+    city: row?.city ?? null,
+    street: [row?.street, row?.houseNumber].filter(Boolean).join(" ") || null,
+    postalCode: row?.postalCode ?? null,
+  };
+}

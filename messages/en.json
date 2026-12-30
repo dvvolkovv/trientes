@@ -14297,6 +14297,19 @@
         "tax_rate_invalid": "Enter the name of the tax rate without tax, up to 50 characters, without commas or quotes.",
         "account_invalid": "The account for \"{account}\" is not valid: an Xero code is up to 10 letters or digits, a QuickBooks name is up to 100 characters."
       }
+    },
+    "saft": {
+      "heading": "SAF-T (audit file for tax)",
+      "hint": "Your general ledger as an OECD SAF-T 2.00 file: our chart of accounts, every document as a transaction, debit and credit lines. It is handed to a tax auditor; no account mapping is needed.",
+      "note": "This is the base OECD format with the general ledger only. National versions (Austria, Norway, Poland and others) have their own schemas and mandatory fields, and we have not checked the file against them — ask your adviser whether the base format is accepted. Only postings in the accounting currency go into the file; customers and suppliers are not listed.",
+      "download": "Download SAF-T",
+      "editCard": "Open the company card",
+      "block": {
+        "currency_missing": "Set the accounting currency above: the file is kept in that currency.",
+        "country_missing": "The file names the country of the company: set it in the company card.",
+        "registration_missing": "The file names the company by its registration or tax number: add one in the company card.",
+        "nothing_to_export": "There are no postings in the accounting currency in this period — there is nothing to export."
+      }
     }
   },
   "employment": {

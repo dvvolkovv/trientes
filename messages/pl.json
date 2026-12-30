@@ -14297,6 +14297,19 @@
         "tax_rate_invalid": "Podaj nazwę stawki podatku bez podatku, do 50 znaków, bez przecinków i cudzysłowów.",
         "account_invalid": "Konto dla „{account}” jest nieprawidłowe: kod Xero to maksymalnie 10 liter lub cyfr, nazwa QuickBooks ma do 100 znaków."
       }
+    },
+    "saft": {
+      "heading": "SAF-T (plik audytowy dla celów podatkowych)",
+      "hint": "Twój dziennik główny jako plik OECD SAF-T 2.00: nasz plan kont, każdy dokument jako transakcja, linie Wn i Ma. Przekazuje się go kontrolerowi podatkowemu; mapowanie kont nie jest potrzebne.",
+      "note": "To jest podstawowy format OECD tylko z dziennikiem głównym. Krajowe wersje (Austria, Norwegia, Polska i inne) mają własne schematy i pola obowiązkowe, a my nie sprawdzaliśmy pliku pod ich kątem — zapytaj swojego doradcę, czy podstawowy format jest akceptowany. Do pliku trafiają tylko księgowania w walucie księgowej; kupujący i dostawcy nie są wymienieni.",
+      "download": "Pobierz SAF-T",
+      "editCard": "Otwórz kartę firmy",
+      "block": {
+        "currency_missing": "Ustaw powyżej walutę księgową: plik jest prowadzony w tej walucie.",
+        "country_missing": "Plik podaje kraj firmy: ustaw go w karcie firmy.",
+        "registration_missing": "Plik identyfikuje firmę numerem rejestracyjnym lub podatkowym: dodaj go w karcie firmy.",
+        "nothing_to_export": "W tym okresie nie ma księgowań w walucie księgowej — nie ma czego eksportować."
+      }
     }
   },
   "employment": {

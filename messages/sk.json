@@ -14297,6 +14297,19 @@
         "tax_rate_invalid": "Zadajte názov sadzby dane bez dane, do 50 znakov, bez čiarok a úvodzoviek.",
         "account_invalid": "Účet pre „{account}“ nie je platný: kód v Xero má mať najviac 10 písmen alebo číslic, názov v QuickBooks najviac 100 znakov."
       }
+    },
+    "saft": {
+      "heading": "SAF-T (audítorský súbor pre daň)",
+      "hint": "Váš hlavný účtovný denník ako súbor OECD SAF-T 2.00: naša účtová osnova, každý doklad ako transakcia, riadky MD a DAL. Odovzdáva sa daňovému audítorovi; nie je potrebné mapovanie účtov.",
+      "note": "Toto je základný formát OECD iba s hlavným účtovným denníkom. Národné verzie (Rakúsko, Nórsko, Poľsko a ďalšie) majú vlastné schémy a povinné polia a súbor sme s nimi neporovnávali — opýtajte sa svojho poradcu, či je základný formát akceptovaný. Do súboru idú iba zápisy v účtovnej mene; zákazníci a dodávatelia nie sú uvedení.",
+      "download": "Stiahnuť SAF-T",
+      "editCard": "Otvoriť kartu spoločnosti",
+      "block": {
+        "currency_missing": "Vyššie nastavte účtovnú menu: súbor sa vedie v tejto mene.",
+        "country_missing": "Súbor uvádza krajinu spoločnosti: nastavte ju v karte spoločnosti.",
+        "registration_missing": "Súbor uvádza spoločnosť podľa registračného alebo daňového čísla: pridajte ho v karte spoločnosti.",
+        "nothing_to_export": "V tomto období nie sú žiadne zápisy v účtovnej mene — nie je čo exportovať."
+      }
     }
   },
   "employment": {
