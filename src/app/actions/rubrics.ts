@@ -2,6 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/prisma";
+import { ensureRubricTccSafe } from "@/lib/classification/assign";
 import { requireOwner } from "@/lib/authz/guard";
 import { logAdminAction } from "@/lib/admin/audit";
 import { parentLevelOf, validateRubricInput, type RubricInput } from "@/lib/rubrics/tree";
@@ -64,6 +65,7 @@ export async function createRubric(input: RubricInput) {
     data: { ...data(parsed), sortOrder: (last?.sortOrder ?? 0) + 10 },
     select: { id: true },
   });
+  await ensureRubricTccSafe(row.id);
   await logAdminAction({
     actorId: admin.userId,
     action: "CREATE_RUBRIC",

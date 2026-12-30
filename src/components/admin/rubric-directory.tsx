@@ -1,5 +1,6 @@
 "use client";
 
+import { formatTcc } from "@/lib/classification/tcc";
 import { useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
 import { PRODUCT_CATEGORIES } from "@/lib/products/categories";
@@ -99,6 +100,7 @@ export function RubricDirectory({
             <span className="num text-[11px] uppercase tracking-[0.18em] text-muted">{section.slug}</span>
             <span className="text-[12px] text-muted">{t(`branchName.${section.branch}`)}</span>
             {section.naceCode ? <span className="text-[12px] text-muted">NACE {section.naceCode}</span> : null}
+            {section.tccCode ? <span className="num text-[12px] text-muted">{formatTcc(section.tccCode)}</span> : null}
             {section.gpcCode ? <span className="num text-[12px] text-muted">GPC {section.gpcCode}</span> : null}
             {section.unspscCode ? <span className="num text-[12px] text-muted">UNSPSC {section.unspscCode}</span> : null}
             {section.archived ? <span className="text-[12px] font-semibold text-down">{t("archived")}</span> : null}
@@ -174,6 +176,7 @@ export function RubricDirectory({
                       formats: direction.formats.map((f) => t(`format.${f}`)).join(" · ") || "—",
                     })}
                     {direction.naceCode ? ` · NACE ${direction.naceCode}` : ""}
+                    {direction.tccCode ? ` · ${formatTcc(direction.tccCode)}` : ""}
                     {direction.gpcCode ? ` · GPC ${direction.gpcCode}` : ""}
                     {direction.unspscCode ? ` · UNSPSC ${direction.unspscCode}` : ""}
                     {count ? ` · ${t("usage", { count })}` : ""}

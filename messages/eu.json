@@ -31,7 +31,9 @@
       "coinCard": "Auto-zerrendatua",
       "exchange": "Burtsa",
       "fintech": "Fintech",
-      "company": "Enpresa"
+      "company": "Enpresa",
+      "product": "Produktua",
+      "class": "Klase-kodea"
     },
     "machineTranslated": "makina-itzulpena",
     "showOriginal": "jatorrizkoa",
@@ -6480,7 +6482,11 @@
     "service": {
       "heading": "Pasaporte honi buruz",
       "slug": "Pasaportea: {slug}",
-      "level": "Osotasuna: {level} · {name}"
+      "level": "Osotasuna: {level} · {name}",
+      "trientesId": "Trientes zenbakia: {id}",
+      "tcc": "Trientes klase-kodea: {code}",
+      "gpc": "GS1 GPC: {code}",
+      "unspsc": "UNSPSC: {code}"
     },
     "scope": {
       "here": "Non begiratzen dugun",
@@ -12693,6 +12699,7 @@
   },
   "mini": {
     "kicker": "Zerrendatze pribatua",
+    "trientesId": "Zerrendatze-zenbakia: {id}",
     "negotiable": "Prezio negoziagarria",
     "quantity": "{qty} {unit} erabilgarri",
     "payHint": "Ordainketa eta entregatzea zuzenean egiten dira saltzailearekin: plataformak ez du dirua jasotzen eta ez du gordetzen.",
@@ -12863,6 +12870,7 @@
       "row_empty": "Errenkadak ez du ez gakorik ez izenik.",
       "duplicate_in_file": "Gako bera bitan agertzen da fitxategi honetan.",
       "slug_not_found": "Ez dago zenbaki hori duen pasaporterik.",
+      "trientes_id_invalid": "Trientes zenbakiko kontrol-digitua oker dago.",
       "product_unavailable": "Pasaporte horrek ez du eskaintzarik onartzen.",
       "gtin_invalid": "Barra-kodeak ez du kontrol-digitua pasatzen.",
       "gtin_taken_draft": "Barra-kode hori beste norbaiten zirriborroak dauka.",
@@ -13161,6 +13169,7 @@
       "limits": "Tasa-muga helbide bakoitzeko: {minute} eskaera minutuko eta {hour} orduko. Erantzun bakoitzak x-ratelimit-* goiburuak eramaten ditu; ukatze batek retry-after eramaten du. Gure cachea erorita badago, ez dugu atea ixten — irakurketak funtzionatzen jarraitzen du.",
       "closed": "Inoiz ez dena publikoa: stock kopuru zehatzak (saltzailearen beraren zifra da eta guk ez dugu egiaztatu), pertsonen izenak, erosketa-prezioak, erosketa-eskaerak eta gutunak. Zirriborroak, gure moderatzaileek kendutako pasaporteak eta beste bateren barruan batu diren pasaporteak ez dira inondik agertzen — katalogotik ezkutatzen dituen arau bera.",
       "socials": "Markaren estekak (webgunea eta sare sozialetako orriak) pasaportearekin eta schema.org `sameAs`-en datoz: sarea domeinuaren arabera ateratzen da, beraz ostalari ezezagun batek bere izena mantentzen du. Irakurtzeko besterik ez dira — pasaportearen beraren idazketa ez da API bidez egiten.",
+      "codes": "Produktuaren pasaporte bakoitzak trientes_id darama — gure elementu-zenbakia (TRP-0000042-7, azken digitoa kontrol-digitua da) — eta tcc, Trientes klase-kodea (G01.001.002: adar-letra, sekzioa, norabidea, mota). Pasaporte bat trientes_id bidez erreferentziatu daiteke, eta ?class=G01.001 parametroak bere kodearen hasieraren arabera adar oso bat hautatzen du. GS1 GPC eta UNSPSC atalean agertzen dira adar batek badituenean; gurea beti dago han.",
       "units": "Balioak eta neurri-taula sistema metrikoan datoz, saltzaileak sartu bezala: inperial neurria gure orrietan agertzen da metrikoaren ondoan eta ez da erantzunaren parte — zure sistemak daki zein sistema behar duen."
     },
     "keys": {

@@ -25,10 +25,11 @@ export async function buildLookup(companyId: string, rows: readonly Row[]): Prom
   const slugs = [...new Set(rows.map((r) => r.row.keys.slug).filter((v): v is string => Boolean(v)))];
   const gtins = [...new Set(rows.map((r) => r.row.keys.gtin).filter((v): v is string => Boolean(v)))];
   const skus = [...new Set(rows.map((r) => r.row.keys.sku).filter((v): v is string => Boolean(v)))];
+  const nos = [...new Set(rows.map((r) => r.row.keys.trientesNo).filter((v): v is number => typeof v === "number"))];
 
   // Имена ищем только у строк без ключа: у остальных ответ уже есть, и совет о дублях им
   // не нужен.
-  const nameless = rows.filter((r) => !r.row.keys.slug && !r.row.keys.gtin && !r.row.keys.sku);
+  const nameless = rows.filter((r) => !r.row.keys.slug && !r.row.keys.trientesNo && !r.row.keys.gtin && !r.row.keys.sku);
   const tokens = [
     ...new Set(nameless.flatMap((r) => nameTokens(String(r.row.product.name ?? "")))),
   ]
@@ -36,15 +37,20 @@ export async function buildLookup(companyId: string, rows: readonly Row[]): Prom
     .slice(0, SIMILAR_TOKENS);
 
   const [found, offers, candidates] = await Promise.all([
-    slugs.length || gtins.length
+    slugs.length || gtins.length || nos.length
       ? prisma.product.findMany({
           where: {
             deletedAt: null,
-            OR: [...(slugs.length ? [{ slug: { in: slugs } }] : []), ...(gtins.length ? [{ gtin: { in: gtins } }] : [])],
+            OR: [
+              ...(slugs.length ? [{ slug: { in: slugs } }] : []),
+              ...(gtins.length ? [{ gtin: { in: gtins } }] : []),
+              ...(nos.length ? [{ trientesNo: { in: nos } }] : []),
+            ],
           },
           select: {
             id: true,
             slug: true,
+            trientesNo: true,
             gtin: true,
             name: true,
             publishedAt: true,
@@ -83,6 +89,7 @@ export async function buildLookup(companyId: string, rows: readonly Row[]): Prom
 
   const bySlug = new Map<string, FoundProduct>();
   const byGtin = new Map<string, FoundProduct>();
+  const byNo = new Map<number, FoundProduct>();
   for (const p of found) {
     const steward = p.ownerCompanyId ?? p.createdByCompanyId;
     const entry: FoundProduct = {
@@ -95,6 +102,7 @@ export async function buildLookup(companyId: string, rows: readonly Row[]): Prom
       ...(!p.publishedAt && steward !== companyId ? { foreignDraft: true as const } : {}),
     };
     bySlug.set(p.slug, entry);
+    byNo.set(p.trientesNo, entry);
     if (p.gtin) byGtin.set(p.gtin, entry);
   }
 
@@ -107,6 +115,7 @@ export async function buildLookup(companyId: string, rows: readonly Row[]): Prom
   const pool: SimilarCandidate[] = candidates;
   return {
     bySlug,
+    byNo,
     byGtin,
     bySku,
     similar: (row) =>

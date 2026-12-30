@@ -31,7 +31,9 @@
       "coinCard": "Self-listed",
       "exchange": "Exchange",
       "fintech": "Fintech",
-      "company": "Company"
+      "company": "Company",
+      "product": "Product",
+      "class": "Class code"
     },
     "machineTranslated": "machine translation",
     "showOriginal": "original",
@@ -6480,7 +6482,11 @@
     "service": {
       "heading": "About this passport",
       "slug": "Passport: {slug}",
-      "level": "Completeness: {level} · {name}"
+      "level": "Completeness: {level} · {name}",
+      "trientesId": "Trientes number: {id}",
+      "tcc": "Trientes class code: {code}",
+      "gpc": "GS1 GPC: {code}",
+      "unspsc": "UNSPSC: {code}"
     },
     "scope": {
       "here": "Where we look",
@@ -12693,6 +12699,7 @@
   },
   "mini": {
     "kicker": "Private listing",
+    "trientesId": "Listing number: {id}",
     "negotiable": "Price negotiable",
     "quantity": "{qty} {unit} available",
     "payHint": "Payment and handover happen directly with the seller: the platform does not take the money and does not hold it.",
@@ -12863,6 +12870,7 @@
       "row_empty": "The row has neither a key nor a name.",
       "duplicate_in_file": "The same key appears twice in this file.",
       "slug_not_found": "No passport with that number.",
+      "trientes_id_invalid": "The Trientes number fails its check digit.",
       "product_unavailable": "That passport does not take offers.",
       "gtin_invalid": "The barcode fails its check digit.",
       "gtin_taken_draft": "That barcode is held by someone else's draft.",
@@ -13161,6 +13169,7 @@
       "limits": "Rate limit per address: {minute} requests a minute and {hour} an hour. Every answer carries x-ratelimit-* headers; a refusal carries retry-after. If our cache is down we do not lock the door — reading keeps working.",
       "closed": "What is never public: exact stock numbers (that is the seller's own figure and we did not verify it), people's names, purchase prices, purchase requests and correspondence. Drafts, passports taken down by our moderators and passports merged into another one are not found at all — the same rule that hides them from the catalogue.",
       "socials": "Brand links (website and social pages) come with the passport and in schema.org `sameAs`: the network is derived from the domain, so an unknown host keeps its own name. They are read-only — the passport itself is not written through the API.",
+      "codes": "Every passport carries trientes_id — our item number (TRP-0000042-7, the last digit is a check digit) — and tcc, the Trientes class code (G01.001.002: branch letter, section, direction, kind). A passport can be addressed by trientes_id, and ?class=G01.001 selects a whole branch by the start of its code. GS1 GPC and UNSPSC come in rubric when a branch has them; ours is there always.",
       "units": "Values and the size chart come in metric, as the seller entered them: the imperial figure is shown on our pages next to the metric one and is not part of the answer — your system knows which system it needs."
     },
     "keys": {

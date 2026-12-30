@@ -31,7 +31,9 @@
       "coinCard": "Samostatne zaradené",
       "exchange": "Burza",
       "fintech": "Fintech",
-      "company": "Spoločnosť"
+      "company": "Spoločnosť",
+      "product": "Produkt",
+      "class": "Kód triedy"
     },
     "machineTranslated": "strojový preklad",
     "showOriginal": "originál",
@@ -6480,7 +6482,11 @@
     "service": {
       "heading": "O tomto pase",
       "slug": "Pas: {slug}",
-      "level": "Úplnosť: {level} · {name}"
+      "level": "Úplnosť: {level} · {name}",
+      "trientesId": "Číslo Trientes: {id}",
+      "tcc": "Kód triedy Trientes: {code}",
+      "gpc": "GS1 GPC: {code}",
+      "unspsc": "UNSPSC: {code}"
     },
     "scope": {
       "here": "Kde hľadáme",
@@ -12693,6 +12699,7 @@
   },
   "mini": {
     "kicker": "Súkromné zaradenie",
+    "trientesId": "Číslo zaradenia: {id}",
     "negotiable": "Cena dohodou",
     "quantity": "{qty} {unit} k dispozícii",
     "payHint": "Platba a odovzdanie prebiehajú priamo s predávajúcim: platforma peniaze neinkasuje ani nedrží.",
@@ -12863,6 +12870,7 @@
       "row_empty": "Riadok nemá ani kľúč, ani názov.",
       "duplicate_in_file": "Rovnaký kľúč sa v tomto súbore vyskytuje dvakrát.",
       "slug_not_found": "Žiadny pas s týmto číslom.",
+      "trientes_id_invalid": "Číslo Trientes neprechádza kontrolnou číslicou.",
       "product_unavailable": "Tento pas neprijíma ponuky.",
       "gtin_invalid": "Čiarový kód neprešiel kontrolou kontrolnej číslice.",
       "gtin_taken_draft": "Tento čiarový kód je obsadený konceptom niekoho iného.",
@@ -13161,6 +13169,7 @@
       "limits": "Limit na adresu: {minute} požiadaviek za minútu a {hour} za hodinu. Každá odpoveď nesie hlavičky x-ratelimit-*; odmietnutie nesie retry-after. Ak naša cache vypadne, dvere nezamykáme — čítanie ďalej funguje.",
       "closed": "Čo nikdy nie je verejné: presné skladové počty (to je vlastný údaj predávajúceho a my sme ho neoverovali), mená ľudí, nákupné ceny, nákupné žiadosti a korešpondencia. Návrhy, pasy odstránené našimi moderátormi a pasy zlúčené do iného sa vôbec nezobrazujú — platí pre ne to isté pravidlo, ktoré ich skrýva z katalógu.",
       "socials": "Odkazy na značku (web a profily na sociálnych sieťach) sú súčasťou pasu a v schema.org `sameAs`: sieť sa odvodzuje z domény, takže neznámy hostiteľ si ponechá vlastné meno. Sú len na čítanie — samotný pas sa cez API nezapisuje.",
+      "codes": "Každý pas obsahuje trientes_id — naše číslo položky (TRP-0000042-7, posledná číslica je kontrolná číslica) — a tcc, kód triedy Trientes (G01.001.002: písmeno vetvy, sekcia, smer, druh). Na pas sa dá odkazovať cez trientes_id a ?class=G01.001 vyberie celú vetvu podľa začiatku jej kódu. GS1 GPC a UNSPSC sú v rubrike, keď ich vetva má; náš tam je vždy.",
       "units": "Hodnoty a tabuľka veľkostí sú v metrickej sústave, tak ako ich zadal predajca: imperiálna hodnota je na našich stránkach zobrazená vedľa metrickej a nie je súčasťou odpovede — váš systém vie, ktorý systém potrebuje."
     },
     "keys": {

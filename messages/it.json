@@ -31,7 +31,9 @@
       "coinCard": "Autolistata",
       "exchange": "Exchange",
       "fintech": "Fintech",
-      "company": "Azienda"
+      "company": "Azienda",
+      "product": "Prodotto",
+      "class": "Codice classe"
     },
     "machineTranslated": "traduzione automatica",
     "showOriginal": "originale",
@@ -6480,7 +6482,11 @@
     "service": {
       "heading": "Informazioni su questo passaporto",
       "slug": "Passaporto: {slug}",
-      "level": "Completezza: {level} · {name}"
+      "level": "Completezza: {level} · {name}",
+      "trientesId": "Numero Trientes: {id}",
+      "tcc": "Codice classe Trientes: {code}",
+      "gpc": "GS1 GPC: {code}",
+      "unspsc": "UNSPSC: {code}"
     },
     "scope": {
       "here": "Dove guardiamo",
@@ -12693,6 +12699,7 @@
   },
   "mini": {
     "kicker": "Quotazione privata",
+    "trientesId": "Numero di quotazione: {id}",
     "negotiable": "Prezzo negoziabile",
     "quantity": "{qty} {unit} disponibili",
     "payHint": "Pagamento e ritiro avvengono direttamente con il venditore: la piattaforma non incassa il denaro e non lo trattiene.",
@@ -12863,6 +12870,7 @@
       "row_empty": "La riga non ha né una chiave né un nome.",
       "duplicate_in_file": "La stessa chiave compare due volte in questo file.",
       "slug_not_found": "Nessun passaporto con quel numero.",
+      "trientes_id_invalid": "Il numero Trientes non supera il controllo della cifra di controllo.",
       "product_unavailable": "Quel passaporto non accetta offerte.",
       "gtin_invalid": "Il codice a barre non supera il controllo della cifra di controllo.",
       "gtin_taken_draft": "Quel codice a barre è usato dalla bozza di qualcun altro.",
@@ -13161,6 +13169,7 @@
       "limits": "Limite di richieste per indirizzo: {minute} richieste al minuto e {hour} all’ora. Ogni risposta porta le intestazioni x-ratelimit-*; un rifiuto porta retry-after. Se la nostra cache è inattiva non chiudiamo la porta — la lettura continua a funzionare.",
       "closed": "Cosa non è mai pubblico: numeri esatti di giacenza (sono un dato del venditore e noi non li abbiamo verificati), nomi di persone, prezzi di acquisto, richieste di acquisto e corrispondenza. Le bozze, i passaporti rimossi dai nostri moderatori e i passaporti uniti a un altro non vengono trovati affatto — la stessa regola che li nasconde dal catalogo.",
       "socials": "I link del marchio (sito web e pagine social) sono inclusi nel passaporto e in schema.org `sameAs`: la rete è dedotta dal dominio, quindi un host sconosciuto mantiene il proprio nome. Sono in sola lettura — il passaporto in sé non si scrive tramite l’API.",
+      "codes": "Ogni passaporto contiene trientes_id — il nostro numero articolo (TRP-0000042-7, l’ultima cifra è una cifra di controllo) — e tcc, il codice classe Trientes (G01.001.002: lettera del ramo, sezione, direzione, tipo). Un passaporto può essere richiamato tramite trientes_id e ?class=G01.001 seleziona un intero ramo in base all’inizio del suo codice. GS1 GPC e UNSPSC compaiono nella rubrica quando un ramo li ha; il nostro è sempre presente.",
       "units": "I valori e la tabella delle taglie sono in sistema metrico, come li ha inseriti il venditore: la misura imperiale è mostrata sulle nostre pagine accanto a quella metrica e non fa parte della risposta — il tuo sistema sa di quale sistema ha bisogno."
     },
     "keys": {

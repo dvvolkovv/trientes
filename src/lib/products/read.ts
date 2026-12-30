@@ -6,7 +6,8 @@
 import type { Prisma } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import { memberProductIds } from "@/lib/products/member-read";
-import { parseGtin } from "@/lib/products/gtin";
+import { classWhere, codeQueryWhere, readTccMap } from "@/lib/classification/where";
+import { formatTrientesNo, parseTccQuery, productTcc } from "@/lib/classification/tcc";
 import { isProductCategory } from "@/lib/products/categories";
 import { isProductKind } from "@/lib/products/kinds";
 import { nameTokens, pickSimilar, type SimilarMatch } from "@/lib/products/similar";
@@ -64,6 +65,9 @@ export type CatalogCard = {
   /** Направление справочника рубрик (слайс DX): карточка печатает путь, а не категорию. */
   rubricId: string | null;
   rubricStyleIds: string[];
+  /** Номер позиции Trientes наружу (`TRP-0000042-7`) и код класса TCC (слайс JV). */
+  trientesId: string;
+  tcc: string | null;
 };
 
 type PhotoRow = { url?: unknown; label?: unknown };
@@ -114,6 +118,8 @@ export async function readCatalog(opts: {
   branch?: CatalogBranch | null;
   /** Раздел: `r:<рубрика>` или `c:<категория>` — один параметр, однозначный разбор. */
   section?: string | null;
+  /** Начало кода класса Trientes (`?class=G01.001`, слайс JV); негодное — без отбора. */
+  classCode?: string | null;
 }): Promise<{ rows: CatalogCard[]; total: number; page: number; pages: number }> {
   const page = Math.max(1, Math.floor(opts.page ?? 1));
   const q = (opts.q ?? "").trim();
@@ -148,13 +154,17 @@ export async function readCatalog(opts: {
   // Каталог показывает только модели: двенадцать размеров одной футболки двенадцатью
   // карточками — шум, а не каталог (слайс DT). Исключение — поиск по штрихкоду: у
   // варианта свой код, и сканер (BB-2) ищет именно его.
-  const byGtin = q ? parseGtin(q) : null;
-  if (!byGtin && !opts.includeVariants) where.parentId = null;
+  // Набранное бывает кодом: штрихкодом, номером позиции Trientes или кодом класса (JV).
+  const coded = q ? await codeQueryWhere(q) : null;
+  if (!coded?.exact && !opts.includeVariants) where.parentId = null;
   // Отбор слайса EB. Условия складываются в `AND`, потому что `OR` в этом же `where`
   // уже занят поиском по слову: второй `OR` перезаписал бы первый (та же ловушка, о
   // которой предупреждает `LIVE_CARD_COMPANY`).
   const f = opts.filters ?? NO_FILTERS;
   const and: Prisma.ProductWhereInput[] = sectionOr ? [sectionOr] : [];
+  const classPrefix = parseTccQuery(opts.classCode ?? null);
+  if (classPrefix) and.push(await classWhere(classPrefix));
+  if (coded) and.push(coded.where);
   const liveVariant = { deletedAt: null, suspendedAt: null, publishedAt: { not: null } } as const;
   if (f.format) {
     // Вид — значение заповедной оси в `variantValues` (слайс DY), то есть jsonb: отбор
@@ -214,13 +224,10 @@ export async function readCatalog(opts: {
     and.push({ OR: [{ offers: { some: offer } }, { variants: { some: { ...liveVariant, offers: { some: offer } } } }] });
   }
   if (and.length) where.AND = and;
-  if (q) {
-    // Набранное может быть штрихкодом: тогда ищем точно по нему, а не подстрокой — у
-    // кода нет «похожих», и частичное совпадение показало бы чужой товар.
-    const gtin = byGtin;
-    where.OR = gtin
-      ? [{ gtin }]
-      : [
+  if (q && !coded) {
+    // Набранное-код уже стоит точным условием выше: у кода нет «похожих», и частичное
+    // совпадение показало бы чужой товар.
+    where.OR = [
           { name: { contains: q, mode: "insensitive" } },
           { brand: { contains: q, mode: "insensitive" } },
           { manufacturerName: { contains: q, mode: "insensitive" } },
@@ -237,6 +244,7 @@ export async function readCatalog(opts: {
       select: {
         id: true,
         slug: true,
+        trientesNo: true,
         name: true,
         brand: true,
         kind: true,
@@ -261,6 +269,7 @@ export async function readCatalog(opts: {
       },
     }),
   ]);
+  const tccMap = rows.length ? await readTccMap() : new Map();
 
   return {
     total,
@@ -288,6 +297,8 @@ export async function readCatalog(opts: {
         )?.slug ?? null,
       rubricId: r.rubricId,
       rubricStyleIds: r.rubricStyleIds,
+      trientesId: formatTrientesNo(r.trientesNo),
+      tcc: productTcc(r.rubricId, r.rubricStyleIds, r.category, tccMap),
       // Правило одно и чистое: своя копия порядка тяжести разошлась бы со страницей.
       lifecycle: productLifecycle({
         suspendedAt: null,
@@ -332,10 +343,10 @@ export async function readCatalogCombos(opts: {
   }
   const q = (opts.q ?? "").trim();
   if (q) {
-    const gtin = parseGtin(q);
+    const coded = await codeQueryWhere(q);
     and.push(
-      gtin
-        ? { gtin }
+      coded
+        ? coded.where
         : {
             OR: [
               { name: { contains: q, mode: "insensitive" } },
@@ -461,6 +472,7 @@ export async function readProductBySlug(slug: string) {
     select: {
       id: true,
       slug: true,
+      trientesNo: true,
       gtin: true,
       name: true,
       brand: true,

@@ -6,6 +6,7 @@
  * локалей, уборка AU).
  */
 
+import { formatTrientesNo } from "@/lib/classification/tcc";
 import { prisma } from "@/lib/prisma";
 import type { Bbox } from "@/lib/crypto-map";
 import { miniState, miniVisible, type MiniState } from "@/lib/mini/rules";
@@ -21,6 +22,7 @@ const AUTHOR_SELECT = {
 
 const ROW_SELECT = {
   id: true,
+  trientesNo: true,
   title: true,
   description: true,
   categoryKey: true,
@@ -51,6 +53,8 @@ const ROW_SELECT = {
 
 export type MiniRow = {
   id: string;
+  /** Номер объявления Trientes `TRM-…` (слайс JV). */
+  trientesId: string;
   title: string;
   description: string | null;
   categoryKey: string;
@@ -103,6 +107,7 @@ export function photoList(raw: unknown): string[] {
 
 type DbRow = {
   id: string;
+  trientesNo: number;
   title: string;
   description: string | null;
   categoryKey: string;
@@ -147,6 +152,7 @@ function num(v: unknown): number | null {
 export function toMiniRow(row: DbRow, now: Date = new Date()): MiniRow {
   return {
     id: row.id,
+    trientesId: formatTrientesNo(row.trientesNo, "M"),
     title: row.title,
     description: row.description,
     categoryKey: row.categoryKey,

@@ -34,6 +34,8 @@ export type FoundProduct = {
 
 export type MatchLookup = {
   bySlug: Map<string, FoundProduct>;
+  /** Номер позиции Trientes (слайс JV) — тот же наш ключ, что адрес паспорта. */
+  byNo?: Map<number, FoundProduct>;
   byGtin: Map<string, FoundProduct>;
   bySku: Map<string, FoundProduct>;
   similar: (row: ReadRow) => SimilarMatch[];
@@ -59,6 +61,7 @@ export function matchRows(
   const seenSlug = new Set<string>();
   const seenGtin = new Set<string>();
   const seenSku = new Set<string>();
+  const seenNo = new Set<number>();
   const out: MatchedRow[] = [];
 
   for (const { lineNo, row } of rows) {
@@ -74,7 +77,8 @@ export function matchRows(
     const dup =
       (row.keys.slug && seenSlug.has(row.keys.slug)) ||
       (row.keys.gtin && seenGtin.has(row.keys.gtin)) ||
-      (row.keys.sku && seenSku.has(row.keys.sku));
+      (row.keys.sku && seenSku.has(row.keys.sku)) ||
+      (row.keys.trientesNo && seenNo.has(row.keys.trientesNo));
     if (dup) {
       out.push({ ...base, match: "ERROR", error: "duplicate_in_file", decision: "SKIP" });
       continue;
@@ -82,11 +86,15 @@ export function matchRows(
     if (row.keys.slug) seenSlug.add(row.keys.slug);
     if (row.keys.gtin) seenGtin.add(row.keys.gtin);
     if (row.keys.sku) seenSku.add(row.keys.sku);
+    if (row.keys.trientesNo) seenNo.add(row.keys.trientesNo);
 
-    const bySlug = row.keys.slug ? lookup.bySlug.get(row.keys.slug) : undefined;
+    const byOwnKey =
+      (row.keys.slug ? lookup.bySlug.get(row.keys.slug) : undefined) ??
+      (row.keys.trientesNo ? lookup.byNo?.get(row.keys.trientesNo) : undefined);
+    const bySlug = byOwnKey;
     // Номер назвали, а такого паспорта нет: завести «новый с чужим номером» нельзя —
     // номер наш и выдаём его мы.
-    if (row.keys.slug && !bySlug) {
+    if ((row.keys.slug || row.keys.trientesNo) && !bySlug) {
       out.push({ ...base, match: "ERROR", error: "slug_not_found", decision: "SKIP" });
       continue;
     }

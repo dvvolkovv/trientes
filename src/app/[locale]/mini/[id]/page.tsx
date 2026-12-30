@@ -193,6 +193,7 @@ export default async function MiniPage({
         {/* Рейтинга и отзывов у частного продавца нет: продаж через платформу не проходит
             ни одной, и «0,0 ★» объявляло бы измерение, которого не было (решение BD). */}
         <p className="mt-2 text-[12px] text-muted">{t("mini.noRating")}</p>
+        <p className="num mt-1 text-[12px] text-muted">{t("mini.trientesId", { id: row.trientesId })}</p>
         {!mine && row.state === "LIVE" && (
           <div className="mt-3">
             <MiniWriteButton

@@ -1,5 +1,6 @@
 "use client";
 
+import { formatTcc, productTcc } from "@/lib/classification/tcc";
 import { useMemo, useState, type ReactNode } from "react";
 import { useTranslations } from "next-intl";
 import {
@@ -73,7 +74,8 @@ export function RubricPicker({
     const byId = new Map<string, RubricNode>();
     const walk = (nodes: RubricNode[]) => nodes.forEach((n) => { byId.set(n.id, n); walk(n.children); });
     walk(fullTree);
-    return productClassification(rubricId, styleIds, byId);
+    // Свой код класса Trientes (слайс JV) — тем же правилом, что карточка и API.
+    return { ...productClassification(rubricId, styleIds, byId), tcc: productTcc(rubricId, styleIds, null, byId) };
   }, [fullTree, rubricId, styleIds]);
 
   if (tree.length === 0 && !chosen) return fallback ? <>{fallback}</> : null;
@@ -128,9 +130,9 @@ export function RubricPicker({
               </div>
             </>
           ) : null}
-          {codes.gpc || codes.unspsc ? (
+          {codes.tcc || codes.gpc || codes.unspsc ? (
             <p className="num text-[12px] text-muted">
-              {[codes.gpc ? `GPC ${codes.gpc}` : null, codes.unspsc ? `UNSPSC ${codes.unspsc}` : null].filter(Boolean).join(" · ")}
+              {[codes.tcc ? `Trientes ${formatTcc(codes.tcc)}` : null, codes.gpc ? `GPC ${codes.gpc}` : null, codes.unspsc ? `UNSPSC ${codes.unspsc}` : null].filter(Boolean).join(" · ")}
               <span className="block font-sans text-[11px]">{t("rubricCodesHint")}</span>
             </p>
           ) : null}

@@ -13,6 +13,7 @@
  *   людей нет вовсе: продавец это предприятие;
  * - закупочных цен, заявок и переписки нет — их видят только стороны (ТЗ 16.2).
  */
+import { formatTcc, formatTrientesNo } from "@/lib/classification/tcc";
 import { cleanAttributes, type ProductAttribute } from "@/lib/products/rules";
 import { gs1DigitalLink } from "@/lib/public-api/gs1";
 import { hasPublicPrice, isPriceMode } from "@/lib/products/price-modes";
@@ -100,6 +101,9 @@ export type PublicProduct = {
   category: string;
   /** `gpc`/`unspsc` — ближайшие коды вверх по дереву (слайс JU), `*_from` — какая ветка их дала. */
   rubric: { id: string; styles: string[]; gpc: string | null; gpc_from: string | null; unspsc: string | null; unspsc_from: string | null } | null;
+  /** Номер позиции Trientes (`TRP-0000042-7`) и код класса TCC (`G01.001.001`), слайс JV. */
+  trientes_id: string;
+  tcc: string | null;
   language: string;
   description: string | null;
   usage: string | null;
@@ -194,6 +198,9 @@ export type PublicCatalogRow = {
   formats: string[];
   lifecycle: string;
   rubric_id: string | null;
+  /** Номер позиции Trientes и код класса TCC (слайс JV). */
+  trientes_id: string;
+  tcc: string | null;
 };
 
 type PhotoRow = { url?: unknown };
@@ -234,6 +241,7 @@ function absolute(origin: string, path: string): string {
 export type ProductSource = {
   id: string;
   slug: string;
+  trientesNo: number;
   gtin: string | null;
   name: string;
   brand: string | null;
@@ -354,6 +362,7 @@ export function publicProductView(input: {
   /** Подтверждения экспертов (слайс FD): считает состояние вызывающий, тем же правилом. */
   attestations?: readonly AttestationForApi[];
   classification?: { gpc: string | null; gpcFrom: string | null; unspsc: string | null; unspscFrom: string | null } | null;
+  tcc?: string | null;
 }): PublicProduct {
   const { product: p, origin, locale } = input;
   const recall = p.recalls[0] ?? null;
@@ -378,6 +387,8 @@ export function publicProductView(input: {
           unspsc_from: input.classification?.unspscFrom ?? null,
         }
       : null,
+    trientes_id: formatTrientesNo(p.trientesNo),
+    tcc: input.tcc ? formatTcc(input.tcc) : null,
     language: p.language,
     description: p.description,
     usage: p.usage,

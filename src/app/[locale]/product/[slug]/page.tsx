@@ -5,7 +5,9 @@ import type { Metadata } from "next";
 import { setRequestLocale, getTranslations, getFormatter } from "next-intl/server";
 import { SUPPORTED_LOCALES, intlLocale } from "@/lib/locales";
 import { readProductBySlug } from "@/lib/products/read";
-import { readRubricTree } from "@/lib/rubrics/read";
+import { readProductClassification, readRubricTree } from "@/lib/rubrics/read";
+import { readTccMap } from "@/lib/classification/where";
+import { formatTcc, formatTrientesNo, productTcc } from "@/lib/classification/tcc";
 import { findRubricById, pathOf, rubricFields, rubricName } from "@/lib/rubrics/tree";
 import { canSeeDraft } from "@/lib/products/draft-access";
 import { hasQueueAccess } from "@/lib/authz/guard";
@@ -497,6 +499,12 @@ export default async function ProductPage({
   // Шаблон направления сильнее категории (слайс DX): у йоги спрашивают коврик, у
   // плавания — бассейн, и подпись такого поля берётся из справочника.
   const rubricTree = product.rubricId ? await readRubricTree({ includeArchived: true }) : [];
+  // Коды позиции для служебного раздела (слайс JV): свой код класса и международные.
+  const [tccMap, productCodes] = await Promise.all([
+    readTccMap(),
+    readProductClassification(product.rubricId ?? null, product.rubricStyleIds ?? []),
+  ]);
+  const productTccCode = productTcc(product.rubricId ?? null, product.rubricStyleIds ?? [], product.category, tccMap);
   const rubricNode = findRubricById(rubricTree, product.rubricId);
   const rubricPath = rubricNode ? pathOf(rubricTree, rubricNode, locale) : [];
   const rubricStyleNames = rubricNode
@@ -1332,6 +1340,12 @@ export default async function ProductPage({
         gtin={blockApplies(product.kind, "gtin") ? null : product.gtin}
         canClaim={!product.ownerCompanyId}
         mediaUrl={photos[0]?.url ?? product.videoUrl ?? null}
+        codes={{
+          trientesId: formatTrientesNo(product.trientesNo),
+          tcc: productTccCode ? formatTcc(productTccCode) : null,
+          gpc: productCodes?.gpc ?? null,
+          unspsc: productCodes?.unspsc ?? null,
+        }}
       >
       <div className="mt-5">
         <h2 className="text-xs uppercase tracking-[0.2em] text-muted mb-2">{t("tokenHeading")}</h2>

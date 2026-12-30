@@ -2291,6 +2291,7 @@
  "cabinetProductInsights.cancelNote": "Reembolsos não existem na plataforma — o dinheiro é gerido pelo vendedor. O que se vê é a parcela dos recibos que o vendedor cancelou.",
  "cabinetProductInsights.yourOfferHeading": "A sua oferta",
  "cabinetProductInsights.you": "si",
+ "developers.public.codes": "Todo passaporte traz trientes_id — nosso número de item (TRP-0000042-7, o último dígito é um dígito verificador) — e tcc, o código de classe Trientes (G01.001.002: letra do ramo, secção, direção, tipo). Um passaporte pode ser endereçado por trientes_id, e ?class=G01.001 seleciona um ramo inteiro pelo início do seu código. GS1 GPC e UNSPSC aparecem na rubrica quando um ramo os tem; o nosso está sempre lá.",
  "developers.keys.body": "O titular emite chaves no painel, na secção Relatórios, e marca o que cada chave pode ler:",
  "developers.keys.scope.stock:write": "ler saldos e registar movimentações de estoque",
  "developers.keys.limits": "{hour} solicitações por hora por chave. Uma chave sem a permissão recebe 403 scope_missing — não uma lista vazia: uma resposta vazia soaria como «não tem dados».",

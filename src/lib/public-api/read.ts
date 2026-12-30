@@ -10,6 +10,8 @@
  * (`id`) и по штрихкоду. Все три лестницей, потому что внешняя система знает товар тем
  * ключом, который у неё есть.
  */
+import { parseTrientesNo, productTcc } from "@/lib/classification/tcc";
+import { readTccMap } from "@/lib/classification/where";
 import { prisma } from "@/lib/prisma";
 import { VISIBLE_PRODUCT, readProductBySlug } from "@/lib/products/read";
 import { readProductOffers } from "@/lib/products/offers-read";
@@ -28,10 +30,13 @@ export async function resolvePublicSlug(ref: string): Promise<string | null> {
   const value = ref.trim();
   if (!value) return null;
   const gtin = parseGtin(value);
+  // Номер позиции Trientes (слайс JV) — тоже ключ: внешняя система знает товар им.
+  const no = parseTrientesNo(value);
+  const byNo = no && no !== "bad_check" && no.kind === "P" ? no.n : null;
   const row = await prisma.product.findFirst({
     where: {
       ...VISIBLE_PRODUCT,
-      OR: [{ slug: value }, { id: value }, ...(gtin ? [{ gtin }] : [])],
+      OR: [{ slug: value }, { id: value }, ...(gtin ? [{ gtin }] : []), ...(byNo ? [{ trientesNo: byNo }] : [])],
     },
     select: { slug: true },
   });
@@ -59,6 +64,7 @@ export async function readPublicProduct(input: {
     readProductAttestations(detail.id).then(publicAttestations),
     readProductClassification(detail.rubricId ?? null, detail.rubricStyleIds ?? []),
   ]);
+  const tccMap = await readTccMap();
   const rating = ratings.get(detail.id) ?? null;
 
   return publicProductView({
@@ -71,5 +77,6 @@ export async function readPublicProduct(input: {
     locale: input.locale,
     attestations,
     classification,
+    tcc: productTcc(detail.rubricId ?? null, detail.rubricStyleIds ?? [], detail.category, tccMap),
   });
 }

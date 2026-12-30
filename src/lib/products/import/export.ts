@@ -8,6 +8,7 @@
  * Записывает файл тот же модуль, которым сделана выгрузка для консультанта (`toCsv`,
  * слайс CL): UTF-8 с BOM и кавычки по RFC 4180 — иначе Excel ломает кириллицу.
  */
+import { formatTcc, formatTrientesNo } from "@/lib/classification/tcc";
 import { toCsv, type CsvCell } from "@/lib/reports/csv";
 import type { ProductAttribute } from "@/lib/products/rules";
 import { IMPORT_COLUMNS, encodeAttributes, type ImportColumn } from "@/lib/products/import/columns";
@@ -19,6 +20,9 @@ export type ExportSource = {
   kind: string;
   brand: string | null;
   manufacturerName: string | null;
+  /** Номер позиции и код класса Trientes (слайс JV); в загрузке `tcc` не читается. */
+  trientesNo?: number | null;
+  tcc?: string | null;
   category: string;
   language: string;
   description: string;
@@ -53,6 +57,8 @@ export function exportRow(src: ExportSource, opts: ExportOptions): Record<Import
   const money = opts.prices ? offer : null;
   return {
     product_slug: src.slug,
+    trientes_id: src.trientesNo ? formatTrientesNo(src.trientesNo) : "",
+    tcc: src.tcc ? formatTcc(src.tcc) : "",
     // Артикул — свойство предложения, а не вещи: у двух продавцов он разный (слайс DU).
     sku: offer?.sku ?? "",
     gtin: src.gtin ?? "",

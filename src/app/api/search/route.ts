@@ -2,11 +2,15 @@ import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { LIVE_CARD_COMPANY, PUBLIC_COMPANY } from "@/lib/company-visibility";
 import { COIN_HAS_PAGE } from "@/lib/coin-page-exists";
+import { VISIBLE_PRODUCT } from "@/lib/products/read";
+import { codeQueryWhere } from "@/lib/classification/where";
+import { formatTcc, formatTrientesNo, parseTccQuery } from "@/lib/classification/tcc";
+import { parseRubricNames, rubricName } from "@/lib/rubrics/tree";
 
 export const dynamic = "force-dynamic";
 
 type Hit = {
-  kind: "coin" | "coinCard" | "exchange" | "fintech" | "company";
+  kind: "coin" | "coinCard" | "exchange" | "fintech" | "company" | "product" | "class";
   id: string;
   title: string;
   subtitle: string | null;
@@ -21,6 +25,10 @@ export async function GET(req: Request) {
   const q = (url.searchParams.get("q") ?? "").trim();
   const locale = (url.searchParams.get("locale") ?? "en").trim() || "en";
   if (q.length < 2) return NextResponse.json({ hits: [] satisfies Hit[] });
+
+  // Набранное — код Trientes (слайс JV): номер позиции, штрихкод или начало кода класса.
+  const codeHits = await searchByCode(q, locale);
+  if (codeHits) return NextResponse.json({ hits: codeHits }, { headers: { "cache-control": "no-store" } });
 
   const [coins, cards, exchanges, fintechs, companies] = await Promise.all([
     prisma.coin.findMany({
@@ -145,4 +153,45 @@ export async function GET(req: Request) {
     { hits },
     { headers: { "cache-control": "no-store" } },
   );
+}
+
+/**
+ * Код в строке поиска (слайс JV): номер позиции и штрихкод ведут на саму позицию, начало
+ * кода класса — на ветку каталога. Не код — `null`, и поиск идёт по словам как прежде.
+ */
+async function searchByCode(q: string, locale: string): Promise<Hit[] | null> {
+  const coded = await codeQueryWhere(q);
+  if (!coded) return null;
+  const hits: Hit[] = [];
+  const prefix = parseTccQuery(q);
+  if (prefix && !prefix.startsWith("C")) {
+    const node = await prisma.rubric.findUnique({ where: { tccCode: prefix.padEnd(9, "0") }, select: { names: true } });
+    hits.push({
+      kind: "class",
+      id: prefix,
+      title: formatTcc(prefix.padEnd(9, "0")),
+      subtitle: (() => { const n = node ? parseRubricNames(node.names) : null; return n ? rubricName(n, locale) : null; })(),
+      logoUrl: null,
+      href: `/${locale}/products?class=${prefix}`,
+    });
+  } else if (prefix) {
+    hits.push({ kind: "class", id: prefix, title: formatTcc(prefix.padEnd(9, "0")), subtitle: null, logoUrl: null, href: `/${locale}/products?class=${prefix}` });
+  }
+  const products = await prisma.product.findMany({
+    where: { ...VISIBLE_PRODUCT, ...(coded.exact ? {} : { parentId: null }), AND: [coded.where] },
+    select: { id: true, slug: true, name: true, brand: true, trientesNo: true },
+    orderBy: { updatedAt: "desc" },
+    take: PER_GROUP,
+  });
+  for (const p of products) {
+    hits.push({
+      kind: "product",
+      id: p.id,
+      title: p.name,
+      subtitle: [p.brand, formatTrientesNo(p.trientesNo)].filter(Boolean).join(" · "),
+      logoUrl: null,
+      href: `/${locale}/product/${p.slug}`,
+    });
+  }
+  return hits;
 }

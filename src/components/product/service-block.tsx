@@ -30,6 +30,7 @@ export async function ServiceBlock({
   gtin,
   canClaim,
   mediaUrl,
+  codes,
   children,
 }: {
   locale: string;
@@ -43,6 +44,11 @@ export async function ServiceBlock({
   canClaim: boolean;
   /** Первый кадр: по нему правообладатель заявляет права (EK). */
   mediaUrl: string | null;
+  /**
+   * Коды позиции (слайс JV): номер Trientes, свой код класса и международные — GS1 GPC и
+   * UNSPSC, ближайшие вверх по дереву (JU). Это язык для машин, поэтому место им здесь.
+   */
+  codes: { trientesId: string; tcc: string | null; gpc: string | null; unspsc: string | null };
   /** Жалоба на паспорт и история правок — они клиентские и серверные соответственно. */
   children?: React.ReactNode;
 }) {
@@ -56,6 +62,10 @@ export async function ServiceBlock({
               {t("gtin")}: {gtin}
             </li>
           ) : null}
+          <li className="num">{t("service.trientesId", { id: codes.trientesId })}</li>
+          {codes.tcc ? <li className="num">{t("service.tcc", { code: codes.tcc })}</li> : null}
+          {codes.gpc ? <li className="num">{t("service.gpc", { code: codes.gpc })}</li> : null}
+          {codes.unspsc ? <li className="num">{t("service.unspsc", { code: codes.unspsc })}</li> : null}
           <li>{t("service.level", { level: `L${level}`, name: levelName })}</li>
           <li>
             {owner ? (

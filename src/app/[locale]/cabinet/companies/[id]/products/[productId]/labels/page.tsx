@@ -1,3 +1,4 @@
+import { formatTrientesNo } from "@/lib/classification/tcc";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { setRequestLocale, getTranslations, getFormatter } from "next-intl/server";
@@ -44,7 +45,7 @@ export default async function ProductLabelsPage({
 
   const product = await prisma.product.findFirst({
     where: { id: productId, deletedAt: null },
-    select: { id: true, name: true, slug: true, gtin: true, publishedAt: true },
+    select: { id: true, name: true, slug: true, gtin: true, publishedAt: true, trientesNo: true },
   });
   if (!product) notFound();
 
@@ -96,6 +97,8 @@ export default async function ProductLabelsPage({
           <div className={card}>
             <QrCodeSvg text={passportUrl} label={product.name} size={180} brand={brand} />
             <p className="mt-2 break-words text-[13px] font-semibold">{product.name}</p>
+            {/* Номер позиции Trientes (слайс JV) — его набирают, когда QR не читается. */}
+            <p className="num text-[12px] text-muted">{formatTrientesNo(product.trientesNo)}</p>
             <p className="mt-1 break-all font-mono text-[11px] text-muted">{passportUrl}</p>
           </div>
           <div className="text-[12.5px] leading-snug text-muted">

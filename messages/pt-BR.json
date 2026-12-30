@@ -31,7 +31,9 @@
       "coinCard": "Listagem própria",
       "exchange": "Corretora",
       "fintech": "Fintech",
-      "company": "Empresa"
+      "company": "Empresa",
+      "product": "Produto",
+      "class": "Código de classe"
     },
     "machineTranslated": "tradução automática",
     "showOriginal": "original",
@@ -6480,7 +6482,11 @@
     "service": {
       "heading": "Sobre este passaporte",
       "slug": "Passaporte: {slug}",
-      "level": "Integridade: {level} · {name}"
+      "level": "Integridade: {level} · {name}",
+      "trientesId": "Número Trientes: {id}",
+      "tcc": "Código de classe Trientes: {code}",
+      "gpc": "GS1 GPC: {code}",
+      "unspsc": "UNSPSC: {code}"
     },
     "scope": {
       "here": "Onde buscamos",
@@ -12693,6 +12699,7 @@
   },
   "mini": {
     "kicker": "Anúncio privado",
+    "trientesId": "Número de listagem: {id}",
     "negotiable": "Preço negociável",
     "quantity": "{qty} {unit} disponíveis",
     "payHint": "Pagamento e retirada acontecem diretamente com o vendedor: a plataforma não recebe o dinheiro nem o retém.",
@@ -12863,6 +12870,7 @@
       "row_empty": "A linha não tem chave nem nome.",
       "duplicate_in_file": "A mesma chave aparece duas vezes neste arquivo.",
       "slug_not_found": "Nenhum passaporte com esse número.",
+      "trientes_id_invalid": "O número Trientes falha na verificação de dígito.",
       "product_unavailable": "Esse passaporte não recebe ofertas.",
       "gtin_invalid": "O código de barras não passa no dígito verificador.",
       "gtin_taken_draft": "Esse código de barras está retido pelo rascunho de outra pessoa.",
@@ -13161,6 +13169,7 @@
       "limits": "Limite por endereço: {minute} solicitações por minuto e {hour} por hora. Cada resposta traz cabeçalhos x-ratelimit-*; uma recusa traz retry-after. Se nosso cache cair, não trancamos a porta — a leitura continua funcionando.",
       "closed": "O que nunca é público: números exatos de estoque (essa é a própria cifra do vendedor e nós não a verificamos), nomes de pessoas, preços de compra, solicitações de compra e correspondência. Rascunhos, passaportes retirados por nossos moderadores e passaportes fundidos em outro não são encontrados de forma alguma — a mesma regra que os oculta do catálogo.",
       "socials": "Links da marca (site e páginas sociais) vêm com o passaporte e em schema.org `sameAs`: a rede é derivada do domínio, então um host desconhecido mantém seu próprio nome. Eles são somente leitura — o próprio passaporte não é escrito via API.",
+      "codes": "Todo passaporte traz trientes_id — nosso número de item (TRP-0000042-7, o último dígito é um dígito verificador) — e tcc, o código de classe Trientes (G01.001.002: letra do ramo, seção, direção, tipo). Um passaporte pode ser endereçado por trientes_id, e ?class=G01.001 seleciona um ramo inteiro pelo início de seu código. GS1 GPC e UNSPSC aparecem na rubrica quando um ramo os tem; o nosso está sempre lá.",
       "units": "Os valores e a tabela de tamanhos vêm no sistema métrico, conforme o vendedor os inseriu: a medida imperial é exibida em nossas páginas ao lado da métrica e não faz parte da resposta — seu sistema sabe de qual sistema precisa."
     },
     "keys": {

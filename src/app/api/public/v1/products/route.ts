@@ -1,3 +1,4 @@
+import { formatTcc } from "@/lib/classification/tcc";
 import { readCatalog } from "@/lib/products/read";
 import { readRubricTree } from "@/lib/rubrics/read";
 import { findRubricById, findRubricBySlug, resolveRubricFilter, rubricFields } from "@/lib/rubrics/tree";
@@ -64,6 +65,8 @@ export async function GET(req: Request) {
     category: url.searchParams.get("category") ?? undefined,
     kind: url.searchParams.get("kind") ?? undefined,
     rubric: rubricFilter,
+    // Начало кода класса Trientes (слайс JV): `?class=G01.001` — весь чай.
+    classCode: url.searchParams.get("class"),
     page,
     // Фильтры вида, языка, цены и кэшбэка — те же, что у страницы каталога (слайс EB):
     // негодное значение там «без отбора», а не пустой список (правило DC).
@@ -85,6 +88,8 @@ export async function GET(req: Request) {
     formats: [...row.formats],
     lifecycle: row.lifecycle,
     rubric_id: row.rubricId,
+    trientes_id: row.trientesId,
+    tcc: row.tcc ? formatTcc(row.tcc) : null,
   }));
 
   return publicJson(

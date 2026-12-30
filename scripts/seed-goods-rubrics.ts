@@ -18,6 +18,7 @@
  *   npx tsx scripts/seed-goods-rubrics.ts --dump       что лежит в товарной ветке
  */
 import { prisma } from "../src/lib/prisma";
+import { ensureRubricTcc } from "../src/lib/classification/assign";
 import { SUPPORTED_LOCALES } from "../src/lib/locales";
 import { rubricName } from "../src/lib/rubrics/tree";
 
@@ -179,6 +180,8 @@ async function upsert(
     create: { slug, names, ...data },
     select: { id: true },
   });
+  // Код TCC выдаётся той же дверью, что экран справочника (слайс JV).
+  await ensureRubricTcc(row.id);
   return row.id;
 }
 

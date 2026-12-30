@@ -31,7 +31,9 @@
       "coinCard": "Samodzielnie notowana",
       "exchange": "Giełda",
       "fintech": "Fintech",
-      "company": "Firma"
+      "company": "Firma",
+      "product": "Produkt",
+      "class": "Kod klasy"
     },
     "machineTranslated": "tłumaczenie maszynowe",
     "showOriginal": "oryginał",
@@ -6480,7 +6482,11 @@
     "service": {
       "heading": "O tym paszporcie",
       "slug": "Paszport: {slug}",
-      "level": "Kompletność: {level} · {name}"
+      "level": "Kompletność: {level} · {name}",
+      "trientesId": "Numer Trientes: {id}",
+      "tcc": "Kod klasy Trientes: {code}",
+      "gpc": "GS1 GPC: {code}",
+      "unspsc": "UNSPSC: {code}"
     },
     "scope": {
       "here": "Gdzie patrzymy",
@@ -12693,6 +12699,7 @@
   },
   "mini": {
     "kicker": "Prywatne notowanie",
+    "trientesId": "Numer notowania: {id}",
     "negotiable": "Cena do negocjacji",
     "quantity": "{qty} {unit} dostępne",
     "payHint": "Płatność i odbiór odbywają się bezpośrednio ze sprzedawcą: platforma nie przyjmuje pieniędzy i ich nie przechowuje.",
@@ -12863,6 +12870,7 @@
       "row_empty": "Wiersz nie ma ani klucza, ani nazwy.",
       "duplicate_in_file": "Ten sam klucz występuje w tym pliku dwukrotnie.",
       "slug_not_found": "Nie ma paszportu o tym numerze.",
+      "trientes_id_invalid": "Numer Trientes ma nieprawidłową cyfrę kontrolną.",
       "product_unavailable": "Ten paszport nie przyjmuje ofert.",
       "gtin_invalid": "Kod kreskowy ma nieprawidłową cyfrę kontrolną.",
       "gtin_taken_draft": "Ten kod kreskowy jest zajęty przez czyjś inny szkic.",
@@ -13161,6 +13169,7 @@
       "limits": "Limit na adres: {minute} zgłoszeń na minutę i {hour} na godzinę. Każda odpowiedź niesie nagłówki x-ratelimit-*; odmowa niesie retry-after. Jeśli nasz cache nie działa, nie zamykamy drzwi — odczyt działa dalej.",
       "closed": "Co nigdy nie jest publiczne: dokładne liczby stanu magazynowego (to własna liczba sprzedawcy i jej nie weryfikowaliśmy), imiona i nazwiska ludzi, ceny zakupu, zgłoszenia zakupu i korespondencja. Szkice, paszporty zdjęte przez naszych moderatorów oraz paszporty scalone z innym w ogóle się nie znajdują — ta sama zasada, która ukrywa je w katalogu.",
       "socials": "Linki marki (strona www i profile społecznościowe) idą razem z paszportem oraz w schema.org `sameAs`: sieć jest wyprowadzana z domeny, więc nieznany host zachowuje własną nazwę. Są tylko do odczytu — samego paszportu nie da się zapisać przez API.",
+      "codes": "Każdy paszport ma trientes_id — nasz numer pozycji (TRP-0000042-7, ostatnia cyfra to cyfra kontrolna) — oraz tcc, kod klasy Trientes (G01.001.002: litera gałęzi, sekcja, kierunek, rodzaj). Do paszportu można się odwołać przez trientes_id, a ?class=G01.001 wybiera całą gałąź po początku jej kodu. GS1 GPC i UNSPSC pojawiają się w rubryce, jeśli gałąź je ma; nasz jest tam zawsze.",
       "units": "Wartości i tabela rozmiarów są w systemie metrycznym, tak jak wprowadził je sprzedawca: wartość imperialna jest pokazywana na naszych stronach obok metrycznej i nie jest częścią odpowiedzi — Twój system wie, którego systemu potrzebuje."
     },
     "keys": {

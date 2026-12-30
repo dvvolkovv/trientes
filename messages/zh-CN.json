@@ -31,7 +31,9 @@
       "coinCard": "自主上架",
       "exchange": "交易所",
       "fintech": "金融科技",
-      "company": "公司"
+      "company": "公司",
+      "product": "产品",
+      "class": "类别代码"
     },
     "machineTranslated": "机器翻译",
     "showOriginal": "原文",
@@ -6480,7 +6482,11 @@
     "service": {
       "heading": "关于此通行证",
       "slug": "通行证：{slug}",
-      "level": "完整度：{level} · {name}"
+      "level": "完整度：{level} · {name}",
+      "trientesId": "Trientes 编号：{id}",
+      "tcc": "Trientes 分类代码：{code}",
+      "gpc": "GS1 GPC：{code}",
+      "unspsc": "UNSPSC：{code}"
     },
     "scope": {
       "here": "我们会在哪里寻找",
@@ -12693,6 +12699,7 @@
   },
   "mini": {
     "kicker": "私人挂牌",
+    "trientesId": "上架编号：{id}",
     "negotiable": "价格可议",
     "quantity": "可提供 {qty} {unit}",
     "payHint": "付款与交接直接与卖家进行：平台不收款也不托管。",
@@ -12863,6 +12870,7 @@
       "row_empty": "该行既无键也无名称。",
       "duplicate_in_file": "此文件中存在重复的键。",
       "slug_not_found": "没有该编号的护照。",
+      "trientes_id_invalid": "该 Trientes 编号的校验位不正确。",
       "product_unavailable": "该护照不接受报价。",
       "gtin_invalid": "条码未通过校验位。",
       "gtin_taken_draft": "该条码正被他人的草稿占用。",
@@ -13161,6 +13169,7 @@
       "limits": "按地址限流：每分钟 {minute} 次请求、每小时 {hour} 次。每个响应都带有 x-ratelimit-* 头；被拒绝时带有 retry-after。即使我们的缓存宕机也不会上锁 — 读取仍可继续工作。",
       "closed": "永不公开的内容：精确库存数量（那是卖家自己的数字，我们未予核验）、人员姓名、采购价格、采购请求和往来通信。草稿、被版主下架的护照，以及已并入另一条的护照将完全无法被找到——与将其从目录中隐藏的规则相同。",
       "socials": "品牌链接（网站和社交页面）随护照一起提供，并在 schema.org `sameAs` 中给出：网络由域名推断，因此未知主机会保留其自身名称。它们是只读的——护照本身不会通过 API 写入。",
+      "codes": "每个护照都包含 trientes_id——我们的条目编号（TRP-0000042-7，最后一位是校验位）——以及 tcc，即 Trientes 分类代码（G01.001.002：分支字母、章节、方向、品类）。一个护照可以通过 trientes_id 来定位，而 ?class=G01.001 则通过代码前缀选择整个分支。当某个分支具备 GS1 GPC 和 UNSPSC 时，它们会以类目形式出现；而我们的分类则始终存在。",
       "units": "数值和尺码表以公制提供，保持卖家录入的形式：英制数值仅在我们的页面上与公制并列显示，不属于答案的一部分 — 你的系统知道自己需要哪种度量体系。"
     },
     "keys": {

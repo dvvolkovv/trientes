@@ -31,7 +31,9 @@
       "coinCard": "Samouvršteno",
       "exchange": "Burza",
       "fintech": "Fintech",
-      "company": "Tvrtka"
+      "company": "Tvrtka",
+      "product": "Proizvod",
+      "class": "Šifra klase"
     },
     "machineTranslated": "strojni prijevod",
     "showOriginal": "izvornik",
@@ -6480,7 +6482,11 @@
     "service": {
       "heading": "O ovoj putovnici",
       "slug": "Putovnica: {slug}",
-      "level": "Potpunost: {level} · {name}"
+      "level": "Potpunost: {level} · {name}",
+      "trientesId": "Trientes broj: {id}",
+      "tcc": "Trientes šifra klase: {code}",
+      "gpc": "GS1 GPC: {code}",
+      "unspsc": "UNSPSC: {code}"
     },
     "scope": {
       "here": "Gdje tražimo",
@@ -12693,6 +12699,7 @@
   },
   "mini": {
     "kicker": "Privatno uvrštenje",
+    "trientesId": "Broj uvrštenja: {id}",
     "negotiable": "Cijena po dogovoru",
     "quantity": "{qty} {unit} dostupno",
     "payHint": "Plaćanje i primopredaja odvijaju se izravno s prodavateljem: platforma ne prima novac i ne drži ga.",
@@ -12863,6 +12870,7 @@
       "row_empty": "Redak nema ni ključ ni naziv.",
       "duplicate_in_file": "Isti ključ pojavljuje se dvaput u ovoj datoteci.",
       "slug_not_found": "Nema putovnice s tim brojem.",
+      "trientes_id_invalid": "Trientes broj ne prolazi provjeru kontrolne znamenke.",
       "product_unavailable": "Ta putovnica ne prima ponude.",
       "gtin_invalid": "Barkod ne prolazi kontrolnu znamenku.",
       "gtin_taken_draft": "Taj barkod je rezerviran u tuđem nacrtu.",
@@ -13161,6 +13169,7 @@
       "limits": "Ograničenje po adresi: {minute} zahtjeva u minuti i {hour} na sat. Svaki odgovor nosi zaglavlja x-ratelimit-*, odbijeni odgovor nosi retry-after. Ako nam je predmemorija nedostupna ne zaključavamo vrata — čitanje i dalje radi.",
       "closed": "Što nikada nije javno: točni brojevi zaliha (to je prodavačev vlastiti podatak i mi ga nismo provjerili), imena osoba, kupovne cijene, zahtjevi za kupnju i prepiska. Nacrti, putovnice koje su naši moderatori uklonili i putovnice spojene u neku drugu uopće se ne pronalaze — vrijedi isto pravilo koje ih skriva iz kataloga.",
       "socials": "Poveznice brenda (web-mjesto i stranice na društvenim mrežama) dolaze uz putovnicu te u schema.org `sameAs`: mreža se izvodi iz domene, pa nepoznati host zadržava svoje ime. One su samo za čitanje — sama putovnica se ne zapisuje putem API-ja.",
+      "codes": "Svaka putovnica sadrži trientes_id — naš broj stavke (TRP-0000042-7, zadnja znamenka je kontrolna znamenka) — i tcc, Trientes šifru klase (G01.001.002: slovo grane, odjeljak, smjer, vrsta). Putovnica se može adresirati preko trientes_id, a ?class=G01.001 odabire cijelu granu prema početku njezine šifre. GS1 GPC i UNSPSC pojavljuju se u rubrici kada ih grana ima; naša je uvijek prisutna.",
       "units": "Vrijednosti i tablica veličina dolaze u metričkom sustavu, onako kako ih je unio prodavatelj: imperijalna vrijednost prikazuje se na našim stranicama uz metričku i nije dio odgovora — vaš sustav zna koji mu je sustav potreban."
     },
     "keys": {

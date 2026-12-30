@@ -31,7 +31,9 @@
       "coinCard": "Eigenes Listing",
       "exchange": "Börse",
       "fintech": "Fintech",
-      "company": "Unternehmen"
+      "company": "Unternehmen",
+      "product": "Produkt",
+      "class": "Klassencode"
     },
     "machineTranslated": "maschinelle Übersetzung",
     "showOriginal": "Original",
@@ -6480,7 +6482,11 @@
     "service": {
       "heading": "Über diesen Pass",
       "slug": "Pass: {slug}",
-      "level": "Vollständigkeit: {level} · {name}"
+      "level": "Vollständigkeit: {level} · {name}",
+      "trientesId": "Trientes-Nummer: {id}",
+      "tcc": "Trientes-Klassencode: {code}",
+      "gpc": "GS1 GPC: {code}",
+      "unspsc": "UNSPSC: {code}"
     },
     "scope": {
       "here": "Wo wir suchen",
@@ -12693,6 +12699,7 @@
   },
   "mini": {
     "kicker": "Privates Listing",
+    "trientesId": "Listungsnummer: {id}",
     "negotiable": "Preis verhandelbar",
     "quantity": "{qty} {unit} verfügbar",
     "payHint": "Zahlung und Übergabe erfolgen direkt mit dem Verkäufer: Die Plattform nimmt kein Geld an und verwahrt es nicht.",
@@ -12863,6 +12870,7 @@
       "row_empty": "Die Zeile hat weder einen Schlüssel noch einen Namen.",
       "duplicate_in_file": "Der gleiche Schlüssel kommt in dieser Datei doppelt vor.",
       "slug_not_found": "Kein Produktpass mit dieser Nummer.",
+      "trientes_id_invalid": "Die Trientes-Nummer besteht die Prüfziffernkontrolle nicht.",
       "product_unavailable": "Dieser Produktpass nimmt keine Angebote an.",
       "gtin_invalid": "Die Prüfziffer des Barcodes ist ungültig.",
       "gtin_taken_draft": "Dieser Barcode ist in einem Entwurf eines anderen belegt.",
@@ -13161,6 +13169,7 @@
       "limits": "Ratenlimit pro Adresse: {minute} Anfragen pro Minute und {hour} pro Stunde. Jede Antwort trägt x-ratelimit-* Header; eine Ablehnung trägt retry-after. Wenn unser Cache ausfällt, schließen wir nicht ab — Lesen funktioniert weiter.",
       "closed": "Was niemals öffentlich ist: genaue Bestandszahlen (das ist die eigene Angabe des Verkäufers und wir haben sie nicht verifiziert), Namen von Personen, Einkaufspreise, Kaufanfragen und Korrespondenz. Entwürfe, von unseren Moderatoren entfernte Pässe und mit einem anderen zusammengeführte Pässe sind überhaupt nicht auffindbar — die gleiche Regel, die sie aus dem Katalog ausblendet.",
       "socials": "Markenlinks (Website und Social-Seiten) kommen mit dem Pass und in schema.org `sameAs`: Das Netzwerk wird aus der Domain abgeleitet, daher behält ein unbekannter Host seinen eigenen Namen. Sie sind nur lesbar — der Pass selbst wird nicht über die API beschrieben.",
+      "codes": "Jeder Pass enthält trientes_id – unsere Artikelnummer (TRP-0000042-7, die letzte Ziffer ist eine Prüfziffer) – und tcc, den Trientes-Klassencode (G01.001.002: Bereichsbuchstabe, Abschnitt, Richtung, Art). Ein Pass kann über trientes_id adressiert werden, und ?class=G01.001 wählt einen ganzen Bereich über den Anfang seines Codes aus. GS1 GPC und UNSPSC sind in der Rubrik enthalten, wenn ein Bereich sie hat; unsere ist immer vorhanden.",
       "units": "Werte und die Größentabelle liegen im metrischen System vor, so wie der Verkäufer sie eingegeben hat: die angloamerikanische Angabe wird auf unseren Seiten neben der metrischen angezeigt und ist nicht Teil der Antwort — Ihr System weiß, welches System es benötigt."
     },
     "keys": {

@@ -332,7 +332,7 @@ describe("слова", () => {
 
   it("у каждого кода отказа строки есть слова: код без слов выходит на экран кодом", () => {
     const codes = [
-      "row_empty", "duplicate_in_file", "slug_not_found", "product_unavailable", "gtin_invalid",
+      "row_empty", "duplicate_in_file", "slug_not_found", "trientes_id_invalid", "product_unavailable", "gtin_invalid",
       "gtin_taken_draft", "sku_invalid", "attributes_invalid", "name_required", "category_invalid",
       "kind_invalid", "attr_invalid", "language_invalid", "currency_required", "price_invalid",
       "currency_invalid", "unit_invalid", "cashback_invalid", "tax_invalid", "url_invalid",

@@ -74,6 +74,7 @@ GET ${SITE}/api/public/v1/products/<slug>?country=AT&locale=${locale}`}</Code>
         {/* Слайс FB: наружу уходит метрика, пересчёт принадлежит экрану — и портал
             говорит это словами, а не оставляет на догадку. */}
         <p>{t("public.units")}</p>
+        <p>{t("public.codes")}</p>
         <p>{t("public.limits", { minute: PUBLIC_PER_MINUTE, hour: PUBLIC_PER_HOUR })}</p>
         <p>{t("public.closed")}</p>
       </Card>

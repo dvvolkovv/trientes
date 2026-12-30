@@ -31,7 +31,9 @@
       "coinCard": "Listado propio",
       "exchange": "Intercambio",
       "fintech": "Finanzas",
-      "company": "Empresa"
+      "company": "Empresa",
+      "product": "Producto",
+      "class": "Código de clase"
     },
     "machineTranslated": "traducción automática",
     "showOriginal": "original",
@@ -6479,7 +6481,11 @@
     "service": {
       "heading": "Acerca de este pasaporte",
       "slug": "Pasaporte: {slug}",
-      "level": "Nivel de integridad: {level} · {name}"
+      "level": "Nivel de integridad: {level} · {name}",
+      "trientesId": "Número de Trientes: {id}",
+      "tcc": "Código de clase de Trientes: {code}",
+      "gpc": "GS1 GPC: {code}",
+      "unspsc": "UNSPSC: {code}"
     },
     "scope": {
       "here": "Dónde buscamos",
@@ -12692,6 +12698,7 @@
   },
   "mini": {
     "kicker": "Anuncio privado",
+    "trientesId": "Número de listado: {id}",
     "negotiable": "Precio negociable",
     "quantity": "{qty} {unit} disponibles",
     "payHint": "El pago y la entrega se hacen directamente con el vendedor: la plataforma no recibe el dinero ni lo retiene.",
@@ -12862,6 +12869,7 @@
       "row_empty": "La fila no tiene ni clave ni nombre.",
       "duplicate_in_file": "La misma clave aparece dos veces en este archivo.",
       "slug_not_found": "No hay pasaporte con ese número.",
+      "trientes_id_invalid": "El número de Trientes no pasa la comprobación de dígito de control.",
       "product_unavailable": "Ese pasaporte no acepta ofertas.",
       "gtin_invalid": "El código de barras falla su dígito de control.",
       "gtin_taken_draft": "Ese código de barras está en el borrador de otra persona.",
@@ -13160,6 +13168,7 @@
       "limits": "Límite por dirección: {minute} solicitudes por minuto y {hour} por hora. Cada respuesta lleva encabezados x-ratelimit-*; una negativa lleva retry-after. Si nuestro caché cae no cerramos la puerta — la lectura sigue funcionando.",
       "closed": "Lo que nunca es público: cifras exactas de existencias (esa es la cifra del propio vendedor y no la hemos verificado), nombres de personas, precios de compra, solicitudes de compra y correspondencia. Los borradores, los pasaportes retirados por nuestros moderadores y los pasaportes fusionados con otro no se encuentran en absoluto — la misma norma que los oculta del catálogo.",
       "socials": "Los enlaces de marca (sitio web y páginas sociales) vienen con el pasaporte y en schema.org `sameAs`: la red se deriva del dominio, así que un host desconocido mantiene su propio nombre. Son de solo lectura — el propio pasaporte no se escribe a través de la API.",
+      "codes": "Cada pasaporte lleva trientes_id — nuestro número de artículo (TRP-0000042-7, el último dígito es un dígito de control) — y tcc, el código de clase de Trientes (G01.001.002: letra de rama, sección, dirección, tipo). Se puede dirigir un pasaporte por trientes_id, y ?class=G01.001 selecciona toda una rama por el comienzo de su código. GS1 GPC y UNSPSC aparecen en la rúbrica cuando una rama los tiene; el nuestro está ahí siempre.",
       "units": "Los valores y la tabla de tallas vienen en sistema métrico, tal como los ingresó el vendedor: la cifra imperial se muestra en nuestras páginas junto a la métrica y no forma parte de la respuesta — tu sistema sabe qué sistema necesita."
     },
     "keys": {

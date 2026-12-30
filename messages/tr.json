@@ -31,7 +31,9 @@
       "coinCard": "Kendi listelemesi",
       "exchange": "Borsa",
       "fintech": "Fintek",
-      "company": "Şirket"
+      "company": "Şirket",
+      "product": "Ürün",
+      "class": "Sınıf kodu"
     },
     "machineTranslated": "makine çevirisi",
     "showOriginal": "özgün metin",
@@ -6480,7 +6482,11 @@
     "service": {
       "heading": "Bu pasaport hakkında",
       "slug": "Pasaport: {slug}",
-      "level": "Tamamlık: {level} · {name}"
+      "level": "Tamamlık: {level} · {name}",
+      "trientesId": "Trientes numarası: {id}",
+      "tcc": "Trientes sınıf kodu: {code}",
+      "gpc": "GS1 GPC: {code}",
+      "unspsc": "UNSPSC: {code}"
     },
     "scope": {
       "here": "Nerede arıyoruz",
@@ -12693,6 +12699,7 @@
   },
   "mini": {
     "kicker": "Özel ilan",
+    "trientesId": "Listeleme numarası: {id}",
     "negotiable": "Fiyat pazarlığa açık",
     "quantity": "{qty} {unit} mevcut",
     "payHint": "Ödeme ve teslimat doğrudan satıcıyla gerçekleşir: platform parayı almaz ve tutmaz.",
@@ -12863,6 +12870,7 @@
       "row_empty": "Satırda ne anahtar ne de ad var.",
       "duplicate_in_file": "Aynı anahtar bu dosyada iki kez görünüyor.",
       "slug_not_found": "Bu numarayla pasaport yok.",
+      "trientes_id_invalid": "Trientes numarası, kontrol basamağı doğrulamasından geçemedi.",
       "product_unavailable": "Bu pasaport teklif kabul etmiyor.",
       "gtin_invalid": "Barkodun kontrol basamağı hatalı.",
       "gtin_taken_draft": "Bu barkod başkasının taslağında tutuluyor.",
@@ -13161,6 +13169,7 @@
       "limits": "Adres başına hız limiti: dakikada {minute} ve saatte {hour} istek. Her yanıt x-ratelimit-* başlıkları taşır; bir ret yanıtı retry-after taşır. Önbelleğimiz çökerse kapıyı kilitlemeyiz — okuma çalışmaya devam eder.",
       "closed": "Asla herkese açık olmayanlar: kesin stok sayıları (bu satıcının kendi rakamıdır ve biz bunu doğrulamadık), kişilerin adları, satın alma fiyatları, satın alma talepleri ve yazışmalar. Taslaklar, moderatörlerimiz tarafından kaldırılmış pasaportlar ve başka birine birleştirilmiş pasaportlar hiç bulunmaz — onları katalogdan gizleyen aynı kural.",
       "socials": "Marka bağlantıları (web sitesi ve sosyal sayfalar) pasaportla birlikte ve schema.org `sameAs` içinde gelir: ağ alan adından türetilir, bu yüzden bilinmeyen bir host kendi adını korur. Bunlar salt okunurdur — pasaportun kendisi API üzerinden yazılmaz.",
+      "codes": "Her pasaport, trientes_id — bizim ürün numaramızı (TRP-0000042-7, son basamak bir kontrol basamağıdır) — ve tcc, Trientes sınıf kodunu (G01.001.002: dal harfi, bölüm, yön, tür) taşır. Bir pasaporta trientes_id ile ve ?class=G01.001 de kodunun başına göre tüm bir dalı seçerek erişilebilir. Bir dalda bunlar varsa GS1 GPC ve UNSPSC, rubrikte yer alır; bizimki ise her zaman oradadır.",
       "units": "Değerler ve beden tablosu satıcının girdiği gibi metrik sistemdedir: emperyal değer metrik olanın yanında sayfalarımızda gösterilir ve cevabın parçası değildir — sisteminiz hangi sisteme ihtiyaç duyduğunu bilir."
     },
     "keys": {

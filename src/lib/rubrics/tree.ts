@@ -92,6 +92,7 @@ export type RubricRow = {
   naceCode: string | null;
   gpcCode?: string | null;
   unspscCode?: string | null;
+  tccCode?: string | null;
   categoryKey: string | null;
   fieldKeys: string[];
   customFields: unknown;
@@ -110,6 +111,8 @@ export type RubricNode = {
   naceCode: string | null;
   gpcCode: string | null;
   unspscCode: string | null;
+  /** Свой код класса Trientes (слайс JV); ставит система, у старой строки бывает пусто. */
+  tccCode: string | null;
   categoryKey: string | null;
   fieldKeys: string[];
   customFields: CustomRubricField[];
@@ -388,6 +391,7 @@ function toNode(row: RubricRow): RubricNode | null {
     naceCode: row.naceCode,
     gpcCode: row.gpcCode ?? null,
     unspscCode: row.unspscCode ?? null,
+    tccCode: row.tccCode ?? null,
     categoryKey: row.categoryKey,
     fieldKeys: row.fieldKeys.filter(isLibraryField),
     customFields: parseCustomFields(row.customFields) ?? [],

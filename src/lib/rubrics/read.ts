@@ -16,6 +16,7 @@ const SELECT = {
   naceCode: true,
   gpcCode: true,
   unspscCode: true,
+  tccCode: true,
   categoryKey: true,
   fieldKeys: true,
   customFields: true,

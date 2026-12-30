@@ -14,6 +14,7 @@ function product(over: Partial<ProductSource> = {}): ProductSource {
   return {
     id: "p1",
     slug: "tea",
+    trientesNo: 42,
     gtin: "4006381333931",
     name: "Чай зелёный",
     brand: "Zelen",

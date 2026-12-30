@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
 
 type Hit = {
-  kind: "coin" | "coinCard" | "exchange" | "fintech" | "company";
+  kind: "coin" | "coinCard" | "exchange" | "fintech" | "company" | "product" | "class";
   id: string;
   title: string;
   subtitle: string | null;

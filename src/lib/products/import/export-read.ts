@@ -6,6 +6,8 @@
  * «что считается нашей номенклатурой» появился бы второй автор, и файл с экрана разошёлся
  * бы с ответом учётной системе (правило BI, урок BX).
  */
+import { productTcc } from "@/lib/classification/tcc";
+import { readTccMap } from "@/lib/classification/where";
 import { prisma } from "@/lib/prisma";
 import { cleanAttributes } from "@/lib/products/rules";
 import type { ExportSource } from "@/lib/products/import/export";
@@ -34,6 +36,9 @@ export async function readCompanyCatalogue(companyId: string, take = MAX_IMPORT_
     select: {
       id: true,
       slug: true,
+      trientesNo: true,
+      rubricId: true,
+      rubricStyleIds: true,
       gtin: true,
       name: true,
       kind: true,
@@ -65,11 +70,14 @@ export async function readCompanyCatalogue(companyId: string, take = MAX_IMPORT_
     },
   });
 
+  const tccMap = products.length ? await readTccMap() : new Map();
   return products.map((p) => {
     const offer = p.offers[0];
     return {
       id: p.id,
       slug: p.slug,
+      trientesNo: p.trientesNo,
+      tcc: productTcc(p.rubricId, p.rubricStyleIds, p.category, tccMap),
       gtin: p.gtin,
       name: p.name,
       kind: p.kind,

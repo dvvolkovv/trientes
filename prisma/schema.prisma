@@ -1541,7 +1541,7 @@ model Company {
   AmlSignal              AmlSignal[]
   payoutChanges          PayoutChange[]
   rubricProposalSupports RubricProposalSupport[]
-  shopGroups ShopGroup[]
+  shopGroups             ShopGroup[]
 
   @@index([ownerUserId])
   @@index([status, createdAt])
@@ -3154,12 +3154,15 @@ enum ProductKind {
 }
 
 model Product {
-  id        String          @id @default(cuid())
-  writeOffs StockWriteOff[]
-  slug      String          @unique
+  id         String          @id @default(cuid())
+  writeOffs  StockWriteOff[]
+  slug       String          @unique
+  /// Номер позиции Trientes (слайс JV): сквозной, наружу `TRP-0000042-7` с контрольной
+  /// цифрой Луна. Класса в себе не несёт — перенос в другую ветку его не меняет.
+  trientesNo Int             @unique @default(autoincrement())
   /// EAN-13 или EAN-8 с проверенной контрольной цифрой (`parseGtin`). Null — товар без
   /// упаковки: услуга, развес, ручная работа.
-  gtin      String?         @unique
+  gtin       String?         @unique
 
   /// Тип позиции. Умолчание — товар: все паспорта, заведённые до слайса DG, описывают
   /// вещь в штуках, и переносить их в другой тип значило бы угадывать за продавца.
@@ -3415,7 +3418,7 @@ model Product {
   priceRequests          PriceRequest[]
   imageJobs              ProductImageJob[]
   rubricProposalSupports RubricProposalSupport[]
-  shopGroupItems ShopGroupItem[]
+  shopGroupItems         ShopGroupItem[]
 
   @@index([category, createdAt])
   @@index([ownerCompanyId])
@@ -3472,6 +3475,10 @@ model Rubric {
   /// ближайший вверх по дереву — код сегмента у раздела описывает всё под ним.
   gpcCode    String?
   unspscCode String?
+  /// Свой код класса Trientes (TCC, слайс JV): буква ветки + раздел, направление и вид —
+  /// `G05012003`. Ставит система, не меняется никогда и не переиспользуется (счётчик
+  /// `TccCounter`), у архивной ветки остаётся.
+  tccCode    String? @unique
 
   /// Категория каталога, которую подставляет выбор направления: второй оси у каталога не
   /// появляется, рубрика — уточнение внутри категории. У раздела и стиля пусто.
@@ -7372,6 +7379,8 @@ enum ProductImageVerdict {
 /// проверкой в запросе, а не прогоном (правило AS о праве с истёкшим сроком).
 model MiniPassport {
   id           String @id @default(cuid())
+  /// Номер объявления Trientes (слайс JV): `TRM-0000007-3`.
+  trientesNo   Int    @unique @default(autoincrement())
   authorUserId String
   author       User   @relation("MiniPassportAuthor", fields: [authorUserId], references: [id], onDelete: Cascade)
 
@@ -9417,7 +9426,6 @@ model LifeHidden {
   @@unique([userId, kind, refId])
 }
 
-
 enum ShopGroupKind {
   MANUAL
   RULE
@@ -9451,4 +9459,12 @@ model ShopGroupItem {
 
   @@id([groupId, productId])
   @@index([productId])
+}
+
+/// Счётчики кода класса TCC (слайс JV): ключ — `SECTION:G`, `SECTION:S` или id родителя.
+/// Номер выдаётся следующим и не возвращается даже при удалении ветки — код не
+/// переиспользуется, иначе чужая система разложила бы новую ветку как старую.
+model TccCounter {
+  key  String @id
+  last Int    @default(0)
 }

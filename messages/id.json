@@ -31,7 +31,9 @@
       "coinCard": "Listing mandiri",
       "exchange": "Bursa",
       "fintech": "Fintech",
-      "company": "Perusahaan"
+      "company": "Perusahaan",
+      "product": "Produk",
+      "class": "Kode kelas"
     },
     "machineTranslated": "terjemahan mesin",
     "showOriginal": "asli",
@@ -6480,7 +6482,11 @@
     "service": {
       "heading": "Tentang paspor ini",
       "slug": "Paspor: {slug}",
-      "level": "Kelengkapan: {level} · {name}"
+      "level": "Kelengkapan: {level} · {name}",
+      "trientesId": "Nomor Trientes: {id}",
+      "tcc": "Kode kelas Trientes: {code}",
+      "gpc": "GS1 GPC: {code}",
+      "unspsc": "UNSPSC: {code}"
     },
     "scope": {
       "here": "Di mana kami mencari",
@@ -12693,6 +12699,7 @@
   },
   "mini": {
     "kicker": "Pencatatan pribadi",
+    "trientesId": "Nomor pencatatan: {id}",
     "negotiable": "Harga bisa nego",
     "quantity": "{qty} {unit} tersedia",
     "payHint": "Pembayaran dan penyerahan dilakukan langsung dengan penjual: platform tidak menerima dan tidak menyimpan uangnya.",
@@ -12863,6 +12870,7 @@
       "row_empty": "Baris tidak memiliki key maupun nama.",
       "duplicate_in_file": "Key yang sama muncul dua kali dalam file ini.",
       "slug_not_found": "Tidak ada paspor dengan nomor tersebut.",
+      "trientes_id_invalid": "Nomor Trientes tidak lolos pemeriksaan digit cek.",
       "product_unavailable": "Paspor tersebut tidak menerima penawaran.",
       "gtin_invalid": "Barcode gagal pada digit ceknya.",
       "gtin_taken_draft": "Barcode tersebut dipegang oleh draft milik orang lain.",
@@ -13161,6 +13169,7 @@
       "limits": "Batas frekuensi per alamat: {minute} permintaan per menit dan {hour} per jam. Setiap jawaban memuat header x-ratelimit-*; penolakan memuat retry-after. Jika cache kami mati kami tidak mengunci pintu — pembacaan tetap berjalan.",
       "closed": "Yang tidak pernah publik: angka stok yang tepat (itu adalah angka milik penjual dan kami tidak memverifikasinya), nama orang, harga pembelian, permintaan pembelian dan korespondensi. Draf, paspor yang dihapus oleh moderator kami dan paspor yang digabungkan ke paspor lain sama sekali tidak ditemukan — aturan yang sama yang menyembunyikan mereka dari katalog.",
       "socials": "Tautan merek (situs web dan halaman sosial) datang bersama paspor dan di schema.org `sameAs`: jejaring diturunkan dari domain, jadi host yang tidak dikenal mempertahankan namanya sendiri. Mereka hanya-baca — paspor itu sendiri tidak dapat ditulis melalui API.",
+      "codes": "Setiap paspor memiliki trientes_id — nomor item kami (TRP-0000042-7, digit terakhir adalah digit cek) — dan tcc, kode kelas Trientes (G01.001.002: huruf cabang, seksi, arah, jenis). Sebuah paspor dapat diakses dengan trientes_id, dan ?class=G01.001 memilih seluruh cabang berdasarkan awal kodenya. GS1 GPC dan UNSPSC muncul di rubrik ketika sebuah cabang memilikinya; milik kami selalu ada.",
       "units": "Nilai dan tabel ukuran menggunakan metrik, seperti yang dimasukkan penjual: angka imperial ditampilkan di halaman kami di sebelah angka metrik dan bukan bagian dari jawaban — sistem Anda tahu sistem mana yang dibutuhkan."
     },
     "keys": {

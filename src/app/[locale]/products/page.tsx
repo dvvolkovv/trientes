@@ -161,11 +161,12 @@ export default async function ProductCatalog({
     city,
     branch: effectiveBranch,
     section: effectiveSection,
+    classCode: one(sp.class) || null,
   });
   const ratings = await readReviewSummaries(rows.map((r) => r.id));
   // Сколько того же самого нашлось бы по всему миру: страновой отбор прячет позиции без
   // продавца в этой стране, и выход из пустого экрана должен быть виден (правило BK).
-  const worldTotal = country ? (await readCatalog({ q, rubric: rubricFilter, filters, branch: effectiveBranch, section: effectiveSection, page: 1 })).total : total;
+  const worldTotal = country ? (await readCatalog({ q, rubric: rubricFilter, filters, branch: effectiveBranch, section: effectiveSection, classCode: one(sp.class) || null, page: 1 })).total : total;
 
   const query = (next: Record<string, string | number | null>) => {
     const u = new URLSearchParams();

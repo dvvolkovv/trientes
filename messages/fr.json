@@ -31,7 +31,9 @@
       "coinCard": "Listing propre",
       "exchange": "Plateforme",
       "fintech": "Fintech",
-      "company": "Entreprise"
+      "company": "Entreprise",
+      "product": "Produit",
+      "class": "Code de classe"
     },
     "machineTranslated": "traduction automatique",
     "showOriginal": "d'origine",
@@ -6480,7 +6482,11 @@
     "service": {
       "heading": "À propos de ce passeport",
       "slug": "Passeport : {slug}",
-      "level": "Niveau de complétude : {level} · {name}"
+      "level": "Niveau de complétude : {level} · {name}",
+      "trientesId": "Numéro Trientes : {id}",
+      "tcc": "Code de classe Trientes : {code}",
+      "gpc": "GS1 GPC : {code}",
+      "unspsc": "UNSPSC : {code}"
     },
     "scope": {
       "here": "Où nous cherchons",
@@ -12693,6 +12699,7 @@
   },
   "mini": {
     "kicker": "Annonce privée",
+    "trientesId": "Numéro d’inscription : {id}",
     "negotiable": "Prix négociable",
     "quantity": "{qty} {unit} disponibles",
     "payHint": "Paiement et remise s'effectuent directement avec le vendeur : la plateforme ne prend pas l'argent et ne le conserve pas.",
@@ -12863,6 +12870,7 @@
       "row_empty": "La ligne n'a ni clé ni nom.",
       "duplicate_in_file": "La même clé apparaît deux fois dans ce fichier.",
       "slug_not_found": "Aucun passeport avec ce numéro.",
+      "trientes_id_invalid": "Le numéro Trientes échoue à sa clé de contrôle.",
       "product_unavailable": "Ce passeport n'accepte pas les offres.",
       "gtin_invalid": "Le code-barres ne passe pas la vérification du chiffre de contrôle.",
       "gtin_taken_draft": "Ce code-barres est réservé par le brouillon de quelqu'un d'autre.",
@@ -13161,6 +13169,7 @@
       "limits": "Limite de débit par adresse : {minute} requêtes par minute et {hour} par heure. Chaque réponse porte des en-têtes x-ratelimit-* ; un refus porte retry-after. Si notre cache est en panne nous ne fermons pas la porte — la lecture continue de fonctionner.",
       "closed": "Ce qui n'est jamais public : les chiffres exacts de stock (c'est le propre chiffre du vendeur et nous ne l'avons pas vérifié), les noms des personnes, les prix d'achat, les demandes d'achat et la correspondance. Les brouillons, les passeports retirés par nos modérateurs et les passeports fusionnés dans un autre ne se trouvent pas du tout — la même règle qui les masque du catalogue.",
       "socials": "Les liens de marque (site web et pages sociales) accompagnent le passeport et figurent dans schema.org `sameAs` : le réseau est déduit du domaine, donc un hôte inconnu conserve son propre nom. Ils sont en lecture seule — le passeport lui-même n’est pas écrit via l’API.",
+      "codes": "Chaque passeport porte trientes_id — notre numéro d’article (TRP-0000042-7, le dernier chiffre est une clé de contrôle) — et tcc, le code de classe Trientes (G01.001.002 : lettre de branche, section, direction, type). Un passeport peut être adressé par trientes_id, et ?class=G01.001 sélectionne toute une branche par le début de son code. GS1 GPC et UNSPSC figurent dans la rubrique lorsqu’une branche les possède ; le nôtre y est toujours.",
       "units": "Les valeurs et la grille des tailles sont fournies en métrique, telles que saisies par le vendeur : la mesure impériale est affichée sur nos pages à côté de la métrique et ne fait pas partie de la réponse — votre système sait quel système il lui faut."
     },
     "keys": {

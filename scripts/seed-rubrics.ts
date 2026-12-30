@@ -11,6 +11,7 @@
  *   npx tsx scripts/seed-rubrics.ts --dump     что лежит в справочнике
  */
 import { prisma } from "../src/lib/prisma";
+import { ensureRubricTcc } from "../src/lib/classification/assign";
 import { rubricName, type RubricFormat } from "../src/lib/rubrics/tree";
 
 type Dir = {
@@ -280,6 +281,8 @@ async function upsert(
     create: { slug, ...data },
     select: { id: true },
   });
+  // Код TCC выдаётся той же дверью, что экран справочника (слайс JV).
+  await ensureRubricTcc(row.id);
   return row.id;
 }
 

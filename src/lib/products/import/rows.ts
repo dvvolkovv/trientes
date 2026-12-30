@@ -9,6 +9,7 @@
  * загружает файл снова (правило AS).
  */
 import { parseGtin } from "@/lib/products/gtin";
+import { parseTrientesNo } from "@/lib/classification/tcc";
 import { kindSpec } from "@/lib/products/kinds";
 import {
   parseStockVisibility,
@@ -23,7 +24,7 @@ export const MAX_IMPORT_ROWS = 2000;
 export const MAX_IMPORT_BYTES = 512 * 1024;
 export const MAX_SKU_CHARS = 64;
 
-export type RowKeys = { slug: string | null; gtin: string | null; sku: string | null };
+export type RowKeys = { slug: string | null; gtin: string | null; sku: string | null; trientesNo?: number | null };
 
 export type ReadRow = {
   keys: RowKeys;
@@ -72,6 +73,14 @@ export function readRow(rec: Record<ImportColumn, string>): ReadRow {
   const keys: RowKeys = { slug: rec.product_slug.trim() || null, gtin: null, sku: null };
   const name = rec.name.trim();
 
+  if (rec.trientes_id.trim()) {
+    const no = parseTrientesNo(rec.trientes_id);
+    // Контрольная цифра не сошлась — отказ вслух: опечатка в номере иначе подключила бы
+    // предложение к чужому паспорту.
+    if (!no || no === "bad_check" || no.kind !== "P") return emptyFail(keys, "trientes_id_invalid");
+    keys.trientesNo = no.n;
+  }
+
   if (rec.gtin.trim()) {
     const gtin = parseGtin(rec.gtin);
     // Негодная контрольная цифра — отказ вслух: молча обнулив код, мы завели бы
@@ -87,7 +96,7 @@ export function readRow(rec: Record<ImportColumn, string>): ReadRow {
   }
 
   // Строка без ключа и без имени — пустая строка таблицы, а не позиция.
-  if (!keys.slug && !keys.gtin && !keys.sku && !name) return emptyFail(keys, "row_empty");
+  if (!keys.slug && !keys.trientesNo && !keys.gtin && !keys.sku && !name) return emptyFail(keys, "row_empty");
 
   const attributes = decodeAttributes(rec.attributes);
   if (attributes === null) return emptyFail(keys, "attributes_invalid");

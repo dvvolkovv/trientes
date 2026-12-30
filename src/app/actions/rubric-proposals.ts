@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
+import { ensureRubricTccSafe } from "@/lib/classification/assign";
 import { requireOwner } from "@/lib/authz/guard";
 import { logAdminAction } from "@/lib/admin/audit";
 import { canWrite, editorCompany } from "@/lib/products/editor-company";
@@ -149,6 +150,7 @@ export async function approveRubricProposal(
     select: { id: true },
   });
 
+  await ensureRubricTccSafe(rubric.id);
   const moved = await movePassports(proposal.supports, rubric.id, parsed.data.level, parent!.id, parsed.data.categoryKey, parent!.branch, admin.userId);
 
   await prisma.rubricProposal.update({
