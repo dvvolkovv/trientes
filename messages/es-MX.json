@@ -2531,7 +2531,8 @@
       "staff": "Personal y contratos",
       "timesheet": "Parte de horas y devengos",
       "returns": "Devoluciones",
-      "certificates": "Certificados de regalo"
+      "certificates": "Certificados de regalo",
+      "shopGroups": "Grupos de tienda"
     },
     "tileUnit": {
       "points": "{count} en el mapa",
@@ -2566,7 +2567,8 @@
       "staff": "contratos en vigor",
       "timesheet": "personas este mes",
       "returns": "esperando respuesta",
-      "certificates": "activos"
+      "certificates": "activos",
+      "shopGroups": "grupos: {count}"
     },
     "tileEmpty": "nada todavía",
     "tileBadge": {
@@ -9079,7 +9081,9 @@
       "CERTIFICATE_CANCELLED": "Certificado de regalo cancelado",
       "WRITE_OFF_CREATED": "Acta de baja emitida",
       "WRITE_OFF_APPROVED": "Acta de baja aprobada",
-      "WRITE_OFF_REJECTED": "Acta de baja rechazada"
+      "WRITE_OFF_REJECTED": "Acta de baja rechazada",
+      "SHOP_GROUP_SAVED": "Grupo de tienda guardado",
+      "SHOP_GROUP_DELETED": "Grupo de tienda eliminado"
     },
     "platformActor": "Decisión de Trientes"
   },
@@ -10947,7 +10951,9 @@
     "nav": "Mapa",
     "card": "Tarjeta",
     "showcase": "Escaparate",
-    "empty": "Aquí aún no hay nada en venta."
+    "empty": "Aquí aún no hay nada en venta.",
+    "shelves": "Estantes de la tienda",
+    "shelfAll": "Todo"
   },
   "companyShare": {
     "share": "Compartir",
@@ -15334,6 +15340,12 @@
         "s1": "Enciende la sección: no se registra nada hasta que lo hagas.",
         "s2": "Pulsa «Estoy aquí» para marcar un lugar y añadir una nota por texto o voz.",
         "s3": "Explora los días en el mapa y en el feed, oculta cualquier evento o desactiva la sección para borrar tus marcas."
+      },
+      "co-shop-groups": {
+        "why": "Estantes de la página de tu propia tienda: \"Novedades de diciembre\", \"Regalos por menos de 30 €\". Solo tu página los muestra; el catálogo de Trientes lee la rama del árbol del artículo, no tus grupos.",
+        "s1": "Crea un grupo y ponle un nombre corto.",
+        "s2": "Marca los artículos a mano o establece una regla: precio hasta, rama, grupo de catálogo, país de origen, en stock.",
+        "s3": "Pon los grupos en orden: los compradores los ven como estantes en la parte superior de tu escaparate."
       }
     }
   },
@@ -16204,6 +16216,69 @@
       "period_closed": "El mes de este acta está cerrado en contabilidad: la decisión lo cambiaría.",
       "not_found": "El acta no se encuentra.",
       "unauth": "Vuelve a iniciar sesión."
+    }
+  },
+  "cabinetShopGroups": {
+    "title": "Grupos de tienda",
+    "subtitle": "Estos son los estantes de tu escaparate. Solo tu página y tu tienda online los muestran. No hay moderación, y el catálogo de Trientes no los lee: para el catálogo un artículo tiene su propia rama del árbol.",
+    "empty": "Todavía no hay grupos.",
+    "new": "Nuevo grupo",
+    "name": "Nombre del grupo",
+    "namePlaceholder": "Por ejemplo, Novedades de diciembre",
+    "kindManual": "Seleccionado a mano",
+    "kindManualHint": "Tú mismo marcas los artículos.",
+    "kindRule": "Por regla",
+    "kindRuleHint": "Los artículos que cumplen las condiciones se añaden solos.",
+    "pickItems": "Artículos en el grupo",
+    "noOffers": "Aún no tienes nada en venta: un grupo muestra tus artículos con tu precio.",
+    "hiddenSelected": "También en el grupo, no a la venta ahora mismo: {count}. Se quedan en él.",
+    "ruleHint": "Un artículo se añade cuando cumple todas las condiciones que fijes. Deja un campo vacío para omitirlo.",
+    "ruleLive": "La regla se comprueba en cada visita: un nuevo artículo que encaje se añadirá solo, y uno que ya no encaje saldrá.",
+    "priceMax": "Precio hasta",
+    "currency": "Moneda",
+    "rubric": "Rama del árbol",
+    "category": "Grupo de catálogo",
+    "origin": "País de origen",
+    "inStock": "Solo lo que esté en stock (los servicios siempre pasan: no tienen stock)",
+    "any": "Cualquiera",
+    "preview": "Encaja ahora: {count}",
+    "previewNone": "Pon nombre al grupo y establece al menos una condición o un artículo.",
+    "itemsCount": "artículos: {count}",
+    "hiddenEmpty": "Ahora mismo nada encaja, así que los compradores no ven este estante.",
+    "ruleBroken": "No se puede leer la regla: edita el grupo",
+    "condPrice": "hasta {price}",
+    "condRubricGone": "rama eliminada",
+    "condCountry": "país de origen: {country}",
+    "condInStock": "en stock",
+    "save": "Guardar el grupo",
+    "create": "Crear el grupo",
+    "cancel": "Cancelar",
+    "edit": "Editar",
+    "up": "Subir",
+    "down": "Bajar",
+    "delete": "Eliminar el grupo",
+    "deleteConfirm": "Pulsa de nuevo para eliminar",
+    "readOnly": "Puedes ver las grupos, pero para editarlas necesitas el derecho a editar artículos.",
+    "showcaseNote": "Los compradores ven las grupos como estantes en la parte superior de tu escaparate.",
+    "openShowcase": "Abrir el escaparate",
+    "error": {
+      "unauth": "Vuelve a iniciar sesión.",
+      "forbidden": "No tienes derecho a editar artículos aquí, o la empresa no está listada.",
+      "not_found": "Este grupo ya no existe.",
+      "too_many": "Una empresa puede tener hasta 30 grupos.",
+      "name_short": "El nombre es demasiado corto.",
+      "name_long": "El nombre es demasiado largo: hasta 40 caracteres.",
+      "name_link": "Elimina el enlace del nombre: los compradores lo ven en tu página.",
+      "kind_invalid": "Elige cómo se rellena el grupo.",
+      "rule_empty": "Configura al menos una condición.",
+      "price_invalid": "Introduce el precio como número, por ejemplo 30 o 29.90.",
+      "currency_invalid": "Elige una moneda para el precio.",
+      "category_invalid": "Elige un grupo de catálogo de la lista.",
+      "country_invalid": "Elige un país de la lista.",
+      "rubric_invalid": "Esta rama del árbol no existe.",
+      "items_empty": "Marca al menos uno de tus artículos.",
+      "items_too_many": "Un grupo seleccionado a mano contiene hasta 200 artículos.",
+      "cannot_move": "El grupo ya está en el borde."
     }
   }
 }

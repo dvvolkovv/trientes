@@ -2531,7 +2531,8 @@
       "staff": "Zamestnanci a zmluvy",
       "timesheet": "Dochádzka a mzdy",
       "returns": "Vrátenia",
-      "certificates": "Darčekové poukazy"
+      "certificates": "Darčekové poukazy",
+      "shopGroups": "Skupiny v obchode"
     },
     "tileUnit": {
       "points": "{count} na mape",
@@ -2566,7 +2567,8 @@
       "staff": "platných zmlúv",
       "timesheet": "ľudí tento mesiac",
       "returns": "čaká sa na odpoveď",
-      "certificates": "aktívny"
+      "certificates": "aktívny",
+      "shopGroups": "skupiny: {count}"
     },
     "tileEmpty": "zatiaľ nič",
     "tileBadge": {
@@ -9080,7 +9082,9 @@
       "CERTIFICATE_CANCELLED": "Zrušený darčekový poukaz",
       "WRITE_OFF_CREATED": "Inventúrny odpis vystavený",
       "WRITE_OFF_APPROVED": "Inventúrny odpis schválený",
-      "WRITE_OFF_REJECTED": "Inventúrny odpis zamietnutý"
+      "WRITE_OFF_REJECTED": "Inventúrny odpis zamietnutý",
+      "SHOP_GROUP_SAVED": "Skupina v obchode uložená",
+      "SHOP_GROUP_DELETED": "Skupina v obchode odstránená"
     },
     "platformActor": "Rozhodnutie Trientes"
   },
@@ -10948,7 +10952,9 @@
     "nav": "Mapa",
     "card": "Karta",
     "showcase": "Vitrína",
-    "empty": "Zatiaľ sa tu nič nepredáva."
+    "empty": "Zatiaľ sa tu nič nepredáva.",
+    "shelves": "Poličky obchodu",
+    "shelfAll": "Všetko"
   },
   "companyShare": {
     "share": "Zdieľať",
@@ -15336,6 +15342,12 @@
         "s1": "Zapnite túto sekciu — dovtedy sa nič nezaznamenáva.",
         "s2": "Stlačte „Som tu“, označte miesto a pridajte poznámku textom alebo hlasom.",
         "s3": "Prehliadajte dni na mape a vo feede, skryte ľubovoľnú udalosť alebo sekciu vypnite, aby ste vymazali svoje stopy."
+      },
+      "co-shop-groups": {
+        "why": "Poličky na vašej vlastnej stránke obchodu: „Novinky v decembri“, „Darčeky do 30 €“. Zobrazujú sa len na vašej stránke; katalóg Trientes číta vetvu stromu položky, nie vaše skupiny.",
+        "s1": "Vytvorte skupinu a dajte jej krátky názov.",
+        "s2": "Zaškrtnite položky ručne alebo nastavte pravidlo: cena do, vetva, skupina v katalógu, krajina pôvodu, na sklade.",
+        "s3": "Usporiadajte skupiny — kupujúci ich uvidia ako poličky v hornej časti vašej výkladnej skrine."
       }
     }
   },
@@ -16206,6 +16218,69 @@
       "period_closed": "Mesiac tohto dokladu je v účtovníctve uzavretý — rozhodnutie by ho zmenilo.",
       "not_found": "Doklad sa nenašiel.",
       "unauth": "Prihláste sa znova."
+    }
+  },
+  "cabinetShopGroups": {
+    "title": "Skupiny v obchode",
+    "subtitle": "Toto sú poličky vašej výkladnej skrine. Zobrazujú sa len na vašej stránke a vo vašom online obchode. Nie je tu žiadna moderácia a katalóg Trientes ich nečíta — pre katalóg má položka vlastnú vetvu stromu.",
+    "empty": "Zatiaľ žiadne skupiny.",
+    "new": "Nová skupina",
+    "name": "Názov skupiny",
+    "namePlaceholder": "Napríklad Novinky v decembri",
+    "kindManual": "Ručný výber",
+    "kindManualHint": "Položky zaškrtávate sami.",
+    "kindRule": "Podľa pravidla",
+    "kindRuleHint": "Položky, ktoré spĺňajú podmienky, sa pripoja samy.",
+    "pickItems": "Položky v skupine",
+    "noOffers": "Zatiaľ nič nepredávate: skupina zobrazuje vaše položky s vašou cenou.",
+    "hiddenSelected": "Tiež v skupine, momentálne nie v predaji: {count}. V skupine zostávajú.",
+    "ruleHint": "Položka sa pripojí, keď spĺňa každú podmienku, ktorú nastavíte. Pole nechajte prázdne, ak ho chcete preskočiť.",
+    "ruleLive": "Pravidlo sa kontroluje pri každej návšteve: nová položka, ktorá vyhovuje, sa pripojí sama a položka, ktorá už nevyhovuje, odíde.",
+    "priceMax": "Cena do",
+    "currency": "Mena",
+    "rubric": "Vetva stromu",
+    "category": "Skupina v katalógu",
+    "origin": "Krajina pôvodu",
+    "inStock": "Len to, čo je na sklade (služby vždy prejdú — nemajú sklad)",
+    "any": "Nezáleží",
+    "preview": "Teraz vyhovuje: {count}",
+    "previewNone": "Pomenujte skupinu a nastavte aspoň jednu podmienku alebo položku.",
+    "itemsCount": "položky: {count}",
+    "hiddenEmpty": "Momentálne nič nevyhovuje, takže kupujúci túto poličku nevidia.",
+    "ruleBroken": "Pravidlo sa nedá prečítať — upravte skupinu",
+    "condPrice": "do {price}",
+    "condRubricGone": "vetva odstránená",
+    "condCountry": "krajina pôvodu: {country}",
+    "condInStock": "na sklade",
+    "save": "Uložiť skupinu",
+    "create": "Vytvoriť skupinu",
+    "cancel": "Zrušiť",
+    "edit": "Upraviť",
+    "up": "Hore",
+    "down": "Dole",
+    "delete": "Vymazať skupinu",
+    "deleteConfirm": "Stlačte znova na vymazanie",
+    "readOnly": "Môžete vidieť skupiny, ale na ich úpravu potrebujete právo upravovať položky.",
+    "showcaseNote": "Kupujúci vidia skupiny ako police v hornej časti vašej výkladu.",
+    "openShowcase": "Otvoriť výklad",
+    "error": {
+      "unauth": "Prihláste sa znova.",
+      "forbidden": "Nemáte právo tu upravovať položky alebo firma nie je zaradená.",
+      "not_found": "Táto skupina už neexistuje.",
+      "too_many": "Firma môže mať najviac 30 skupín.",
+      "name_short": "Názov je príliš krátky.",
+      "name_long": "Názov je príliš dlhý — najviac 40 znakov.",
+      "name_link": "Odstráňte odkaz z názvu: kupujúci ho vidia na vašej stránke.",
+      "kind_invalid": "Vyberte, ako sa skupina napĺňa.",
+      "rule_empty": "Nastavte aspoň jednu podmienku.",
+      "price_invalid": "Zadajte cenu ako číslo, napríklad 30 alebo 29,90.",
+      "currency_invalid": "Vyberte menu ceny.",
+      "category_invalid": "Vyberte skupinu katalógu zo zoznamu.",
+      "country_invalid": "Vyberte krajinu zo zoznamu.",
+      "rubric_invalid": "Táto vetva stromu neexistuje.",
+      "items_empty": "Zaškrtnite aspoň jednu zo svojich položiek.",
+      "items_too_many": "Ručne vybraná skupina môže obsahovať najviac 200 položiek.",
+      "cannot_move": "Skupina je už na okraji."
     }
   }
 }

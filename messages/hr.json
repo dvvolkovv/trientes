@@ -2531,7 +2531,8 @@
       "staff": "Osoblje i ugovori",
       "timesheet": "Evidencija radnog vremena i obračuni",
       "returns": "Povrati",
-      "certificates": "Poklon bonovi"
+      "certificates": "Poklon bonovi",
+      "shopGroups": "Grupe trgovine"
     },
     "tileUnit": {
       "points": "{count} na karti",
@@ -2566,7 +2567,8 @@
       "staff": "ugovori na snazi",
       "timesheet": "osoba ovaj mjesec",
       "returns": "čeka se odgovor",
-      "certificates": "aktivnih"
+      "certificates": "aktivnih",
+      "shopGroups": "grupe: {count}"
     },
     "tileEmpty": "još ništa",
     "tileBadge": {
@@ -9080,7 +9082,9 @@
       "CERTIFICATE_CANCELLED": "Poništavanje poklon bona",
       "WRITE_OFF_CREATED": "Sastavljena odluka o otpisu",
       "WRITE_OFF_APPROVED": "Odobrena odluka o otpisu",
-      "WRITE_OFF_REJECTED": "Odbijena odluka o otpisu"
+      "WRITE_OFF_REJECTED": "Odbijena odluka o otpisu",
+      "SHOP_GROUP_SAVED": "Grupa trgovine je spremljena",
+      "SHOP_GROUP_DELETED": "Grupa trgovine je izbrisana"
     },
     "platformActor": "Odluka Trientesa"
   },
@@ -10948,7 +10952,9 @@
     "nav": "Karta",
     "card": "Kartica",
     "showcase": "Izlog",
-    "empty": "Ovdje još ništa nije na prodaju."
+    "empty": "Ovdje još ništa nije na prodaju.",
+    "shelves": "Police trgovine",
+    "shelfAll": "Sve"
   },
   "companyShare": {
     "share": "Podijeliti",
@@ -15336,6 +15342,12 @@
         "s1": "Uključiti odjeljak — ništa se ne bilježi dok to ne učinite.",
         "s2": "Pritisnuti \"Ovdje sam\" za označavanje mjesta, dodati bilješku tekstom ili glasom.",
         "s3": "Pregledavati dane na karti i u feedu, sakriti bilo koji događaj ili isključiti odjeljak kako biste izbrisali svoje oznake."
+      },
+      "co-shop-groups": {
+        "why": "Police na vlastitoj stranici trgovine: \"Novo u prosincu\", \"Pokloni do 30 €\". Prikazuju se samo na vašoj stranici; katalog Trientes čita granu stabla stavke, a ne vaše grupe.",
+        "s1": "Stvoriti grupu i dati joj kratko ime.",
+        "s2": "Ručno označiti stavke ili postaviti pravilo: cijena do, grana, kataloška grupa, zemlja podrijetla, na zalihi.",
+        "s3": "Posložiti grupe redoslijedom — kupci ih vide kao police na vrhu vaše izložbe."
       }
     }
   },
@@ -16206,6 +16218,69 @@
       "period_closed": "Mjesec ovog akta je zatvoren u računovodstvu — odluka bi ga promijenila.",
       "not_found": "Akt nije pronađen.",
       "unauth": "Prijavite se ponovno."
+    }
+  },
+  "cabinetShopGroups": {
+    "title": "Grupe trgovine",
+    "subtitle": "To su police vaše izložbe. Prikazuju se samo na vašoj stranici i u vašoj internetskoj trgovini. Nema moderiranja, a katalog Trientes ih ne čita — za katalog stavka ima vlastitu granu stabla.",
+    "empty": "Još nema grupa.",
+    "new": "Nova grupa",
+    "name": "Naziv grupe",
+    "namePlaceholder": "Na primjer, Novo u prosincu",
+    "kindManual": "Ručno odabrano",
+    "kindManualHint": "Stavke označujete sami.",
+    "kindRule": "Prema pravilu",
+    "kindRuleHint": "Stavke koje zadovoljavaju uvjete pridružuju se same.",
+    "pickItems": "Stavke u grupi",
+    "noOffers": "Još nemate ništa u prodaji: grupa prikazuje vaše stavke s vašom cijenom.",
+    "hiddenSelected": "Također u grupi, trenutačno nisu u prodaji: {count}. Ostaju u njoj.",
+    "ruleHint": "Stavka se pridružuje kada zadovolji svaki postavljeni uvjet. Ostaviti polje prazno da ga preskočite.",
+    "ruleLive": "Pravilo se provjerava pri svakom posjetu: nova stavka koja odgovara uvjetima pridružit će se sama, a ona koja više ne odgovara izaći će.",
+    "priceMax": "Cijena do",
+    "currency": "Valuta",
+    "rubric": "Grana stabla",
+    "category": "Kataloška grupa",
+    "origin": "Zemlja podrijetla",
+    "inStock": "Samo ono što je na zalihi (usluge uvijek prolaze — one nemaju zalihu)",
+    "any": "Bilo koja",
+    "preview": "Sada odgovara: {count}",
+    "previewNone": "Imenujte grupu i postavite barem jedan uvjet ili stavku.",
+    "itemsCount": "stavke: {count}",
+    "hiddenEmpty": "Trenutačno ništa ne odgovara, pa kupci ne vide ovu policu.",
+    "ruleBroken": "Pravilo se ne može pročitati — uredite grupu",
+    "condPrice": "do {price}",
+    "condRubricGone": "grana uklonjena",
+    "condCountry": "zemlja podrijetla: {country}",
+    "condInStock": "na zalihi",
+    "save": "Spremiti grupu",
+    "create": "Stvoriti grupu",
+    "cancel": "Odustati",
+    "edit": "Urediti",
+    "up": "Gore",
+    "down": "Dolje",
+    "delete": "Izbrisati grupu",
+    "deleteConfirm": "Pritisnuti ponovno za brisanje",
+    "readOnly": "Možete vidjeti grupe, ali za njihovo uređivanje trebate pravo uređivanja artikala.",
+    "showcaseNote": "Kupci vide grupe kao police na vrhu vašeg izloga.",
+    "openShowcase": "Otvoriti izlog",
+    "error": {
+      "unauth": "Prijavite se ponovno.",
+      "forbidden": "Nemate pravo uređivati artikle ovdje ili poslovni subjekt nije uvršten.",
+      "not_found": "Ova grupa više ne postoji.",
+      "too_many": "Poslovni subjekt može imati najviše 30 grupa.",
+      "name_short": "Naziv je prekratak.",
+      "name_long": "Naziv je predugačak — do 40 znakova.",
+      "name_link": "Uklonite poveznicu iz naziva: kupci je vide na vašoj stranici.",
+      "kind_invalid": "Odaberite način popunjavanja grupe.",
+      "rule_empty": "Postavite barem jedan uvjet.",
+      "price_invalid": "Unesite cijenu kao broj, na primjer 30 ili 29,90.",
+      "currency_invalid": "Odaberite valutu za cijenu.",
+      "category_invalid": "Odaberite grupu iz kataloga s popisa.",
+      "country_invalid": "Odaberite državu s popisa.",
+      "rubric_invalid": "Ova grana stabla ne postoji.",
+      "items_empty": "Označite barem jedan od svojih artikala.",
+      "items_too_many": "Ručno odabrana grupa sadrži najviše 200 artikala.",
+      "cannot_move": "Grupa je već na rubu."
     }
   }
 }

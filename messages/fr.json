@@ -2531,7 +2531,8 @@
       "staff": "Personnel et contrats",
       "timesheet": "Feuille de temps et décomptes",
       "returns": "Retours",
-      "certificates": "Chèques cadeaux"
+      "certificates": "Chèques cadeaux",
+      "shopGroups": "Groupes de la boutique"
     },
     "tileUnit": {
       "points": "{count} sur la carte",
@@ -2566,7 +2567,8 @@
       "staff": "contrats en vigueur",
       "timesheet": "personnes ce mois-ci",
       "returns": "en attente d'une réponse",
-      "certificates": "actifs"
+      "certificates": "actifs",
+      "shopGroups": "groupes : {count}"
     },
     "tileEmpty": "rien pour l’instant",
     "tileBadge": {
@@ -9080,7 +9082,9 @@
       "CERTIFICATE_CANCELLED": "Chèque cadeau annulé",
       "WRITE_OFF_CREATED": "Acte de dépréciation établi",
       "WRITE_OFF_APPROVED": "Acte de dépréciation approuvé",
-      "WRITE_OFF_REJECTED": "Acte de dépréciation rejeté"
+      "WRITE_OFF_REJECTED": "Acte de dépréciation rejeté",
+      "SHOP_GROUP_SAVED": "Groupe de la boutique enregistré",
+      "SHOP_GROUP_DELETED": "Groupe de la boutique supprimé"
     },
     "platformActor": "Décision Trientes"
   },
@@ -10948,7 +10952,9 @@
     "nav": "Carte",
     "card": "Fiche",
     "showcase": "Vitrine",
-    "empty": "Rien n’est encore en vente ici."
+    "empty": "Rien n’est encore en vente ici.",
+    "shelves": "Rayons de la boutique",
+    "shelfAll": "Tout"
   },
   "companyShare": {
     "share": "Partager",
@@ -15336,6 +15342,12 @@
         "s1": "Activez la section — rien n’est enregistré tant que vous ne le faites pas.",
         "s2": "Appuyez sur « Je suis ici » pour marquer un lieu, ajoutez une note par texte ou par voix.",
         "s3": "Parcourez les jours sur la carte et dans le flux, masquez n’importe quel événement ou désactivez la section pour effacer vos marques."
+      },
+      "co-shop-groups": {
+        "why": "Rayons de la page de votre boutique : « Nouveautés de décembre », « Cadeaux à moins de 30 € ». Seule votre page les affiche ; le catalogue Trientes lit la branche d’arborescence de l’article, pas vos groupes.",
+        "s1": "Créez un groupe et donnez-lui un nom court.",
+        "s2": "Cochez les articles à la main, ou définissez une règle : prix maximum, branche, groupe du catalogue, pays d’origine, en stock.",
+        "s3": "Mettez les groupes dans l’ordre — les acheteurs les voient comme des rayons en haut de votre vitrine."
       }
     }
   },
@@ -16206,6 +16218,69 @@
       "period_closed": "Le mois de cet acte est clôturé en comptabilité — la décision le modifierait.",
       "not_found": "L’acte est introuvable.",
       "unauth": "Reconnectez-vous."
+    }
+  },
+  "cabinetShopGroups": {
+    "title": "Groupes de la boutique",
+    "subtitle": "Voici les rayons de votre vitrine. Seules votre page et votre boutique en ligne les affichent. Il n’y a pas de modération, et le catalogue Trientes ne les lit pas — pour le catalogue, un article a sa propre branche d’arborescence.",
+    "empty": "Pas encore de groupes.",
+    "new": "Nouveau groupe",
+    "name": "Nom du groupe",
+    "namePlaceholder": "Par exemple, Nouveautés de décembre",
+    "kindManual": "Sélection manuelle",
+    "kindManualHint": "Vous cochez les articles vous-même.",
+    "kindRule": "Par règle",
+    "kindRuleHint": "Les articles qui correspondent aux conditions rejoignent le groupe automatiquement.",
+    "pickItems": "Articles du groupe",
+    "noOffers": "Vous ne vendez encore rien : un groupe affiche vos articles avec votre prix.",
+    "hiddenSelected": "Aussi dans le groupe, pas en vente pour l’instant : {count}. Ils y restent.",
+    "ruleHint": "Un article rejoint le groupe lorsqu’il respecte toutes les conditions que vous avez définies. Laissez un champ vide pour l’ignorer.",
+    "ruleLive": "La règle est vérifiée à chaque visite : un nouvel article qui convient rejoint le groupe automatiquement, et un article qui ne convient plus en sort.",
+    "priceMax": "Prix jusqu’à",
+    "currency": "Devise",
+    "rubric": "Branche d’arborescence",
+    "category": "Groupe du catalogue",
+    "origin": "Pays d’origine",
+    "inStock": "Uniquement ce qui est en stock (les services sont toujours inclus — ils n’ont pas de stock)",
+    "any": "N’importe lequel",
+    "preview": "Correspond maintenant : {count}",
+    "previewNone": "Nommez le groupe et définissez au moins une condition ou un article.",
+    "itemsCount": "articles : {count}",
+    "hiddenEmpty": "Rien ne correspond pour l’instant, donc les acheteurs ne voient pas ce rayon.",
+    "ruleBroken": "La règle ne peut pas être lue — modifiez le groupe",
+    "condPrice": "jusqu’à {price}",
+    "condRubricGone": "branche supprimée",
+    "condCountry": "pays d’origine : {country}",
+    "condInStock": "en stock",
+    "save": "Enregistrer le groupe",
+    "create": "Créer le groupe",
+    "cancel": "Annuler",
+    "edit": "Modifier",
+    "up": "Monter",
+    "down": "Descendre",
+    "delete": "Supprimer le groupe",
+    "deleteConfirm": "Appuyez de nouveau pour supprimer",
+    "readOnly": "Vous pouvez voir les groupes, mais leur modification nécessite le droit de modifier les articles.",
+    "showcaseNote": "Les acheteurs voient les groupes comme des étagères en haut de votre vitrine.",
+    "openShowcase": "Ouvrir la vitrine",
+    "error": {
+      "unauth": "Connectez-vous à nouveau.",
+      "forbidden": "Vous n’avez pas le droit de modifier les articles ici, ou l’entreprise n’est pas répertoriée.",
+      "not_found": "Ce groupe n’existe plus.",
+      "too_many": "Une entreprise peut avoir jusqu’à 30 groupes.",
+      "name_short": "Le nom est trop court.",
+      "name_long": "Le nom est trop long — jusqu’à 40 caractères.",
+      "name_link": "Retirez le lien du nom : les acheteurs le voient sur votre page.",
+      "kind_invalid": "Choisissez comment le groupe est rempli.",
+      "rule_empty": "Définissez au moins une condition.",
+      "price_invalid": "Entrez le prix sous forme de nombre, par exemple 30 ou 29,90.",
+      "currency_invalid": "Choisissez une devise pour le prix.",
+      "category_invalid": "Choisissez un groupe de catalogue dans la liste.",
+      "country_invalid": "Choisissez un pays dans la liste.",
+      "rubric_invalid": "Cette branche d’arborescence n’existe pas.",
+      "items_empty": "Cochez au moins un de vos articles.",
+      "items_too_many": "Un groupe sélectionné manuellement contient jusqu’à 200 articles.",
+      "cannot_move": "Le groupe est déjà au bord."
     }
   }
 }

@@ -1541,6 +1541,7 @@ model Company {
   AmlSignal              AmlSignal[]
   payoutChanges          PayoutChange[]
   rubricProposalSupports RubricProposalSupport[]
+  shopGroups ShopGroup[]
 
   @@index([ownerUserId])
   @@index([status, createdAt])
@@ -3414,6 +3415,7 @@ model Product {
   priceRequests          PriceRequest[]
   imageJobs              ProductImageJob[]
   rubricProposalSupports RubricProposalSupport[]
+  shopGroupItems ShopGroupItem[]
 
   @@index([category, createdAt])
   @@index([ownerCompanyId])
@@ -9408,4 +9410,40 @@ model LifeHidden {
   createdAt DateTime @default(now())
 
   @@unique([userId, kind, refId])
+}
+
+
+enum ShopGroupKind {
+  MANUAL
+  RULE
+}
+
+/// Своя группа витрины магазина (слайс JT): полка его страницы, а не ветка каталога.
+/// Модерации нет, каталог Trientes её не читает — у позиции для каталога своя ветка
+/// дерева (JR). Группа ручная (отмеченные позиции) или по правилу (`rule`, разбор —
+/// `src/lib/shop-groups/rules.ts`): состав по правилу не хранится, а считается.
+model ShopGroup {
+  id        String          @id @default(cuid())
+  companyId String
+  company   Company         @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  name      String
+  kind      ShopGroupKind
+  rule      Json?
+  sortOrder Int             @default(0)
+  createdAt DateTime        @default(now())
+  updatedAt DateTime        @updatedAt
+  items     ShopGroupItem[]
+
+  @@index([companyId, sortOrder])
+}
+
+model ShopGroupItem {
+  groupId   String
+  group     ShopGroup @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  productId String
+  product   Product   @relation(fields: [productId], references: [id], onDelete: Cascade)
+  addedAt   DateTime  @default(now())
+
+  @@id([groupId, productId])
+  @@index([productId])
 }

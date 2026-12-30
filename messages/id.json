@@ -2531,7 +2531,8 @@
       "staff": "Staf dan kontrak",
       "timesheet": "Absensi dan akrual",
       "returns": "Retur",
-      "certificates": "Sertifikat hadiah"
+      "certificates": "Sertifikat hadiah",
+      "shopGroups": "Grup toko"
     },
     "tileUnit": {
       "points": "{count} di peta",
@@ -2566,7 +2567,8 @@
       "staff": "kontrak yang berlaku",
       "timesheet": "orang bulan ini",
       "returns": "menunggu jawaban",
-      "certificates": "aktif"
+      "certificates": "aktif",
+      "shopGroups": "grup: {count}"
     },
     "tileEmpty": "belum ada apa pun",
     "tileBadge": {
@@ -9080,7 +9082,9 @@
       "CERTIFICATE_CANCELLED": "Sertifikat hadiah dibatalkan",
       "WRITE_OFF_CREATED": "Akta penghapusan dibuat",
       "WRITE_OFF_APPROVED": "Akta penghapusan disetujui",
-      "WRITE_OFF_REJECTED": "Akta penghapusan ditolak"
+      "WRITE_OFF_REJECTED": "Akta penghapusan ditolak",
+      "SHOP_GROUP_SAVED": "Grup toko disimpan",
+      "SHOP_GROUP_DELETED": "Grup toko dihapus"
     },
     "platformActor": "Keputusan Trientes"
   },
@@ -10948,7 +10952,9 @@
     "nav": "Peta",
     "card": "Kartu",
     "showcase": "Etalase",
-    "empty": "Belum ada yang dijual di sini."
+    "empty": "Belum ada yang dijual di sini.",
+    "shelves": "Rak toko",
+    "shelfAll": "Semua"
   },
   "companyShare": {
     "share": "Bagikan",
@@ -15336,6 +15342,12 @@
         "s1": "Nyalakan bagian ini — tidak ada yang direkam sebelum Anda melakukannya.",
         "s2": "Tekan “Saya di sini” untuk menandai sebuah tempat, tambahkan catatan dengan teks atau suara.",
         "s3": "Jelajahi hari-hari di peta dan di feed, sembunyikan acara apa pun, atau matikan bagian ini untuk menghapus jejak Anda."
+      },
+      "co-shop-groups": {
+        "why": "Rak di halaman toko Anda sendiri: \"Baru di Desember\", \"Hadiah di bawah 30 €\". Hanya halaman Anda yang menampilkannya; katalog Trientes membaca cabang pohon item, bukan grup Anda.",
+        "s1": "Buat grup dan berikan nama pendek.",
+        "s2": "Centang item secara manual, atau atur aturan: harga hingga, cabang, grup katalog, negara asal, tersedia dalam stok.",
+        "s3": "Atur urutan grup — pembeli akan melihatnya sebagai rak di bagian atas etalase Anda."
       }
     }
   },
@@ -16206,6 +16218,69 @@
       "period_closed": "Bulan akta ini sudah ditutup dalam pembukuan — keputusan akan mengubahnya.",
       "not_found": "Akta tidak ditemukan.",
       "unauth": "Masuk lagi."
+    }
+  },
+  "cabinetShopGroups": {
+    "title": "Grup toko",
+    "subtitle": "Ini adalah rak etalase Anda. Hanya halaman Anda dan toko online Anda yang menampilkannya. Tidak ada moderasi, dan katalog Trientes tidak membacanya — bagi katalog, sebuah item memiliki cabang pohonnya sendiri.",
+    "empty": "Belum ada grup.",
+    "new": "Grup baru",
+    "name": "Nama grup",
+    "namePlaceholder": "Misalnya, Baru di Desember",
+    "kindManual": "Dipilih manual",
+    "kindManualHint": "Anda mencentang item sendiri.",
+    "kindRule": "Berdasarkan aturan",
+    "kindRuleHint": "Item yang sesuai dengan ketentuan akan bergabung sendiri.",
+    "pickItems": "Item dalam grup",
+    "noOffers": "Anda belum menjual apa pun: sebuah grup menampilkan item Anda dengan harga Anda.",
+    "hiddenSelected": "Juga dalam grup, tidak dijual saat ini: {count}. Mereka tetap di dalamnya.",
+    "ruleHint": "Sebuah item bergabung ketika cocok dengan setiap ketentuan yang Anda tetapkan. Biarkan kolom kosong untuk melewatinya.",
+    "ruleLive": "Aturan diperiksa pada setiap kunjungan: item baru yang cocok akan bergabung sendiri, dan yang tidak lagi cocok akan keluar.",
+    "priceMax": "Harga hingga",
+    "currency": "Mata uang",
+    "rubric": "Cabang pohon",
+    "category": "Grup katalog",
+    "origin": "Negara asal",
+    "inStock": "Hanya yang tersedia dalam stok (layanan selalu lolos — karena tidak memiliki stok)",
+    "any": "Apa saja",
+    "preview": "Cocok sekarang: {count}",
+    "previewNone": "Beri nama grup dan tetapkan setidaknya satu ketentuan atau item.",
+    "itemsCount": "item: {count}",
+    "hiddenEmpty": "Tidak ada yang cocok saat ini, jadi pembeli tidak melihat rak ini.",
+    "ruleBroken": "Aturan tidak dapat dibaca — sunting grup",
+    "condPrice": "hingga {price}",
+    "condRubricGone": "cabang dihapus",
+    "condCountry": "negara asal: {country}",
+    "condInStock": "stok tersedia",
+    "save": "Simpan grup",
+    "create": "Buat grup",
+    "cancel": "Batal",
+    "edit": "Edit",
+    "up": "Naik",
+    "down": "Turun",
+    "delete": "Hapus grup",
+    "deleteConfirm": "Tekan lagi untuk menghapus",
+    "readOnly": "Anda dapat melihat grup, tetapi untuk mengeditnya Anda perlu hak untuk mengedit item.",
+    "showcaseNote": "Pembeli melihat grup sebagai rak di bagian atas etalase Anda.",
+    "openShowcase": "Buka etalase",
+    "error": {
+      "unauth": "Masuk lagi.",
+      "forbidden": "Anda tidak memiliki hak untuk mengedit item di sini, atau usaha tersebut belum terdaftar.",
+      "not_found": "Grup ini sudah tidak ada.",
+      "too_many": "Satu usaha dapat memiliki hingga 30 grup.",
+      "name_short": "Nama terlalu pendek.",
+      "name_long": "Nama terlalu panjang — maksimal 40 karakter.",
+      "name_link": "Hapus tautan dari nama: pembeli melihatnya di halaman Anda.",
+      "kind_invalid": "Pilih cara pengisian grup.",
+      "rule_empty": "Tetapkan setidaknya satu kondisi.",
+      "price_invalid": "Masukkan harga sebagai angka, misalnya 30 atau 29.90.",
+      "currency_invalid": "Pilih mata uang untuk harga.",
+      "category_invalid": "Pilih grup katalog dari daftar.",
+      "country_invalid": "Pilih negara dari daftar.",
+      "rubric_invalid": "Cabang pohon ini tidak ada.",
+      "items_empty": "Centang setidaknya satu item Anda.",
+      "items_too_many": "Satu grup pilihan manual memuat hingga 200 item.",
+      "cannot_move": "Grup ini sudah berada di tepi."
     }
   }
 }

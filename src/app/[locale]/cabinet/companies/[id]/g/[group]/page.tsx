@@ -137,6 +137,14 @@ async function countTiles(
       })(),
     );
   }
+  if (want.has("shopGroups")) {
+    jobs.push(
+      (async () => {
+        out.shopGroups = { value: await prisma.shopGroup.count({ where: { companyId } }) };
+      })(),
+    );
+  }
+
   if (want.has("terms")) {
     jobs.push(
       (async () => {

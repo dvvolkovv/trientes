@@ -2531,7 +2531,8 @@
       "staff": "직원 및 계약",
       "timesheet": "근태표 및 누적액",
       "returns": "반품",
-      "certificates": "상품권"
+      "certificates": "상품권",
+      "shopGroups": "상점 그룹"
     },
     "tileUnit": {
       "points": "지도에 {count}개",
@@ -2566,7 +2567,8 @@
       "staff": "유효 계약",
       "timesheet": "이번 달 인원",
       "returns": "답변 대기 중",
-      "certificates": "사용 중"
+      "certificates": "사용 중",
+      "shopGroups": "그룹: {count}"
     },
     "tileEmpty": "아직 없음",
     "tileBadge": {
@@ -9080,7 +9082,9 @@
       "CERTIFICATE_CANCELLED": "상품권 취소",
       "WRITE_OFF_CREATED": "폐기 처리 문서 작성됨",
       "WRITE_OFF_APPROVED": "폐기 처리 문서 승인됨",
-      "WRITE_OFF_REJECTED": "폐기 처리 문서 반려됨"
+      "WRITE_OFF_REJECTED": "폐기 처리 문서 반려됨",
+      "SHOP_GROUP_SAVED": "상점 그룹이 저장되었습니다",
+      "SHOP_GROUP_DELETED": "상점 그룹이 삭제되었습니다"
     },
     "platformActor": "Trientes 결정"
   },
@@ -10948,7 +10952,9 @@
     "nav": "지도",
     "card": "카드",
     "showcase": "쇼케이스",
-    "empty": "여기에는 아직 판매 중인 항목이 없습니다."
+    "empty": "여기에는 아직 판매 중인 항목이 없습니다.",
+    "shelves": "상점 진열대",
+    "shelfAll": "전체"
   },
   "companyShare": {
     "share": "공유",
@@ -15336,6 +15342,12 @@
         "s1": "섹션을 켜세요 — 켜기 전에는 아무것도 기록되지 않습니다.",
         "s2": "“여기에 있어요”를 눌러 장소를 표시하고, 텍스트나 음성으로 메모를 추가하세요.",
         "s3": "지도와 피드에서 날짜를 둘러보고, 어떤 이벤트든 숨기거나, 섹션을 끄고 표시를 지울 수 있습니다."
+      },
+      "co-shop-groups": {
+        "why": "내 상점 페이지의 진열대: \"12월 신상품\", \"30 € 이하 선물\". 이 진열대는 내 페이지에만 보이며, Trientes 카탈로그는 내 그룹이 아니라 상품의 트리 분기를 읽습니다.",
+        "s1": "그룹을 만들고 짧은 이름을 붙입니다.",
+        "s2": "상품을 직접 체크하거나, 규칙을 설정합니다: 최대 가격, 트리 분기, 카탈로그 그룹, 원산지 국가, 재고 여부.",
+        "s3": "그룹의 순서를 정하면 — 구매자가 내 쇼케이스 맨 위에서 진열대로 보게 됩니다."
       }
     }
   },
@@ -16206,6 +16218,69 @@
       "period_closed": "이 전표의 해당 월은 회계상 마감되었습니다 — 결정을 바꾸면 마감 내역이 변경됩니다.",
       "not_found": "전표를 찾을 수 없습니다.",
       "unauth": "다시 로그인해 주세요."
+    }
+  },
+  "cabinetShopGroups": {
+    "title": "상점 그룹",
+    "subtitle": "여기는 내 쇼케이스의 진열대입니다. 내 페이지와 내 온라인 상점에서만 보입니다. 검수는 없으며, Trientes 카탈로그는 이것을 읽지 않습니다 — 카탈로그에서 상품은 각자의 트리 분기를 가집니다.",
+    "empty": "아직 그룹이 없습니다.",
+    "new": "새 그룹",
+    "name": "그룹 이름",
+    "namePlaceholder": "예: 12월 신상품",
+    "kindManual": "직접 선택",
+    "kindManualHint": "상품을 직접 체크합니다.",
+    "kindRule": "규칙으로",
+    "kindRuleHint": "조건에 맞는 상품이 자동으로 포함됩니다.",
+    "pickItems": "그룹의 상품",
+    "noOffers": "아직 판매 중인 상품이 없습니다: 그룹에는 내 가격이 설정된 내 상품이 보입니다.",
+    "hiddenSelected": "현재 판매 중은 아니지만 그룹에 포함된 상품: {count}. 이 상품들은 그룹에 남아 있습니다.",
+    "ruleHint": "상품은 내가 설정한 모든 조건을 만족할 때 그룹에 들어옵니다. 건너뛰려는 항목은 빈칸으로 두십시오.",
+    "ruleLive": "방문 때마다 규칙을 다시 확인합니다: 조건에 맞는 새 상품은 자동으로 들어오고, 더 이상 맞지 않는 상품은 나갑니다.",
+    "priceMax": "최대 가격",
+    "currency": "통화",
+    "rubric": "트리 분기",
+    "category": "카탈로그 그룹",
+    "origin": "원산지 국가",
+    "inStock": "재고가 있는 상품만 (서비스는 재고가 없으므로 항상 포함됩니다)",
+    "any": "무관",
+    "preview": "현재 포함: {count}",
+    "previewNone": "그룹 이름을 정하고 최소 한 가지 조건이나 상품을 설정하십시오.",
+    "itemsCount": "상품: {count}",
+    "hiddenEmpty": "현재 조건에 맞는 상품이 없어, 구매자에게 이 진열대는 보이지 않습니다.",
+    "ruleBroken": "규칙을 읽을 수 없습니다 — 그룹을 수정하십시오",
+    "condPrice": "{price}까지",
+    "condRubricGone": "분기 삭제됨",
+    "condCountry": "원산지: {country}",
+    "condInStock": "재고 있음",
+    "save": "그룹 저장",
+    "create": "그룹 만들기",
+    "cancel": "취소",
+    "edit": "편집",
+    "up": "위로",
+    "down": "아래로",
+    "delete": "그룹 삭제",
+    "deleteConfirm": "삭제하려면 한 번 더 누르세요",
+    "readOnly": "그룹은 볼 수 있지만, 수정하려면 상품 편집 권한이 필요합니다.",
+    "showcaseNote": "구매자는 그룹을 진열대 상단의 선반처럼 보게 됩니다.",
+    "openShowcase": "쇼케이스 열기",
+    "error": {
+      "unauth": "다시 로그인하세요.",
+      "forbidden": "여기에서 상품을 편집할 권한이 없거나, 비즈니스가 목록에 없습니다.",
+      "not_found": "이 그룹은 더 이상 존재하지 않습니다.",
+      "too_many": "하나의 비즈니스에는 최대 30개의 그룹을 만들 수 있습니다.",
+      "name_short": "이름이 너무 짧습니다.",
+      "name_long": "이름이 너무 깁니다 — 최대 40자까지 가능합니다.",
+      "name_link": "이름에서 링크를 제거하세요: 구매자가 내 페이지에서 보게 됩니다.",
+      "kind_invalid": "그룹을 어떻게 채울지 선택하세요.",
+      "rule_empty": "조건을 최소 1개 이상 설정하세요.",
+      "price_invalid": "가격을 숫자로 입력하세요. 예: 30 또는 29.90.",
+      "currency_invalid": "가격에 사용할 통화를 선택하세요.",
+      "category_invalid": "목록에서 카탈로그 그룹을 선택하세요.",
+      "country_invalid": "목록에서 국가를 선택하세요.",
+      "rubric_invalid": "이 트리 가지는 존재하지 않습니다.",
+      "items_empty": "내 상품에서 최소 1개 이상 체크하세요.",
+      "items_too_many": "수동 선택 그룹에는 최대 200개 상품까지 담을 수 있습니다.",
+      "cannot_move": "이 그룹은 이미 끝 위치에 있습니다."
     }
   }
 }

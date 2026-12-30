@@ -1501,6 +1501,8 @@
  "cabinetJournal.actions.PRODUCT_MEMBER_JOINED": "Ingressou num passaporte como participante",
  "cabinetJournal.actions.CLASS_HOMEWORK_SENT": "Trabalho de casa definido após a aula",
  "cabinetJournal.actions.CLASS_CONTACTS_REQUESTED": "Pediu contactos a um aluno",
+ "cabinetJournal.actions.SHOP_GROUP_SAVED": "Grupo da loja guardado",
+ "cabinetJournal.actions.SHOP_GROUP_DELETED": "Grupo da loja eliminado",
  "cabinetTasks.subtitle": "Quem deve fazer o quê: atribua uma tarefa, defina um prazo e veja-a avançar de assumida a aceite.",
  "cabinetTasks.subtitleOwn": "Tarefas atribuídas a si. Peça ao proprietário acesso ao quadro da equipa.",
  "cabinetTasks.saving": "A guardar…",
@@ -2886,5 +2888,16 @@
  "writeOffs.error.failed": "Não foi possível guardar. Tente novamente.",
  "writeOffs.error.forbidden": "Não tem direito de fazer isso.",
  "writeOffs.error.own_write_off": "Elaborou este ato — outra pessoa precisa aprová-lo.",
- "writeOffs.error.unauth": "Inicie sessão novamente."
+ "writeOffs.error.unauth": "Inicie sessão novamente.",
+ "cabinetShopGroups.kindManualHint": "Marca os itens manualmente.",
+ "cabinetShopGroups.noOffers": "Ainda não tem nada à venda: um grupo mostra os seus itens com o seu preço.",
+ "cabinetShopGroups.ruleHint": "Um item entra quando atende a todas as condições que definir. Deixe um campo vazio para ignorá-lo.",
+ "cabinetShopGroups.inStock": "Somente o que está em stock (serviços sempre passam — eles não têm stock)",
+ "cabinetShopGroups.condInStock": "em stock",
+ "cabinetShopGroups.deleteConfirm": "Prima novamente para excluir",
+ "cabinetShopGroups.readOnly": "Pode ver os grupos, mas para editá-los é preciso ter permissão para editar itens.",
+ "cabinetShopGroups.error.unauth": "Inicie sessão novamente.",
+ "cabinetShopGroups.error.forbidden": "Não tem permissão para editar itens aqui ou a empresa não está listada.",
+ "cabinetShopGroups.error.price_invalid": "Introduza o preço como um número, por exemplo 30 ou 29.90.",
+ "cabinetShopGroups.error.rubric_invalid": "Esse ramo da árvore não existe."
 }

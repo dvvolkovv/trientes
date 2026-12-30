@@ -2531,7 +2531,8 @@
       "staff": "Langileak eta kontratuak",
       "timesheet": "Lan-orduen taula eta metaketak",
       "returns": "Itzulketak",
-      "certificates": "Opari-ziurtagiriak"
+      "certificates": "Opari-ziurtagiriak",
+      "shopGroups": "Denda-taldeak"
     },
     "tileUnit": {
       "points": "{count} mapan",
@@ -2566,7 +2567,8 @@
       "staff": "indarrean dauden kontratuak",
       "timesheet": "hilabete honetan pertsonak",
       "returns": "erantzunaren zain",
-      "certificates": "aktibo"
+      "certificates": "aktibo",
+      "shopGroups": "taldeak: {count}"
     },
     "tileEmpty": "oraindik ezer ez",
     "tileBadge": {
@@ -6504,7 +6506,7 @@
     "moreWorld": "Beste {count} mundu osoan",
     "saved": {
       "remember": "Gogoratu bilaketa hau",
-      "none": "",
+      "none": "Ez duzu produkturik gordeta",
       "title": "Gordetako bilaketak",
       "remove": "kendu"
     },
@@ -9080,7 +9082,9 @@
       "CERTIFICATE_CANCELLED": "Opari-ziurtagiria ezeztatu da",
       "WRITE_OFF_CREATED": "Baja-agiria egin da",
       "WRITE_OFF_APPROVED": "Baja-agiria onartu da",
-      "WRITE_OFF_REJECTED": "Baja-agiria ezetsi da"
+      "WRITE_OFF_REJECTED": "Baja-agiria ezetsi da",
+      "SHOP_GROUP_SAVED": "Denda-taldea gorde da",
+      "SHOP_GROUP_DELETED": "Denda-taldea ezabatu da"
     },
     "platformActor": "Trientes-en erabakia"
   },
@@ -10948,7 +10952,9 @@
     "nav": "Mapa",
     "card": "Txartela",
     "showcase": "Erakusleihoa",
-    "empty": "Oraindik ez dago ezer salgai hemen."
+    "empty": "Oraindik ez dago ezer salgai hemen.",
+    "shelves": "Dendako apalak",
+    "shelfAll": "Dena"
   },
   "companyShare": {
     "share": "Partekatu",
@@ -15336,6 +15342,12 @@
         "s1": "Aktibatu atala — zuk egin arte ez da ezer erregistratuko.",
         "s2": "Sakatu “Hemen nago” leku bat markatzeko, eta gehitu ohar bat testuz edo ahotsez.",
         "s3": "Arakatu egunak mapan eta jarioan, ezkutatu edozein gertaera edo desaktibatu atala zure markak ezabatzeko."
+      },
+      "co-shop-groups": {
+        "why": "Zure dendaren orri propioaren apalak: \"Abenduan berriak\", \"30 € azpiko opariak\". Zure orriak bakarrik erakusten ditu; Trientes katalogoak elementuaren zuhaitz-adarra irakurtzen du, ez zure taldeak.",
+        "s1": "Sortu talde bat eta jarri izen labur bat.",
+        "s2": "Markatu artikuluak eskuz, edo ezarri arau bat: prezioa gehienez, adarra, katalogoko taldea, jatorrizko herrialdea, stockean egotea.",
+        "s3": "Jarri taldeak ordenan — erosleek apal gisa ikusiko dituzte zure erakusleihoaren goialdean."
       }
     }
   },
@@ -16206,6 +16218,69 @@
       "period_closed": "Akta honen hilabetea itxita dago kontabilitatean — erabakiak hori aldatuko luke.",
       "not_found": "Akta ez da aurkitu.",
       "unauth": "Hasi saioa berriro."
+    }
+  },
+  "cabinetShopGroups": {
+    "title": "Denda-taldeak",
+    "subtitle": "Hauek dira zure erakusleihoaren apalak. Zure orriak eta zure online dendak bakarrik erakusten dituzte. Ez dago moderaziorik, eta Trientes katalogoak ez ditu irakurtzen — katalogorako, elementu batek bere zuhaitz-adarra du.",
+    "empty": "Oraindik ez dago talderik.",
+    "new": "Talde berria",
+    "name": "Taldearen izena",
+    "namePlaceholder": "Adibidez, Abenduan berriak",
+    "kindManual": "Eskuz aukeratua",
+    "kindManualHint": "Zu zeuk markatzen dituzu artikuluak.",
+    "kindRule": "Arauaren arabera",
+    "kindRuleHint": "Baldintzak betetzen dituzten artikuluak automatikoki sartzen dira.",
+    "pickItems": "Taleko artikuluak",
+    "noOffers": "Oraindik ez duzu ezer salgai: talde batek zure artikuluak erakusten ditu zure prezioarekin.",
+    "hiddenSelected": "Taldean ere badaude, baina une honetan salgai ez daudenak: {count}. Bertan jarraitzen dute.",
+    "ruleHint": "Elementu bat sartzen da zuk jarritako baldintza guztiak betetzen dituenean. Utzi eremu bat hutsik hura ez aplikatzeko.",
+    "ruleLive": "Arau hori bisita bakoitzean egiaztatzen da: baldintzak betetzen dituen artikulu berria automatikoki sartzen da, eta jada betetzen ez dituena ateratzen da.",
+    "priceMax": "Prezioa gehienez",
+    "currency": "Moneta",
+    "rubric": "Zuhaitz-adarra",
+    "category": "Katalogoko taldea",
+    "origin": "Jatorrizko herrialdea",
+    "inStock": "Stockean dagoena bakarrik (zerbitzuek beti pasatzen dute — ez dute stockarik)",
+    "any": "Edozein",
+    "preview": "Orain sartzen direnak: {count}",
+    "previewNone": "Jarri taldeari izena eta ezarri gutxienez baldintza edo artikulu bat.",
+    "itemsCount": "artikuluak: {count}",
+    "hiddenEmpty": "Une honetan ezer ez dator bat, beraz erosleek ez dute apal hau ikusiko.",
+    "ruleBroken": "Araua ezin da irakurri — editatu taldea",
+    "condPrice": "gehienez {price}",
+    "condRubricGone": "adarra kenduta",
+    "condCountry": "jatorrizko herrialdea: {country}",
+    "condInStock": "stockean",
+    "save": "Gorde taldea",
+    "create": "Sortu taldea",
+    "cancel": "Utzi",
+    "edit": "Editatu",
+    "up": "Gora",
+    "down": "Behera",
+    "delete": "Ezabatu taldea",
+    "deleteConfirm": "Sakatu berriz ezabatzeko",
+    "readOnly": "Taldeak ikus ditzakezu, baina haiek editatzeko elementuak editatzeko baimena behar da.",
+    "showcaseNote": "Erosleek taldeak ikusten dituzte zure erakusleihoaren goialdeko apal gisa.",
+    "openShowcase": "Ireki erakusleihoa",
+    "error": {
+      "unauth": "Hasi saioa berriro.",
+      "forbidden": "Ez duzu hemen elementuak editatzeko baimenik, edo enpresa ez dago zerrendatuta.",
+      "not_found": "Talde hau ez da gehiago existitzen.",
+      "too_many": "Enpresa bakoitzak gehienez 30 talde izan ditzake.",
+      "name_short": "Izena laburregia da.",
+      "name_long": "Izena luzeegia da — gehienez 40 karaktere.",
+      "name_link": "Kendu esteka izenetik: erosleek zure orrian ikusiko dute.",
+      "kind_invalid": "Aukeratu taldea nola beteko den.",
+      "rule_empty": "Ezarri gutxienez baldintza bat.",
+      "price_invalid": "Sartu prezioa zenbaki gisa, adibidez 30 edo 29.90.",
+      "currency_invalid": "Aukeratu moneta preziorako.",
+      "category_invalid": "Aukeratu katalogoko talde bat zerrendatik.",
+      "country_invalid": "Aukeratu herrialde bat zerrendatik.",
+      "rubric_invalid": "Adar hori ez da existitzen zuhaitzean.",
+      "items_empty": "Markatu gutxienez zure elementuetako bat.",
+      "items_too_many": "Eskuz osatutako talde batek gehienez 200 elementu izan ditzake.",
+      "cannot_move": "Taldea jada ertzean dago."
     }
   }
 }

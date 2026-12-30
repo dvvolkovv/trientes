@@ -2531,7 +2531,8 @@
       "staff": "Zespół i umowy",
       "timesheet": "Grafik i naliczenia",
       "returns": "Zwroty",
-      "certificates": "Bony podarunkowe"
+      "certificates": "Bony podarunkowe",
+      "shopGroups": "Grupy sklepu"
     },
     "tileUnit": {
       "points": "{count} na mapie",
@@ -2566,7 +2567,8 @@
       "staff": "umowy w mocy",
       "timesheet": "osób w tym miesiącu",
       "returns": "oczekiwanie na odpowiedź",
-      "certificates": "aktywne"
+      "certificates": "aktywne",
+      "shopGroups": "grupy: {count}"
     },
     "tileEmpty": "jeszcze nic nie ma",
     "tileBadge": {
@@ -9080,7 +9082,9 @@
       "CERTIFICATE_CANCELLED": "Anulowano bon podarunkowy",
       "WRITE_OFF_CREATED": "Sporządzono protokół odpisu",
       "WRITE_OFF_APPROVED": "Zatwierdzono protokół odpisu",
-      "WRITE_OFF_REJECTED": "Odrzucono protokół odpisu"
+      "WRITE_OFF_REJECTED": "Odrzucono protokół odpisu",
+      "SHOP_GROUP_SAVED": "Grupa sklepu zapisana",
+      "SHOP_GROUP_DELETED": "Grupa sklepu usunięta"
     },
     "platformActor": "Decyzja Trientes"
   },
@@ -10948,7 +10952,9 @@
     "nav": "Mapa",
     "card": "Karta",
     "showcase": "Witryna",
-    "empty": "Nic nie jest tu jeszcze w sprzedaży."
+    "empty": "Nic nie jest tu jeszcze w sprzedaży.",
+    "shelves": "Półki sklepu",
+    "shelfAll": "Wszystko"
   },
   "companyShare": {
     "share": "Udostępnij",
@@ -15336,6 +15342,12 @@
         "s1": "Włącz sekcję — dopóki tego nie zrobisz, nic nie będzie zapisywane.",
         "s2": "Naciśnij „Jestem tutaj”, żeby oznaczyć miejsce, dodaj notatkę tekstem albo głosem.",
         "s3": "Przeglądaj dni na mapie i w kanale, ukrywaj dowolne wydarzenie lub wyłącz sekcję, aby usunąć swoje oznaczenia."
+      },
+      "co-shop-groups": {
+        "why": "Półki Twojej własnej strony sklepu: „Nowości w grudniu”, „Prezenty do 30 €”. Widać je tylko na Twojej stronie; katalog Trientes odczytuje gałąź drzewa towaru, a nie Twoje grupy.",
+        "s1": "Utwórz grupę i nadaj jej krótką nazwę.",
+        "s2": "Zaznaczaj towary ręcznie albo ustaw zasadę: cena do, gałąź, grupa katalogu, kraj pochodzenia, na stanie.",
+        "s3": "Ułóż grupy w kolejności — kupujący zobaczą je jako półki na górze Twojej wystawy."
       }
     }
   },
@@ -16206,6 +16218,69 @@
       "period_closed": "Miesiąc tego protokołu jest zamknięty w księgowości — decyzja by go zmieniła.",
       "not_found": "Nie znaleziono protokołu.",
       "unauth": "Zaloguj się ponownie."
+    }
+  },
+  "cabinetShopGroups": {
+    "title": "Grupy sklepu",
+    "subtitle": "To są półki Twojej wystawy. Widać je tylko na Twojej stronie i w Twoim sklepie online. Nie ma tu moderacji, a katalog Trientes ich nie odczytuje — dla katalogu towar ma własną gałąź drzewa.",
+    "empty": "Nie ma jeszcze żadnych grup.",
+    "new": "Nowa grupa",
+    "name": "Nazwa grupy",
+    "namePlaceholder": "Na przykład: Nowości w grudniu",
+    "kindManual": "Ręcznie wybrane",
+    "kindManualHint": "Sam zaznaczasz towary.",
+    "kindRule": "Według zasady",
+    "kindRuleHint": "Towary, które spełniają warunki, dołączają same.",
+    "pickItems": "Towary w grupie",
+    "noOffers": "Nie masz jeszcze nic w sprzedaży: grupa pokazuje Twoje towary z Twoją ceną.",
+    "hiddenSelected": "Też w grupie, teraz poza sprzedażą: {count}. Zostają w niej.",
+    "ruleHint": "Towar dołącza, gdy spełnia każdy ustawiony przez Ciebie warunek. Zostaw pole puste, aby je pominąć.",
+    "ruleLive": "Zasada jest sprawdzana przy każdej wizycie: nowy towar, który pasuje, dołącza sam, a ten, który już nie pasuje, wypada.",
+    "priceMax": "Cena do",
+    "currency": "Waluta",
+    "rubric": "Gałąź drzewa",
+    "category": "Grupa katalogu",
+    "origin": "Kraj pochodzenia",
+    "inStock": "Tylko to, co jest na stanie (usługi zawsze przechodzą — nie mają stanu magazynowego)",
+    "any": "Dowolny",
+    "preview": "Pasuje teraz: {count}",
+    "previewNone": "Nazwij grupę i ustaw przynajmniej jeden warunek lub towar.",
+    "itemsCount": "towary: {count}",
+    "hiddenEmpty": "Nic teraz nie pasuje, więc kupujący nie widzą tej półki.",
+    "ruleBroken": "Nie można odczytać zasady — edytuj grupę",
+    "condPrice": "do {price}",
+    "condRubricGone": "gałąź usunięta",
+    "condCountry": "kraj pochodzenia: {country}",
+    "condInStock": "na stanie",
+    "save": "Zapisz grupę",
+    "create": "Utwórz grupę",
+    "cancel": "Anuluj",
+    "edit": "Edytuj",
+    "up": "W górę",
+    "down": "W dół",
+    "delete": "Usuń grupę",
+    "deleteConfirm": "Naciśnij ponownie, aby usunąć",
+    "readOnly": "Możesz widzieć grupy, ale ich edycja wymaga prawa do edytowania pozycji.",
+    "showcaseNote": "Kupujący widzą grupy jako półki na górze Twojej witryny.",
+    "openShowcase": "Otwórz witrynę",
+    "error": {
+      "unauth": "Zaloguj się ponownie.",
+      "forbidden": "Nie masz prawa edytować tutaj pozycji albo firma nie jest notowana.",
+      "not_found": "Ta grupa już nie istnieje.",
+      "too_many": "Firma może mieć maksymalnie 30 grup.",
+      "name_short": "Nazwa jest za krótka.",
+      "name_long": "Nazwa jest za długa — maksymalnie 40 znaków.",
+      "name_link": "Usuń link z nazwy: kupujący widzą go na Twojej stronie.",
+      "kind_invalid": "Wybierz, w jaki sposób grupa jest wypełniana.",
+      "rule_empty": "Ustaw przynajmniej jeden warunek.",
+      "price_invalid": "Wpisz cenę jako liczbę, na przykład 30 lub 29.90.",
+      "currency_invalid": "Wybierz walutę dla ceny.",
+      "category_invalid": "Wybierz grupę katalogu z listy.",
+      "country_invalid": "Wybierz kraj z listy.",
+      "rubric_invalid": "Ta gałąź drzewa nie istnieje.",
+      "items_empty": "Zaznacz przynajmniej jedną ze swoich pozycji.",
+      "items_too_many": "Ręcznie tworzona grupa może mieć maksymalnie 200 pozycji.",
+      "cannot_move": "Grupa jest już na krawędzi."
     }
   }
 }

@@ -2531,7 +2531,8 @@
       "staff": "Staff and contracts",
       "timesheet": "Timesheet and accruals",
       "returns": "Returns",
-      "certificates": "Gift certificates"
+      "certificates": "Gift certificates",
+      "shopGroups": "Shop groups"
     },
     "tileUnit": {
       "points": "{count} on the map",
@@ -2566,7 +2567,8 @@
       "staff": "contracts in force",
       "timesheet": "people this month",
       "returns": "waiting for an answer",
-      "certificates": "active"
+      "certificates": "active",
+      "shopGroups": "groups: {count}"
     },
     "tileEmpty": "nothing yet",
     "tileBadge": {
@@ -9080,7 +9082,9 @@
       "CERTIFICATE_CANCELLED": "Gift certificate cancelled",
       "WRITE_OFF_CREATED": "Write-off act drawn up",
       "WRITE_OFF_APPROVED": "Write-off act approved",
-      "WRITE_OFF_REJECTED": "Write-off act rejected"
+      "WRITE_OFF_REJECTED": "Write-off act rejected",
+      "SHOP_GROUP_SAVED": "Shop group saved",
+      "SHOP_GROUP_DELETED": "Shop group deleted"
     },
     "platformActor": "Trientes decision"
   },
@@ -10948,7 +10952,9 @@
     "nav": "Map",
     "card": "Card",
     "showcase": "Showcase",
-    "empty": "Nothing is on sale here yet."
+    "empty": "Nothing is on sale here yet.",
+    "shelves": "Shop shelves",
+    "shelfAll": "Everything"
   },
   "companyShare": {
     "share": "Share",
@@ -15336,6 +15342,12 @@
         "s1": "Turn the section on — nothing is recorded until you do.",
         "s2": "Press “I am here” to mark a place, add a note by text or voice.",
         "s3": "Browse days on the map and in the feed, hide any event, or switch the section off to erase your marks."
+      },
+      "co-shop-groups": {
+        "why": "Shelves of your own shop page: \"New in December\", \"Gifts under 30 €\". Only your page shows them; the Trientes catalogue reads the item's tree branch, not your groups.",
+        "s1": "Create a group and give it a short name.",
+        "s2": "Tick the items by hand, or set a rule: price up to, branch, catalogue group, country of origin, in stock.",
+        "s3": "Put the groups in order — buyers see them as shelves at the top of your showcase."
       }
     }
   },
@@ -16206,6 +16218,69 @@
       "period_closed": "The month of this act is closed in accounting — the decision would change it.",
       "not_found": "The act is not found.",
       "unauth": "Sign in again."
+    }
+  },
+  "cabinetShopGroups": {
+    "title": "Shop groups",
+    "subtitle": "These are the shelves of your showcase. Only your page and your online shop show them. There is no moderation, and the Trientes catalogue does not read them — for the catalogue an item has its own tree branch.",
+    "empty": "No groups yet.",
+    "new": "New group",
+    "name": "Group name",
+    "namePlaceholder": "For example, New in December",
+    "kindManual": "Hand-picked",
+    "kindManualHint": "You tick the items yourself.",
+    "kindRule": "By rule",
+    "kindRuleHint": "Items that fit the conditions join by themselves.",
+    "pickItems": "Items in the group",
+    "noOffers": "You have nothing on sale yet: a group shows your items with your price.",
+    "hiddenSelected": "Also in the group, not on sale right now: {count}. They stay in it.",
+    "ruleHint": "An item joins when it fits every condition you set. Leave a field empty to skip it.",
+    "ruleLive": "The rule is checked on every visit: a new item that fits joins by itself, and one that no longer fits leaves.",
+    "priceMax": "Price up to",
+    "currency": "Currency",
+    "rubric": "Tree branch",
+    "category": "Catalogue group",
+    "origin": "Country of origin",
+    "inStock": "Only what is in stock (services always pass — they have no stock)",
+    "any": "Any",
+    "preview": "Fits now: {count}",
+    "previewNone": "Name the group and set at least one condition or item.",
+    "itemsCount": "items: {count}",
+    "hiddenEmpty": "Nothing fits right now, so buyers do not see this shelf.",
+    "ruleBroken": "The rule cannot be read — edit the group",
+    "condPrice": "up to {price}",
+    "condRubricGone": "branch removed",
+    "condCountry": "country of origin: {country}",
+    "condInStock": "in stock",
+    "save": "Save the group",
+    "create": "Create the group",
+    "cancel": "Cancel",
+    "edit": "Edit",
+    "up": "Up",
+    "down": "Down",
+    "delete": "Delete the group",
+    "deleteConfirm": "Press again to delete",
+    "readOnly": "You can see the groups, but editing them needs the right to edit items.",
+    "showcaseNote": "Buyers see the groups as shelves at the top of your showcase.",
+    "openShowcase": "Open the showcase",
+    "error": {
+      "unauth": "Sign in again.",
+      "forbidden": "You do not have the right to edit items here, or the business is not listed.",
+      "not_found": "This group no longer exists.",
+      "too_many": "A business can have up to 30 groups.",
+      "name_short": "The name is too short.",
+      "name_long": "The name is too long — up to 40 characters.",
+      "name_link": "Remove the link from the name: buyers see it on your page.",
+      "kind_invalid": "Choose how the group is filled.",
+      "rule_empty": "Set at least one condition.",
+      "price_invalid": "Enter the price as a number, for example 30 or 29.90.",
+      "currency_invalid": "Choose a currency for the price.",
+      "category_invalid": "Choose a catalogue group from the list.",
+      "country_invalid": "Choose a country from the list.",
+      "rubric_invalid": "This tree branch does not exist.",
+      "items_empty": "Tick at least one of your items.",
+      "items_too_many": "A hand-picked group holds up to 200 items.",
+      "cannot_move": "The group is already at the edge."
     }
   }
 }

@@ -2531,7 +2531,8 @@
       "staff": "Staff e contratti",
       "timesheet": "Timesheet e maturazione",
       "returns": "Resi",
-      "certificates": "Buoni regalo"
+      "certificates": "Buoni regalo",
+      "shopGroups": "Gruppi del negozio"
     },
     "tileUnit": {
       "points": "{count} sulla mappa",
@@ -2566,7 +2567,8 @@
       "staff": "contratti in vigore",
       "timesheet": "persone questo mese",
       "returns": "in attesa di risposta",
-      "certificates": "attivi"
+      "certificates": "attivi",
+      "shopGroups": "gruppi: {count}"
     },
     "tileEmpty": "ancora niente",
     "tileBadge": {
@@ -9080,7 +9082,9 @@
       "CERTIFICATE_CANCELLED": "Buono regalo annullato",
       "WRITE_OFF_CREATED": "Verbale di scarico compilato",
       "WRITE_OFF_APPROVED": "Verbale di scarico approvato",
-      "WRITE_OFF_REJECTED": "Verbale di scarico rifiutato"
+      "WRITE_OFF_REJECTED": "Verbale di scarico rifiutato",
+      "SHOP_GROUP_SAVED": "Gruppo del negozio salvato",
+      "SHOP_GROUP_DELETED": "Gruppo del negozio eliminato"
     },
     "platformActor": "Decisione di Trientes"
   },
@@ -10948,7 +10952,9 @@
     "nav": "Mappa",
     "card": "Scheda",
     "showcase": "Vetrina",
-    "empty": "Qui non c'è ancora nulla in vendita."
+    "empty": "Qui non c'è ancora nulla in vendita.",
+    "shelves": "Scaffali del negozio",
+    "shelfAll": "Tutto"
   },
   "companyShare": {
     "share": "Condividi",
@@ -15336,6 +15342,12 @@
         "s1": "Attiva la sezione — finché non lo fai non viene registrato nulla.",
         "s2": "Premi “Sono qui” per segnare un luogo, aggiungi una nota di testo o vocale.",
         "s3": "Sfoglia i giorni sulla mappa e nel feed, nascondi qualsiasi evento oppure disattiva la sezione per cancellare i tuoi segni."
+      },
+      "co-shop-groups": {
+        "why": "Scaffali della pagina del tuo negozio: \"Novità di dicembre\", \"Regali sotto i 30 €\". Solo la tua pagina li mostra; il catalogo Trientes legge il ramo dell'albero dell'articolo, non i tuoi gruppi.",
+        "s1": "Crea un gruppo e dagli un nome breve.",
+        "s2": "Seleziona gli articoli a mano, oppure imposta una regola: prezzo fino a, ramo, gruppo di catalogo, paese di origine, in giacenza.",
+        "s3": "Metti i gruppi in ordine — gli acquirenti li vedono come scaffali in alto nella tua vetrina."
       }
     }
   },
@@ -16206,6 +16218,69 @@
       "period_closed": "Il mese di questo verbale è chiuso in contabilità — la decisione lo modificherebbe.",
       "not_found": "Il verbale non è stato trovato.",
       "unauth": "Accedi di nuovo."
+    }
+  },
+  "cabinetShopGroups": {
+    "title": "Gruppi del negozio",
+    "subtitle": "Questi sono gli scaffali della tua vetrina. Li mostrano solo la tua pagina e il tuo negozio online. Non c’è moderazione, e il catalogo Trientes non li legge — per il catalogo un articolo ha il suo ramo dell’albero.",
+    "empty": "Ancora nessun gruppo.",
+    "new": "Nuovo gruppo",
+    "name": "Nome del gruppo",
+    "namePlaceholder": "Per esempio, Novità di dicembre",
+    "kindManual": "Selezione manuale",
+    "kindManualHint": "Selezioni tu stesso gli articoli.",
+    "kindRule": "Per regola",
+    "kindRuleHint": "Gli articoli che rispettano le condizioni si aggiungono da soli.",
+    "pickItems": "Articoli nel gruppo",
+    "noOffers": "Non hai ancora nulla in vendita: un gruppo mostra i tuoi articoli con il tuo prezzo.",
+    "hiddenSelected": "Anche nel gruppo, non in vendita adesso: {count}. Restano nel gruppo.",
+    "ruleHint": "Un articolo entra quando rispetta tutte le condizioni che imposti. Lascia un campo vuoto per saltarlo.",
+    "ruleLive": "La regola viene verificata a ogni visita: un nuovo articolo che la rispetta si aggiunge da solo, e uno che non la rispetta più esce.",
+    "priceMax": "Prezzo fino a",
+    "currency": "Valuta",
+    "rubric": "Ramo dell’albero",
+    "category": "Gruppo di catalogo",
+    "origin": "Paese di origine",
+    "inStock": "Solo ciò che è in giacenza (i servizi passano sempre — non hanno giacenza)",
+    "any": "Qualsiasi",
+    "preview": "Ora rientrano: {count}",
+    "previewNone": "Dai un nome al gruppo e imposta almeno una condizione o un articolo.",
+    "itemsCount": "articoli: {count}",
+    "hiddenEmpty": "Al momento non rientra nulla, quindi gli acquirenti non vedono questo scaffale.",
+    "ruleBroken": "La regola non può essere letta — modifica il gruppo",
+    "condPrice": "fino a {price}",
+    "condRubricGone": "ramo rimosso",
+    "condCountry": "paese di origine: {country}",
+    "condInStock": "in giacenza",
+    "save": "Salva il gruppo",
+    "create": "Crea il gruppo",
+    "cancel": "Annulla",
+    "edit": "Modifica",
+    "up": "Su",
+    "down": "Giù",
+    "delete": "Elimina il gruppo",
+    "deleteConfirm": "Premi di nuovo per eliminare",
+    "readOnly": "Puoi vedere i gruppi, ma per modificarli ti serve il diritto di modificare gli articoli.",
+    "showcaseNote": "Gli acquirenti vedono i gruppi come scaffali in alto nella tua vetrina.",
+    "openShowcase": "Apri la vetrina",
+    "error": {
+      "unauth": "Accedi di nuovo.",
+      "forbidden": "Non hai il diritto di modificare gli articoli qui, o l’attività non è quotata.",
+      "not_found": "Questo gruppo non esiste più.",
+      "too_many": "Un’attività può avere fino a 30 gruppi.",
+      "name_short": "Il nome è troppo corto.",
+      "name_long": "Il nome è troppo lungo — massimo 40 caratteri.",
+      "name_link": "Rimuovi il link dal nome: gli acquirenti lo vedono sulla tua pagina.",
+      "kind_invalid": "Scegli come viene riempito il gruppo.",
+      "rule_empty": "Imposta almeno una condizione.",
+      "price_invalid": "Inserisci il prezzo come numero, per esempio 30 o 29,90.",
+      "currency_invalid": "Scegli una valuta per il prezzo.",
+      "category_invalid": "Scegli un gruppo di catalogo dall’elenco.",
+      "country_invalid": "Scegli un paese dall’elenco.",
+      "rubric_invalid": "Questo ramo dell’albero non esiste.",
+      "items_empty": "Seleziona almeno uno dei tuoi articoli.",
+      "items_too_many": "Un gruppo selezionato a mano contiene fino a 200 articoli.",
+      "cannot_move": "Il gruppo è già al limite."
     }
   }
 }

@@ -2531,7 +2531,8 @@
       "staff": "Equipa e contratos",
       "timesheet": "Folha de ponto e lançamentos",
       "returns": "Devoluções",
-      "certificates": "Vales-oferta"
+      "certificates": "Vales-oferta",
+      "shopGroups": "Grupos da loja"
     },
     "tileUnit": {
       "points": "{count} no mapa",
@@ -2566,7 +2567,8 @@
       "staff": "contratos em vigor",
       "timesheet": "pessoas neste mês",
       "returns": "aguardando resposta",
-      "certificates": "ativos"
+      "certificates": "ativos",
+      "shopGroups": "grupos: {count}"
     },
     "tileEmpty": "ainda nada",
     "tileBadge": {
@@ -9079,7 +9081,9 @@
       "CERTIFICATE_CANCELLED": "Vale-presente cancelado",
       "WRITE_OFF_CREATED": "Ato de baixa emitido",
       "WRITE_OFF_APPROVED": "Ato de baixa aprovado",
-      "WRITE_OFF_REJECTED": "Ato de baixa rejeitado"
+      "WRITE_OFF_REJECTED": "Ato de baixa rejeitado",
+      "SHOP_GROUP_SAVED": "Grupo da loja guardado",
+      "SHOP_GROUP_DELETED": "Grupo da loja eliminado"
     },
     "platformActor": "Decisão da Trientes"
   },
@@ -10947,7 +10951,9 @@
     "nav": "Mapa",
     "card": "Cartão",
     "showcase": "Vitrine",
-    "empty": "Ainda não há nada à venda aqui."
+    "empty": "Ainda não há nada à venda aqui.",
+    "shelves": "Prateleiras da loja",
+    "shelfAll": "Tudo"
   },
   "companyShare": {
     "share": "Partilhar",
@@ -15334,6 +15340,12 @@
         "s1": "Ative a secção — nada é registado antes disso.",
         "s2": "Toque em “Estou aqui” para marcar um lugar, adicione uma nota por texto ou voz.",
         "s3": "Navegue pelos dias no mapa e no feed, oculte qualquer evento ou desative a secção para apagar as suas marcas."
+      },
+      "co-shop-groups": {
+        "why": "Prateleiras da página da sua própria loja: \"Novidades de dezembro\", \"Presentes até 30 €\". Só a sua página as mostra; o catálogo da Trientes lê o ramo da árvore do item, não os seus grupos.",
+        "s1": "Crie um grupo e dê a ele um nome curto.",
+        "s2": "Marque os itens à mão ou defina uma regra: preço até, ramo, grupo de catálogo, país de origem, em estoque.",
+        "s3": "Coloque os grupos em ordem — os compradores os veem como prateleiras no topo da sua vitrine."
       }
     }
   },
@@ -16204,6 +16216,69 @@
       "period_closed": "O mês deste ato está fechado na contabilidade — a decisão o alteraria.",
       "not_found": "O ato não foi encontrado.",
       "unauth": "Inicie sessão novamente."
+    }
+  },
+  "cabinetShopGroups": {
+    "title": "Grupos da loja",
+    "subtitle": "Estas são as prateleiras da sua vitrine. Só a sua página e a sua loja online as mostram. Não há moderação, e o catálogo da Trientes não as lê — para o catálogo um item tem o seu próprio ramo na árvore.",
+    "empty": "Ainda não há grupos.",
+    "new": "Novo grupo",
+    "name": "Nome do grupo",
+    "namePlaceholder": "Por exemplo, Novidades de dezembro",
+    "kindManual": "Selecionado à mão",
+    "kindManualHint": "Marca os itens manualmente.",
+    "kindRule": "Por regra",
+    "kindRuleHint": "Itens que atendem às condições entram sozinhos.",
+    "pickItems": "Itens no grupo",
+    "noOffers": "Ainda não tem nada à venda: um grupo mostra os seus itens com o seu preço.",
+    "hiddenSelected": "Também no grupo, não à venda agora: {count}. Eles permanecem nele.",
+    "ruleHint": "Um item entra quando atende a todas as condições que definir. Deixe um campo vazio para ignorá-lo.",
+    "ruleLive": "A regra é verificada a cada visita: um novo item que se encaixa entra sozinho, e um que deixe de se encaixar sai.",
+    "priceMax": "Preço até",
+    "currency": "Moeda",
+    "rubric": "Ramo da árvore",
+    "category": "Grupo de catálogo",
+    "origin": "País de origem",
+    "inStock": "Somente o que está em stock (serviços sempre passam — eles não têm stock)",
+    "any": "Qualquer",
+    "preview": "Encaixam agora: {count}",
+    "previewNone": "Dê um nome ao grupo e defina pelo menos uma condição ou item.",
+    "itemsCount": "itens: {count}",
+    "hiddenEmpty": "Nada se encaixa agora, então os compradores não veem esta prateleira.",
+    "ruleBroken": "A regra não pode ser lida — edite o grupo",
+    "condPrice": "até {price}",
+    "condRubricGone": "ramo removido",
+    "condCountry": "país de origem: {country}",
+    "condInStock": "em stock",
+    "save": "Salvar o grupo",
+    "create": "Criar o grupo",
+    "cancel": "Cancelar",
+    "edit": "Editar",
+    "up": "Para cima",
+    "down": "Para baixo",
+    "delete": "Excluir o grupo",
+    "deleteConfirm": "Prima novamente para excluir",
+    "readOnly": "Pode ver os grupos, mas para editá-los é preciso ter permissão para editar itens.",
+    "showcaseNote": "Os compradores veem os grupos como prateleiras no topo da sua vitrine.",
+    "openShowcase": "Abrir a vitrine",
+    "error": {
+      "unauth": "Inicie sessão novamente.",
+      "forbidden": "Não tem permissão para editar itens aqui ou a empresa não está listada.",
+      "not_found": "Este grupo não existe mais.",
+      "too_many": "Uma empresa pode ter até 30 grupos.",
+      "name_short": "O nome é muito curto.",
+      "name_long": "O nome é muito longo — até 40 caracteres.",
+      "name_link": "Remova o link do nome: os compradores o veem na sua página.",
+      "kind_invalid": "Escolha como o grupo é preenchido.",
+      "rule_empty": "Defina pelo menos uma condição.",
+      "price_invalid": "Introduza o preço como um número, por exemplo 30 ou 29.90.",
+      "currency_invalid": "Escolha uma moeda para o preço.",
+      "category_invalid": "Escolha um grupo de catálogo na lista.",
+      "country_invalid": "Escolha um país na lista.",
+      "rubric_invalid": "Esse ramo da árvore não existe.",
+      "items_empty": "Marque pelo menos um dos seus itens.",
+      "items_too_many": "Um grupo selecionado manualmente comporta até 200 itens.",
+      "cannot_move": "O grupo já está na borda."
     }
   }
 }

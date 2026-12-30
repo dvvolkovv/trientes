@@ -2531,7 +2531,8 @@
       "staff": "Mitarbeitende und Verträge",
       "timesheet": "Stundenzettel und Abrechnungen",
       "returns": "Rendite",
-      "certificates": "Geschenkgutscheine"
+      "certificates": "Geschenkgutscheine",
+      "shopGroups": "Shop-Gruppen"
     },
     "tileUnit": {
       "points": "{count} auf der Karte",
@@ -2566,7 +2567,8 @@
       "staff": "laufende Verträge",
       "timesheet": "Personen in diesem Monat",
       "returns": "wartet auf Antwort",
-      "certificates": "aktiv"
+      "certificates": "aktiv",
+      "shopGroups": "Gruppen: {count}"
     },
     "tileEmpty": "noch nichts",
     "tileBadge": {
@@ -9080,7 +9082,9 @@
       "CERTIFICATE_CANCELLED": "Geschenkgutschein storniert",
       "WRITE_OFF_CREATED": "Abschreibungsbeleg erstellt",
       "WRITE_OFF_APPROVED": "Abschreibungsbeleg genehmigt",
-      "WRITE_OFF_REJECTED": "Abschreibungsbeleg abgelehnt"
+      "WRITE_OFF_REJECTED": "Abschreibungsbeleg abgelehnt",
+      "SHOP_GROUP_SAVED": "Shop-Gruppe gespeichert",
+      "SHOP_GROUP_DELETED": "Shop-Gruppe gelöscht"
     },
     "platformActor": "Entscheidung von Trientes"
   },
@@ -10948,7 +10952,9 @@
     "nav": "Karte",
     "card": "Profil",
     "showcase": "Schaufenster",
-    "empty": "Hier ist noch nichts im Angebot."
+    "empty": "Hier ist noch nichts im Angebot.",
+    "shelves": "Shop-Regale",
+    "shelfAll": "Alles"
   },
   "companyShare": {
     "share": "Teilen",
@@ -15336,6 +15342,12 @@
         "s1": "Schalte den Bereich ein – es wird nichts aufgezeichnet, bevor du das tust.",
         "s2": "Drücke „Ich bin hier“, um einen Ort zu markieren, und füge eine Notiz per Text oder Sprache hinzu.",
         "s3": "Blättere durch die Tage auf der Karte und im Feed, blende beliebige Ereignisse aus oder schalte den Abschnitt aus, um deine Markierungen zu löschen."
+      },
+      "co-shop-groups": {
+        "why": "Regale auf deiner eigenen Shop-Seite: „Neu im Dezember“, „Geschenke unter 30 €“. Nur deine Seite zeigt sie; der Trientes-Katalog liest den Kategoriezweig des Artikels, nicht deine Gruppen.",
+        "s1": "Erstelle eine Gruppe und gib ihr einen kurzen Namen.",
+        "s2": "Markiere die Artikel von Hand, oder lege eine Regel fest: Preis bis, Zweig, Kataloggruppe, Herkunftsland, vorrätig.",
+        "s3": "Bringe die Gruppen in Reihenfolge – Käufer sehen sie als Regale oben in deinem Schaufenster."
       }
     }
   },
@@ -16206,6 +16218,69 @@
       "period_closed": "Der Monat dieses Vorgangs ist in der Buchhaltung abgeschlossen – die Entscheidung würde ihn verändern.",
       "not_found": "Der Vorgang wurde nicht gefunden.",
       "unauth": "Melde dich erneut an."
+    }
+  },
+  "cabinetShopGroups": {
+    "title": "Shop-Gruppen",
+    "subtitle": "Das sind die Regale deines Schaufensters. Nur deine Seite und dein Online-Shop zeigen sie. Es gibt keine Moderation, und der Trientes-Katalog liest sie nicht – für den Katalog hat ein Artikel seinen eigenen Kategoriezweig.",
+    "empty": "Noch keine Gruppen.",
+    "new": "Neue Gruppe",
+    "name": "Gruppenname",
+    "namePlaceholder": "Zum Beispiel: Neu im Dezember",
+    "kindManual": "Handverlesen",
+    "kindManualHint": "Du markierst die Artikel selbst.",
+    "kindRule": "Nach Regel",
+    "kindRuleHint": "Artikel, die die Bedingungen erfüllen, kommen automatisch dazu.",
+    "pickItems": "Artikel in der Gruppe",
+    "noOffers": "Du hast noch nichts im Angebot: Eine Gruppe zeigt deine Artikel mit deinem Preis.",
+    "hiddenSelected": "Auch in der Gruppe, aber gerade nicht im Verkauf: {count}. Sie bleiben in der Gruppe.",
+    "ruleHint": "Ein Artikel kommt dazu, wenn er jede Bedingung erfüllt, die du setzt. Lass ein Feld leer, um es zu überspringen.",
+    "ruleLive": "Die Regel wird bei jedem Besuch geprüft: Ein neuer Artikel, der passt, kommt automatisch dazu, und einer, der nicht mehr passt, fällt heraus.",
+    "priceMax": "Preis bis",
+    "currency": "Währung",
+    "rubric": "Kategoriezweig",
+    "category": "Kataloggruppe",
+    "origin": "Herkunftsland",
+    "inStock": "Nur, was vorrätig ist (Dienstleistungen gehen immer durch – sie haben keinen Bestand)",
+    "any": "Beliebig",
+    "preview": "Passt jetzt: {count}",
+    "previewNone": "Benenne die Gruppe und setze mindestens eine Bedingung oder einen Artikel.",
+    "itemsCount": "Artikel: {count}",
+    "hiddenEmpty": "Gerade passt nichts, deshalb sehen Käufer dieses Regal nicht.",
+    "ruleBroken": "Die Regel kann nicht gelesen werden – bearbeite die Gruppe",
+    "condPrice": "bis {price}",
+    "condRubricGone": "Zweig entfernt",
+    "condCountry": "Herkunftsland: {country}",
+    "condInStock": "auf Lager",
+    "save": "Gruppe speichern",
+    "create": "Gruppe erstellen",
+    "cancel": "Abbrechen",
+    "edit": "Bearbeiten",
+    "up": "Nach oben",
+    "down": "Nach unten",
+    "delete": "Gruppe löschen",
+    "deleteConfirm": "Zum Löschen noch einmal drücken",
+    "readOnly": "Du kannst die Gruppen sehen, aber zum Bearbeiten brauchst du das Recht, Artikel zu bearbeiten.",
+    "showcaseNote": "Käufer sehen die Gruppen als Regale oben in deinem Schaufenster.",
+    "openShowcase": "Schaufenster öffnen",
+    "error": {
+      "unauth": "Melde dich erneut an.",
+      "forbidden": "Du hast hier nicht das Recht, Artikel zu bearbeiten, oder das Unternehmen ist nicht gelistet.",
+      "not_found": "Diese Gruppe existiert nicht mehr.",
+      "too_many": "Ein Unternehmen kann bis zu 30 Gruppen haben.",
+      "name_short": "Der Name ist zu kurz.",
+      "name_long": "Der Name ist zu lang — bis zu 40 Zeichen.",
+      "name_link": "Entferne den Link aus dem Namen: Käufer sehen ihn auf deiner Seite.",
+      "kind_invalid": "Wähle, wie die Gruppe gefüllt wird.",
+      "rule_empty": "Lege mindestens eine Bedingung fest.",
+      "price_invalid": "Gib den Preis als Zahl ein, zum Beispiel 30 oder 29,90.",
+      "currency_invalid": "Wähle eine Währung für den Preis.",
+      "category_invalid": "Wähle eine Kataloggruppe aus der Liste.",
+      "country_invalid": "Wähle ein Land aus der Liste.",
+      "rubric_invalid": "Dieser Zweig im Baum existiert nicht.",
+      "items_empty": "Markiere mindestens einen deiner Artikel.",
+      "items_too_many": "Eine handverlesene Gruppe enthält bis zu 200 Artikel.",
+      "cannot_move": "Die Gruppe ist bereits am Rand."
     }
   }
 }

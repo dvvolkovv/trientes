@@ -2531,7 +2531,8 @@
       "staff": "Personel ve sözleşmeler",
       "timesheet": "Puantaj ve tahakkuklar",
       "returns": "İadeler",
-      "certificates": "Hediye sertifikaları"
+      "certificates": "Hediye sertifikaları",
+      "shopGroups": "Mağaza grupları"
     },
     "tileUnit": {
       "points": "{count} haritada",
@@ -2566,7 +2567,8 @@
       "staff": "yürürlükteki sözleşmeler",
       "timesheet": "kişi bu ay",
       "returns": "cevap bekleniyor",
-      "certificates": "aktif"
+      "certificates": "aktif",
+      "shopGroups": "gruplar: {count}"
     },
     "tileEmpty": "henüz bir şey yok",
     "tileBadge": {
@@ -9080,7 +9082,9 @@
       "CERTIFICATE_CANCELLED": "Hediye sertifikası iptal edildi",
       "WRITE_OFF_CREATED": "Tasfiye tutanağı düzenlendi",
       "WRITE_OFF_APPROVED": "Tasfiye tutanağı onaylandı",
-      "WRITE_OFF_REJECTED": "Tasfiye tutanağı reddedildi"
+      "WRITE_OFF_REJECTED": "Tasfiye tutanağı reddedildi",
+      "SHOP_GROUP_SAVED": "Mağaza grubu kaydedildi",
+      "SHOP_GROUP_DELETED": "Mağaza grubu silindi"
     },
     "platformActor": "Trientes kararı"
   },
@@ -10948,7 +10952,9 @@
     "nav": "Harita",
     "card": "Kart",
     "showcase": "Vitrin",
-    "empty": "Burada henüz satışta bir şey yok."
+    "empty": "Burada henüz satışta bir şey yok.",
+    "shelves": "Mağaza rafları",
+    "shelfAll": "Hepsi"
   },
   "companyShare": {
     "share": "Paylaş",
@@ -15336,6 +15342,12 @@
         "s1": "Bölümü açın — siz açana kadar hiçbir şey kaydedilmez.",
         "s2": "Bir yeri işaretlemek için “Buradayım”a basın, metin veya ses ile not ekleyin.",
         "s3": "Haritadaki ve akıştaki günlere göz atın, herhangi bir olayı gizleyin veya işaretlerinizi silmek için bölümü kapatın."
+      },
+      "co-shop-groups": {
+        "why": "Kendi mağaza sayfanızın rafları: \"Aralıkta yeni\", \"30 € altı hediyeler\". Sadece sizin sayfanız onları gösterir; Trientes kataloğu ürünün ağaç dalını okur, gruplarınızı değil.",
+        "s1": "Bir grup oluşturun ve ona kısa bir ad verin.",
+        "s2": "Ürünleri elle işaretleyin veya bir kural belirleyin: en fazla fiyat, dal, katalog grubu, menşe ülke, stokta olma.",
+        "s3": "Grupları sıraya koyun — alıcılar vitrin üstünde bunları raf olarak görür."
       }
     }
   },
@@ -16206,6 +16218,69 @@
       "period_closed": "Bu tutanağın ait olduğu ay muhasebede kapatılmış — karar bunu değiştirecekti.",
       "not_found": "Tutanak bulunamadı.",
       "unauth": "Tekrar oturum açın."
+    }
+  },
+  "cabinetShopGroups": {
+    "title": "Mağaza grupları",
+    "subtitle": "Bunlar vitrininizin raflarıdır. Sadece sizin sayfanız ve çevrimiçi mağazanız bunları gösterir. Moderasyon yoktur ve Trientes kataloğu bunları okumaz — katalog için bir ürünün kendi ağaç dalı vardır.",
+    "empty": "Henüz grup yok.",
+    "new": "Yeni grup",
+    "name": "Grup adı",
+    "namePlaceholder": "Örneğin, Aralıkta yeni",
+    "kindManual": "Elle seçilen",
+    "kindManualHint": "Ürünleri kendiniz işaretlersiniz.",
+    "kindRule": "Kurala göre",
+    "kindRuleHint": "Koşullara uyan ürünler kendiliğinden dahil olur.",
+    "pickItems": "Gruptaki ürünler",
+    "noOffers": "Henüz satışta hiçbir şeyiniz yok: bir grup, ürünlerinizi sizin fiyatınızla gösterir.",
+    "hiddenSelected": "Şu anda satışta olmasa da grupta olanlar: {count}. Grupta kalırlar.",
+    "ruleHint": "Bir ürün, belirlediğiniz her koşula uyduğunda gruba girer. Atlamak için alanı boş bırakın.",
+    "ruleLive": "Kural her ziyaret sırasında kontrol edilir: uyan yeni bir ürün kendiliğinden katılır, artık uymayan çıkar.",
+    "priceMax": "En fazla fiyat",
+    "currency": "Para birimi",
+    "rubric": "Ağaç dalı",
+    "category": "Katalog grubu",
+    "origin": "Menşe ülke",
+    "inStock": "Yalnızca stokta olanlar (hizmetler her zaman geçer — stokları yoktur)",
+    "any": "Farketmez",
+    "preview": "Şu anda uyanlar: {count}",
+    "previewNone": "Gruba ad verin ve en az bir koşul veya ürün belirleyin.",
+    "itemsCount": "ürün: {count}",
+    "hiddenEmpty": "Şu anda hiçbir şey uymuyor, bu yüzden alıcılar bu rafı görmüyor.",
+    "ruleBroken": "Kural okunamıyor — grubu düzenleyin",
+    "condPrice": "{price} tutarına kadar",
+    "condRubricGone": "dal kaldırıldı",
+    "condCountry": "menşe ülke: {country}",
+    "condInStock": "stokta",
+    "save": "Grubu kaydet",
+    "create": "Grubu oluştur",
+    "cancel": "İptal",
+    "edit": "Düzenle",
+    "up": "Yukarı",
+    "down": "Aşağı",
+    "delete": "Grubu sil",
+    "deleteConfirm": "Silmek için tekrar basın",
+    "readOnly": "Grupları görebilirsiniz, ancak bunları düzenlemek için öğeleri düzenleme iznine ihtiyacınız var.",
+    "showcaseNote": "Alıcılar grupları vitrininizin üst kısmındaki raflar olarak görür.",
+    "openShowcase": "Vitrini aç",
+    "error": {
+      "unauth": "Yeniden oturum açın.",
+      "forbidden": "Burada öğeleri düzenleme izniniz yok veya işletme listelenmemiş.",
+      "not_found": "Bu grup artık yok.",
+      "too_many": "Bir işletmede en fazla 30 grup olabilir.",
+      "name_short": "Ad çok kısa.",
+      "name_long": "Ad çok uzun — en fazla 40 karakter.",
+      "name_link": "Addan bağlantıyı kaldırın: alıcılar bunu sayfanızda görür.",
+      "kind_invalid": "Grubun nasıl doldurulacağını seçin.",
+      "rule_empty": "En az bir koşul belirleyin.",
+      "price_invalid": "Fiyatı 30 veya 29.90 gibi bir sayı olarak girin.",
+      "currency_invalid": "Fiyat için bir para birimi seçin.",
+      "category_invalid": "Listeden bir katalog grubu seçin.",
+      "country_invalid": "Listeden bir ülke seçin.",
+      "rubric_invalid": "Bu ağaç dalı mevcut değil.",
+      "items_empty": "Öğelerinizden en az birini işaretleyin.",
+      "items_too_many": "Elle seçilen bir grup en fazla 200 öğe içerir.",
+      "cannot_move": "Grup zaten en uçta."
     }
   }
 }

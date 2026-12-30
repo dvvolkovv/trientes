@@ -633,6 +633,14 @@ export type ShowcaseOffer = {
    * с первой (урок BX).
    */
   sale: { discountPercent: number | null; priceBefore: number; urgent: boolean } | null;
+  /**
+   * Что нужно правилу своей группы витрины (слайс JT): ветка дерева с родителем,
+   * группа каталога и страна происхождения. Всё это публично на карточке товара.
+   */
+  rubricId: string | null;
+  rubricParentId: string | null;
+  category: string;
+  originCountry: string | null;
 };
 
 /** Витрина предприятия: его живые предложения по живым паспортам. */
@@ -669,7 +677,16 @@ export async function readCompanyOffers(companyId: string, take = 24): Promise<S
         },
       },
       product: {
-        select: { slug: true, name: true, brand: true, photos: true, category: true },
+        select: {
+          slug: true,
+          name: true,
+          brand: true,
+          photos: true,
+          category: true,
+          originCountry: true,
+          rubricId: true,
+          rubric: { select: { parentId: true } },
+        },
       },
     },
   });
@@ -740,6 +757,10 @@ export async function readCompanyOffers(companyId: string, take = 24): Promise<S
       sale: applied.applied
         ? { discountPercent: applied.discountPercent, priceBefore: applied.priceBefore, urgent: promo!.urgent }
         : null,
+      rubricId: o.product.rubricId,
+      rubricParentId: o.product.rubric?.parentId ?? null,
+      category: o.product.category,
+      originCountry: o.product.originCountry,
     };
   });
 }

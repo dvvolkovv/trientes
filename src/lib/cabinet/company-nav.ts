@@ -89,6 +89,9 @@ export const COMPANY_TILES: CompanyTileDef[] = [
   // и удаление предприятия (решение BE). Поэтому `ownerOnly`, как у журнала.
   { key: "payments", group: "showcase", module: "payments", icon: "card", section: "card", path: "payments", ownerOnly: true },
   { key: "products", group: "showcase", module: "core", icon: "bag", section: "products", path: "products" },
+  // Свои группы витрины (слайс JT): полки страницы магазина, а не ветки каталога.
+  // Своего раздела прав нет — это способ показать свои же позиции, право `products`.
+  { key: "shopGroups", group: "showcase", module: "core", icon: "list", section: "products", path: "groups" },
   // Правила продажи — документ с версиями (слайс HC, ТЗ «Правила продажи»). Раздел
   // прав `card`: это не получатель денег, как ссылка оплаты (CP), а свойство
   // документа предприятия — дословно решение DR о налоговых полях.

@@ -25,6 +25,9 @@ export const COMPANY_ACTIONS = [
   // Правила продажи и версии документа (слайс HC).
   "SALE_TERMS_SAVED",
   "SALE_TERMS_PUBLISHED",
+  // Свои группы витрины магазина (слайс JT).
+  "SHOP_GROUP_SAVED",
+  "SHOP_GROUP_DELETED",
   // Режим работы предприятия: «только реклама» или «реклама и продажи» (слайс GT).
   "COMPANY_MODE_SET",
   "PROFILE_CHANGES_SUBMITTED",

@@ -2531,7 +2531,8 @@
       "staff": "员工和合同",
       "timesheet": "工时表和应计项目",
       "returns": "退货",
-      "certificates": "礼品券"
+      "certificates": "礼品券",
+      "shopGroups": "店铺分组"
     },
     "tileUnit": {
       "points": "地图上{count}个",
@@ -2566,7 +2567,8 @@
       "staff": "有效合同",
       "timesheet": "本月人数",
       "returns": "等待回复",
-      "certificates": "张在用"
+      "certificates": "张在用",
+      "shopGroups": "分组：{count}"
     },
     "tileEmpty": "尚无内容",
     "tileBadge": {
@@ -9080,7 +9082,9 @@
       "CERTIFICATE_CANCELLED": "已取消礼品券",
       "WRITE_OFF_CREATED": "已开具报废单",
       "WRITE_OFF_APPROVED": "报废单已审批通过",
-      "WRITE_OFF_REJECTED": "报废单已被驳回"
+      "WRITE_OFF_REJECTED": "报废单已被驳回",
+      "SHOP_GROUP_SAVED": "店铺分组已保存",
+      "SHOP_GROUP_DELETED": "店铺分组已删除"
     },
     "platformActor": "Trientes 决策"
   },
@@ -10948,7 +10952,9 @@
     "nav": "地图",
     "card": "卡片",
     "showcase": "橱窗",
-    "empty": "这里尚无在售商品。"
+    "empty": "这里尚无在售商品。",
+    "shelves": "店铺货架",
+    "shelfAll": "全部"
   },
   "companyShare": {
     "share": "分享",
@@ -15336,6 +15342,12 @@
         "s1": "开启这个栏目前，不会记录任何内容。",
         "s2": "按“我在这里”来标记地点，并用文字或语音添加备注。",
         "s3": "在地图和动态中浏览各天，隐藏任意事件，或关闭该板块以清除你的标记。"
+      },
+      "co-shop-groups": {
+        "why": "你自己的店铺页面上的货架：“12 月上新”、“30 欧元以下礼物”。只有你的页面会显示它们；Trientes 目录读取的是商品的分类树分支，而不是你的分组。",
+        "s1": "创建一个分组，并给它起一个简短的名称。",
+        "s2": "手动勾选商品，或设置规则：最高价格、分类树分支、目录分组、原产国、有库存。",
+        "s3": "给分组排序——买家会在你的橱窗顶部看到这些货架。"
       }
     }
   },
@@ -16206,6 +16218,69 @@
       "period_closed": "该单据所属月份在会计中已结账——新的决定会改变已结账数据。",
       "not_found": "未找到该单据。",
       "unauth": "请重新登录。"
+    }
+  },
+  "cabinetShopGroups": {
+    "title": "店铺分组",
+    "subtitle": "这些是你橱窗的货架。只有你的页面和你的网店会显示它们。不进行审核，Trientes 目录也不会读取它们——对目录来说，每件商品只有自己的分类树分支。",
+    "empty": "尚无分组。",
+    "new": "新建分组",
+    "name": "分组名称",
+    "namePlaceholder": "例如：12 月上新",
+    "kindManual": "手动选择",
+    "kindManualHint": "你自己勾选商品。",
+    "kindRule": "按规则",
+    "kindRuleHint": "符合条件的商品会自动加入。",
+    "pickItems": "分组中的商品",
+    "noOffers": "你尚未有在售商品：分组会展示你设置了价格的商品。",
+    "hiddenSelected": "也在分组中，但当前未在售的：{count}。它们会保留在分组里。",
+    "ruleHint": "当商品满足你设置的每一条条件时，它会加入分组。要跳过某项条件，就将对应字段留空。",
+    "ruleLive": "每次访问时都会检查规则：符合条件的新商品会自动加入，不再符合的会移出。",
+    "priceMax": "最高价格",
+    "currency": "货币",
+    "rubric": "分类树分支",
+    "category": "目录分组",
+    "origin": "原产国",
+    "inStock": "仅显示有库存的商品（服务始终通过——它们没有库存）",
+    "any": "不限",
+    "preview": "当前符合：{count}",
+    "previewNone": "请为分组命名，并设置至少一个条件或商品。",
+    "itemsCount": "商品数：{count}",
+    "hiddenEmpty": "当前没有符合条件的商品，因此买家看不到这一货架。",
+    "ruleBroken": "规则无法读取——请编辑该分组",
+    "condPrice": "最高 {price}",
+    "condRubricGone": "分支已移除",
+    "condCountry": "原产国：{country}",
+    "condInStock": "有货",
+    "save": "保存分组",
+    "create": "创建分组",
+    "cancel": "取消",
+    "edit": "编辑",
+    "up": "上移",
+    "down": "下移",
+    "delete": "删除分组",
+    "deleteConfirm": "再次按下以删除",
+    "readOnly": "你可以查看这些分组，但要编辑它们需要拥有编辑商品的权限。",
+    "showcaseNote": "买家会在你橱窗顶部看到这些分组，就像一排货架。",
+    "openShowcase": "打开橱窗",
+    "error": {
+      "unauth": "请重新登录。",
+      "forbidden": "你没有在此处编辑商品的权限，或者该商家未上架。",
+      "not_found": "该分组已不存在。",
+      "too_many": "一个商家最多可以有 30 个分组。",
+      "name_short": "名称太短。",
+      "name_long": "名称太长 —— 最多 40 个字符。",
+      "name_link": "请从名称中移除链接：买家会在你的页面上看到它。",
+      "kind_invalid": "请选择分组的填充方式。",
+      "rule_empty": "请至少设置一个条件。",
+      "price_invalid": "请将价格输入为数字，例如 30 或 29.90。",
+      "currency_invalid": "请选择价格所用的货币。",
+      "category_invalid": "请从列表中选择一个目录分组。",
+      "country_invalid": "请从列表中选择一个国家。",
+      "rubric_invalid": "该树分支不存在。",
+      "items_empty": "请勾选至少一件你的商品。",
+      "items_too_many": "手动挑选的分组最多可包含 200 个商品。",
+      "cannot_move": "该分组已经处于边缘位置。"
     }
   }
 }
