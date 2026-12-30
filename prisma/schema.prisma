@@ -4145,6 +4145,10 @@ model StockWriteOff {
 
   movements StockMovement[] @relation("WriteOffMovements")
 
+  /// Фото к акту (до 4): имена файлов в приватном корне `WRITE_OFF_MEDIA_ROOT/<companyId>/`.
+  /// Пишутся той же дверью, что сам акт (`POST /api/write-off`), — правило BI.
+  photos String[]
+
   createdAt DateTime @default(now())
 
   @@unique([companyId, number])

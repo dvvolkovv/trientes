@@ -142,6 +142,7 @@
  "mediaClaim.err.already_held": "Este archivo ya está oculto por un reclamo anterior — no hace falta nada más.",
  "mediaClaim.err.too_many": "Demasiados reclamos desde esta dirección hoy. Vuelve a intentarlo mañana.",
  "developers.public.limits": "Límite por dirección: {minute} solicitudes por minuto y {hour} por hora. Cada respuesta lleva encabezados x-ratelimit-*; una negativa lleva retry-after. Si nuestro caché cae no cerramos la puerta — la lectura sigue funcionando.",
+ "developers.public.groups": "Los grupos propios de una tienda — las estanterías que su propietario configuró en la vitrina, a mano o mediante una regla — se leen junto con los productos que cada una contiene actualmente, exactamente como los ve el comprador. Una estantería vacía no se devuelve, y una tienda que ha ocultado sus productos no devuelve grupos.",
  "developers.contact": "¿Falta algo o un pasaporte tuyo necesita conexión?",
  "developers.contactLink": "Escríbenos desde tu dominio",
  "compliance.item.mark_expired": "El certificado {mark} está vencido — renuévalo.",

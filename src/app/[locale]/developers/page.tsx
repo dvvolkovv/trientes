@@ -75,6 +75,8 @@ GET ${SITE}/api/public/v1/products/<slug>?country=AT&locale=${locale}`}</Code>
             говорит это словами, а не оставляет на догадку. */}
         <p>{t("public.units")}</p>
         <p>{t("public.codes")}</p>
+        <p>{t("public.groups")}</p>
+        <Code>{`GET ${SITE}/api/public/v1/companies/<id>/groups?locale=${locale}`}</Code>
         <p>{t("public.limits", { minute: PUBLIC_PER_MINUTE, hour: PUBLIC_PER_HOUR })}</p>
         <p>{t("public.closed")}</p>
       </Card>

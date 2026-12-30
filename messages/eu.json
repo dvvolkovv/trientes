@@ -8242,19 +8242,22 @@
         "receive": "Jaso",
         "shelf": "Jarri apalean",
         "recount": "Birkontatu",
-        "writeoff": "Eman baja"
+        "writeoff": "Eman baja",
+        "return": "Itzuli hornitzaileari"
       },
       "submit": {
         "receive": "Jaso sarrerako stocka",
         "shelf": "Eraman apalera",
         "recount": "Gorde zenbaketa",
-        "writeoff": "Eman baja"
+        "writeoff": "Eman baja",
+        "return": "Itzuli hornitzaileari"
       },
       "hint": {
         "receive": "Ondasunak gune honetara iritsi dira. Sartu zenbat iritsi diren.",
         "shelf": "Eraman ondasunak biltegi honetatik saltzen diren apal batera.",
         "recount": "Idatzi benetan zenbat zenbatu duzun. Soberakina zuzenketa gisa erregistratzen da zure arrazoiarekin; faltarekin, berriz, beste pertsona batek onartu beharko duen baja-agiria sortzen da.",
-        "writeoff": "Hondatuta, iraungita, galduta edo hornitzaileari itzultzeko. Faltak, edo 50 €-tik gorako balioa duen bajak, beste pertsona baten zain egoten dira — bien bitartean generoa kuarentenan egongo da eta ez da salduko."
+        "writeoff": "Hondatutako, iraungitako edo galdutako salgaiak. Eskasia, edo 50 €-tik gorako balioa duen baja, bigarren pertsona baten zain geratzen da — ordura arte salgaiak berrogeialdian egongo dira eta ez dira salduko.",
+        "return": "Salgaiak baja-aktaren bidez itzultzen zaizkio hornitzaileari; produktu hau entregatu zuen hornitzailea agertzen da lehenik. Itzulketak ez du bigarren pertsonarik behar eta hornitzailearen zor gisa erregistratzen da."
       },
       "toShelf": "Apalera",
       "lot": "Lotea",
@@ -8270,7 +8273,10 @@
         "note_required": "Azaldu zer gertatu den (gutxienez 3 karaktere).",
         "note_too_long": "Azalpena luzeegia da (gehienez 500 karaktere).",
         "supplier_required": "Aukeratu generoa itzuliko zaion hornitzailea.",
-        "supplier_unknown": "Hornitzaile hau ez da aurkitu."
+        "supplier_unknown": "Hornitzaile hau ez da aurkitu.",
+        "photos_too_many": "Gehienez 4 argazki gehi ditzakezu.",
+        "photo_too_large": "Argazkietako bat 8 MB baino handiagoa da.",
+        "photo_bad_type": "Bakarrik PNG, JPEG edo WebP argazkiak gehi daitezke."
       },
       "quarantine": {
         "title": "Kuarentenan: {qty}",
@@ -8286,6 +8292,14 @@
       "writeOffDone": {
         "pending": "Agiria zk. {number} sortu eta onarpenaren zain bidali da. Generoa kuarentenan dago.",
         "done": "Agiria zk. {number} sortua: bajan eman da."
+      },
+      "noSuppliers": "Oraindik ez duzu hornitzailerik. Gehitu hornitzailea Hornidura atalean, eta gero hemen itzuli salgaiak.",
+      "returnDone": "{number}. aktaren zenbakia sortu da: salgaiak hornitzaileari itzuli zaizkio.",
+      "photos": {
+        "label": "Argazkiak (aukerakoa)",
+        "add": "Gehitu argazkiak",
+        "remove": "Kendu argazkia",
+        "hint": "Gehienez 4 argazki PNG, JPEG edo WebP formatuan, bakoitza 8 MB arte. Aktarekin batera gordetzen dira eta zure biltegiak kudeatzen dituzten pertsonek bakarrik ikus ditzakete."
       }
     },
     "proposeBranch": {
@@ -13187,7 +13201,8 @@
       "closed": "Inoiz ez dena publikoa: stock kopuru zehatzak (saltzailearen beraren zifra da eta guk ez dugu egiaztatu), pertsonen izenak, erosketa-prezioak, erosketa-eskaerak eta gutunak. Zirriborroak, gure moderatzaileek kendutako pasaporteak eta beste bateren barruan batu diren pasaporteak ez dira inondik agertzen — katalogotik ezkutatzen dituen arau bera.",
       "socials": "Markaren estekak (webgunea eta sare sozialetako orriak) pasaportearekin eta schema.org `sameAs`-en datoz: sarea domeinuaren arabera ateratzen da, beraz ostalari ezezagun batek bere izena mantentzen du. Irakurtzeko besterik ez dira — pasaportearen beraren idazketa ez da API bidez egiten.",
       "codes": "Produktuaren pasaporte bakoitzak trientes_id darama — gure elementu-zenbakia (TRP-0000042-7, azken digitoa kontrol-digitua da) — eta tcc, Trientes klase-kodea (G01.001.002: adar-letra, sekzioa, norabidea, mota). Pasaporte bat trientes_id bidez erreferentziatu daiteke, eta ?class=G01.001 parametroak bere kodearen hasieraren arabera adar oso bat hautatzen du. GS1 GPC eta UNSPSC atalean agertzen dira adar batek badituenean; gurea beti dago han.",
-      "units": "Balioak eta neurri-taula sistema metrikoan datoz, saltzaileak sartu bezala: inperial neurria gure orrietan agertzen da metrikoaren ondoan eta ez da erantzunaren parte — zure sistemak daki zein sistema behar duen."
+      "units": "Balioak eta neurri-taula sistema metrikoan datoz, saltzaileak sartu bezala: inperial neurria gure orrietan agertzen da metrikoaren ondoan eta ez da erantzunaren parte — zure sistemak daki zein sistema behar duen.",
+      "groups": "Denda bateko talde propioak — jabeak erakusleihoan eskuz edo arau baten bidez ezarritako apalak — une honetan bakoitzak dituen produktuekin batera irakurtzen dira, erosleak ikusten duen bezala. Apal hutsa ez da itzultzen, eta bere produktuak ezkutatu dituen dendak ez du talderik itzuliko."
     },
     "keys": {
       "title": "Enpresaren beraren datuak — gakoarekin",
@@ -16213,7 +16228,8 @@
       "author": "Nork egin",
       "approvedBy": "Nork onartu",
       "rejectedBy": "Nork ezetsi",
-      "decisionNote": "Erabaki-oharra"
+      "decisionNote": "Erabaki-oharra",
+      "photos": "Argazkiak"
     },
     "costLine": "{unit} unitateko · guztira {total}",
     "removed": "kontua kenduta",
@@ -16250,7 +16266,8 @@
       "period_closed": "Akta honen hilabetea itxita dago kontabilitatean — erabakiak hori aldatuko luke.",
       "not_found": "Akta ez da aurkitu.",
       "unauth": "Hasi saioa berriro."
-    }
+    },
+    "photoAlt": "Aktaren {n}. argazkia"
   },
   "cabinetShopGroups": {
     "title": "Denda-taldeak",

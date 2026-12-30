@@ -8242,19 +8242,22 @@
         "receive": "Terima",
         "shelf": "Letakkan di rak",
         "recount": "Hitung ulang",
-        "writeoff": "Hapuskan"
+        "writeoff": "Hapuskan",
+        "return": "Kembalikan ke pemasok"
       },
       "submit": {
         "receive": "Terima stok masuk",
         "shelf": "Pindahkan ke rak",
         "recount": "Simpan jumlah",
-        "writeoff": "Hapuskan"
+        "writeoff": "Hapuskan",
+        "return": "Kembalikan ke pemasok"
       },
       "hint": {
         "receive": "Barang tiba di lokasi ini. Masukkan berapa banyak yang datang.",
         "shelf": "Pindahkan barang dari gudang ini ke rak tempat barang dijual.",
         "recount": "Masukkan jumlah yang benar-benar Anda hitung. Kelebihan dicatat sebagai koreksi dengan alasan Anda; kekurangan menjadi akta penghapusan yang disetujui oleh orang kedua.",
-        "writeoff": "Rusak, kedaluwarsa, hilang atau dikembalikan ke pemasok. Kekurangan, atau penghapusan senilai lebih dari €50, menunggu orang kedua — sampai saat itu barang berada dalam karantina dan tidak dijual."
+        "writeoff": "Barang rusak, kedaluwarsa, atau hilang. Kekurangan, atau penghapusan senilai lebih dari €50, menunggu orang kedua — sampai saat itu barang berada dalam karantina dan tidak dijual.",
+        "return": "Barang dikembalikan ke pemasok dengan akta penghapusan; pemasok yang mengirimkan produk ini tercantum pertama. Pengembalian tidak memerlukan orang kedua dan dibukukan sebagai utang pemasok."
       },
       "toShelf": "Ke rak",
       "lot": "Batch",
@@ -8270,7 +8273,10 @@
         "note_required": "Jelaskan apa yang terjadi (minimal 3 karakter).",
         "note_too_long": "Penjelasan terlalu panjang (maksimal 500 karakter).",
         "supplier_required": "Pilih pemasok yang akan menerima barang kembali.",
-        "supplier_unknown": "Pemasok ini tidak ditemukan."
+        "supplier_unknown": "Pemasok ini tidak ditemukan.",
+        "photos_too_many": "Anda dapat melampirkan hingga 4 foto.",
+        "photo_too_large": "Salah satu foto berukuran lebih dari 8 MB.",
+        "photo_bad_type": "Hanya foto PNG, JPEG atau WebP yang dapat dilampirkan."
       },
       "quarantine": {
         "title": "Dalam karantina: {qty}",
@@ -8286,6 +8292,14 @@
       "writeOffDone": {
         "pending": "Akta No. {number} dibuat dan dikirim untuk disetujui. Barang berada dalam karantina.",
         "done": "Akta No. {number} dibuat: telah dihapuskan."
+      },
+      "noSuppliers": "Anda belum memiliki pemasok. Tambahkan pemasok di bagian Pasokan, lalu kembalikan barang di sini.",
+      "returnDone": "Akta No. {number} dibuat: barang dikembalikan ke pemasok.",
+      "photos": {
+        "label": "Foto (opsional)",
+        "add": "Tambah foto",
+        "remove": "Hapus foto",
+        "hint": "Hingga 4 foto dalam PNG, JPEG atau WebP, masing-masing 8 MB. Foto disimpan bersama akta dan hanya dapat dilihat oleh orang yang mengelola gudang Anda."
       }
     },
     "proposeBranch": {
@@ -13187,7 +13201,8 @@
       "closed": "Yang tidak pernah publik: angka stok yang tepat (itu adalah angka milik penjual dan kami tidak memverifikasinya), nama orang, harga pembelian, permintaan pembelian dan korespondensi. Draf, paspor yang dihapus oleh moderator kami dan paspor yang digabungkan ke paspor lain sama sekali tidak ditemukan — aturan yang sama yang menyembunyikan mereka dari katalog.",
       "socials": "Tautan merek (situs web dan halaman sosial) datang bersama paspor dan di schema.org `sameAs`: jejaring diturunkan dari domain, jadi host yang tidak dikenal mempertahankan namanya sendiri. Mereka hanya-baca — paspor itu sendiri tidak dapat ditulis melalui API.",
       "codes": "Setiap paspor memiliki trientes_id — nomor item kami (TRP-0000042-7, digit terakhir adalah digit cek) — dan tcc, kode kelas Trientes (G01.001.002: huruf cabang, seksi, arah, jenis). Sebuah paspor dapat diakses dengan trientes_id, dan ?class=G01.001 memilih seluruh cabang berdasarkan awal kodenya. GS1 GPC dan UNSPSC muncul di rubrik ketika sebuah cabang memilikinya; milik kami selalu ada.",
-      "units": "Nilai dan tabel ukuran menggunakan metrik, seperti yang dimasukkan penjual: angka imperial ditampilkan di halaman kami di sebelah angka metrik dan bukan bagian dari jawaban — sistem Anda tahu sistem mana yang dibutuhkan."
+      "units": "Nilai dan tabel ukuran menggunakan metrik, seperti yang dimasukkan penjual: angka imperial ditampilkan di halaman kami di sebelah angka metrik dan bukan bagian dari jawaban — sistem Anda tahu sistem mana yang dibutuhkan.",
+      "groups": "Grup milik toko sendiri — rak yang pemiliknya atur di etalase, secara manual atau dengan aturan — dibaca bersama produk yang saat ini dimiliki masing-masing, persis seperti yang dilihat pembeli. Rak kosong tidak dikembalikan, dan toko yang menyembunyikan produknya tidak mengembalikan grup apa pun."
     },
     "keys": {
       "title": "Data milik perusahaan sendiri — dengan kunci",
@@ -16213,7 +16228,8 @@
       "author": "Disusun oleh",
       "approvedBy": "Disetujui oleh",
       "rejectedBy": "Ditolak oleh",
-      "decisionNote": "Catatan keputusan"
+      "decisionNote": "Catatan keputusan",
+      "photos": "Foto"
     },
     "costLine": "{unit} per unit · total {total}",
     "removed": "akun dihapus",
@@ -16250,7 +16266,8 @@
       "period_closed": "Bulan akta ini sudah ditutup dalam pembukuan — keputusan akan mengubahnya.",
       "not_found": "Akta tidak ditemukan.",
       "unauth": "Masuk lagi."
-    }
+    },
+    "photoAlt": "Foto {n} dari akta"
   },
   "cabinetShopGroups": {
     "title": "Grup toko",

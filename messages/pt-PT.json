@@ -8241,19 +8241,22 @@
         "receive": "Receber",
         "shelf": "Colocar na prateleira",
         "recount": "Recontar",
-        "writeoff": "Baixar"
+        "writeoff": "Baixar",
+        "return": "Devolver ao fornecedor"
       },
       "submit": {
         "receive": "Receber stock de entrada",
         "shelf": "Mover para a prateleira",
         "recount": "Guardar a contagem",
-        "writeoff": "Baixar"
+        "writeoff": "Baixar",
+        "return": "Devolver ao fornecedor"
       },
       "hint": {
         "receive": "Mercadorias chegaram a este local. Indique quantas chegaram.",
         "shelf": "Mova mercadorias deste armazém para uma prateleira onde são vendidas.",
         "recount": "Indique quantas realmente contou. Um excedente é registado como correção com o seu motivo; uma falta vira um ato de baixa que uma segunda pessoa aprova.",
-        "writeoff": "Danificado, vencido, faltando ou retornando ao fornecedor. Uma falta, ou uma baixa acima de €50, espera uma segunda pessoa — até lá, as mercadorias ficam em quarentena e não são vendidas."
+        "writeoff": "Produtos danificados, vencidos ou ausentes. Uma falta, ou uma baixa de valor superior a €50, aguarda uma segunda pessoa — até lá, os produtos ficam em quarentena e não estão à venda.",
+        "return": "Os produtos voltam ao fornecedor sob um ato de baixa; o fornecedor que entregou este produto é listado primeiro. A devolução não precisa de uma segunda pessoa e é lançada como uma dívida do fornecedor."
       },
       "toShelf": "Para a prateleira",
       "lot": "Lote",
@@ -8269,7 +8272,10 @@
         "note_required": "Explique o que aconteceu (pelo menos 3 caracteres).",
         "note_too_long": "A explicação é demasiado longa (até 500 caracteres).",
         "supplier_required": "Escolha o fornecedor para o qual as mercadorias estão a voltar.",
-        "supplier_unknown": "Este fornecedor não foi encontrado."
+        "supplier_unknown": "Este fornecedor não foi encontrado.",
+        "photos_too_many": "Pode anexar até 4 fotos.",
+        "photo_too_large": "Uma das fotos é maior que 8 MB.",
+        "photo_bad_type": "Só é possível anexar fotos em PNG, JPEG ou WebP."
       },
       "quarantine": {
         "title": "Em quarentena: {qty}",
@@ -8285,6 +8291,14 @@
       "writeOffDone": {
         "pending": "Ato nº {number} criado e enviado para aprovação. As mercadorias estão em quarentena.",
         "done": "Ato nº {number} criado: baixa realizada."
+      },
+      "noSuppliers": "Ainda não tem fornecedores. Adicione o fornecedor na secção Suprimentos e depois devolva os produtos aqui.",
+      "returnDone": "Ato nº {number} criado: produtos devolvidos ao fornecedor.",
+      "photos": {
+        "label": "Fotos (opcional)",
+        "add": "Adicionar fotos",
+        "remove": "Remover foto",
+        "hint": "Até 4 fotos em PNG, JPEG ou WebP, 8 MB cada. Elas são mantidas com o ato e vistas apenas por pessoas que gerem os seus depósitos."
       }
     },
     "proposeBranch": {
@@ -13186,7 +13200,8 @@
       "closed": "O que nunca é público: números exatos de estoque (essa é a própria cifra do vendedor e nós não a verificamos), nomes de pessoas, preços de compra, solicitações de compra e correspondência. Rascunhos, passaportes retirados por nossos moderadores e passaportes fundidos em outro não são encontrados de forma alguma — a mesma regra que os oculta do catálogo.",
       "socials": "Links da marca (site e páginas sociais) vêm com o passaporte e em schema.org `sameAs`: a rede é derivada do domínio, então um host desconhecido mantém seu próprio nome. Eles são somente leitura — o próprio passaporte não é escrito via API.",
       "codes": "Todo passaporte traz trientes_id — nosso número de item (TRP-0000042-7, o último dígito é um dígito verificador) — e tcc, o código de classe Trientes (G01.001.002: letra do ramo, secção, direção, tipo). Um passaporte pode ser endereçado por trientes_id, e ?class=G01.001 seleciona um ramo inteiro pelo início do seu código. GS1 GPC e UNSPSC aparecem na rubrica quando um ramo os tem; o nosso está sempre lá.",
-      "units": "Os valores e a tabela de tamanhos vêm no sistema métrico, conforme o vendedor os inseriu: a medida imperial é exibida em nossas páginas ao lado da métrica e não faz parte da resposta — seu sistema sabe de qual sistema precisa."
+      "units": "Os valores e a tabela de tamanhos vêm no sistema métrico, conforme o vendedor os inseriu: a medida imperial é exibida em nossas páginas ao lado da métrica e não faz parte da resposta — seu sistema sabe de qual sistema precisa.",
+      "groups": "Os próprios grupos de uma loja — as prateleiras que o seu proprietário configurou na montra, manualmente ou por uma regra — são lidos com os produtos que cada uma contém no momento, exatamente como o comprador os vê. Uma prateleira vazia não é devolvida, e uma loja que ocultou os seus produtos não devolve grupos."
     },
     "keys": {
       "title": "Dados da própria empresa — com chave",
@@ -16211,7 +16226,8 @@
       "author": "Elaborado por",
       "approvedBy": "Aprovado por",
       "rejectedBy": "Rejeitado por",
-      "decisionNote": "Observação da decisão"
+      "decisionNote": "Observação da decisão",
+      "photos": "Fotos"
     },
     "costLine": "{unit} por unidade · total {total}",
     "removed": "conta removida",
@@ -16248,7 +16264,8 @@
       "period_closed": "O mês deste ato está fechado na contabilidade — a decisão o alteraria.",
       "not_found": "O ato não foi encontrado.",
       "unauth": "Inicie sessão novamente."
-    }
+    },
+    "photoAlt": "Foto {n} do ato"
   },
   "cabinetShopGroups": {
     "title": "Grupos da loja",

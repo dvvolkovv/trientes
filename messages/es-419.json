@@ -8241,19 +8241,22 @@
         "receive": "Recibir",
         "shelf": "Poner en un estante",
         "recount": "Recontar",
-        "writeoff": "Dar de baja"
+        "writeoff": "Dar de baja",
+        "return": "Devolver al proveedor"
       },
       "submit": {
         "receive": "Recibir existencias entrantes",
         "shelf": "Mover al estante",
         "recount": "Guardar el recuento",
-        "writeoff": "Dar de baja"
+        "writeoff": "Dar de baja",
+        "return": "Devolver al proveedor"
       },
       "hint": {
         "receive": "La mercancía llegó a esta ubicación. Indica cuántas unidades llegaron.",
         "shelf": "Mueve mercancía desde este almacén a un estante donde se vende.",
         "recount": "Indica cuántas unidades contaste realmente. Un excedente se registra como corrección con tu motivo; una falta se convierte en un acta de baja que aprueba una segunda persona.",
-        "writeoff": "Dañado, caducado, faltante o que vuelve al proveedor. Una falta, o una baja por un valor superior a 50 €, espera a una segunda persona; hasta entonces la mercancía está en cuarentena y no se vende."
+        "writeoff": "Mercancía dañada, caducada o perdida. Una falta de existencias, o una baja por un valor superior a 50 €, espera a una segunda persona; hasta entonces la mercancía está en cuarentena y no a la venta.",
+        "return": "La mercancía vuelve al proveedor bajo un acta de baja; el proveedor que entregó este producto se muestra primero. La devolución no necesita una segunda persona y se contabiliza como una deuda del proveedor."
       },
       "toShelf": "Al estante",
       "lot": "Lote",
@@ -8269,7 +8272,10 @@
         "note_required": "Explica qué pasó (al menos 3 caracteres).",
         "note_too_long": "La explicación es demasiado larga (hasta 500 caracteres).",
         "supplier_required": "Elige el proveedor al que vuelve la mercancía.",
-        "supplier_unknown": "No se encontró este proveedor."
+        "supplier_unknown": "No se encontró este proveedor.",
+        "photos_too_many": "Puedes adjuntar hasta 4 fotos.",
+        "photo_too_large": "Una de las fotos es mayor de 8 MB.",
+        "photo_bad_type": "Solo se pueden adjuntar fotos PNG, JPEG o WebP."
       },
       "quarantine": {
         "title": "En cuarentena: {qty}",
@@ -8285,6 +8291,14 @@
       "writeOffDone": {
         "pending": "Acta n.º {number} creada y enviada para aprobación. La mercancía está en cuarentena.",
         "done": "Acta n.º {number} creada: dada de baja."
+      },
+      "noSuppliers": "Aún no tienes proveedores. Añade el proveedor en la sección Suministros y luego devuelve la mercancía aquí.",
+      "returnDone": "Acta n.º {number} creada: mercancía devuelta al proveedor.",
+      "photos": {
+        "label": "Fotos (opcional)",
+        "add": "Añadir fotos",
+        "remove": "Eliminar foto",
+        "hint": "Hasta 4 fotos en PNG, JPEG o WebP, de 8 MB cada una. Se guardan con el acta y solo las ven las personas que gestionan tus almacenes."
       }
     },
     "proposeBranch": {
@@ -13186,7 +13200,8 @@
       "closed": "Lo que nunca es público: cifras exactas de existencias (esa es la cifra del propio vendedor y no la hemos verificado), nombres de personas, precios de compra, solicitudes de compra y correspondencia. Los borradores, los pasaportes retirados por nuestros moderadores y los pasaportes fusionados con otro no se encuentran en absoluto — la misma norma que los oculta del catálogo.",
       "socials": "Los enlaces de marca (sitio web y páginas sociales) vienen con el pasaporte y en schema.org `sameAs`: la red se deriva del dominio, así que un host desconocido mantiene su propio nombre. Son de solo lectura — el propio pasaporte no se escribe a través de la API.",
       "codes": "Cada pasaporte lleva trientes_id — nuestro número de artículo (TRP-0000042-7, el último dígito es un dígito de control) — y tcc, el código de clase de Trientes (G01.001.002: letra de rama, sección, dirección, tipo). Se puede dirigir un pasaporte por trientes_id, y ?class=G01.001 selecciona toda una rama por el comienzo de su código. GS1 GPC y UNSPSC aparecen en la rúbrica cuando una rama los tiene; el nuestro está ahí siempre.",
-      "units": "Los valores y la tabla de tallas vienen en sistema métrico, tal como los ingresó el vendedor: la cifra imperial se muestra en nuestras páginas junto a la métrica y no forma parte de la respuesta — tu sistema sabe qué sistema necesita."
+      "units": "Los valores y la tabla de tallas vienen en sistema métrico, tal como los ingresó el vendedor: la cifra imperial se muestra en nuestras páginas junto a la métrica y no forma parte de la respuesta — tu sistema sabe qué sistema necesita.",
+      "groups": "Los grupos propios de una tienda — las estanterías que su propietario configuró en la vitrina, a mano o mediante una regla — se leen junto con los productos que cada una contiene actualmente, exactamente como los ve el comprador. Una estantería vacía no se devuelve, y una tienda que ha ocultado sus productos no devuelve grupos."
     },
     "keys": {
       "title": "Datos propios de la empresa — con clave",
@@ -16211,7 +16226,8 @@
       "author": "Elaborado por",
       "approvedBy": "Aprobado por",
       "rejectedBy": "Rechazado por",
-      "decisionNote": "Nota sobre la decisión"
+      "decisionNote": "Nota sobre la decisión",
+      "photos": "Fotos"
     },
     "costLine": "{unit} por unidad · total {total}",
     "removed": "cuenta eliminada",
@@ -16248,7 +16264,8 @@
       "period_closed": "El mes de este acta está cerrado en contabilidad: la decisión lo cambiaría.",
       "not_found": "El acta no se encuentra.",
       "unauth": "Vuelve a iniciar sesión."
-    }
+    },
+    "photoAlt": "Foto {n} del acta"
   },
   "cabinetShopGroups": {
     "title": "Grupos de tienda",

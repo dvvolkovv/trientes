@@ -255,7 +255,7 @@ export default async function CompanyProductEditor({
   const pult = product ? await readProductPult(company.id, product.id, pointScope) : null;
   // Карантин (слайс JQ): акты этого товара, ждущие утверждения, и поставщики для
   // возврата — только на вкладке наличия, остальным вкладкам они не нужны.
-  const [quarantine, suppliers] =
+  const [quarantine, allSuppliers, deliveredBy] =
     product && sp.tab === "stock"
       ? await Promise.all([
           readWriteOffs(company.id, { scope: pointScope, status: "PENDING", productId: product.id, take: 20 }),
@@ -265,8 +265,21 @@ export default async function CompanyProductEditor({
             take: 100,
             select: { id: true, name: true },
           }),
+          // Кто этот товар привозил: возвращают обычно тому, от кого пришло, и его
+          // ставим первым в выборе возврата. Только факт приёмки, а не заказ (BI).
+          prisma.supplyOrderLine.findMany({
+            where: { productId: product.id, receivedQty: { gt: 0 }, order: { companyId: company.id } },
+            orderBy: { order: { updatedAt: "desc" } },
+            take: 20,
+            select: { order: { select: { supplierId: true } } },
+          }),
         ])
-      : [[], []];
+      : [[], [], []];
+  const deliveredIds = [...new Set(deliveredBy.map((l) => l.order.supplierId))];
+  const suppliers = [
+    ...deliveredIds.flatMap((id) => allSuppliers.filter((s) => s.id === id)),
+    ...allSuppliers.filter((s) => !deliveredIds.includes(s.id)),
+  ];
 
   // Политика, из которой берутся умолчания **нового** предложения (слайс ES). Своя
   // политика паспорта сильнее категории, но только своя: чужой стюард не вправе

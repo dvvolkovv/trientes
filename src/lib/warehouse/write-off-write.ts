@@ -66,6 +66,8 @@ export async function createWriteOff(input: {
   note: string;
   qty: string;
   supplierId: string | null;
+  /** Имена уже записанных файлов фото (их пишет дверь `POST /api/write-off`). */
+  photoNames?: string[];
 }): Promise<{ ok: true; id: string; number: number; pending: boolean; slug: string } | Fail> {
   const { companyId, userId, gate } = input;
   const parsed = parseWriteOff({
@@ -157,6 +159,7 @@ export async function createWriteOff(input: {
           status: hold ? "PENDING" : "DONE",
           holdReason: hold,
           createdById: userId,
+          photos: input.photoNames ?? [],
           ...(hold ? {} : { decidedAt: new Date() }),
         },
         select: { id: true, number: true },

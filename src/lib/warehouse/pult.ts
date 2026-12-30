@@ -90,7 +90,7 @@ export function sortPlaces(places: readonly PultPlace[]): PultPlace[] {
   return [...places].sort((a, b) => rank(a) - rank(b) || placeQty(b) - placeQty(a) || a.name.localeCompare(b.name));
 }
 
-export type PultAction = "receive" | "shelf" | "recount" | "writeoff";
+export type PultAction = "receive" | "shelf" | "recount" | "writeoff" | "return";
 
 /**
  * Какие кнопки у места. Кнопка, которой нечего сделать, не рисуется (правило BI):
@@ -105,6 +105,10 @@ export function placeActions(place: PultPlace, ctx: { shelfCount: number }): Pul
   // Списать можно любую партию с остатком — просроченную и отозванную как раз и списывают
   // (слайс JQ).
   if (place.lots.some((l) => l.qty > 0)) actions.push("writeoff");
+  // Возврат поставщику — тот же акт списания с причиной `return_supplier` (JQ), своей
+  // кнопкой: «списать» это потеря, а возврат — долг поставщика, и прятать его за потерей
+  // значило бы, что возврат не находят.
+  if (place.lots.some((l) => l.qty > 0)) actions.push("return");
   return actions;
 }
 

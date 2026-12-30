@@ -8242,19 +8242,22 @@
         "receive": "Przyjmij",
         "shelf": "Odłóż na półkę",
         "recount": "Przelicz",
-        "writeoff": "Odpisz"
+        "writeoff": "Odpisz",
+        "return": "Zwróć do dostawcy"
       },
       "submit": {
         "receive": "Przyjmij dostawę",
         "shelf": "Przenieś na półkę",
         "recount": "Zapisz przeliczenie",
-        "writeoff": "Odpisz"
+        "writeoff": "Odpisz",
+        "return": "Zwróć do dostawcy"
       },
       "hint": {
         "receive": "Towar dotarł do tego miejsca. Podaj, ile sztuk przyjechało.",
         "shelf": "Przenieś towar z tego magazynu na półkę, na której jest sprzedawany.",
         "recount": "Wpisz, ile faktycznie policzyłeś. Nadwyżka jest zapisywana jako korekta z Twoim powodem; niedobór staje się protokołem odpisu, który zatwierdza druga osoba.",
-        "writeoff": "Uszkodzone, przeterminowane, zaginione lub wracające do dostawcy. Niedobór lub odpis o wartości powyżej 50 € czeka na drugą osobę — do tego czasu towary są w kwarantannie i nie są sprzedawane."
+        "writeoff": "Uszkodzony, przeterminowany lub brakujący towar. Niedobór albo spisanie na straty warte ponad 50 € czeka na drugą osobę — do tego czasu towar jest w kwarantannie i nie jest sprzedawany.",
+        "return": "Towar wraca do dostawcy na podstawie protokołu spisania; dostawca, który dostarczył ten produkt, jest wymieniony jako pierwszy. Zwrot nie wymaga drugiej osoby i jest zaksięgowany jako dług dostawcy."
       },
       "toShelf": "Na półkę",
       "lot": "Partia",
@@ -8270,7 +8273,10 @@
         "note_required": "Wyjaśnij, co się stało (co najmniej 3 znaki).",
         "note_too_long": "Wyjaśnienie jest za długie (maksymalnie 500 znaków).",
         "supplier_required": "Wybierz dostawcę, do którego towary wracają.",
-        "supplier_unknown": "Nie znaleziono takiego dostawcy."
+        "supplier_unknown": "Nie znaleziono takiego dostawcy.",
+        "photos_too_many": "Możesz dołączyć maksymalnie 4 zdjęcia.",
+        "photo_too_large": "Jedno ze zdjęć ma więcej niż 8 MB.",
+        "photo_bad_type": "Można dołączyć tylko zdjęcia PNG, JPEG lub WebP."
       },
       "quarantine": {
         "title": "W kwarantannie: {qty}",
@@ -8286,6 +8292,14 @@
       "writeOffDone": {
         "pending": "Protokół nr {number} utworzony i wysłany do zatwierdzenia. Towary są w kwarantannie.",
         "done": "Protokół nr {number} utworzony: odpis wykonany."
+      },
+      "noSuppliers": "Nie masz jeszcze żadnych dostawców. Dodaj dostawcę w sekcji Dostawy, a potem zwróć towar tutaj.",
+      "returnDone": "Utworzono protokół nr {number}: towar zwrócony do dostawcy.",
+      "photos": {
+        "label": "Zdjęcia (opcjonalnie)",
+        "add": "Dodaj zdjęcia",
+        "remove": "Usuń zdjęcie",
+        "hint": "Do 4 zdjęć w formacie PNG, JPEG lub WebP, po 8 MB każde. Są przechowywane przy protokole i widoczne tylko dla osób, które zarządzają Twoimi magazynami."
       }
     },
     "proposeBranch": {
@@ -13187,7 +13201,8 @@
       "closed": "Co nigdy nie jest publiczne: dokładne liczby stanu magazynowego (to własna liczba sprzedawcy i jej nie weryfikowaliśmy), imiona i nazwiska ludzi, ceny zakupu, zgłoszenia zakupu i korespondencja. Szkice, paszporty zdjęte przez naszych moderatorów oraz paszporty scalone z innym w ogóle się nie znajdują — ta sama zasada, która ukrywa je w katalogu.",
       "socials": "Linki marki (strona www i profile społecznościowe) idą razem z paszportem oraz w schema.org `sameAs`: sieć jest wyprowadzana z domeny, więc nieznany host zachowuje własną nazwę. Są tylko do odczytu — samego paszportu nie da się zapisać przez API.",
       "codes": "Każdy paszport ma trientes_id — nasz numer pozycji (TRP-0000042-7, ostatnia cyfra to cyfra kontrolna) — oraz tcc, kod klasy Trientes (G01.001.002: litera gałęzi, sekcja, kierunek, rodzaj). Do paszportu można się odwołać przez trientes_id, a ?class=G01.001 wybiera całą gałąź po początku jej kodu. GS1 GPC i UNSPSC pojawiają się w rubryce, jeśli gałąź je ma; nasz jest tam zawsze.",
-      "units": "Wartości i tabela rozmiarów są w systemie metrycznym, tak jak wprowadził je sprzedawca: wartość imperialna jest pokazywana na naszych stronach obok metrycznej i nie jest częścią odpowiedzi — Twój system wie, którego systemu potrzebuje."
+      "units": "Wartości i tabela rozmiarów są w systemie metrycznym, tak jak wprowadził je sprzedawca: wartość imperialna jest pokazywana na naszych stronach obok metrycznej i nie jest częścią odpowiedzi — Twój system wie, którego systemu potrzebuje.",
+      "groups": "Własne grupy sklepu — półki, które właściciel ustawił na witrynie ręcznie lub według reguły — są odczytywane razem z produktami, które każda z nich aktualnie zawiera, dokładnie tak, jak widzi je kupujący. Pusta półka nie jest zwracana, a sklep, który ukrył swoje produkty, nie zwraca żadnych grup."
     },
     "keys": {
       "title": "Dane własne firmy — z kluczem",
@@ -16213,7 +16228,8 @@
       "author": "Sporządził",
       "approvedBy": "Zatwierdził",
       "rejectedBy": "Odrzucił",
-      "decisionNote": "Uzasadnienie decyzji"
+      "decisionNote": "Uzasadnienie decyzji",
+      "photos": "Zdjęcia"
     },
     "costLine": "{unit} za sztukę · razem {total}",
     "removed": "konto usunięte",
@@ -16250,7 +16266,8 @@
       "period_closed": "Miesiąc tego protokołu jest zamknięty w księgowości — decyzja by go zmieniła.",
       "not_found": "Nie znaleziono protokołu.",
       "unauth": "Zaloguj się ponownie."
-    }
+    },
+    "photoAlt": "Zdjęcie {n} protokołu"
   },
   "cabinetShopGroups": {
     "title": "Grupy sklepu",

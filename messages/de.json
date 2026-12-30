@@ -8242,19 +8242,22 @@
         "receive": "Wareneingang",
         "shelf": "Ins Regal legen",
         "recount": "Nachzählen",
-        "writeoff": "Abschreiben"
+        "writeoff": "Abschreiben",
+        "return": "An Lieferanten zurückgeben"
       },
       "submit": {
         "receive": "Wareneingang buchen",
         "shelf": "Ins Regal verschieben",
         "recount": "Zählung speichern",
-        "writeoff": "Abschreiben"
+        "writeoff": "Abschreiben",
+        "return": "An Lieferanten zurückgeben"
       },
       "hint": {
         "receive": "An diesem Ort sind Waren eingetroffen. Gib ein, wie viele angekommen sind.",
         "shelf": "Verschiebe Waren von diesem Lager in ein Regal, in dem sie verkauft werden.",
         "recount": "Gib ein, wie viele du tatsächlich gezählt hast. Ein Überschuss wird als Korrektur mit deiner Begründung erfasst; ein Fehlbestand wird zu einem Abschreibungsbeleg, den eine zweite Person genehmigt.",
-        "writeoff": "Beschädigt, abgelaufen, fehlend oder Rücksendung an den Lieferanten. Ein Fehlbestand oder eine Abschreibung mit einem Wert von mehr als 50 € wartet auf eine zweite Person – bis dahin sind die Waren in Quarantäne und werden nicht verkauft."
+        "writeoff": "Beschädigte, abgelaufene oder fehlende Waren. Ein Fehlbestand oder eine Abschreibung von mehr als 50 € wartet auf eine zweite Person – bis dahin sind die Waren in Quarantäne und nicht zum Verkauf.",
+        "return": "Die Waren gehen mit einem Abschreibungsbeleg zurück an den Lieferanten; der Lieferant, der dieses Produkt geliefert hat, wird zuerst aufgeführt. Die Rückgabe braucht keine zweite Person und wird als Schuld des Lieferanten verbucht."
       },
       "toShelf": "Zum Regal",
       "lot": "Charge",
@@ -8270,7 +8273,10 @@
         "note_required": "Erkläre, was passiert ist (mindestens 3 Zeichen).",
         "note_too_long": "Die Erklärung ist zu lang (maximal 500 Zeichen).",
         "supplier_required": "Wähle den Lieferanten, an den die Waren zurückgehen.",
-        "supplier_unknown": "Dieser Lieferant wurde nicht gefunden."
+        "supplier_unknown": "Dieser Lieferant wurde nicht gefunden.",
+        "photos_too_many": "Du kannst bis zu 4 Fotos anhängen.",
+        "photo_too_large": "Eines der Fotos ist größer als 8 MB.",
+        "photo_bad_type": "Es können nur PNG-, JPEG- oder WebP-Fotos angehängt werden."
       },
       "quarantine": {
         "title": "In Quarantäne: {qty}",
@@ -8286,6 +8292,14 @@
       "writeOffDone": {
         "pending": "Beleg Nr. {number} erstellt und zur Genehmigung gesendet. Die Waren sind in Quarantäne.",
         "done": "Beleg Nr. {number} erstellt: abgeschrieben."
+      },
+      "noSuppliers": "Du hast noch keine Lieferanten. Füge den Lieferanten im Bereich Lieferung hinzu und gib die Waren dann hier zurück.",
+      "returnDone": "Beleg Nr. {number} erstellt: Waren an den Lieferanten zurückgegeben.",
+      "photos": {
+        "label": "Fotos (optional)",
+        "add": "Fotos hinzufügen",
+        "remove": "Foto entfernen",
+        "hint": "Bis zu 4 Fotos in PNG, JPEG oder WebP, jeweils 8 MB. Sie werden beim Beleg gespeichert und sind nur für Personen sichtbar, die deine Lager verwalten."
       }
     },
     "proposeBranch": {
@@ -13187,7 +13201,8 @@
       "closed": "Was niemals öffentlich ist: genaue Bestandszahlen (das ist die eigene Angabe des Verkäufers und wir haben sie nicht verifiziert), Namen von Personen, Einkaufspreise, Kaufanfragen und Korrespondenz. Entwürfe, von unseren Moderatoren entfernte Pässe und mit einem anderen zusammengeführte Pässe sind überhaupt nicht auffindbar — die gleiche Regel, die sie aus dem Katalog ausblendet.",
       "socials": "Markenlinks (Website und Social-Seiten) kommen mit dem Pass und in schema.org `sameAs`: Das Netzwerk wird aus der Domain abgeleitet, daher behält ein unbekannter Host seinen eigenen Namen. Sie sind nur lesbar — der Pass selbst wird nicht über die API beschrieben.",
       "codes": "Jeder Pass enthält trientes_id – unsere Artikelnummer (TRP-0000042-7, die letzte Ziffer ist eine Prüfziffer) – und tcc, den Trientes-Klassencode (G01.001.002: Bereichsbuchstabe, Abschnitt, Richtung, Art). Ein Pass kann über trientes_id adressiert werden, und ?class=G01.001 wählt einen ganzen Bereich über den Anfang seines Codes aus. GS1 GPC und UNSPSC sind in der Rubrik enthalten, wenn ein Bereich sie hat; unsere ist immer vorhanden.",
-      "units": "Werte und die Größentabelle liegen im metrischen System vor, so wie der Verkäufer sie eingegeben hat: die angloamerikanische Angabe wird auf unseren Seiten neben der metrischen angezeigt und ist nicht Teil der Antwort — Ihr System weiß, welches System es benötigt."
+      "units": "Werte und die Größentabelle liegen im metrischen System vor, so wie der Verkäufer sie eingegeben hat: die angloamerikanische Angabe wird auf unseren Seiten neben der metrischen angezeigt und ist nicht Teil der Antwort — Ihr System weiß, welches System es benötigt.",
+      "groups": "Die eigenen Gruppen eines Shops – die Regale, die sein Inhaber im Schaufenster von Hand oder per Regel eingerichtet hat – werden zusammen mit den Produkten ausgelesen, die sie aktuell enthalten, genau so, wie der Käufer sie sieht. Ein leeres Regal wird nicht zurückgegeben, und ein Shop, der seine Produkte verborgen hat, gibt keine Gruppen zurück."
     },
     "keys": {
       "title": "Firmeneigene Daten — mit Schlüssel",
@@ -16213,7 +16228,8 @@
       "author": "Erstellt von",
       "approvedBy": "Freigegeben von",
       "rejectedBy": "Abgelehnt von",
-      "decisionNote": "Entscheidungsnotiz"
+      "decisionNote": "Entscheidungsnotiz",
+      "photos": "Fotos"
     },
     "costLine": "{unit} pro Stück · gesamt {total}",
     "removed": "Konto gelöscht",
@@ -16250,7 +16266,8 @@
       "period_closed": "Der Monat dieses Vorgangs ist in der Buchhaltung abgeschlossen – die Entscheidung würde ihn verändern.",
       "not_found": "Der Vorgang wurde nicht gefunden.",
       "unauth": "Melde dich erneut an."
-    }
+    },
+    "photoAlt": "Foto {n} des Belegs"
   },
   "cabinetShopGroups": {
     "title": "Shop-Gruppen",

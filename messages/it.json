@@ -8242,19 +8242,22 @@
         "receive": "Ricevi",
         "shelf": "Metti su uno scaffale",
         "recount": "Riconteggia",
-        "writeoff": "Scarica"
+        "writeoff": "Scarica",
+        "return": "Reso al fornitore"
       },
       "submit": {
         "receive": "Ricevi la giacenza in arrivo",
         "shelf": "Sposta sullo scaffale",
         "recount": "Salva il conteggio",
-        "writeoff": "Scarica"
+        "writeoff": "Scarica",
+        "return": "Reso al fornitore"
       },
       "hint": {
         "receive": "La merce è arrivata in questo luogo. Inserisci quanta ne è arrivata.",
         "shelf": "Sposta la merce da questo magazzino a uno scaffale in cui viene venduta.",
         "recount": "Inserisci quante ne hai effettivamente conteggiate. Un surplus viene registrato come correzione con il tuo motivo; una mancanza diventa un verbale di scarico che una seconda persona approva.",
-        "writeoff": "Danneggiata, scaduta, mancante o in reso al fornitore. Una mancanza, o uno scarico di valore superiore a 50 €, attende una seconda persona — fino ad allora la merce è in quarantena e non viene venduta."
+        "writeoff": "Merce danneggiata, scaduta o mancante. Una mancanza, o uno scarico di valore superiore a 50 €, attende una seconda persona — fino ad allora la merce è in quarantena e non in vendita.",
+        "return": "La merce torna al fornitore con un verbale di scarico; il fornitore che ha consegnato questo prodotto è elencato per primo. Il reso non richiede una seconda persona ed è registrato come debito del fornitore."
       },
       "toShelf": "A scaffale",
       "lot": "Lotto",
@@ -8270,7 +8273,10 @@
         "note_required": "Spiega cosa è successo (almeno 3 caratteri).",
         "note_too_long": "La spiegazione è troppo lunga (massimo 500 caratteri).",
         "supplier_required": "Scegli il fornitore a cui la merce sta tornando.",
-        "supplier_unknown": "Questo fornitore non è stato trovato."
+        "supplier_unknown": "Questo fornitore non è stato trovato.",
+        "photos_too_many": "Puoi allegare fino a 4 foto.",
+        "photo_too_large": "Una delle foto è più grande di 8 MB.",
+        "photo_bad_type": "Puoi allegare solo foto PNG, JPEG o WebP."
       },
       "quarantine": {
         "title": "In quarantena: {qty}",
@@ -8286,6 +8292,14 @@
       "writeOffDone": {
         "pending": "Verbale n. {number} creato e inviato per l'approvazione. La merce è in quarantena.",
         "done": "Verbale n. {number} creato: scaricata."
+      },
+      "noSuppliers": "Non hai ancora fornitori. Aggiungi il fornitore nella sezione Rifornimenti, poi effettua qui il reso della merce.",
+      "returnDone": "Verbale n. {number} creato: merce restituita al fornitore.",
+      "photos": {
+        "label": "Foto (facoltativo)",
+        "add": "Aggiungi foto",
+        "remove": "Rimuovi foto",
+        "hint": "Fino a 4 foto in PNG, JPEG o WebP, 8 MB ciascuna. Sono conservate insieme al verbale e sono visibili solo alle persone che gestiscono i tuoi magazzini."
       }
     },
     "proposeBranch": {
@@ -13187,7 +13201,8 @@
       "closed": "Cosa non è mai pubblico: numeri esatti di giacenza (sono un dato del venditore e noi non li abbiamo verificati), nomi di persone, prezzi di acquisto, richieste di acquisto e corrispondenza. Le bozze, i passaporti rimossi dai nostri moderatori e i passaporti uniti a un altro non vengono trovati affatto — la stessa regola che li nasconde dal catalogo.",
       "socials": "I link del marchio (sito web e pagine social) sono inclusi nel passaporto e in schema.org `sameAs`: la rete è dedotta dal dominio, quindi un host sconosciuto mantiene il proprio nome. Sono in sola lettura — il passaporto in sé non si scrive tramite l’API.",
       "codes": "Ogni passaporto contiene trientes_id — il nostro numero articolo (TRP-0000042-7, l’ultima cifra è una cifra di controllo) — e tcc, il codice classe Trientes (G01.001.002: lettera del ramo, sezione, direzione, tipo). Un passaporto può essere richiamato tramite trientes_id e ?class=G01.001 seleziona un intero ramo in base all’inizio del suo codice. GS1 GPC e UNSPSC compaiono nella rubrica quando un ramo li ha; il nostro è sempre presente.",
-      "units": "I valori e la tabella delle taglie sono in sistema metrico, come li ha inseriti il venditore: la misura imperiale è mostrata sulle nostre pagine accanto a quella metrica e non fa parte della risposta — il tuo sistema sa di quale sistema ha bisogno."
+      "units": "I valori e la tabella delle taglie sono in sistema metrico, come li ha inseriti il venditore: la misura imperiale è mostrata sulle nostre pagine accanto a quella metrica e non fa parte della risposta — il tuo sistema sa di quale sistema ha bisogno.",
+      "groups": "I gruppi propri di un negozio — gli scaffali che il proprietario ha impostato in vetrina, a mano o tramite regola — sono letti con i prodotti che ciascuno contiene al momento, esattamente come li vede l’acquirente. Uno scaffale vuoto non viene restituito, e un negozio che ha nascosto i suoi prodotti non restituisce gruppi."
     },
     "keys": {
       "title": "Dati propri di un’azienda — con chiave",
@@ -16213,7 +16228,8 @@
       "author": "Redatto da",
       "approvedBy": "Approvato da",
       "rejectedBy": "Respinto da",
-      "decisionNote": "Nota sulla decisione"
+      "decisionNote": "Nota sulla decisione",
+      "photos": "Foto"
     },
     "costLine": "{unit} per unità · totale {total}",
     "removed": "account eliminato",
@@ -16250,7 +16266,8 @@
       "period_closed": "Il mese di questo verbale è chiuso in contabilità — la decisione lo modificherebbe.",
       "not_found": "Il verbale non è stato trovato.",
       "unauth": "Accedi di nuovo."
-    }
+    },
+    "photoAlt": "Foto {n} del verbale"
   },
   "cabinetShopGroups": {
     "title": "Gruppi del negozio",

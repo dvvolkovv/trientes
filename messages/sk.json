@@ -8242,19 +8242,22 @@
         "receive": "Prijať",
         "shelf": "Uložiť na policu",
         "recount": "Prepočítať",
-        "writeoff": "Odpísať"
+        "writeoff": "Odpísať",
+        "return": "Vrátiť dodávateľovi"
       },
       "submit": {
         "receive": "Prijať dodané zásoby",
         "shelf": "Presunúť na policu",
         "recount": "Uložiť počet",
-        "writeoff": "Odpísať"
+        "writeoff": "Odpísať",
+        "return": "Vrátiť dodávateľovi"
       },
       "hint": {
         "receive": "Tovar dorazil na toto miesto. Zadajte, koľko prišlo.",
         "shelf": "Presuňte tovar z tohto skladu na policu, kde sa predáva.",
         "recount": "Zadajte, koľko ste v skutočnosti spočítali. Prebytok sa zaeviduje ako oprava s vaším dôvodom; manko sa zmení na inventúrny odpis, ktorý schvaľuje druhá osoba.",
-        "writeoff": "Poškodený, expirovaný, chýbajúci tovar alebo tovar vracaný dodávateľovi. Manko alebo odpis v hodnote nad 50 € čaká na druhú osobu — dovtedy je tovar v karanténe a nepredáva sa."
+        "writeoff": "Poškodený, exspirovaný alebo chýbajúci tovar. Manko alebo odpis v hodnote nad 50 € čaká na druhú osobu — dovtedy je tovar v karanténe a nie je na predaj.",
+        "return": "Tovar ide späť dodávateľovi na základe odpisového protokolu; dodávateľ, ktorý tento produkt dodal, je uvedený ako prvý. Vrátenie nepotrebuje druhú osobu a zaúčtuje sa ako dlh dodávateľa."
       },
       "toShelf": "Na policu",
       "lot": "Šarža",
@@ -8270,7 +8273,10 @@
         "note_required": "Vysvetlite, čo sa stalo (aspoň 3 znaky).",
         "note_too_long": "Vysvetlenie je príliš dlhé (maximálne 500 znakov).",
         "supplier_required": "Vyberte dodávateľa, ktorému sa tovar vracia.",
-        "supplier_unknown": "Tohto dodávateľa sa nepodarilo nájsť."
+        "supplier_unknown": "Tohto dodávateľa sa nepodarilo nájsť.",
+        "photos_too_many": "Môžete priložiť najviac 4 fotografie.",
+        "photo_too_large": "Jedna z fotografií je väčšia ako 8 MB.",
+        "photo_bad_type": "Priložiť môžete iba fotografie PNG, JPEG alebo WebP."
       },
       "quarantine": {
         "title": "V karanténe: {qty}",
@@ -8286,6 +8292,14 @@
       "writeOffDone": {
         "pending": "Inventúrny odpis č. {number} vytvorený a odoslaný na schválenie. Tovar je v karanténe.",
         "done": "Inventúrny odpis č. {number} vytvorený: odpísané."
+      },
+      "noSuppliers": "Zatiaľ nemáte žiadnych dodávateľov. Najprv pridajte dodávateľa v sekcii Zásobovanie a potom tu vráťte tovar.",
+      "returnDone": "Vytvorený protokol č. {number}: tovar vrátený dodávateľovi.",
+      "photos": {
+        "label": "Fotografie (voliteľné)",
+        "add": "Pridať fotografie",
+        "remove": "Odstrániť fotografiu",
+        "hint": "Najviac 4 fotografie vo formáte PNG, JPEG alebo WebP, každá do 8 MB. Ukladajú sa k protokolu a vidia ich iba osoby, ktoré spravujú vaše sklady."
       }
     },
     "proposeBranch": {
@@ -13187,7 +13201,8 @@
       "closed": "Čo nikdy nie je verejné: presné skladové počty (to je vlastný údaj predávajúceho a my sme ho neoverovali), mená ľudí, nákupné ceny, nákupné žiadosti a korešpondencia. Návrhy, pasy odstránené našimi moderátormi a pasy zlúčené do iného sa vôbec nezobrazujú — platí pre ne to isté pravidlo, ktoré ich skrýva z katalógu.",
       "socials": "Odkazy na značku (web a profily na sociálnych sieťach) sú súčasťou pasu a v schema.org `sameAs`: sieť sa odvodzuje z domény, takže neznámy hostiteľ si ponechá vlastné meno. Sú len na čítanie — samotný pas sa cez API nezapisuje.",
       "codes": "Každý pas obsahuje trientes_id — naše číslo položky (TRP-0000042-7, posledná číslica je kontrolná číslica) — a tcc, kód triedy Trientes (G01.001.002: písmeno vetvy, sekcia, smer, druh). Na pas sa dá odkazovať cez trientes_id a ?class=G01.001 vyberie celú vetvu podľa začiatku jej kódu. GS1 GPC a UNSPSC sú v rubrike, keď ich vetva má; náš tam je vždy.",
-      "units": "Hodnoty a tabuľka veľkostí sú v metrickej sústave, tak ako ich zadal predajca: imperiálna hodnota je na našich stránkach zobrazená vedľa metrickej a nie je súčasťou odpovede — váš systém vie, ktorý systém potrebuje."
+      "units": "Hodnoty a tabuľka veľkostí sú v metrickej sústave, tak ako ich zadal predajca: imperiálna hodnota je na našich stránkach zobrazená vedľa metrickej a nie je súčasťou odpovede — váš systém vie, ktorý systém potrebuje.",
+      "groups": "Vlastné skupiny obchodu — police, ktoré si jeho majiteľ nastavil vo výklade ručne alebo podľa pravidla — sa čítajú spolu s produktmi, ktoré na nich práve sú, presne tak, ako ich vidí kupujúci. Prázdna polica sa nevracia a obchod, ktorý svoje produkty skryl, nevracia žiadne skupiny."
     },
     "keys": {
       "title": "Vlastné dáta spoločnosti — s kľúčom",
@@ -16213,7 +16228,8 @@
       "author": "Vypracoval",
       "approvedBy": "Schválil",
       "rejectedBy": "Zamietol",
-      "decisionNote": "Poznámka k rozhodnutiu"
+      "decisionNote": "Poznámka k rozhodnutiu",
+      "photos": "Fotografie"
     },
     "costLine": "{unit} za kus · spolu {total}",
     "removed": "účet odstránený",
@@ -16250,7 +16266,8 @@
       "period_closed": "Mesiac tohto dokladu je v účtovníctve uzavretý — rozhodnutie by ho zmenilo.",
       "not_found": "Doklad sa nenašiel.",
       "unauth": "Prihláste sa znova."
-    }
+    },
+    "photoAlt": "Fotografia {n} protokolu"
   },
   "cabinetShopGroups": {
     "title": "Skupiny v obchode",

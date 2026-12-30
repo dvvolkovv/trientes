@@ -112,6 +112,26 @@ export default async function WriteOffPage({
         {act.decisionNote ? row(t("field.decisionNote"), act.decisionNote) : null}
       </dl>
 
+      {act.photoUrls.length > 0 ? (
+        <section className="mb-6 space-y-2">
+          <h2 className="text-[12px] uppercase tracking-[0.14em] text-muted">{t("field.photos")}</h2>
+          <ul className="grid grid-cols-2 md:grid-cols-4 gap-2">
+            {act.photoUrls.map((url, i) => (
+              <li key={url} className="min-w-0">
+                <a href={url} target="_blank" rel="noopener" className="block">
+                  {/* eslint-disable-next-line @next/next/no-img-element -- приватный файл, отдаёт маршрут с проверкой права */}
+                  <img
+                    src={url}
+                    alt={t("photoAlt", { n: i + 1 })}
+                    className="w-full aspect-square object-cover rounded-md border border-hairline"
+                  />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
+
       {act.status === "PENDING" ? (
         <section className="space-y-3 print:hidden">
           <p className="text-sm text-muted">{t(`hold.${act.holdReason ?? "over_limit"}`)}</p>

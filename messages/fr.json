@@ -8242,19 +8242,22 @@
         "receive": "Réceptionner",
         "shelf": "Mettre en rayon",
         "recount": "Recompter",
-        "writeoff": "Déprécier"
+        "writeoff": "Déprécier",
+        "return": "Retour au fournisseur"
       },
       "submit": {
         "receive": "Réceptionner le stock entrant",
         "shelf": "Déplacer vers l’étagère",
         "recount": "Enregistrer le comptage",
-        "writeoff": "Déprécier"
+        "writeoff": "Déprécier",
+        "return": "Retour au fournisseur"
       },
       "hint": {
         "receive": "Les marchandises sont arrivées à cet emplacement. Indiquez combien sont arrivées.",
         "shelf": "Déplacez des marchandises de cet entrepôt vers une étagère où elles sont vendues.",
         "recount": "Indiquez combien vous avez réellement compté. Un surplus est enregistré comme correction avec votre motif ; un manque devient un acte de dépréciation qu’une deuxième personne approuve.",
-        "writeoff": "Abîmé, périmé, manquant ou retourné au fournisseur. Un manque, ou une dépréciation d’une valeur de plus de 50 €, attend une deuxième personne — d’ici là les marchandises sont en quarantaine et ne sont pas vendues."
+        "writeoff": "Produits endommagés, périmés ou manquants. Un manque, ou une sortie de stock de plus de 50 €, attend une deuxième personne — jusqu’alors les produits sont en quarantaine et non vendus.",
+        "return": "Les produits retournent au fournisseur sous un acte de sortie de stock ; le fournisseur qui a livré ce produit est indiqué en premier. Le retour ne nécessite pas de deuxième personne et est comptabilisé comme une dette du fournisseur."
       },
       "toShelf": "Vers l’étagère",
       "lot": "Lot",
@@ -8270,7 +8273,10 @@
         "note_required": "Expliquez ce qui s’est passé (au moins 3 caractères).",
         "note_too_long": "L’explication est trop longue (jusqu’à 500 caractères).",
         "supplier_required": "Choisissez le fournisseur vers lequel les marchandises sont renvoyées.",
-        "supplier_unknown": "Ce fournisseur est introuvable."
+        "supplier_unknown": "Ce fournisseur est introuvable.",
+        "photos_too_many": "Vous pouvez joindre jusqu’à 4 photos.",
+        "photo_too_large": "L’une des photos dépasse 8 Mo.",
+        "photo_bad_type": "Seules des photos PNG, JPEG ou WebP peuvent être jointes."
       },
       "quarantine": {
         "title": "En quarantaine : {qty}",
@@ -8286,6 +8292,14 @@
       "writeOffDone": {
         "pending": "Acte n° {number} créé et envoyé pour approbation. Les marchandises sont en quarantaine.",
         "done": "Acte n° {number} créé : dépréciation effectuée."
+      },
+      "noSuppliers": "Vous n’avez pas encore de fournisseurs. Ajoutez le fournisseur dans la section Approvisionnements, puis retournez les produits ici.",
+      "returnDone": "Acte n° {number} créé : produits retournés au fournisseur.",
+      "photos": {
+        "label": "Photos (facultatif)",
+        "add": "Ajouter des photos",
+        "remove": "Supprimer la photo",
+        "hint": "Jusqu’à 4 photos en PNG, JPEG ou WebP, 8 Mo chacune. Elles sont conservées avec l’acte et ne sont visibles que par les personnes qui gèrent vos entrepôts."
       }
     },
     "proposeBranch": {
@@ -13187,7 +13201,8 @@
       "closed": "Ce qui n'est jamais public : les chiffres exacts de stock (c'est le propre chiffre du vendeur et nous ne l'avons pas vérifié), les noms des personnes, les prix d'achat, les demandes d'achat et la correspondance. Les brouillons, les passeports retirés par nos modérateurs et les passeports fusionnés dans un autre ne se trouvent pas du tout — la même règle qui les masque du catalogue.",
       "socials": "Les liens de marque (site web et pages sociales) accompagnent le passeport et figurent dans schema.org `sameAs` : le réseau est déduit du domaine, donc un hôte inconnu conserve son propre nom. Ils sont en lecture seule — le passeport lui-même n’est pas écrit via l’API.",
       "codes": "Chaque passeport porte trientes_id — notre numéro d’article (TRP-0000042-7, le dernier chiffre est une clé de contrôle) — et tcc, le code de classe Trientes (G01.001.002 : lettre de branche, section, direction, type). Un passeport peut être adressé par trientes_id, et ?class=G01.001 sélectionne toute une branche par le début de son code. GS1 GPC et UNSPSC figurent dans la rubrique lorsqu’une branche les possède ; le nôtre y est toujours.",
-      "units": "Les valeurs et la grille des tailles sont fournies en métrique, telles que saisies par le vendeur : la mesure impériale est affichée sur nos pages à côté de la métrique et ne fait pas partie de la réponse — votre système sait quel système il lui faut."
+      "units": "Les valeurs et la grille des tailles sont fournies en métrique, telles que saisies par le vendeur : la mesure impériale est affichée sur nos pages à côté de la métrique et ne fait pas partie de la réponse — votre système sait quel système il lui faut.",
+      "groups": "Les groupes propres d’une boutique — les étagères que son propriétaire a configurées sur la vitrine, manuellement ou par règle — sont lus avec les produits que chacune contient actuellement, exactement comme les voit l’acheteur. Une étagère vide n’est pas renvoyée, et une boutique qui a masqué ses produits ne renvoie aucun groupe."
     },
     "keys": {
       "title": "Données propres d’une entreprise — avec une clé",
@@ -16213,7 +16228,8 @@
       "author": "Établi par",
       "approvedBy": "Approuvé par",
       "rejectedBy": "Rejeté par",
-      "decisionNote": "Note de décision"
+      "decisionNote": "Note de décision",
+      "photos": "Photos"
     },
     "costLine": "{unit} par unité · total {total}",
     "removed": "compte supprimé",
@@ -16250,7 +16266,8 @@
       "period_closed": "Le mois de cet acte est clôturé en comptabilité — la décision le modifierait.",
       "not_found": "L’acte est introuvable.",
       "unauth": "Reconnectez-vous."
-    }
+    },
+    "photoAlt": "Photo {n} de l’acte"
   },
   "cabinetShopGroups": {
     "title": "Groupes de la boutique",

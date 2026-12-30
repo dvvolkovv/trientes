@@ -8242,19 +8242,22 @@
         "receive": "Zaprimiti",
         "shelf": "Staviti na policu",
         "recount": "Prebrojati",
-        "writeoff": "Otpisati"
+        "writeoff": "Otpisati",
+        "return": "Vratiti dobavljaču"
       },
       "submit": {
         "receive": "Zaprimiti dolaznu zalihu",
         "shelf": "Premjestiti na policu",
         "recount": "Spremiti prebrojano",
-        "writeoff": "Otpisati"
+        "writeoff": "Otpisati",
+        "return": "Vratiti dobavljaču"
       },
       "hint": {
         "receive": "Roba je stigla na ovo mjesto. Unesite koliko je stiglo.",
         "shelf": "Premjestite robu iz ovog skladišta na policu na kojoj se prodaje.",
         "recount": "Unijeti koliko ste stvarno prebrojali. Višak se evidentira kao ispravak s vašim obrazloženjem; manjak postaje odluka o otpisu koju odobrava druga osoba.",
-        "writeoff": "Oštećena, istekla, nestala roba ili roba koja se vraća dobavljaču. Manjak ili otpis veći od 50 € čeka drugu osobu — do tada je roba u karanteni i ne prodaje se."
+        "writeoff": "Oštećena, istekla ili nestala roba. Manjak ili otpis veći od 50 € čeka drugu osobu — do tada je roba u karanteni i nije za prodaju.",
+        "return": "Roba se vraća dobavljaču temeljem zapisnika o otpisu; dobavljač koji je isporučio ovaj proizvod naveden je prvi. Povrat ne treba drugu osobu i knjiži se kao dugovanje dobavljača."
       },
       "toShelf": "Na policu",
       "lot": "Partija",
@@ -8270,7 +8273,10 @@
         "note_required": "Objasniti što se dogodilo (najmanje 3 znaka).",
         "note_too_long": "Obrazloženje je predugačko (do 500 znakova).",
         "supplier_required": "Odabrati dobavljača kojem se roba vraća.",
-        "supplier_unknown": "Taj dobavljač nije pronađen."
+        "supplier_unknown": "Taj dobavljač nije pronađen.",
+        "photos_too_many": "Možete priložiti najviše 4 fotografije.",
+        "photo_too_large": "Jedna od fotografija veća je od 8 MB.",
+        "photo_bad_type": "Mogu se priložiti samo fotografije PNG, JPEG ili WebP formata."
       },
       "quarantine": {
         "title": "U karanteni: {qty}",
@@ -8286,6 +8292,14 @@
       "writeOffDone": {
         "pending": "Odluka br. {number} je izrađena i poslana na odobrenje. Roba je u karanteni.",
         "done": "Odluka br. {number} je izrađena: roba je otpisana."
+      },
+      "noSuppliers": "Još nemate dobavljača. Dodajte dobavljača u odjeljku Nabava, zatim ovdje vratite robu.",
+      "returnDone": "Stvoren je zapisnik br. {number}: roba je vraćena dobavljaču.",
+      "photos": {
+        "label": "Fotografije (neobavezno)",
+        "add": "Dodati fotografije",
+        "remove": "Ukloniti fotografiju",
+        "hint": "Do 4 fotografije u PNG, JPEG ili WebP formatu, svaka do 8 MB. Čuvaju se uz zapisnik i vide ih samo osobe koje upravljaju vašim skladištima."
       }
     },
     "proposeBranch": {
@@ -13187,7 +13201,8 @@
       "closed": "Što nikada nije javno: točni brojevi zaliha (to je prodavačev vlastiti podatak i mi ga nismo provjerili), imena osoba, kupovne cijene, zahtjevi za kupnju i prepiska. Nacrti, putovnice koje su naši moderatori uklonili i putovnice spojene u neku drugu uopće se ne pronalaze — vrijedi isto pravilo koje ih skriva iz kataloga.",
       "socials": "Poveznice brenda (web-mjesto i stranice na društvenim mrežama) dolaze uz putovnicu te u schema.org `sameAs`: mreža se izvodi iz domene, pa nepoznati host zadržava svoje ime. One su samo za čitanje — sama putovnica se ne zapisuje putem API-ja.",
       "codes": "Svaka putovnica sadrži trientes_id — naš broj stavke (TRP-0000042-7, zadnja znamenka je kontrolna znamenka) — i tcc, Trientes šifru klase (G01.001.002: slovo grane, odjeljak, smjer, vrsta). Putovnica se može adresirati preko trientes_id, a ?class=G01.001 odabire cijelu granu prema početku njezine šifre. GS1 GPC i UNSPSC pojavljuju se u rubrici kada ih grana ima; naša je uvijek prisutna.",
-      "units": "Vrijednosti i tablica veličina dolaze u metričkom sustavu, onako kako ih je unio prodavatelj: imperijalna vrijednost prikazuje se na našim stranicama uz metričku i nije dio odgovora — vaš sustav zna koji mu je sustav potreban."
+      "units": "Vrijednosti i tablica veličina dolaze u metričkom sustavu, onako kako ih je unio prodavatelj: imperijalna vrijednost prikazuje se na našim stranicama uz metričku i nije dio odgovora — vaš sustav zna koji mu je sustav potreban.",
+      "groups": "Vlastite grupe trgovine — police koje je vlasnik postavio na izlog, ručno ili prema pravilu — čitaju se zajedno s proizvodima koje svaka trenutno sadrži, točno onako kako ih vidi kupac. Prazna polica se ne vraća, a trgovina koja je sakrila svoje proizvode ne vraća nijednu grupu."
     },
     "keys": {
       "title": "Vlastiti podaci tvrtke — s ključem",
@@ -16213,7 +16228,8 @@
       "author": "Sastavio/la",
       "approvedBy": "Odobrio/la",
       "rejectedBy": "Odbio/la",
-      "decisionNote": "Napomena uz odluku"
+      "decisionNote": "Napomena uz odluku",
+      "photos": "Fotografije"
     },
     "costLine": "{unit} po jedinici · ukupno {total}",
     "removed": "račun uklonjen",
@@ -16250,7 +16266,8 @@
       "period_closed": "Mjesec ovog akta je zatvoren u računovodstvu — odluka bi ga promijenila.",
       "not_found": "Akt nije pronađen.",
       "unauth": "Prijavite se ponovno."
-    }
+    },
+    "photoAlt": "Fotografija {n} zapisnika"
   },
   "cabinetShopGroups": {
     "title": "Grupe trgovine",

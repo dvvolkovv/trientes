@@ -8242,19 +8242,22 @@
         "receive": "Teslim al",
         "shelf": "Rafa koy",
         "recount": "Tekrar say",
-        "writeoff": "Tasfiye et"
+        "writeoff": "Tasfiye et",
+        "return": "Tedarikçiye iade et"
       },
       "submit": {
         "receive": "Gelen stoğu teslim al",
         "shelf": "Rafa taşı",
         "recount": "Sayımı kaydet",
-        "writeoff": "Tasfiye et"
+        "writeoff": "Tasfiye et",
+        "return": "Tedarikçiye iade et"
       },
       "hint": {
         "receive": "Ürünler bu yere ulaştı. Kaç adet geldiğini girin.",
         "shelf": "Ürünleri bu depodan, satıldıkları bir rafa taşıyın.",
         "recount": "Gerçekte kaç adet saydığınızı girin. Fazlalık, nedeninizle birlikte bir düzeltme olarak kaydedilir; eksik çıkarsa, ikinci bir kişinin onaylayacağı bir tasfiye tutanağına dönüşür.",
-        "writeoff": "Hasarlı, son kullanma tarihi geçmiş, kayıp ya da tedarikçiye geri giden ürünler. Bir eksik sayım ya da 50 €’dan daha yüksek bir tasfiye tutanağı ikinci bir kişiyi bekler — o zamana kadar ürünler karantinadadır ve satılmaz."
+        "writeoff": "Hasarlı, son kullanma tarihi geçmiş veya kayıp mallar. 50 €'dan fazla tutardaki bir açık ya da silme işlemi ikinci bir kişiyi bekler — o zamana kadar mallar karantinadadır ve satışa sunulmaz.",
+        "return": "Mallar, bir silme tutanağı kapsamında tedarikçiye geri gider; bu ürünü teslim eden tedarikçi ilk sırada listelenir. İade için ikinci bir kişiye gerek yoktur ve tedarikçinin borcu olarak kaydedilir."
       },
       "toShelf": "Rafa",
       "lot": "Parti",
@@ -8270,7 +8273,10 @@
         "note_required": "Ne olduğunu açıklayın (en az 3 karakter).",
         "note_too_long": "Açıklama çok uzun (en fazla 500 karakter).",
         "supplier_required": "Ürünlerin geri gideceği tedarikçiyi seçin.",
-        "supplier_unknown": "Bu tedarikçi bulunamadı."
+        "supplier_unknown": "Bu tedarikçi bulunamadı.",
+        "photos_too_many": "En fazla 4 fotoğraf ekleyebilirsiniz.",
+        "photo_too_large": "Fotoğraflardan biri 8 MB'tan büyük.",
+        "photo_bad_type": "Yalnızca PNG, JPEG veya WebP fotoğraflar eklenebilir."
       },
       "quarantine": {
         "title": "Karantinada: {qty}",
@@ -8286,6 +8292,14 @@
       "writeOffDone": {
         "pending": "No. {number} tutanak oluşturuldu ve onaya gönderildi. Ürünler karantinadadır.",
         "done": "No. {number} tutanak oluşturuldu: tasfiye edildi."
+      },
+      "noSuppliers": "Henüz tedarikçiniz yok. Önce Tedarik bölümünde tedarikçiyi ekleyin, sonra malları buradan iade edin.",
+      "returnDone": "{number} numaralı tutanak oluşturuldu: mallar tedarikçiye iade edildi.",
+      "photos": {
+        "label": "Fotoğraflar (isteğe bağlı)",
+        "add": "Fotoğraf ekle",
+        "remove": "Fotoğrafı kaldır",
+        "hint": "Her biri 8 MB'a kadar, PNG, JPEG veya WebP formatında en fazla 4 fotoğraf. Bunlar tutanakla birlikte saklanır ve yalnızca depolarınızı yöneten kişiler tarafından görülür."
       }
     },
     "proposeBranch": {
@@ -13187,7 +13201,8 @@
       "closed": "Asla herkese açık olmayanlar: kesin stok sayıları (bu satıcının kendi rakamıdır ve biz bunu doğrulamadık), kişilerin adları, satın alma fiyatları, satın alma talepleri ve yazışmalar. Taslaklar, moderatörlerimiz tarafından kaldırılmış pasaportlar ve başka birine birleştirilmiş pasaportlar hiç bulunmaz — onları katalogdan gizleyen aynı kural.",
       "socials": "Marka bağlantıları (web sitesi ve sosyal sayfalar) pasaportla birlikte ve schema.org `sameAs` içinde gelir: ağ alan adından türetilir, bu yüzden bilinmeyen bir host kendi adını korur. Bunlar salt okunurdur — pasaportun kendisi API üzerinden yazılmaz.",
       "codes": "Her pasaport, trientes_id — bizim ürün numaramızı (TRP-0000042-7, son basamak bir kontrol basamağıdır) — ve tcc, Trientes sınıf kodunu (G01.001.002: dal harfi, bölüm, yön, tür) taşır. Bir pasaporta trientes_id ile ve ?class=G01.001 de kodunun başına göre tüm bir dalı seçerek erişilebilir. Bir dalda bunlar varsa GS1 GPC ve UNSPSC, rubrikte yer alır; bizimki ise her zaman oradadır.",
-      "units": "Değerler ve beden tablosu satıcının girdiği gibi metrik sistemdedir: emperyal değer metrik olanın yanında sayfalarımızda gösterilir ve cevabın parçası değildir — sisteminiz hangi sisteme ihtiyaç duyduğunu bilir."
+      "units": "Değerler ve beden tablosu satıcının girdiği gibi metrik sistemdedir: emperyal değer metrik olanın yanında sayfalarımızda gösterilir ve cevabın parçası değildir — sisteminiz hangi sisteme ihtiyaç duyduğunu bilir.",
+      "groups": "Bir dükkânın kendi grupları — vitrininde, sahibi tarafından elle ya da bir kurala göre kurulmuş raflar — her birinin şu anda tuttuğu ürünlerle birlikte, alıcının gördüğü hâliyle okunur. Boş bir raf döndürülmez ve ürünlerini gizlemiş bir dükkân hiç grup döndürmez."
     },
     "keys": {
       "title": "Şirketin kendi verileri — anahtarla",
@@ -16213,7 +16228,8 @@
       "author": "Tutanağı düzenleyen",
       "approvedBy": "Onaylayan",
       "rejectedBy": "Reddeden",
-      "decisionNote": "Karar notu"
+      "decisionNote": "Karar notu",
+      "photos": "Fotoğraflar"
     },
     "costLine": "Birim başına {unit} · toplam {total}",
     "removed": "hesap kaldırıldı",
@@ -16250,7 +16266,8 @@
       "period_closed": "Bu tutanağın ait olduğu ay muhasebede kapatılmış — karar bunu değiştirecekti.",
       "not_found": "Tutanak bulunamadı.",
       "unauth": "Tekrar oturum açın."
-    }
+    },
+    "photoAlt": "Tutanağın {n}. fotoğrafı"
   },
   "cabinetShopGroups": {
     "title": "Mağaza grupları",

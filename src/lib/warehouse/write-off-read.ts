@@ -2,6 +2,7 @@
  * Акты списания — чтение (слайс JQ). Участок сужает список так же, как склады: акт по
  * складу вне участка сотруднику не виден.
  */
+import { writeOffPhotoUrl } from "@/lib/warehouse/write-off-files";
 import { prisma } from "@/lib/prisma";
 import { writeOffValue, type HoldReason, type WriteOffReason } from "@/lib/warehouse/write-off";
 
@@ -32,6 +33,8 @@ export type WriteOffRow = {
   decidedAt: Date | null;
   decisionNote: string | null;
   soleSignOff: boolean;
+  /** Адреса фото акта (починка JY) — отдаёт маршрут с проверкой права, не nginx. */
+  photoUrls: string[];
   createdAt: Date;
 };
 
@@ -57,6 +60,7 @@ const SELECT = {
   decidedAt: true,
   decisionNote: true,
   soleSignOff: true,
+  photos: true,
   createdAt: true,
   companyId: true,
 } as const;
@@ -83,6 +87,7 @@ type Raw = {
   decidedAt: Date | null;
   decisionNote: string | null;
   soleSignOff: boolean;
+  photos: string[] | null;
   createdAt: Date;
 };
 
@@ -119,6 +124,7 @@ function map(r: Raw, units: Map<string, string>): WriteOffRow {
     decidedAt: r.decidedAt,
     decisionNote: r.decisionNote,
     soleSignOff: r.soleSignOff,
+    photoUrls: (r.photos ?? []).map((name) => writeOffPhotoUrl(r.id, name)),
     createdAt: r.createdAt,
   };
 }

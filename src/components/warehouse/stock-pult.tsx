@@ -5,8 +5,8 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useFormatter, useTranslations } from "next-intl";
 import { recordMovement, recountStock } from "@/app/actions/warehouses";
-import { createWriteOffAction } from "@/app/actions/write-offs";
 import { WRITE_OFF_REASONS } from "@/lib/warehouse/write-off";
+import { FilePicker } from "@/components/common/file-picker";
 import { ADMIN_BUTTON, ADMIN_BUTTON_SECONDARY } from "@/lib/admin-ui";
 import {
   placeActions,
@@ -257,12 +257,14 @@ function ActionForm({
   const [lotCode, setLotCode] = useState("");
   const [lotExpiresAt, setLotExpiresAt] = useState("");
   const [reason, setReason] = useState("");
-  const [writeReason, setWriteReason] = useState<string>("");
+  const isWriteOff = action === "writeoff" || action === "return";
+  const [writeReason, setWriteReason] = useState<string>(action === "return" ? "return_supplier" : "");
   const [supplierId, setSupplierId] = useState(suppliers[0]?.id ?? "");
   const [notice, setNotice] = useState<string | null>(null);
+  const [photos, setPhotos] = useState<File[]>([]);
   const sellable = place.lots.filter((l) => sellableState(l.state) && l.qty > 0);
   const lots =
-    action === "shelf" ? sellable : action === "writeoff" ? place.lots.filter((l) => l.qty > 0) : place.lots;
+    action === "shelf" ? sellable : isWriteOff ? place.lots.filter((l) => l.qty > 0) : place.lots;
   const [lotIndex, setLotIndex] = useState(0);
   const [shelfId, setShelfId] = useState(shelves.find((s) => s.warehouseId !== place.warehouseId)?.warehouseId ?? "");
 
@@ -274,16 +276,21 @@ function ActionForm({
     start(async () => {
       setError(null);
       let r: { ok: boolean; reason?: string; pending?: boolean; number?: number; writeOff?: { number: number; pending: boolean } };
-      if (action === "writeoff") {
-        r = await createWriteOffAction(companyId, {
-          productId,
-          warehouseId: place.warehouseId,
-          lotId: lot?.lotId ?? null,
-          reason: writeReason,
-          note: reason,
-          qty,
-          supplierId: writeReason === "return_supplier" ? supplierId || null : null,
-        });
+      if (isWriteOff) {
+        // Одна дверь на акт и его фото (`POST /api/write-off`, починка JY).
+        const body = new FormData();
+        body.set("companyId", companyId);
+        body.set("productId", productId);
+        body.set("warehouseId", place.warehouseId);
+        body.set("lotId", lot?.lotId ?? "");
+        body.set("reason", writeReason);
+        body.set("note", reason);
+        body.set("qty", qty);
+        body.set("supplierId", writeReason === "return_supplier" ? supplierId : "");
+        for (const f of photos) body.append("photo", f);
+        r = await fetch("/api/write-off", { method: "POST", body })
+          .then((res) => res.json())
+          .catch(() => ({ ok: false, reason: "failed" }));
       } else if (action === "recount") {
         r = await recountStock(companyId, {
           productId,
@@ -313,9 +320,11 @@ function ActionForm({
         setError(t.has(`error.${key}`) ? t(`error.${key}`) : tw.has(`error.${key}`) ? tw(`error.${key}`) : tw("error.failed"));
         return;
       }
-      const act = action === "writeoff" && r.number !== undefined ? { number: r.number, pending: Boolean(r.pending) } : r.writeOff;
+      const act = isWriteOff && r.number !== undefined ? { number: r.number, pending: Boolean(r.pending) } : r.writeOff;
       if (act) {
-        setNotice(t(act.pending ? "writeOffDone.pending" : "writeOffDone.done", { number: act.number }));
+        setNotice(
+          t(act.pending ? "writeOffDone.pending" : action === "return" ? "returnDone" : "writeOffDone.done", { number: act.number }),
+        );
         router.refresh();
         return;
       }
@@ -379,7 +388,7 @@ function ActionForm({
         <div className="space-y-1">
           <span className={label}>{t("writeReason")}</span>
           <div className="flex flex-wrap gap-2">
-            {WRITE_OFF_REASONS.filter((k) => k !== "return_supplier" || suppliers.length > 0).map((k) => (
+            {WRITE_OFF_REASONS.filter((k) => k !== "return_supplier").map((k) => (
               <button
                 key={k}
                 type="button"
@@ -396,7 +405,11 @@ function ActionForm({
         </div>
       ) : null}
 
-      {action === "writeoff" && writeReason === "return_supplier" ? (
+      {action === "return" && suppliers.length === 0 ? (
+        <p className="text-[13px] text-muted">{t("noSuppliers")}</p>
+      ) : null}
+
+      {action === "return" && suppliers.length > 0 ? (
         <label className="block space-y-1">
           <span className={label}>{t("supplier")}</span>
           <select className={field} value={supplierId} onChange={(e) => setSupplierId(e.target.value)}>
@@ -409,10 +422,10 @@ function ActionForm({
         </label>
       ) : null}
 
-      {action === "recount" || action === "writeoff" ? (
+      {action === "recount" || isWriteOff ? (
         <label className="block space-y-1">
           <span className={label}>
-            {action === "writeoff"
+            {isWriteOff
               ? t(writeReason === "other" || writeReason === "shortage" ? "noteRequired" : "noteOptional")
               : t("reason")}
           </span>
@@ -420,10 +433,43 @@ function ActionForm({
         </label>
       ) : null}
 
+      {isWriteOff ? (
+        <div className="space-y-2">
+          <span className={label}>{t("photos.label")}</span>
+          {photos.length > 0 ? (
+            <ul className="flex flex-wrap gap-2 text-[12px]">
+              {photos.map((f, i) => (
+                <li key={`${f.name}-${i}`} className="flex items-center gap-2 rounded-full border border-hairline ps-3 pe-1 min-w-0">
+                  <span className="truncate max-w-[10rem]">{f.name}</span>
+                  <button
+                    type="button"
+                    className="min-h-9 px-2 text-muted"
+                    aria-label={t("photos.remove")}
+                    onClick={() => setPhotos(photos.filter((_, j) => j !== i))}
+                  >
+                    ✕
+                  </button>
+                </li>
+              ))}
+            </ul>
+          ) : null}
+          {photos.length < 4 ? (
+            <FilePicker
+              label={t("photos.add")}
+              accept="image/png,image/jpeg,image/webp"
+              multiple
+              onFiles={(list) => setPhotos([...photos, ...Array.from(list)].slice(0, 4))}
+              className="md:w-auto"
+            />
+          ) : null}
+          <p className="text-[12px] text-muted">{t("photos.hint")}</p>
+        </div>
+      ) : null}
+
       <button
         type="button"
         className={ADMIN_BUTTON}
-        disabled={pending || !qty.trim() || (action === "shelf" && !shelfId) || (action === "writeoff" && !writeReason) || Boolean(notice)}
+        disabled={pending || !qty.trim() || (action === "shelf" && !shelfId) || (action === "writeoff" && !writeReason) || (action === "return" && suppliers.length === 0) || Boolean(notice)}
         onClick={submit}
       >
         {t(`submit.${action}`)}
