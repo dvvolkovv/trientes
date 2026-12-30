@@ -9,6 +9,7 @@ import { readReportSales, REPORT_MAX_SALES } from "@/lib/reports/read";
 import { readMovements } from "@/lib/warehouse/read";
 import { readLedgerOps } from "@/lib/crypto-ledger/read";
 import { readDatevSettings, type DatevSettings } from "@/lib/accounting/datev";
+import { readLedgerExportSettings, type LedgerExportAll } from "@/lib/accounting/ledger-export";
 import { buildJournal, type JournalMovement, type JournalSale, type JournalSummary } from "@/lib/accounting/journal";
 
 /** Потолок документов склада за период. Усечение называется вслух (правило BK). */
@@ -23,6 +24,12 @@ export async function readAccountingCurrency(companyId: string): Promise<string 
 export async function readCompanyDatevSettings(companyId: string): Promise<DatevSettings | null> {
   const row = await prisma.company.findUnique({ where: { id: companyId }, select: { datevSettings: true } });
   return readDatevSettings(row?.datevSettings ?? null);
+}
+
+/** Соответствие счетов для Xero и QuickBooks (слайс KA); негодная запись цели — «нет». */
+export async function readCompanyLedgerExportSettings(companyId: string): Promise<LedgerExportAll> {
+  const row = await prisma.company.findUnique({ where: { id: companyId }, select: { ledgerExportSettings: true } });
+  return readLedgerExportSettings(row?.ledgerExportSettings ?? null);
 }
 
 export async function readJournal(

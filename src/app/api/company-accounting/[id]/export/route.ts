@@ -2,7 +2,18 @@ import { NextResponse } from "next/server";
 import { getViewerCompanyById } from "@/lib/business";
 import { can } from "@/lib/company-team/permissions";
 import { logCompanyAction } from "@/lib/company-team/journal";
-import { readAccountingCurrency, readCompanyDatevSettings, readJournal } from "@/lib/accounting/read";
+import {
+  readAccountingCurrency,
+  readCompanyDatevSettings,
+  readCompanyLedgerExportSettings,
+  readJournal,
+} from "@/lib/accounting/read";
+import {
+  buildLedgerExport,
+  isLedgerExportTarget,
+  ledgerExportBlock,
+  ledgerExportFileName,
+} from "@/lib/accounting/ledger-export";
 import { buildDatev, datevBlock, datevFileName, encodeCp1252 } from "@/lib/accounting/datev";
 import { accountingEnabled } from "@/lib/accounting/gate";
 import { journalCsv, journalFileName } from "@/lib/accounting/csv";
@@ -76,6 +87,34 @@ export async function GET(req: Request, { params }: { params: Promise<{ id: stri
       headers: {
         "content-type": "text/csv; charset=windows-1252",
         "content-disposition": `attachment; filename="${datevFileName(company.displayName, period.fromDay, period.toDay)}"`,
+        "x-trientes-skipped-other-currency": String(file.skippedOtherCurrency),
+        ...(journal.truncated ? { "x-trientes-truncated": "1" } : {}),
+        "cache-control": "no-store",
+      },
+    });
+  }
+
+  // Xero и QuickBooks (слайс KA): то же право, тот же журнал, отказ — правилом экрана.
+  const format = url.searchParams.get("format");
+  if (isLedgerExportTarget(format)) {
+    const settings = (await readCompanyLedgerExportSettings(company.id))[format];
+    const block = ledgerExportBlock({ settings, accountingCurrency, journal });
+    if (block || !settings || !accountingCurrency) {
+      return NextResponse.json({ error: block?.reason ?? "settings_missing", ...block }, { status: 409 });
+    }
+    const file = buildLedgerExport({ target: format, journal, settings, accountingCurrency, tz });
+    await logCompanyAction({
+      companyId: company.id,
+      actorUserId: userId,
+      action: "ACCOUNTING_EXPORTED",
+      subject: `${format === "xero" ? "Xero" : "QuickBooks"} ${period.fromDay}…${period.toDay}`,
+      meta: { format, from: period.fromDay, to: period.toDay, journals: file.journals, skipped: file.skippedOtherCurrency },
+    });
+    return new NextResponse(file.body, {
+      status: 200,
+      headers: {
+        "content-type": "text/csv; charset=utf-8",
+        "content-disposition": `attachment; filename="${ledgerExportFileName(format, company.displayName, period.fromDay, period.toDay)}"`,
         "x-trientes-skipped-other-currency": String(file.skippedOtherCurrency),
         ...(journal.truncated ? { "x-trientes-truncated": "1" } : {}),
         "cache-control": "no-store",

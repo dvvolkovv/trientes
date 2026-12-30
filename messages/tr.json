@@ -9128,7 +9128,8 @@
       "WRITE_OFF_APPROVED": "Tasfiye tutanağı onaylandı",
       "WRITE_OFF_REJECTED": "Tasfiye tutanağı reddedildi",
       "SHOP_GROUP_SAVED": "Mağaza grubu kaydedildi",
-      "SHOP_GROUP_DELETED": "Mağaza grubu silindi"
+      "SHOP_GROUP_DELETED": "Mağaza grubu silindi",
+      "LEDGER_EXPORT_SETTINGS_SET": "Xero veya QuickBooks dışa aktarma ayarları değiştirildi"
     },
     "platformActor": "Trientes kararı"
   },
@@ -14259,6 +14260,42 @@
         "fiscal_invalid": "Mali yıl 1 ile 12 arasındaki bir ayda başlar.",
         "account_invalid": "\"{account}\" için hesap 4 ila 8 haneli olmalıdır.",
         "account_length": "Tüm hesap numaralarının aynı uzunlukta olması gerekir: DATEV hesap uzunluğunu dosya başlığından okur."
+      }
+    },
+    "ledgerExport": {
+      "dateFormat": "Kuruluşunuzdaki tarih biçimi",
+      "accountsNote": "Yalnızca kullandığınız hesapları adlandırın. Gelir, vergisiz bir hesaba gider: vergiyi ayrı bir satır olarak kaydediyoruz. Yalnızca muhasebe para birimindeki kayıtlar dosyaya girer — bu programlarda el ile yevmiye kaydı, kuruluşun temel para biriminde tutulur.",
+      "xero": {
+        "heading": "Xero",
+        "hint": "Xero için el ile yevmiye içe aktarma dosyası: belge başına bir yevmiye, borçlar pozitif ve alacaklar negatif. Bunu Xero'da Accounting → Manual journals → Import altında içe aktarırsınız.",
+        "taxRate": "Xero'nuzda adlandırıldığı şekliyle, vergisiz vergi oranı",
+        "taxRateHint": "Xero her satırda bir vergi oranı gerektirir. Bizim vergimiz zaten ayrı bir kayıt, bu yüzden vergisiz oranı seçin — örneğin \"Tax Exempt\" veya \"No VAT\".",
+        "accounts": "Bizim hesabımız → Xero'daki hesap kodu",
+        "save": "Xero ayarlarını kaydet",
+        "clear": "Xero ayarlarını kaldır",
+        "download": "Xero için indir"
+      },
+      "quickbooks": {
+        "heading": "QuickBooks Online",
+        "hint": "QuickBooks Online için yevmiye kaydı içe aktarma dosyası: belge başına bir yevmiye kaydı, borç ve alacak sütunlarıyla. Bunu Settings → Import data → Journal entries altında içe aktarırsınız ve sütunları orada eşleştirirsiniz.",
+        "accounts": "Bizim hesabımız → QuickBooks'taki hesap adı",
+        "save": "QuickBooks ayarlarını kaydet",
+        "clear": "QuickBooks ayarlarını kaldır",
+        "download": "QuickBooks için indir"
+      },
+      "block": {
+        "settings_missing": "Dışa aktarmak için kuruluşunuzun hesaplarını adlandırın. Bunu vergi ayarlarını yöneten kişi yapar.",
+        "currency_missing": "Yukarıda muhasebe para birimini ayarlayın: dosya yalnızca bu para birimindeki kayıtları içerir.",
+        "accounts_missing": "Şu hesaplar için ad girin: {accounts}. Bu dönemde bu hesaplarda kayıtlar var.",
+        "nothing_to_export": "Bu dönemde muhasebe para biriminde kayıt yok — dışa aktarılacak bir şey yok."
+      },
+      "error": {
+        "unauth": "Yeniden oturum açın.",
+        "forbidden": "Bunu yalnızca vergi ayarlarında düzenleme erişimi olan biri değiştirebilir.",
+        "target_invalid": "Bilinmeyen program.",
+        "date_invalid": "Bir tarih biçimi seçin.",
+        "tax_rate_invalid": "Vergisiz vergi oranının adını girin, en fazla 50 karakter, virgül veya tırnak olmadan.",
+        "account_invalid": "\"{account}\" için hesap geçerli değil: bir Xero kodu en fazla 10 harf veya rakam, bir QuickBooks adı en fazla 100 karakterdir."
       }
     }
   },

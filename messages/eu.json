@@ -9128,7 +9128,8 @@
       "WRITE_OFF_APPROVED": "Baja-agiria onartu da",
       "WRITE_OFF_REJECTED": "Baja-agiria ezetsi da",
       "SHOP_GROUP_SAVED": "Denda-taldea gorde da",
-      "SHOP_GROUP_DELETED": "Denda-taldea ezabatu da"
+      "SHOP_GROUP_DELETED": "Denda-taldea ezabatu da",
+      "LEDGER_EXPORT_SETTINGS_SET": "Xero edo QuickBooks esportazio-ezarpenak aldatu dira"
     },
     "platformActor": "Trientes-en erabakia"
   },
@@ -14259,6 +14260,42 @@
         "fiscal_invalid": "Zerga-ekitaldia 1 eta 12 arteko hilabeteren batean hasten da.",
         "account_invalid": "\"{account}\"(r)en kontuak 4 eta 8 digitu artean izan behar ditu.",
         "account_length": "Kontu-zenbaki guztiek luzera bera izan behar dute: DATEVk fitxategi-goiburutik irakurtzen du kontuaren luzera."
+      }
+    },
+    "ledgerExport": {
+      "dateFormat": "Data-formatua zure erakundean",
+      "accountsNote": "Izendatu soilik erabiltzen dituzun kontuak. Diru-sarrerak zergarik gabeko kontu batera doaz: zerga lerro bereizi gisa erregistratzen dugu. Fitxategian kontabilitate-monetan dauden erregistroak baino ez dira sartzen — programa hauetan egunkari eskuzkoa erakundearen oinarrizko monetaan eramaten da.",
+      "xero": {
+        "heading": "Xero",
+        "hint": "Xero-rako egunkari eskuzko inportazio-fitxategi bat: egunkari bat dokumentu bakoitzeko, zordunketak positibo eta kredituak negatibo. Xero-n inportatzen duzu Accounting → Manual journals → Import atalean.",
+        "taxRate": "Zergarik gabeko zerga-tasa, zure Xero-n duen izenarekin",
+        "taxRateHint": "Xero-k lerro bakoitzean zerga-tasa bat behar du. Gure zerga jada erregistro bereizi bat denez, aukeratu zergarik gabeko tasa — adibidez \"Tax Exempt\" edo \"No VAT\".",
+        "accounts": "Gure kontua → kontu-kodea Xero-n",
+        "save": "Gorde Xero ezarpenak",
+        "clear": "Kendu Xero ezarpenak",
+        "download": "Deskargatu Xero-rako"
+      },
+      "quickbooks": {
+        "heading": "QuickBooks Online",
+        "hint": "QuickBooks Online-rako egunkari-sarrera inportazio-fitxategi bat: egunkari-sarrera bat dokumentu bakoitzeko, zordunketa eta kreditu zutabeekin. Settings → Import data → Journal entries atalean inportatzen duzu eta han egokitzen dituzu zutabeak.",
+        "accounts": "Gure kontua → kontu-izena QuickBooks-en",
+        "save": "Gorde QuickBooks ezarpenak",
+        "clear": "Kendu QuickBooks ezarpenak",
+        "download": "Deskargatu QuickBooks-erako"
+      },
+      "block": {
+        "settings_missing": "Esportatzeko, izendatu zure erakundeko kontuak. Hau zergen ezarpenak kudeatzen dituenak egiten du.",
+        "currency_missing": "Ezarri goian kontabilitate-moneta: fitxategiak moneta horretan dauden erregistroak baino ez ditu izango.",
+        "accounts_missing": "Izendatu honako hauen kontuak: {accounts}. Epe honetan badira horietan erregistroak.",
+        "nothing_to_export": "Epe honetan ez dago kontabilitate-monetan egindako erregistrorik — ez dago ezer esportatzeko."
+      },
+      "error": {
+        "unauth": "Hasi saioa berriro.",
+        "forbidden": "Zergen ezarpenak editatzeko sarbidea duen norbaitek bakarrik alda dezake hau.",
+        "target_invalid": "Programa ezezaguna.",
+        "date_invalid": "Aukeratu data-formatu bat.",
+        "tax_rate_invalid": "Sartu zergarik gabeko zerga-tasaren izena, gehienez 50 karaktere, komarik edo komatxorik gabe.",
+        "account_invalid": "\"{account}\"(r)en kontua ez da baliozkoa: Xero kode bat gehienez 10 letra edo digitu da, QuickBooks izen bat gehienez 100 karaktere."
       }
     }
   },

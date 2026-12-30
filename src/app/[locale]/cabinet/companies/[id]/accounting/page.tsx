@@ -4,7 +4,14 @@ import { setRequestLocale, getTranslations } from "next-intl/server";
 import { getViewerCompanyById, canEditSection, canSeeSection } from "@/lib/business";
 import { reportTimezone } from "@/lib/reports/read";
 import { REPORT_RANGES, resolvePeriod, type ReportRange } from "@/lib/reports/period";
-import { readAccountingCurrency, readCompanyDatevSettings, readJournal } from "@/lib/accounting/read";
+import {
+  readAccountingCurrency,
+  readCompanyDatevSettings,
+  readCompanyLedgerExportSettings,
+  readJournal,
+} from "@/lib/accounting/read";
+import { LEDGER_EXPORT_TARGETS, ledgerExportBlock, usedAccountsIn } from "@/lib/accounting/ledger-export";
+import { LedgerExportPanel } from "@/components/accounting/ledger-export-panel";
 import { datevBlock, usedAccounts } from "@/lib/accounting/datev";
 import { DatevPanel } from "@/components/accounting/datev-panel";
 import { readCountryTaxView } from "@/lib/tax/company-tax-read";
@@ -64,7 +71,7 @@ export default async function CompanyAccountingPage({
   const { tz, mixed } = await reportTimezone(company.id);
   const period = resolvePeriod({ range: one("range"), from: one("from"), to: one("to"), tz });
   const accountingCurrency = await readAccountingCurrency(company.id);
-  const [journal, taxView, periods, datevSettings] = await Promise.all([
+  const [journal, taxView, periods, datevSettings, ledgerExport] = await Promise.all([
     readJournal(company.id, {
       from: period.from,
       to: period.to,
@@ -74,6 +81,7 @@ export default async function CompanyAccountingPage({
     readCountryTaxView(company.countryCode, company.activities),
     readPeriods(company.id, tz),
     readCompanyDatevSettings(company.id),
+    readCompanyLedgerExportSettings(company.id),
   ]);
   const datev = datevBlock({
     settings: datevSettings,
@@ -328,6 +336,19 @@ export default async function CompanyAccountingPage({
           used={usedAccounts(journal)}
           exportHref={`${exportHref}&format=datev`}
         />
+        {LEDGER_EXPORT_TARGETS.map((target) => (
+          <LedgerExportPanel
+            key={target}
+            companyId={company.id}
+            target={target}
+            settings={ledgerExport[target] ?? null}
+            canWrite={canTax}
+            canExport={canExport}
+            block={ledgerExportBlock({ settings: ledgerExport[target], accountingCurrency, journal })}
+            used={usedAccountsIn(journal, accountingCurrency)}
+            exportHref={`${exportHref}&format=${target}`}
+          />
+        ))}
       </section>
 
       <section className="mt-9">

@@ -14,6 +14,12 @@ import { checkClose, checkReopenReason, monthRange, type CloseReason, type Close
 import { readClosedMonths } from "@/lib/accounting/period-guard";
 import { parseDatevSettings, type DatevSettingsReason } from "@/lib/accounting/datev";
 import type { LedgerAccount } from "@/lib/accounting/accounts";
+import {
+  parseLedgerExportSettings,
+  isLedgerExportTarget,
+  readLedgerExportSettings,
+  type LedgerExportReason,
+} from "@/lib/accounting/ledger-export";
 
 /**
  * Настройки бухгалтерии: валюта учёта (HJ) и закрытие месяца (HO).
@@ -248,6 +254,60 @@ export async function saveDatevSettings(input: {
     action: "DATEV_SETTINGS_SET",
     subject: `${parsed.value.advisor}/${parsed.value.client}`,
     meta: { chart: parsed.value.chart, accounts: Object.keys(parsed.value.accounts).length },
+  });
+  revalidatePath(`/cabinet/companies/${g.company.id}/accounting`);
+  return { ok: true };
+}
+
+/**
+ * Соответствие счетов для Xero и QuickBooks Online (слайс KA). Право — `tax`, как у
+ * DATEV: план счетов — утверждение о фирме у её бухгалтера. Цели хранятся рядом, правка
+ * одной не трогает другую; «очистить» снимает только свою.
+ */
+export async function saveLedgerExportSettings(input: {
+  companyId: string;
+  target: string;
+  clear?: boolean;
+  dateFormat?: string;
+  taxRate?: string;
+  accounts?: Record<string, string>;
+}): Promise<
+  | { ok: true }
+  | { ok: false; reason: "unauth" | "forbidden" | LedgerExportReason; account?: LedgerAccount }
+> {
+  const g = await gate(input.companyId);
+  if (!g.userId) return { ok: false, reason: "unauth" };
+  if (!g.company) return { ok: false, reason: "forbidden" };
+  if (!isLedgerExportTarget(input.target)) return { ok: false, reason: "target_invalid" };
+  const target = input.target;
+
+  const row = await prisma.company.findUnique({ where: { id: g.company.id }, select: { ledgerExportSettings: true } });
+  const all = readLedgerExportSettings(row?.ledgerExportSettings ?? null);
+
+  if (input.clear) {
+    delete all[target];
+  } else {
+    const parsed = parseLedgerExportSettings(target, {
+      accounts: input.accounts,
+      dateFormat: input.dateFormat,
+      taxRate: input.taxRate,
+    });
+    if (!parsed.ok) return { ok: false, reason: parsed.reason, account: parsed.account };
+    all[target] = parsed.value;
+  }
+
+  await prisma.company.update({
+    where: { id: g.company.id },
+    data: {
+      ledgerExportSettings: Object.keys(all).length ? (all as unknown as Prisma.InputJsonValue) : Prisma.DbNull,
+    },
+  });
+  await logCompanyAction({
+    companyId: g.company.id,
+    actorUserId: g.userId,
+    action: "LEDGER_EXPORT_SETTINGS_SET",
+    subject: target === "xero" ? "Xero" : "QuickBooks",
+    meta: input.clear ? { target, cleared: true } : { target, accounts: Object.keys(all[target]?.accounts ?? {}).length },
   });
   revalidatePath(`/cabinet/companies/${g.company.id}/accounting`);
   return { ok: true };

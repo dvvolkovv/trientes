@@ -9128,7 +9128,8 @@
       "WRITE_OFF_APPROVED": "帳簿整理処理を承認",
       "WRITE_OFF_REJECTED": "帳簿整理処理を却下",
       "SHOP_GROUP_SAVED": "ショップグループを保存しました",
-      "SHOP_GROUP_DELETED": "ショップグループを削除しました"
+      "SHOP_GROUP_DELETED": "ショップグループを削除しました",
+      "LEDGER_EXPORT_SETTINGS_SET": "Xero または QuickBooks のエクスポート設定が変更されました"
     },
     "platformActor": "Trientes の決定"
   },
@@ -14259,6 +14260,42 @@
         "fiscal_invalid": "会計年度開始月は 1 から 12 までの月です。",
         "account_invalid": "「{account}」の勘定は 4〜8 桁の数字でなければなりません。",
         "account_length": "すべての勘定番号は同じ桁数でなければなりません。DATEV は勘定の桁数をファイルヘッダーから読み取ります。"
+      }
+    },
+    "ledgerExport": {
+      "dateFormat": "組織で使用している日付形式",
+      "accountsNote": "使用する勘定科目だけを指定してください。収益は税抜きの勘定科目に計上されます。税金は別行として計上します。ファイルには会計通貨での仕訳だけが含まれます — これらの会計ソフトでは、手動仕訳は組織の基軸通貨で管理されます。",
+      "xero": {
+        "heading": "Xero",
+        "hint": "Xero 用の手動仕訳インポートファイルです: 1 ドキュメントにつき 1 仕訳で、借方は正数、貸方は負数になります。Xero で「Accounting → Manual journals → Import」からインポートします。",
+        "taxRate": "税抜き税率（Xero 上での名称）",
+        "taxRateHint": "Xero ではすべての行に税率が必要です。当社の税金はすでに別の仕訳として計上されているため、税抜きの税率を選択してください —— たとえば「Tax Exempt」や「No VAT」などです。",
+        "accounts": "当社の勘定科目 → Xero の科目コード",
+        "save": "Xero 設定を保存",
+        "clear": "Xero 設定を削除",
+        "download": "Xero 用にダウンロード"
+      },
+      "quickbooks": {
+        "heading": "QuickBooks Online",
+        "hint": "QuickBooks Online 用の仕訳インポートファイルです: 1 ドキュメントにつき 1 仕訳で、借方列と貸方列があります。「Settings → Import data → Journal entries」からインポートし、そこで列を対応付けます。",
+        "accounts": "当社の勘定科目 → QuickBooks の科目名",
+        "save": "QuickBooks 設定を保存",
+        "clear": "QuickBooks 設定を削除",
+        "download": "QuickBooks 用にダウンロード"
+      },
+      "block": {
+        "settings_missing": "エクスポートするには、組織の勘定科目を指定してください。これは税務設定を管理している担当者が行います。",
+        "currency_missing": "上で会計通貨を設定してください: ファイルにはその通貨での仕訳だけが含まれます。",
+        "accounts_missing": "次の勘定科目を指定してください: {accounts}。この期間にこれらの科目で仕訳があります。",
+        "nothing_to_export": "この期間には会計通貨での仕訳がありません — エクスポートするものがありません。"
+      },
+      "error": {
+        "unauth": "もう一度サインインしてください。",
+        "forbidden": "税務設定を編集できる権限を持つユーザーだけが変更できます。",
+        "target_invalid": "不明なプログラムです。",
+        "date_invalid": "日付形式を選択してください。",
+        "tax_rate_invalid": "税抜き税率の名称を入力してください。50 文字以内で、カンマおよび引用符は使用しないでください。",
+        "account_invalid": "\"{account}\" の勘定科目が正しくありません: Xero のコードは英数字 10 文字以内、QuickBooks の名称は 100 文字以内です。"
       }
     }
   },

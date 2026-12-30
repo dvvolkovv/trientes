@@ -9128,7 +9128,8 @@
       "WRITE_OFF_APPROVED": "Acte de dépréciation approuvé",
       "WRITE_OFF_REJECTED": "Acte de dépréciation rejeté",
       "SHOP_GROUP_SAVED": "Groupe de la boutique enregistré",
-      "SHOP_GROUP_DELETED": "Groupe de la boutique supprimé"
+      "SHOP_GROUP_DELETED": "Groupe de la boutique supprimé",
+      "LEDGER_EXPORT_SETTINGS_SET": "Paramètres d’export Xero ou QuickBooks modifiés"
     },
     "platformActor": "Décision Trientes"
   },
@@ -14259,6 +14260,42 @@
         "fiscal_invalid": "L’exercice commence dans un mois compris entre 1 et 12.",
         "account_invalid": "Le compte pour « {account} » doit comporter de 4 à 8 chiffres.",
         "account_length": "Tous les numéros de compte doivent avoir la même longueur : DATEV lit la longueur des comptes dans l’en-tête du fichier."
+      }
+    },
+    "ledgerExport": {
+      "dateFormat": "Format de date dans votre organisation",
+      "accountsNote": "N’indiquez que les comptes que vous utilisez. Les recettes vont sur un compte sans taxe : nous comptabilisons la taxe sur une ligne séparée. Seules les écritures en devise comptable sont incluses dans le fichier — un journal manuel dans ces programmes est tenu dans la devise de base de l’organisation.",
+      "xero": {
+        "heading": "Xero",
+        "hint": "Fichier d’import de journal manuel pour Xero : un journal par document, débits positifs et crédits négatifs. Vous l’importez dans Xero sous Comptabilité → Journaux manuels → Importer.",
+        "taxRate": "Taux de taxe sans taxe, tel qu’il est nommé dans votre Xero",
+        "taxRateHint": "Xero exige un taux de taxe sur chaque ligne. Notre taxe est déjà une écriture séparée, donc choisissez le taux sans taxe — par exemple « Tax Exempt » ou « No VAT ».",
+        "accounts": "Notre compte → code de compte dans Xero",
+        "save": "Enregistrer les paramètres Xero",
+        "clear": "Supprimer les paramètres Xero",
+        "download": "Télécharger pour Xero"
+      },
+      "quickbooks": {
+        "heading": "QuickBooks Online",
+        "hint": "Fichier d’import d’écritures de journal pour QuickBooks Online : une écriture de journal par document, avec colonnes débit et crédit. Vous l’importez sous Paramètres → Importer des données → Écritures de journal et vous y faites correspondre les colonnes.",
+        "accounts": "Notre compte → nom de compte dans QuickBooks",
+        "save": "Enregistrer les paramètres QuickBooks",
+        "clear": "Supprimer les paramètres QuickBooks",
+        "download": "Télécharger pour QuickBooks"
+      },
+      "block": {
+        "settings_missing": "Pour exporter, indiquez les comptes de votre organisation. Cette opération est effectuée par la personne qui gère les paramètres fiscaux.",
+        "currency_missing": "Définissez la devise comptable ci-dessus : le fichier contient uniquement des écritures dans cette devise.",
+        "accounts_missing": "Indiquez les comptes pour : {accounts}. Il y a des écritures dessus pour cette période.",
+        "nothing_to_export": "Il n’y a pas d’écritures dans la devise comptable pour cette période — il n’y a rien à exporter."
+      },
+      "error": {
+        "unauth": "Connectez-vous à nouveau.",
+        "forbidden": "Seule une personne disposant d’un accès en modification aux paramètres fiscaux peut changer ceci.",
+        "target_invalid": "Programme inconnu.",
+        "date_invalid": "Choisissez un format de date.",
+        "tax_rate_invalid": "Saisissez le nom du taux de taxe sans taxe, jusqu’à 50 caractères, sans virgules ni guillemets.",
+        "account_invalid": "Le compte pour « {account} » n’est pas valide : un code Xero comporte jusqu’à 10 lettres ou chiffres, un nom QuickBooks jusqu’à 100 caractères."
       }
     }
   },

@@ -9128,7 +9128,8 @@
       "WRITE_OFF_APPROVED": "报废单已审批通过",
       "WRITE_OFF_REJECTED": "报废单已被驳回",
       "SHOP_GROUP_SAVED": "店铺分组已保存",
-      "SHOP_GROUP_DELETED": "店铺分组已删除"
+      "SHOP_GROUP_DELETED": "店铺分组已删除",
+      "LEDGER_EXPORT_SETTINGS_SET": "Xero 或 QuickBooks 导出设置已更改"
     },
     "platformActor": "Trientes 决策"
   },
@@ -14259,6 +14260,42 @@
         "fiscal_invalid": "财政年度起始月份必须为 1 至 12 之间的月份。",
         "account_invalid": "“{account}”对应的科目编号必须为 4 至 8 位数字。",
         "account_length": "所有科目编号必须具有相同长度：DATEV 会从文件头中读取科目编号长度。"
+      }
+    },
+    "ledgerExport": {
+      "dateFormat": "您机构中使用的日期格式",
+      "accountsNote": "只填写您实际使用的科目。收入记入一个不含税的科目：我们会把税额作为单独一行。只有会计币种的分录会写入文件——在这些程序中，手工日记账以机构的基础货币记账。",
+      "xero": {
+        "heading": "Xero",
+        "hint": "用于 Xero 的手工分录导入文件：每个单据一个分录，借方为正数，贷方为负数。您在 Xero 中通过“Accounting → Manual journals → Import”导入。",
+        "taxRate": "您在 Xero 中所使用的不含税税率名称",
+        "taxRateHint": "Xero 要求每一行都指定税率。我们的税额已经是单独的分录，因此请选择不含税的税率——例如“Tax Exempt”或“No VAT”。",
+        "accounts": "我们的科目 → Xero 中的科目代码",
+        "save": "保存 Xero 设置",
+        "clear": "删除 Xero 设置",
+        "download": "下载用于 Xero 的文件"
+      },
+      "quickbooks": {
+        "heading": "QuickBooks Online",
+        "hint": "用于 QuickBooks Online 的分录导入文件：每个单据一个分录，包含借方和贷方两列。您通过“Settings → Import data → Journal entries”导入，并在那里对照各列。",
+        "accounts": "我们的科目 → QuickBooks 中的科目名称",
+        "save": "保存 QuickBooks 设置",
+        "clear": "删除 QuickBooks 设置",
+        "download": "下载用于 QuickBooks 的文件"
+      },
+      "block": {
+        "settings_missing": "要导出，请先填写您机构的科目名称。这由负责税务设置的人完成。",
+        "currency_missing": "请在上方设置会计币种：文件只包含该币种的分录。",
+        "accounts_missing": "请为以下科目填写名称：{accounts}。在本期内有记入这些科目的分录。",
+        "nothing_to_export": "本期内没有会计币种的分录——没有可导出的内容。"
+      },
+      "error": {
+        "unauth": "请重新登录。",
+        "forbidden": "只有具有税务设置编辑权限的人才能更改此内容。",
+        "target_invalid": "未知程序。",
+        "date_invalid": "请选择日期格式。",
+        "tax_rate_invalid": "请输入不含税税率的名称，最多 50 个字符，不包含逗号或引号。",
+        "account_invalid": "“{account}”对应的科目无效：Xero 代码最多为 10 个字母或数字，QuickBooks 名称最多为 100 个字符。"
       }
     }
   },

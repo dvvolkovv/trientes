@@ -9127,7 +9127,8 @@
       "WRITE_OFF_APPROVED": "Acta de baja aprobada",
       "WRITE_OFF_REJECTED": "Acta de baja rechazada",
       "SHOP_GROUP_SAVED": "Grupo de tienda guardado",
-      "SHOP_GROUP_DELETED": "Grupo de tienda eliminado"
+      "SHOP_GROUP_DELETED": "Grupo de tienda eliminado",
+      "LEDGER_EXPORT_SETTINGS_SET": "Configuración de exportación a Xero o QuickBooks cambiada"
     },
     "platformActor": "Decisión de Trientes"
   },
@@ -14258,6 +14259,42 @@
         "fiscal_invalid": "El ejercicio fiscal comienza en un mes de 1 a 12.",
         "account_invalid": "La cuenta para \"{account}\" debe tener de 4 a 8 dígitos.",
         "account_length": "Todos los números de cuenta deben tener la misma longitud: DATEV lee la longitud de cuenta del encabezado del archivo."
+      }
+    },
+    "ledgerExport": {
+      "dateFormat": "Formato de fecha en tu organización",
+      "accountsNote": "Indica solo las cuentas que utilizas. Los ingresos van a una cuenta sin impuestos: registramos el impuesto como una línea separada. Solo las partidas en la moneda contable se incluyen en el archivo: un diario manual en estos programas se mantiene en la moneda base de la organización.",
+      "xero": {
+        "heading": "Xero",
+        "hint": "Un archivo de importación de diario manual para Xero: un diario por documento, débitos positivos y créditos negativos. Lo importas en Xero en Contabilidad → Diarios manuales → Importar.",
+        "taxRate": "Tipo impositivo sin impuesto, tal como se llama en tu Xero",
+        "taxRateHint": "Xero requiere un tipo impositivo en cada línea. Nuestro impuesto ya es un asiento separado, así que elige el tipo sin impuesto — por ejemplo \"Exento de impuestos\" o \"Sin IVA\".",
+        "accounts": "Nuestra cuenta → código de cuenta en Xero",
+        "save": "Guardar configuración de Xero",
+        "clear": "Eliminar configuración de Xero",
+        "download": "Descargar para Xero"
+      },
+      "quickbooks": {
+        "heading": "QuickBooks Online",
+        "hint": "Un archivo de importación de asiento de diario para QuickBooks Online: un asiento de diario por documento, con columnas de débito y crédito. Lo importas en Configuración → Importar datos → Asientos de diario y allí haces coincidir las columnas.",
+        "accounts": "Nuestra cuenta → nombre de cuenta en QuickBooks",
+        "save": "Guardar configuración de QuickBooks",
+        "clear": "Eliminar configuración de QuickBooks",
+        "download": "Descargar para QuickBooks"
+      },
+      "block": {
+        "settings_missing": "Para exportar, indica las cuentas de tu organización. Esto lo hace quien gestione la configuración de impuestos.",
+        "currency_missing": "Configura arriba la moneda contable: el archivo contiene solo partidas en esa moneda.",
+        "accounts_missing": "Indica las cuentas para: {accounts}. Hay partidas en ellas en este período.",
+        "nothing_to_export": "No hay partidas en la moneda contable en este período — no hay nada que exportar."
+      },
+      "error": {
+        "unauth": "Vuelve a iniciar sesión.",
+        "forbidden": "Solo alguien con acceso de edición a la configuración de impuestos puede cambiar esto.",
+        "target_invalid": "Programa desconocido.",
+        "date_invalid": "Elige un formato de fecha.",
+        "tax_rate_invalid": "Introduce el nombre del tipo impositivo sin impuesto, de hasta 50 caracteres, sin comas ni comillas.",
+        "account_invalid": "La cuenta para \"{account}\" no es válida: un código de Xero tiene hasta 10 letras o dígitos, un nombre de QuickBooks tiene hasta 100 caracteres."
       }
     }
   },

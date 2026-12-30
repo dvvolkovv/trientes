@@ -9127,7 +9127,8 @@
       "WRITE_OFF_APPROVED": "Ato de baixa aprovado",
       "WRITE_OFF_REJECTED": "Ato de baixa rejeitado",
       "SHOP_GROUP_SAVED": "Grupo da loja guardado",
-      "SHOP_GROUP_DELETED": "Grupo da loja eliminado"
+      "SHOP_GROUP_DELETED": "Grupo da loja eliminado",
+      "LEDGER_EXPORT_SETTINGS_SET": "Definições de exportação para Xero ou QuickBooks alteradas"
     },
     "platformActor": "Decisão da Trientes"
   },
@@ -14258,6 +14259,42 @@
         "fiscal_invalid": "O ano fiscal começa em um mês de 1 a 12.",
         "account_invalid": "A conta para \"{account}\" deve ter de 4 a 8 dígitos.",
         "account_length": "Todos os números de conta devem ter o mesmo comprimento: o DATEV lê o comprimento da conta no cabeçalho do ficheiro."
+      }
+    },
+    "ledgerExport": {
+      "dateFormat": "Formato de data na sua organização",
+      "accountsNote": "Indique apenas as contas que utiliza. A receita vai para uma conta sem imposto: nós registamos o imposto como uma linha separada. Apenas lançamentos na moeda contabilística entram no ficheiro — um diário manual nesses programas é mantido na moeda base da organização.",
+      "xero": {
+        "heading": "Xero",
+        "hint": "Um ficheiro de importação de diário manual para o Xero: um diário por documento, débitos positivos e créditos negativos. Pode importá-lo no Xero em Accounting → Manual journals → Import.",
+        "taxRate": "Taxa sem imposto, como está nomeada no seu Xero",
+        "taxRateHint": "O Xero exige uma taxa de imposto em cada linha. O nosso imposto já é um lançamento separado, por isso escolha a taxa sem imposto — por exemplo \"Tax Exempt\" ou \"No VAT\".",
+        "accounts": "A nossa conta → código da conta no Xero",
+        "save": "Guardar definições do Xero",
+        "clear": "Remover definições do Xero",
+        "download": "Transferir para o Xero"
+      },
+      "quickbooks": {
+        "heading": "QuickBooks Online",
+        "hint": "Um ficheiro de importação de lançamentos de diário para o QuickBooks Online: um lançamento de diário por documento, com colunas de débito e crédito. Pode importá-lo em Settings → Import data → Journal entries e fazer a correspondência das colunas lá.",
+        "accounts": "A nossa conta → nome da conta no QuickBooks",
+        "save": "Guardar definições do QuickBooks",
+        "clear": "Remover definições do QuickBooks",
+        "download": "Transferir para o QuickBooks"
+      },
+      "block": {
+        "settings_missing": "Para exportar, indique as contas da sua organização. Isto é feito por quem gere as definições de impostos.",
+        "currency_missing": "Defina a moeda contabilística acima: o ficheiro contém apenas lançamentos nessa moeda.",
+        "accounts_missing": "Indique as contas para: {accounts}. Há lançamentos nelas neste período.",
+        "nothing_to_export": "Não há lançamentos na moeda contabilística neste período — não há nada para exportar."
+      },
+      "error": {
+        "unauth": "Inicie sessão novamente.",
+        "forbidden": "Apenas alguém com acesso de edição às definições de impostos pode alterar isto.",
+        "target_invalid": "Programa desconhecido.",
+        "date_invalid": "Escolha um formato de data.",
+        "tax_rate_invalid": "Indique o nome da taxa sem imposto, com até 50 caracteres, sem vírgulas ou aspas.",
+        "account_invalid": "A conta para \"{account}\" não é válida: um código no Xero tem até 10 letras ou dígitos, um nome no QuickBooks tem até 100 caracteres."
       }
     }
   },

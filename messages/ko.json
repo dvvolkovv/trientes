@@ -9128,7 +9128,8 @@
       "WRITE_OFF_APPROVED": "폐기 처리 문서 승인됨",
       "WRITE_OFF_REJECTED": "폐기 처리 문서 반려됨",
       "SHOP_GROUP_SAVED": "상점 그룹이 저장되었습니다",
-      "SHOP_GROUP_DELETED": "상점 그룹이 삭제되었습니다"
+      "SHOP_GROUP_DELETED": "상점 그룹이 삭제되었습니다",
+      "LEDGER_EXPORT_SETTINGS_SET": "Xero 또는 QuickBooks 내보내기 설정이 변경되었습니다"
     },
     "platformActor": "Trientes 결정"
   },
@@ -14259,6 +14260,42 @@
         "fiscal_invalid": "회계연도 시작 월은 1부터 12까지의 숫자입니다.",
         "account_invalid": "\"{account}\" 계정 번호는 4~8자리여야 합니다.",
         "account_length": "모든 계정 번호는 길이가 같아야 합니다. DATEV는 파일 헤더에서 계정 번호 길이를 읽습니다."
+      }
+    },
+    "ledgerExport": {
+      "dateFormat": "귀하의 기관에서 사용하는 날짜 형식",
+      "accountsNote": "사용하는 계정만 입력하세요. 수익은 세금이 없는 계정으로 잡히며, 세금은 별도의 줄로 분개됩니다. 파일에는 회계 통화로 된 분개만 포함됩니다 — 이들 프로그램에서 수기 분개장은 기관의 기준 통화로 관리됩니다.",
+      "xero": {
+        "heading": "Xero",
+        "hint": "Xero용 수기 분개 가져오기 파일입니다: 문서당 분개 하나, 차변은 양수, 대변은 음수입니다. Xero에서 Accounting → Manual journals → Import 에서 가져옵니다.",
+        "taxRate": "Xero에서 사용 중인, 세금이 없는 세율 이름",
+        "taxRateHint": "Xero는 모든 줄에 세율을 요구합니다. 당사의 세금은 이미 별도 분개이므로, \"Tax Exempt\" 또는 \"No VAT\"처럼 세금이 없는 세율을 선택하세요.",
+        "accounts": "당사 계정 → Xero의 계정 코드",
+        "save": "Xero 설정 저장",
+        "clear": "Xero 설정 제거",
+        "download": "Xero용 다운로드"
+      },
+      "quickbooks": {
+        "heading": "QuickBooks Online",
+        "hint": "QuickBooks Online용 분개 가져오기 파일입니다: 문서당 분개 하나이며, 차변과 대변 열이 있습니다. Settings → Import data → Journal entries에서 가져온 후, 그곳에서 열을 매칭합니다.",
+        "accounts": "당사 계정 → QuickBooks의 계정 이름",
+        "save": "QuickBooks 설정 저장",
+        "clear": "QuickBooks 설정 제거",
+        "download": "QuickBooks용 다운로드"
+      },
+      "block": {
+        "settings_missing": "내보내려면 기관의 계정을 입력해야 합니다. 이는 세금 설정을 담당하는 사람이 설정합니다.",
+        "currency_missing": "위에서 회계 통화를 설정하세요: 파일에는 해당 통화로 된 분개만 포함됩니다.",
+        "accounts_missing": "다음에 대한 계정을 입력하세요: {accounts}. 이 기간에 해당 계정에 분개가 있습니다.",
+        "nothing_to_export": "이 기간에는 회계 통화로 된 분개가 없어 내보낼 것이 없습니다."
+      },
+      "error": {
+        "unauth": "다시 로그인하세요.",
+        "forbidden": "세금 설정을 수정할 수 있는 권한이 있는 사람만 변경할 수 있습니다.",
+        "target_invalid": "알 수 없는 프로그램입니다.",
+        "date_invalid": "날짜 형식을 선택하세요.",
+        "tax_rate_invalid": "세금이 없는 세율 이름을 입력하세요. 50자 이내이며 쉼표나 따옴표는 사용할 수 없습니다.",
+        "account_invalid": "\"{account}\"에 대한 계정이 올바르지 않습니다: Xero 코드의 길이는 영문자와 숫자를 포함해 최대 10자, QuickBooks 이름은 최대 100자입니다."
       }
     }
   },

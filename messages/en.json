@@ -9128,7 +9128,8 @@
       "WRITE_OFF_APPROVED": "Write-off act approved",
       "WRITE_OFF_REJECTED": "Write-off act rejected",
       "SHOP_GROUP_SAVED": "Shop group saved",
-      "SHOP_GROUP_DELETED": "Shop group deleted"
+      "SHOP_GROUP_DELETED": "Shop group deleted",
+      "LEDGER_EXPORT_SETTINGS_SET": "Xero or QuickBooks export settings changed"
     },
     "platformActor": "Trientes decision"
   },
@@ -14259,6 +14260,42 @@
         "fiscal_invalid": "The fiscal year starts in a month from 1 to 12.",
         "account_invalid": "The account for \"{account}\" must be 4 to 8 digits.",
         "account_length": "All account numbers must have the same length: DATEV reads the account length from the file header."
+      }
+    },
+    "ledgerExport": {
+      "dateFormat": "Date format in your organisation",
+      "accountsNote": "Name only the accounts you use. Revenue goes to an account without tax: we post the tax as a separate line. Only postings in the accounting currency go into the file — a manual journal in these programs is kept in the organisation's base currency.",
+      "xero": {
+        "heading": "Xero",
+        "hint": "A manual journal import file for Xero: one journal per document, debits positive and credits negative. You import it in Xero under Accounting → Manual journals → Import.",
+        "taxRate": "Tax rate without tax, as it is named in your Xero",
+        "taxRateHint": "Xero requires a tax rate on every line. Our tax is already a separate posting, so choose the rate without tax — for example \"Tax Exempt\" or \"No VAT\".",
+        "accounts": "Our account → account code in Xero",
+        "save": "Save Xero settings",
+        "clear": "Remove Xero settings",
+        "download": "Download for Xero"
+      },
+      "quickbooks": {
+        "heading": "QuickBooks Online",
+        "hint": "A journal entry import file for QuickBooks Online: one journal entry per document, with debit and credit columns. You import it under Settings → Import data → Journal entries and match the columns there.",
+        "accounts": "Our account → account name in QuickBooks",
+        "save": "Save QuickBooks settings",
+        "clear": "Remove QuickBooks settings",
+        "download": "Download for QuickBooks"
+      },
+      "block": {
+        "settings_missing": "To export, name the accounts of your organisation. This is done by whoever handles tax settings.",
+        "currency_missing": "Set the accounting currency above: the file contains postings in that currency only.",
+        "accounts_missing": "Name the accounts for: {accounts}. There are postings on them in this period.",
+        "nothing_to_export": "There are no postings in the accounting currency in this period — there is nothing to export."
+      },
+      "error": {
+        "unauth": "Sign in again.",
+        "forbidden": "Only someone with edit access to tax settings can change this.",
+        "target_invalid": "Unknown program.",
+        "date_invalid": "Choose a date format.",
+        "tax_rate_invalid": "Enter the name of the tax rate without tax, up to 50 characters, without commas or quotes.",
+        "account_invalid": "The account for \"{account}\" is not valid: an Xero code is up to 10 letters or digits, a QuickBooks name is up to 100 characters."
       }
     }
   },

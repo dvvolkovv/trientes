@@ -9128,7 +9128,8 @@
       "WRITE_OFF_APPROVED": "Zatwierdzono protokół odpisu",
       "WRITE_OFF_REJECTED": "Odrzucono protokół odpisu",
       "SHOP_GROUP_SAVED": "Grupa sklepu zapisana",
-      "SHOP_GROUP_DELETED": "Grupa sklepu usunięta"
+      "SHOP_GROUP_DELETED": "Grupa sklepu usunięta",
+      "LEDGER_EXPORT_SETTINGS_SET": "Zmieniono ustawienia eksportu do Xero lub QuickBooks"
     },
     "platformActor": "Decyzja Trientes"
   },
@@ -14259,6 +14260,42 @@
         "fiscal_invalid": "Rok obrotowy zaczyna się w miesiącu od 1 do 12.",
         "account_invalid": "Konto dla „{account}” musi mieć od 4 do 8 cyfr.",
         "account_length": "Wszystkie numery kont muszą mieć tę samą długość: DATEV odczytuje długość konta z nagłówka pliku."
+      }
+    },
+    "ledgerExport": {
+      "dateFormat": "Format daty w Twojej organizacji",
+      "accountsNote": "Podaj tylko konta, których używasz. Przychód trafia na konto bez podatku: podatek księgujemy jako osobną pozycję. Do pliku trafiają tylko księgowania w walucie księgowej — dziennik ręczny w tych programach jest prowadzony w walucie bazowej organizacji.",
+      "xero": {
+        "heading": "Xero",
+        "hint": "Plik importu dziennika ręcznego dla Xero: jeden dziennik na dokument, debety dodatnie, kredyty ujemne. Importujesz go w Xero w: Accounting → Manual journals → Import.",
+        "taxRate": "Stawka podatku bez podatku, tak jak jest nazwana w Twoim Xero",
+        "taxRateHint": "Xero wymaga stawki podatku w każdej linii. Nasz podatek jest już osobnym księgowaniem, więc wybierz stawkę bez podatku — na przykład „Tax Exempt” lub „No VAT”.",
+        "accounts": "Nasze konto → kod konta w Xero",
+        "save": "Zapisz ustawienia Xero",
+        "clear": "Usuń ustawienia Xero",
+        "download": "Pobierz dla Xero"
+      },
+      "quickbooks": {
+        "heading": "QuickBooks Online",
+        "hint": "Plik importu zapisów dziennika dla QuickBooks Online: jeden zapis dziennika na dokument, z kolumnami debet i kredyt. Importujesz go w: Settings → Import data → Journal entries i tam dopasowujesz kolumny.",
+        "accounts": "Nasze konto → nazwa konta w QuickBooks",
+        "save": "Zapisz ustawienia QuickBooks",
+        "clear": "Usuń ustawienia QuickBooks",
+        "download": "Pobierz dla QuickBooks"
+      },
+      "block": {
+        "settings_missing": "Aby eksportować, podaj konta swojej organizacji. Robi to osoba zajmująca się ustawieniami podatkowymi.",
+        "currency_missing": "Ustaw powyżej walutę księgową: plik zawiera tylko księgowania w tej walucie.",
+        "accounts_missing": "Podaj konta dla: {accounts}. W tym okresie są na nich księgowania.",
+        "nothing_to_export": "W tym okresie nie ma księgowań w walucie księgowej — nie ma czego eksportować."
+      },
+      "error": {
+        "unauth": "Zaloguj się ponownie.",
+        "forbidden": "Tylko osoba z dostępem do edycji ustawień podatkowych może to zmienić.",
+        "target_invalid": "Nieznany program.",
+        "date_invalid": "Wybierz format daty.",
+        "tax_rate_invalid": "Podaj nazwę stawki podatku bez podatku, do 50 znaków, bez przecinków i cudzysłowów.",
+        "account_invalid": "Konto dla „{account}” jest nieprawidłowe: kod Xero to maksymalnie 10 liter lub cyfr, nazwa QuickBooks ma do 100 znaków."
       }
     }
   },

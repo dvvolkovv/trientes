@@ -9128,7 +9128,8 @@
       "WRITE_OFF_APPROVED": "Akta penghapusan disetujui",
       "WRITE_OFF_REJECTED": "Akta penghapusan ditolak",
       "SHOP_GROUP_SAVED": "Grup toko disimpan",
-      "SHOP_GROUP_DELETED": "Grup toko dihapus"
+      "SHOP_GROUP_DELETED": "Grup toko dihapus",
+      "LEDGER_EXPORT_SETTINGS_SET": "Pengaturan ekspor Xero atau QuickBooks diubah"
     },
     "platformActor": "Keputusan Trientes"
   },
@@ -14259,6 +14260,42 @@
         "fiscal_invalid": "Tahun fiskal dimulai pada bulan dari 1 hingga 12.",
         "account_invalid": "Akun untuk \"{account}\" harus terdiri dari 4 hingga 8 digit.",
         "account_length": "Semua nomor akun harus memiliki panjang yang sama: DATEV membaca panjang akun dari header file."
+      }
+    },
+    "ledgerExport": {
+      "dateFormat": "Format tanggal di organisasi Anda",
+      "accountsNote": "Cantumkan hanya akun yang Anda gunakan. Pendapatan masuk ke akun tanpa pajak: kami membukukan pajak sebagai baris terpisah. Hanya pembukuan dalam mata uang akuntansi yang masuk ke dalam file — jurnal manual di program ini disimpan dalam mata uang dasar organisasi.",
+      "xero": {
+        "heading": "Xero",
+        "hint": "File impor jurnal manual untuk Xero: satu jurnal per dokumen, debit positif dan kredit negatif. Anda mengimpornya di Xero di Akuntansi → Jurnal manual → Impor.",
+        "taxRate": "Tarif pajak tanpa pajak, seperti yang dinamai di Xero Anda",
+        "taxRateHint": "Xero memerlukan tarif pajak di setiap baris. Pajak kami sudah merupakan pembukuan terpisah, jadi pilih tarif tanpa pajak — misalnya \"Tax Exempt\" atau \"No VAT\".",
+        "accounts": "Akun kami → kode akun di Xero",
+        "save": "Simpan pengaturan Xero",
+        "clear": "Hapus pengaturan Xero",
+        "download": "Unduh untuk Xero"
+      },
+      "quickbooks": {
+        "heading": "QuickBooks Online",
+        "hint": "File impor entri jurnal untuk QuickBooks Online: satu entri jurnal per dokumen, dengan kolom debit dan kredit. Anda mengimpornya di Pengaturan → Impor data → Entri jurnal dan mencocokkan kolom di sana.",
+        "accounts": "Akun kami → nama akun di QuickBooks",
+        "save": "Simpan pengaturan QuickBooks",
+        "clear": "Hapus pengaturan QuickBooks",
+        "download": "Unduh untuk QuickBooks"
+      },
+      "block": {
+        "settings_missing": "Untuk mengekspor, cantumkan akun-akun di organisasi Anda. Ini dilakukan oleh pihak yang menangani pengaturan pajak.",
+        "currency_missing": "Atur mata uang akuntansi di atas: file hanya berisi pembukuan dalam mata uang itu.",
+        "accounts_missing": "Cantumkan akun untuk: {accounts}. Ada pembukuan atas akun-akun tersebut dalam periode ini.",
+        "nothing_to_export": "Tidak ada pembukuan dalam mata uang akuntansi pada periode ini — tidak ada yang dapat diekspor."
+      },
+      "error": {
+        "unauth": "Masuk kembali.",
+        "forbidden": "Hanya seseorang dengan akses edit ke pengaturan pajak yang dapat mengubah ini.",
+        "target_invalid": "Program tidak dikenal.",
+        "date_invalid": "Pilih format tanggal.",
+        "tax_rate_invalid": "Masukkan nama tarif pajak tanpa pajak, maksimal 50 karakter, tanpa koma atau tanda kutip.",
+        "account_invalid": "Akun untuk \"{account}\" tidak valid: kode Xero maksimal 10 huruf atau angka, nama QuickBooks maksimal 100 karakter."
       }
     }
   },

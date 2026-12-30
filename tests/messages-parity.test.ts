@@ -135,6 +135,8 @@ const LATIN_ALLOWED = new Set([
   "Bitcoin", "CoinGecko", "coingecko", "Cosmos", "Discord", "GitHub",
   "Lightning", "Nominatim", "OpenStreetMap", "Reddit", "Shopify", "Substrate",
   "Telegram", "Trientes", "Twitter", "WhatsApp", "WooCommerce", "YouTube",
+  // Учётные программы выгрузки журнала (слайс KA): «Online» — часть имени «QuickBooks Online».
+  "Xero", "QuickBooks", "Online",
   "fl", "oz", "gal",
 ]);
 

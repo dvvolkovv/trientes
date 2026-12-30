@@ -9128,7 +9128,8 @@
       "WRITE_OFF_APPROVED": "Odobrena odluka o otpisu",
       "WRITE_OFF_REJECTED": "Odbijena odluka o otpisu",
       "SHOP_GROUP_SAVED": "Grupa trgovine je spremljena",
-      "SHOP_GROUP_DELETED": "Grupa trgovine je izbrisana"
+      "SHOP_GROUP_DELETED": "Grupa trgovine je izbrisana",
+      "LEDGER_EXPORT_SETTINGS_SET": "Promijenjene su postavke izvoza za Xero ili QuickBooks"
     },
     "platformActor": "Odluka Trientesa"
   },
@@ -14259,6 +14260,42 @@
         "fiscal_invalid": "Fiskalna godina počinje u mjesecu od 1 do 12.",
         "account_invalid": "Račun za \"{account}\" mora imati od 4 do 8 znamenki.",
         "account_length": "Svi brojevi računa moraju imati istu duljinu: DATEV čita duljinu računa iz zaglavlja datoteke."
+      }
+    },
+    "ledgerExport": {
+      "dateFormat": "Format datuma u vašoj organizaciji",
+      "accountsNote": "Navedite samo račune koje koristite. Prihod ide na račun bez poreza: porez knjižimo kao poseban redak. U datoteku ulaze samo knjiženja u računovodstvenoj valuti — ručni dnevnik u tim se programima vodi u osnovnoj valuti organizacije.",
+      "xero": {
+        "heading": "Xero",
+        "hint": "Datoteka za uvoz ručnog dnevnika za Xero: jedan dnevnik po dokumentu, dugovanja pozitivna, potraživanja negativna. U Xero je uvesti putem Accounting → Manual journals → Import.",
+        "taxRate": "Stopa poreza bez poreza, onako kako je nazvana u vašem Xero",
+        "taxRateHint": "Xero zahtijeva stopu poreza u svakom retku. Naš je porez već posebno knjižen, stoga odaberite stopu bez poreza — na primjer \"Tax Exempt\" ili \"No VAT\".",
+        "accounts": "Naš račun → šifra računa u Xero",
+        "save": "Spremi postavke za Xero",
+        "clear": "Ukloni postavke za Xero",
+        "download": "Preuzmi za Xero"
+      },
+      "quickbooks": {
+        "heading": "QuickBooks Online",
+        "hint": "Datoteka za uvoz knjiženja za QuickBooks Online: jedno knjiženje po dokumentu, sa stupcima dugovno i potražno. Uvoz se radi putem Settings → Import data → Journal entries, gdje zatim usklađujete stupce.",
+        "accounts": "Naš račun → naziv računa u QuickBooks",
+        "save": "Spremi postavke za QuickBooks",
+        "clear": "Ukloni postavke za QuickBooks",
+        "download": "Preuzmi za QuickBooks"
+      },
+      "block": {
+        "settings_missing": "Za izvoz je potrebno navesti račune vaše organizacije. To radi osoba koja uređuje postavke poreza.",
+        "currency_missing": "Iznad postavite računovodstvenu valutu: datoteka sadrži samo knjiženja u toj valuti.",
+        "accounts_missing": "Navedite račune za: {accounts}. U ovom razdoblju postoje knjiženja na tim računima.",
+        "nothing_to_export": "U ovom razdoblju nema knjiženja u računovodstvenoj valuti — nema ništa za izvoz."
+      },
+      "error": {
+        "unauth": "Prijavite se ponovno.",
+        "forbidden": "Samo osoba s pristupom uređivanju poreznih postavki može ovo mijenjati.",
+        "target_invalid": "Nepoznat program.",
+        "date_invalid": "Odaberite format datuma.",
+        "tax_rate_invalid": "Unesite naziv stope poreza bez poreza, do 50 znakova, bez zareza i navodnika.",
+        "account_invalid": "Račun za \"{account}\" nije valjan: Xero šifra ima do 10 slova ili znamenki, a QuickBooks naziv do 100 znakova."
       }
     }
   },

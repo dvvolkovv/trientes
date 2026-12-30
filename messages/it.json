@@ -9128,7 +9128,8 @@
       "WRITE_OFF_APPROVED": "Verbale di scarico approvato",
       "WRITE_OFF_REJECTED": "Verbale di scarico rifiutato",
       "SHOP_GROUP_SAVED": "Gruppo del negozio salvato",
-      "SHOP_GROUP_DELETED": "Gruppo del negozio eliminato"
+      "SHOP_GROUP_DELETED": "Gruppo del negozio eliminato",
+      "LEDGER_EXPORT_SETTINGS_SET": "Impostazioni di esportazione per Xero o QuickBooks modificate"
     },
     "platformActor": "Decisione di Trientes"
   },
@@ -14259,6 +14260,42 @@
         "fiscal_invalid": "L'anno fiscale inizia in un mese da 1 a 12.",
         "account_invalid": "Il conto per \"{account}\" deve avere da 4 a 8 cifre.",
         "account_length": "Tutti i numeri di conto devono avere la stessa lunghezza: DATEV legge la lunghezza del conto dall'intestazione del file."
+      }
+    },
+    "ledgerExport": {
+      "dateFormat": "Formato della data nella tua organizzazione",
+      "accountsNote": "Indica solo i conti che usi. I ricavi vanno su un conto senza imposta: registriamo l’imposta come riga separata. Nel file vanno solo le scritture nella valuta di contabilità — il giornale manuale in questi programmi è tenuto nella valuta base dell’organizzazione.",
+      "xero": {
+        "heading": "Xero",
+        "hint": "Un file di importazione per giornali manuali in Xero: un giornale per documento, dare positivo e avere negativo. Lo importi in Xero in Contabilità → Giornali manuali → Importa.",
+        "taxRate": "Aliquota senza imposta, come è chiamata nel tuo Xero",
+        "taxRateHint": "Xero richiede un’aliquota d’imposta su ogni riga. La nostra imposta è già una scrittura separata, quindi scegli l’aliquota senza imposta — per esempio \"Tax Exempt\" o \"No VAT\".",
+        "accounts": "Il nostro conto → codice conto in Xero",
+        "save": "Salva impostazioni Xero",
+        "clear": "Rimuovi impostazioni Xero",
+        "download": "Scarica per Xero"
+      },
+      "quickbooks": {
+        "heading": "QuickBooks Online",
+        "hint": "Un file di importazione per scritture di giornale in QuickBooks Online: una scrittura per documento, con colonne dare e avere. Lo importi in Impostazioni → Importa dati → Scritture di giornale e abbini lì le colonne.",
+        "accounts": "Il nostro conto → nome conto in QuickBooks",
+        "save": "Salva impostazioni QuickBooks",
+        "clear": "Rimuovi impostazioni QuickBooks",
+        "download": "Scarica per QuickBooks"
+      },
+      "block": {
+        "settings_missing": "Per esportare, indica i conti della tua organizzazione. Lo fa chi gestisce le impostazioni fiscali.",
+        "currency_missing": "Imposta sopra la valuta di contabilità: il file contiene solo scritture in quella valuta.",
+        "accounts_missing": "Indica i conti per: {accounts}. Ci sono scritture su di essi in questo periodo.",
+        "nothing_to_export": "Non ci sono scritture nella valuta di contabilità in questo periodo — non c’è niente da esportare."
+      },
+      "error": {
+        "unauth": "Accedi di nuovo.",
+        "forbidden": "Solo chi ha accesso in modifica alle impostazioni fiscali può cambiarlo.",
+        "target_invalid": "Programma sconosciuto.",
+        "date_invalid": "Scegli un formato della data.",
+        "tax_rate_invalid": "Inserisci il nome dell’aliquota senza imposta, fino a 50 caratteri, senza virgole o virgolette.",
+        "account_invalid": "Il conto per \"{account}\" non è valido: un codice Xero è fino a 10 lettere o cifre, un nome QuickBooks è fino a 100 caratteri."
       }
     }
   },

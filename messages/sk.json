@@ -9128,7 +9128,8 @@
       "WRITE_OFF_APPROVED": "Inventúrny odpis schválený",
       "WRITE_OFF_REJECTED": "Inventúrny odpis zamietnutý",
       "SHOP_GROUP_SAVED": "Skupina v obchode uložená",
-      "SHOP_GROUP_DELETED": "Skupina v obchode odstránená"
+      "SHOP_GROUP_DELETED": "Skupina v obchode odstránená",
+      "LEDGER_EXPORT_SETTINGS_SET": "Zmenili sa nastavenia exportu do Xero alebo QuickBooks"
     },
     "platformActor": "Rozhodnutie Trientes"
   },
@@ -14259,6 +14260,42 @@
         "fiscal_invalid": "Účtovný rok začína v mesiaci od 1 do 12.",
         "account_invalid": "Účet pre „{account}“ musí mať 4 až 8 číslic.",
         "account_length": "Všetky čísla účtov musia mať rovnakú dĺžku: DATEV číta dĺžku účtu z hlavičky súboru."
+      }
+    },
+    "ledgerExport": {
+      "dateFormat": "Formát dátumu vo vašej organizácii",
+      "accountsNote": "Pomenujte iba účty, ktoré používate. Výnos ide na účet bez dane: daň zaúčtujeme ako samostatný riadok. Do súboru idú iba zápisy v účtovnej mene — ručný denník sa v týchto programoch vedie v základnej mene organizácie.",
+      "xero": {
+        "heading": "Xero",
+        "hint": "Importný súbor ručných denníkov pre Xero: jeden denník na dokument, ťarchy kladné a má dať záporné. V Xero ho importujete cez Accounting → Manual journals → Import.",
+        "taxRate": "Sadzba dane bez dane, tak ako je pomenovaná vo vašom Xero",
+        "taxRateHint": "Xero vyžaduje sadzbu dane v každom riadku. Naša daň je už samostatný zápis, preto zvoľte sadzbu bez dane — napríklad „Tax Exempt“ alebo „No VAT“.",
+        "accounts": "Náš účet → kód účtu v Xero",
+        "save": "Uložiť nastavenia Xero",
+        "clear": "Odstrániť nastavenia Xero",
+        "download": "Stiahnuť pre Xero"
+      },
+      "quickbooks": {
+        "heading": "QuickBooks Online",
+        "hint": "Importný súbor účtovných zápisov pre QuickBooks Online: jeden zápis denníka na dokument, so stĺpcami pre ťarchu a má dať. Importujete ho cez Settings → Import data → Journal entries a tam priradíte stĺpce.",
+        "accounts": "Náš účet → názov účtu v QuickBooks",
+        "save": "Uložiť nastavenia QuickBooks",
+        "clear": "Odstrániť nastavenia QuickBooks",
+        "download": "Stiahnuť pre QuickBooks"
+      },
+      "block": {
+        "settings_missing": "Aby ste mohli exportovať, pomenujte účty vašej organizácie. Robí to ten, kto spravuje daňové nastavenia.",
+        "currency_missing": "Vyššie nastavte účtovnú menu: súbor obsahuje iba zápisy v tejto mene.",
+        "accounts_missing": "Pomenujte účty pre: {accounts}. V tomto období na nich sú zápisy.",
+        "nothing_to_export": "V tomto období nie sú žiadne zápisy v účtovnej mene — nie je čo exportovať."
+      },
+      "error": {
+        "unauth": "Prihláste sa znova.",
+        "forbidden": "Toto môže zmeniť iba ten, kto má prístup na úpravu daňových nastavení.",
+        "target_invalid": "Neznámy program.",
+        "date_invalid": "Vyberte formát dátumu.",
+        "tax_rate_invalid": "Zadajte názov sadzby dane bez dane, do 50 znakov, bez čiarok a úvodzoviek.",
+        "account_invalid": "Účet pre „{account}“ nie je platný: kód v Xero má mať najviac 10 písmen alebo číslic, názov v QuickBooks najviac 100 znakov."
       }
     }
   },

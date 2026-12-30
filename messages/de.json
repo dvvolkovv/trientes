@@ -9128,7 +9128,8 @@
       "WRITE_OFF_APPROVED": "Abschreibungsbeleg genehmigt",
       "WRITE_OFF_REJECTED": "Abschreibungsbeleg abgelehnt",
       "SHOP_GROUP_SAVED": "Shop-Gruppe gespeichert",
-      "SHOP_GROUP_DELETED": "Shop-Gruppe gelöscht"
+      "SHOP_GROUP_DELETED": "Shop-Gruppe gelöscht",
+      "LEDGER_EXPORT_SETTINGS_SET": "Xero- oder QuickBooks-Exporteinstellungen geändert"
     },
     "platformActor": "Entscheidung von Trientes"
   },
@@ -14259,6 +14260,42 @@
         "fiscal_invalid": "Das Geschäftsjahr beginnt in einem Monat von 1 bis 12.",
         "account_invalid": "Das Konto für „{account}“ muss 4 bis 8 Stellen haben.",
         "account_length": "Alle Kontonummern müssen dieselbe Länge haben: DATEV liest die Kontolänge aus dem Dateikopf."
+      }
+    },
+    "ledgerExport": {
+      "dateFormat": "Datumsformat in deiner Organisation",
+      "accountsNote": "Gib nur die Konten an, die du verwendest. Umsätze gehen auf ein Konto ohne Steuer: Wir buchen die Steuer als eigene Zeile. Nur Buchungen in der Buchhaltungswährung kommen in die Datei — ein manuelles Journal in diesen Programmen wird in der Basiswährung der Organisation geführt.",
+      "xero": {
+        "heading": "Xero",
+        "hint": "Eine Importdatei für manuelle Journale in Xero: ein Journal pro Beleg, Soll positiv und Haben negativ. Du importierst sie in Xero unter Accounting → Manual journals → Import.",
+        "taxRate": "Steuersatz ohne Steuer, so wie er in deinem Xero heißt",
+        "taxRateHint": "Xero verlangt in jeder Zeile einen Steuersatz. Unsere Steuer ist bereits eine eigene Buchung, daher wähle den Steuersatz ohne Steuer — zum Beispiel „Tax Exempt“ oder „No VAT“.",
+        "accounts": "Unser Konto → Kontocode in Xero",
+        "save": "Xero-Einstellungen speichern",
+        "clear": "Xero-Einstellungen entfernen",
+        "download": "Für Xero herunterladen"
+      },
+      "quickbooks": {
+        "heading": "QuickBooks Online",
+        "hint": "Eine Importdatei für Journalbuchungen in QuickBooks Online: ein Journal pro Beleg, mit Soll- und Haben-Spalten. Du importierst sie unter Settings → Import data → Journal entries und ordnest dort die Spalten zu.",
+        "accounts": "Unser Konto → Kontoname in QuickBooks",
+        "save": "QuickBooks-Einstellungen speichern",
+        "clear": "QuickBooks-Einstellungen entfernen",
+        "download": "Für QuickBooks herunterladen"
+      },
+      "block": {
+        "settings_missing": "Um zu exportieren, gib die Konten deiner Organisation an. Das macht die Person, die die Steuereinstellungen verwaltet.",
+        "currency_missing": "Lege oben die Buchhaltungswährung fest: Die Datei enthält nur Buchungen in dieser Währung.",
+        "accounts_missing": "Gib die Konten an für: {accounts}. Es gibt in diesem Zeitraum Buchungen darauf.",
+        "nothing_to_export": "In diesem Zeitraum gibt es keine Buchungen in der Buchhaltungswährung — es gibt nichts zu exportieren."
+      },
+      "error": {
+        "unauth": "Melde dich erneut an.",
+        "forbidden": "Nur jemand mit Bearbeitungsrechten für die Steuereinstellungen kann das ändern.",
+        "target_invalid": "Unbekanntes Programm.",
+        "date_invalid": "Wähle ein Datumsformat.",
+        "tax_rate_invalid": "Gib den Namen des Steuersatzes ohne Steuer ein, bis zu 50 Zeichen, ohne Kommas oder Anführungszeichen.",
+        "account_invalid": "Das Konto für „{account}“ ist ungültig: Ein Xero-Code hat bis zu 10 Buchstaben oder Ziffern, ein QuickBooks-Name bis zu 100 Zeichen."
       }
     }
   },
