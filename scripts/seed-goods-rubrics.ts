@@ -148,11 +148,12 @@ const TREE: Section[] = [
  * 30.12.2026: сегмент «Food/Beverage/Tobacco» 50000000 у обоих стандартов и семейство
  * «Beverages» 50200000 у GPC. Прочие разделы кодов не получают: вписанный по памяти код
  * был бы нашим утверждением о чужом стандарте; их вписывает владелец в справочнике.
- * Уже стоящий код повторный прогон не трогает.
+ * Уже стоящий код повторный прогон не трогает. Остальные ветки получили коды, сверенные
+ * с полными реестрами, — `scripts/seed-rubric-class-codes.ts` (30.12.2026).
  */
 const VERIFIED_CODES: Record<string, { gpc?: string; unspsc?: string }> = {
   food: { gpc: "50000000", unspsc: "50000000" },
-  "drinks-goods": { gpc: "50200000", unspsc: "50000000" },
+  "drinks-goods": { gpc: "50200000", unspsc: "50200000" },
 };
 
 async function seedCodes(id: string, slug: string) {
