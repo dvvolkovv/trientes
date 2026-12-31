@@ -47,3 +47,13 @@
 валюты или «деньги в пути»), `POST /v1/shifts/:id/close` (наличная выручка по Z-отчёту гасит расчёты с покупателями,
 расхождение пересчёта — недостача или излишек). Панель: `/panel/cash` (роль EDIT ведёт кассы, формы с токеном сеанса).
 Ведомость принимает `?source=hj` — только проводки, присланные платформой (для её сверки).
+
+## Счета: продажа и покупка (шаг 5, слайс KI)
+
+Ключом организации: `POST /v1/invoices` (`kind` SALE|PURCHASE, `counterparty`, строки `description/qty/price/taxPercent/account`,
+`pricesIncludeTax`, `supplierRef` у счёта поставщика, `issue: true` — выставить сразу; `externalId` — идемпотентность),
+`GET /v1/invoices?kind&filter=open|overdue|draft|all`, `GET/DELETE /v1/invoices/:id` (удаляется только черновик),
+`POST /v1/invoices/:id/issue` (номер и проводка долга), `POST …/payments` (деньги той же валюты; больше долга — отказ;
+у валютного счёта — курсовая разница), `POST …/payments/:pid/reverse`, `POST …/cancel` (сторно, только без живых оплат),
+`GET /v1/reports/aging?kind` — старение долгов по контрагентам и валютам. Все тела несут `by` — кто действовал.
+Панель: `/panel/invoices` (роль EDIT ведёт счета).

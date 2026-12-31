@@ -210,3 +210,47 @@ describe("кассы и смены в панели", () => {
     expect((await get(cookie, "/panel/activity")).body).toContain("Закрыта смена (Z-отчёт)");
   });
 });
+
+describe("счета в панели", () => {
+  const postRaw = (cookie: string, path: string, pairs: [string, string][]) =>
+    app.inject({ method: "POST", url: path, headers: { cookie, "content-type": "application/x-www-form-urlencoded" }, payload: new URLSearchParams(pairs).toString() });
+  const csrfOf = (html: string) => /name="csrf" value="([0-9a-f]{64})"/.exec(html)?.[1] ?? "";
+
+  it("смотрящему — список без формы", async () => {
+    const { cookie } = await enter("VIEW", "Зритель");
+    const pg = await get(cookie, "/panel/invoices");
+    expect(pg.statusCode).toBe(200);
+    expect(pg.body).toContain("только смотреть счета");
+    expect((await get(cookie, "/panel/invoices/new")).headers.location).toBe("/books/panel/invoices?k=sale&e=forbidden");
+  });
+
+  it("новый счёт с новым покупателем, выставление, оплата и старение", async () => {
+    const { cookie } = await enter("EDIT", "Анна");
+    const form = (await get(cookie, "/panel/invoices/new?k=sale")).body;
+    expect(form).toContain("Новый контрагент");
+    const csrf = csrfOf(form);
+    const base: [string, string][] = [["csrf", csrf], ["kind", "sale"], ["cp", "new"], ["cp_name", "ООО <Ромашка>"], ["date", "2026-12-01"], ["due", "2026-12-05"], ["unit", "EUR"]];
+    const empty: [string, string][] = [["desc", ""], ["qty", ""], ["price", ""], ["tax", ""], ["acct", "41"]];
+    const bad = await postRaw(cookie, "/panel/invoices", [...base, ["desc", ""], ["qty", "2"], ["price", "5"], ["tax", "20"], ["acct", "41"], ...empty, ["action", "issue"]]);
+    expect(bad.headers.location).toBe("/books/panel/invoices/new?k=sale&e=line_description_required&line=1");
+    const ok = await postRaw(cookie, "/panel/invoices", [...base, ["desc", "Чай"], ["qty", "2"], ["price", "5,00"], ["tax", "20"], ["acct", "41"], ...empty, ["action", "issue"]]);
+    const loc = String(ok.headers.location);
+    expect(loc).toMatch(/^\/books\/panel\/invoices\/[a-z0-9]+\?ok=1$/);
+    const id = loc.replace("/books/panel/invoices/", "").replace("?ok=1", "");
+    const card = (await get(cookie, `/panel/invoices/${id}`)).body;
+    expect(card).toContain("ООО &lt;Ромашка&gt;");
+    expect(card).toContain("12,00 EUR");
+    expect(card).toContain("Записать полученную оплату");
+    const money = /<select name="money"><option value="([a-z0-9]+)"/.exec(card)?.[1];
+    expect(money).toBeTruthy();
+    expect((await postRaw(cookie, `/panel/invoices/${id}/pay`, [["csrf", csrf], ["money", money!], ["amount", "20"], ["date", "2026-12-03"]])).headers.location).toBe(`/books/panel/invoices/${id}?e=amount_exceeds_due`);
+    expect((await postRaw(cookie, `/panel/invoices/${id}/pay`, [["csrf", csrf], ["money", money!], ["amount", "2"], ["date", "2026-12-03"]])).headers.location).toBe(`/books/panel/invoices/${id}?ok=1`);
+    const list = (await get(cookie, "/panel/invoices?k=sale&f=overdue")).body;
+    expect(list).toContain("Оплачен частично");
+    expect(list).toContain("Старение открытых долгов");
+    expect(list).toContain("10,00 EUR");
+    const purch = (await get(cookie, "/panel/invoices/new?k=purchase")).body;
+    expect(purch).toContain("Номер счёта у поставщика");
+    expect((await get(cookie, "/panel/activity")).body).toContain("Выставлен счёт");
+  });
+});

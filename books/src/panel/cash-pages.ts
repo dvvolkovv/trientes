@@ -9,11 +9,11 @@ import { fiatDecimals } from "../core/units.js";
 import { formatAmount, formatDate, panelLocale, ymd, type PanelLocale } from "./format.js";
 import { h, page, raw, type Html, type PageCtx } from "./html.js";
 import { t, type PanelKey } from "./i18n.js";
+import { makeWriter, messageOf, type Sess } from "./forms.js";
 
 // Кассы и смены в панели (шаг 5, слайс KH). Писать может роль EDIT; формы несут токен,
 // выведенный из сеанса (сам сеанс — в cookie HttpOnly, его не знает чужая страница).
 
-type Sess = PanelSession & { tenant: Tenant };
 export type CashPageDeps = {
   db: PrismaClient;
   path: (sub?: string) => string;
@@ -27,32 +27,13 @@ export type CashPageDeps = {
 const ID = /^[a-z0-9]{20,40}$/;
 const dt = (d: Date, L: PanelLocale) => `${formatDate(ymd(d), L)} ${d.toISOString().slice(11, 16)} UTC`;
 
-function form(body: unknown): URLSearchParams {
-  return new URLSearchParams(typeof body === "string" ? body : "");
-}
-
 export function registerCashPages(app: FastifyInstance, d: CashPageDeps) {
   const { db, path, session, send, ctxOf, actorOf, csrfOf } = d;
   const csrfField = (s: Sess) => h`<input type="hidden" name="csrf" value="${csrfOf(s)}">`;
   const amt = (v: Dec | string | null | undefined, L: PanelLocale, unit: string) =>
     v == null ? "" : `${formatAmount(v.toString(), L, fiatDecimals(unit))} ${unit}`;
 
-  function messageOf(L: PanelLocale, q: { e?: string; ok?: string }): Html {
-    if (q.ok) return h`<div class="msg ok">${t(L, "saved")}</div>`;
-    if (!q.e) return raw("");
-    const key = `err_${q.e}` as PanelKey;
-    const text = /^[a-z_]{2,40}$/.test(q.e) && t(L, key) !== key ? t(L, key) : t(L, "err_generic");
-    return h`<div class="msg bad">${text}</div>`;
-  }
-
-  /** Писать — только роли EDIT и только формой этого сеанса. */
-  async function writer(req: FastifyRequest, reply: FastifyReply, back: string): Promise<{ s: Sess; f: URLSearchParams } | null> {
-    const s = await session(req, reply); if (!s) return null;
-    const f = form(req.body);
-    if (f.get("csrf") !== csrfOf(s)) { reply.redirect(`${back}?e=csrf`, 303); return null; }
-    if (s.role !== "EDIT") { reply.redirect(`${back}?e=forbidden`, 303); return null; }
-    return { s, f };
-  }
+  const writer = makeWriter(session, csrfOf);
 
   // ── Список касс ──────────────────────────────────────────────────────────
   app.get<{ Querystring: { e?: string; ok?: string } }>("/panel/cash", async (req, reply) => {

@@ -27,11 +27,12 @@ function part(v: unknown): string {
   return esc(v);
 }
 
-export type NavKey = "summary" | "journal" | "cash" | "accounts" | "tb" | "pnl" | "balance" | "exports" | "activity";
+export type NavKey = "summary" | "journal" | "cash" | "invoices" | "accounts" | "tb" | "pnl" | "balance" | "exports" | "activity";
 const NAV: readonly [NavKey, string, PanelKey][] = [
   ["summary", "", "nav_summary"],
   ["journal", "journal", "nav_journal"],
   ["cash", "cash", "nav_cash"],
+  ["invoices", "invoices", "nav_invoices"],
   ["tb", "reports/trial-balance", "nav_tb"],
   ["pnl", "reports/pnl", "nav_pnl"],
   ["balance", "reports/balance", "nav_balance"],
@@ -72,6 +73,7 @@ button,.btn{font:600 15px system-ui;min-height:44px;padding:0 16px;border-radius
 .ok{color:#5fd38d}.bad{color:#ff6b6b}
 .card{border:1px solid #333;border-radius:12px;padding:14px;margin:10px 0}
 .msg{border-radius:10px;padding:10px 12px;margin:10px 0}.msg.ok{border:1px solid #2f6b47}.msg.bad{border:1px solid #7a3434}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}form.inline{display:inline}button.small{min-height:36px;padding:0 10px;font-size:13px}label.check{flex-direction:row;align-items:center;min-height:44px}details summary{cursor:pointer;min-height:44px;display:flex;align-items:center}textarea{width:100%}
 dl.z{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;margin:0}dl.z dt{color:#aaa;min-width:0;overflow-wrap:anywhere}dl.z dd{margin:0;text-align:right;font-family:ui-monospace,Menlo,monospace}
 @media print{header,nav,form,.noprint{display:none}body{background:#fff;color:#000}.card,.scroll{border-color:#999}}
 `;

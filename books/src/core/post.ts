@@ -3,7 +3,7 @@ import type { Account, Prisma, PrismaClient, Tenant } from "@prisma/client";
 import type { z } from "zod";
 import type { Actor } from "../audit.js";
 import type { entryBody } from "./bodies.js";
-import { buildLines, monthOf, parseDate, type BuildCtx } from "./journal.js";
+import { buildLines, monthOf, parseDate, reverseSide, type BuildCtx } from "./journal.js";
 import { Dec } from "./money.js";
 import { fiatDecimals, resolveUnit } from "./units.js";
 
@@ -203,4 +203,67 @@ export async function postEntry(db: PrismaClient, tenant: Tenant, actor: Actor, 
     }
     throw err;
   }
+}
+
+export type ReverseInput = { date?: string; memo?: string; externalId?: string };
+
+/**
+ * Сторно проводки — одна дверь (слайс KI): маршрут журнала, отмена счёта и отмена оплаты.
+ * Те же строки обратной стороной; один раз и не раньше исходной даты. С `tx` — внутри чужой
+ * транзакции, отказ бросается `PostError`.
+ */
+export async function reverseEntry(db: PrismaClient, tenant: Tenant, actor: Actor, entryId: string, b: ReverseInput, tx?: Tx): Promise<PostOk | PostFail> {
+  const t = tenant;
+  const reader = tx ?? db;
+  const fail = (status: number, code: string): PostFail => {
+    const f: PostFail = { ok: false, status, code };
+    if (tx) throw new PostError(f);
+    return f;
+  };
+  const orig = await reader.entry.findFirst({ where: { id: entryId, tenantId: t.id }, include: ENTRY_INCLUDE });
+  if (!orig) return fail(404, "not_found");
+  if (orig.reversesId) return fail(409, "is_reversal");
+  if (orig.reversedBy) return fail(409, "already_reversed");
+  const date = b.date ? parseDate(b.date) : new Date().toISOString().slice(0, 10);
+  if (!date) return fail(400, "date_invalid");
+  const dg = dateGuard(date); if (dg) return fail(400, dg);
+  if (date < iso(orig.date)) return fail(400, "date_before_original");
+  if (await periodClosed(reader, t.id, date)) return fail(409, "period_closed");
+  const raw = await reader.line.findMany({ where: { entryId: orig.id }, orderBy: { n: "asc" }, include: { dimensions: true } });
+  const write = async (w: Tx) => {
+    const { entrySeq } = await w.tenant.update({ where: { id: t.id }, data: { entrySeq: { increment: 1 } }, select: { entrySeq: true } });
+    const entry = await w.entry.create({
+      data: {
+        tenantId: t.id, number: entrySeq, date: new Date(date), memo: b.memo ?? `Storno #${orig.number}`,
+        externalId: b.externalId ?? null, reversesId: orig.id, actorKind: actor.kind, actorId: actor.id,
+      },
+    });
+    for (const l of raw) {
+      await w.line.create({
+        data: {
+          entryId: entry.id, tenantId: t.id, date: new Date(date), n: l.n, accountId: l.accountId, side: reverseSide(l.side),
+          amount: l.amount, unit: l.unit, baseAmount: l.baseAmount, rate: l.rate, qty: l.qty, itemId: l.itemId,
+          counterpartyId: l.counterpartyId, moneyAccountId: l.moneyAccountId, memo: l.memo,
+          dimensions: { create: l.dimensions.map((d) => ({ dimensionId: d.dimensionId, kind: d.kind })) },
+        },
+      });
+    }
+    return w.entry.findUniqueOrThrow({ where: { id: entry.id }, include: ENTRY_INCLUDE });
+  };
+  if (tx) return { ok: true, created: true, entry: await write(tx) };
+  try {
+    return { ok: true, created: true, entry: await db.$transaction(write) };
+  } catch (err) {
+    if ((err as { code?: string }).code === "P2002") return { ok: false, status: 409, code: "already_reversed" };
+    throw err;
+  }
+}
+
+/** Курс единицы к валюте учёта на дату: не старше `RATE_MAX_AGE_DAYS` — то же правило, что у проводки. */
+export async function rateOn(db: PrismaClient | Tx, tenantId: string, unit: string, base: string, date: string): Promise<Dec | null> {
+  if (unit === base) return new Dec(1);
+  const day = new Date(date);
+  const from = new Date(day.getTime() - RATE_MAX_AGE_DAYS * 86_400_000);
+  const r = await db.rate.findFirst({ where: { tenantId, unit, quote: base, date: { lte: day, gte: from } }, orderBy: { date: "desc" } });
+  return r?.rate ?? null;
 }

@@ -9,6 +9,7 @@ import { h, page, raw, type Html, type PageCtx } from "./html.js";
 import { actionLabel, t } from "./i18n.js";
 import { balanceSheet, csv, profitAndLoss, type ReportBlock, type TBRow } from "./reports.js";
 import { registerCashPages } from "./cash-pages.js";
+import { registerInvoicePages } from "./invoice-pages.js";
 
 // Панель клиента (шаг 4). Входа по паролю нет: платформа своим ключом выдаёт одноразовую
 // ссылку тому, кого опознала сама, и называет его права (`VIEW` — смотреть, `EDIT` —
@@ -344,5 +345,7 @@ ${rows.map((r) => h`<tr><td class="n">${r.at.toISOString().slice(0, 16).replace(
   });
 
   // ── Кассы и смены (шаг 5) ────────────────────────────────────────────────
-  registerCashPages(app, { db, path, session, send, ctxOf, actorOf, csrfOf: (s) => panelHash(`csrf:${s.hash}`) });
+  const csrfOf = (s: Sess) => panelHash(`csrf:${s.hash}`);
+  registerCashPages(app, { db, path, session, send, ctxOf, actorOf, csrfOf });
+  registerInvoicePages(app, { db, path, session, send, ctxOf, actorOf, csrfOf });
 }

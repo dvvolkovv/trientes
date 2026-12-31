@@ -11,7 +11,7 @@ import { parseDate, reverseSide, type DimRef } from "./journal.js";
 import { Dec, parseAmount } from "./money.js";
 import { assetCodeFree, resolveUnit } from "./units.js";
 import { CLASS8, HS6, TCC, normGtin, normTrientesId } from "./wpp.js";
-import { ENTRY_INCLUDE, dateGuard, entryView, periodClosed, postEntry } from "./post.js";
+import { ENTRY_INCLUDE, dateGuard, entryView, periodClosed, postEntry, reverseEntry } from "./post.js";
 
 type TCtx = { tenant: Tenant; actor: Actor };
 export type CoreDeps = {
@@ -401,43 +401,9 @@ export function registerCore(app: FastifyInstance, { db, tenantCtx, parse, fail 
   app.post<{ Params: { id: string } }>("/v1/entries/:id/reverse", async (req, reply) => {
     const ctx = await tenantCtx(req, reply); if (!ctx) return;
     const b = parse(reverseBody, req.body, reply); if (!b) return;
-    const t = ctx.tenant;
-    const orig = await db.entry.findFirst({ where: { id: req.params.id, tenantId: t.id }, include: ENTRY_INCLUDE });
-    if (!orig) return fail(reply, 404, "not_found");
-    if (orig.reversesId) return fail(reply, 409, "is_reversal");
-    if (orig.reversedBy) return fail(reply, 409, "already_reversed");
-    const date = b.date ? parseDate(b.date) : new Date().toISOString().slice(0, 10);
-    if (!date) return fail(reply, 400, "date_invalid");
-    const dg = dateGuard(date); if (dg) return fail(reply, 400, dg);
-    if (date < iso(orig.date)) return fail(reply, 400, "date_before_original");
-    if (await periodClosed(db, t.id, date)) return fail(reply, 409, "period_closed");
-    const raw = await db.line.findMany({ where: { entryId: orig.id }, orderBy: { n: "asc" }, include: { dimensions: true } });
-    try {
-      const e = await db.$transaction(async (tx) => {
-        const { entrySeq } = await tx.tenant.update({ where: { id: t.id }, data: { entrySeq: { increment: 1 } }, select: { entrySeq: true } });
-        const entry = await tx.entry.create({
-          data: {
-            tenantId: t.id, number: entrySeq, date: new Date(date), memo: b.memo ?? `Storno #${orig.number}`,
-            externalId: b.externalId ?? null, reversesId: orig.id, actorKind: ctx.actor.kind, actorId: ctx.actor.id,
-          },
-        });
-        for (const l of raw) {
-          await tx.line.create({
-            data: {
-              entryId: entry.id, tenantId: t.id, date: new Date(date), n: l.n, accountId: l.accountId, side: reverseSide(l.side),
-              amount: l.amount, unit: l.unit, baseAmount: l.baseAmount, rate: l.rate, qty: l.qty, itemId: l.itemId,
-              counterpartyId: l.counterpartyId, moneyAccountId: l.moneyAccountId, memo: l.memo,
-              dimensions: { create: l.dimensions.map((d) => ({ dimensionId: d.dimensionId, kind: d.kind })) },
-            },
-          });
-        }
-        return tx.entry.findUniqueOrThrow({ where: { id: entry.id }, include: ENTRY_INCLUDE });
-      });
-      return reply.code(201).send({ ok: true, entry: entryView(e) });
-    } catch (err) {
-      if ((err as { code?: string }).code === "P2002") return fail(reply, 409, "already_reversed");
-      throw err;
-    }
+    const r = await reverseEntry(db, ctx.tenant, ctx.actor, req.params.id, b);
+    if (!r.ok) return fail(reply, r.status, r.code);
+    return reply.code(201).send({ ok: true, entry: entryView(r.entry) });
   });
 
   // ── Периоды ─────────────────────────────────────────────────────────────

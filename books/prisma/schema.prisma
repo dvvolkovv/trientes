@@ -56,6 +56,10 @@ model Tenant {
   entrySeq       Int            @default(0)
   /// Сквозной номер кассовой смены организации.
   shiftSeq       Int            @default(0)
+  /// Сквозные номера счетов: исходящих (продажа) и входящих (поставщик). Номер даёт
+  /// выставление, а не черновик — у исходящих номеров нет дыр.
+  saleInvoiceSeq     Int        @default(0)
+  purchaseInvoiceSeq Int        @default(0)
   createdAt      DateTime       @default(now())
   updatedAt      DateTime       @updatedAt
   keys           ApiKey[]
@@ -72,6 +76,7 @@ model Tenant {
   panelLinks     PanelLink[]
   panelSessions  PanelSession[]
   shifts         CashShift[]
+  invoices       Invoice[]
 
   @@unique([source, externalId])
 }
@@ -235,6 +240,7 @@ model MoneyAccount {
   createdAt   DateTime    @default(now())
   lines       Line[]
   shifts      CashShift[]
+  payments    InvoicePayment[]
 
   @@index([tenantId])
 }
@@ -276,6 +282,7 @@ model Counterparty {
   archivedAt DateTime?
   createdAt  DateTime         @default(now())
   lines      Line[]
+  invoices   Invoice[]
 
   @@unique([tenantId, externalId])
 }
@@ -503,4 +510,100 @@ model CashMove {
   at      DateTime     @default(now())
 
   @@index([shiftId])
+}
+
+// ── Счета: продажа и покупка (шаг 5, слайс KI) ─────────────────────────────
+
+enum InvoiceKind {
+  SALE // исходящий счёт покупателю — дебиторка
+  PURCHASE // счёт поставщика — кредиторка
+}
+
+enum InvoiceStatus {
+  DRAFT
+  ISSUED
+  CANCELLED
+}
+
+/// Счёт. Черновик правок проводкой не даёт; выставление пишет одну проводку и даёт номер,
+/// оплаты — свои проводки, отмена — сторно. «Оплачен» не хранится: выводится из оплат.
+model Invoice {
+  id               String        @id @default(cuid())
+  tenantId         String
+  tenant           Tenant        @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  kind             InvoiceKind
+  status           InvoiceStatus @default(DRAFT)
+  /// Номер организации (по виду), ставится при выставлении.
+  number           Int?
+  /// Номер счёта у поставщика — у входящего счёта.
+  supplierRef      String?
+  counterpartyId   String
+  counterparty     Counterparty  @relation(fields: [counterpartyId], references: [id], onDelete: NoAction)
+  date             DateTime      @db.Date
+  dueDate          DateTime      @db.Date
+  /// Фиатная валюта счёта.
+  unit             String
+  /// Цены строк уже включают налог.
+  pricesIncludeTax Boolean       @default(false)
+  note             String?
+  externalId       String?
+  /// Итоги снимком при выставлении (в валюте счёта и в валюте учёта).
+  net              Decimal?      @db.Decimal(38, 18)
+  tax              Decimal?      @db.Decimal(38, 18)
+  gross            Decimal?      @db.Decimal(38, 18)
+  grossBase        Decimal?      @db.Decimal(38, 4)
+  rate             Decimal?      @db.Decimal(38, 18)
+  entryId          String?
+  issuedAt         DateTime?
+  issuedBy         String?
+  cancelledAt      DateTime?
+  cancelReason     String?
+  cancelEntryId    String?
+  createdBy        String?
+  createdAt        DateTime      @default(now())
+  lines            InvoiceLine[]
+  payments         InvoicePayment[]
+
+  @@unique([tenantId, kind, number])
+  @@unique([tenantId, externalId])
+  @@unique([tenantId, counterpartyId, supplierRef])
+  @@index([tenantId, kind, status])
+}
+
+model InvoiceLine {
+  id          String  @id @default(cuid())
+  invoiceId   String
+  invoice     Invoice @relation(fields: [invoiceId], references: [id], onDelete: Cascade)
+  n           Int
+  description String
+  qty         Decimal @db.Decimal(38, 6)
+  price       Decimal @db.Decimal(38, 18)
+  taxPercent  Decimal @db.Decimal(5, 2)
+  /// Код счёта плана: доходов у продажи, расходов или активов у покупки.
+  account     String
+  itemId      String?
+
+  @@index([invoiceId])
+}
+
+/// Оплата счёта денежным счётом той же валюты. Отмена оплаты — сторно её проводки.
+model InvoicePayment {
+  id             String       @id @default(cuid())
+  invoiceId      String
+  invoice        Invoice      @relation(fields: [invoiceId], references: [id], onDelete: Cascade)
+  moneyAccountId String
+  moneyAccount   MoneyAccount @relation(fields: [moneyAccountId], references: [id], onDelete: NoAction)
+  date           DateTime     @db.Date
+  amount         Decimal      @db.Decimal(38, 18)
+  /// Доля долга в валюте учёта по курсу выставления, которую гасит оплата.
+  baseCleared    Decimal      @db.Decimal(38, 4)
+  entryId        String
+  reversedAt     DateTime?
+  reverseEntryId String?
+  byName         String
+  externalId     String?
+  createdAt      DateTime     @default(now())
+
+  @@unique([invoiceId, externalId])
+  @@index([invoiceId])
 }
