@@ -60,6 +60,9 @@ model Tenant {
   /// выставление, а не черновик — у исходящих номеров нет дыр.
   saleInvoiceSeq     Int             @default(0)
   purchaseInvoiceSeq Int             @default(0)
+  /// Метод себестоимости монет. Запирается первой проведённой поправкой: иначе прошлые
+  /// результаты пересчитались бы задним числом.
+  cryptoMethod       CryptoCostMethod @default(FIFO)
   createdAt          DateTime        @default(now())
   updatedAt          DateTime        @updatedAt
   keys               ApiKey[]
@@ -130,6 +133,11 @@ model AuditEvent {
 
 /// Криптоактив организации. Фиат не заводится: его коды и знаки знает платформа
 /// (Intl), а монету — только организация (сеть, контракт, знаки).
+enum CryptoCostMethod {
+  FIFO
+  AVERAGE
+}
+
 model CryptoAsset {
   id        String   @id @default(cuid())
   tenantId  String

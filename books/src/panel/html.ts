@@ -27,13 +27,14 @@ function part(v: unknown): string {
   return esc(v);
 }
 
-export type NavKey = "summary" | "journal" | "cash" | "invoices" | "bank" | "accounts" | "tb" | "pnl" | "balance" | "exports" | "activity";
+export type NavKey = "summary" | "journal" | "cash" | "invoices" | "bank" | "crypto" | "accounts" | "tb" | "pnl" | "balance" | "exports" | "activity";
 const NAV: readonly [NavKey, string, PanelKey][] = [
   ["summary", "", "nav_summary"],
   ["journal", "journal", "nav_journal"],
   ["cash", "cash", "nav_cash"],
   ["invoices", "invoices", "nav_invoices"],
   ["bank", "bank", "nav_bank"],
+  ["crypto", "crypto", "nav_crypto"],
   ["tb", "reports/trial-balance", "nav_tb"],
   ["pnl", "reports/pnl", "nav_pnl"],
   ["balance", "reports/balance", "nav_balance"],

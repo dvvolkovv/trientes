@@ -24,6 +24,7 @@ export const UNIVERSAL_CHART: readonly ChartRow[] = [
   R("13", "acquiring", "ASSET", "1", false, "Acquiring clearing", "Расчёты с эквайрингом"),
   R("14", "crypto", "ASSET", "1", false, "Crypto wallets", "Криптокошельки"),
   R("15", "exchange", "ASSET", "1", false, "Exchange accounts", "Счета на биржах"),
+  R("149", "crypto_valuation", "ASSET", "14", true, "Crypto assets — adjustment to cost", "Криптоактивы — поправка до себестоимости"),
   R("16", "receivables", "ASSET", "1", true, "Receivables from customers", "Расчёты с покупателями"),
   R("17", "inventory", "ASSET", "1", true, "Inventory", "Запасы"),
   R("18", "fixed_assets", "ASSET", "1", true, "Fixed assets", "Основные средства"),
@@ -44,6 +45,7 @@ export const UNIVERSAL_CHART: readonly ChartRow[] = [
   R("42", "fees_income", "INCOME", "4", true, "Fee and commission income", "Комиссионные доходы"),
   R("43", "fx_gain", "INCOME", "4", true, "Exchange rate gains", "Положительные курсовые разницы"),
   R("44", "other_income", "INCOME", "4", true, "Other income", "Прочие доходы"),
+  R("45", "crypto_gain", "INCOME", "4", true, "Realised gains on crypto assets", "Реализованный доход по криптоактивам"),
   R("5", "expenses", "EXPENSE", null, false, "Expenses", "Расходы"),
   R("51", "cogs", "EXPENSE", "5", true, "Cost of goods sold", "Себестоимость продаж"),
   R("52", "services_exp", "EXPENSE", "5", true, "Services purchased", "Покупные услуги"),
@@ -53,6 +55,7 @@ export const UNIVERSAL_CHART: readonly ChartRow[] = [
   R("56", "network_fees", "EXPENSE", "5", true, "Blockchain network fees", "Комиссии сети блокчейна"),
   R("57", "shortages", "EXPENSE", "5", true, "Shortages and write-offs", "Недостачи и списания"),
   R("58", "other_exp", "EXPENSE", "5", true, "Other expenses", "Прочие расходы"),
+  R("59", "crypto_loss", "EXPENSE", "5", true, "Realised losses on crypto assets", "Реализованный убыток по криптоактивам"),
 ];
 
 /** Куда ложится счёт плана денежного счёта каждого вида. */

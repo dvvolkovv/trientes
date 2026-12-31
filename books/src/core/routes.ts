@@ -49,7 +49,7 @@ export async function createMoneyAccount(tx: Tx, t: string, locale: string, acto
   await applyChart(tx, t, locale);
   const parent = await tx.account.findUnique({ where: { tenantId_systemKey: { tenantId: t, systemKey: MONEY_PARENT[b.kind] } } });
   if (!parent) throw Object.assign(new Error("money_parent_missing"), { statusCode: 409 });
-  const n = await tx.account.count({ where: { parentId: parent.id } });
+  const n = await tx.account.count({ where: { parentId: parent.id, systemKey: null } });
   let code = "";
   for (let i = n + 1; i < n + 100; i++) {
     code = `${parent.code}.${String(i).padStart(2, "0")}`;

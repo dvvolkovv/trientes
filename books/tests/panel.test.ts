@@ -305,3 +305,33 @@ describe("банк в панели", () => {
     expect((await get(cookie, "/panel/activity")).body).toContain("Загружена выписка");
   });
 });
+
+describe("криптоучёт в панели", () => {
+  const postRaw = (cookie: string, path: string, pairs: [string, string][]) =>
+    app.inject({ method: "POST", url: path, headers: { cookie, "content-type": "application/x-www-form-urlencoded" }, payload: new URLSearchParams(pairs).toString() });
+  const csrfOf = (html: string) => /name="csrf" value="([0-9a-f]{64})"/.exec(html)?.[1] ?? "";
+
+  it("книга монет: смотрящему без кнопок, правящий проводит результат и метод запирается", async () => {
+    const as = { "x-books-tenant": tenantId };
+    expect((await P("POST", "/v1/assets", { code: "BTC", name: "Bitcoin <x>", network: "bitcoin", decimals: 8 }, as)).statusCode).toBe(201);
+    const w = (await P("POST", "/v1/money-accounts", { kind: "CRYPTO_WALLET", name: "Кошелёк", unit: "BTC" }, as)).json().money_account.id;
+    for (const [date, side, base] of [["2026-11-01", "D", "100"], ["2026-11-02", "C", "160"]] as const) {
+      expect((await P("POST", "/v1/entries", { date, lines: [{ moneyAccount: w, side, amount: "1", baseAmount: base }, { accountKey: "transit", side: side === "D" ? "C" : "D", amount: base }] }, as)).statusCode).toBe(201);
+    }
+    const view = await enter("VIEW", "Зритель");
+    const v = (await get(view.cookie, "/panel/crypto?d=2026-11-30")).body;
+    expect(v).toContain("Bitcoin &lt;x&gt;");
+    expect(v).toContain("+60,00 EUR");
+    expect(v).not.toContain("Провести реализованный");
+    const { cookie } = await enter("EDIT", "Анна");
+    const pg = (await get(cookie, "/panel/crypto?d=2026-11-30")).body;
+    const csrf = csrfOf(pg);
+    expect(pg).toContain("Провести реализованный результат на 30.11.2026");
+    expect((await postRaw(cookie, "/panel/crypto/post", [["csrf", csrf], ["d", "2026-11-30"]])).headers.location).toBe("/books/panel/crypto?d=2026-11-30&n=1");
+    const after = (await get(cookie, "/panel/crypto?d=2026-11-30")).body;
+    expect(after).toContain("Заперт первым проведённым результатом");
+    expect(after).not.toContain("Провести реализованный");
+    expect((await postRaw(cookie, "/panel/crypto/method", [["csrf", csrf], ["method", "AVERAGE"]])).headers.location).toBe("/books/panel/crypto?e=method_locked");
+    expect((await get(cookie, "/panel/activity")).body).toContain("Проведён реализованный результат по монетам");
+  });
+});
