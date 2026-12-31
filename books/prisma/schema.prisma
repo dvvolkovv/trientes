@@ -34,49 +34,50 @@ enum ActorKind {
 /// Организация — арендатор сервиса. Любой тип организации и вид деятельности:
 /// конфигурацию задают профили (реестр в коде) и страна.
 model Tenant {
-  id             String         @id @default(cuid())
-  name           String
-  status         TenantStatus   @default(ACTIVE)
-  planKey        String         @default("free")
-  plan           Plan           @relation(fields: [planKey], references: [key])
+  id                 String          @id @default(cuid())
+  name               String
+  status             TenantStatus    @default(ACTIVE)
+  planKey            String          @default("free")
+  plan               Plan            @relation(fields: [planKey], references: [key])
   /// Страна (ISO 3166-1 alpha-2) — выбирает страновой пакет. Пусто — пакета нет.
-  country        String?
+  country            String?
   /// Валюта учёта (ISO 4217). Пусто — ещё не названа.
-  baseCurrency   String?
+  baseCurrency       String?
   /// Профили деятельности (src/profiles.ts): trade, services, finance…
-  profiles       String[]
+  profiles           String[]
   /// Откуда пришла организация: источник платформы и её номер там.
-  source         String?
-  externalId     String?
-  suspendedAt    DateTime?
-  suspendReason  String?
+  source             String?
+  externalId         String?
+  suspendedAt        DateTime?
+  suspendReason      String?
   /// Язык названий из шаблона плана счетов (en, ru). Своё имя счёта — как есть.
-  locale         String         @default("en")
+  locale             String          @default("en")
   /// Сквозной номер проводки организации.
-  entrySeq       Int            @default(0)
+  entrySeq           Int             @default(0)
   /// Сквозной номер кассовой смены организации.
-  shiftSeq       Int            @default(0)
+  shiftSeq           Int             @default(0)
   /// Сквозные номера счетов: исходящих (продажа) и входящих (поставщик). Номер даёт
   /// выставление, а не черновик — у исходящих номеров нет дыр.
-  saleInvoiceSeq     Int        @default(0)
-  purchaseInvoiceSeq Int        @default(0)
-  createdAt      DateTime       @default(now())
-  updatedAt      DateTime       @updatedAt
-  keys           ApiKey[]
-  audit          AuditEvent[]
-  assets         CryptoAsset[]
-  accounts       Account[]
-  dimensions     Dimension[]
-  moneyAccounts  MoneyAccount[]
-  rates          Rate[]
-  counterparties Counterparty[]
-  items          Item[]
-  periods        Period[]
-  entries        Entry[]
-  panelLinks     PanelLink[]
-  panelSessions  PanelSession[]
-  shifts         CashShift[]
-  invoices       Invoice[]
+  saleInvoiceSeq     Int             @default(0)
+  purchaseInvoiceSeq Int             @default(0)
+  createdAt          DateTime        @default(now())
+  updatedAt          DateTime        @updatedAt
+  keys               ApiKey[]
+  audit              AuditEvent[]
+  assets             CryptoAsset[]
+  accounts           Account[]
+  dimensions         Dimension[]
+  moneyAccounts      MoneyAccount[]
+  rates              Rate[]
+  counterparties     Counterparty[]
+  items              Item[]
+  periods            Period[]
+  entries            Entry[]
+  panelLinks         PanelLink[]
+  panelSessions      PanelSession[]
+  shifts             CashShift[]
+  bankStatements     BankStatement[]
+  invoices           Invoice[]
 
   @@unique([source, externalId])
 }
@@ -220,27 +221,29 @@ enum MoneyKind {
 /// Денежный счёт: касса, банк, расчёты с эквайрингом, криптокошелёк, счёт на бирже.
 /// У каждого свой счёт плана (заводится сам) и одна единица.
 model MoneyAccount {
-  id          String      @id @default(cuid())
+  id          String           @id @default(cuid())
   tenantId    String
-  tenant      Tenant      @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  tenant      Tenant           @relation(fields: [tenantId], references: [id], onDelete: Cascade)
   kind        MoneyKind
   name        String
   unit        String
   accountId   String
-  account     Account     @relation(fields: [accountId], references: [id], onDelete: NoAction)
+  account     Account          @relation(fields: [accountId], references: [id], onDelete: NoAction)
   /// Касса или точка, к которой привязан счёт (необязательно).
   dimensionId String?
-  dimension   Dimension?  @relation(fields: [dimensionId], references: [id], onDelete: NoAction)
+  dimension   Dimension?       @relation(fields: [dimensionId], references: [id], onDelete: NoAction)
   iban        String?
   bankName    String?
   network     String?
   address     String?
   provider    String?
   archivedAt  DateTime?
-  createdAt   DateTime    @default(now())
+  createdAt   DateTime         @default(now())
   lines       Line[]
   shifts      CashShift[]
   payments    InvoicePayment[]
+  statements  BankStatement[]
+  bankLines   BankLine[]
 
   @@index([tenantId])
 }
@@ -528,31 +531,31 @@ enum InvoiceStatus {
 /// Счёт. Черновик правок проводкой не даёт; выставление пишет одну проводку и даёт номер,
 /// оплаты — свои проводки, отмена — сторно. «Оплачен» не хранится: выводится из оплат.
 model Invoice {
-  id               String        @id @default(cuid())
+  id               String           @id @default(cuid())
   tenantId         String
-  tenant           Tenant        @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  tenant           Tenant           @relation(fields: [tenantId], references: [id], onDelete: Cascade)
   kind             InvoiceKind
-  status           InvoiceStatus @default(DRAFT)
+  status           InvoiceStatus    @default(DRAFT)
   /// Номер организации (по виду), ставится при выставлении.
   number           Int?
   /// Номер счёта у поставщика — у входящего счёта.
   supplierRef      String?
   counterpartyId   String
-  counterparty     Counterparty  @relation(fields: [counterpartyId], references: [id], onDelete: NoAction)
-  date             DateTime      @db.Date
-  dueDate          DateTime      @db.Date
+  counterparty     Counterparty     @relation(fields: [counterpartyId], references: [id], onDelete: NoAction)
+  date             DateTime         @db.Date
+  dueDate          DateTime         @db.Date
   /// Фиатная валюта счёта.
   unit             String
   /// Цены строк уже включают налог.
-  pricesIncludeTax Boolean       @default(false)
+  pricesIncludeTax Boolean          @default(false)
   note             String?
   externalId       String?
   /// Итоги снимком при выставлении (в валюте счёта и в валюте учёта).
-  net              Decimal?      @db.Decimal(38, 18)
-  tax              Decimal?      @db.Decimal(38, 18)
-  gross            Decimal?      @db.Decimal(38, 18)
-  grossBase        Decimal?      @db.Decimal(38, 4)
-  rate             Decimal?      @db.Decimal(38, 18)
+  net              Decimal?         @db.Decimal(38, 18)
+  tax              Decimal?         @db.Decimal(38, 18)
+  gross            Decimal?         @db.Decimal(38, 18)
+  grossBase        Decimal?         @db.Decimal(38, 4)
+  rate             Decimal?         @db.Decimal(38, 18)
   entryId          String?
   issuedAt         DateTime?
   issuedBy         String?
@@ -560,7 +563,7 @@ model Invoice {
   cancelReason     String?
   cancelEntryId    String?
   createdBy        String?
-  createdAt        DateTime      @default(now())
+  createdAt        DateTime         @default(now())
   lines            InvoiceLine[]
   payments         InvoicePayment[]
 
@@ -606,4 +609,82 @@ model InvoicePayment {
 
   @@unique([invoiceId, externalId])
   @@index([invoiceId])
+}
+
+// ── Банковские выписки и сверка (шаг 5, слайс KJ) ─────────────────────────
+
+enum BankFormat {
+  CAMT053
+  MT940
+}
+
+enum BankLineStatus {
+  OPEN
+  MATCHED
+  POSTED
+  IGNORED
+}
+
+/// Загруженный файл выписки. Сам файл не хранится: строки разобраны, отпечаток — от повтора.
+model BankStatement {
+  id             String       @id @default(cuid())
+  tenantId       String
+  tenant         Tenant       @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  moneyAccountId String
+  moneyAccount   MoneyAccount @relation(fields: [moneyAccountId], references: [id], onDelete: NoAction)
+  format         BankFormat
+  fileHash       String
+  ref            String?
+  iban           String?
+  unit           String
+  fromDate       DateTime?    @db.Date
+  toDate         DateTime?    @db.Date
+  openingBalance Decimal?     @db.Decimal(38, 8)
+  openingDate    DateTime?    @db.Date
+  closingBalance Decimal?     @db.Decimal(38, 8)
+  closingDate    DateTime?    @db.Date
+  lineCount      Int
+  duplicateCount Int          @default(0)
+  importedBy     String
+  importedAt     DateTime     @default(now())
+  lines          BankLine[]
+
+  @@unique([moneyAccountId, fileHash])
+  @@index([tenantId, moneyAccountId])
+}
+
+/// Строка выписки. Пока она OPEN, в журнале её нет; разнесённая ссылается на оплату или проводку.
+model BankLine {
+  id               String         @id @default(cuid())
+  tenantId         String
+  statementId      String
+  statement        BankStatement  @relation(fields: [statementId], references: [id], onDelete: Cascade)
+  moneyAccountId   String
+  moneyAccount     MoneyAccount   @relation(fields: [moneyAccountId], references: [id], onDelete: NoAction)
+  n                Int
+  bookingDate      DateTime       @db.Date
+  valueDate        DateTime?      @db.Date
+  /// Со знаком: приход плюсом, списание минусом.
+  amount           Decimal        @db.Decimal(38, 8)
+  unit             String
+  counterName      String?
+  counterIban      String?
+  remittance       String?
+  endToEnd         String?
+  bankRef          String?
+  dedupKey         String
+  status           BankLineStatus @default(OPEN)
+  /// Сколько раз строку разносили: ключ идемпотентности повторного разнесения после отмены.
+  tries            Int            @default(0)
+  invoiceId        String?
+  invoicePaymentId String?
+  entryId          String?
+  account          String?
+  ignoreReason     String?
+  decidedBy        String?
+  decidedAt        DateTime?
+
+  @@unique([moneyAccountId, dedupKey])
+  @@index([tenantId, status])
+  @@index([statementId])
 }

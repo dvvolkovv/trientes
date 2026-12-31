@@ -32,3 +32,41 @@ export function makeWriter(session: (req: FastifyRequest, reply: FastifyReply) =
     return { s, f };
   };
 }
+
+export type Multipart = { fields: URLSearchParams; files: Map<string, { filename: string; data: Buffer }> };
+
+/**
+ * Форма с файлом (загрузка выписки). Своего разборщика multipart у Fastify нет, а ради
+ * одной формы зависимость не нужна: части разделены границей, у части — заголовки и тело.
+ */
+export function parseMultipart(body: unknown, contentType: string | undefined): Multipart | null {
+  if (!Buffer.isBuffer(body)) return null;
+  const m = /boundary=(?:"([^"]+)"|([^;]+))/i.exec(contentType ?? "");
+  const boundary = m?.[1] ?? m?.[2]?.trim();
+  if (!boundary) return null;
+  const sep = Buffer.from(`--${boundary}`);
+  const out: Multipart = { fields: new URLSearchParams(), files: new Map() };
+  let pos = body.indexOf(sep);
+  if (pos < 0) return null;
+  while (true) {
+    pos += sep.length;
+    if (body.subarray(pos, pos + 2).toString() === "--") break;
+    if (body.subarray(pos, pos + 2).toString() === "\r\n") pos += 2;
+    const next = body.indexOf(sep, pos);
+    if (next < 0) return null;
+    const part = body.subarray(pos, next - 2); // без CRLF перед границей
+    const headEnd = part.indexOf("\r\n\r\n");
+    if (headEnd < 0) return null;
+    const head = part.subarray(0, headEnd).toString("utf8");
+    const data = part.subarray(headEnd + 4);
+    const disp = /content-disposition:[^\r\n]*/i.exec(head)?.[0] ?? "";
+    const name = /\bname="([^"]*)"/i.exec(disp)?.[1];
+    const filename = /\bfilename="([^"]*)"/i.exec(disp)?.[1];
+    if (name) {
+      if (filename !== undefined) out.files.set(name, { filename, data: Buffer.from(data) });
+      else out.fields.append(name, data.toString("utf8"));
+    }
+    pos = next;
+  }
+  return out;
+}

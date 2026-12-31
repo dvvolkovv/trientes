@@ -13,6 +13,7 @@ export async function purgeTenants(db: PrismaClient | Prisma.TransactionClient, 
   await db.entry.deleteMany({ where: { tenantId: { in: ids } } });
   await db.invoice.deleteMany({ where: { tenantId: { in: ids } } });
   await db.cashShift.deleteMany({ where: { tenantId: { in: ids } } });
+  await db.bankStatement.deleteMany({ where: { tenantId: { in: ids } } });
   await db.moneyAccount.deleteMany({ where: { tenantId: { in: ids } } });
   await db.tenant.deleteMany({ where: { id: { in: ids } } });
   return ids.length;

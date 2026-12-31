@@ -57,3 +57,23 @@
 у валютного счёта — курсовая разница), `POST …/payments/:pid/reverse`, `POST …/cancel` (сторно, только без живых оплат),
 `GET /v1/reports/aging?kind` — старение долгов по контрагентам и валютам. Все тела несут `by` — кто действовал.
 Панель: `/panel/invoices` (роль EDIT ведёт счета).
+
+## Банк: выписки и сверка (шаг 5, слайс KJ)
+
+- `GET|POST /v1/bank-accounts` — банковские счета (`name`, `unit`, `iban`, `bankName`).
+- `POST /v1/bank-accounts/:id/statements` — выписка `{ file }` текстом или `{ file_base64 }`,
+  `format` (`CAMT053`, `MT940`) по желанию — узнаётся по содержимому; до 2 МБ. Тот же файл
+  второй раз — `409 already_imported` (в `detail` номер выписки); строки, уже загруженные из
+  перекрывающейся выписки, пропускаются и считаются в `duplicates`. IBAN и валюта сверяются
+  со счётом (`statement_iban_mismatch`, `statement_unit_mismatch`).
+- `GET /v1/bank-statements[?bank_account=]`, `GET /v1/bank-statements/:id` — строки и сверка
+  (`book_balance` на дату остатка выписки, `difference`, `open_sum`, `unexplained`,
+  `gap_with_previous`); `DELETE` — пока ничего не разнесено.
+- `GET /v1/bank-lines/:id/candidates`; `POST /v1/bank-lines/:id/match {invoice}` — оплата
+  счёта той же дверью, что ручная; `/post {account, counterparty?, memo?}` — проводка на счёт
+  плана; `/ignore {reason}`; `/undo` — сторно датой строки, строка снова открыта.
+- `POST /v1/bank-statements/:id/auto-match` — только уверенные: единственный счёт с полной
+  суммой и номером в назначении (или полной суммой и именем плательщика, если такая сумма
+  одна).
+
+Загрузка в журнал ничего не пишет. Панель — `/panel/bank`.

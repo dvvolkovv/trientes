@@ -261,7 +261,7 @@ export async function payInvoice(db: PrismaClient, tenant: Tenant, actor: Actor,
 }
 
 /** Отменить оплату: сторно её проводки. Строка оплаты остаётся — с отметкой. */
-export async function reversePayment(db: PrismaClient, tenant: Tenant, actor: Actor, invoiceId: string, paymentId: string, byName: string) {
+export async function reversePayment(db: PrismaClient, tenant: Tenant, actor: Actor, invoiceId: string, paymentId: string, byName: string, date?: string) {
   const pay = await db.invoicePayment.findFirst({ where: { id: paymentId, invoiceId, invoice: { tenantId: tenant.id } }, include: { invoice: true } });
   if (!pay) return no(404, "not_found");
   if (pay.reversedAt) return no(409, "already_reversed");
@@ -271,7 +271,7 @@ export async function reversePayment(db: PrismaClient, tenant: Tenant, actor: Ac
       const won = await tx.invoicePayment.updateMany({ where: { id: pay.id, reversedAt: null }, data: { reversedAt: new Date() } });
       if (won.count === 0) throw abort(409, "already_reversed");
       const memo = invoiceMemo("pay_reverse", tenant.locale, { n: pay.invoice.number ?? 0 });
-      const r = await reverseEntry(db, tenant, actor, pay.entryId, { memo, externalId: `inv:${pay.invoiceId}:pay:${pay.id}:rev` }, tx);
+      const r = await reverseEntry(db, tenant, actor, pay.entryId, { memo, date, externalId: `inv:${pay.invoiceId}:pay:${pay.id}:rev` }, tx);
       if (!r.ok) throw abort(r.status, r.code);
       await audit(tx, actor, "INVOICE_PAYMENT_REVERSED", tenant.id, { name: byName, invoice: pay.invoiceId, payment: pay.id });
       return tx.invoicePayment.update({ where: { id: pay.id }, data: { reverseEntryId: r.entry.id } });

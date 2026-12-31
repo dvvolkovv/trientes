@@ -7,6 +7,7 @@ import { modulesFor } from "./profiles.js";
 import { applyChart, registerCore } from "./core/routes.js";
 import { registerCash } from "./core/cash-routes.js";
 import { registerInvoices } from "./core/invoice-routes.js";
+import { registerBank } from "./core/bank-routes.js";
 import { PANEL_LINK_TTL_MS, newPanelToken, panelHash, registerPanel } from "./panel/routes.js";
 import {
   createTenantBody, keyBody, panelLinkBody, planBody, reasonBody, settingsBody, zodCode,
@@ -51,6 +52,9 @@ export function buildApp({ db, adminKey, publicBase = "/books" }: AppDeps) {
   // разбирать, но без парсера Fastify отвечает 415, и кнопка «Выйти» молча не работала
   // (найдено живым прогоном KG).
   app.addContentTypeParser("application/x-www-form-urlencoded", { parseAs: "string" }, (_req, body, done) => done(null, body));
+  // Загрузка выписки из панели — обычная форма с файлом. Тело остаётся буфером, разбирает
+  // его страница выписок; предел свой, шире общего (64 КБ хватает всему остальному).
+  app.addContentTypeParser("multipart/form-data", { parseAs: "buffer", bodyLimit: 3 * 1024 * 1024 }, (_req, body, done) => done(null, body));
 
   async function keyCtx(req: FastifyRequest, reply: FastifyReply, scope: "PLATFORM" | "TENANT"): Promise<Ctx | null> {
     const raw = bearer(req.headers.authorization);
@@ -226,6 +230,7 @@ export function buildApp({ db, adminKey, publicBase = "/books" }: AppDeps) {
   registerCore(app, { db, tenantCtx, parse, fail });
   registerCash(app, { db, tenantCtx, parse, fail });
   registerInvoices(app, { db, tenantCtx, parse, fail });
+  registerBank(app, { db, tenantCtx, parse, fail });
   registerPanel(app, { db, base });
 
   // ── Админка продаж (наша сторона) ─────────────────────────────────────────

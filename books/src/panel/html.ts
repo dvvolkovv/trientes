@@ -27,12 +27,13 @@ function part(v: unknown): string {
   return esc(v);
 }
 
-export type NavKey = "summary" | "journal" | "cash" | "invoices" | "accounts" | "tb" | "pnl" | "balance" | "exports" | "activity";
+export type NavKey = "summary" | "journal" | "cash" | "invoices" | "bank" | "accounts" | "tb" | "pnl" | "balance" | "exports" | "activity";
 const NAV: readonly [NavKey, string, PanelKey][] = [
   ["summary", "", "nav_summary"],
   ["journal", "journal", "nav_journal"],
   ["cash", "cash", "nav_cash"],
   ["invoices", "invoices", "nav_invoices"],
+  ["bank", "bank", "nav_bank"],
   ["tb", "reports/trial-balance", "nav_tb"],
   ["pnl", "reports/pnl", "nav_pnl"],
   ["balance", "reports/balance", "nav_balance"],
@@ -68,6 +69,8 @@ tr.total td{font-weight:700;border-top:1px solid #444}
 form.f{display:flex;flex-wrap:wrap;gap:8px;align-items:end;margin:8px 0 14px}
 label{display:flex;flex-direction:column;font-size:13px;color:#aaa;gap:4px}
 input,select,textarea{font:16px system-ui;padding:8px;border-radius:8px;border:1px solid #444;background:#1b1b1b;color:#eee}
+input[type=file]{max-width:100%;min-width:0;box-sizing:border-box}
+label{min-width:0;max-width:100%}
 button,.btn{font:600 15px system-ui;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid #f5a623;background:#f5a623;color:#111;cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}
 .btn.ghost,button.ghost{background:transparent;color:#ddd;border-color:#444}
 .ok{color:#5fd38d}.bad{color:#ff6b6b}

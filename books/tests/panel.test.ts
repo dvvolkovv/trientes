@@ -254,3 +254,54 @@ describe("счета в панели", () => {
     expect((await get(cookie, "/panel/activity")).body).toContain("Выставлен счёт");
   });
 });
+
+describe("банк в панели", () => {
+  const postRaw = (cookie: string, path: string, pairs: [string, string][]) =>
+    app.inject({ method: "POST", url: path, headers: { cookie, "content-type": "application/x-www-form-urlencoded" }, payload: new URLSearchParams(pairs).toString() });
+  const csrfOf = (html: string) => /name="csrf" value="([0-9a-f]{64})"/.exec(html)?.[1] ?? "";
+  const upload = (cookie: string, fields: [string, string][], file: string) => {
+    const b = "----tbtest";
+    const parts = fields.map(([k, v]) => `--${b}\r\nContent-Disposition: form-data; name="${k}"\r\n\r\n${v}\r\n`).join("")
+      + `--${b}\r\nContent-Disposition: form-data; name="file"; filename="st.xml"\r\nContent-Type: text/xml\r\n\r\n${file}\r\n--${b}--\r\n`;
+    return app.inject({ method: "POST", url: "/panel/bank/upload", headers: { cookie, "content-type": `multipart/form-data; boundary=${b}` }, payload: Buffer.from(parts) });
+  };
+  const camt = `<?xml version="1.0"?><Document><BkToCstmrStmt><Stmt><Id>S1</Id><Acct><Id><IBAN>AT611904300234573201</IBAN></Id><Ccy>EUR</Ccy></Acct>
+<Bal><Tp><CdOrPrtry><Cd>CLBD</Cd></CdOrPrtry></Tp><Amt Ccy="EUR">10.00</Amt><CdtDbtInd>CRDT</CdtDbtInd><Dt><Dt>2026-12-10</Dt></Dt></Bal>
+<Ntry><Amt Ccy="EUR">10.00</Amt><CdtDbtInd>CRDT</CdtDbtInd><Sts><Cd>BOOK</Cd></Sts><BookgDt><Dt>2026-12-09</Dt></BookgDt><AcctSvcrRef>R1</AcctSvcrRef>
+<NtryDtls><TxDtls><RltdPties><Dbtr><Nm>Romashka &lt;script&gt;</Nm></Dbtr></RltdPties><RmtInf><Ustrd>Rechnung 1</Ustrd></RmtInf></TxDtls></NtryDtls></Ntry>
+</Stmt></BkToCstmrStmt></Document>`;
+
+  it("смотрящему — без загрузки; владелец заводит счёт, грузит выписку и принимает уверенное", async () => {
+    const view = await enter("VIEW", "Зритель");
+    const v = (await get(view.cookie, "/panel/bank")).body;
+    expect(v).toContain("с правом правки");
+    expect(v).not.toContain("multipart/form-data");
+    const { cookie } = await enter("EDIT", "Анна");
+    const csrf = csrfOf((await get(cookie, "/panel/bank")).body);
+    expect((await postRaw(cookie, "/panel/bank/accounts", [["csrf", csrf], ["name", "Erste"], ["iban", "AT61 1904 3002 3457 3201"], ["unit", "EUR"]])).headers.location).toBe("/books/panel/bank?ok=1");
+    const pg = (await get(cookie, "/panel/bank")).body;
+    expect(pg).toContain("AT611904300234573201");
+    const money = /<select name="money"><option value="([a-z0-9]+)"/.exec(pg)?.[1]!;
+    expect((await upload(cookie, [["csrf", "x"], ["money", money]], camt)).headers.location).toBe("/books/panel/bank?e=csrf");
+    const up = await upload(cookie, [["csrf", csrf], ["money", money]], camt);
+    const loc = String(up.headers.location);
+    expect(loc).toMatch(/^\/books\/panel\/bank\/[a-z0-9]+\?ok=1$/);
+    const stId = loc.replace("/books/panel/bank/", "").replace("?ok=1", "");
+    expect((await upload(cookie, [["csrf", csrf], ["money", money]], camt)).headers.location).toBe(`/books/panel/bank/${stId}?e=already_imported`);
+    const st = (await get(cookie, `/panel/bank/${stId}`)).body;
+    expect(st).toContain("Romashka &lt;script&gt;");
+    expect(st).toContain("Принять уверенные (1)");
+    expect(st).toContain("номер в назначении");
+    expect((await postRaw(cookie, `/panel/bank/${stId}/auto`, [["csrf", csrf]])).headers.location).toBe(`/books/panel/bank/${stId}?ok=1`);
+    const after = (await get(cookie, `/panel/bank/${stId}?f=all`)).body;
+    expect(after).toContain("Оплата счёта");
+    expect(after).toContain("Выписка сходится с книгой");
+    const list = (await get(cookie, "/panel/invoices?k=sale&f=all")).body;
+    expect(list).toContain("Оплачен");
+    const lid = /bank\/lines\/([a-z0-9]+)\/undo/.exec(after)?.[1]!;
+    const back = encodeURIComponent(`/books/panel/bank/${stId}?f=all#l1`);
+    expect((await postRaw(cookie, `/panel/bank/lines/${lid}/undo?b=${back}`, [["csrf", csrf]])).headers.location).toBe(`/books/panel/bank/${stId}?f=all&ok=1#l1`);
+    expect((await postRaw(cookie, `/panel/bank/lines/${lid}/ignore?b=${encodeURIComponent("https://evil.example/")}`, [["csrf", csrf], ["reason", "ok"]])).headers.location).toBe("/books/panel/bank?e=reason_required");
+    expect((await get(cookie, "/panel/activity")).body).toContain("Загружена выписка");
+  });
+});
