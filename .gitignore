@@ -76,3 +76,7 @@ incoming/
 # live box, never source. The two tracked .gitkeep files stay tracked:
 # .gitignore does not untrack what git already knows about.
 /public/uploads/
+
+# Trientes Books — отдельный сервис учёта (свой package.json, свои node_modules)
+/books/node_modules/
+/books/.env

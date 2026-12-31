@@ -1,0 +1,26 @@
+{
+  "name": "trientes-books",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/main.ts",
+    "start": "tsx src/main.ts",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "db:deploy": "prisma migrate deploy",
+    "admin": "tsx scripts/admin.ts"
+  },
+  "dependencies": {
+    "@prisma/client": "5.22.0",
+    "fastify": "^5.2.0",
+    "tsx": "^4.22.3",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "prisma": "5.22.0",
+    "typescript": "^5.7.2",
+    "vitest": "^4.1.7"
+  }
+}

@@ -1,0 +1,258 @@
+import Fastify, { type FastifyReply, type FastifyRequest } from "fastify";
+import type { PrismaClient, ApiKey, Tenant } from "@prisma/client";
+import { z } from "zod";
+import { adminKeyOk, bearer, hashKey, newKey } from "./keys.js";
+import { audit, type Actor } from "./audit.js";
+import { modulesFor } from "./profiles.js";
+import {
+  createTenantBody, keyBody, planBody, reasonBody, settingsBody, zodCode,
+} from "./validate.js";
+
+export type AppDeps = { db: PrismaClient; adminKey: string | undefined };
+
+type Ctx = { key: ApiKey; actor: Actor };
+
+const fail = (reply: FastifyReply, status: number, code: string) =>
+  reply.code(status).send({ ok: false, code });
+
+const LAST_USED_STEP_MS = 60_000;
+
+/** Наружу у организации — только её поля, без ключей и журнала. */
+export function tenantView(t: Tenant) {
+  return {
+    id: t.id,
+    name: t.name,
+    status: t.status,
+    plan: t.planKey,
+    country: t.country,
+    base_currency: t.baseCurrency,
+    profiles: t.profiles,
+    modules: modulesFor(t.profiles),
+    source: t.source,
+    external_id: t.externalId,
+    created_at: t.createdAt.toISOString(),
+  };
+}
+
+export function buildApp({ db, adminKey }: AppDeps) {
+  const app = Fastify({ logger: false, bodyLimit: 64 * 1024 });
+
+  async function keyCtx(req: FastifyRequest, reply: FastifyReply, scope: "PLATFORM" | "TENANT"): Promise<Ctx | null> {
+    const raw = bearer(req.headers.authorization);
+    if (!raw) { fail(reply, 401, "missing_key"); return null; }
+    const key = await db.apiKey.findUnique({ where: { hash: hashKey(raw) } });
+    if (!key) { fail(reply, 401, "unknown_key"); return null; }
+    if (key.revokedAt) { fail(reply, 401, "key_revoked"); return null; }
+    if (key.scope !== scope) { fail(reply, 403, "wrong_scope"); return null; }
+    if (!key.lastUsedAt || Date.now() - key.lastUsedAt.getTime() > LAST_USED_STEP_MS) {
+      await db.apiKey.update({ where: { id: key.id }, data: { lastUsedAt: new Date() } });
+    }
+    return { key, actor: { kind: scope === "PLATFORM" ? "PLATFORM_KEY" : "TENANT_KEY", id: key.id } };
+  }
+
+  function adminOk(req: FastifyRequest, reply: FastifyReply): boolean {
+    const h = req.headers.authorization;
+    const given = h?.startsWith("Bearer ") ? h.slice(7).trim() : null;
+    if (!adminKeyOk(given, adminKey)) { fail(reply, 401, "admin_only"); return false; }
+    return true;
+  }
+  const ADMIN: Actor = { kind: "ADMIN", id: null };
+
+  function parse<T>(schema: z.ZodType<T>, body: unknown, reply: FastifyReply): T | null {
+    const r = schema.safeParse(body ?? {});
+    if (!r.success) { fail(reply, 400, zodCode(r.error)); return null; }
+    return r.data;
+  }
+
+  async function planExists(key: string) {
+    const p = await db.plan.findUnique({ where: { key } });
+    return !!p && p.active;
+  }
+
+  app.get("/health", async () => ({ ok: true, service: "trientes-books" }));
+
+  // ── Платформа: заводит организации своего источника ───────────────────────
+  app.post("/v1/tenants", async (req, reply) => {
+    const ctx = await keyCtx(req, reply, "PLATFORM"); if (!ctx) return;
+    const body = parse(createTenantBody, req.body, reply); if (!body) return;
+    const source = ctx.key.source!;
+    const existing = await db.tenant.findUnique({
+      where: { source_externalId: { source, externalId: body.externalId } },
+    });
+    if (existing) return reply.code(200).send({ ok: true, created: false, tenant: tenantView(existing) });
+    const planKey = body.planKey ?? "free";
+    if (!(await planExists(planKey))) return fail(reply, 400, "plan_unknown");
+    try {
+      const tenant = await db.$transaction(async (tx) => {
+        const t = await tx.tenant.create({
+          data: {
+            name: body.name, country: body.country, baseCurrency: body.baseCurrency,
+            profiles: body.profiles ?? [], planKey, source, externalId: body.externalId,
+          },
+        });
+        await audit(tx, ctx.actor, "TENANT_CREATED", t.id, { source, externalId: body.externalId });
+        return t;
+      });
+      return reply.code(201).send({ ok: true, created: true, tenant: tenantView(tenant) });
+    } catch (e) {
+      // Гонка двух заведений одной организации: проигравший читает победителя.
+      if ((e as { code?: string }).code === "P2002") {
+        const t = await db.tenant.findUnique({
+          where: { source_externalId: { source, externalId: body.externalId } },
+        });
+        if (t) return reply.code(200).send({ ok: true, created: false, tenant: tenantView(t) });
+      }
+      throw e;
+    }
+  });
+
+  async function platformTenant(ctx: Ctx, id: string) {
+    const t = await db.tenant.findUnique({ where: { id } });
+    // Чужой источник и выдуманный номер отвечают одинаково.
+    return t && t.source === ctx.key.source ? t : null;
+  }
+
+  app.get<{ Params: { id: string } }>("/v1/tenants/:id", async (req, reply) => {
+    const ctx = await keyCtx(req, reply, "PLATFORM"); if (!ctx) return;
+    const t = await platformTenant(ctx, req.params.id);
+    if (!t) return fail(reply, 404, "not_found");
+    return { ok: true, tenant: tenantView(t) };
+  });
+
+  app.post<{ Params: { id: string } }>("/v1/tenants/:id/keys", async (req, reply) => {
+    const ctx = await keyCtx(req, reply, "PLATFORM"); if (!ctx) return;
+    const body = parse(keyBody, req.body, reply); if (!body) return;
+    const t = await platformTenant(ctx, req.params.id);
+    if (!t) return fail(reply, 404, "not_found");
+    if (t.status !== "ACTIVE") return fail(reply, 409, "tenant_suspended");
+    const k = newKey("t");
+    const row = await db.$transaction(async (tx) => {
+      const r = await tx.apiKey.create({
+        data: { scope: "TENANT", tenantId: t.id, name: body.name, prefix: k.prefix, hash: k.hash },
+      });
+      await audit(tx, ctx.actor, "TENANT_KEY_ISSUED", t.id, { keyId: r.id, name: body.name });
+      return r;
+    });
+    return reply.code(201).send({ ok: true, key: k.key, key_id: row.id, prefix: row.prefix });
+  });
+
+  // ── Организация своим ключом ──────────────────────────────────────────────
+  async function tenantCtx(req: FastifyRequest, reply: FastifyReply) {
+    const ctx = await keyCtx(req, reply, "TENANT"); if (!ctx) return null;
+    const t = await db.tenant.findUnique({ where: { id: ctx.key.tenantId! } });
+    if (!t) { fail(reply, 404, "not_found"); return null; }
+    if (t.status !== "ACTIVE") { fail(reply, 403, "tenant_suspended"); return null; }
+    return { ...ctx, tenant: t };
+  }
+
+  app.get("/v1/me", async (req, reply) => {
+    const ctx = await tenantCtx(req, reply); if (!ctx) return;
+    return { ok: true, tenant: tenantView(ctx.tenant) };
+  });
+
+  app.patch("/v1/me/settings", async (req, reply) => {
+    const ctx = await tenantCtx(req, reply); if (!ctx) return;
+    const body = parse(settingsBody, req.body, reply); if (!body) return;
+    const t = await db.$transaction(async (tx) => {
+      const u = await tx.tenant.update({ where: { id: ctx.tenant.id }, data: body });
+      await audit(tx, ctx.actor, "TENANT_SETTINGS_SET", u.id, body);
+      return u;
+    });
+    return { ok: true, tenant: tenantView(t) };
+  });
+
+  // ── Админка продаж (наша сторона) ─────────────────────────────────────────
+  app.post("/admin/platform-keys", async (req, reply) => {
+    if (!adminOk(req, reply)) return;
+    const body = parse(
+      z.object({ name: z.string().trim().min(1).max(80), source: z.string().trim().regex(/^[a-z0-9_-]{2,40}$/) }),
+      req.body, reply,
+    ); if (!body) return;
+    const k = newKey("p");
+    const row = await db.apiKey.create({
+      data: { scope: "PLATFORM", source: body.source, name: body.name, prefix: k.prefix, hash: k.hash },
+    });
+    await audit(db, ADMIN, "PLATFORM_KEY_ISSUED", null, { keyId: row.id, source: body.source });
+    return reply.code(201).send({ ok: true, key: k.key, key_id: row.id, prefix: row.prefix });
+  });
+
+  app.post<{ Params: { id: string } }>("/admin/keys/:id/revoke", async (req, reply) => {
+    if (!adminOk(req, reply)) return;
+    const body = parse(reasonBody, req.body, reply); if (!body) return;
+    const r = await db.apiKey.updateMany({
+      where: { id: req.params.id, revokedAt: null },
+      data: { revokedAt: new Date(), revokeReason: body.reason },
+    });
+    if (r.count === 0) return fail(reply, 404, "not_found");
+    await audit(db, ADMIN, "KEY_REVOKED", null, { keyId: req.params.id, reason: body.reason });
+    return { ok: true };
+  });
+
+  app.get("/admin/tenants", async (req, reply) => {
+    if (!adminOk(req, reply)) return;
+    const rows = await db.tenant.findMany({ orderBy: { createdAt: "desc" }, take: 500 });
+    return { ok: true, tenants: rows.map(tenantView), truncated: rows.length === 500 };
+  });
+
+  app.get("/admin/plans", async (req, reply) => {
+    if (!adminOk(req, reply)) return;
+    return { ok: true, plans: await db.plan.findMany({ orderBy: { key: "asc" } }) };
+  });
+
+  app.put("/admin/plans", async (req, reply) => {
+    if (!adminOk(req, reply)) return;
+    const body = parse(planBody, req.body, reply); if (!body) return;
+    const p = await db.plan.upsert({
+      where: { key: body.key },
+      create: { key: body.key, name: body.name, limits: body.limits, active: body.active ?? true },
+      update: { name: body.name, limits: body.limits, active: body.active ?? true },
+    });
+    await audit(db, ADMIN, "PLAN_SET", null, { key: p.key });
+    return { ok: true, plan: p };
+  });
+
+  for (const [path, status, action] of [
+    ["suspend", "SUSPENDED", "TENANT_SUSPENDED"],
+    ["resume", "ACTIVE", "TENANT_RESUMED"],
+  ] as const) {
+    app.post<{ Params: { id: string } }>(`/admin/tenants/:id/${path}`, async (req, reply) => {
+      if (!adminOk(req, reply)) return;
+      const body = parse(reasonBody, req.body, reply); if (!body) return;
+      const t = await db.tenant.findUnique({ where: { id: req.params.id } });
+      if (!t) return fail(reply, 404, "not_found");
+      if (t.status === status) return fail(reply, 409, "already_" + status.toLowerCase());
+      const u = await db.$transaction(async (tx) => {
+        const x = await tx.tenant.update({
+          where: { id: t.id },
+          data: status === "SUSPENDED"
+            ? { status, suspendedAt: new Date(), suspendReason: body.reason }
+            : { status, suspendedAt: null, suspendReason: null },
+        });
+        await audit(tx, ADMIN, action, t.id, { reason: body.reason });
+        return x;
+      });
+      return { ok: true, tenant: tenantView(u) };
+    });
+  }
+
+  app.put<{ Params: { id: string } }>("/admin/tenants/:id/plan", async (req, reply) => {
+    if (!adminOk(req, reply)) return;
+    const body = parse(z.object({ planKey: z.string().trim().max(40) }), req.body, reply); if (!body) return;
+    if (!(await planExists(body.planKey))) return fail(reply, 400, "plan_unknown");
+    const t = await db.tenant.findUnique({ where: { id: req.params.id } });
+    if (!t) return fail(reply, 404, "not_found");
+    const u = await db.tenant.update({ where: { id: t.id }, data: { planKey: body.planKey } });
+    await audit(db, ADMIN, "TENANT_PLAN_SET", t.id, { from: t.planKey, to: body.planKey });
+    return { ok: true, tenant: tenantView(u) };
+  });
+
+  app.setNotFoundHandler((_req, reply) => fail(reply, 404, "no_route"));
+  app.setErrorHandler((err, _req, reply) => {
+    const status = (err as { statusCode?: number }).statusCode;
+    if (status && status < 500) return fail(reply, status, "bad_request");
+    console.error("[books]", err);
+    return fail(reply, 500, "internal");
+  });
+
+  return app;
+}

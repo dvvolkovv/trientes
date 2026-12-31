@@ -1,0 +1,53 @@
+import { z } from "zod";
+import { isProfile } from "./profiles.js";
+
+// Форма кодов, а не реестр: страну и валюту по государственным таблицам не сверяем.
+export const country = z.string().trim().toUpperCase().regex(/^[A-Z]{2}$/, "country_invalid");
+export const currency = z.string().trim().toUpperCase().regex(/^[A-Z]{3}$/, "currency_invalid");
+export const profiles = z
+  .array(z.string())
+  .max(6)
+  .refine((a) => a.every(isProfile), "profile_invalid")
+  .transform((a) => [...new Set(a)]);
+const name = z.string().trim().min(1, "name_required").max(200, "name_too_long");
+
+export const createTenantBody = z.object({
+  externalId: z.string().trim().min(1).max(100),
+  name,
+  country: country.optional(),
+  baseCurrency: currency.optional(),
+  profiles: profiles.optional(),
+  planKey: z.string().trim().max(40).optional(),
+});
+
+export const settingsBody = z
+  .object({
+    name: name.optional(),
+    country: country.nullable().optional(),
+    baseCurrency: currency.nullable().optional(),
+    profiles: profiles.optional(),
+  })
+  .refine((v) => Object.keys(v).length > 0, "empty");
+
+export const keyBody = z.object({ name: z.string().trim().min(1).max(80) });
+
+export const planBody = z.object({
+  key: z.string().trim().regex(/^[a-z0-9_-]{2,40}$/),
+  name,
+  limits: z.object({
+    users: z.number().int().positive().nullable(),
+    documentsPerMonth: z.number().int().positive().nullable(),
+    countries: z.number().int().positive().nullable(),
+    features: z.array(z.string().max(40)).max(50),
+  }),
+  active: z.boolean().optional(),
+});
+
+export const reasonBody = z.object({ reason: z.string().trim().min(3, "reason_required").max(500) });
+
+/** Первая причина отказа zod словом-кодом, а не текстом. */
+export function zodCode(e: z.ZodError): string {
+  const i = e.issues[0];
+  if (i?.message && /^[a-z_]+$/.test(i.message)) return i.message;
+  return `${i?.path.join(".") || "body"}_invalid`;
+}

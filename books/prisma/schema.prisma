@@ -1,0 +1,100 @@
+// Trientes Books — отдельный сервис учёта. Своя база (trientes_books), своя роль
+// (books_app): к данным сайта доступа нет. Шаг 1 — каркас: организации,
+// ключи API, тарифы, журнал действий. Ядро учёта — шаг 2.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum TenantStatus {
+  ACTIVE
+  SUSPENDED
+}
+
+enum KeyScope {
+  PLATFORM // платформа-клиент (Trientes): заводит организации своего источника
+  TENANT   // ключ одной организации
+}
+
+enum ActorKind {
+  ADMIN
+  PLATFORM_KEY
+  TENANT_KEY
+  SYSTEM
+}
+
+/// Организация — арендатор сервиса. Любой тип организации и вид деятельности:
+/// конфигурацию задают профили (реестр в коде) и страна.
+model Tenant {
+  id            String       @id @default(cuid())
+  name          String
+  status        TenantStatus @default(ACTIVE)
+  planKey       String       @default("free")
+  plan          Plan         @relation(fields: [planKey], references: [key])
+  /// Страна (ISO 3166-1 alpha-2) — выбирает страновой пакет. Пусто — пакета нет.
+  country       String?
+  /// Валюта учёта (ISO 4217). Пусто — ещё не названа.
+  baseCurrency  String?
+  /// Профили деятельности (src/profiles.ts): trade, services, finance…
+  profiles      String[]
+  /// Откуда пришла организация: источник платформы и её номер там.
+  source        String?
+  externalId    String?
+  suspendedAt   DateTime?
+  suspendReason String?
+  createdAt     DateTime     @default(now())
+  updatedAt     DateTime     @updatedAt
+  keys          ApiKey[]
+  audit         AuditEvent[]
+
+  @@unique([source, externalId])
+}
+
+/// Ключ API. В базе только sha256 и первые знаки для опознания; показывается один раз.
+model ApiKey {
+  id           String    @id @default(cuid())
+  scope        KeyScope
+  /// У платформенного ключа — источник, организации которого он видит.
+  source       String?
+  tenantId     String?
+  tenant       Tenant?   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  name         String
+  prefix       String
+  hash         String    @unique
+  createdAt    DateTime  @default(now())
+  lastUsedAt   DateTime?
+  revokedAt    DateTime?
+  revokeReason String?
+
+  @@index([tenantId])
+}
+
+/// Тариф. Лимиты — JSON: { users, documentsPerMonth, countries, features[] }.
+model Plan {
+  key       String   @id
+  name      String
+  limits    Json
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  tenants   Tenant[]
+}
+
+/// Журнал действий: только вставка.
+model AuditEvent {
+  id        String    @id @default(cuid())
+  tenantId  String?
+  tenant    Tenant?   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  actorKind ActorKind
+  actorId   String?
+  action    String
+  meta      Json?
+  at        DateTime  @default(now())
+
+  @@index([tenantId, at])
+}
