@@ -1873,6 +1873,34 @@
         "last_level": "Ljestvica ne može ostati prazna: mora ostati barem jedna razina.",
         "base_required": "Najniža razina mora početi od nultog prometa."
       }
+    },
+    "booksPacks": {
+      "title": "Računovodstvena pravila po državama",
+      "subtitle": "Savjeti koje Trientes Books daje organizacijama svake države. Svaka vrijednost ima izvor; organizacija je može zamijeniti svojom.",
+      "link": "Računovodstvena pravila po državama (Trientes Books)",
+      "notConfigured": "Trientes Books nije povezan na ovom poslužitelju.",
+      "pick": "Država",
+      "newCountry": "Novi kod države",
+      "open": "Otvori",
+      "statusDraft": "Nije provjerio porezni savjetnik",
+      "statusVerified": "Provjerio {by}",
+      "checkedOn": "Uspoređeno s izvorima dana {date}",
+      "editedBy": "Zadnji uređivao {who}",
+      "params": "Popunjeni parametri: {count}",
+      "value": "Vrijednost",
+      "source": "Izvor (https)",
+      "note": "Bilješka",
+      "currency": "Valuta iznosa",
+      "save": "Spremiti",
+      "clear": "Ukloniti savjet",
+      "empty": "nije popunjeno",
+      "verifyBy": "Ime i tvrtka savjetnika",
+      "verify": "Označiti kao provjereno",
+      "unverify": "Ukloniti potvrdu",
+      "verifyHint": "Uređivanje bilo koje vrijednosti uklanja potvrdu: savjetnik je potpisao drugu verziju.",
+      "saved": "Spremljeno.",
+      "error": "Nije moguće spremiti ({code}).",
+      "errorLine": "Redak {line}: nije moguće pročitati vrijednost ({code})."
     }
   },
   "exchanges": {

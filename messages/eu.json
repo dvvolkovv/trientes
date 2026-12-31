@@ -1873,6 +1873,34 @@
         "last_level": "Eskailera ezin da hutsik utzi: gutxienez maila bat egon behar da.",
         "base_required": "Maila baxuena zero fakturaziotik hasi behar da."
       }
+    },
+    "booksPacks": {
+      "title": "Herrialdeka kontabilitate-arauak",
+      "subtitle": "Trientes Books-ek herrialde bakoitzeko erakundeei ematen dizkien iradokizunak. Balio bakoitzak iturri bat dauka; erakundeak horietako edozein berearekin ordezka dezake.",
+      "link": "Herrialdeka kontabilitate-arauak (Trientes Books)",
+      "notConfigured": "Trientes Books ez dago konektatuta zerbitzari honetan.",
+      "pick": "Herrialdea",
+      "newCountry": "Herrialde-kode berria",
+      "open": "Ireki",
+      "statusDraft": "Zerga-aholkulari batek egiaztatu gabe",
+      "statusVerified": "Honako honek egiaztatua: {by}",
+      "checkedOn": "Iturriekin alderatua: {date}",
+      "editedBy": "Azken aldaketa egin du: {who}",
+      "params": "Bete diren parametroak: {count}",
+      "value": "Balioa",
+      "source": "Iturria (https)",
+      "note": "Oharra",
+      "currency": "Zenbatekoen moneta",
+      "save": "Gorde",
+      "clear": "Aholkua kendu",
+      "empty": "bete gabe",
+      "verifyBy": "Aholkulariaren izena eta bulegoa",
+      "verify": "Markatu egiaztatuta",
+      "unverify": "Kendu egiaztapena",
+      "verifyHint": "Balio bat editatzen denean egiaztapena kentzen da: aholkulariak sinatutakoa beste bertsio bat da.",
+      "saved": "Gordeta.",
+      "error": "Ezin izan da gorde ({code}).",
+      "errorLine": "{line}. lerroa: ezin izan da balioa irakurri ({code})."
     }
   },
   "exchanges": {

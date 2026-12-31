@@ -1873,6 +1873,34 @@
         "last_level": "段階を空にはできません。少なくとも1つのレベルが必要です。",
         "base_required": "最下位レベルは売上高0から始まらなければなりません。"
       }
+    },
+    "booksPacks": {
+      "title": "国別会計ルール",
+      "subtitle": "各国の組織向けにTrientes Booksが提示するヒントです。各値には出典が付いており、組織は任意の値を自社のものに置き換えることができます。",
+      "link": "国別会計ルール（Trientes Books）",
+      "notConfigured": "このサーバーではTrientes Booksが接続されていません。",
+      "pick": "国",
+      "newCountry": "新しい国コード",
+      "open": "開く",
+      "statusDraft": "税理士による確認未了",
+      "statusVerified": "{by} により確認済み",
+      "checkedOn": "{date} 時点の出典と比較済み",
+      "editedBy": "最終編集者 {who}",
+      "params": "入力済みパラメータ数: {count}",
+      "value": "値",
+      "source": "出典（https）",
+      "note": "メモ",
+      "currency": "金額の通貨",
+      "save": "保存",
+      "clear": "ヒントを削除",
+      "empty": "未入力",
+      "verifyBy": "顧問税理士名と事務所名",
+      "verify": "確認済みにする",
+      "unverify": "確認を解除",
+      "verifyHint": "いずれかの値を編集すると確認状態は解除されます。税理士が確認したものとは別の版になるためです。",
+      "saved": "保存しました。",
+      "error": "保存できませんでした（{code}）。",
+      "errorLine": "{line} 行目: 値を読み取れませんでした（{code}）。"
     }
   },
   "exchanges": {

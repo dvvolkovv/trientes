@@ -1873,6 +1873,34 @@
         "last_level": "L’échelle ne peut pas être vide : au moins un niveau doit rester.",
         "base_required": "Le niveau le plus bas doit commencer à un chiffre d’affaires nul."
       }
+    },
+    "booksPacks": {
+      "title": "Règles comptables par pays",
+      "subtitle": "Conseils que Trientes Books donne aux organisations de chaque pays. Chaque valeur est accompagnée d’une source ; une organisation peut les remplacer par les siennes.",
+      "link": "Règles comptables par pays (Trientes Books)",
+      "notConfigured": "Trientes Books n’est pas connecté sur ce serveur.",
+      "pick": "Pays",
+      "newCountry": "Nouveau code pays",
+      "open": "Ouvrir",
+      "statusDraft": "Non vérifié par un conseiller fiscal",
+      "statusVerified": "Vérifié par {by}",
+      "checkedOn": "Comparé avec les sources le {date}",
+      "editedBy": "Dernière modification par {who}",
+      "params": "Paramètres remplis : {count}",
+      "value": "Valeur",
+      "source": "Source (https)",
+      "note": "Note",
+      "currency": "Devise des montants",
+      "save": "Enregistrer",
+      "clear": "Supprimer le conseil",
+      "empty": "non rempli",
+      "verifyBy": "Nom et société du conseiller",
+      "verify": "Marquer comme vérifié",
+      "unverify": "Retirer la vérification",
+      "verifyHint": "Modifier une valeur retire la vérification : le conseiller a signé une autre version.",
+      "saved": "Enregistré.",
+      "error": "Enregistrement impossible ({code}).",
+      "errorLine": "Ligne {line} : impossible de lire la valeur ({code})."
     }
   },
   "exchanges": {

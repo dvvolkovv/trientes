@@ -72,6 +72,7 @@ model Tenant {
   dimensions         Dimension[]
   moneyAccounts      MoneyAccount[]
   chainChecks        ChainCheck[]
+  rules              TenantRule[]
   rates              Rate[]
   counterparties     Counterparty[]
   items              Item[]
@@ -731,4 +732,45 @@ model ChainCheck {
 
   @@index([moneyAccountId, checkedAt])
   @@index([tenantId, checkedAt])
+}
+
+// ── Страновые пакеты (слайс KM) ─────────────────────────────────────────────
+
+enum CountryPackStatus {
+  DRAFT // наши подсказки из открытых источников — не закон
+  VERIFIED // подписано консультантом страны
+}
+
+/// Пакет страны: подсказки по параметрам (реестр src/country/params.ts) с источниками.
+model CountryPack {
+  country    String            @id
+  /// Валюта, в которой названы пороги пакета.
+  currency   String
+  status     CountryPackStatus @default(DRAFT)
+  /// Когда подсказки последний раз сверяли с источниками.
+  checkedOn  String
+  verifiedBy String?
+  verifiedAt DateTime?
+  /// { ключ: { value, source?, note? } }
+  values     Json
+  /// Поправлено руками (не посевом) — повторный посев таких ключей не трогает.
+  editedKeys String[]
+  editedAt   DateTime?
+  editedBy   String?
+  createdAt  DateTime          @default(now())
+  updatedAt  DateTime          @updatedAt
+}
+
+/// Своё значение организации по параметру пакета: сильнее подсказки.
+model TenantRule {
+  id       String   @id @default(cuid())
+  tenantId String
+  tenant   Tenant   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  key      String
+  value    Json
+  note     String?
+  setBy    String?
+  setAt    DateTime @default(now())
+
+  @@unique([tenantId, key])
 }

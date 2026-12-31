@@ -1873,6 +1873,34 @@
         "last_level": "Die Leiter darf nicht leer sein: Mindestens ein Level muss bleiben.",
         "base_required": "Das niedrigste Level muss bei einem Umsatz von null beginnen."
       }
+    },
+    "booksPacks": {
+      "title": "Buchhaltungsregeln nach Land",
+      "subtitle": "Hinweise, die Trientes Books Organisationen jedes Landes gibt. Jeder Wert kommt mit einer Quelle; eine Organisation kann jeden davon durch ihren eigenen ersetzen.",
+      "link": "Buchhaltungsregeln nach Land (Trientes Books)",
+      "notConfigured": "Trientes Books ist auf diesem Server nicht verbunden.",
+      "pick": "Land",
+      "newCountry": "Neuer Ländercode",
+      "open": "Öffnen",
+      "statusDraft": "Nicht von einem Steuerberater geprüft",
+      "statusVerified": "Geprüft von {by}",
+      "checkedOn": "Mit Quellen verglichen am {date}",
+      "editedBy": "Zuletzt bearbeitet von {who}",
+      "params": "Ausgefüllte Parameter: {count}",
+      "value": "Wert",
+      "source": "Quelle (https)",
+      "note": "Hinweis",
+      "currency": "Währung der Beträge",
+      "save": "Speichern",
+      "clear": "Hinweis entfernen",
+      "empty": "nicht ausgefüllt",
+      "verifyBy": "Name und Firma des Beraters",
+      "verify": "Als geprüft markieren",
+      "unverify": "Prüfung entfernen",
+      "verifyHint": "Das Bearbeiten eines Werts entfernt die Prüfung: Der Berater hat eine andere Version unterschrieben.",
+      "saved": "Gespeichert.",
+      "error": "Konnte nicht speichern ({code}).",
+      "errorLine": "Zeile {line}: Wert konnte nicht gelesen werden ({code})."
     }
   },
   "exchanges": {

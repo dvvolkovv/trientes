@@ -1873,6 +1873,34 @@
         "last_level": "Rebrík nemôže ostať prázdny: musí zostať aspoň jedna úroveň.",
         "base_required": "Najnižšia úroveň musí začínať na nulovom obrate."
       }
+    },
+    "booksPacks": {
+      "title": "Účtovné pravidlá podľa krajiny",
+      "subtitle": "Tipy, ktoré Trientes Books dáva organizáciám v jednotlivých krajinách. Každá hodnota má uvedený zdroj; organizácia môže ktorúkoľvek z nich nahradiť vlastnou.",
+      "link": "Účtovné pravidlá podľa krajiny (Trientes Books)",
+      "notConfigured": "Trientes Books nie je na tomto serveri pripojený.",
+      "pick": "Krajina",
+      "newCountry": "Nový kód krajiny",
+      "open": "Otvoriť",
+      "statusDraft": "Nekontrolované daňovým poradcom",
+      "statusVerified": "Skontrolované: {by}",
+      "checkedOn": "Porovnané so zdrojmi dňa {date}",
+      "editedBy": "Naposledy upravil {who}",
+      "params": "Vyplnené parametre: {count}",
+      "value": "Hodnota",
+      "source": "Zdroj (https)",
+      "note": "Poznámka",
+      "currency": "Mena súm",
+      "save": "Uložiť",
+      "clear": "Odstrániť tip",
+      "empty": "nevyplnené",
+      "verifyBy": "Meno poradcu a firma",
+      "verify": "Označiť ako skontrolované",
+      "unverify": "Zrušiť kontrolu",
+      "verifyHint": "Úprava akejkoľvek hodnoty zruší kontrolu: poradca overil inú verziu.",
+      "saved": "Uložené.",
+      "error": "Nepodarilo sa uložiť ({code}).",
+      "errorLine": "Riadok {line}: nepodarilo sa načítať hodnotu ({code})."
     }
   },
   "exchanges": {

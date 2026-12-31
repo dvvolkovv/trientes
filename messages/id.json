@@ -1873,6 +1873,34 @@
         "last_level": "Tangga tidak boleh kosong: setidaknya satu level harus tetap ada.",
         "base_required": "Level terendah harus dimulai dari omzet nol."
       }
+    },
+    "booksPacks": {
+      "title": "Aturan akuntansi berdasarkan negara",
+      "subtitle": "Petunjuk yang Trientes Books berikan kepada organisasi di setiap negara. Setiap nilai memiliki sumber; sebuah organisasi dapat mengganti salah satunya dengan miliknya sendiri.",
+      "link": "Aturan akuntansi berdasarkan negara (Trientes Books)",
+      "notConfigured": "Trientes Books tidak terhubung di server ini.",
+      "pick": "Negara",
+      "newCountry": "Kode negara baru",
+      "open": "Buka",
+      "statusDraft": "Belum diperiksa oleh penasihat pajak",
+      "statusVerified": "Diperiksa oleh {by}",
+      "checkedOn": "Dibandingkan dengan sumber pada {date}",
+      "editedBy": "Terakhir diedit oleh {who}",
+      "params": "Parameter yang terisi: {count}",
+      "value": "Nilai",
+      "source": "Sumber (https)",
+      "note": "Catatan",
+      "currency": "Mata uang dari jumlah",
+      "save": "Simpan",
+      "clear": "Hapus petunjuk",
+      "empty": "belum diisi",
+      "verifyBy": "Nama dan firma penasihat",
+      "verify": "Tandai sebagai sudah diperiksa",
+      "unverify": "Hapus tanda pemeriksaan",
+      "verifyHint": "Mengedit nilai apa pun akan menghapus tanda pemeriksaan: penasihat menandatangani versi yang berbeda.",
+      "saved": "Tersimpan.",
+      "error": "Tidak dapat menyimpan ({code}).",
+      "errorLine": "Baris {line}: tidak dapat membaca nilai ({code})."
     }
   },
   "exchanges": {

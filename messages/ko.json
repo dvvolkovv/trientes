@@ -1873,6 +1873,34 @@
         "last_level": "단계를 비워 둘 수 없습니다. 적어도 하나의 등급은 남아 있어야 합니다.",
         "base_required": "가장 낮은 등급은 매출액 0에서 시작해야 합니다."
       }
+    },
+    "booksPacks": {
+      "title": "국가별 회계 규칙",
+      "subtitle": "각 국가의 조직에 Trientes Books가 제공하는 힌트입니다. 각 값에는 출처가 있으며, 조직은 이를 자체 기준으로 교체할 수 있습니다.",
+      "link": "국가별 회계 규칙 (Trientes Books)",
+      "notConfigured": "이 서버에는 Trientes Books가 연결되어 있지 않습니다.",
+      "pick": "국가",
+      "newCountry": "새 국가 코드",
+      "open": "열기",
+      "statusDraft": "세무 자문가의 검토를 받지 않음",
+      "statusVerified": "{by}에 의해 검토됨",
+      "checkedOn": "{date} 기준으로 출처와 대조됨",
+      "editedBy": "마지막 편집: {who}",
+      "params": "입력된 매개변수: {count}",
+      "value": "값",
+      "source": "출처 (https)",
+      "note": "메모",
+      "currency": "금액의 통화",
+      "save": "저장",
+      "clear": "힌트 제거",
+      "empty": "입력되지 않음",
+      "verifyBy": "자문가 이름과 회사",
+      "verify": "검토 완료로 표시",
+      "unverify": "검토 표시 제거",
+      "verifyHint": "값을 수정하면 검토 표시가 제거됩니다. 자문가는 다른 버전에 서명했습니다.",
+      "saved": "저장되었습니다.",
+      "error": "저장할 수 없습니다 ({code}).",
+      "errorLine": "{line}행: 값을 읽을 수 없습니다 ({code})."
     }
   },
   "exchanges": {

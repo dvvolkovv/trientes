@@ -12,6 +12,8 @@ const EN = {
   nav_pnl: "Profit and loss",
   nav_balance: "Balance sheet",
   nav_exports: "Exports",
+  nav_country: "Country rules",
+  crypto_pack_differs: "The rules for {c} suggest «{m}».",
   nav_activity: "Activity",
   logout: "Sign out",
   signed_in_as: "Signed in as {name}",
@@ -455,6 +457,8 @@ const RU: Record<PanelKey, string> = {
   nav_pnl: "Прибыли и убытки",
   nav_balance: "Баланс",
   nav_exports: "Выгрузки",
+  nav_country: "Правила страны",
+  crypto_pack_differs: "Правила для {c} предлагают «{m}».",
   nav_activity: "Журнал действий",
   logout: "Выйти",
   signed_in_as: "Вы вошли как {name}",
@@ -931,6 +935,8 @@ const ACTION: Record<string, { en: string; ru: string }> = {
   CRYPTO_RESULT_POSTED: { en: "Realised crypto result posted", ru: "Проведён реализованный результат по монетам" },
   CHAIN_CHECKED: { en: "Wallet checked against the blockchain", ru: "Кошелёк сверен с блокчейном" },
   WALLET_CHAIN_SET: { en: "Wallet address for checking set", ru: "Задан адрес кошелька для сверки" },
+  COUNTRY_RULE_SET: { en: "Own country rule value set", ru: "Вписано своё значение правила страны" },
+  COUNTRY_RULE_CLEARED: { en: "Returned a country rule to the hint", ru: "Правило страны возвращено к подсказке" },
   CRYPTO_METHOD_SET: { en: "Crypto cost method changed", ru: "Сменён метод себестоимости монет" },
 };
 export function actionLabel(code: string, locale: PanelLocale): string {

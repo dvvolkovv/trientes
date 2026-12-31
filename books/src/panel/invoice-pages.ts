@@ -10,6 +10,7 @@ import { Dec, sum } from "../core/money.js";
 import { fiatDecimals, isFiat } from "../core/units.js";
 import { formatAmount, formatDate, panelLocale, ymd, type PanelLocale } from "./format.js";
 import { makeWriter, messageOf, type Sess } from "./forms.js";
+import { vatRatesOn } from "../country/rules.js";
 import { h, page, raw, type Html, type PageCtx } from "./html.js";
 import { t, type PanelKey } from "./i18n.js";
 
@@ -111,14 +112,16 @@ ${tiles}${table}${agingTable}`;
     const defKey = kind === "SALE" ? "sales" : "other_exp";
     const today = ymd(new Date());
     const cur = s.tenant.baseCurrency ?? "EUR";
+    // Ставки страны на сегодня — подсказкой полю налога (правила страны, слайс KM).
+    const rates = await vatRatesOn(db, s.tenant, today);
     const err = req.query.e ? h`${messageOf(L, { e: req.query.e })}${req.query.line && /^\d{1,3}$/.test(req.query.line) ? h`<p class="bad">${t(L, "inv_line_n", { n: req.query.line })}</p>` : ""}` : raw("");
     const rows: Html[] = [];
     for (let i = 0; i < FORM_ROWS; i++) {
       rows.push(h`<tr><td><input name="desc" maxlength="300" aria-label="${t(L, "inv_line_desc")}"></td><td><input name="qty" inputmode="decimal" size="5" aria-label="${t(L, "inv_line_qty")}"></td>
-<td><input name="price" inputmode="decimal" size="8" aria-label="${t(L, "inv_line_price")}"></td><td><input name="tax" inputmode="decimal" size="4" aria-label="${t(L, "inv_line_tax")}"></td>
+<td><input name="price" inputmode="decimal" size="8" aria-label="${t(L, "inv_line_price")}"></td><td><input name="tax" inputmode="decimal" size="4" list="vat-rates" aria-label="${t(L, "inv_line_tax")}"></td>
 <td><select name="acct" aria-label="${t(L, "inv_line_account")}">${accs.map((a) => h`<option value="${a.code}"${a.systemKey === defKey ? raw(" selected") : ""}>${a.code} · ${a.name}</option>`)}</select></td></tr>`);
     }
-    const body = h`${err}<form method="post" action="${path("invoices")}">${csrfField(s)}<input type="hidden" name="kind" value="${slug(kind)}">
+    const body = h`${err}<datalist id="vat-rates">${rates.map((r) => h`<option value="${String(r)}">`)}</datalist><form method="post" action="${path("invoices")}">${csrfField(s)}<input type="hidden" name="kind" value="${slug(kind)}">
 <div class="card"><div class="f">
 <label>${t(L, "inv_counterparty")}<select name="cp"><option value="">${t(L, "inv_cp_pick")}</option>${cps.map((c) => h`<option value="${c.id}">${c.name}${c.taxId ? ` · ${c.taxId}` : ""}</option>`)}<option value="new">${t(L, "inv_cp_new")}</option></select></label>
 <label>${t(L, "inv_cp_new_name")}<input name="cp_name" maxlength="200"></label>

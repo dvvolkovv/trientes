@@ -1873,6 +1873,34 @@
         "last_level": "等级阶梯不能为空：至少必须保留一个等级。",
         "base_required": "最低等级的起始成交额必须为零。"
       }
+    },
+    "booksPacks": {
+      "title": "各国会计规则",
+      "subtitle": "Trientes Books 为各国的组织提供提示。每个数值都附带来源；组织可以将其中任何一项替换为自己的数值。",
+      "link": "各国会计规则（Trientes Books）",
+      "notConfigured": "本服务器未连接 Trientes Books。",
+      "pick": "国家",
+      "newCountry": "新国家代码",
+      "open": "打开",
+      "statusDraft": "尚未由税务顾问检查",
+      "statusVerified": "由 {by} 已检查",
+      "checkedOn": "已于 {date} 与来源比对",
+      "editedBy": "最近编辑者：{who}",
+      "params": "已填写参数：{count}",
+      "value": "数值",
+      "source": "来源（https）",
+      "note": "备注",
+      "currency": "金额的货币",
+      "save": "保存",
+      "clear": "移除提示",
+      "empty": "未填写",
+      "verifyBy": "顾问姓名和公司",
+      "verify": "标记为已检查",
+      "unverify": "移除检查标记",
+      "verifyHint": "编辑任意数值都会移除检查标记：顾问签署的是不同的版本。",
+      "saved": "已保存。",
+      "error": "无法保存（{code}）。",
+      "errorLine": "第 {line} 行：无法读取该数值（{code}）。"
     }
   },
   "exchanges": {

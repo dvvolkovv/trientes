@@ -1873,6 +1873,34 @@
         "last_level": "Drabinka nie może być pusta: co najmniej jeden poziom musi pozostać.",
         "base_required": "Najniższy poziom musi zaczynać się od zera obrotu."
       }
+    },
+    "booksPacks": {
+      "title": "Zasady księgowe według kraju",
+      "subtitle": "Wskazówki, które Trientes Books daje organizacjom w każdym kraju. Każda wartość ma podane źródło; organizacja może zastąpić dowolną z nich własną.",
+      "link": "Zasady księgowe według kraju (Trientes Books)",
+      "notConfigured": "Trientes Books nie jest podłączone na tym serwerze.",
+      "pick": "Kraj",
+      "newCountry": "Nowy kod kraju",
+      "open": "Otwórz",
+      "statusDraft": "Nie sprawdzone przez doradcę podatkowego",
+      "statusVerified": "Sprawdzone przez {by}",
+      "checkedOn": "Porównane ze źródłami dnia {date}",
+      "editedBy": "Ostatnio edytowane przez {who}",
+      "params": "Uzupełnione parametry: {count}",
+      "value": "Wartość",
+      "source": "Źródło (https)",
+      "note": "Notatka",
+      "currency": "Waluta kwot",
+      "save": "Zapisz",
+      "clear": "Usuń wskazówkę",
+      "empty": "nie uzupełniono",
+      "verifyBy": "Imię i firma doradcy",
+      "verify": "Oznacz jako sprawdzone",
+      "unverify": "Usuń oznaczenie",
+      "verifyHint": "Edycja dowolnej wartości usuwa oznaczenie: doradca podpisał inną wersję.",
+      "saved": "Zapisano.",
+      "error": "Nie udało się zapisać ({code}).",
+      "errorLine": "Wiersz {line}: nie udało się odczytać wartości ({code})."
     }
   },
   "exchanges": {

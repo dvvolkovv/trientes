@@ -1873,6 +1873,34 @@
         "last_level": "Basamak boş bırakılamaz: en az bir seviye kalmalı.",
         "base_required": "En düşük seviye sıfır cirodan başlamalı."
       }
+    },
+    "booksPacks": {
+      "title": "Ülkeye göre muhasebe kuralları",
+      "subtitle": "Trientes Books’un her ülkenin kuruluşlarına verdiği ipuçları. Her değerin bir kaynağı vardır; bir kuruluş bunların herhangi birini kendi değeriyle değiştirebilir.",
+      "link": "Ülkeye göre muhasebe kuralları (Trientes Books)",
+      "notConfigured": "Bu sunucuda Trientes Books bağlı değil.",
+      "pick": "Ülke",
+      "newCountry": "Yeni ülke kodu",
+      "open": "Aç",
+      "statusDraft": "Bir vergi danışmanı tarafından kontrol edilmedi",
+      "statusVerified": "{by} tarafından kontrol edildi",
+      "checkedOn": "{date} tarihinde kaynaklarla karşılaştırıldı",
+      "editedBy": "Son düzenleyen: {who}",
+      "params": "Doldurulan parametreler: {count}",
+      "value": "Değer",
+      "source": "Kaynak (https)",
+      "note": "Not",
+      "currency": "Tutarların para birimi",
+      "save": "Kaydet",
+      "clear": "İpucunu kaldır",
+      "empty": "doldurulmadı",
+      "verifyBy": "Danışmanın adı ve şirketi",
+      "verify": "Kontrol edildi olarak işaretle",
+      "unverify": "Kontrol işaretini kaldır",
+      "verifyHint": "Herhangi bir değerin düzenlenmesi kontrolü kaldırır: danışman farklı bir sürümü imzalamıştı.",
+      "saved": "Kaydedildi.",
+      "error": "Kaydedilemedi ({code}).",
+      "errorLine": "Satır {line}: değer okunamadı ({code})."
     }
   },
   "exchanges": {

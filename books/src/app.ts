@@ -11,6 +11,8 @@ import { registerBank } from "./core/bank-routes.js";
 import { registerChain } from "./chain/routes.js";
 import type { Fetcher } from "./chain/read.js";
 import { registerCrypto } from "./core/crypto-routes.js";
+import { registerCountry } from "./country/routes.js";
+import { packCryptoMethod } from "./country/rules.js";
 import { PANEL_LINK_TTL_MS, newPanelToken, panelHash, registerPanel } from "./panel/routes.js";
 import {
   createTenantBody, keyBody, panelLinkBody, planBody, reasonBody, settingsBody, zodCode,
@@ -113,6 +115,8 @@ export function buildApp({ db, adminKey, publicBase = "/books", chainFetch }: Ap
             name: body.name, country: body.country, baseCurrency: body.baseCurrency,
             profiles: body.profiles ?? [], planKey, source, externalId: body.externalId,
             locale: body.locale ?? "en",
+            // Метод монет — подсказка пакета страны (Австрия: скользящая средняя).
+            cryptoMethod: (await packCryptoMethod(tx, body.country ?? null)) ?? "FIFO",
           },
         });
         // Универсальный план счетов сразу: организация без плана проводок не примет.
@@ -237,6 +241,7 @@ export function buildApp({ db, adminKey, publicBase = "/books", chainFetch }: Ap
   registerInvoices(app, { db, tenantCtx, parse, fail });
   registerBank(app, { db, tenantCtx, parse, fail });
   registerCrypto(app, { db, tenantCtx, parse, fail });
+  registerCountry(app, { db, tenantCtx, parse, fail, adminOk, admin: ADMIN });
   registerChain(app, { db, tenantCtx, parse, fail }, chainFetch);
   registerPanel(app, { db, base, chainFetch });
 

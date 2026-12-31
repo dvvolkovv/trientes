@@ -3,6 +3,7 @@ import type { ChainCheck } from "@prisma/client";
 import type { Fetcher } from "../chain/read.js";
 import { CHAIN_NETS } from "../chain/networks.js";
 import { checkWallet, latestChecks, setWalletChain, walletTarget } from "../chain/reconcile.js";
+import { packCryptoMethod } from "../country/rules.js";
 import { postCryptoResult, readCryptoBook, setCryptoMethod, type CoinView } from "../core/crypto.js";
 import type { Dec } from "../core/money.js";
 import { fiatDecimals } from "../core/units.js";
@@ -75,13 +76,17 @@ export function registerCryptoPages(app: FastifyInstance, d: BankPageDeps, chain
     const edit = s.role === "EDIT";
 
     const dateForm = h`<form class="f" method="get" action="${path("crypto")}"><label>${t(L, "crypto_date")}<input type="date" name="d" value="${date}"></label><button class="ghost" type="submit">${t(L, "crypto_show")}</button></form>`;
+    const packMethod = await packCryptoMethod(db, s.tenant.country);
+    const packLine = packMethod && packMethod !== book.method
+      ? h`<p class="bad">${t(L, "crypto_pack_differs", { c: s.tenant.country ?? "", m: t(L, packMethod === "FIFO" ? "crypto_method_FIFO" : "crypto_method_AVERAGE") })} <a href="${path("country#crypto_method")}">${t(L, "nav_country")}</a></p>`
+      : raw("");
     const methodName = t(L, book.method === "FIFO" ? "crypto_method_FIFO" : "crypto_method_AVERAGE");
     const methodBlock = edit && !book.locked
       ? h`<div class="card"><form class="f" method="post" action="${path("crypto/method")}">${csrfField(s)}<label>${t(L, "crypto_method")}<select name="method">
 <option value="FIFO"${book.method === "FIFO" ? raw(" selected") : ""}>${t(L, "crypto_method_FIFO")}</option>
 <option value="AVERAGE"${book.method === "AVERAGE" ? raw(" selected") : ""}>${t(L, "crypto_method_AVERAGE")}</option></select></label>
-<button class="ghost" type="submit">${t(L, "crypto_method_save")}</button></form><p class="muted">${t(L, "crypto_method_hint")}</p></div>`
-      : h`<div class="card"><p><b>${t(L, "crypto_method")}:</b> ${methodName}</p>${book.locked ? h`<p class="muted">${t(L, "crypto_method_locked")}</p>` : ""}</div>`;
+<button class="ghost" type="submit">${t(L, "crypto_method_save")}</button></form><p class="muted">${t(L, "crypto_method_hint")}</p>${packLine}</div>`
+      : h`<div class="card"><p><b>${t(L, "crypto_method")}:</b> ${methodName}</p>${book.locked ? h`<p class="muted">${t(L, "crypto_method_locked")}</p>` : ""}${packLine}</div>`;
 
     const card = (c: CoinView) => {
       const tile = (label: string, v: unknown, bad = false) => h`<div class="tile"><div class="muted">${label}</div><div class="v${bad ? " bad" : ""}">${v}</div></div>`;

@@ -1873,6 +1873,34 @@
         "last_level": "La escalera no puede quedarse vacía: debe permanecer al menos un nivel.",
         "base_required": "El nivel más bajo debe comenzar en volumen de operaciones cero."
       }
+    },
+    "booksPacks": {
+      "title": "Normas contables por país",
+      "subtitle": "Pistas que Trientes Books da a las organizaciones de cada país. Cada valor viene con una fuente; una organización puede reemplazar cualquiera de ellos por los suyos propios.",
+      "link": "Normas contables por país (Trientes Books)",
+      "notConfigured": "Trientes Books no está conectado en este servidor.",
+      "pick": "País",
+      "newCountry": "Nuevo código de país",
+      "open": "Abrir",
+      "statusDraft": "No revisado por un asesor fiscal",
+      "statusVerified": "Revisado por {by}",
+      "checkedOn": "Comparado con las fuentes el {date}",
+      "editedBy": "Última edición por {who}",
+      "params": "Parámetros completados: {count}",
+      "value": "Valor",
+      "source": "Fuente (https)",
+      "note": "Nota",
+      "currency": "Moneda de los importes",
+      "save": "Guardar",
+      "clear": "Quitar la pista",
+      "empty": "no completado",
+      "verifyBy": "Nombre y empresa del asesor",
+      "verify": "Marcar como revisado",
+      "unverify": "Quitar la marca",
+      "verifyHint": "Editar cualquier valor quita la marca: el asesor firmó una versión diferente.",
+      "saved": "Guardado.",
+      "error": "No se pudo guardar ({code}).",
+      "errorLine": "Línea {line}: no se pudo leer el valor ({code})."
     }
   },
   "exchanges": {

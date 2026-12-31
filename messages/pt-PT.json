@@ -1873,6 +1873,34 @@
         "last_level": "A escada não pode ficar vazia: pelo menos um nível deve permanecer.",
         "base_required": "O nível mais baixo deve começar em volume zero."
       }
+    },
+    "booksPacks": {
+      "title": "Regras contabilísticas por país",
+      "subtitle": "Dicas que o Trientes Books fornece às organizações de cada país. Cada valor vem com uma fonte; uma organização pode substituir qualquer um deles pelos seus próprios.",
+      "link": "Regras contabilísticas por país (Trientes Books)",
+      "notConfigured": "O Trientes Books não está ligado neste servidor.",
+      "pick": "País",
+      "newCountry": "Novo código de país",
+      "open": "Abrir",
+      "statusDraft": "Não verificado por um consultor fiscal",
+      "statusVerified": "Verificado por {by}",
+      "checkedOn": "Comparado com as fontes em {date}",
+      "editedBy": "Última edição por {who}",
+      "params": "Parâmetros preenchidos: {count}",
+      "value": "Valor",
+      "source": "Fonte (https)",
+      "note": "Observação",
+      "currency": "Moeda dos valores",
+      "save": "Guardar",
+      "clear": "Remover a dica",
+      "empty": "não preenchido",
+      "verifyBy": "Nome e empresa do consultor",
+      "verify": "Marcar como verificado",
+      "unverify": "Remover a verificação",
+      "verifyHint": "Editar qualquer valor remove a verificação: o consultor assinou uma versão diferente.",
+      "saved": "Guardado.",
+      "error": "Não foi possível guardar ({code}).",
+      "errorLine": "Linha {line}: não foi possível ler o valor ({code})."
     }
   },
   "exchanges": {

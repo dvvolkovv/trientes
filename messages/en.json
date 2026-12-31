@@ -1873,6 +1873,34 @@
         "last_level": "The ladder cannot be left empty: at least one level must stay.",
         "base_required": "The lowest level must start at zero turnover."
       }
+    },
+    "booksPacks": {
+      "title": "Accounting rules by country",
+      "subtitle": "Hints that Trientes Books gives organisations of each country. Each value comes with a source; an organisation can replace any of them with its own.",
+      "link": "Accounting rules by country (Trientes Books)",
+      "notConfigured": "Trientes Books is not connected on this server.",
+      "pick": "Country",
+      "newCountry": "New country code",
+      "open": "Open",
+      "statusDraft": "Not checked by a tax advisor",
+      "statusVerified": "Checked by {by}",
+      "checkedOn": "Compared with sources on {date}",
+      "editedBy": "Last edited by {who}",
+      "params": "Parameters filled in: {count}",
+      "value": "Value",
+      "source": "Source (https)",
+      "note": "Note",
+      "currency": "Currency of the amounts",
+      "save": "Save",
+      "clear": "Remove the hint",
+      "empty": "not filled in",
+      "verifyBy": "Advisor's name and firm",
+      "verify": "Mark as checked",
+      "unverify": "Remove the check",
+      "verifyHint": "Editing any value removes the check: the advisor signed a different version.",
+      "saved": "Saved.",
+      "error": "Could not save ({code}).",
+      "errorLine": "Line {line}: could not read the value ({code})."
     }
   },
   "exchanges": {

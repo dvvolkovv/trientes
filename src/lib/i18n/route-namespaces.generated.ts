@@ -19,6 +19,7 @@ export const ROUTE_NAMESPACES: Readonly<Record<string, readonly string[]>> = {
   "admin/coins": ["admin"],
   "admin/companies/[id]": ["admin.company.expert"],
   "admin/country-profiles": ["admin.countryProfiles"],
+  "admin/country-profiles/books": ["admin.booksPacks"],
   "admin/exchanges": ["admin.exchanges"],
   "admin/fintech": ["fintech"],
   "admin/inbox": [],
