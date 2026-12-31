@@ -343,8 +343,10 @@ export async function MarketsSection({
             >
               <div className="flex items-center justify-between gap-3">
                 <span className="min-w-0 truncate">{exchangeCell(m, own)}</span>
+                {/* Длинная причина («обмен сейчас не назвал цену по этой паре») переносится в пределах
+                    половины строки: без переноса она распирала карточку на 715 px при окне 390. */}
                 <span
-                  className={`shrink-0 text-[10px] uppercase tracking-[0.1em] border rounded-full px-2 py-0.5 ${
+                  className={`max-w-[55%] text-center leading-snug text-[10px] uppercase tracking-[0.1em] border rounded-[10px] px-2 py-0.5 ${
                     TONE_CLASS[statusTone(m)]
                   }`}
                 >
