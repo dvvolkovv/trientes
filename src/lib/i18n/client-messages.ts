@@ -89,18 +89,50 @@ export function matchRoute(
 }
 
 /**
- * Куски словаря по списку областей. Подобласть (`common.a11y`) тянет свою
- * область целиком: резать дерево глубже значило бы собирать его обратно в
- * браузере и ошибиться там, где у области есть общий кусок.
+ * Куски словаря по списку областей.
+ *
+ * Корень (`products`) уезжает целиком; подобласть (`products.stock`) — только
+ * своей веткой, если корень целиком никто на этой странице не просит.
+ * Переводчик `useTranslations("products.stock")` физически не читает ничего
+ * вне `products.stock`, поэтому срез по ветке точен. До 31.12.2026 подобласть
+ * тянула корень целиком, и карточка монеты везла 76 КБ строк паспорта и
+ * карточки монеты, из которых брала три ветки. Промах сканера здесь не
+ * страшнее прежнего: полный словарь всё равно догружается следом
+ * (`messages-provider.tsx`).
  */
 export function pickNamespaces(
   messages: MessageTree,
   namespaces: readonly string[],
 ): MessageTree {
+  const whole = new Set(namespaces.filter((ns) => !ns.includes(".")));
   const out: MessageTree = {};
-  for (const ns of namespaces) {
-    const root = ns.split(".")[0];
-    if (root in messages) out[root] = messages[root];
+  // короткие первыми: ветка, чей родитель уже взят, не пишется внутрь его копии
+  // (та копия — сам общий словарь, и запись в неё портила бы его)
+  const taken: string[] = [];
+  for (const ns of [...namespaces].sort((a, b) => a.length - b.length)) {
+    if (taken.some((t) => ns === t || ns.startsWith(t + "."))) continue;
+    taken.push(ns);
+    const path = ns.split(".");
+    const root = path[0];
+    if (!(root in messages)) continue;
+    if (whole.has(root)) {
+      out[root] = messages[root];
+      continue;
+    }
+    // ветка: копируем путь до неё, саму ветку — как есть
+    let src: unknown = messages;
+    let dst: MessageTree = out;
+    for (let i = 0; i < path.length; i++) {
+      if (!src || typeof src !== "object" || !(path[i] in (src as MessageTree))) break;
+      src = (src as MessageTree)[path[i]];
+      if (i === path.length - 1) {
+        dst[path[i]] = src;
+      } else {
+        const next = dst[path[i]];
+        if (!next || typeof next !== "object") dst[path[i]] = {};
+        dst = dst[path[i]] as MessageTree;
+      }
+    }
   }
   return out;
 }

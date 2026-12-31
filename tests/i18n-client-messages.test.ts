@@ -85,10 +85,30 @@ describe("pickNamespaces", () => {
     expect(pickNamespaces(messages, ["nope"])).toEqual({});
   });
 
-  it("подобласть тянет свою область целиком", () => {
+  it("подобласть отдаётся своей веткой, а не корнем целиком", () => {
     expect(pickNamespaces(messages, ["common.a11y"])).toEqual({
-      common: messages.common,
+      common: { a11y: messages.common.a11y },
     });
+  });
+
+  it("корень, названный хоть раз, уезжает целиком — и ветки рядом его не урезают", () => {
+    expect(pickNamespaces(messages, ["common.a11y", "common"])).toEqual({ common: messages.common });
+    expect(pickNamespaces(messages, ["common", "common.a11y"])).toEqual({ common: messages.common });
+  });
+
+  it("две ветки одного корня складываются, незнакомая ветка пропускается", () => {
+    const deep = { products: { sale: { a: "1" }, stock: { unit: { pcs: "шт." } }, heavy: { x: "y" } } };
+    expect(pickNamespaces(deep, ["products.sale", "products.stock.unit", "products.nope"])).toEqual({
+      products: { sale: { a: "1" }, stock: { unit: { pcs: "шт." } } },
+    });
+  });
+
+  it("ветка внутри уже взятой ветки общий словарь не трогает", () => {
+    const deep = { products: { stock: { unit: { pcs: "шт." }, low: "мало" } } };
+    const before = JSON.stringify(deep);
+    const got = pickNamespaces(deep, ["products.stock", "products.stock.unit"]);
+    expect(got).toEqual({ products: { stock: deep.products.stock } });
+    expect(JSON.stringify(deep)).toBe(before);
   });
 
   it("пустой список областей отдаёт пустой словарь, а не весь", () => {
@@ -108,7 +128,7 @@ describe("namespacesForPathname", () => {
 
   it("страница монеты получает свой набор, а не набор главной", () => {
     const ns = namespacesForPathname("/en/coin/taler")!;
-    // Набор несёт подобласти, а словарь режется по их корню — так в `pickNamespaces`.
+    // Набор несёт подобласти, а словарь режется по их веткам — так в `pickNamespaces`.
     expect(ns.map((n) => n.split(".")[0])).toContain("coinCard");
     expect(ns).toContain("common");
     expect(ns.map((n) => n.split(".")[0])).not.toContain("cabinetProducts");

@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { dexHref, dexUrlWithLang } from "@/lib/dex-link";
-import { SUPPORTED_LOCALES, localeRoot } from "@/lib/locales";
+import { existsSync, readFileSync } from "node:fs";
+import { DEX_LANGS, dexHref, dexLang, dexUrlWithLang } from "@/lib/dex-link";
+import { SUPPORTED_LOCALES } from "@/lib/locales";
 
 describe("dexHref", () => {
   it("передаёт обмену язык сайта как есть — у него те же локали", () => {
@@ -8,7 +9,7 @@ describe("dexHref", () => {
     expect(dexHref("ja")).toBe("/exchange/?lang=ja#/swap");
     expect(dexHref("zh-CN")).toBe("/exchange/?lang=zh-CN#/swap");
     for (const locale of SUPPORTED_LOCALES) {
-      expect(dexHref(locale)).toBe(`/exchange/?lang=${localeRoot(locale)}#/swap`);
+      expect(dexHref(locale)).toBe(`/exchange/?lang=${dexLang(locale)}#/swap`);
     }
   });
 
@@ -45,5 +46,27 @@ describe("dexUrlWithLang", () => {
     expect(dexUrlWithLang("https://trientes.org/exchange/?lang=ru&ref=card#/swap", "de")).toBe(
       "https://trientes.org/exchange/?lang=de&ref=card#/swap",
     );
+  });
+});
+
+describe("язык, которого у обмена нет", () => {
+  it("арабский и иврит уходят английским, а не молча русским умолчанием обмена", () => {
+    expect(dexHref("ar")).toBe("/exchange/?lang=en#/swap");
+    expect(dexHref("he")).toBe("/exchange/?lang=en#/swap");
+    expect(dexUrlWithLang("/exchange/#/swap/USDT-TAL", "he")).toBe("/exchange/?lang=en#/swap/USDT-TAL");
+  });
+  it("в готовом адресе вариант языка тоже уходит корнем", () => {
+    expect(dexUrlWithLang("/exchange/#/swap/USDT-TAL", "es-MX")).toBe("/exchange/?lang=es#/swap/USDT-TAL");
+  });
+  it("каждая локаль сайта даёт язык, который обмен знает", () => {
+    for (const locale of SUPPORTED_LOCALES) {
+      expect(DEX_LANGS as readonly string[]).toContain(dexLang(locale));
+    }
+  });
+  const theirs = "/home/dv/trientes-dex-ui/dex-ui/src/i18n/langs.ts";
+  it.skipIf(!existsSync(theirs))("копия списка совпадает с LANGS обмена", () => {
+    const m = /export const LANGS = \[([^\]]*)\]/.exec(readFileSync(theirs, "utf8"));
+    const list = m![1].split(",").map((x) => x.trim().replace(/^'|'$/g, "")).filter(Boolean);
+    expect([...DEX_LANGS]).toEqual(list);
   });
 });
