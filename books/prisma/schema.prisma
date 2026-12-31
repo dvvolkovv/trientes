@@ -63,6 +63,8 @@ model Tenant {
   /// Метод себестоимости монет. Запирается первой проведённой поправкой: иначе прошлые
   /// результаты пересчитались бы задним числом.
   cryptoMethod       CryptoCostMethod @default(FIFO)
+  /// Сквозной номер основного средства организации.
+  assetSeq           Int             @default(0)
   createdAt          DateTime        @default(now())
   updatedAt          DateTime        @updatedAt
   keys               ApiKey[]
@@ -83,6 +85,7 @@ model Tenant {
   shifts             CashShift[]
   bankStatements     BankStatement[]
   invoices           Invoice[]
+  fixedAssets        FixedAsset[]
 
   @@unique([source, externalId])
 }
@@ -773,4 +776,55 @@ model TenantRule {
   setAt    DateTime @default(now())
 
   @@unique([tenantId, key])
+}
+
+enum FixedAssetStatus {
+  ACTIVE
+  DISPOSED
+}
+
+/// Основное средство (шаг 7, слайс KN). Стоимость — в валюте учёта. Деньги двигают
+/// проводки: поступление (если не проведено счётом поставщика), амортизация, выбытие.
+model FixedAsset {
+  id                  String           @id @default(cuid())
+  tenantId            String
+  tenant              Tenant           @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  number              Int
+  name                String
+  inventoryNo         String?
+  acquiredOn          DateTime         @db.Date
+  inServiceOn         DateTime         @db.Date
+  cost                Decimal          @db.Decimal(38, 18)
+  salvage             Decimal          @default(0) @db.Decimal(38, 18)
+  lifeMonths          Int
+  /// Амортизация, накопленная до того, как средство попало в эту книгу (перенос остатков).
+  priorDepreciation   Decimal          @default(0) @db.Decimal(38, 18)
+  acquisitionEntryId  String?
+  status              FixedAssetStatus @default(ACTIVE)
+  disposedOn          DateTime?        @db.Date
+  disposalEntryId     String?
+  /// Досчитанная при выбытии амортизация (вошла в проводку выбытия).
+  disposalDepreciation Decimal?        @db.Decimal(38, 18)
+  disposalNote        String?
+  createdByName       String?
+  createdAt           DateTime         @default(now())
+  depreciations       AssetDepreciation[]
+
+  @@unique([tenantId, number])
+  @@index([tenantId, status])
+}
+
+/// Начисление амортизации за месяц: одна строка на средство и месяц — повтор не дублирует.
+model AssetDepreciation {
+  id       String     @id @default(cuid())
+  assetId  String
+  asset    FixedAsset @relation(fields: [assetId], references: [id], onDelete: Cascade)
+  tenantId String
+  month    String
+  amount   Decimal    @db.Decimal(38, 18)
+  entryId  String
+  at       DateTime   @default(now())
+
+  @@unique([assetId, month])
+  @@index([tenantId, month])
 }

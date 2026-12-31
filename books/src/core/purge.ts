@@ -8,6 +8,7 @@ import type { Prisma, PrismaClient } from "@prisma/client";
 export async function purgeTenants(db: PrismaClient | Prisma.TransactionClient, where: Prisma.TenantWhereInput) {
   const ids = (await db.tenant.findMany({ where, select: { id: true } })).map((t) => t.id);
   if (!ids.length) return 0;
+  await db.fixedAsset.deleteMany({ where: { tenantId: { in: ids } } });
   await db.line.deleteMany({ where: { tenantId: { in: ids } } });
   await db.entry.deleteMany({ where: { tenantId: { in: ids }, reversesId: { not: null } } });
   await db.entry.deleteMany({ where: { tenantId: { in: ids } } });
