@@ -2916,7 +2916,7 @@
     },
     "launch": {
       "title": "Lancement de l’entreprise",
-      "subtitle": "Sept étapes, et seulement celles dont votre entreprise a besoin. Rien ici n’est un formulaire séparé : chaque étape vous mène à la page où ce travail est déjà fait.",
+      "subtitle": "Uniquement les étapes dont votre entreprise a besoin. Ici, rien n’est un formulaire séparé : chaque étape vous mène à la page où ce travail est déjà effectué.",
       "heading": "Lancement",
       "progress": "{done} sur {total}",
       "open": "Continuer le lancement",
@@ -2931,6 +2931,7 @@
         "items": "Biens, services, cours",
         "marketing": "Marketing",
         "payments": "Acceptation des paiements",
+        "books": "Comptabilité",
         "publish": "Publication"
       },
       "todoHint": {
@@ -2940,6 +2941,7 @@
         "items": "Créez le premier passeport avec son prix — c’est ce que la vitrine affiche.",
         "marketing": "Une promo, une bannière sur la fiche ou un taux de cashback.",
         "payments": "Connectez le lien de paiement pour que le bouton Payer apparaisse sur la fiche.",
+        "books": "Connectez Trientes Books pour tenir la comptabilité dans un service de comptabilité séparé.",
         "publish": "Envoyez la demande une fois que la fiche est prête."
       },
       "doneHint": {
@@ -2949,6 +2951,7 @@
         "items": "Il y a quelque chose à vendre et c’est disponible.",
         "marketing": "Le marketing a été lancé.",
         "payments": "Les paiements sont acceptés.",
+        "books": "Trientes Books est connecté.",
         "publish": "L’entreprise est sur la vitrine."
       },
       "waiting": {
@@ -9129,7 +9132,8 @@
       "WRITE_OFF_REJECTED": "Acte de dépréciation rejeté",
       "SHOP_GROUP_SAVED": "Groupe de la boutique enregistré",
       "SHOP_GROUP_DELETED": "Groupe de la boutique supprimé",
-      "LEDGER_EXPORT_SETTINGS_SET": "Paramètres d’export Xero ou QuickBooks modifiés"
+      "LEDGER_EXPORT_SETTINGS_SET": "Paramètres d’export Xero ou QuickBooks modifiés",
+      "BOOKS_CONNECTED": "Trientes Books connecté"
     },
     "platformActor": "Décision Trientes"
   },
@@ -14310,6 +14314,26 @@
         "registration_missing": "Le fichier identifie l’entreprise par son numéro d’immatriculation ou son numéro fiscal : ajoutez‑en un dans la fiche de l’entreprise.",
         "nothing_to_export": "Il n’y a aucune écriture en devise comptable sur cette période — il n’y a rien à exporter."
       }
+    },
+    "books": {
+      "heading": "Trientes Books",
+      "hint": "Un service de comptabilité séparé : les écritures de ce journal y arrivent toutes les heures, et il affiche le journal, la balance de vérification, le compte de résultat et le bilan. Vous l’ouvrez à partir d’ici, sans second mot de passe.",
+      "offer": "Connectez le service pour tenir aussi votre comptabilité là‑bas. Il est gratuit pour l’instant ; le journal ici continue de fonctionner comme avant.",
+      "connect": "Connecter Trientes Books",
+      "connecting": "Connexion…",
+      "connected": "Connecté {when}.",
+      "syncNote": "Les écritures arrivent chaque heure, et chaque exécution vérifie les soldes des comptes par rapport à ce journal.",
+      "needCurrency": "Les écritures commenceront à arriver une fois que vous aurez indiqué la devise de comptabilité ci‑dessus.",
+      "open": "Ouvrir les livres",
+      "askOwner": "Trientes Books n’est pas connecté. Il est connecté par la personne autorisée à modifier la devise de comptabilité.",
+      "error": {
+        "unauth": "Connectez‑vous à nouveau.",
+        "forbidden": "Vous ne pouvez pas connecter le service : cela nécessite le droit de modifier les paramètres fiscaux.",
+        "not_configured": "Le service de comptabilité n’est pas accessible depuis le site pour le moment.",
+        "service_error": "Le service de comptabilité n’a pas répondu. Réessayez dans une minute.",
+        "not_connected": "Trientes Books n’est pas encore connecté.",
+        "suspended": "Les livres de cette entreprise sont suspendus. Écrivez au support."
+      }
     }
   },
   "employment": {
@@ -15451,6 +15475,12 @@
         "s3": "Prenez le code depuis la page de paiements et placez-le dans le champ «bind» du lien de la boutique.",
         "s4": "Collez le numéro de lien dans la page des paiements.",
         "s5": "Testez le bouton sur votre propre fiche comme le verrait un acheteur."
+      },
+      "launch-books": {
+        "why": "Facultatif : les écritures de votre journal vont aussi dans Trientes Books, un service de comptabilité séparé avec ses propres rapports.",
+        "s1": "Indiquez la devise de comptabilité dans la section comptabilité.",
+        "s2": "Appuyez sur « Connecter Trientes Books » à cet endroit.",
+        "s3": "Ouvrez les livres — pas de second mot de passe : le site vous connecte."
       },
       "launch-publish": {
         "why": "Dernière étape : votre fiche devient publique et vos points apparaissent sur la carte.",

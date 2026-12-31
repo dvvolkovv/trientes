@@ -19,7 +19,7 @@
  *   касса это или банк, а банк — честное умолчание для фиатной стороны вывода.
  */
 import type { JournalDoc, AccountTotal } from "@/lib/accounting/journal";
-import type { LedgerAccount } from "@/lib/accounting/accounts";
+import type { LedgerAccount, LedgerDocKind } from "@/lib/accounting/accounts";
 
 /** Счёт журнала → ключ универсального плана сервиса. Деньги — денежными счетами. */
 export const BOOKS_ACCOUNT_KEY: Record<Exclude<LedgerAccount, "cash" | "cryptoAssets">, string> = {
@@ -72,6 +72,8 @@ export type MapCtx = {
   bankId: string | null;
   /** Кошелёк монеты по коду монеты. */
   walletOf: (coin: string) => string | null;
+  /** Язык учёта организации: на нём пишется описание проводки. */
+  locale?: string;
 };
 
 export const externalIdOf = (doc: Pick<JournalDoc, "id">) => `hj:${doc.id}`;
@@ -99,6 +101,33 @@ export function coinsOf(doc: JournalDoc): string[] {
 
 export function needsBank(doc: JournalDoc): boolean {
   return doc.postings.some((p) => p.debit === "cash" || p.credit === "cash");
+}
+
+/**
+ * Описание проводки словами на языке учёта организации (слайс KG): в панели клиента
+ * код `SALE_CANCEL № 3` читался бы как служебная запись. Описание входит в отпечаток тела,
+ * поэтому язык берётся у организации и не меняется от прогона к прогону.
+ */
+const MEMO: Record<LedgerDocKind, { en: string; ru: string }> = {
+  SALE: { en: "Sale", ru: "Продажа" },
+  SALE_CANCEL: { en: "Sale cancelled", ru: "Отмена продажи" },
+  STOCK_IN: { en: "Stock received", ru: "Приход товара" },
+  STOCK_OUT: { en: "Stock issued", ru: "Расход товара" },
+  STOCK_ADJUST: { en: "Stock adjustment", ru: "Поправка остатка" },
+  STOCK_TRANSFER: { en: "Stock transfer", ru: "Перемещение товара" },
+  CRYPTO_RECEIPT: { en: "Coin received", ru: "Поступление монеты" },
+  CRYPTO_CONVERSION: { en: "Coin converted", ru: "Конвертация монеты" },
+  CRYPTO_WITHDRAWAL: { en: "Coin withdrawn", ru: "Вывод монеты" },
+  CERT_ISSUE: { en: "Gift certificate sold", ru: "Продажа подарочного сертификата" },
+  CERT_CANCEL: { en: "Gift certificate cancelled", ru: "Отмена подарочного сертификата" },
+  WRITE_OFF: { en: "Write-off", ru: "Списание" },
+  WRITE_OFF_RETURN: { en: "Return to supplier", ru: "Возврат поставщику" },
+};
+
+export function memoOf(kind: LedgerDocKind, number: string, locale: string): string {
+  const w = MEMO[kind];
+  const word = w ? (locale === "ru" ? w.ru : w.en) : kind;
+  return number ? `${word} № ${number.replace(/^№\s*/, "")}` : word;
 }
 
 export function mapDoc(doc: JournalDoc, ctx: MapCtx): BooksEntryBody | { skip: MapSkip } {
@@ -140,7 +169,7 @@ export function mapDoc(doc: JournalDoc, ctx: MapCtx): BooksEntryBody | { skip: M
 
   return {
     date: doc.at.toISOString().slice(0, 10),
-    memo: `${doc.kind} ${doc.number}`.slice(0, 500),
+    memo: memoOf(doc.kind, doc.number, ctx.locale ?? "en").slice(0, 500),
     externalId: externalIdOf(doc),
     docRef: { kind: doc.kind, id: doc.id },
     lines,

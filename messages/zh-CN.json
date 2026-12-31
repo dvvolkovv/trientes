@@ -2916,7 +2916,7 @@
     },
     "launch": {
       "title": "启动业务",
-      "subtitle": "七个步骤，只包含你公司需要的部分。这里没有单独的表单：每个步骤都会带你进入相应页面，在那里工作已经完成。",
+      "subtitle": "只保留贵公司需要的步骤。这里没有单独的表单：每一步都会带您进入已经完成相关工作的页面。",
       "heading": "启动",
       "progress": "{done} / {total}",
       "open": "继续启动流程",
@@ -2931,6 +2931,7 @@
         "items": "商品、服务、课程",
         "marketing": "营销",
         "payments": "接受支付",
+        "books": "会计",
         "publish": "发布"
       },
       "todoHint": {
@@ -2940,6 +2941,7 @@
         "items": "创建第一个带价格的“通行证”——展示柜会展示它。",
         "marketing": "一个促销活动、卡片上的横幅或返现比例。",
         "payments": "连接支付链接，这样卡片上就会出现“支付”按钮。",
+        "books": "连接 Trientes Books，将账务记在一个独立的会计服务中。",
         "publish": "卡片准备好后提交申请。"
       },
       "doneHint": {
@@ -2949,6 +2951,7 @@
         "items": "已有可售内容并且可用。",
         "marketing": "营销已启动。",
         "payments": "支付已在接受中。",
+        "books": "Trientes Books 已连接。",
         "publish": "公司已在展示柜中。"
       },
       "waiting": {
@@ -9129,7 +9132,8 @@
       "WRITE_OFF_REJECTED": "报废单已被驳回",
       "SHOP_GROUP_SAVED": "店铺分组已保存",
       "SHOP_GROUP_DELETED": "店铺分组已删除",
-      "LEDGER_EXPORT_SETTINGS_SET": "Xero 或 QuickBooks 导出设置已更改"
+      "LEDGER_EXPORT_SETTINGS_SET": "Xero 或 QuickBooks 导出设置已更改",
+      "BOOKS_CONNECTED": "已连接 Trientes Books"
     },
     "platformActor": "Trientes 决策"
   },
@@ -14310,6 +14314,26 @@
         "registration_missing": "文件需要以公司注册号或税号标识公司：请在公司卡片中添加其中之一。",
         "nothing_to_export": "在该期间内没有会计记账本位币的分录——没有可导出的内容。"
       }
+    },
+    "books": {
+      "heading": "Trientes Books",
+      "hint": "一个独立的会计服务：本流水账中的分录每小时会传送到那里，它会展示流水账、试算平衡表、损益表和资产负债表。您可以从这里打开它，无需第二个密码。",
+      "offer": "连接该服务，把账也记在那里。当前免费；此处的流水账将照常工作。",
+      "connect": "连接 Trientes Books",
+      "connecting": "正在连接…",
+      "connected": "已于 {when} 连接。",
+      "syncNote": "分录每小时传送一次，每次运行都会将账户余额与此流水账进行核对。",
+      "needCurrency": "在您在上方指定会计记账币种后，分录才会开始传送。",
+      "open": "打开账簿",
+      "askOwner": "Trientes Books 尚未连接。只有可以更改会计记账币种的人才能连接它。",
+      "error": {
+        "unauth": "请重新登录。",
+        "forbidden": "您无法连接该服务：这需要有权更改税务设置。",
+        "not_configured": "目前无法从本站访问该会计服务。",
+        "service_error": "会计服务未响应。请一分钟后重试。",
+        "not_connected": "Trientes Books 还未连接。",
+        "suspended": "此企业的账簿已被暂停。请联系支持。"
+      }
     }
   },
   "employment": {
@@ -15451,6 +15475,12 @@
         "s3": "从支付页面获取代码，并将其填入商店链接的«绑定»字段。",
         "s4": "把链接编号粘贴到支付页面。",
         "s5": "以买家的视角，在你自己的卡片上检查该按钮。"
+      },
+      "launch-books": {
+        "why": "可选：您的流水账分录也会进入 Trientes Books，这是一个带有自有报表的独立会计服务。",
+        "s1": "在会计部分指定会计记账币种。",
+        "s2": "在那里点击「连接 Trientes Books」。",
+        "s3": "打开账簿——无需第二个密码：本站会为您完成登录。"
       },
       "launch-publish": {
         "why": "最后一步：你的卡片将公开，你的点位将显示在地图上。",

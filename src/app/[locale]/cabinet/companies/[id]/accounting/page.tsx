@@ -22,6 +22,7 @@ import { OFFER_CURRENCIES } from "@/lib/products/offers-rules";
 import { accountingEnabled } from "@/lib/accounting/gate";
 import { ReportPeriodForm } from "@/components/reports/period-form";
 import { AccountingCurrencyPanel } from "@/components/accounting/currency-panel";
+import { BooksPanel } from "@/components/accounting/books-panel";
 import { AccountingPeriodPanel } from "@/components/accounting/period-panel";
 import { readPeriods } from "@/lib/accounting/periods-read";
 import { CabinetBackButton } from "@/components/cabinet/back-button";
@@ -160,6 +161,16 @@ export default async function CompanyAccountingPage({
           {t("truncated")}
         </p>
       ) : null}
+
+      <BooksPanel
+        companyId={company.id}
+        locale={locale}
+        connectedAt={company.booksConnectedAt ? when(company.booksConnectedAt) : null}
+        canConnect={canTax}
+        canEnter
+        hasCurrency={!!accountingCurrency}
+        reason={one("books")}
+      />
 
       <AccountingCurrencyPanel
         companyId={company.id}

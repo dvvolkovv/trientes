@@ -1,0 +1,344 @@
+import { createHash, randomBytes } from "node:crypto";
+import type { FastifyInstance, FastifyReply, FastifyRequest } from "fastify";
+import type { PanelSession, PrismaClient, Tenant } from "@prisma/client";
+import { audit, type Actor } from "../audit.js";
+import { trialBalance, unitBalances } from "../core/routes.js";
+import { fiatDecimals } from "../core/units.js";
+import { dateParam, formatAmount, formatDate, monthStartOf, panelLocale, ymd, type PanelLocale } from "./format.js";
+import { h, page, raw, type Html, type PageCtx } from "./html.js";
+import { actionLabel, t } from "./i18n.js";
+import { balanceSheet, csv, profitAndLoss, type ReportBlock, type TBRow } from "./reports.js";
+
+// Панель клиента (шаг 4). Входа по паролю нет: платформа своим ключом выдаёт одноразовую
+// ссылку тому, кого опознала сама, и называет его права (`VIEW` — смотреть, `EDIT` —
+// ещё и выгружать). Ссылка живёт две минуты, сеанс — восемь часов без продления.
+
+export const PANEL_LINK_TTL_MS = 2 * 60_000;
+export const PANEL_SESSION_TTL_MS = 8 * 3600_000;
+const COOKIE = "tb_panel";
+const PAGE = 50;
+
+export const panelHash = (raw: string) => createHash("sha256").update(raw).digest("hex");
+export const newPanelToken = () => randomBytes(32).toString("base64url");
+const TOKEN_RE = /^[A-Za-z0-9_-]{43}$/;
+
+function cookieOf(req: FastifyRequest): string | null {
+  for (const part of (req.headers.cookie ?? "").split(";")) {
+    const [k, ...v] = part.trim().split("=");
+    if (k === COOKIE) { const val = v.join("="); return TOKEN_RE.test(val) ? val : null; }
+  }
+  return null;
+}
+
+/** Язык, когда сеанса нет: по заголовку браузера, иначе английский. */
+function askedLocale(req: FastifyRequest): PanelLocale {
+  return /^\s*ru\b/i.test(String(req.headers["accept-language"] ?? "")) ? "ru" : "en";
+}
+
+type Sess = PanelSession & { tenant: Tenant };
+
+export function registerPanel(app: FastifyInstance, { db, base }: { db: PrismaClient; base: string }) {
+  const path = (sub = "") => `${base}/panel/${sub}`;
+  const cookiePath = `${base}/panel`;
+
+  function send(reply: FastifyReply, status: number, html: string) {
+    return reply.code(status)
+      .header("content-type", "text/html; charset=utf-8")
+      .header("cache-control", "no-store")
+      .header("x-frame-options", "DENY")
+      .header("referrer-policy", "no-referrer")
+      .header("content-security-policy", "default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'")
+      .send(html);
+  }
+  const ctxOf = (s: Sess): PageCtx => ({ base, locale: panelLocale(s.locale), tenantName: s.tenant.name, userName: s.userName, role: s.role });
+  const actorOf = (s: Sess): Actor => ({ kind: "PANEL_USER", id: s.userRef });
+
+  function notice(reply: FastifyReply, status: number, locale: PanelLocale, title: "enter_failed_title" | "session_gone_title", text: "enter_failed" | "session_gone" | "suspended") {
+    return send(reply, status, page({ base, locale }, t(locale, title), h`<p>${t(locale, text)}</p><p><a class="btn" href="/">${t(locale, "back_to_trientes")}</a></p>`));
+  }
+
+  async function session(req: FastifyRequest, reply: FastifyReply): Promise<Sess | null> {
+    const tok = cookieOf(req);
+    const s = tok ? await db.panelSession.findUnique({ where: { hash: panelHash(tok) }, include: { tenant: true } }) : null;
+    if (!s || s.endedAt || s.expiresAt.getTime() <= Date.now()) {
+      notice(reply, 401, s ? panelLocale(s.locale) : askedLocale(req), "session_gone_title", "session_gone");
+      return null;
+    }
+    if (s.tenant.status !== "ACTIVE") { notice(reply, 403, panelLocale(s.locale), "session_gone_title", "suspended"); return null; }
+    return s;
+  }
+
+  // ── Вход по одноразовой ссылке ───────────────────────────────────────────
+  app.get<{ Querystring: { t?: string } }>("/panel/enter", async (req, reply) => {
+    const tok = req.query.t ?? "";
+    if (!TOKEN_RE.test(tok)) return notice(reply, 400, askedLocale(req), "enter_failed_title", "enter_failed");
+    const hash = panelHash(tok);
+    const link = await db.panelLink.findUnique({ where: { hash }, include: { tenant: true } });
+    const L = link ? panelLocale(link.locale) : askedLocale(req);
+    // Гасим условно: два перехода по одной ссылке — один сеанс.
+    const used = link
+      ? await db.panelLink.updateMany({ where: { id: link.id, usedAt: null, expiresAt: { gt: new Date() } }, data: { usedAt: new Date() } })
+      : { count: 0 };
+    if (!link || used.count === 0) return notice(reply, 410, L, "enter_failed_title", "enter_failed");
+    if (link.tenant.status !== "ACTIVE") return notice(reply, 403, L, "enter_failed_title", "suspended");
+    const raw = newPanelToken();
+    await db.panelSession.create({
+      data: {
+        tenantId: link.tenantId, hash: panelHash(raw), userRef: link.userRef, userName: link.userName,
+        role: link.role, locale: link.locale, expiresAt: new Date(Date.now() + PANEL_SESSION_TTL_MS),
+      },
+    });
+    await audit(db, { kind: "PANEL_USER", id: link.userRef }, "PANEL_ENTERED", link.tenantId, { name: link.userName, role: link.role });
+    return reply
+      .header("set-cookie", `${COOKIE}=${raw}; Path=${cookiePath}; HttpOnly; Secure; SameSite=Lax; Max-Age=${PANEL_SESSION_TTL_MS / 1000}`)
+      .header("cache-control", "no-store")
+      .redirect(path(), 303);
+  });
+
+  app.post("/panel/logout", async (req, reply) => {
+    const tok = cookieOf(req);
+    if (tok) await db.panelSession.updateMany({ where: { hash: panelHash(tok), endedAt: null }, data: { endedAt: new Date() } });
+    return reply
+      .header("set-cookie", `${COOKIE}=; Path=${cookiePath}; HttpOnly; Secure; SameSite=Lax; Max-Age=0`)
+      .header("cache-control", "no-store")
+      .redirect(path("bye"), 303);
+  });
+
+  app.get("/panel", async (_req, reply) => reply.redirect(path(), 308));
+
+  app.get("/panel/bye", async (_req, reply) =>
+    send(reply, 200, page({ base, locale: "en" }, "Trientes Books", h`<p><a class="btn" href="/">${t("en", "back_to_trientes")}</a></p>`)));
+
+  // ── Общие кусочки ────────────────────────────────────────────────────────
+  const dpOf = (tenant: Tenant) => (tenant.baseCurrency ? fiatDecimals(tenant.baseCurrency) : 2);
+  const money = (s: Sess, v: string) => formatAmount(v, panelLocale(s.locale), dpOf(s.tenant));
+
+  function periodForm(s: Sess, action: string, from: string, to: string, single = false): Html {
+    const L = panelLocale(s.locale);
+    return single
+      ? h`<form class="f" method="get" action="${path(action)}"><label>${t(L, "at")}<input type="date" name="at" value="${to}"></label><button type="submit">${t(L, "show")}</button></form>`
+      : h`<form class="f" method="get" action="${path(action)}"><label>${t(L, "from")}<input type="date" name="from" value="${from}"></label><label>${t(L, "to")}<input type="date" name="to" value="${to}"></label><button type="submit">${t(L, "show")}</button></form>`;
+  }
+
+  function range(q: { from?: unknown; to?: unknown }) {
+    const now = new Date();
+    let from = dateParam(q.from, monthStartOf(now));
+    let to = dateParam(q.to, ymd(now));
+    if (from > to) [from, to] = [to, from];
+    return { from, to };
+  }
+
+  async function tb(s: Sess, from: string, to: string): Promise<TBRow[]> {
+    return (await trialBalance(db, s.tenantId, from, to)).accounts as TBRow[];
+  }
+
+  function reportTable(s: Sess, title: string, b: ReportBlock): Html {
+    const L = panelLocale(s.locale);
+    return h`<h2>${title}</h2><div class="scroll"><table><thead><tr><th>${t(L, "col_code")}</th><th>${t(L, "col_name")}</th><th class="n">${t(L, "col_amount")}</th></tr></thead><tbody>
+${b.lines.map((l) => h`<tr><td>${l.code}</td><td>${l.name}</td><td class="n">${money(s, l.amount)}</td></tr>`)}
+<tr class="total"><td></td><td>${t(L, "totals")}</td><td class="n">${money(s, b.total)}</td></tr></tbody></table></div>`;
+  }
+
+  type EntryRow = Awaited<ReturnType<typeof loadEntries>>[number];
+  async function loadEntries(tenantId: string, where: { before?: number; id?: string }, take: number) {
+    return db.entry.findMany({
+      where: { tenantId, ...(where.id ? { id: where.id } : {}), ...(where.before ? { number: { lt: where.before } } : {}) },
+      orderBy: { number: "desc" }, take,
+      include: {
+        lines: { orderBy: { n: "asc" }, include: { account: { select: { code: true, name: true } } } },
+        reverses: { select: { number: true } },
+        reversedBy: { select: { id: true } },
+      },
+    });
+  }
+
+  function entryBlock(s: Sess, e: EntryRow, link: boolean): Html {
+    const L = panelLocale(s.locale);
+    const ref = (e.docRef as { id?: string } | null)?.id ?? (e.externalId?.startsWith("hj:") ? e.externalId.slice(3) : null);
+    const head = link ? h`<a href="${path(`entries/${e.id}`)}">№ ${e.number}</a>` : h`№ ${e.number}`;
+    return h`<div class="card"><div><b>${head}</b> · ${formatDate(ymd(e.date), L)} · ${e.memo ?? ""}</div>
+<div class="muted">${e.reverses ? h`${t(L, "storno_of", { n: e.reverses.number })} · ` : ""}${e.reversedBy ? h`${t(L, "reversed_by")} · ` : ""}${ref ? t(L, "source_doc", { id: ref }) : ""}</div>
+<div class="scroll"><table><thead><tr><th>${t(L, "col_account")}</th><th class="n">${t(L, "col_debit")}</th><th class="n">${t(L, "col_credit")}</th><th class="n">${t(L, "col_amount")}</th></tr></thead><tbody>
+${e.lines.map((l) => {
+  const v = money(s, l.baseAmount.toString());
+  const unitAmt = l.unit !== s.tenant.baseCurrency ? `${formatAmount(l.amount.toString(), L, 0)} ${l.unit}` : "";
+  return h`<tr><td>${l.account.code} ${l.account.name}${l.memo ? h`<div class="muted">${l.memo}</div>` : ""}</td><td class="n">${l.side === "D" ? v : ""}</td><td class="n">${l.side === "C" ? v : ""}</td><td class="n">${unitAmt}</td></tr>`;
+})}</tbody></table></div></div>`;
+  }
+
+  // ── Сводка ───────────────────────────────────────────────────────────────
+  app.get("/panel/", async (req, reply) => {
+    const s = await session(req, reply); if (!s) return;
+    const L = panelLocale(s.locale);
+    const now = new Date();
+    const pl = profitAndLoss(await tb(s, monthStartOf(now), ymd(now)));
+    const moneyRows = await db.moneyAccount.findMany({ where: { tenantId: s.tenantId, archivedAt: null }, orderBy: { createdAt: "asc" } });
+    const bal = await unitBalances(db, moneyRows.map((m) => m.accountId));
+    const recent = await loadEntries(s.tenantId, {}, 5);
+    const count = await db.entry.count({ where: { tenantId: s.tenantId } });
+    const cur = s.tenant.baseCurrency;
+    const body = h`
+<p class="muted">${cur ? t(L, "base_currency", { cur }) : t(L, "no_base")} · ${t(L, "entries_count", { n: count })}</p>
+<p class="muted">${t(L, "readonly_note")}</p>
+<h2>${t(L, "month_to_date")}</h2>
+<div class="grid">
+<div class="tile"><div class="muted">${t(L, "income")}</div><div class="v">${money(s, pl.income.total)}</div></div>
+<div class="tile"><div class="muted">${t(L, "expenses")}</div><div class="v">${money(s, pl.expense.total)}</div></div>
+<div class="tile"><div class="muted">${t(L, "result")}</div><div class="v">${money(s, pl.result)}</div></div>
+</div>
+<h2>${t(L, "money")}</h2>
+${moneyRows.length
+  ? h`<div class="grid">${moneyRows.map((m) => {
+      const v = (bal.get(m.accountId) ?? 0).toString();
+      const shown = m.unit === cur ? money(s, v) : formatAmount(v, L, 0);
+      return h`<div class="tile"><div class="muted">${m.name}</div><div class="v">${shown} ${m.unit}</div></div>`;
+    })}</div>`
+  : h`<p class="muted">${t(L, "money_none")}</p>`}
+<h2>${t(L, "recent")}</h2>
+${recent.length ? recent.map((e) => entryBlock(s, e, true)) : h`<p class="muted">${t(L, "entries_none")}</p>`}
+${recent.length ? h`<p><a class="btn ghost" href="${path("journal")}">${t(L, "all_entries")}</a></p>` : ""}`;
+    return send(reply, 200, page(ctxOf(s), t(L, "nav_summary"), body, "summary"));
+  });
+
+  // ── Журнал ───────────────────────────────────────────────────────────────
+  app.get<{ Querystring: { before?: string } }>("/panel/journal", async (req, reply) => {
+    const s = await session(req, reply); if (!s) return;
+    const L = panelLocale(s.locale);
+    const before = /^\d{1,9}$/.test(req.query.before ?? "") ? Number(req.query.before) : undefined;
+    const rows = await loadEntries(s.tenantId, { before }, PAGE);
+    const body = h`${rows.length ? rows.map((e) => entryBlock(s, e, true)) : h`<p class="muted">${t(L, "entries_none")}</p>`}
+${rows.length === PAGE ? h`<p><a class="btn ghost" href="${path(`journal?before=${rows[rows.length - 1].number}`)}">${t(L, "older")}</a></p>` : ""}`;
+    return send(reply, 200, page(ctxOf(s), t(L, "nav_journal"), body, "journal"));
+  });
+
+  app.get<{ Params: { id: string } }>("/panel/entries/:id", async (req, reply) => {
+    const s = await session(req, reply); if (!s) return;
+    const L = panelLocale(s.locale);
+    const [e] = await loadEntries(s.tenantId, { id: req.params.id }, 1);
+    if (!e) return send(reply, 404, page(ctxOf(s), t(L, "not_found"), h``, "journal"));
+    return send(reply, 200, page(ctxOf(s), `№ ${e.number}`, entryBlock(s, e, false), "journal"));
+  });
+
+  // ── План счетов ──────────────────────────────────────────────────────────
+  app.get("/panel/accounts", async (req, reply) => {
+    const s = await session(req, reply); if (!s) return;
+    const L = panelLocale(s.locale);
+    const rows = await db.account.findMany({ where: { tenantId: s.tenantId }, orderBy: { code: "asc" } });
+    const body = h`<div class="scroll"><table><thead><tr><th>${t(L, "col_code")}</th><th>${t(L, "col_name")}</th><th>${t(L, "col_type")}</th></tr></thead><tbody>
+${rows.map((a) => h`<tr${a.postable ? "" : raw(' class="group"')}><td>${a.code}</td><td>${a.name}${a.unit ? ` · ${a.unit}` : ""}</td><td>${t(L, `type_${a.type}` as "type_ASSET")}${a.postable ? "" : ` · ${t(L, "group")}`}</td></tr>`)}
+</tbody></table></div>`;
+    return send(reply, 200, page(ctxOf(s), t(L, "nav_accounts"), body, "accounts"));
+  });
+
+  // ── Отчёты ───────────────────────────────────────────────────────────────
+  app.get<{ Querystring: { from?: string; to?: string } }>("/panel/reports/trial-balance", async (req, reply) => {
+    const s = await session(req, reply); if (!s) return;
+    const L = panelLocale(s.locale);
+    const { from, to } = range(req.query);
+    const r = await trialBalance(db, s.tenantId, from, to);
+    const body = h`${periodForm(s, "reports/trial-balance", from, to)}
+<div class="scroll"><table><thead><tr><th>${t(L, "col_code")}</th><th>${t(L, "col_name")}</th><th class="n">${t(L, "col_opening")}</th><th class="n">${t(L, "col_debit")}</th><th class="n">${t(L, "col_credit")}</th><th class="n">${t(L, "col_closing")}</th></tr></thead><tbody>
+${(r.accounts as TBRow[]).filter((a) => a.postable || a.opening !== "0" || a.debit !== "0" || a.credit !== "0").map((a) => h`<tr${a.postable ? "" : raw(' class="group"')}><td>${a.code}</td><td>${a.name}</td><td class="n">${money(s, a.opening)}</td><td class="n">${money(s, a.debit)}</td><td class="n">${money(s, a.credit)}</td><td class="n">${money(s, a.closing)}</td></tr>`)}
+<tr class="total"><td></td><td>${t(L, "totals")}</td><td></td><td class="n">${money(s, r.totals.debit)}</td><td class="n">${money(s, r.totals.credit)}</td><td></td></tr>
+</tbody></table></div>`;
+    return send(reply, 200, page(ctxOf(s), t(L, "nav_tb"), body, "tb"));
+  });
+
+  app.get<{ Querystring: { from?: string; to?: string } }>("/panel/reports/pnl", async (req, reply) => {
+    const s = await session(req, reply); if (!s) return;
+    const L = panelLocale(s.locale);
+    const { from, to } = range(req.query);
+    const pl = profitAndLoss(await tb(s, from, to));
+    const body = h`${periodForm(s, "reports/pnl", from, to)}
+${reportTable(s, t(L, "income"), pl.income)}${reportTable(s, t(L, "expenses"), pl.expense)}
+<div class="card"><b>${t(L, "pnl_result")}: ${money(s, pl.result)}</b></div>`;
+    return send(reply, 200, page(ctxOf(s), t(L, "nav_pnl"), body, "pnl"));
+  });
+
+  app.get<{ Querystring: { at?: string } }>("/panel/reports/balance", async (req, reply) => {
+    const s = await session(req, reply); if (!s) return;
+    const L = panelLocale(s.locale);
+    const at = dateParam(req.query.at, ymd(new Date()));
+    const b = balanceSheet(await tb(s, at, at));
+    const body = h`${periodForm(s, "reports/balance", at, at, true)}
+${reportTable(s, t(L, "assets"), b.assets)}${reportTable(s, t(L, "liabilities"), b.liabilities)}${reportTable(s, t(L, "equity"), b.equity)}
+<div class="card"><div>${t(L, "unclosed_result")}: <b>${money(s, b.result)}</b></div>
+<div>${t(L, "liabilities")} + ${t(L, "equity")}: <b>${money(s, b.totalRight)}</b></div>
+<div class="${b.balanced ? "ok" : "bad"}">${t(L, b.balanced ? "balanced" : "not_balanced")}</div></div>`;
+    return send(reply, 200, page(ctxOf(s), t(L, "nav_balance"), body, "balance"));
+  });
+
+  // ── Выгрузки ─────────────────────────────────────────────────────────────
+  app.get<{ Querystring: { from?: string; to?: string } }>("/panel/exports", async (req, reply) => {
+    const s = await session(req, reply); if (!s) return;
+    const L = panelLocale(s.locale);
+    const { from, to } = range(req.query);
+    const q = `from=${from}&to=${to}`;
+    const body = s.role === "EDIT"
+      ? h`<p class="muted">${t(L, "exports_intro")}</p>${periodForm(s, "exports", from, to)}
+<p><a class="btn" href="${path(`exports/journal.csv?${q}`)}">${t(L, "export_journal")}</a></p>
+<p><a class="btn" href="${path(`exports/trial-balance.csv?${q}`)}">${t(L, "export_tb")}</a></p>
+<p class="muted">${t(L, "exports_more")}</p>`
+      : h`<p>${t(L, "export_forbidden")}</p><p class="muted">${t(L, "exports_more")}</p>`;
+    return send(reply, 200, page(ctxOf(s), t(L, "nav_exports"), body, "exports"));
+  });
+
+  async function exportGuard(req: FastifyRequest, reply: FastifyReply): Promise<Sess | null> {
+    const s = await session(req, reply); if (!s) return null;
+    if (s.role !== "EDIT") {
+      const L = panelLocale(s.locale);
+      send(reply, 403, page(ctxOf(s), t(L, "nav_exports"), h`<p>${t(L, "export_forbidden")}</p>`, "exports"));
+      return null;
+    }
+    return s;
+  }
+  function file(reply: FastifyReply, name: string, body: string) {
+    return reply.header("content-type", "text/csv; charset=utf-8")
+      .header("content-disposition", `attachment; filename="${name}"`)
+      .header("cache-control", "no-store").send(body);
+  }
+  const slug = (s: string) => s.normalize("NFKD").replace(/[^\w-]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 40) || "books";
+
+  app.get<{ Querystring: { from?: string; to?: string } }>("/panel/exports/journal.csv", async (req, reply) => {
+    const s = await exportGuard(req, reply); if (!s) return;
+    const { from, to } = range(req.query);
+    const lines = await db.line.findMany({
+      where: { tenantId: s.tenantId, date: { gte: new Date(from), lte: new Date(to) } },
+      orderBy: [{ entry: { number: "asc" } }, { n: "asc" }], take: 50_000,
+      include: { account: { select: { code: true, name: true } }, entry: { select: { number: true, memo: true, externalId: true, reversesId: true } } },
+    });
+    await audit(db, actorOf(s), "PANEL_EXPORTED", s.tenantId, { name: s.userName, file: "journal", from, to, lines: lines.length });
+    const body = csv(
+      ["entry_no", "date", "memo", "external_id", "is_reversal", "line_no", "account_code", "account_name", "side", "amount", "unit", "base_amount", "base_currency"],
+      lines.map((l) => [l.entry.number, ymd(l.date), l.entry.memo, l.entry.externalId, l.entry.reversesId ? "yes" : "no", l.n, l.account.code, l.account.name, l.side, l.amount.toString(), l.unit, l.baseAmount.toString(), s.tenant.baseCurrency]),
+    );
+    return file(reply, `trientes-books-${slug(s.tenant.name)}-journal-${from}-${to}.csv`, body);
+  });
+
+  app.get<{ Querystring: { from?: string; to?: string } }>("/panel/exports/trial-balance.csv", async (req, reply) => {
+    const s = await exportGuard(req, reply); if (!s) return;
+    const { from, to } = range(req.query);
+    const rows = await tb(s, from, to);
+    await audit(db, actorOf(s), "PANEL_EXPORTED", s.tenantId, { name: s.userName, file: "trial_balance", from, to });
+    const body = csv(
+      ["account_code", "account_name", "type", "is_group", "opening", "debit", "credit", "closing", "base_currency"],
+      rows.map((r) => [r.code, r.name, r.type, r.postable ? "no" : "yes", r.opening, r.debit, r.credit, r.closing, s.tenant.baseCurrency]),
+    );
+    return file(reply, `trientes-books-${slug(s.tenant.name)}-trial-balance-${from}-${to}.csv`, body);
+  });
+
+  // ── Журнал действий ──────────────────────────────────────────────────────
+  app.get("/panel/activity", async (req, reply) => {
+    const s = await session(req, reply); if (!s) return;
+    const L = panelLocale(s.locale);
+    const rows = await db.auditEvent.findMany({ where: { tenantId: s.tenantId }, orderBy: { at: "desc" }, take: 100 });
+    const who = (r: (typeof rows)[number]) =>
+      r.actorKind === "PANEL_USER" ? ((r.meta as { name?: string } | null)?.name ?? r.actorId ?? "") : r.actorKind === "PLATFORM_KEY" ? "Trientes" : r.actorKind;
+    const body = rows.length
+      ? h`<div class="scroll"><table><thead><tr><th>${t(L, "col_when")}</th><th>${t(L, "col_action")}</th><th>${t(L, "col_who")}</th></tr></thead><tbody>
+${rows.map((r) => h`<tr><td class="n">${r.at.toISOString().slice(0, 16).replace("T", " ")}</td><td>${actionLabel(r.action, L)}</td><td>${who(r)}</td></tr>`)}
+</tbody></table></div>`
+      : h`<p class="muted">${t(L, "activity_none")}</p>`;
+    return send(reply, 200, page(ctxOf(s), t(L, "nav_activity"), body, "activity"));
+  });
+}

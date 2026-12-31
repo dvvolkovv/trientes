@@ -2916,7 +2916,7 @@
     },
     "launch": {
       "title": "İşletmenin başlatılması",
-      "subtitle": "Yedi adım ve yalnızca şirketinizin ihtiyaç duyduğu adımlar. Burada hiçbir şey ayrı bir form değil: her adım, o işin zaten yapıldığı sayfaya götürür.",
+      "subtitle": "Yalnızca şirketinizin ihtiyaç duyduğu adımlar. Buradaki hiçbir şey ayrı bir form değil: her adım, o işin zaten yapıldığı sayfaya götürür.",
       "heading": "Başlat",
       "progress": "{done} / {total}",
       "open": "Başlatmaya devam et",
@@ -2931,6 +2931,7 @@
         "items": "Ürünler, hizmetler, dersler",
         "marketing": "Pazarlama",
         "payments": "Ödeme kabulü",
+        "books": "Muhasebe",
         "publish": "Yayınlama"
       },
       "todoHint": {
@@ -2940,6 +2941,7 @@
         "items": "Vitrinde görünecek ilk pasaportu fiyatıyla birlikte oluşturun.",
         "marketing": "Bir promosyon, kartta bir banner veya bir cashback oranı.",
         "payments": "Kartta Öde düğmesinin görünmesi için ödeme bağlantısını bağlayın.",
+        "books": "Kayıtları ayrı bir muhasebe hizmetinde tutmak için Trientes Books’u bağlayın.",
         "publish": "Kart hazır olduğunda başvuruyu gönderin."
       },
       "doneHint": {
@@ -2949,6 +2951,7 @@
         "items": "Satacak bir şey var ve erişilebilir.",
         "marketing": "Pazarlama başlatıldı.",
         "payments": "Ödeme kabul ediliyor.",
+        "books": "Trientes Books bağlı.",
         "publish": "Şirket vitrinde."
       },
       "waiting": {
@@ -9129,7 +9132,8 @@
       "WRITE_OFF_REJECTED": "Tasfiye tutanağı reddedildi",
       "SHOP_GROUP_SAVED": "Mağaza grubu kaydedildi",
       "SHOP_GROUP_DELETED": "Mağaza grubu silindi",
-      "LEDGER_EXPORT_SETTINGS_SET": "Xero veya QuickBooks dışa aktarma ayarları değiştirildi"
+      "LEDGER_EXPORT_SETTINGS_SET": "Xero veya QuickBooks dışa aktarma ayarları değiştirildi",
+      "BOOKS_CONNECTED": "Trientes Books bağlandı"
     },
     "platformActor": "Trientes kararı"
   },
@@ -14310,6 +14314,26 @@
         "registration_missing": "Dosyada şirket, kayıt veya vergi numarasıyla adlandırılır: şirket kartına bir tane ekleyin.",
         "nothing_to_export": "Bu dönemde muhasebe para biriminde hiçbir kayıt yok — dışa aktarılacak bir şey yok."
       }
+    },
+    "books": {
+      "heading": "Trientes Books",
+      "hint": "Ayrı bir muhasebe hizmeti: bu yevmiyedeki kayıtlar oraya her saat gider ve yevmiyeyi, mizanı, gelir tablosunu ve bilanço tablosunu gösterir. İkinci bir parola olmadan, buradan açarsınız.",
+      "offer": "Kayıtlarınızı orada da tutmak için hizmeti bağlayın. Şimdilik ücretsizdir; buradaki yevmiye eskisi gibi çalışmaya devam eder.",
+      "connect": "Trientes Books’u bağla",
+      "connecting": "Bağlanıyor…",
+      "connected": "{when} bağlandı.",
+      "syncNote": "Kayıtlar her saat gelir ve her çalıştırma bu yevmiye ile hesap bakiyelerini karşılaştırır.",
+      "needCurrency": "Kayıtlar, yukarıda muhasebe para birimini yazdığınızda gelmeye başlar.",
+      "open": "Kayıtları aç",
+      "askOwner": "Trientes Books bağlı değil. Muhasebe para birimini değiştirebilen kişi tarafından bağlanır.",
+      "error": {
+        "unauth": "Yeniden oturum açın.",
+        "forbidden": "Hizmeti bağlayamazsınız: vergi ayarlarını değiştirme yetkisi gerekir.",
+        "not_configured": "Muhasebe hizmetine şu anda siteden ulaşılamıyor.",
+        "service_error": "Muhasebe hizmeti yanıt vermedi. Bir dakika sonra yeniden deneyin.",
+        "not_connected": "Trientes Books henüz bağlı değil.",
+        "suspended": "Bu işletmenin kayıtları askıya alınmış. Desteğe yazın."
+      }
     }
   },
   "employment": {
@@ -15451,6 +15475,12 @@
         "s3": "Ödemeler sayfasındaki kodu alın ve onu mağaza bağlantısının «bind» alanına yerleştirin.",
         "s4": "Bağlantı numarasını ödemeler sayfasına yapıştırın.",
         "s5": "Düğmeyi kendi kartınızda bir alıcı görüyormuş gibi kontrol edin."
+      },
+      "launch-books": {
+        "why": "İsteğe bağlı: yevmiyenizdeki kayıtlar ayrıca kendi raporları olan ayrı bir muhasebe hizmeti Trientes Books’a da gider.",
+        "s1": "Muhasebe bölümünde muhasebe para birimini yazın.",
+        "s2": "Orada «Trientes Books’u bağla»ya basın.",
+        "s3": "Kayıtları açın — ikinci parola yok: site sizin yerinize oturum açar."
       },
       "launch-publish": {
         "why": "Son adım: kartınız yayına açılır ve puanlarınız haritaya ulaşır.",

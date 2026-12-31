@@ -26,6 +26,7 @@ function ready(over: Partial<LaunchInput> = {}): LaunchInput {
     futureSlots: 0,
     marketing: { promos: 1, ads: 0, cashback: false },
     payLinkLive: true,
+    booksConnected: true,
     listing: { status: "APPROVED", suspended: false },
     ...over,
   };
@@ -43,7 +44,9 @@ describe("мастер запуска: шаги по модулям", () => {
     // Режим «только реклама» выключает приём оплаты — шага нет вовсе (ТЗ).
     const ads = launchSteps(ready({ modules: enabledModules(["goods"], modeOverrides("ads")) }));
     expect(ads.map((s) => s.key)).not.toContain("payments");
-    expect(ads).toHaveLength(LAUNCH_STEPS.length - 1);
+    // Он же выключает бухгалтерию — шага учёта нет тоже (слайс KG).
+    expect(ads.map((s) => s.key)).not.toContain("books");
+    expect(ads).toHaveLength(LAUNCH_STEPS.length - 2);
   });
 
   it("наличие спрашивается по модулю: остаток у торговли, занятие у занятий", () => {
@@ -97,10 +100,11 @@ describe("мастер запуска: состояния", () => {
 });
 
 describe("мастер запуска: полоса", () => {
-  it("маркетинг в счёт не идёт", () => {
-    const steps = launchSteps(ready({ marketing: { promos: 0, ads: 0, cashback: false } }));
+  it("маркетинг и учёт в счёт не идут", () => {
+    const steps = launchSteps(ready({ marketing: { promos: 0, ads: 0, cashback: false }, booksConnected: false }));
     const { done, total } = launchProgress(steps);
-    expect(total).toBe(LAUNCH_STEPS.length - 1);
+    expect(total).toBe(LAUNCH_STEPS.length - 2);
+    expect(steps.find((s) => s.key === "books")).toMatchObject({ state: "todo", optional: true });
     expect(done).toBe(total);
     expect(launchPending(steps)).toBe(false);
   });

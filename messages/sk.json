@@ -2916,7 +2916,7 @@
     },
     "launch": {
       "title": "Spustenie podnikania",
-      "subtitle": "Sedem krokov a iba tie, ktoré vaša spoločnosť potrebuje. Nič z toho nie je samostatný formulár: každý krok vás zoberie na stránku, kde sa táto práca už robí.",
+      "subtitle": "Len kroky, ktoré vaša firma potrebuje. Nič z toho nie je samostatný formulár: každý krok vás zavedie na stránku, kde je táto práca už hotová.",
       "heading": "Spustenie",
       "progress": "{done} z {total}",
       "open": "Pokračovať v spustení",
@@ -2931,6 +2931,7 @@
         "items": "Tovar, služby, kurzy",
         "marketing": "Marketing",
         "payments": "Prijímanie platieb",
+        "books": "Účtovníctvo",
         "publish": "Zverejnenie"
       },
       "todoHint": {
@@ -2940,6 +2941,7 @@
         "items": "Vytvorte prvý pas s jeho cenou — to je to, čo sa zobrazuje vo výklade.",
         "marketing": "Promo, banner na karte alebo miera cashbacku.",
         "payments": "Pripojte platobný odkaz, aby sa na karte zobrazilo tlačidlo Zaplatiť.",
+        "books": "Pripojte Trientes Books, aby ste viedli účtovníctvo v samostatnej účtovnej službe.",
         "publish": "Odoslať žiadosť, keď je karta pripravená."
       },
       "doneHint": {
@@ -2949,6 +2951,7 @@
         "items": "Je čo predávať a je to dostupné.",
         "marketing": "Marketing bol spustený.",
         "payments": "Platby sa prijímajú.",
+        "books": "Trientes Books je pripojené.",
         "publish": "Spoločnosť je vo výklade."
       },
       "waiting": {
@@ -9129,7 +9132,8 @@
       "WRITE_OFF_REJECTED": "Inventúrny odpis zamietnutý",
       "SHOP_GROUP_SAVED": "Skupina v obchode uložená",
       "SHOP_GROUP_DELETED": "Skupina v obchode odstránená",
-      "LEDGER_EXPORT_SETTINGS_SET": "Zmenili sa nastavenia exportu do Xero alebo QuickBooks"
+      "LEDGER_EXPORT_SETTINGS_SET": "Zmenili sa nastavenia exportu do Xero alebo QuickBooks",
+      "BOOKS_CONNECTED": "Trientes Books pripojené"
     },
     "platformActor": "Rozhodnutie Trientes"
   },
@@ -14310,6 +14314,26 @@
         "registration_missing": "Súbor uvádza spoločnosť podľa registračného alebo daňového čísla: pridajte ho v karte spoločnosti.",
         "nothing_to_export": "V tomto období nie sú žiadne zápisy v účtovnej mene — nie je čo exportovať."
       }
+    },
+    "books": {
+      "heading": "Trientes Books",
+      "hint": "Samostatná účtovná služba: zápisy z tohto denníka tam prichádzajú každú hodinu a služba zobrazuje denník, skúšobnú bilanciu, výkaz ziskov a strát a súvahu. Otvoríte ju odtiaľto, bez druhého hesla.",
+      "offer": "Pripojte službu, aby ste účtovníctvo viedli aj tam. Zatiaľ je zadarmo; denník tu funguje ako doteraz.",
+      "connect": "Pripojiť Trientes Books",
+      "connecting": "Pripája sa…",
+      "connected": "Pripojené {when}.",
+      "syncNote": "Zápisy prichádzajú každú hodinu a pri každom behu sa zostatky na účtoch porovnajú s týmto denníkom.",
+      "needCurrency": "Zápisy začnú prichádzať, keď vyššie zadáte účtovnú menu.",
+      "open": "Otvoriť účtovníctvo",
+      "askOwner": "Trientes Books nie je pripojené. Pripája ho ten, kto môže meniť účtovnú menu.",
+      "error": {
+        "unauth": "Prihláste sa znova.",
+        "forbidden": "Nemôžete pripojiť túto službu: vyžaduje oprávnenie meniť daňové nastavenia.",
+        "not_configured": "Účtovná služba momentálne nie je zo stránky dostupná.",
+        "service_error": "Účtovná služba neodpovedala. Skúste to znova o minútu.",
+        "not_connected": "Trientes Books ešte nie je pripojené.",
+        "suspended": "Účtovníctvo tejto firmy je pozastavené. Napíšte podpore."
+      }
     }
   },
   "employment": {
@@ -15451,6 +15475,12 @@
         "s3": "Vezmite kód z platobnej stránky a vložte ho do poľa «bind» odkazu na obchod.",
         "s4": "Vložte číslo odkazu do stránky platieb.",
         "s5": "Skontrolujte tlačidlo na vlastnej karte tak, ako by ho videl kupujúci."
+      },
+      "launch-books": {
+        "why": "Po želaniu: zápisy z vášho denníka idú aj do Trientes Books, samostatnej účtovnej služby s vlastnými výkazmi.",
+        "s1": "V časti účtovníctvo zadajte účtovnú menu.",
+        "s2": "Tam stlačte «Connect Trientes Books».",
+        "s3": "Otvorte účtovníctvo — bez druhého hesla: stránka vás prihlási."
       },
       "launch-publish": {
         "why": "Posledný krok: vaša karta sa stane verejnou a vaše miesta sa dostanú na mapu.",

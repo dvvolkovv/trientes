@@ -2916,7 +2916,7 @@
     },
     "launch": {
       "title": "Launching the business",
-      "subtitle": "Seven steps, and only the ones your company needs. Nothing here is a separate form: every step takes you to the page where that work is already done.",
+      "subtitle": "Only the steps your company needs. Nothing here is a separate form: every step takes you to the page where that work is already done.",
       "heading": "Launch",
       "progress": "{done} of {total}",
       "open": "Continue the launch",
@@ -2931,6 +2931,7 @@
         "items": "Goods, services, classes",
         "marketing": "Marketing",
         "payments": "Accepting payment",
+        "books": "Accounting",
         "publish": "Publication"
       },
       "todoHint": {
@@ -2940,6 +2941,7 @@
         "items": "Create the first passport with its price — that is what the showcase shows.",
         "marketing": "A promo, a banner on the card or a cashback rate.",
         "payments": "Connect the payment link so the Pay button appears on the card.",
+        "books": "Connect Trientes Books to keep the books in a separate accounting service.",
         "publish": "Submit the application once the card is ready."
       },
       "doneHint": {
@@ -2949,6 +2951,7 @@
         "items": "There is something to sell and it is available.",
         "marketing": "Marketing has been started.",
         "payments": "Payment is being accepted.",
+        "books": "Trientes Books is connected.",
         "publish": "The company is on the showcase."
       },
       "waiting": {
@@ -9129,7 +9132,8 @@
       "WRITE_OFF_REJECTED": "Write-off act rejected",
       "SHOP_GROUP_SAVED": "Shop group saved",
       "SHOP_GROUP_DELETED": "Shop group deleted",
-      "LEDGER_EXPORT_SETTINGS_SET": "Xero or QuickBooks export settings changed"
+      "LEDGER_EXPORT_SETTINGS_SET": "Xero or QuickBooks export settings changed",
+      "BOOKS_CONNECTED": "Trientes Books connected"
     },
     "platformActor": "Trientes decision"
   },
@@ -14310,6 +14314,26 @@
         "registration_missing": "The file names the company by its registration or tax number: add one in the company card.",
         "nothing_to_export": "There are no postings in the accounting currency in this period — there is nothing to export."
       }
+    },
+    "books": {
+      "heading": "Trientes Books",
+      "hint": "A separate accounting service: the entries of this journal arrive there every hour, and it shows the journal, the trial balance, profit and loss and the balance sheet. You open it from here, without a second password.",
+      "offer": "Connect the service to keep your books there as well. It is free for now; the journal here keeps working as before.",
+      "connect": "Connect Trientes Books",
+      "connecting": "Connecting…",
+      "connected": "Connected {when}.",
+      "syncNote": "Entries arrive every hour, and each run checks the account balances against this journal.",
+      "needCurrency": "Entries start arriving once you name the accounting currency above.",
+      "open": "Open the books",
+      "askOwner": "Trientes Books is not connected. It is connected by whoever may change the accounting currency.",
+      "error": {
+        "unauth": "Sign in again.",
+        "forbidden": "You may not connect the service: it needs the right to change tax settings.",
+        "not_configured": "The accounting service is not reachable from the site right now.",
+        "service_error": "The accounting service did not answer. Try again in a minute.",
+        "not_connected": "Trientes Books is not connected yet.",
+        "suspended": "The books of this business are suspended. Write to support."
+      }
     }
   },
   "employment": {
@@ -15451,6 +15475,12 @@
         "s3": "Take the code from the payments page into the «bind» field of the shop link.",
         "s4": "Paste the link number into the payments page.",
         "s5": "Check the button on your own card as a buyer would see it."
+      },
+      "launch-books": {
+        "why": "Optional: the entries of your journal also go to Trientes Books, a separate accounting service with its own reports.",
+        "s1": "Name the accounting currency in the accounting section.",
+        "s2": "Press «Connect Trientes Books» there.",
+        "s3": "Open the books — no second password: the site signs you in."
       },
       "launch-publish": {
         "why": "The last step: your card goes public and your points reach the map.",

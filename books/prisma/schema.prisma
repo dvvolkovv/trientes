@@ -28,6 +28,7 @@ enum ActorKind {
   PLATFORM_KEY
   TENANT_KEY
   SYSTEM
+  PANEL_USER // человек в панели клиента (вошёл по одноразовой ссылке платформы)
 }
 
 /// Организация — арендатор сервиса. Любой тип организации и вид деятельности:
@@ -66,6 +67,8 @@ model Tenant {
   items         Item[]
   periods       Period[]
   entries       Entry[]
+  panelLinks    PanelLink[]
+  panelSessions PanelSession[]
 
   @@unique([source, externalId])
 }
@@ -384,4 +387,48 @@ model LineDimension {
 
   @@id([lineId, kind])
   @@index([dimensionId])
+}
+
+// ── Панель клиента (шаг 4) ─────────────────────────────────────────────────
+
+/// Права в панели: смотреть или ещё и выгружать. Решает платформа по ролям предприятия.
+enum PanelRole {
+  VIEW
+  EDIT
+}
+
+/// Одноразовая ссылка входа в панель. Её выдаёт платформа своим ключом тому, кого она
+/// опознала (второго пароля у человека нет). В базе только sha256; живёт две минуты.
+model PanelLink {
+  id        String    @id @default(cuid())
+  tenantId  String
+  tenant    Tenant    @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  hash      String    @unique
+  /// Кто это у источника: номер записи платформы. Своих учётных записей у панели нет.
+  userRef   String
+  userName  String
+  role      PanelRole
+  locale    String
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  @@index([tenantId, createdAt])
+}
+
+/// Сеанс панели: cookie, в базе только sha256. Восемь часов, без продления.
+model PanelSession {
+  id        String    @id @default(cuid())
+  tenantId  String
+  tenant    Tenant    @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  hash      String    @unique
+  userRef   String
+  userName  String
+  role      PanelRole
+  locale    String
+  expiresAt DateTime
+  endedAt   DateTime?
+  createdAt DateTime  @default(now())
+
+  @@index([tenantId, createdAt])
 }

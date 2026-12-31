@@ -25,6 +25,7 @@ export type LaunchCompanyRow = CompanyModuleRow & {
   status: string;
   suspendedAt: Date | null;
   cashbackBasePercent: unknown;
+  booksTenantId: string | null;
 };
 
 function kybStateOf(status: string | null): KybState {
@@ -90,6 +91,7 @@ export async function launchFacts(company: LaunchCompanyRow): Promise<LaunchInpu
     futureSlots,
     marketing: { promos, ads, cashback },
     payLinkLive: payLinks > 0,
+    booksConnected: company.booksTenantId !== null,
     listing: {
       status:
         company.status === "APPROVED"

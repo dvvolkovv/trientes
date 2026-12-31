@@ -13,7 +13,10 @@
  */
 import { moduleBlocker, type ModuleFacts, type ModuleKey } from "@/lib/modules/registry";
 
-/** Семь шагов дословно по ТЗ. Наличие — не восьмой шаг, а недостающее внутри «Позиций». */
+/**
+ * Семь шагов дословно по ТЗ плюс подключение учёта (слайс KG, ТЗ шаг 2: «кто ведёт
+ * учёт»). Наличие — не шаг, а недостающее внутри «Позиций».
+ */
 export const LAUNCH_STEPS = [
   "profile",
   "activities",
@@ -21,6 +24,7 @@ export const LAUNCH_STEPS = [
   "items",
   "marketing",
   "payments",
+  "books",
   "publish",
 ] as const;
 export type LaunchStepKey = (typeof LAUNCH_STEPS)[number];
@@ -67,6 +71,8 @@ export type LaunchInput = {
   marketing: { promos: number; ads: number; cashback: boolean };
   /** Живая ссылка оплаты (слайс CP). */
   payLinkLive: boolean;
+  /** Подключён ли Trientes Books (слайс KG). */
+  booksConnected: boolean;
   /** Публикация: решение модератора по заявке и надзор. */
   listing: { status: "PENDING" | "APPROVED" | "REJECTED"; suspended: boolean };
 };
@@ -130,7 +136,13 @@ export function launchSteps(input: LaunchInput): LaunchStep[] {
     );
   }
 
-  // 7. Публикация. Снятое надзором предприятие — не «не сделано»: решение приняла
+  // 7. Учёт — по желанию и только при включённой бухгалтерии: журнал работает и без
+  // сервиса, а шаг, которого у компании нет по модулям, мастер не показывает (ТЗ).
+  if (input.modules.includes("accounting")) {
+    steps.push({ key: "books", state: input.booksConnected ? "done" : "todo", optional: true });
+  }
+
+  // 8. Публикация. Снятое надзором предприятие — не «не сделано»: решение приняла
   // платформа, и чинит его человек платформы (правило AR).
   const listingState: LaunchState = input.listing.suspended
     ? "blocked"

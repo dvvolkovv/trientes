@@ -5,11 +5,17 @@ import { adminKeyOk, bearer, hashKey, newKey } from "./keys.js";
 import { audit, type Actor } from "./audit.js";
 import { modulesFor } from "./profiles.js";
 import { applyChart, registerCore } from "./core/routes.js";
+import { PANEL_LINK_TTL_MS, newPanelToken, panelHash, registerPanel } from "./panel/routes.js";
 import {
-  createTenantBody, keyBody, planBody, reasonBody, settingsBody, zodCode,
+  createTenantBody, keyBody, panelLinkBody, planBody, reasonBody, settingsBody, zodCode,
 } from "./validate.js";
 
-export type AppDeps = { db: PrismaClient; adminKey: string | undefined };
+export type AppDeps = {
+  db: PrismaClient;
+  adminKey: string | undefined;
+  /** Путь сервиса снаружи: `/books`, пока нет своего домена; с доменом — пусто. */
+  publicBase?: string;
+};
 
 type Ctx = { key: ApiKey; actor: Actor };
 
@@ -36,8 +42,13 @@ export function tenantView(t: Tenant) {
   };
 }
 
-export function buildApp({ db, adminKey }: AppDeps) {
+export function buildApp({ db, adminKey, publicBase = "/books" }: AppDeps) {
   const app = Fastify({ logger: false, bodyLimit: 64 * 1024 });
+  const base = publicBase.replace(/\/+$/, "");
+  // Формы панели (выход) отправляются браузером как urlencoded; тела у них нет смысла
+  // разбирать, но без парсера Fastify отвечает 415, и кнопка «Выйти» молча не работала
+  // (найдено живым прогоном KG).
+  app.addContentTypeParser("application/x-www-form-urlencoded", { parseAs: "string" }, (_req, body, done) => done(null, body));
 
   async function keyCtx(req: FastifyRequest, reply: FastifyReply, scope: "PLATFORM" | "TENANT"): Promise<Ctx | null> {
     const raw = bearer(req.headers.authorization);
@@ -141,6 +152,31 @@ export function buildApp({ db, adminKey }: AppDeps) {
     return reply.code(201).send({ ok: true, key: k.key, key_id: row.id, prefix: row.prefix });
   });
 
+  // ── Вход в панель клиента ─────────────────────────────────────────────────
+  /**
+   * Платформа опознала человека сама и называет его права; сервис выдаёт одноразовую
+   * ссылку на две минуты. Второго пароля у человека нет и не будет: учётные записи —
+   * у платформы, а не у учёта.
+   */
+  app.post<{ Params: { id: string } }>("/v1/tenants/:id/panel-links", async (req, reply) => {
+    const ctx = await keyCtx(req, reply, "PLATFORM"); if (!ctx) return;
+    const body = parse(panelLinkBody, req.body, reply); if (!body) return;
+    const t = await platformTenant(ctx, req.params.id);
+    if (!t) return fail(reply, 404, "not_found");
+    if (t.status !== "ACTIVE") return fail(reply, 409, "tenant_suspended");
+    const raw = newPanelToken();
+    await db.$transaction(async (tx) => {
+      await tx.panelLink.create({
+        data: {
+          tenantId: t.id, hash: panelHash(raw), userRef: body.userRef, userName: body.userName,
+          role: body.role, locale: body.locale ?? t.locale, expiresAt: new Date(Date.now() + PANEL_LINK_TTL_MS),
+        },
+      });
+      await audit(tx, ctx.actor, "PANEL_LINK_ISSUED", t.id, { userRef: body.userRef, role: body.role });
+    });
+    return reply.code(201).send({ ok: true, path: `${base}/panel/enter?t=${raw}`, expires_in: PANEL_LINK_TTL_MS / 1000 });
+  });
+
   // ── Организация своим ключом ──────────────────────────────────────────────
   /**
    * Ключ организации — или ключ платформы с заголовком `x-books-tenant`: платформа ведёт
@@ -186,6 +222,7 @@ export function buildApp({ db, adminKey }: AppDeps) {
   });
 
   registerCore(app, { db, tenantCtx, parse, fail });
+  registerPanel(app, { db, base });
 
   // ── Админка продаж (наша сторона) ─────────────────────────────────────────
   app.post("/admin/platform-keys", async (req, reply) => {

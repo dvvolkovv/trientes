@@ -54,6 +54,7 @@ export default async function CompanyLaunchPage({
       moduleOverrides: true,
       kybStatus: true,
       kybRejectionReason: true,
+      booksTenantId: true,
     },
   });
   if (!row) notFound();
@@ -81,6 +82,8 @@ export default async function CompanyLaunchPage({
           : step.missing?.includes("schedule")
             ? `${base}/classes`
             : `${base}/products/new`;
+      case "books":
+        return `${base}/accounting#books`;
       case "marketing":
         return `${base}/promos`;
       case "payments":

@@ -2916,7 +2916,7 @@
     },
     "launch": {
       "title": "Pokretanje poslovanja",
-      "subtitle": "Sedam koraka, i samo onih koji su potrebni vašoj tvrtki. Ništa ovdje nije poseban obrazac: svaki korak vodi na stranicu na kojoj je taj posao već odrađen.",
+      "subtitle": "Samo koraci koji su potrebni vašoj tvrtki. Ovdje ništa nije poseban obrazac: svaki korak vodi na stranicu na kojoj je taj posao već obavljen.",
       "heading": "Pokretanje",
       "progress": "{done} od {total}",
       "open": "Nastaviti pokretanje",
@@ -2931,6 +2931,7 @@
         "items": "Roba, usluge, tečajevi",
         "marketing": "Marketing",
         "payments": "Prihvat plaćanja",
+        "books": "Buhalterija",
         "publish": "Objava"
       },
       "todoHint": {
@@ -2940,6 +2941,7 @@
         "items": "Stvoriti prvu putovnicu s njezinom cijenom — to je ono što se prikazuje na izlogu.",
         "marketing": "Promocija, banner na kartici ili stopa povrata novca.",
         "payments": "Povezati link za plaćanje kako bi se gumb Plati pojavio na kartici.",
+        "books": "Povezati Trientes Books kako bi se knjigovodstvo vodilo u zasebnoj buhalterijskoj usluzi.",
         "publish": "Poslati zahtjev kada je kartica spremna."
       },
       "doneHint": {
@@ -2949,6 +2951,7 @@
         "items": "Ima nešto za prodaju i dostupno je.",
         "marketing": "Marketing je pokrenut.",
         "payments": "Plaćanje se prihvaća.",
+        "books": "Trientes Books je povezan.",
         "publish": "Tvrtka je na izlogu."
       },
       "waiting": {
@@ -9129,7 +9132,8 @@
       "WRITE_OFF_REJECTED": "Odbijena odluka o otpisu",
       "SHOP_GROUP_SAVED": "Grupa trgovine je spremljena",
       "SHOP_GROUP_DELETED": "Grupa trgovine je izbrisana",
-      "LEDGER_EXPORT_SETTINGS_SET": "Promijenjene su postavke izvoza za Xero ili QuickBooks"
+      "LEDGER_EXPORT_SETTINGS_SET": "Promijenjene su postavke izvoza za Xero ili QuickBooks",
+      "BOOKS_CONNECTED": "Trientes Books je povezan"
     },
     "platformActor": "Odluka Trientesa"
   },
@@ -14310,6 +14314,26 @@
         "registration_missing": "Datoteka navodi tvrtku prema njezinom registracijskom ili poreznom broju: dodati ga u kartici tvrtke.",
         "nothing_to_export": "U tom razdoblju nema knjiženja u valuti knjiženja — nema se što izvesti."
       }
+    },
+    "books": {
+      "heading": "Trientes Books",
+      "hint": "Zasebna buhalterijska usluga: unosi iz ovog dnevnika stižu tamo svaki sat, a ona prikazuje dnevnik, probni bilanc, račun dobiti i gubitka i bilancu. Otvara se odavde, bez druge lozinke.",
+      "offer": "Povežite uslugu kako biste i svoje knjige vodili tamo. Za sada je besplatna; dnevnik ovdje nastavlja raditi kao i prije.",
+      "connect": "Povezati Trientes Books",
+      "connecting": "Povezivanje…",
+      "connected": "Povezano {when}.",
+      "syncNote": "Unosi stižu svaki sat, a svako pokretanje provjerava stanja računa prema ovom dnevniku.",
+      "needCurrency": "Unosi će početi stizati kada gore navedete valutu učetа.",
+      "open": "Otvoriti knjige",
+      "askOwner": "Trientes Books nije povezan. Povezuje ga onaj tko smije mijenjati valutu učetа.",
+      "error": {
+        "unauth": "Prijavite se ponovno.",
+        "forbidden": "Ne smijete povezati uslugu: za to je potrebno pravo na promjenu poreznih postavki.",
+        "not_configured": "Buhalterijska usluga trenutačno nije dostupna s ove stranice.",
+        "service_error": "Buhalterijska usluga nije odgovorila. Pokušajte ponovno za minutu.",
+        "not_connected": "Trientes Books još nije povezan.",
+        "suspended": "Knjige ovog poslovanja su obustavljene. Pišite podršci."
+      }
     }
   },
   "employment": {
@@ -15451,6 +15475,12 @@
         "s3": "Uzmite kod sa stranice plaćanja i unesite ga u polje «bind» poveznice trgovine.",
         "s4": "Zalijepiti broj poveznice na stranicu plaćanja.",
         "s5": "Provjeriti gumb na vlastitoj kartici kao što bi ga vidio kupac."
+      },
+      "launch-books": {
+        "why": "Po želji: unosi vašeg dnevnika također idu u Trientes Books, zasebnu buhalterijsku uslugu s vlastitim izvještajima.",
+        "s1": "Navedite valutu učetа u odjeljku buhalterije.",
+        "s2": "Tamo pritisnuti «Povezati Trientes Books».",
+        "s3": "Otvoriti knjige — bez druge lozinke: stranica vas prijavljuje."
       },
       "launch-publish": {
         "why": "Zadnji korak: vaša kartica postaje javna i vaše lokacije dolaze na kartu.",

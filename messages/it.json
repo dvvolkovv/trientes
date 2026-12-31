@@ -2916,7 +2916,7 @@
     },
     "launch": {
       "title": "Avvio dell'azienda",
-      "subtitle": "Sette passaggi, e solo quelli di cui la tua azienda ha bisogno. Qui niente è un modulo separato: ogni passaggio ti porta alla pagina dove quel lavoro è già fatto.",
+      "subtitle": "Solo i passaggi di cui la tua azienda ha bisogno. Qui non ci sono moduli separati: ogni passaggio ti porta alla pagina in cui quel lavoro è già fatto.",
       "heading": "Avvio",
       "progress": "{done} di {total}",
       "open": "Continua l'avvio",
@@ -2931,6 +2931,7 @@
         "items": "Prodotti, servizi, lezioni",
         "marketing": "Marketing",
         "payments": "Accettazione dei pagamenti",
+        "books": "Contabilità",
         "publish": "Pubblicazione"
       },
       "todoHint": {
@@ -2940,6 +2941,7 @@
         "items": "Crea il primo passaporto con il suo prezzo — è ciò che viene mostrato in vetrina.",
         "marketing": "Una promo, un banner sulla scheda o una percentuale di cashback.",
         "payments": "Collega il link di pagamento così il pulsante Paga apparirà sulla scheda.",
+        "books": "Collega Trientes Books per tenere la contabilità in un servizio separato.",
         "publish": "Invia la richiesta quando la scheda è pronta."
       },
       "doneHint": {
@@ -2949,6 +2951,7 @@
         "items": "C'è qualcosa da vendere ed è disponibile.",
         "marketing": "Il marketing è stato avviato.",
         "payments": "I pagamenti vengono accettati.",
+        "books": "Trientes Books è collegato.",
         "publish": "L'azienda è in vetrina."
       },
       "waiting": {
@@ -9129,7 +9132,8 @@
       "WRITE_OFF_REJECTED": "Verbale di scarico rifiutato",
       "SHOP_GROUP_SAVED": "Gruppo del negozio salvato",
       "SHOP_GROUP_DELETED": "Gruppo del negozio eliminato",
-      "LEDGER_EXPORT_SETTINGS_SET": "Impostazioni di esportazione per Xero o QuickBooks modificate"
+      "LEDGER_EXPORT_SETTINGS_SET": "Impostazioni di esportazione per Xero o QuickBooks modificate",
+      "BOOKS_CONNECTED": "Trientes Books collegato"
     },
     "platformActor": "Decisione di Trientes"
   },
@@ -14310,6 +14314,26 @@
         "registration_missing": "Il file indica l’azienda tramite il numero di registrazione o il numero fiscale: aggiungine uno nella scheda azienda.",
         "nothing_to_export": "Non ci sono registrazioni in valuta contabile in questo periodo — non c’è nulla da esportare."
       }
+    },
+    "books": {
+      "heading": "Trientes Books",
+      "hint": "Un servizio di contabilità separato: le registrazioni di questo giornale arrivano lì ogni ora e mostra il giornale, il bilancio di verifica, il conto economico e lo stato patrimoniale. Lo apri da qui, senza una seconda password.",
+      "offer": "Collega il servizio per tenere la contabilità anche lì. Per ora è gratuito; il giornale qui continua a funzionare come prima.",
+      "connect": "Collega Trientes Books",
+      "connecting": "Collegamento in corso…",
+      "connected": "Collegato {when}.",
+      "syncNote": "Le registrazioni arrivano ogni ora e ogni esecuzione controlla i saldi dei conti rispetto a questo giornale.",
+      "needCurrency": "Le registrazioni iniziano ad arrivare quando indichi la valuta di contabilità qui sopra.",
+      "open": "Apri la contabilità",
+      "askOwner": "Trientes Books non è collegato. Lo collega chi può cambiare la valuta di contabilità.",
+      "error": {
+        "unauth": "Accedi di nuovo.",
+        "forbidden": "Non puoi collegare il servizio: richiede il permesso di modificare le impostazioni fiscali.",
+        "not_configured": "Il servizio di contabilità non è raggiungibile dal sito in questo momento.",
+        "service_error": "Il servizio di contabilità non ha risposto. Riprova tra un minuto.",
+        "not_connected": "Trientes Books non è ancora collegato.",
+        "suspended": "La contabilità di questa azienda è sospesa. Scrivi al supporto."
+      }
     }
   },
   "employment": {
@@ -15451,6 +15475,12 @@
         "s3": "Prendi il codice dalla pagina dei pagamenti e inseriscilo nel campo «bind» del link del negozio.",
         "s4": "Incolla il numero di collegamento nella pagina pagamenti.",
         "s5": "Controlla il pulsante sulla tua scheda come lo vedrebbe un acquirente."
+      },
+      "launch-books": {
+        "why": "Facoltativo: le registrazioni del tuo giornale vanno anche su Trientes Books, un servizio di contabilità separato con i propri report.",
+        "s1": "Indica la valuta di contabilità nella sezione contabilità.",
+        "s2": "Premi «Collega Trientes Books» lì.",
+        "s3": "Apri la contabilità — nessuna seconda password: il sito effettua l’accesso per te."
       },
       "launch-publish": {
         "why": "L’ultimo passo: la tua scheda diventa pubblica e i tuoi luoghi arrivano sulla mappa.",

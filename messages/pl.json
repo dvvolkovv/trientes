@@ -2916,7 +2916,7 @@
     },
     "launch": {
       "title": "Uruchamianie firmy",
-      "subtitle": "Siedem kroków i tylko te, których potrzebuje Twoja firma. Nic tu nie jest osobnym formularzem: każdy krok prowadzi na stronę, gdzie ta praca już się odbywa.",
+      "subtitle": "Tylko te kroki, których potrzebuje Twoja firma. Nic tutaj nie jest osobnym formularzem: każdy krok prowadzi Cię na stronę, na której ta praca już jest zrobiona.",
       "heading": "Start",
       "progress": "{done} z {total}",
       "open": "Kontynuuj start",
@@ -2931,6 +2931,7 @@
         "items": "Towary, usługi, zajęcia",
         "marketing": "Marketing",
         "payments": "Przyjmowanie płatności",
+        "books": "Księgowość",
         "publish": "Publikacja"
       },
       "todoHint": {
@@ -2940,6 +2941,7 @@
         "items": "Utwórz pierwszy paszport z jego ceną — to właśnie pokazuje witryna.",
         "marketing": "Promocja, baner na karcie lub stawka cashbacku.",
         "payments": "Podłącz link do płatności, żeby na karcie pojawił się przycisk Pay.",
+        "books": "Połącz Trientes Books, żeby prowadzić księgi w osobnej usłudze księgowej.",
         "publish": "Wyślij zgłoszenie, gdy karta będzie gotowa."
       },
       "doneHint": {
@@ -2949,6 +2951,7 @@
         "items": "Jest co sprzedawać i jest to dostępne.",
         "marketing": "Marketing został uruchomiony.",
         "payments": "Płatność jest przyjmowana.",
+        "books": "Trientes Books jest połączony.",
         "publish": "Firma jest na witrynie."
       },
       "waiting": {
@@ -9129,7 +9132,8 @@
       "WRITE_OFF_REJECTED": "Odrzucono protokół odpisu",
       "SHOP_GROUP_SAVED": "Grupa sklepu zapisana",
       "SHOP_GROUP_DELETED": "Grupa sklepu usunięta",
-      "LEDGER_EXPORT_SETTINGS_SET": "Zmieniono ustawienia eksportu do Xero lub QuickBooks"
+      "LEDGER_EXPORT_SETTINGS_SET": "Zmieniono ustawienia eksportu do Xero lub QuickBooks",
+      "BOOKS_CONNECTED": "Połączono Trientes Books"
     },
     "platformActor": "Decyzja Trientes"
   },
@@ -14310,6 +14314,26 @@
         "registration_missing": "Plik identyfikuje firmę numerem rejestracyjnym lub podatkowym: dodaj go w karcie firmy.",
         "nothing_to_export": "W tym okresie nie ma księgowań w walucie księgowej — nie ma czego eksportować."
       }
+    },
+    "books": {
+      "heading": "Trientes Books",
+      "hint": "Osobna usługa księgowa: zapisy z tego dziennika trafiają tam co godzinę, a ona pokazuje dziennik, zestawienie obrotów i sald, rachunek zysków i strat oraz bilans. Otwierasz ją stąd, bez drugiego hasła.",
+      "offer": "Połącz usługę, żeby prowadzić księgi także tam. Na razie jest bezpłatna; dziennik tutaj działa dalej jak dotąd.",
+      "connect": "Połącz Trientes Books",
+      "connecting": "Łączenie…",
+      "connected": "Połączono {when}.",
+      "syncNote": "Zapisy przychodzą co godzinę, a każde uruchomienie sprawdza salda kont względem tego dziennika.",
+      "needCurrency": "Zapisy zaczną przychodzić, gdy nazwiesz powyżej walutę księgową.",
+      "open": "Otwórz księgi",
+      "askOwner": "Trientes Books nie jest połączony. Łączy go ten, kto może zmieniać walutę księgową.",
+      "error": {
+        "unauth": "Zaloguj się ponownie.",
+        "forbidden": "Nie możesz połączyć tej usługi: wymaga prawa do zmiany ustawień podatkowych.",
+        "not_configured": "Usługa księgowa jest teraz niedostępna z tej strony.",
+        "service_error": "Usługa księgowa nie odpowiedziała. Spróbuj ponownie za minutę.",
+        "not_connected": "Trientes Books nie jest jeszcze połączony.",
+        "suspended": "Księgi tej firmy są zawieszone. Napisz do supportu."
+      }
     }
   },
   "employment": {
@@ -15451,6 +15475,12 @@
         "s3": "Weź kod ze strony płatności i wstaw go w pole „bind” linku sklepu.",
         "s4": "Wklej numer linku na stronę płatności.",
         "s5": "Sprawdź przycisk na własnej karcie tak, jak zobaczy go kupujący."
+      },
+      "launch-books": {
+        "why": "Opcjonalne: zapisy z Twojego dziennika trafiają też do Trientes Books, osobnej usługi księgowej z własnymi raportami.",
+        "s1": "Nazwij walutę księgową w sekcji księgowości.",
+        "s2": "Naciśnij tam „Połącz Trientes Books”.",
+        "s3": "Otwórz księgi — bez drugiego hasła: strona zaloguje Cię sama."
       },
       "launch-publish": {
         "why": "Ostatni krok: Twoja karta staje się publiczna, a miejsca trafiają na mapę.",

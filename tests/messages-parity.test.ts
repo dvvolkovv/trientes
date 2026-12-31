@@ -137,6 +137,8 @@ const LATIN_ALLOWED = new Set([
   "Telegram", "Trientes", "Twitter", "WhatsApp", "WooCommerce", "YouTube",
   // Учётные программы выгрузки журнала (слайс KA): «Online» — часть имени «QuickBooks Online».
   "Xero", "QuickBooks", "Online",
+  // Наш сервис учёта (слайс KG): «Books» — часть имени «Trientes Books».
+  "Books",
   "fl", "oz", "gal",
 ]);
 

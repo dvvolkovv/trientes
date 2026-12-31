@@ -1264,6 +1264,10 @@ model Company {
   /// кодам (Xero) или именам (QuickBooks) счетов организации, порядок даты, у Xero — имя
   /// ставки без налога. Пусто — выгрузки в программу нет; называет бухгалтер.
   ledgerExportSettings Json?
+  /// Организация в Trientes Books (слайс KG). Пусто — сервис учёта не подключён;
+  /// подключает носитель `tax: EDIT` из раздела бухгалтерии или мастера запуска.
+  booksTenantId        String?   @unique
+  booksConnectedAt     DateTime?
   /// Закрытые месяцы бухгалтерии (слайс HO).
   accountingCloses    AccountingPeriodClose[]
   /// Режим доступа продавцов, который ставится **новым** паспортам этого предприятия

@@ -2916,7 +2916,7 @@
     },
     "launch": {
       "title": "Negozioa abiaraztea",
-      "subtitle": "Zazpi urrats, eta zure enpresak behar dituenak bakarrik. Hemen ez dago inongo inprimaki bereizirik: urrats bakoitzak dagoeneko lana eginda dagoen orrira eramaten zaitu.",
+      "subtitle": "Zure enpresak behar dituen urratsak bakarrik. Hemen ez dago inprimaki bereizirik: urrats bakoitzak lana dagoeneko eginda dagoen orrira eramango zaitu.",
       "heading": "Abiaraztea",
       "progress": "{done} / {total}",
       "open": "Jarraitu abiaraztearekin",
@@ -2931,6 +2931,7 @@
         "items": "Ondasunak, zerbitzuak, eskolak",
         "marketing": "Marketina",
         "payments": "Ordainketak onartzea",
+        "books": "Kontabilitatea",
         "publish": "Argitalpena"
       },
       "todoHint": {
@@ -2940,6 +2941,7 @@
         "items": "Sortu lehen produktuaren pasaportea bere prezioarekin — erakusleihoan hori erakusten da.",
         "marketing": "Promo bat, txartelean banner bat edo cashback tasa bat.",
         "payments": "Konektatu ordainketa-esteka Pay botoia txartelean ager dadin.",
+        "books": "Konektatu Trientes Books liburuak aparteko kontabilitate-zerbitzu batean eramateko.",
         "publish": "Bidali eskaera txartela prest dagoenean."
       },
       "doneHint": {
@@ -2949,6 +2951,7 @@
         "items": "Saltzeko zerbait dago eta eskuragarri dago.",
         "marketing": "Marketina martxan jarri da.",
         "payments": "Ordainketak onartzen ari dira.",
+        "books": "Trientes Books konektatuta dago.",
         "publish": "Enpresa erakusleihoan dago."
       },
       "waiting": {
@@ -9129,7 +9132,8 @@
       "WRITE_OFF_REJECTED": "Baja-agiria ezetsi da",
       "SHOP_GROUP_SAVED": "Denda-taldea gorde da",
       "SHOP_GROUP_DELETED": "Denda-taldea ezabatu da",
-      "LEDGER_EXPORT_SETTINGS_SET": "Xero edo QuickBooks esportazio-ezarpenak aldatu dira"
+      "LEDGER_EXPORT_SETTINGS_SET": "Xero edo QuickBooks esportazio-ezarpenak aldatu dira",
+      "BOOKS_CONNECTED": "Trientes Books konektatuta"
     },
     "platformActor": "Trientes-en erabakia"
   },
@@ -14310,6 +14314,26 @@
         "registration_missing": "Fitxategiak enpresa bere izen-emate edo zerga-zenbakiaren bidez adierazten du: gehitu bat enpresaren fitxan.",
         "nothing_to_export": "Ez dago kontabilitate-monetan egindako idazpenik epe honetan — ez dago esportatzeko ezer."
       }
+    },
+    "books": {
+      "heading": "Trientes Books",
+      "hint": "Kontabilitate-zerbitzu bereizia: egunkari honetako idazpenak ordubetero iristen dira hara, eta han ikusten dira egunkaria, proba-balantzea, irabazi eta galeren kontua eta balantzea. Hemendik irekitzen duzu, bigarren pasahitzik gabe.",
+      "offer": "Konektatu zerbitzua zure liburuak han ere eramateko. Oraingoz doakoa da; hemengo egunkariak lehen bezala jarraitzen du lanean.",
+      "connect": "Konektatu Trientes Books",
+      "connecting": "Konektatzen…",
+      "connected": "{when} konektatuta.",
+      "syncNote": "Idazpenak ordubetero iristen dira, eta exekuzio bakoitzak kontuen saldoak egunkari honekin alderatzen ditu.",
+      "needCurrency": "Goian kontabilitate-moneta izendatzen duzunean hasiko dira idazpenak iristen.",
+      "open": "Ireki liburuak",
+      "askOwner": "Trientes Books ez dago konektatuta. Kontabilitate-moneta alda dezakeenak konektatzen du.",
+      "error": {
+        "unauth": "Hasi saioa berriro.",
+        "forbidden": "Ezin duzu zerbitzua konektatu: zergen ezarpenak aldatzeko baimena behar du.",
+        "not_configured": "Kontabilitate-zerbitzura ezin da saretik iritsi une honetan.",
+        "service_error": "Kontabilitate-zerbitzuak ez du erantzun. Saiatu berriro minutu batean.",
+        "not_connected": "Trientes Books oraindik ez dago konektatuta.",
+        "suspended": "Enpresa honen liburuak etenda daude. Idatzi euskarri-taldeari."
+      }
     }
   },
   "employment": {
@@ -15451,6 +15475,12 @@
         "s3": "Hartu kodea ordainketen orritik dendaren estekaren «lotu» eremura eramateko.",
         "s4": "Itsatsi esteka zenbakia ordainketen orrian.",
         "s5": "Egiaztatu botoia zure txartelan erosle batek ikusiko lukeen bezala."
+      },
+      "launch-books": {
+        "why": "Aukerakoa: zure egunkariko idazpenak Trientes Books-era ere joaten dira, bere txosten propioak dituen kontabilitate-zerbitzu bereizi batera.",
+        "s1": "Izendatu kontabilitate-moneta kontabilitate-atalan.",
+        "s2": "Sakatu han «Konektatu Trientes Books».",
+        "s3": "Ireki liburuak — ez dago bigarren pasahitzik: guneak berak hasten dizu saioa."
       },
       "launch-publish": {
         "why": "Azken urratsa: zure txartela publiko bihurtzen da eta zure guneak mapara iristen dira.",

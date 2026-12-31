@@ -312,3 +312,43 @@ export async function saveLedgerExportSettings(input: {
   revalidatePath(`/cabinet/companies/${g.company.id}/accounting`);
   return { ok: true };
 }
+
+export type BooksConnectReason = "unauth" | "forbidden" | "not_configured" | "service_error";
+
+/**
+ * Подключить Trientes Books (слайс KG). Право то же, что у валюты учёта (`tax: EDIT`):
+ * это решение о том, где предприятие ведёт учёт. Перенос журнала запускается сразу, не
+ * дожидаясь часового прогона, — иначе человек открыл бы пустой учёт и решил, что он не
+ * работает. Сбой переноса подключение не отменяет: прогон воркера повторит.
+ */
+export async function connectTrientesBooks(input: {
+  companyId: string;
+  locale: string;
+}): Promise<{ ok: true } | { ok: false; reason: BooksConnectReason }> {
+  const g = await gate(input.companyId);
+  if (!g.userId) return { ok: false, reason: "unauth" };
+  if (!g.company) return { ok: false, reason: "forbidden" };
+  const { connectCompanyToBooks } = await import("@/lib/books/connect");
+  const r = await connectCompanyToBooks(g.company.id, input.locale);
+  if (!r.ok) {
+    if (r.reason === "service_error") console.error("[books] connect failed", g.company.id, r.detail);
+    return { ok: false, reason: r.reason === "not_configured" ? "not_configured" : "service_error" };
+  }
+  if (r.created) {
+    await logCompanyAction({
+      companyId: g.company.id,
+      actorUserId: g.userId,
+      action: "BOOKS_CONNECTED",
+      subject: "Trientes Books",
+      meta: { tenantId: r.tenantId },
+    });
+  }
+  const { syncCompanyToBooks } = await import("@/lib/books/sync");
+  try {
+    await syncCompanyToBooks(g.company.id);
+  } catch (e) {
+    console.error("[books] first sync failed", g.company.id, (e as Error).message);
+  }
+  revalidatePath(`/cabinet/companies/${g.company.id}/accounting`);
+  return { ok: true };
+}

@@ -7,8 +7,9 @@
  * что одна из двух записей не равна другой, и её надо разобрать до того, как сайт
  * перестанет считать журнал сам.
  *
- * Кого переносим: предприятия, у которых включена бухгалтерия и названа валюта учёта.
- * Без валюты учёта журнал итогов не считает (HJ), и переносить нечего.
+ * Кого переносим: предприятия, подключившие Trientes Books (слайс KG), с включённой
+ * бухгалтерией и названной валютой учёта. Без валюты учёта журнал итогов не считает (HJ),
+ * и переносить нечего.
  *
  * Повтор безопасен: сервис узнаёт документ по ключу и отвечает `created: false`. Документ,
  * чьё тело с прошлого раза изменилось, сервис не перезаписывает (`external_id_conflict`):
@@ -61,7 +62,7 @@ export function journalTotals(docs: readonly JournalDoc[], currency: string): Ac
   return [...m.entries()].map(([account, s]) => ({ account, debit: s.debit, credit: s.credit }));
 }
 
-type Company = {
+export type BooksCompany = {
   id: string;
   displayName: string;
   countryCode: string | null;
@@ -71,7 +72,7 @@ type Company = {
   kybStatus: string | null;
 };
 
-async function ensureTenant(c: Company, locale: string): Promise<{ id: string; base: string | null } | { error: string }> {
+export async function ensureTenant(c: BooksCompany, locale: string): Promise<{ id: string; base: string | null; locale: string } | { error: string }> {
   const r = await booksCall("POST", "/v1/tenants", {
     body: {
       externalId: c.id,
@@ -82,12 +83,14 @@ async function ensureTenant(c: Company, locale: string): Promise<{ id: string; b
       locale,
     },
   });
-  const t = r.body.tenant as { id: string; base_currency: string | null } | undefined;
+  const t = r.body.tenant as { id: string; base_currency: string | null; locale: string } | undefined;
   if (!t) return { error: String(r.body.code ?? `http_${r.status}`) };
-  if (t.base_currency === c.accountingCurrency) return { id: t.id, base: t.base_currency };
+  // Язык организации закреплён в сервисе: описание проводки входит в её отпечаток, и
+  // язык владельца, сменённый завтра, не должен делать вчерашние документы «другими».
+  if (t.base_currency === c.accountingCurrency) return { id: t.id, base: t.base_currency, locale: t.locale };
   // Валюту учёта у предприятия поменяли — сервис примет её, только пока у него нет проводок.
   const p = await booksCall("PATCH", "/v1/me/settings", { tenant: t.id, body: { baseCurrency: c.accountingCurrency } });
-  return { id: t.id, base: p.body.ok ? c.accountingCurrency : t.base_currency };
+  return { id: t.id, base: p.body.ok ? c.accountingCurrency : t.base_currency, locale: t.locale };
 }
 
 type Money = { id: string; kind: string; unit: string; name: string; archived: boolean };
@@ -147,7 +150,7 @@ export async function syncCompanyToBooks(companyId: string, now = new Date()): P
   const money = await ensureMoney(t.id, base, coins, docs.some(needsBank));
 
   for (const doc of docs) {
-    const body = mapDoc(doc, { baseCurrency: base, bankId: money.bankId, walletOf: money.walletOf });
+    const body = mapDoc(doc, { baseCurrency: base, bankId: money.bankId, walletOf: money.walletOf, locale: t.locale });
     if ("skip" in body) {
       if (body.skip !== "no_postings") res.skipped[body.skip] = (res.skipped[body.skip] ?? 0) + 1;
       continue;
@@ -189,7 +192,9 @@ export async function runBooksSync(now = new Date()): Promise<BooksSweepResult> 
   const out: BooksSweepResult = { configured: booksConfigured(), companies: 0, posted: 0, existing: 0, conflicts: 0, failed: 0, diffs: 0, results: [] };
   if (!out.configured) return out;
   const rows = await prisma.company.findMany({
-    where: { accountingCurrency: { not: null }, status: "APPROVED" },
+    // Переносим только подключённые (слайс KG): сервис учёта — продукт, который предприятие
+    // включает само, а не тень, которую мы заводим каждому, кто назвал валюту учёта.
+    where: { booksTenantId: { not: null }, accountingCurrency: { not: null }, status: "APPROVED" },
     select: { id: true },
     take: 500,
   });

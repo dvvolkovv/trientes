@@ -74,3 +74,12 @@ describe("сверка сальдо", () => {
     expect(booksProfiles(["goods", "classes", "services", "lodging"]).sort()).toEqual(["services", "trade"]);
   });
 });
+
+describe("описание проводки словами (слайс KG)", () => {
+  it("на языке учёта, без служебного кода", async () => {
+    const { memoOf } = await import("@/lib/books/map");
+    expect(memoOf("SALE_CANCEL", "№ 3", "ru")).toBe("Отмена продажи № 3");
+    expect(memoOf("CERT_ISSUE", "№ 1", "en")).toBe("Gift certificate sold № 1");
+    expect(memoOf("WRITE_OFF", "", "en")).toBe("Write-off");
+  });
+});

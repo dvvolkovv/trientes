@@ -2916,7 +2916,7 @@
     },
     "launch": {
       "title": "Meluncurkan usaha",
-      "subtitle": "Tujuh langkah, dan hanya yang dibutuhkan perusahaan Anda. Tidak ada formulir terpisah di sini: setiap langkah membawa Anda ke halaman tempat pekerjaan itu sudah dilakukan.",
+      "subtitle": "Hanya langkah yang dibutuhkan perusahaan Anda. Tidak ada formulir terpisah di sini: setiap langkah membawa Anda ke halaman tempat pekerjaan itu sudah dilakukan.",
       "heading": "Peluncuran",
       "progress": "{done} dari {total}",
       "open": "Lanjutkan peluncuran",
@@ -2931,6 +2931,7 @@
         "items": "Barang, layanan, kelas",
         "marketing": "Pemasaran",
         "payments": "Menerima pembayaran",
+        "books": "Akuntansi",
         "publish": "Publikasi"
       },
       "todoHint": {
@@ -2940,6 +2941,7 @@
         "items": "Buat paspor pertama dengan harganya — itulah yang ditampilkan etalase.",
         "marketing": "Promo, banner di kartu atau tarif cashback.",
         "payments": "Hubungkan tautan pembayaran agar tombol Bayar muncul di kartu.",
+        "books": "Hubungkan Trientes Books untuk membukukan pembukuan di layanan akuntansi terpisah.",
         "publish": "Kirim aplikasi setelah kartu siap."
       },
       "doneHint": {
@@ -2949,6 +2951,7 @@
         "items": "Sudah ada yang dijual dan tersedia.",
         "marketing": "Pemasaran telah dimulai.",
         "payments": "Pembayaran sedang diterima.",
+        "books": "Trientes Books sudah terhubung.",
         "publish": "Perusahaan sudah di etalase."
       },
       "waiting": {
@@ -9129,7 +9132,8 @@
       "WRITE_OFF_REJECTED": "Akta penghapusan ditolak",
       "SHOP_GROUP_SAVED": "Grup toko disimpan",
       "SHOP_GROUP_DELETED": "Grup toko dihapus",
-      "LEDGER_EXPORT_SETTINGS_SET": "Pengaturan ekspor Xero atau QuickBooks diubah"
+      "LEDGER_EXPORT_SETTINGS_SET": "Pengaturan ekspor Xero atau QuickBooks diubah",
+      "BOOKS_CONNECTED": "Trientes Books terhubung"
     },
     "platformActor": "Keputusan Trientes"
   },
@@ -14310,6 +14314,26 @@
         "registration_missing": "File menyebutkan perusahaan berdasarkan nomor registrasi atau pajak: tambahkan di kartu perusahaan.",
         "nothing_to_export": "Tidak ada pencatatan dalam mata uang akuntansi pada periode ini — tidak ada yang dapat diekspor."
       }
+    },
+    "books": {
+      "heading": "Trientes Books",
+      "hint": "Layanan akuntansi terpisah: entri jurnal ini dikirim ke sana setiap jam, dan layanan itu menampilkan jurnal, neraca saldo, laba rugi, dan neraca. Anda membukanya dari sini, tanpa kata sandi kedua.",
+      "offer": "Hubungkan layanan ini untuk menyimpan pembukuan Anda di sana juga. Untuk sekarang gratis; jurnal di sini tetap bekerja seperti sebelumnya.",
+      "connect": "Hubungkan Trientes Books",
+      "connecting": "Menghubungkan…",
+      "connected": "Terhubung {when}.",
+      "syncNote": "Entri tiba setiap jam, dan setiap kali dijalankan, saldo akun dicek terhadap jurnal ini.",
+      "needCurrency": "Entri akan mulai masuk setelah Anda menetapkan mata uang akuntansi di atas.",
+      "open": "Buka pembukuan",
+      "askOwner": "Trientes Books belum terhubung. Layanan ini dihubungkan oleh siapa pun yang dapat mengubah mata uang akuntansi.",
+      "error": {
+        "unauth": "Masuk lagi.",
+        "forbidden": "Anda tidak dapat menghubungkan layanan ini: layanan perlu hak untuk mengubah pengaturan pajak.",
+        "not_configured": "Layanan akuntansi tidak dapat dijangkau dari situs saat ini.",
+        "service_error": "Layanan akuntansi tidak merespons. Coba lagi dalam satu menit.",
+        "not_connected": "Trientes Books belum terhubung.",
+        "suspended": "Pembukuan bisnis ini ditangguhkan. Tulis ke dukungan."
+      }
     }
   },
   "employment": {
@@ -15451,6 +15475,12 @@
         "s3": "Ambil kode dari halaman pembayaran ke kolom «bind» pada tautan toko.",
         "s4": "Tempel nomor tautan ke halaman pembayaran.",
         "s5": "Periksa tombol di kartu Anda sendiri seperti yang dilihat pembeli."
+      },
+      "launch-books": {
+        "why": "Opsional: entri jurnal Anda juga masuk ke Trientes Books, layanan akuntansi terpisah dengan laporan tersendiri.",
+        "s1": "Tetapkan mata uang akuntansi di bagian akuntansi.",
+        "s2": "Tekan «Hubungkan Trientes Books» di sana.",
+        "s3": "Buka pembukuan — tanpa kata sandi kedua: situs yang akan memasukkan Anda."
       },
       "launch-publish": {
         "why": "Langkah terakhir: kartu Anda menjadi publik dan lokasi Anda muncul di peta.",

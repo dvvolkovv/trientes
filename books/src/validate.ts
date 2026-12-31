@@ -54,3 +54,10 @@ export function zodCode(e: z.ZodError): string {
   if (i?.message && /^[a-z_]+$/.test(i.message)) return i.message;
   return `${i?.path.join(".") || "body"}_invalid`;
 }
+
+export const panelLinkBody = z.object({
+  userRef: z.string().trim().min(1).max(100),
+  userName: z.string().trim().min(1, "user_name_required").max(120),
+  role: z.enum(["VIEW", "EDIT"]),
+  locale: z.enum(["en", "ru"]).optional(),
+});

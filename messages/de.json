@@ -2916,7 +2916,7 @@
     },
     "launch": {
       "title": "Geschäftsstart",
-      "subtitle": "Sieben Schritte, und nur die, die dein Unternehmen braucht. Nichts davon ist ein separates Formular: Jeder Schritt führt dich auf die Seite, auf der diese Arbeit bereits erledigt wird.",
+      "subtitle": "Nur die Schritte, die dein Unternehmen braucht. Nichts hier ist ein separates Formular: Jeder Schritt bringt dich auf die Seite, auf der diese Arbeit bereits erledigt wird.",
       "heading": "Start",
       "progress": "{done} von {total}",
       "open": "Start fortsetzen",
@@ -2931,6 +2931,7 @@
         "items": "Waren, Dienstleistungen, Kurse",
         "marketing": "Marketing",
         "payments": "Zahlungsannahme",
+        "books": "Buchhaltung",
         "publish": "Veröffentlichung"
       },
       "todoHint": {
@@ -2940,6 +2941,7 @@
         "items": "Den ersten Pass mit seinem Preis anlegen – genau das zeigt das Schaufenster.",
         "marketing": "Eine Aktion, ein Banner auf der Karte oder ein Cashback-Satz.",
         "payments": "Den Zahlungslink verbinden, damit der Pay-Button auf der Karte erscheint.",
+        "books": "Verbinde Trientes Books, um die Bücher in einem separaten Buchhaltungsdienst zu führen.",
         "publish": "Den Antrag einreichen, sobald die Karte fertig ist."
       },
       "doneHint": {
@@ -2949,6 +2951,7 @@
         "items": "Es gibt etwas zu verkaufen und es ist verfügbar.",
         "marketing": "Marketing wurde gestartet.",
         "payments": "Zahlungen werden angenommen.",
+        "books": "Trientes Books ist verbunden.",
         "publish": "Das Unternehmen ist im Schaufenster."
       },
       "waiting": {
@@ -9129,7 +9132,8 @@
       "WRITE_OFF_REJECTED": "Abschreibungsbeleg abgelehnt",
       "SHOP_GROUP_SAVED": "Shop-Gruppe gespeichert",
       "SHOP_GROUP_DELETED": "Shop-Gruppe gelöscht",
-      "LEDGER_EXPORT_SETTINGS_SET": "Xero- oder QuickBooks-Exporteinstellungen geändert"
+      "LEDGER_EXPORT_SETTINGS_SET": "Xero- oder QuickBooks-Exporteinstellungen geändert",
+      "BOOKS_CONNECTED": "Trientes Books verbunden"
     },
     "platformActor": "Entscheidung von Trientes"
   },
@@ -14310,6 +14314,26 @@
         "registration_missing": "Die Datei bezeichnet das Unternehmen mit seiner Registernummer oder Steuernummer: Trag eine davon in der Unternehmenskarte ein.",
         "nothing_to_export": "In diesem Zeitraum gibt es keine Buchungen in der Buchhaltungswährung — es gibt nichts zu exportieren."
       }
+    },
+    "books": {
+      "heading": "Trientes Books",
+      "hint": "Ein separater Buchhaltungsdienst: Die Buchungen dieses Journals kommen dort stündlich an, und er zeigt das Journal, die Saldenliste, Gewinn und Verlust sowie die Bilanz. Du öffnest ihn von hier, ohne ein zweites Passwort.",
+      "offer": "Verbinde den Dienst, um deine Bücher auch dort zu führen. Er ist derzeit kostenlos; das Journal hier funktioniert weiter wie bisher.",
+      "connect": "Trientes Books verbinden",
+      "connecting": "Verbinden…",
+      "connected": "Verbunden {when}.",
+      "syncNote": "Buchungen kommen stündlich an, und jeder Lauf prüft die Kontostände gegen dieses Journal.",
+      "needCurrency": "Buchungen kommen an, sobald du oben die Buchhaltungswährung benannt hast.",
+      "open": "Bücher öffnen",
+      "askOwner": "Trientes Books ist nicht verbunden. Es wird von der Person verbunden, die die Buchhaltungswährung ändern darf.",
+      "error": {
+        "unauth": "Melde dich erneut an.",
+        "forbidden": "Du darfst den Dienst nicht verbinden: Er braucht das Recht, Steuereinstellungen zu ändern.",
+        "not_configured": "Der Buchhaltungsdienst ist von der Website aus gerade nicht erreichbar.",
+        "service_error": "Der Buchhaltungsdienst hat nicht geantwortet. Versuche es in einer Minute erneut.",
+        "not_connected": "Trientes Books ist noch nicht verbunden.",
+        "suspended": "Die Bücher dieses Unternehmens sind ausgesetzt. Schreib den Support an."
+      }
     }
   },
   "employment": {
@@ -15451,6 +15475,12 @@
         "s3": "Nimm den Code von der Zahlungsseite und füge ihn in das «bind»-Feld des Shop-Links ein.",
         "s4": "Füge die Linknummer auf der Zahlungsseite ein.",
         "s5": "Teste den Button auf deiner eigenen Karte, so wie ein Käufer ihn sehen würde."
+      },
+      "launch-books": {
+        "why": "Optional: Die Buchungen deines Journals gehen auch an Trientes Books, einen separaten Buchhaltungsdienst mit eigenen Auswertungen.",
+        "s1": "Benenne die Buchhaltungswährung im Bereich Buchhaltung.",
+        "s2": "Drücke dort „Trientes Books verbinden“.",
+        "s3": "Öffne die Bücher – kein zweites Passwort: Die Website meldet dich an."
       },
       "launch-publish": {
         "why": "Der letzte Schritt: Deine Karte wird veröffentlicht und deine Punkte erscheinen auf der Karte.",
