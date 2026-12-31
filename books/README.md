@@ -22,3 +22,19 @@
 Админка (`Bearer BOOKS_ADMIN_KEY`, только с машины): `/admin/platform-keys`,
 `/admin/keys/:id/revoke`, `/admin/tenants`, `/admin/plans`,
 `/admin/tenants/:id/{suspend,resume,plan}`. Ошибка — `{ ok: false, code }`.
+
+## Ядро учёта (шаг 2)
+
+Ключом организации (`tb_t_…`):
+
+- `GET/POST /v1/assets` — монеты организации (код `BTC`, `USDT.ETH`, сеть, контракт, знаки). Фиат не заводится.
+- `GET/POST /v1/accounts`, `PATCH /v1/accounts/:code`, `POST /v1/accounts/template` — план счетов (дерево, данные организации).
+- `GET/POST /v1/dimensions`, `PATCH /v1/dimensions/:id` — филиал → точка → касса/склад, проекты, места затрат.
+- `GET/POST /v1/money-accounts`, `PATCH …/:id` — касса, банк, эквайринг, криптокошелёк, биржа; свой счёт плана заводится сам.
+- `PUT/GET /v1/rates` — курсы на дату (не старше 10 дней к дате проводки).
+- `GET/POST /v1/counterparties`, `GET/POST /v1/items` — контрагенты и номенклатура с кодами паспорта.
+- `POST/GET /v1/entries`, `GET /v1/entries/:id`, `POST /v1/entries/:id/reverse` — журнал; `externalId` — ключ идемпотентности.
+- `GET /v1/periods`, `POST /v1/periods/:month/close|reopen` — закрытие месяца.
+- `GET /v1/reports/trial-balance?from&to&dimension` — оборотно-сальдовая ведомость в валюте учёта.
+
+Снос организации — `npx tsx scripts/purge-tenant.ts <id>` (строки проводок держат счета ссылкой NO ACTION).

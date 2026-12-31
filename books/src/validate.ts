@@ -1,9 +1,10 @@
 import { z } from "zod";
 import { isProfile } from "./profiles.js";
+import { isFiat } from "./core/units.js";
 
-// Форма кодов, а не реестр: страну и валюту по государственным таблицам не сверяем.
+// Страну сверяем по форме; валюту учёта — по списку платформы (Intl), он и есть ISO 4217.
 export const country = z.string().trim().toUpperCase().regex(/^[A-Z]{2}$/, "country_invalid");
-export const currency = z.string().trim().toUpperCase().regex(/^[A-Z]{3}$/, "currency_invalid");
+export const currency = z.string().trim().toUpperCase().refine(isFiat, "currency_invalid");
 export const profiles = z
   .array(z.string())
   .max(6)
@@ -18,6 +19,7 @@ export const createTenantBody = z.object({
   baseCurrency: currency.optional(),
   profiles: profiles.optional(),
   planKey: z.string().trim().max(40).optional(),
+  locale: z.enum(["en", "ru"]).optional(),
 });
 
 export const settingsBody = z
@@ -26,6 +28,7 @@ export const settingsBody = z
     country: country.nullable().optional(),
     baseCurrency: currency.nullable().optional(),
     profiles: profiles.optional(),
+    locale: z.enum(["en", "ru"]).optional(),
   })
   .refine((v) => Object.keys(v).length > 0, "empty");
 

@@ -1,6 +1,8 @@
 // Trientes Books — отдельный сервис учёта. Своя база (trientes_books), своя роль
 // (books_app): к данным сайта доступа нет. Шаг 1 — каркас: организации,
-// ключи API, тарифы, журнал действий. Ядро учёта — шаг 2.
+// ключи API, тарифы, журнал действий. Шаг 2 — ядро учёта: план счетов, журнал
+// проводок в любой единице (фиат и монеты), денежные счета, аналитики, структура
+// организации, курсы, контрагенты, номенклатура с мировым паспортом, периоды.
 
 generator client {
   provider = "prisma-client-js"
@@ -47,10 +49,23 @@ model Tenant {
   externalId    String?
   suspendedAt   DateTime?
   suspendReason String?
+  /// Язык названий из шаблона плана счетов (en, ru). Своё имя счёта — как есть.
+  locale        String       @default("en")
+  /// Сквозной номер проводки организации.
+  entrySeq      Int          @default(0)
   createdAt     DateTime     @default(now())
   updatedAt     DateTime     @updatedAt
   keys          ApiKey[]
   audit         AuditEvent[]
+  assets        CryptoAsset[]
+  accounts      Account[]
+  dimensions    Dimension[]
+  moneyAccounts MoneyAccount[]
+  rates         Rate[]
+  counterparties Counterparty[]
+  items         Item[]
+  periods       Period[]
+  entries       Entry[]
 
   @@unique([source, externalId])
 }
@@ -97,4 +112,276 @@ model AuditEvent {
   at        DateTime  @default(now())
 
   @@index([tenantId, at])
+}
+
+// ── Ядро учёта (шаг 2) ─────────────────────────────────────────────────────
+
+/// Криптоактив организации. Фиат не заводится: его коды и знаки знает платформа
+/// (Intl), а монету — только организация (сеть, контракт, знаки).
+model CryptoAsset {
+  id        String   @id @default(cuid())
+  tenantId  String
+  tenant    Tenant   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  /// Код единицы в проводке: `BTC`, `USDT.ETH`.
+  code      String
+  name      String
+  network   String
+  /// Адрес контракта токена; у нативной монеты пусто.
+  contract  String?
+  decimals  Int
+  createdAt DateTime @default(now())
+
+  @@unique([tenantId, code])
+}
+
+enum AccountType {
+  ASSET
+  LIABILITY
+  EQUITY
+  INCOME
+  EXPENSE
+}
+
+/// Счёт плана счетов — данные организации, дерево. Шаблон кладёт универсальный
+/// план; страновой пакет (позже) добавит свои счета и сопоставление.
+model Account {
+  id         String      @id @default(cuid())
+  tenantId   String
+  tenant     Tenant      @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  code       String
+  name       String
+  type       AccountType
+  parentId   String?
+  parent     Account?    @relation("AccountTree", fields: [parentId], references: [id], onDelete: NoAction)
+  children   Account[]   @relation("AccountTree")
+  /// Группа (false) проводок не принимает — только её потомки.
+  postable   Boolean     @default(true)
+  /// Счёт одной единицы (денежный счёт в монете). Пусто — любая.
+  unit       String?
+  /// Ключ шаблона: по нему правила находят «кассу», «курсовую разницу».
+  systemKey  String?
+  archivedAt DateTime?
+  createdAt  DateTime    @default(now())
+  lines      Line[]
+  money      MoneyAccount[]
+
+  @@unique([tenantId, code])
+  @@unique([tenantId, systemKey])
+}
+
+enum DimensionKind {
+  BRANCH
+  POINT
+  CASH_DESK
+  WAREHOUSE
+  PROJECT
+  COST_CENTER
+}
+
+/// Аналитика проводки и структура организации разом: филиал → точка → касса/склад,
+/// проекты и места затрат своими деревьями.
+model Dimension {
+  id         String        @id @default(cuid())
+  tenantId   String
+  tenant     Tenant        @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  kind       DimensionKind
+  code       String
+  name       String
+  parentId   String?
+  parent     Dimension?    @relation("DimTree", fields: [parentId], references: [id], onDelete: NoAction)
+  children   Dimension[]   @relation("DimTree")
+  archivedAt DateTime?
+  createdAt  DateTime      @default(now())
+  lines      LineDimension[]
+  money      MoneyAccount[]
+
+  @@unique([tenantId, kind, code])
+}
+
+enum MoneyKind {
+  CASH
+  BANK
+  ACQUIRING
+  CRYPTO_WALLET
+  EXCHANGE
+}
+
+/// Денежный счёт: касса, банк, расчёты с эквайрингом, криптокошелёк, счёт на бирже.
+/// У каждого свой счёт плана (заводится сам) и одна единица.
+model MoneyAccount {
+  id          String       @id @default(cuid())
+  tenantId    String
+  tenant      Tenant       @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  kind        MoneyKind
+  name        String
+  unit        String
+  accountId   String
+  account     Account      @relation(fields: [accountId], references: [id], onDelete: NoAction)
+  /// Касса или точка, к которой привязан счёт (необязательно).
+  dimensionId String?
+  dimension   Dimension?   @relation(fields: [dimensionId], references: [id], onDelete: NoAction)
+  iban        String?
+  bankName    String?
+  network     String?
+  address     String?
+  provider    String?
+  archivedAt  DateTime?
+  createdAt   DateTime     @default(now())
+  lines       Line[]
+
+  @@index([tenantId])
+}
+
+/// Курс: сколько `quote` за одну `unit` на дату. Источник называется.
+model Rate {
+  id        String   @id @default(cuid())
+  tenantId  String
+  tenant    Tenant   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  date      DateTime @db.Date
+  unit      String
+  quote     String
+  rate      Decimal  @db.Decimal(38, 18)
+  source    String
+  createdAt DateTime @default(now())
+
+  @@unique([tenantId, unit, quote, date])
+}
+
+enum CounterpartyKind {
+  CUSTOMER
+  SUPPLIER
+  BOTH
+  EMPLOYEE
+  OTHER
+}
+
+model Counterparty {
+  id         String           @id @default(cuid())
+  tenantId   String
+  tenant     Tenant           @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  kind       CounterpartyKind
+  name       String
+  country    String?
+  taxId      String?
+  regNo      String?
+  email      String?
+  externalId String?
+  archivedAt DateTime?
+  createdAt  DateTime         @default(now())
+  lines      Line[]
+
+  @@unique([tenantId, externalId])
+}
+
+/// Позиция номенклатуры. Понимает мировой паспорт Trientes: номер позиции,
+/// штрихкод, код класса TCC, GS1 GPC, UNSPSC, HS-код, страна происхождения.
+model Item {
+  id            String    @id @default(cuid())
+  tenantId      String
+  tenant        Tenant    @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  name          String
+  /// Единица количества: pcs, kg, l, service, hour…
+  uom           String
+  trientesId    String?
+  gtin          String?
+  tcc           String?
+  gpc           String?
+  unspsc        String?
+  hs            String?
+  originCountry String?
+  externalId    String?
+  archivedAt    DateTime?
+  createdAt     DateTime  @default(now())
+  lines         Line[]
+
+  @@unique([tenantId, trientesId])
+  @@unique([tenantId, gtin])
+  @@unique([tenantId, externalId])
+}
+
+/// Месяц учёта. Закрытый проводок не принимает; открыть обратно — с причиной.
+model Period {
+  tenantId     String
+  tenant       Tenant    @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  month        String
+  closedAt     DateTime?
+  closedBy     String?
+  reopenedAt   DateTime?
+  reopenReason String?
+
+  @@id([tenantId, month])
+}
+
+/// Проводка. Неизменяема: ошибку исправляет сторно (`reversesId`).
+model Entry {
+  id          String    @id @default(cuid())
+  tenantId    String
+  tenant      Tenant    @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  number      Int
+  date        DateTime  @db.Date
+  memo        String?
+  /// Ключ идемпотентности отправителя; повтор возвращает ту же проводку.
+  externalId  String?
+  /// Отпечаток тела запроса: тот же ключ с другим телом — отказ.
+  bodyHash    String?
+  /// Ссылка на документ источника: { kind, id, url }.
+  docRef      Json?
+  reversesId  String?   @unique
+  reverses    Entry?    @relation("Storno", fields: [reversesId], references: [id], onDelete: NoAction)
+  reversedBy  Entry?    @relation("Storno")
+  actorKind   ActorKind
+  actorId     String?
+  createdAt   DateTime  @default(now())
+  lines       Line[]
+
+  @@unique([tenantId, number])
+  @@unique([tenantId, externalId])
+  @@index([tenantId, date])
+}
+
+enum Side {
+  D
+  C
+}
+
+/// Строка проводки: сумма в своей единице и её оценка в валюте учёта по курсу.
+model Line {
+  id             String        @id @default(cuid())
+  entryId        String
+  entry          Entry         @relation(fields: [entryId], references: [id], onDelete: Cascade)
+  tenantId       String
+  /// Дата проводки — копией: по ней считаются обороты.
+  date           DateTime      @db.Date
+  n              Int
+  accountId      String
+  account        Account       @relation(fields: [accountId], references: [id], onDelete: NoAction)
+  side           Side
+  amount         Decimal       @db.Decimal(38, 18)
+  unit           String
+  baseAmount     Decimal       @db.Decimal(38, 4)
+  rate           Decimal       @db.Decimal(38, 18)
+  qty            Decimal?      @db.Decimal(38, 6)
+  itemId         String?
+  item           Item?         @relation(fields: [itemId], references: [id], onDelete: NoAction)
+  counterpartyId String?
+  counterparty   Counterparty? @relation(fields: [counterpartyId], references: [id], onDelete: NoAction)
+  moneyAccountId String?
+  moneyAccount   MoneyAccount? @relation(fields: [moneyAccountId], references: [id], onDelete: NoAction)
+  memo           String?
+  dimensions     LineDimension[]
+
+  @@index([tenantId, accountId, date])
+  @@index([entryId])
+}
+
+/// Аналитика строки: одна на вид; предки (точка, филиал) пишутся сами.
+model LineDimension {
+  lineId      String
+  line        Line          @relation(fields: [lineId], references: [id], onDelete: Cascade)
+  dimensionId String
+  dimension   Dimension     @relation(fields: [dimensionId], references: [id], onDelete: NoAction)
+  kind        DimensionKind
+
+  @@id([lineId, kind])
+  @@index([dimensionId])
 }

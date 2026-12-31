@@ -1,6 +1,7 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { buildApp } from "../src/app.js";
 import { makeDb } from "../src/db.js";
+import { purgeTenants } from "../src/core/purge.js";
 
 // Только отдельная тестовая база сервиса: рабочую не трогаем никогда.
 const url = process.env.TEST_DATABASE_URL;
@@ -13,7 +14,7 @@ const admin = { authorization: `Bearer ${ADMIN}` };
 async function wipe() {
   await db.auditEvent.deleteMany();
   await db.apiKey.deleteMany();
-  await db.tenant.deleteMany();
+  await purgeTenants(db, {});
   await db.plan.deleteMany({ where: { key: { not: "free" } } });
 }
 

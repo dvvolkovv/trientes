@@ -4,6 +4,7 @@ import { z } from "zod";
 import { adminKeyOk, bearer, hashKey, newKey } from "./keys.js";
 import { audit, type Actor } from "./audit.js";
 import { modulesFor } from "./profiles.js";
+import { applyChart, registerCore } from "./core/routes.js";
 import {
   createTenantBody, keyBody, planBody, reasonBody, settingsBody, zodCode,
 } from "./validate.js";
@@ -12,8 +13,8 @@ export type AppDeps = { db: PrismaClient; adminKey: string | undefined };
 
 type Ctx = { key: ApiKey; actor: Actor };
 
-const fail = (reply: FastifyReply, status: number, code: string) =>
-  reply.code(status).send({ ok: false, code });
+const fail = (reply: FastifyReply, status: number, code: string, extra?: Record<string, unknown>) =>
+  reply.code(status).send({ ok: false, code, ...extra });
 
 const LAST_USED_STEP_MS = 60_000;
 
@@ -27,6 +28,7 @@ export function tenantView(t: Tenant) {
     country: t.country,
     base_currency: t.baseCurrency,
     profiles: t.profiles,
+    locale: t.locale,
     modules: modulesFor(t.profiles),
     source: t.source,
     external_id: t.externalId,
@@ -58,7 +60,7 @@ export function buildApp({ db, adminKey }: AppDeps) {
   }
   const ADMIN: Actor = { kind: "ADMIN", id: null };
 
-  function parse<T>(schema: z.ZodType<T>, body: unknown, reply: FastifyReply): T | null {
+  function parse<T>(schema: z.ZodType<T, z.ZodTypeDef, unknown>, body: unknown, reply: FastifyReply): T | null {
     const r = schema.safeParse(body ?? {});
     if (!r.success) { fail(reply, 400, zodCode(r.error)); return null; }
     return r.data;
@@ -88,8 +90,11 @@ export function buildApp({ db, adminKey }: AppDeps) {
           data: {
             name: body.name, country: body.country, baseCurrency: body.baseCurrency,
             profiles: body.profiles ?? [], planKey, source, externalId: body.externalId,
+            locale: body.locale ?? "en",
           },
         });
+        // Универсальный план счетов сразу: организация без плана проводок не примет.
+        await applyChart(tx, t.id, t.locale);
         await audit(tx, ctx.actor, "TENANT_CREATED", t.id, { source, externalId: body.externalId });
         return t;
       });
@@ -153,6 +158,10 @@ export function buildApp({ db, adminKey }: AppDeps) {
   app.patch("/v1/me/settings", async (req, reply) => {
     const ctx = await tenantCtx(req, reply); if (!ctx) return;
     const body = parse(settingsBody, req.body, reply); if (!body) return;
+    // Валюта учёта меняется, только пока нет проводок: оценки строк записаны в ней.
+    if (body.baseCurrency !== undefined && body.baseCurrency !== ctx.tenant.baseCurrency) {
+      if (await db.entry.count({ where: { tenantId: ctx.tenant.id } })) return fail(reply, 409, "base_currency_locked");
+    }
     const t = await db.$transaction(async (tx) => {
       const u = await tx.tenant.update({ where: { id: ctx.tenant.id }, data: body });
       await audit(tx, ctx.actor, "TENANT_SETTINGS_SET", u.id, body);
@@ -160,6 +169,8 @@ export function buildApp({ db, adminKey }: AppDeps) {
     });
     return { ok: true, tenant: tenantView(t) };
   });
+
+  registerCore(app, { db, tenantCtx, parse, fail });
 
   // ── Админка продаж (наша сторона) ─────────────────────────────────────────
   app.post("/admin/platform-keys", async (req, reply) => {
