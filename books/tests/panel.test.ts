@@ -167,3 +167,46 @@ describe("числа и отчёты панели", () => {
     expect(csv(["a"], [["-5"], ["-x"], ["+1"], ["a,b"]])).toBe("\ufeffa\r\n-5\r\n'-x\r\n'+1\r\n\"a,b\"\r\n");
   });
 });
+
+describe("кассы и смены в панели", () => {
+  const post = (cookie: string, path: string, fields: Record<string, string>) =>
+    app.inject({ method: "POST", url: path, headers: { cookie, "content-type": "application/x-www-form-urlencoded" }, payload: new URLSearchParams(fields).toString() });
+  const csrfOf = (html: string) => /name="csrf" value="([0-9a-f]{64})"/.exec(html)?.[1] ?? "";
+
+  it("смотрящему касс не вести: формы нет, запрос отвергнут", async () => {
+    const { cookie } = await enter("VIEW", "Зритель");
+    const pg = await get(cookie, "/panel/cash");
+    expect(pg.statusCode).toBe(200);
+    expect(pg.body).toContain("Вести кассы может");
+    const r = await post(cookie, "/panel/cash", { csrf: "0".repeat(64), name: "x" });
+    expect(r.headers.location).toBe("/books/panel/cash?e=csrf");
+  });
+
+  it("касса, смена, внесение, Z-отчёт с недостачей", async () => {
+    const { cookie } = await enter("EDIT", "Анна");
+    const csrf = csrfOf((await get(cookie, "/panel/cash")).body);
+    expect(csrf).toHaveLength(64);
+    expect((await post(cookie, "/panel/cash", { name: "x" })).headers.location).toBe("/books/panel/cash?e=csrf");
+    const made = await post(cookie, "/panel/cash", { csrf, name: "Касса <i>", unit: "EUR" });
+    const loc = String(made.headers.location);
+    expect(loc).toMatch(/^\/books\/panel\/cash\/[a-z0-9]+\?ok=1$/);
+    const desk = loc.replace("/books/panel/", "").replace("?ok=1", "");
+    const page1 = await get(cookie, `/panel/${desk}`);
+    expect(page1.body).toContain("Касса &lt;i&gt;");
+    expect(page1.body).toContain("Открыть смену");
+    expect((await post(cookie, `/panel/${desk}/open`, { csrf, count: "сто" })).headers.location).toBe(`/books/panel/${desk}?e=count_invalid`);
+    expect((await post(cookie, `/panel/${desk}/open`, { csrf, count: "50,00" })).headers.location).toBe(`/books/panel/${desk}?ok=1`);
+    const page2 = (await get(cookie, `/panel/${desk}`)).body;
+    const shift = /\/books\/panel\/shifts\/([a-z0-9]+)\/move/.exec(page2)?.[1];
+    expect(shift).toBeTruthy();
+    expect((await post(cookie, `/panel/shifts/${shift}/move`, { csrf, kind: "CASH_IN", amount: "10", counter: "transit", memo: "размен" })).headers.location).toBe(`/books/panel/${desk}?ok=1`);
+    expect((await get(cookie, `/panel/${desk}`)).body).toContain("размен");
+    const closed = await post(cookie, `/panel/shifts/${shift}/close`, { csrf, cash_sales: "40", counted: "99" });
+    expect(closed.headers.location).toBe(`/books/panel/shifts/${shift}?ok=1`);
+    const z = (await get(cookie, `/panel/shifts/${shift}`)).body;
+    expect(z).toContain("Z-отчёт · смена № 1");
+    expect(z).toContain("Недостача");
+    expect(z).toContain("1,00 EUR");
+    expect((await get(cookie, "/panel/activity")).body).toContain("Закрыта смена (Z-отчёт)");
+  });
+});

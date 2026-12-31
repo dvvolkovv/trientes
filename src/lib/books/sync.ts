@@ -168,7 +168,9 @@ export async function syncCompanyToBooks(companyId: string, now = new Date()): P
     const m1 = new Date(Date.UTC(m0.getUTCFullYear(), m0.getUTCMonth() + 1, 1));
     const monthDocs = docs.filter((d) => d.at >= m0 && d.at < m1);
     const last = new Date(Math.min(m1.getTime(), now.getTime()) - 1);
-    const tb = await booksCall("GET", `/v1/reports/trial-balance?from=${ymd(m0)}&to=${ymd(last)}`, { tenant: t.id });
+    // `source=hj` — только присланное отсюда: кассовые смены и ручные проводки организация
+    // ведёт в Trientes Books сама, и в сверку журнала сайта они не идут (слайс KH).
+    const tb = await booksCall("GET", `/v1/reports/trial-balance?from=${ymd(m0)}&to=${ymd(last)}&source=hj`, { tenant: t.id });
     const rows = (tb.body.accounts as { system_key: string | null; debit: string; credit: string }[] | undefined) ?? [];
     const diffs = reconcile(journalTotals(monthDocs, base), rows);
     if (diffs.length) res.diffs.push({ month: ym(m0), diffs });

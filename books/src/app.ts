@@ -5,6 +5,7 @@ import { adminKeyOk, bearer, hashKey, newKey } from "./keys.js";
 import { audit, type Actor } from "./audit.js";
 import { modulesFor } from "./profiles.js";
 import { applyChart, registerCore } from "./core/routes.js";
+import { registerCash } from "./core/cash-routes.js";
 import { PANEL_LINK_TTL_MS, newPanelToken, panelHash, registerPanel } from "./panel/routes.js";
 import {
   createTenantBody, keyBody, panelLinkBody, planBody, reasonBody, settingsBody, zodCode,
@@ -222,6 +223,7 @@ export function buildApp({ db, adminKey, publicBase = "/books" }: AppDeps) {
   });
 
   registerCore(app, { db, tenantCtx, parse, fail });
+  registerCash(app, { db, tenantCtx, parse, fail });
   registerPanel(app, { db, base });
 
   // ── Админка продаж (наша сторона) ─────────────────────────────────────────

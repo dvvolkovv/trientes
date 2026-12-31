@@ -1,4 +1,3 @@
-import { createHash } from "node:crypto";
 import type { FastifyInstance, FastifyReply, FastifyRequest } from "fastify";
 import type { Account, Prisma, PrismaClient, Tenant } from "@prisma/client";
 import { z } from "zod";
@@ -8,10 +7,11 @@ import {
   patchBody, ratesBody, reverseBody,
 } from "./bodies.js";
 import { MONEY_PARENT, UNIVERSAL_CHART, chartName } from "./chart.js";
-import { buildLines, monthOf, parseDate, reverseSide, type BuildCtx, type DimRef } from "./journal.js";
+import { parseDate, reverseSide, type DimRef } from "./journal.js";
 import { Dec, parseAmount } from "./money.js";
-import { assetCodeFree, fiatDecimals, resolveUnit } from "./units.js";
+import { assetCodeFree, resolveUnit } from "./units.js";
 import { CLASS8, HS6, TCC, normGtin, normTrientesId } from "./wpp.js";
+import { ENTRY_INCLUDE, dateGuard, entryView, periodClosed, postEntry } from "./post.js";
 
 type TCtx = { tenant: Tenant; actor: Actor };
 export type CoreDeps = {
@@ -25,8 +25,7 @@ type Tx = Prisma.TransactionClient;
 
 const reasonOnly = z.object({ reason: z.string().trim().min(3, "reason_required").max(500) });
 
-/** Курс берётся не старше этого числа дней до даты проводки. */
-export const RATE_MAX_AGE_DAYS = 10;
+export { RATE_MAX_AGE_DAYS } from "./post.js";
 
 const DIM_PARENT: Record<string, readonly string[] | null> = {
   BRANCH: null,
@@ -36,6 +35,38 @@ const DIM_PARENT: Record<string, readonly string[] | null> = {
   PROJECT: ["PROJECT"],
   COST_CENTER: ["COST_CENTER"],
 };
+
+export type MoneyInput = {
+  kind: "CASH" | "BANK" | "ACQUIRING" | "CRYPTO_WALLET" | "EXCHANGE";
+  name: string; unit: string; dimension?: string;
+  iban?: string; bankName?: string; network?: string; address?: string; provider?: string;
+  /** Имя человека панели для журнала действий. */
+  byName?: string;
+};
+
+/** Денежный счёт со своим счётом плана под группой своего вида. Одна дверь: API и касса. */
+export async function createMoneyAccount(tx: Tx, t: string, locale: string, actor: Actor, b: MoneyInput) {
+  await applyChart(tx, t, locale);
+  const parent = await tx.account.findUnique({ where: { tenantId_systemKey: { tenantId: t, systemKey: MONEY_PARENT[b.kind] } } });
+  if (!parent) throw Object.assign(new Error("money_parent_missing"), { statusCode: 409 });
+  const n = await tx.account.count({ where: { parentId: parent.id } });
+  let code = "";
+  for (let i = n + 1; i < n + 100; i++) {
+    code = `${parent.code}.${String(i).padStart(2, "0")}`;
+    if (!(await tx.account.findUnique({ where: { tenantId_code: { tenantId: t, code } } }))) break;
+  }
+  const acc = await tx.account.create({
+    data: { tenantId: t, code, name: b.name, type: "ASSET", parentId: parent.id, postable: true, unit: b.unit },
+  });
+  const row = await tx.moneyAccount.create({
+    data: {
+      tenantId: t, kind: b.kind, name: b.name, unit: b.unit, accountId: acc.id, dimensionId: b.dimension ?? null,
+      iban: b.iban, bankName: b.bankName, network: b.network, address: b.address, provider: b.provider,
+    },
+  });
+  await audit(tx, actor, "MONEY_ACCOUNT_CREATED", t, { ...(b.byName ? { name: b.byName } : {}), id: row.id, kind: b.kind, unit: b.unit, account: code });
+  return { row, code };
+}
 
 /** Шаблон плана счетов: заводит недостающее по ключу, своё не трогает. */
 export async function applyChart(tx: Tx, tenantId: string, locale: string): Promise<number> {
@@ -61,40 +92,12 @@ export async function applyChart(tx: Tx, tenantId: string, locale: string): Prom
 }
 
 const iso = (d: Date) => d.toISOString().slice(0, 10);
-const s = (d: Dec | null | undefined) => (d == null ? null : d.toString());
 
 function accountView(a: Account & { parent?: { code: string } | null }) {
   return {
     id: a.id, code: a.code, name: a.name, type: a.type, parent: a.parent?.code ?? null,
     postable: a.postable, unit: a.unit, system_key: a.systemKey, archived: !!a.archivedAt,
   };
-}
-
-const ENTRY_INCLUDE = {
-  lines: {
-    orderBy: { n: "asc" },
-    include: { account: { select: { code: true } }, dimensions: { select: { kind: true, dimensionId: true } } },
-  },
-  reversedBy: { select: { id: true } },
-} satisfies Prisma.EntryInclude;
-type EntryFull = Prisma.EntryGetPayload<{ include: typeof ENTRY_INCLUDE }>;
-
-function entryView(e: EntryFull) {
-  return {
-    id: e.id, number: e.number, date: iso(e.date), memo: e.memo, external_id: e.externalId,
-    doc_ref: e.docRef, reverses_id: e.reversesId, reversed_by: e.reversedBy?.id ?? null,
-    created_at: e.createdAt.toISOString(),
-    lines: e.lines.map((l) => ({
-      n: l.n, account: l.account.code, side: l.side, amount: s(l.amount), unit: l.unit,
-      base_amount: s(l.baseAmount), rate: s(l.rate), qty: s(l.qty), item: l.itemId,
-      counterparty: l.counterpartyId, money_account: l.moneyAccountId, memo: l.memo,
-      dimensions: l.dimensions.map((d) => ({ kind: d.kind, id: d.dimensionId })),
-    })),
-  };
-}
-
-function bodyHash(v: unknown): string {
-  return createHash("sha256").update(JSON.stringify(v)).digest("hex");
 }
 
 export function registerCore(app: FastifyInstance, { db, tenantCtx, parse, fail }: CoreDeps) {
@@ -261,28 +264,7 @@ export function registerCore(app: FastifyInstance, { db, tenantCtx, parse, fail 
       const d = await db.dimension.findFirst({ where: { id: b.dimension, tenantId: t } });
       if (!d) return fail(reply, 400, "dimension_unknown");
     }
-    const m = await db.$transaction(async (tx) => {
-      await applyChart(tx, t, ctx.tenant.locale);
-      const parent = await tx.account.findUnique({ where: { tenantId_systemKey: { tenantId: t, systemKey: MONEY_PARENT[b.kind] } } });
-      if (!parent) throw Object.assign(new Error("money_parent_missing"), { statusCode: 409 });
-      const n = await tx.account.count({ where: { parentId: parent.id } });
-      let code = "";
-      for (let i = n + 1; i < n + 100; i++) {
-        code = `${parent.code}.${String(i).padStart(2, "0")}`;
-        if (!(await tx.account.findUnique({ where: { tenantId_code: { tenantId: t, code } } }))) break;
-      }
-      const acc = await tx.account.create({
-        data: { tenantId: t, code, name: b.name, type: "ASSET", parentId: parent.id, postable: true, unit: unit.code },
-      });
-      const row = await tx.moneyAccount.create({
-        data: {
-          tenantId: t, kind: b.kind, name: b.name, unit: unit.code, accountId: acc.id, dimensionId: b.dimension ?? null,
-          iban: b.iban, bankName: b.bankName, network: b.network, address: b.address, provider: b.provider,
-        },
-      });
-      await audit(tx, ctx.actor, "MONEY_ACCOUNT_CREATED", t, { id: row.id, kind: b.kind, unit: unit.code, account: code });
-      return { row, code };
-    });
+    const m = await db.$transaction((tx) => createMoneyAccount(tx, t, ctx.tenant.locale, ctx.actor, { ...b, unit: unit.code, byName: undefined }));
     return reply.code(201).send({ ok: true, money_account: { id: m.row.id, account: m.code, unit: m.row.unit } });
   });
 
@@ -383,145 +365,12 @@ export function registerCore(app: FastifyInstance, { db, tenantCtx, parse, fail 
   });
 
   // ── Журнал проводок ─────────────────────────────────────────────────────
-  async function buildCtx(tenant: Tenant, date: string, lines: z.infer<typeof entryBody>["lines"]): Promise<BuildCtx | null> {
-    const base = tenant.baseCurrency;
-    if (!base) return null;
-    const t = tenant.id;
-    const [accounts, money, dims, assets] = await Promise.all([
-      db.account.findMany({ where: { tenantId: t } }),
-      db.moneyAccount.findMany({ where: { tenantId: t, id: { in: lines.flatMap((l) => (l.moneyAccount ? [l.moneyAccount] : [])) } } }),
-      db.dimension.findMany({ where: { tenantId: t } }),
-      assetsOf(t),
-    ]);
-    const itemIds = lines.flatMap((l) => (l.item ? [l.item] : []));
-    const cpIds = lines.flatMap((l) => (l.counterparty ? [l.counterparty] : []));
-    const [items, cps] = await Promise.all([
-      itemIds.length ? db.item.findMany({ where: { tenantId: t, id: { in: itemIds } }, select: { id: true } }) : [],
-      cpIds.length ? db.counterparty.findMany({ where: { tenantId: t, id: { in: cpIds } }, select: { id: true } }) : [],
-    ]);
-    const ref = (a: Account) => ({ id: a.id, code: a.code, postable: a.postable, archived: !!a.archivedAt, unit: a.unit });
-    const accById = new Map(accounts.map((a) => [a.id, ref(a)]));
-    const moneyMap = new Map(money.map((m) => [m.id, { id: m.id, accountId: m.accountId, unit: m.unit, archived: !!m.archivedAt, dimensionId: m.dimensionId }]));
-    // Единицы строк, которым нужен курс, — найденные одним запросом на единицу.
-    const unitsNeeded = new Set<string>();
-    for (const l of lines) {
-      if (l.rate !== undefined || l.baseAmount !== undefined) continue;
-      const u = l.unit ?? (l.moneyAccount ? moneyMap.get(l.moneyAccount)?.unit : undefined)
-        ?? (l.account ? accounts.find((a) => a.code === l.account)?.unit ?? undefined : undefined);
-      if (u && u.toUpperCase() !== base) unitsNeeded.add(u.toUpperCase());
-    }
-    const day = new Date(date);
-    const from = new Date(day.getTime() - RATE_MAX_AGE_DAYS * 86_400_000);
-    const rates = new Map<string, Dec>();
-    for (const u of unitsNeeded) {
-      const r = await db.rate.findFirst({
-        where: { tenantId: t, unit: u, quote: base, date: { lte: day, gte: from } }, orderBy: { date: "desc" },
-      });
-      if (r) rates.set(u, r.rate);
-    }
-    return {
-      baseCurrency: base,
-      baseDecimals: fiatDecimals(base),
-      accountsByCode: new Map(accounts.map((a) => [a.code, ref(a)])),
-      accountsById: accById,
-      money: moneyMap,
-      unit: (c) => resolveUnit(c, assets),
-      rateOf: (u) => rates.get(u) ?? null,
-      dims: new Map(dims.map((d) => [d.id, { id: d.id, kind: d.kind, parentId: d.parentId, archived: !!d.archivedAt }])),
-      items: new Set(items.map((i) => i.id)),
-      counterparties: new Set(cps.map((c) => c.id)),
-    };
-  }
-
-  async function periodClosed(tx: Tx | PrismaClient, tenantId: string, date: string) {
-    const p = await tx.period.findUnique({ where: { tenantId_month: { tenantId, month: monthOf(date) } } });
-    return !!p?.closedAt;
-  }
-
-  function dateGuard(date: string): string | null {
-    const tomorrow = new Date(Date.now() + 86_400_000).toISOString().slice(0, 10);
-    return date > tomorrow ? "date_future" : null;
-  }
-
-  async function planLimitHit(tenant: Tenant): Promise<boolean> {
-    const plan = await db.plan.findUnique({ where: { key: tenant.planKey } });
-    const lim = (plan?.limits as { documentsPerMonth?: number | null } | null)?.documentsPerMonth;
-    if (!lim) return false;
-    const now = new Date();
-    const start = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 1));
-    return (await db.entry.count({ where: { tenantId: tenant.id, createdAt: { gte: start } } })) >= lim;
-  }
-
   app.post("/v1/entries", async (req, reply) => {
     const ctx = await tenantCtx(req, reply); if (!ctx) return;
     const b = parse(entryBody, req.body, reply); if (!b) return;
-    const t = ctx.tenant;
-    const hash = bodyHash(b);
-    if (b.externalId) {
-      const prev = await db.entry.findUnique({ where: { tenantId_externalId: { tenantId: t.id, externalId: b.externalId } }, include: ENTRY_INCLUDE });
-      if (prev) {
-        if (prev.bodyHash !== hash) return fail(reply, 409, "external_id_conflict");
-        return { ok: true, created: false, entry: entryView(prev) };
-      }
-    }
-    const date = parseDate(b.date);
-    if (!date) return fail(reply, 400, "date_invalid");
-    const dg = dateGuard(date); if (dg) return fail(reply, 400, dg);
-    if (!t.baseCurrency) return fail(reply, 409, "base_currency_required");
-    if (await periodClosed(db, t.id, date)) return fail(reply, 409, "period_closed");
-    if (await planLimitHit(t)) return fail(reply, 402, "plan_limit");
-    // Ключ плана → код счёта организации. Код и ключ разом — спор двух ответов.
-    const keyed = b.lines.filter((l) => l.accountKey);
-    if (keyed.some((l) => l.account)) return fail(reply, 400, "account_and_key");
-    let lines = b.lines;
-    if (keyed.length) {
-      const rows = await db.account.findMany({
-        where: { tenantId: t.id, systemKey: { in: [...new Set(keyed.map((l) => l.accountKey!))] } },
-        select: { systemKey: true, code: true },
-      });
-      const byKey = new Map(rows.map((r) => [r.systemKey!, r.code]));
-      const missing = b.lines.findIndex((l) => l.accountKey && !byKey.has(l.accountKey));
-      if (missing >= 0) return fail(reply, 400, "account_key_unknown", { line: missing + 1 });
-      lines = b.lines.map((l) => (l.accountKey ? { ...l, account: byKey.get(l.accountKey)!, accountKey: undefined } : l));
-    }
-    const bctx = await buildCtx(t, date, lines);
-    if (!bctx) return fail(reply, 409, "base_currency_required");
-    const built = buildLines(lines, bctx, b.dimensions ?? []);
-    if (!Array.isArray(built)) return fail(reply, 400, built.code, { line: built.line, detail: built.detail });
-    try {
-      const e = await db.$transaction(async (tx) => {
-        if (await periodClosed(tx, t.id, date)) throw Object.assign(new Error("period_closed"), { statusCode: 409, code409: "period_closed" });
-        const { entrySeq } = await tx.tenant.update({ where: { id: t.id }, data: { entrySeq: { increment: 1 } }, select: { entrySeq: true } });
-        const entry = await tx.entry.create({
-          data: {
-            tenantId: t.id, number: entrySeq, date: new Date(date), memo: b.memo ?? null, externalId: b.externalId ?? null,
-            bodyHash: hash, docRef: b.docRef ?? undefined, actorKind: ctx.actor.kind, actorId: ctx.actor.id,
-          },
-        });
-        for (const l of built) {
-          await tx.line.create({
-            data: {
-              entryId: entry.id, tenantId: t.id, date: new Date(date), n: l.n, accountId: l.accountId, side: l.side,
-              amount: l.amount, unit: l.unit, baseAmount: l.baseAmount, rate: l.rate, qty: l.qty,
-              itemId: l.itemId, counterpartyId: l.counterpartyId, moneyAccountId: l.moneyAccountId, memo: l.memo,
-              dimensions: { create: l.dims.map((d) => ({ dimensionId: d.dimensionId, kind: d.kind })) },
-            },
-          });
-        }
-        return tx.entry.findUniqueOrThrow({ where: { id: entry.id }, include: ENTRY_INCLUDE });
-      });
-      return reply.code(201).send({ ok: true, created: true, entry: entryView(e) });
-    } catch (err) {
-      const c = (err as { code?: string }).code;
-      if (c === "P2002" && b.externalId) {
-        const prev = await db.entry.findUnique({ where: { tenantId_externalId: { tenantId: t.id, externalId: b.externalId } }, include: ENTRY_INCLUDE });
-        if (prev) return prev.bodyHash === hash
-          ? { ok: true, created: false, entry: entryView(prev) }
-          : fail(reply, 409, "external_id_conflict");
-      }
-      if ((err as { code409?: string }).code409) return fail(reply, 409, (err as { code409: string }).code409);
-      throw err;
-    }
+    const r = await postEntry(db, ctx.tenant, ctx.actor, b);
+    if (!r.ok) return fail(reply, r.status, r.code, r.line || r.detail ? { line: r.line, detail: r.detail } : undefined);
+    return reply.code(r.created ? 201 : 200).send({ ok: true, created: r.created, entry: entryView(r.entry) });
   });
 
   app.get<{ Querystring: { from?: string; to?: string; account?: string; limit?: string; before?: string } }>(
@@ -633,24 +482,26 @@ export function registerCore(app: FastifyInstance, { db, tenantCtx, parse, fail 
   });
 
   // ── Отчёт: оборотно-сальдовая ведомость ─────────────────────────────────
-  app.get<{ Querystring: { from?: string; to?: string; dimension?: string } }>(
+  app.get<{ Querystring: { from?: string; to?: string; dimension?: string; source?: string } }>(
     "/v1/reports/trial-balance", async (req, reply) => {
       const ctx = await tenantCtx(req, reply); if (!ctx) return;
       const from = parseDate(req.query.from ?? "");
       const to = parseDate(req.query.to ?? "");
       if (!from || !to || from > to) return fail(reply, 400, "period_invalid");
-      const report = await trialBalance(db, ctx.tenant.id, from, to, req.query.dimension);
+      const src = req.query.source;
+      if (src !== undefined && !/^[a-z0-9]{1,20}$/.test(src)) return fail(reply, 400, "source_invalid");
+      const report = await trialBalance(db, ctx.tenant.id, from, to, req.query.dimension, src);
       return { ok: true, base_currency: ctx.tenant.baseCurrency, from, to, ...report };
     });
 }
 
 
 /** Сальдо счёта в его единице (дебет минус кредит). Счёт денег — в одной единице. */
-export async function accountBalance(db: PrismaClient, accountId: string): Promise<Dec> {
+export async function accountBalance(db: PrismaClient | Tx, accountId: string): Promise<Dec> {
   return (await unitBalances(db, [accountId])).get(accountId) ?? new Dec(0);
 }
 
-export async function unitBalances(db: PrismaClient, accountIds: string[]): Promise<Map<string, Dec>> {
+export async function unitBalances(db: PrismaClient | Tx, accountIds: string[]): Promise<Map<string, Dec>> {
   if (!accountIds.length) return new Map();
   const g = await db.line.groupBy({ by: ["accountId", "side"], where: { accountId: { in: accountIds } }, _sum: { amount: true } });
   const m = new Map<string, Dec>();
@@ -667,8 +518,16 @@ type TBRow = {
 };
 
 /** Ведомость в валюте учёта: остаток на начало, обороты, остаток на конец; группы — суммой детей. */
-export async function trialBalance(db: PrismaClient, tenantId: string, from: string, to: string, dimension?: string) {
-  const dimWhere = dimension ? { dimensions: { some: { dimensionId: dimension } } } : {};
+/**
+ * `source` — только проводки, пришедшие от источника с этим ключом (`hj` → `hj:…`). Сверка
+ * платформы сравнивает то, что она прислала, а не кассовые смены и ручные проводки,
+ * которые организация делает здесь сама (слайс KH).
+ */
+export async function trialBalance(db: PrismaClient, tenantId: string, from: string, to: string, dimension?: string, source?: string) {
+  const dimWhere = {
+    ...(dimension ? { dimensions: { some: { dimensionId: dimension } } } : {}),
+    ...(source ? { entry: { externalId: { startsWith: `${source}:` } } } : {}),
+  };
   const [accounts, before, during] = await Promise.all([
     db.account.findMany({ where: { tenantId }, orderBy: { code: "asc" }, include: { parent: { select: { code: true } } } }),
     db.line.groupBy({ by: ["accountId", "side"], where: { tenantId, date: { lt: new Date(from) }, ...dimWhere }, _sum: { baseAmount: true } }),

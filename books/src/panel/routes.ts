@@ -8,6 +8,7 @@ import { dateParam, formatAmount, formatDate, monthStartOf, panelLocale, ymd, ty
 import { h, page, raw, type Html, type PageCtx } from "./html.js";
 import { actionLabel, t } from "./i18n.js";
 import { balanceSheet, csv, profitAndLoss, type ReportBlock, type TBRow } from "./reports.js";
+import { registerCashPages } from "./cash-pages.js";
 
 // Панель клиента (шаг 4). Входа по паролю нет: платформа своим ключом выдаёт одноразовую
 // ссылку тому, кого опознала сама, и называет его права (`VIEW` — смотреть, `EDIT` —
@@ -341,4 +342,7 @@ ${rows.map((r) => h`<tr><td class="n">${r.at.toISOString().slice(0, 16).replace(
       : h`<p class="muted">${t(L, "activity_none")}</p>`;
     return send(reply, 200, page(ctxOf(s), t(L, "nav_activity"), body, "activity"));
   });
+
+  // ── Кассы и смены (шаг 5) ────────────────────────────────────────────────
+  registerCashPages(app, { db, path, session, send, ctxOf, actorOf, csrfOf: (s) => panelHash(`csrf:${s.hash}`) });
 }

@@ -27,10 +27,11 @@ function part(v: unknown): string {
   return esc(v);
 }
 
-export type NavKey = "summary" | "journal" | "accounts" | "tb" | "pnl" | "balance" | "exports" | "activity";
+export type NavKey = "summary" | "journal" | "cash" | "accounts" | "tb" | "pnl" | "balance" | "exports" | "activity";
 const NAV: readonly [NavKey, string, PanelKey][] = [
   ["summary", "", "nav_summary"],
   ["journal", "journal", "nav_journal"],
+  ["cash", "cash", "nav_cash"],
   ["tb", "reports/trial-balance", "nav_tb"],
   ["pnl", "reports/pnl", "nav_pnl"],
   ["balance", "reports/balance", "nav_balance"],
@@ -65,11 +66,14 @@ tr.group td{color:#aaa}
 tr.total td{font-weight:700;border-top:1px solid #444}
 form.f{display:flex;flex-wrap:wrap;gap:8px;align-items:end;margin:8px 0 14px}
 label{display:flex;flex-direction:column;font-size:13px;color:#aaa;gap:4px}
-input{font:16px system-ui;padding:8px;border-radius:8px;border:1px solid #444;background:#1b1b1b;color:#eee}
+input,select,textarea{font:16px system-ui;padding:8px;border-radius:8px;border:1px solid #444;background:#1b1b1b;color:#eee}
 button,.btn{font:600 15px system-ui;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid #f5a623;background:#f5a623;color:#111;cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}
 .btn.ghost,button.ghost{background:transparent;color:#ddd;border-color:#444}
 .ok{color:#5fd38d}.bad{color:#ff6b6b}
 .card{border:1px solid #333;border-radius:12px;padding:14px;margin:10px 0}
+.msg{border-radius:10px;padding:10px 12px;margin:10px 0}.msg.ok{border:1px solid #2f6b47}.msg.bad{border:1px solid #7a3434}
+dl.z{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;margin:0}dl.z dt{color:#aaa;min-width:0;overflow-wrap:anywhere}dl.z dd{margin:0;text-align:right;font-family:ui-monospace,Menlo,monospace}
+@media print{header,nav,form,.noprint{display:none}body{background:#fff;color:#000}.card,.scroll{border-color:#999}}
 `;
 
 export type PageCtx = { base: string; locale: PanelLocale; tenantName?: string; userName?: string; role?: "VIEW" | "EDIT" };

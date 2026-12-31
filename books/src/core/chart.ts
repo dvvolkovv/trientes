@@ -18,6 +18,7 @@ const R = (code: string, key: string, type: AccountType, parent: string | null, 
 
 export const UNIVERSAL_CHART: readonly ChartRow[] = [
   R("1", "assets", "ASSET", null, false, "Assets", "Активы"),
+  R("10", "transit", "ASSET", "1", true, "Money in transit", "Деньги в пути"),
   R("11", "cash", "ASSET", "1", false, "Cash on hand", "Касса"),
   R("12", "bank", "ASSET", "1", false, "Bank accounts", "Банковские счета"),
   R("13", "acquiring", "ASSET", "1", false, "Acquiring clearing", "Расчёты с эквайрингом"),
