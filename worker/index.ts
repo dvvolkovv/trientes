@@ -5,6 +5,8 @@ import cron from "node-cron";
 import { prisma } from "../src/lib/prisma";
 import { redis } from "../src/lib/redis";
 import { runRestockSweep } from "../src/lib/warehouse/restock-sweep";
+import { runBooksSync } from "../src/lib/books/sync";
+import { BOOKS_RUN_KEY } from "../src/lib/health-report";
 import { fetchTop100L1, fetchGlobalSnap, fetchExchangeRates, fetchCoinDetail, fetchExchanges, fetchMarketsByIds } from "../src/lib/coingecko";
 import { fetchNews } from "../src/lib/news";
 import { fetchFearGreed } from "../src/lib/fear-greed";
@@ -823,6 +825,32 @@ async function runRestockJob() {
   }
 }
 
+/**
+ * Месяц параллельной работы журнала сайта и Trientes Books (слайс KF): документы журнала
+ * переносятся проводками, сальдо прошлого и текущего месяца сверяется. Час — потому что
+ * сверка ищет расхождения, а не ведёт кассу; повтор безопасен по ключу документа.
+ */
+async function runBooksSyncJob() {
+  const t0 = Date.now();
+  try {
+    const r = await runBooksSync();
+    if (!r.configured) return;
+    await redis
+      .set(BOOKS_RUN_KEY, JSON.stringify({
+        at: new Date().toISOString(), companies: r.companies, posted: r.posted,
+        conflicts: r.conflicts, failed: r.failed, diffs: r.diffs,
+      }), "EX", 7 * 24 * 3600)
+      .catch(() => null);
+    if (r.companies > 0) {
+      console.log(
+        `[worker] books sync: ${r.companies} compan(ies), ${r.posted} posted, ${r.existing} existing, ${r.conflicts} conflicts, ${r.failed} failed, ${r.diffs} diffs in ${Date.now() - t0}ms`,
+      );
+    }
+  } catch (err) {
+    console.error("[worker] books sync failed:", err);
+  }
+}
+
 async function runPayLinkDueJob() {
   const t0 = Date.now();
   try {
@@ -1306,6 +1334,7 @@ async function main() {
   cron.schedule("40 5 * * *", () => void runPayLinkJob());
   cron.schedule("*/10 * * * *", () => void runPayLinkDueJob());
   cron.schedule("3,18,33,48 * * * *", () => void runRestockJob());
+  cron.schedule("29 * * * *", () => void runBooksSyncJob());
   cron.schedule("*/2 * * * *", () => void runShopOrderJob());
   cron.schedule("7,37 * * * *", () => void runAcquiringTermsJob());
   // И сразу при старте: воркер перезапускается по нескольку раз в день, а пустой

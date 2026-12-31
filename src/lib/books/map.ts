@@ -1,0 +1,186 @@
+/**
+ * Документ журнала HJ → проводка Trientes Books (слайс KF). Чистые правила, без сети.
+ *
+ * Журнал сайта остаётся автором чисел: он считает проводки из фактов (чек, движение,
+ * операция криптоучёта, сертификат), а сюда передаётся уже готовый документ. Второго
+ * способа посчитать выручку или себестоимость по ту сторону API нет — иначе месяц
+ * параллельной сверки сравнивал бы две разные арифметики, а не две записи одного.
+ *
+ * Правила:
+ * - **валюта документа — валюта учёта**, иначе документ не идёт: журнал сайта такие
+ *   суммы в итог не складывает и не пересчитывает (CK, CL, EI), и сервис учёта не
+ *   должен получать курс, которого никто не называл;
+ * - **сторно журнала — отрицательная сумма**, а у проводки сервиса сумма всегда
+ *   положительна: минус переводится сменой сторон;
+ * - **монету сервис ведёт в монете**: строка счёта «криптоактивы» уходит на кошелёк
+ *   монеты количеством монет, а оценка в валюте учёта — та фиатная сумма, которую
+ *   назвал продавец (CR). Не знаем количества — документа нет, а не догадка;
+ * - **«денежные средства» журнала — банковский счёт** в валюте учёта: журнал не знает,
+ *   касса это или банк, а банк — честное умолчание для фиатной стороны вывода.
+ */
+import type { JournalDoc, AccountTotal } from "@/lib/accounting/journal";
+import type { LedgerAccount } from "@/lib/accounting/accounts";
+
+/** Счёт журнала → ключ универсального плана сервиса. Деньги — денежными счетами. */
+export const BOOKS_ACCOUNT_KEY: Record<Exclude<LedgerAccount, "cash" | "cryptoAssets">, string> = {
+  receivable: "receivables",
+  revenue: "sales",
+  taxPayable: "vat_output",
+  inventory: "inventory",
+  cogs: "cogs",
+  payable: "payables",
+  inventoryDiff: "shortages",
+  giftCertificates: "gift_cards",
+};
+
+/** Для сверки денежные счета считаются группой плана, под которую их кладёт сервис. */
+export const BOOKS_RECONCILE_KEY: Record<LedgerAccount, string> = {
+  ...BOOKS_ACCOUNT_KEY,
+  cash: "bank",
+  cryptoAssets: "crypto",
+};
+
+export const COIN_DECIMALS = 8;
+
+export type BooksLine = {
+  accountKey?: string;
+  moneyAccount?: string;
+  side: "D" | "C";
+  amount: string;
+  baseAmount?: string;
+  memo?: string;
+};
+
+export type BooksEntryBody = {
+  date: string;
+  memo: string;
+  externalId: string;
+  docRef: { kind: string; id: string };
+  lines: BooksLine[];
+};
+
+export type MapSkip =
+  | "no_postings"
+  | "other_currency"
+  | "coin_unknown"
+  | "bank_missing"
+  | "wallet_missing";
+
+export type MapCtx = {
+  baseCurrency: string;
+  /** Денежный счёт фиатной стороны (банк) в валюте учёта. */
+  bankId: string | null;
+  /** Кошелёк монеты по коду монеты. */
+  walletOf: (coin: string) => string | null;
+};
+
+export const externalIdOf = (doc: Pick<JournalDoc, "id">) => `hj:${doc.id}`;
+
+export function fiatDecimals(currency: string): number {
+  try {
+    return new Intl.NumberFormat("en", { style: "currency", currency }).resolvedOptions().maximumFractionDigits ?? 2;
+  } catch {
+    return 2;
+  }
+}
+
+/** Число монет строкой без экспоненты и хвостовых нулей: `1e-7` сервис не разберёт. */
+export function coinString(v: number, decimals = COIN_DECIMALS): string {
+  const s = Math.abs(v).toFixed(decimals);
+  return s.includes(".") ? s.replace(/0+$/, "").replace(/\.$/, "") : s;
+}
+
+/** Монеты, которые документ проводит через кошелёк: им нужен кошелёк заранее. */
+export function coinsOf(doc: JournalDoc): string[] {
+  return doc.postings.some((p) => p.debit === "cryptoAssets" || p.credit === "cryptoAssets") && doc.ref.coin
+    ? [doc.ref.coin.toUpperCase()]
+    : [];
+}
+
+export function needsBank(doc: JournalDoc): boolean {
+  return doc.postings.some((p) => p.debit === "cash" || p.credit === "cash");
+}
+
+export function mapDoc(doc: JournalDoc, ctx: MapCtx): BooksEntryBody | { skip: MapSkip } {
+  const postings = doc.postings.filter((p) => p.amount !== 0);
+  if (postings.length === 0) return { skip: "no_postings" };
+  if (doc.currency !== ctx.baseCurrency || postings.some((p) => p.currency !== ctx.baseCurrency)) {
+    return { skip: "other_currency" };
+  }
+  const dp = fiatDecimals(ctx.baseCurrency);
+  const lines: BooksLine[] = [];
+
+  function side(account: LedgerAccount, s: "D" | "C", fiat: number): BooksLine | MapSkip {
+    const amount = fiat.toFixed(dp);
+    if (account === "cash") {
+      if (!ctx.bankId) return "bank_missing";
+      return { moneyAccount: ctx.bankId, side: s, amount };
+    }
+    if (account === "cryptoAssets") {
+      const coin = doc.ref.coin?.toUpperCase();
+      const qty = doc.ref.coinAmount;
+      if (!coin || qty == null || !(Math.abs(qty) > 0)) return "coin_unknown";
+      const wallet = ctx.walletOf(coin);
+      if (!wallet) return "wallet_missing";
+      return { moneyAccount: wallet, side: s, amount: coinString(qty), baseAmount: amount };
+    }
+    return { accountKey: BOOKS_ACCOUNT_KEY[account], side: s, amount };
+  }
+
+  for (const p of postings) {
+    // Сторно журнала — минус; у сервиса сумма положительна, а сторона меняется.
+    const neg = p.amount < 0;
+    const fiat = Math.abs(p.amount);
+    const d = side(p.debit, neg ? "C" : "D", fiat);
+    const c = side(p.credit, neg ? "D" : "C", fiat);
+    if (typeof d === "string") return { skip: d };
+    if (typeof c === "string") return { skip: c };
+    lines.push(d, c);
+  }
+
+  return {
+    date: doc.at.toISOString().slice(0, 10),
+    memo: `${doc.kind} ${doc.number}`.slice(0, 500),
+    externalId: externalIdOf(doc),
+    docRef: { kind: doc.kind, id: doc.id },
+    lines,
+  };
+}
+
+export type TbRow = { system_key: string | null; debit: string; credit: string };
+export type ReconcileDiff = { key: string; journal: number; books: number };
+
+/**
+ * Сверка периода: сальдо оборотов (дебет минус кредит) по каждому счёту журнала против
+ * того же счёта ведомости сервиса. Сальдо, а не обороты: сторно журнала пишет минус, а
+ * сервис — обратную сторону, и обороты разошлись бы при совпадающем итоге.
+ */
+export function reconcile(totals: readonly AccountTotal[], tb: readonly TbRow[]): ReconcileDiff[] {
+  const journal = new Map<string, number>();
+  for (const t of totals) {
+    const k = BOOKS_RECONCILE_KEY[t.account];
+    journal.set(k, (journal.get(k) ?? 0) + t.debit - t.credit);
+  }
+  const books = new Map<string, number>();
+  for (const r of tb) if (r.system_key) books.set(r.system_key, Number(r.debit) - Number(r.credit));
+  const out: ReconcileDiff[] = [];
+  for (const key of new Set(Object.values(BOOKS_RECONCILE_KEY))) {
+    const j = Math.round((journal.get(key) ?? 0) * 100) / 100;
+    const b = Math.round((books.get(key) ?? 0) * 100) / 100;
+    if (Math.abs(j - b) >= 0.005) out.push({ key, journal: j, books: b });
+  }
+  return out.sort((a, b) => a.key.localeCompare(b.key));
+}
+
+/** Виды деятельности предприятия → профили сервиса учёта. */
+export function booksProfiles(activities: readonly string[]): string[] {
+  const map: Record<string, string> = {
+    goods: "trade",
+    services: "services",
+    classes: "services",
+    lodging: "services",
+    food: "food",
+    manufacturing: "manufacturing",
+  };
+  return [...new Set(activities.flatMap((a) => (map[a] ? [map[a]] : [])))];
+}

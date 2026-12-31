@@ -470,9 +470,23 @@ export function registerCore(app: FastifyInstance, { db, tenantCtx, parse, fail 
     if (!t.baseCurrency) return fail(reply, 409, "base_currency_required");
     if (await periodClosed(db, t.id, date)) return fail(reply, 409, "period_closed");
     if (await planLimitHit(t)) return fail(reply, 402, "plan_limit");
-    const bctx = await buildCtx(t, date, b.lines);
+    // Ключ плана → код счёта организации. Код и ключ разом — спор двух ответов.
+    const keyed = b.lines.filter((l) => l.accountKey);
+    if (keyed.some((l) => l.account)) return fail(reply, 400, "account_and_key");
+    let lines = b.lines;
+    if (keyed.length) {
+      const rows = await db.account.findMany({
+        where: { tenantId: t.id, systemKey: { in: [...new Set(keyed.map((l) => l.accountKey!))] } },
+        select: { systemKey: true, code: true },
+      });
+      const byKey = new Map(rows.map((r) => [r.systemKey!, r.code]));
+      const missing = b.lines.findIndex((l) => l.accountKey && !byKey.has(l.accountKey));
+      if (missing >= 0) return fail(reply, 400, "account_key_unknown", { line: missing + 1 });
+      lines = b.lines.map((l) => (l.accountKey ? { ...l, account: byKey.get(l.accountKey)!, accountKey: undefined } : l));
+    }
+    const bctx = await buildCtx(t, date, lines);
     if (!bctx) return fail(reply, 409, "base_currency_required");
-    const built = buildLines(b.lines, bctx, b.dimensions ?? []);
+    const built = buildLines(lines, bctx, b.dimensions ?? []);
     if (!Array.isArray(built)) return fail(reply, 400, built.code, { line: built.line, detail: built.detail });
     try {
       const e = await db.$transaction(async (tx) => {
@@ -648,7 +662,7 @@ export async function unitBalances(db: PrismaClient, accountIds: string[]): Prom
 }
 
 type TBRow = {
-  code: string; name: string; type: string; postable: boolean; parent: string | null;
+  code: string; name: string; type: string; postable: boolean; parent: string | null; system_key: string | null;
   opening: string; debit: string; credit: string; closing: string;
 };
 
@@ -684,6 +698,7 @@ export async function trialBalance(db: PrismaClient, tenantId: string, from: str
     const x = acc.get(a.id)!;
     return {
       code: a.code, name: a.name, type: a.type, postable: a.postable, parent: a.parent?.code ?? null,
+      system_key: a.systemKey,
       opening: x.opening.toString(), debit: x.debit.toString(), credit: x.credit.toString(),
       closing: x.opening.plus(x.debit).minus(x.credit).toString(),
     };

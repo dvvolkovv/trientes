@@ -88,6 +88,8 @@ export const itemBody = z.object({
 
 export const lineBody = z.object({
   account: z.string().trim().max(40).optional(),
+  /** Счёт по ключу плана (`sales`, `vat_output`): у платформы нет кодов организации. */
+  accountKey: z.string().trim().regex(/^[a-z0-9_]{2,40}$/, "account_key_invalid").optional(),
   moneyAccount: z.string().trim().max(40).optional(),
   side: z.enum(["D", "C"], { message: "side_invalid" }),
   amount,

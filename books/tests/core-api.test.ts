@@ -16,13 +16,15 @@ async function wipe() {
 }
 
 let h: Record<string, string>;
+let pk: string, tenantId: string;
 const call = (method: string, path: string, payload?: unknown) =>
   app.inject({ method: method as "GET", url: path, headers: h, payload: payload as object });
 
 beforeAll(async () => {
   await wipe();
-  const pk = (await app.inject({ method: "POST", url: "/admin/platform-keys", headers: { authorization: `Bearer ${ADMIN}` }, payload: { name: "t", source: "core-test" } })).json().key;
+  pk = (await app.inject({ method: "POST", url: "/admin/platform-keys", headers: { authorization: `Bearer ${ADMIN}` }, payload: { name: "t", source: "core-test" } })).json().key;
   const t = (await app.inject({ method: "POST", url: "/v1/tenants", headers: { authorization: `Bearer ${pk}` }, payload: { externalId: "c1", name: "Лавка", country: "AT", baseCurrency: "EUR", profiles: ["trade"], locale: "ru" } })).json().tenant;
+  tenantId = t.id;
   const k = (await app.inject({ method: "POST", url: `/v1/tenants/${t.id}/keys`, headers: { authorization: `Bearer ${pk}` }, payload: { name: "k" } })).json().key;
   h = { authorization: `Bearer ${k}` };
 });
@@ -125,5 +127,36 @@ describe("ядро учёта", () => {
     expect((await call("PATCH", "/v1/me/settings", { baseCurrency: "XYZ" })).json().code).toBe("currency_invalid");
     expect((await call("PATCH", `/v1/money-accounts/${wallet}`, { archived: true })).json().code).toBe("balance_not_zero");
     const arch = (await call("PATCH", `/v1/money-accounts/${cashAcc}`, { archived: true })).json(); expect(arch).toEqual({ ok: true });
+  });
+});
+
+describe("платформа ведёт учёт своих организаций", () => {
+  const as = (tenant: string, method: string, path: string, payload?: unknown) =>
+    app.inject({ method: method as "GET", url: path, headers: { authorization: `Bearer ${pk}`, "x-books-tenant": tenant }, payload: payload as object });
+
+  it("ключ платформы с заголовком организации проводит по ключам плана", async () => {
+    const r = await as(tenantId, "POST", "/v1/entries", {
+      date: "2026-12-12", externalId: "hj:sale:x",
+      lines: [{ accountKey: "receivables", side: "D", amount: "12" }, { accountKey: "sales", side: "C", amount: "10" }, { accountKey: "vat_output", side: "C", amount: "2" }],
+    });
+    expect(r.statusCode).toBe(201);
+    expect(r.json().entry.lines.map((l: { account: string }) => l.account)).toEqual(["16", "41", "22"]);
+    const tb = (await as(tenantId, "GET", "/v1/reports/trial-balance?from=2026-12-12&to=2026-12-12")).json();
+    expect(tb.accounts.find((a: { system_key: string }) => a.system_key === "sales").credit).toBe("10");
+  });
+
+  it("неизвестный ключ и ключ вместе с кодом — отказ словами", async () => {
+    const bad = await as(tenantId, "POST", "/v1/entries", { date: "2026-12-12", lines: [{ accountKey: "nope", side: "D", amount: "1" }, { accountKey: "sales", side: "C", amount: "1" }] });
+    expect(bad.json()).toMatchObject({ code: "account_key_unknown", line: 1 });
+    const both = await as(tenantId, "POST", "/v1/entries", { date: "2026-12-12", lines: [{ accountKey: "sales", account: "41", side: "D", amount: "1" }, { accountKey: "sales", side: "C", amount: "1" }] });
+    expect(both.json().code).toBe("account_and_key");
+  });
+
+  it("чужая и выдуманная организация отвечают одинаково", async () => {
+    const other = (await app.inject({ method: "POST", url: "/admin/platform-keys", headers: { authorization: `Bearer ${ADMIN}` }, payload: { name: "o", source: "other-src" } })).json().key;
+    const r = await app.inject({ method: "GET", url: "/v1/me", headers: { authorization: `Bearer ${other}`, "x-books-tenant": tenantId } });
+    expect(r.statusCode).toBe(404);
+    expect((await as("nope", "GET", "/v1/me")).statusCode).toBe(404);
+    expect((await as(tenantId, "GET", "/v1/me")).json().tenant.id).toBe(tenantId);
   });
 });

@@ -159,7 +159,23 @@ export interface HealthFacts {
    * промолчит (разбор `src/lib/health-pm2.ts`).
    */
   pmLimits: PmLimit[] | null;
+  /**
+   * Слайс KF: месяц параллельной работы журнала сайта и Trientes Books. Печатается
+   * только при беде — расхождении сверки, споре документа или сбое (правило AA);
+   * `null` — переносить было некого или прогон ещё не записал ничего.
+   */
+  books?: BooksRunSummary | null;
 }
+
+export type BooksRunSummary = {
+  at: string;
+  companies: number;
+  posted: number;
+  conflicts: number;
+  failed: number;
+  diffs: number;
+};
+export const BOOKS_RUN_KEY = "run:books-sync";
 
 /** Страницы живого GET: главная, карточка монеты и фид навигатора — три разных пути через базу и кэш. */
 export const HEALTH_PAGES = ["/en", "/en/coin/bitcoin", "/api/crypto-map/poi?bbox=37.5,55.6,37.8,55.9"] as const;
@@ -390,6 +406,17 @@ export function renderHealthReport(f: HealthFacts): string {
           .join("; ")}. Лечится \`scripts/pm2-restart.sh <имя>\`.`,
       );
     }
+  }
+
+  const b = f.books;
+  if (b && b.companies > 0) {
+    const age = minutesSince(new Date(b.at), f.at);
+    const bad: string[] = [];
+    if (b.diffs) bad.push(`расхождений сверки ${b.diffs}`);
+    if (b.conflicts) bad.push(`документов изменилось после переноса ${b.conflicts}`);
+    if (b.failed) bad.push(`сбоев ${b.failed}`);
+    if (age > 180) bad.push(`прогон молчит ${ageWords(age)}`);
+    if (bad.length) out.push("", `Trientes Books (предприятий ${b.companies}): ${bad.join(", ")} — \`npx tsx scripts/books-sync.ts --dump\`.`);
   }
 
   // Санкционное совпадение — громкая строка, и только при ненулевом числе.
@@ -661,6 +688,7 @@ export async function collectHealth(deps: HealthDeps): Promise<HealthFacts> {
     // pm2 молчит — это «не проверяли», а не «всё в согласии» (правило BJ о
     // непрочитанном факте прогона).
     pmLimits: await readPmLimits().catch(() => null),
+    books: await readBooksSummary(redis),
   };
 }
 
@@ -715,4 +743,15 @@ export async function sendHealthReport(deps: HealthDeps & { send?: (chatId: stri
     else failed.push({ chatId, reason: r.reason ?? "unknown" });
   }
   return { text, sent, failed };
+}
+
+async function readBooksSummary(redis: Redis): Promise<BooksRunSummary | null> {
+  const raw = await redis.get(BOOKS_RUN_KEY).catch(() => null);
+  if (!raw) return null;
+  try {
+    const v = JSON.parse(raw) as BooksRunSummary;
+    return typeof v.at === "string" && typeof v.companies === "number" ? v : null;
+  } catch {
+    return null;
+  }
 }

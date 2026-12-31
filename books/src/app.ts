@@ -142,7 +142,22 @@ export function buildApp({ db, adminKey }: AppDeps) {
   });
 
   // ── Организация своим ключом ──────────────────────────────────────────────
+  /**
+   * Ключ организации — или ключ платформы с заголовком `x-books-tenant`: платформа ведёт
+   * учёт заведённых ею организаций, не храня у себя их ключей (секрет на каждую компанию
+   * в чужой базе — лишняя поверхность). Организация чужого источника отвечает как
+   * несуществующая.
+   */
   async function tenantCtx(req: FastifyRequest, reply: FastifyReply) {
+    const raw = bearer(req.headers.authorization);
+    const onBehalf = req.headers["x-books-tenant"];
+    if (raw?.startsWith("tb_p_") && typeof onBehalf === "string") {
+      const ctx = await keyCtx(req, reply, "PLATFORM"); if (!ctx) return null;
+      const t = await db.tenant.findUnique({ where: { id: onBehalf } });
+      if (!t || t.source !== ctx.key.source) { fail(reply, 404, "not_found"); return null; }
+      if (t.status !== "ACTIVE") { fail(reply, 403, "tenant_suspended"); return null; }
+      return { ...ctx, tenant: t };
+    }
     const ctx = await keyCtx(req, reply, "TENANT"); if (!ctx) return null;
     const t = await db.tenant.findUnique({ where: { id: ctx.key.tenantId! } });
     if (!t) { fail(reply, 404, "not_found"); return null; }

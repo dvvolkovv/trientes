@@ -52,6 +52,9 @@ export type JournalRef = {
   productId?: string;
   productName?: string;
   txHash?: string;
+  /** Монета и её количество у крипто-операции: учёт в монете ведёт Trientes Books (KF). */
+  coin?: string;
+  coinAmount?: number;
 };
 
 export type JournalDoc = {
@@ -428,7 +431,7 @@ function cryptoDoc(op: JournalCryptoOp): JournalDoc {
     currency: op.fiatAmount === null ? null : op.currency,
     amount: op.fiatAmount,
     party: `${op.amount} ${op.coin}`,
-    ref: { cryptoOpId: op.id, ...(op.txHash ? { txHash: op.txHash } : {}) },
+    ref: { cryptoOpId: op.id, coin: op.coin, coinAmount: op.amount, ...(op.txHash ? { txHash: op.txHash } : {}) },
     postings,
     gaps,
   };
