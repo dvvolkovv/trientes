@@ -12,6 +12,7 @@ import { registerCashPages } from "./cash-pages.js";
 import { registerInvoicePages } from "./invoice-pages.js";
 import { registerBankPages } from "./bank-pages.js";
 import { registerCryptoPages } from "./crypto-pages.js";
+import type { Fetcher } from "../chain/read.js";
 
 // Панель клиента (шаг 4). Входа по паролю нет: платформа своим ключом выдаёт одноразовую
 // ссылку тому, кого опознала сама, и называет его права (`VIEW` — смотреть, `EDIT` —
@@ -41,7 +42,7 @@ function askedLocale(req: FastifyRequest): PanelLocale {
 
 type Sess = PanelSession & { tenant: Tenant };
 
-export function registerPanel(app: FastifyInstance, { db, base }: { db: PrismaClient; base: string }) {
+export function registerPanel(app: FastifyInstance, { db, base, chainFetch }: { db: PrismaClient; base: string; chainFetch?: Fetcher }) {
   const path = (sub = "") => `${base}/panel/${sub}`;
   const cookiePath = `${base}/panel`;
 
@@ -351,5 +352,5 @@ ${rows.map((r) => h`<tr><td class="n">${r.at.toISOString().slice(0, 16).replace(
   registerCashPages(app, { db, path, session, send, ctxOf, actorOf, csrfOf });
   registerInvoicePages(app, { db, path, session, send, ctxOf, actorOf, csrfOf });
   registerBankPages(app, { db, path, session, send, ctxOf, actorOf, csrfOf });
-  registerCryptoPages(app, { db, path, session, send, ctxOf, actorOf, csrfOf });
+  registerCryptoPages(app, { db, path, session, send, ctxOf, actorOf, csrfOf }, chainFetch);
 }

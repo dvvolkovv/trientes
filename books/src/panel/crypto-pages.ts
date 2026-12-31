@@ -1,4 +1,8 @@
 import type { FastifyInstance } from "fastify";
+import type { ChainCheck } from "@prisma/client";
+import type { Fetcher } from "../chain/read.js";
+import { CHAIN_NETS } from "../chain/networks.js";
+import { checkWallet, latestChecks, setWalletChain, walletTarget } from "../chain/reconcile.js";
 import { postCryptoResult, readCryptoBook, setCryptoMethod, type CoinView } from "../core/crypto.js";
 import type { Dec } from "../core/money.js";
 import { fiatDecimals } from "../core/units.js";
@@ -12,12 +16,52 @@ import { t } from "./i18n.js";
 // книжная стоимость, что провести, рыночная оценка; партии и выбытия; метод и проводка
 // реализованного результата (роль EDIT).
 
-export function registerCryptoPages(app: FastifyInstance, d: BankPageDeps) {
+export function registerCryptoPages(app: FastifyInstance, d: BankPageDeps, chainFetch?: Fetcher) {
   const { db, path, session, send, ctxOf, actorOf, csrfOf } = d;
   const writer = makeWriter(session, csrfOf);
   const csrfField = (s: Sess) => h`<input type="hidden" name="csrf" value="${csrfOf(s)}">`;
 
-  app.get<{ Querystring: { d?: string; e?: string; ok?: string; n?: string; short?: string } }>("/panel/crypto", async (req, reply) => {
+
+  /** Сверка с цепью: каждый криптокошелёк, его адрес и последнее чтение сети. */
+  async function chainBlock(s: Sess, L: ReturnType<typeof panelLocale>, edit: boolean) {
+    const t0 = s.tenant.id;
+    const [wallets, assets, last] = await Promise.all([
+      db.moneyAccount.findMany({ where: { tenantId: t0, kind: "CRYPTO_WALLET", archivedAt: null }, orderBy: { createdAt: "asc" } }),
+      db.cryptoAsset.findMany({ where: { tenantId: t0 } }),
+      latestChecks(db, t0),
+    ]);
+    if (!wallets.length) return raw("");
+    const coin = (v: unknown, unit: string) => `${formatAmount(String(v), L, 0)} ${unit}`;
+    const when = (d: Date) => `${formatDate(ymd(d), L)} ${d.toISOString().slice(11, 16)} UTC`;
+    const nets = CHAIN_NETS.map((n) => n.key);
+    const row = (w: (typeof wallets)[number]) => {
+      const asset = assets.find((a) => a.code === w.unit) ?? null;
+      const target = walletTarget(w, asset);
+      const c: ChainCheck | undefined = last.get(w.id);
+      const state = !target.ok
+        ? h`<p class="muted">${t(L, `chain_skip_${target.skip}` as never)}</p>`
+        : !c
+          ? h`<p class="muted">${t(L, "chain_never")}</p>`
+          : c.status === "ERROR"
+            ? h`<p class="bad">${t(L, "chain_error", { when: when(c.checkedAt) })} · ${t(L, `chain_fail_${c.reason ?? "bad_response"}` as never)}</p>`
+            : h`<div class="grid">
+<div class="tile"><div class="muted">${t(L, "chain_on_chain")}</div><div class="v">${coin(c.chainAmount, w.unit)}</div></div>
+<div class="tile"><div class="muted">${t(L, "chain_in_book")}</div><div class="v">${coin(c.bookAmount, w.unit)}</div></div>
+<div class="tile"><div class="muted">${t(L, "chain_diff")}</div><div class="v ${c.status === "MATCH" ? "ok" : "bad"}">${c.status === "MATCH" ? t(L, "chain_match") : `${String(c.diff).startsWith("-") ? "" : "+"}${coin(c.diff, w.unit)}`}</div></div>
+</div><p class="muted">${t(L, "chain_read_at", { when: when(c.checkedAt) })}${c.height ? ` · ${t(L, "chain_block", { n: c.height })}` : ""}</p>${c.status === "DIFF" ? h`<p class="muted">${t(L, "chain_diff_hint")}</p>` : ""}`;
+      const checkBtn = edit && target.ok
+        ? h`<form class="f" method="post" action="${path(`crypto/check/${w.id}`)}">${csrfField(s)}<button class="ghost" type="submit">${t(L, "chain_check_now")}</button></form>` : raw("");
+      const setForm = edit
+        ? h`<details${target.ok ? "" : raw(" open")}><summary>${t(L, "chain_set")}</summary><form class="f" method="post" action="${path(`crypto/chain/${w.id}`)}">${csrfField(s)}
+<label>${t(L, "chain_network")}<input name="network" list="chain-nets" maxlength="40" value="${w.network ?? asset?.network ?? ""}"></label>
+<label>${t(L, "chain_address")}<input name="address" maxlength="120" value="${w.address ?? ""}" autocomplete="off" spellcheck="false"></label>
+<button class="ghost" type="submit">${t(L, "chain_save")}</button></form><p class="muted">${t(L, "chain_set_hint")}</p></details>` : raw("");
+      return h`<div class="card"><p><b>${w.name}</b> · ${w.unit}${w.address ? h` · <span class="mono">${w.address}</span>` : ""}</p>${state}${checkBtn}${setForm}</div>`;
+    };
+    return h`<h2>${t(L, "chain_title")}</h2><p class="muted">${t(L, "chain_intro")}</p><datalist id="chain-nets">${nets.map((n) => h`<option value="${n}">`)}</datalist>${wallets.map(row)}`;
+  }
+
+  app.get<{ Querystring: { d?: string; e?: string; ok?: string; n?: string; short?: string; c?: string } }>("/panel/crypto", async (req, reply) => {
     const s = await session(req, reply); if (!s) return;
     const L = panelLocale(s.locale);
     const date = dateParam(req.query.d, ymd(new Date()));
@@ -67,9 +111,11 @@ ${tile(t(L, "crypto_unrealized"), signed(c.unrealizedDiff))}
       : raw("");
     const done = req.query.n && /^\d{1,3}$/.test(req.query.n) ? h`<div class="msg ok">${t(L, "crypto_posted", { n: req.query.n })}</div>` : raw("");
     const shortMsg = req.query.short && /^[A-Z0-9.,]{1,200}$/.test(req.query.short) ? h`<div class="msg bad">${t(L, "crypto_short_skipped", { u: req.query.short.split(",").join(", ") })}</div>` : raw("");
-    const body = h`${messageOf(L, req.query)}${done}${shortMsg}<p class="muted">${t(L, "crypto_intro")}</p>${dateForm}${methodBlock}
+    const chain = await chainBlock(s, L, edit);
+    const checkedMsg = req.query.c && /^(MATCH|DIFF|ERROR)$/.test(req.query.c) ? h`<div class="msg ${req.query.c === "MATCH" ? "ok" : "bad"}">${t(L, `chain_done_${req.query.c}` as never)}</div>` : raw("");
+    const body = h`${messageOf(L, req.query)}${done}${shortMsg}${checkedMsg}<p class="muted">${t(L, "crypto_intro")}</p>${dateForm}${methodBlock}
 ${book.coins.length ? book.coins.map(card) : h`<p class="muted">${t(L, "crypto_none")}</p>`}
-${post}${!edit && book.coins.length ? h`<p class="muted">${t(L, "crypto_forbidden")}</p>` : ""}<p class="muted">${t(L, "crypto_unrealized_hint")}</p>`;
+${post}${!edit && book.coins.length ? h`<p class="muted">${t(L, "crypto_forbidden")}</p>` : ""}<p class="muted">${t(L, "crypto_unrealized_hint")}</p>${chain}`;
     return send(reply, 200, page(ctxOf(s), t(L, "nav_crypto"), body, "crypto"));
   });
 
@@ -88,5 +134,18 @@ ${post}${!edit && book.coins.length ? h`<p class="muted">${t(L, "crypto_forbidde
     if (!r.ok) return reply.redirect(`${back}&e=${r.code}`, 303);
     return reply.redirect(`${back}&n=${r.posted.length}${r.short.length ? `&short=${encodeURIComponent(r.short.join(","))}` : ""}`, 303);
   });
-}
 
+  app.post<{ Params: { id: string } }>("/panel/crypto/chain/:id", async (req, reply) => {
+    const back = path("crypto");
+    const w = await writer(req, reply, back); if (!w) return;
+    const r = await setWalletChain(db, w.s.tenant.id, actorOf(w.s), req.params.id, { network: w.f.get("network") ?? "", address: w.f.get("address") ?? "", byName: w.s.userName });
+    return reply.redirect(`${back}?${r.ok ? "ok=1" : `e=${r.code}`}`, 303);
+  });
+
+  app.post<{ Params: { id: string } }>("/panel/crypto/check/:id", async (req, reply) => {
+    const back = path("crypto");
+    const w = await writer(req, reply, back); if (!w) return;
+    const r = await checkWallet(db, req.params.id, { tenantId: w.s.tenant.id, manual: true, actor: actorOf(w.s), byName: w.s.userName, fetcher: chainFetch });
+    return reply.redirect(`${back}?${r.ok ? `c=${r.check.status}` : `e=${r.code}`}`, 303);
+  });
+}

@@ -9,7 +9,11 @@ const url = process.env.TEST_DATABASE_URL;
 if (!url || !/\/trientes_books_test(\?|$)/.test(url)) throw new Error("TEST_DATABASE_URL must point at trientes_books_test");
 const db = makeDb(url);
 const ADMIN = "c".repeat(48);
-const app = buildApp({ db, adminKey: ADMIN, publicBase: "/books" });
+// Узел сети для сверки кошельков: в сети 0,9 BTC (в книге после теста криптоучёта — ноль).
+const chainFetch = async (u: string) => u.includes("/address/")
+  ? new Response(JSON.stringify({ chain_stats: { funded_txo_sum: 90_000_000, spent_txo_sum: 0 } }), { status: 200 })
+  : new Response("{}", { status: 404 });
+const app = buildApp({ db, adminKey: ADMIN, publicBase: "/books", chainFetch });
 
 async function wipe() {
   await db.auditEvent.deleteMany();
@@ -333,5 +337,20 @@ describe("криптоучёт в панели", () => {
     expect(after).not.toContain("Провести реализованный");
     expect((await postRaw(cookie, "/panel/crypto/method", [["csrf", csrf], ["method", "AVERAGE"]])).headers.location).toBe("/books/panel/crypto?e=method_locked");
     expect((await get(cookie, "/panel/activity")).body).toContain("Проведён реализованный результат по монетам");
+
+    // Сверка с цепью: смотрящий видит причину без форм, правящий задаёт адрес и сверяет.
+    expect(v).toContain("Нет адреса — укажите его");
+    expect(v).not.toContain("Сверить сейчас");
+    expect((await postRaw(cookie, `/panel/crypto/chain/${w}`, [["csrf", csrf], ["network", ""], ["address", "0xnope"]])).headers.location).toBe("/books/panel/crypto?e=address_invalid");
+    expect((await postRaw(cookie, `/panel/crypto/chain/${w}`, [["csrf", csrf], ["network", "BTC"], ["address", "bc1qar0srrr7xfkvy5l643lydnw9re59gtzzwf5mdq"]])).headers.location).toBe("/books/panel/crypto?ok=1");
+    expect((await get(cookie, "/panel/crypto")).body).toContain("Ещё не сверялся");
+    expect((await postRaw(cookie, `/panel/crypto/check/${w}`, [["csrf", csrf]])).headers.location).toBe("/books/panel/crypto?c=DIFF");
+    const checked = (await get(cookie, "/panel/crypto?c=DIFF")).body;
+    expect(checked).toContain("Сверено: сеть и книга расходятся.");
+    expect(checked).toContain("+0,9 BTC");
+    expect((await postRaw(cookie, `/panel/crypto/check/${w}`, [["csrf", csrf]])).headers.location).toBe("/books/panel/crypto?e=too_soon");
+    // У смотрящего на странице нет форм, а значит и токена: дверь отказывает раньше роли.
+    expect((await postRaw(view.cookie, `/panel/crypto/check/${w}`, [["csrf", csrfOf(v)]])).headers.location).toMatch(/\?e=(csrf|forbidden)$/);
+    expect((await get(cookie, "/panel/activity")).body).toContain("Кошелёк сверен с блокчейном");
   });
 });

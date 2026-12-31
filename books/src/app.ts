@@ -8,6 +8,8 @@ import { applyChart, registerCore } from "./core/routes.js";
 import { registerCash } from "./core/cash-routes.js";
 import { registerInvoices } from "./core/invoice-routes.js";
 import { registerBank } from "./core/bank-routes.js";
+import { registerChain } from "./chain/routes.js";
+import type { Fetcher } from "./chain/read.js";
 import { registerCrypto } from "./core/crypto-routes.js";
 import { PANEL_LINK_TTL_MS, newPanelToken, panelHash, registerPanel } from "./panel/routes.js";
 import {
@@ -19,6 +21,8 @@ export type AppDeps = {
   adminKey: string | undefined;
   /** Путь сервиса снаружи: `/books`, пока нет своего домена; с доменом — пусто. */
   publicBase?: string;
+  /** Чтение узлов для сверки с цепью; тесты подставляют свой. */
+  chainFetch?: Fetcher;
 };
 
 type Ctx = { key: ApiKey; actor: Actor };
@@ -46,7 +50,7 @@ export function tenantView(t: Tenant) {
   };
 }
 
-export function buildApp({ db, adminKey, publicBase = "/books" }: AppDeps) {
+export function buildApp({ db, adminKey, publicBase = "/books", chainFetch }: AppDeps) {
   const app = Fastify({ logger: false, bodyLimit: 64 * 1024 });
   const base = publicBase.replace(/\/+$/, "");
   // Формы панели (выход) отправляются браузером как urlencoded; тела у них нет смысла
@@ -233,7 +237,8 @@ export function buildApp({ db, adminKey, publicBase = "/books" }: AppDeps) {
   registerInvoices(app, { db, tenantCtx, parse, fail });
   registerBank(app, { db, tenantCtx, parse, fail });
   registerCrypto(app, { db, tenantCtx, parse, fail });
-  registerPanel(app, { db, base });
+  registerChain(app, { db, tenantCtx, parse, fail }, chainFetch);
+  registerPanel(app, { db, base, chainFetch });
 
   // ── Админка продаж (наша сторона) ─────────────────────────────────────────
   app.post("/admin/platform-keys", async (req, reply) => {

@@ -94,3 +94,33 @@
 - `PUT /v1/crypto/method {method}` — пока нет ни одной поправки; после — `method_locked`.
 
 Нереализованная разница только показывается: правила переоценки — страновой пакет.
+
+## Сверка кошельков с блокчейном (слайс KL)
+
+Остаток по адресу криптокошелька в его сети против книги этого кошелька (сальдо его счёта
+в монете по сегодняшний день). Книгу сверка не правит — расхождение значит «что-то не
+проведено». Каждое чтение — строка `ChainCheck` (MATCH/DIFF/ERROR, остаток в сети, книга,
+разница, блок).
+
+- **Сети** (`src/chain/networks.ts`): Bitcoin (Esplora), Litecoin, Dogecoin, Dash
+  (BlockCypher); EVM — ethereum, bsc, polygon, arbitrum, optimism, base, avalanche, cronos,
+  sonic, mantle, celo, монета сети и токены ERC-20 по контракту монеты; Cosmos — cosmoshub,
+  osmosis, akash, axelar, celestia, injective, dydx (деном сети или контракт монеты как
+  деном); Substrate — taler, polkadot и kusama (с Asset Hub), `free + reserved`
+  финализированного блока. Узел переопределяется `BOOKS_CHAIN_<KEY>`; привычные имена
+  (`BTC`, `BNB Chain`, `DOT`) понимаются.
+- **Сеть** — у кошелька, иначе у монеты; контракт и знаки — у монеты.
+- **Расписание:** процесс раз в час сверяет кошельки, сверенные раньше шести часов назад
+  (`BOOKS_CHAIN_SWEEP=off` выключает); руками — не чаще раза в 10 минут на кошелёк;
+  `npx tsx scripts/chain-sweep.ts`. Строки старше 180 дней удаляются прогоном.
+
+API ключом организации:
+
+- `GET /v1/crypto/chain` — кошельки, можно ли сверять (`skip`: no_address, network_unknown,
+  address_invalid, token_unsupported, asset_missing, exchange_account) и последняя сверка.
+- `PUT /v1/crypto/wallets/:id/chain` `{ network?, address, by? }` — адрес проверяется по форме
+  сети; пустой выключает сверку.
+- `POST /v1/crypto/wallets/:id/check` `{ by? }` → 201 со сверкой; `too_soon` 429.
+
+Сопоставления отдельных транзакций по хэшу нет: у проводки нет поля хэша, а историю адреса
+публичные узлы EVM, Cosmos и Substrate не отдают.

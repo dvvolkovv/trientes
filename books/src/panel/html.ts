@@ -57,6 +57,7 @@ main{max-width:1100px;margin:0 auto;padding:16px}
 h1{font-size:22px;margin:4px 0 12px}
 h2{font-size:17px;margin:24px 0 8px}
 .muted{color:#999;font-size:13px}
+.mono{font-family:ui-monospace,Menlo,monospace;font-size:13px;overflow-wrap:anywhere}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px}
 .tile{border:1px solid #333;border-radius:12px;padding:12px;min-width:0}
 .tile .v{font:600 20px ui-monospace,Menlo,monospace;overflow-wrap:anywhere}

@@ -71,6 +71,7 @@ model Tenant {
   accounts           Account[]
   dimensions         Dimension[]
   moneyAccounts      MoneyAccount[]
+  chainChecks        ChainCheck[]
   rates              Rate[]
   counterparties     Counterparty[]
   items              Item[]
@@ -252,6 +253,7 @@ model MoneyAccount {
   payments    InvoicePayment[]
   statements  BankStatement[]
   bankLines   BankLine[]
+  chainChecks ChainCheck[]
 
   @@index([tenantId])
 }
@@ -695,4 +697,38 @@ model BankLine {
   @@unique([moneyAccountId, dedupKey])
   @@index([tenantId, status])
   @@index([statementId])
+}
+
+enum ChainCheckStatus {
+  MATCH
+  DIFF
+  ERROR
+}
+
+/// Сверка кошелька с цепью (слайс KL): остаток адреса в сети против книги на тот же миг.
+/// Строка — факт чтения; не прочитанное (нет адреса, сеть не знаем) не пишется вовсе.
+model ChainCheck {
+  id             String           @id @default(cuid())
+  tenantId       String
+  tenant         Tenant           @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  moneyAccountId String
+  moneyAccount   MoneyAccount     @relation(fields: [moneyAccountId], references: [id], onDelete: Cascade)
+  checkedAt      DateTime         @default(now())
+  status         ChainCheckStatus
+  /// Код сбоя чтения (`rpc_unreachable`, `address_invalid`…).
+  reason         String?
+  network        String
+  address        String
+  /// Остаток в сети в единицах монеты; при сбое пусто.
+  chainAmount    Decimal?         @db.Decimal(38, 18)
+  bookAmount     Decimal          @db.Decimal(38, 18)
+  /// В сети минус в книге.
+  diff           Decimal?         @db.Decimal(38, 18)
+  /// Номер блока, на котором прочитано, где сеть его называет.
+  height         String?
+  /// Кто запустил: прогон или человек.
+  manual         Boolean          @default(false)
+
+  @@index([moneyAccountId, checkedAt])
+  @@index([tenantId, checkedAt])
 }
