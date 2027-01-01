@@ -172,6 +172,61 @@ describe("числа и отчёты панели", () => {
   });
 });
 
+describe("выгрузки DATEV, Xero, QuickBooks и SAF-T в панели", () => {
+  const post = (cookie: string, path: string, fields: Record<string, string>) =>
+    app.inject({ method: "POST", url: path, headers: { cookie, "content-type": "application/x-www-form-urlencoded" }, payload: new URLSearchParams(fields).toString() });
+  const csrfOf = (html: string) => /name="csrf" value="([0-9a-f]{64})"/.exec(html)?.[1] ?? "";
+  const today = new Date().toISOString().slice(0, 10);
+  const q = `?from=${today.slice(0, 7)}-01&to=${today}`;
+
+  it("без настроек файла нет; с настройками DATEV — подсказки SKR03 и файл в Windows-1252", async () => {
+    const edit = await enter("EDIT", "Борис");
+    const pg = await get(edit.cookie, `/panel/exports${q}`);
+    expect(pg.body).toContain("Ещё не настроено");
+    expect((await get(edit.cookie, `/panel/exports/datev.csv${q}`)).statusCode).toBe(409);
+    const csrf = csrfOf(pg.body);
+    const bad = await post(edit.cookie, `/panel/exports/settings/datev${q}`, { csrf, chart: "SKR03", advisor: "12", client: "1", fiscalStartMonth: "1", "a:16": "" });
+    expect(bad.headers.location).toContain("e=advisor_invalid");
+    const ok = await post(edit.cookie, `/panel/exports/settings/datev${q}`, { csrf, chart: "SKR03", advisor: "29098", client: "55003", fiscalStartMonth: "1", fill: "1", "a:16": "", "a:41": "", "a:51": "", "a:17": "" });
+    expect(ok.headers.location).toContain("ok=1");
+    const f = await get(edit.cookie, `/panel/exports/datev.csv${q}`);
+    expect(f.statusCode).toBe(200);
+    expect(f.headers["content-type"]).toContain("windows-1252");
+    const body = f.rawPayload.toString("latin1");
+    expect(body.startsWith('"EXTF";700;21;')).toBe(true);
+    expect(body).toContain(";1400;8200;");
+    expect(body).toContain(";3200;3980;");
+  });
+
+  it("смотрящему — ни настроек, ни файла; Xero, QuickBooks и SAF-T собираются", async () => {
+    const view = await enter("VIEW");
+    expect((await get(view.cookie, `/panel/exports/xero.csv${q}`)).statusCode).toBe(403);
+    const edit = await enter("EDIT", "Борис");
+    const csrf = csrfOf((await get(edit.cookie, `/panel/exports${q}`)).body);
+    const v = await post(view.cookie, `/panel/exports/settings/xero${q}`, { csrf, dateFormat: "DMY", taxRate: "No VAT" });
+    expect(v.headers.location).toContain("e=csrf");
+    await post(edit.cookie, `/panel/exports/settings/xero${q}`, { csrf, dateFormat: "DMY", taxRate: "No VAT", "a:16": "610", "a:41": "200" });
+    const miss = await get(edit.cookie, `/panel/exports${q}`);
+    expect(miss.body).toContain("Назовите их счёт");
+    expect(miss.body).toContain("51 Себестоимость продаж");
+    await post(edit.cookie, `/panel/exports/settings/xero${q}`, { csrf, dateFormat: "DMY", taxRate: "No VAT", "a:51": "310", "a:17": "630" });
+    const x = await get(edit.cookie, `/panel/exports/xero.csv${q}`);
+    expect(x.statusCode).toBe(200);
+    expect(x.body.startsWith("*Narration,*Date")).toBe(true);
+    expect(x.body).toContain(",610,No VAT,120.00,");
+    await post(edit.cookie, `/panel/exports/settings/quickbooks${q}`, { csrf, dateFormat: "MDY", "a:16": "Accounts Receivable", "a:41": "Sales", "a:51": "COGS", "a:17": "Inventory" });
+    expect((await get(edit.cookie, `/panel/exports/quickbooks.csv${q}`)).body).toContain(",Accounts Receivable,120.00,,");
+    expect((await get(edit.cookie, `/panel/exports/saft.xml${q}`)).json().code).toBe("registration_missing");
+    expect((await post(edit.cookie, `/panel/exports/requisites${q}`, { csrf, legalName: "Лавка GmbH", taxNumber: "ATU12345678", city: "Wien" })).headers.location).toContain("ok=1");
+    const sx = await get(edit.cookie, `/panel/exports/saft.xml${q}`);
+    expect(sx.statusCode).toBe(200);
+    expect(sx.body).toContain("<TaxRegistrationNumber>ATU12345678</TaxRegistrationNumber>");
+    expect(sx.body).toContain("<AuditFileCountry>AT</AuditFileCountry>");
+    const files = (await db.auditEvent.findMany({ where: { tenantId, action: "PANEL_EXPORTED" } })).map((a) => (a.meta as { file: string }).file);
+    expect(files).toEqual(expect.arrayContaining(["datev", "xero", "quickbooks", "saft"]));
+  });
+});
+
 describe("кассы и смены в панели", () => {
   const post = (cookie: string, path: string, fields: Record<string, string>) =>
     app.inject({ method: "POST", url: path, headers: { cookie, "content-type": "application/x-www-form-urlencoded" }, payload: new URLSearchParams(fields).toString() });

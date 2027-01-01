@@ -18,6 +18,7 @@ import { registerCryptoPages } from "./crypto-pages.js";
 import { registerCountryPages } from "./country-pages.js";
 import { registerPeriodPages } from "./period-pages.js";
 import { registerUserPages } from "./user-pages.js";
+import { registerExportPages } from "./export-pages.js";
 import type { Fetcher } from "../chain/read.js";
 
 // Панель клиента (шаг 4). Входа по паролю нет: платформа своим ключом выдаёт одноразовую
@@ -294,20 +295,6 @@ ${reportTable(s, t(L, "assets"), b.assets)}${reportTable(s, t(L, "liabilities"),
   });
 
   // ── Выгрузки ─────────────────────────────────────────────────────────────
-  app.get<{ Querystring: { from?: string; to?: string } }>("/panel/exports", async (req, reply) => {
-    const s = await session(req, reply); if (!s) return;
-    const L = panelLocale(s.locale);
-    const { from, to } = range(req.query);
-    const q = `from=${from}&to=${to}`;
-    const body = s.role === "EDIT"
-      ? h`<p class="muted">${t(L, "exports_intro")}</p>${periodForm(s, "exports", from, to)}
-<p><a class="btn" href="${path(`exports/journal.csv?${q}`)}">${t(L, "export_journal")}</a></p>
-<p><a class="btn" href="${path(`exports/trial-balance.csv?${q}`)}">${t(L, "export_tb")}</a></p>
-<p class="muted">${t(L, "exports_more")}</p>`
-      : h`<p>${t(L, "export_forbidden")}</p><p class="muted">${t(L, "exports_more")}</p>`;
-    return send(reply, 200, page(ctxOf(s), t(L, "nav_exports"), body, "exports"));
-  });
-
   async function exportGuard(req: FastifyRequest, reply: FastifyReply): Promise<Sess | null> {
     const s = await session(req, reply); if (!s) return null;
     if (s.role !== "EDIT") {
@@ -377,4 +364,5 @@ ${rows.map((r) => h`<tr><td class="n">${r.at.toISOString().slice(0, 16).replace(
   registerCountryPages(app, { db, path, session, send, ctxOf, actorOf, csrfOf });
   registerPeriodPages(app, { db, path, session, send, ctxOf, actorOf, csrfOf });
   registerUserPages(app, { db, path, session, send, ctxOf, actorOf, csrfOf });
+  registerExportPages(app, { db, path, session, send, ctxOf, actorOf, csrfOf });
 }

@@ -70,6 +70,16 @@ model Tenant {
   planSince          DateTime         @default(now())
   trialEndsAt        DateTime?
   paidUntil          DateTime?        @db.Date
+  /// Выгрузки в чужие программы (слайс KR): DATEV, Xero, QuickBooks — настройки и
+  /// соответствие «наш счёт → их номер». Негодная запись цели читается как «настроек нет».
+  exportSettings     Json?
+  /// Реквизиты для SAF-T: слова организации, по реестрам не сверяются.
+  legalName          String?
+  registrationNumber String?
+  taxNumber          String?
+  street             String?
+  city               String?
+  postalCode         String?
   billingInvoices    BillingInvoice[]
   createdAt          DateTime         @default(now())
   updatedAt          DateTime         @updatedAt
