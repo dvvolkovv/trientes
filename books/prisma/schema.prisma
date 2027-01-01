@@ -842,6 +842,8 @@ model CountryPack {
   /// Налоговые коды страны (слайс KZ): [{ code, kind, direction, rate, from?, to?, name, source? }].
   /// Пусто — набор выводится из ставок `vat_rates`.
   taxCodes   Json?
+  /// Шаблон декларации НДС страны (слайс LA): графы формы и из каких кодов они считаются.
+  returnForm Json?
   editedAt   DateTime?
   editedBy   String?
   createdAt  DateTime          @default(now())

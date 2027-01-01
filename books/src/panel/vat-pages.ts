@@ -73,7 +73,8 @@ ${r.summary.uncoded ? h`<p class="bad">${t(L, "vat_uncoded", { n: String(r.summa
 <dt>${t(L, "vat_settled", { n: String(r.summary.settlementEntries) })}</dt><dd>${amt(r.summary.settled)}</dd>
 <dt>${t(L, "vat_balance_end", { d: period.to })}</dt><dd>${amt(r.balanceEnd)}</dd>
 </dl><p class="muted">${t(L, "vat_balance_hint")}</p></div>
-<p class="muted">${t(L, "vat_not_declaration")}</p>`;
+<p class="muted">${t(L, "vat_not_declaration")}</p>
+<p><a class="btn" href="${path(`reports/vat-return?p=${period.key}`)}">${t(L, "vr_open")}</a></p>`;
     return send(reply, 200, page(ctxOf(s), t(L, "nav_vat"), body, "vat"));
   });
 }

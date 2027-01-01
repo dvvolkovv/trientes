@@ -7,6 +7,8 @@ import { readNote, readPackValues, valueToText, PARAMS, GROUPS } from "./params.
 import { cw } from "../panel/country-words.js";
 import { deleteOwnTaxCode, readTaxCodeBook, setOwnTaxCode, setPackTaxCodes, setTaxCodeDisabled, taxCodeJson } from "./tax-code-book.js";
 import { readTaxCodes } from "./tax-codes.js";
+import { readReturnForm } from "./return-form.js";
+import { setPackReturnForm } from "../core/vat-return.js";
 import { readRules, ruleJson, seedPacks, setPackValue, setTenantRule, verifyPack, type RuleFail } from "./rules.js";
 
 // Правила страны (слайс KM): организация читает подсказки пакета и пишет своё значение;
@@ -25,6 +27,7 @@ const codeBody = z.object({
   source: z.string().max(300).optional(), by: by.optional(),
 });
 const packCodesBody = z.object({ codes: z.array(z.unknown()).max(60), by: by.optional() });
+const packFormBody = z.object({ form: z.unknown(), by: by.optional() });
 const verifyBody = z.object({ verified_by: z.string().max(120).nullable(), by: by.optional() });
 
 export function registerCountry(app: FastifyInstance, d: CoreDeps & { adminOk: (req: FastifyRequest, reply: FastifyReply) => boolean; admin: Actor }) {
@@ -94,6 +97,13 @@ export function registerCountry(app: FastifyInstance, d: CoreDeps & { adminOk: (
     return r.ok ? r : fail(reply, r.status, r.code, "index" in r && r.index !== undefined ? { index: r.index } : undefined);
   });
 
+  app.put<{ Params: { country: string } }>("/admin/country-packs/:country/return-form", async (req, reply) => {
+    if (!d.adminOk(req, reply)) return;
+    const b = parse(packFormBody, req.body, reply); if (!b) return;
+    const r = await setPackReturnForm(db, d.admin, req.params.country, b.form ?? null, b.by);
+    return r.ok ? r : fail(reply, r.status, r.code, r.at ? { at: r.at } : undefined);
+  });
+
   // ── Админ: подсказки пакетов ─────────────────────────────────────────────
   app.get("/admin/country-packs", async (req, reply) => {
     if (!d.adminOk(req, reply)) return;
@@ -139,12 +149,13 @@ export function registerCountry(app: FastifyInstance, d: CoreDeps & { adminOk: (
   });
 }
 
-export function packJson(p: { country: string; currency: string; status: string; checkedOn: string; verifiedBy: string | null; verifiedAt: Date | null; values: unknown; editedKeys: string[]; editedAt: Date | null; editedBy: string | null; taxCodes?: unknown }) {
+export function packJson(p: { country: string; currency: string; status: string; checkedOn: string; verifiedBy: string | null; verifiedAt: Date | null; values: unknown; editedKeys: string[]; editedAt: Date | null; editedBy: string | null; taxCodes?: unknown; returnForm?: unknown }) {
   const v = readPackValues(p.values);
   return {
     country: p.country, currency: p.currency, status: p.status, checked_on: p.checkedOn,
     verified_by: p.verifiedBy, verified_at: p.verifiedAt?.toISOString() ?? null,
     tax_codes: readTaxCodes(p.taxCodes),
+    return_form: readReturnForm(p.returnForm),
     edited_keys: p.editedKeys, edited_at: p.editedAt?.toISOString() ?? null, edited_by: p.editedBy,
     values: Object.fromEntries(Object.entries(v).map(([k, e]) => {
       const def = PARAMS.find((p) => p.key === k)!;

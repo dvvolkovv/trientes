@@ -23,6 +23,7 @@ import { dimSelect, registerStructurePages } from "./structure-pages.js";
 import { reportDimension } from "../core/dimensions.js";
 import { registerExportPages } from "./export-pages.js";
 import { registerVatPages } from "./vat-pages.js";
+import { registerVatReturnPages } from "./vat-return-pages.js";
 import { registerEntryPages, reverseForm } from "./entry-pages.js";
 import { messageOf } from "./forms.js";
 import type { Fetcher } from "../chain/read.js";
@@ -395,5 +396,6 @@ ${rows.map((r) => h`<tr><td class="n">${r.at.toISOString().slice(0, 16).replace(
   registerStructurePages(app, { db, path, session, send, ctxOf, actorOf, csrfOf });
   registerExportPages(app, { db, path, session, send, ctxOf, actorOf, csrfOf });
   registerVatPages(app, { db, path, session, send, ctxOf, actorOf, csrfOf });
+  registerVatReturnPages(app, { db, path, session, send, ctxOf, actorOf, csrfOf });
   registerEntryPages(app, { db, path, session, send, ctxOf, actorOf, csrfOf });
 }

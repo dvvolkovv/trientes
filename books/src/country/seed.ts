@@ -1,11 +1,13 @@
 import type { PackValues } from "./params.js";
 import type { TaxCode } from "./tax-codes.js";
+import type { ReturnForm } from "./return-form.js";
+import { AT_U30 } from "./forms/at-u30.js";
 
 // Посев страновых пакетов (слайс KM). Это наши подсказки, собранные из официальных
 // источников, — не закон: пакет «не проверен», пока его не подписал консультант страны.
 // Повторный посев не затирает того, что поправили руками (см. seedPacks).
 
-export type SeedPack = { country: string; currency: string; checkedOn: string; values: PackValues; taxCodes?: TaxCode[] };
+export type SeedPack = { country: string; currency: string; checkedOn: string; values: PackValues; taxCodes?: TaxCode[]; returnForm?: ReturnForm };
 
 const RIS = (law: string, para: string) => `https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=${law}&Paragraf=${para}`;
 const USTG = "10004873", BAO = "10003940", ESTG = "10004570";
@@ -125,6 +127,9 @@ AT.taxCodes = [
   { code: "IE20", kind: "INTRA_EU_ACQUISITION", direction: "INPUT", rate: 20, source: UST_GF, name: { en: "Intra-EU acquisition 20 % (Art. 1 BMR)", ru: "Приобретение в ЕС 20 % (ст. 1 BMR)", de: "Innergemeinschaftlicher Erwerb 20 %" } },
   { code: "RC20", kind: "REVERSE_CHARGE", direction: "INPUT", rate: 20, source: RIS(USTG, "19"), name: { en: "Reverse charge 20 % (§ 19 UStG)", ru: "Обратное начисление 20 % (§ 19 UStG)", de: "Reverse Charge 20 % (§ 19 UStG)" } },
 ];
+
+// Шаблон декларации (слайс LA): UVA по бланку BMF 2026.
+AT.returnForm = AT_U30;
 
 // Германия (слайс KW, сверено 01.01.2027 по gesetze-im-internet.de, BMF и DIHK).
 const GII = (law: string, para: string) => `https://www.gesetze-im-internet.de/${law}/__${para}.html`;

@@ -3,6 +3,7 @@ import { audit, type Actor } from "../audit.js";
 import { setCryptoMethod } from "../core/crypto.js";
 import { checkValue, paramDef, parseParam, parseSource, PARAMS, readNote, readPackValues, valueToText, type Note, type PackEntry, type PackValues, type ParamDef, type ParamValue, type Rate } from "./params.js";
 import { SEED_PACKS } from "./seed.js";
+import { readReturnForm } from "./return-form.js";
 import { readTaxCodes } from "./tax-codes.js";
 
 // Страновой пакет и свои значения организации (слайс KM). Действует своё значение,
@@ -167,8 +168,9 @@ export async function seedPacks(db: PrismaClient): Promise<{ created: string[]; 
     const values = readPackValues(s.values);
     const pack = await db.countryPack.findUnique({ where: { country: s.country } });
     const codes = s.taxCodes?.length ? (s.taxCodes as unknown as Prisma.InputJsonValue) : undefined;
+    const form = s.returnForm ? (s.returnForm as unknown as Prisma.InputJsonValue) : undefined;
     if (!pack) {
-      await db.countryPack.create({ data: { country: s.country, currency: s.currency, checkedOn: s.checkedOn, values: values as Prisma.InputJsonValue, editedKeys: [], taxCodes: codes } });
+      await db.countryPack.create({ data: { country: s.country, currency: s.currency, checkedOn: s.checkedOn, values: values as Prisma.InputJsonValue, editedKeys: [], taxCodes: codes, returnForm: form } });
       out.created.push(s.country); continue;
     }
     if (pack.status === "VERIFIED") { out.kept.push(s.country); continue; }
@@ -177,8 +179,10 @@ export async function seedPacks(db: PrismaClient): Promise<{ created: string[]; 
     for (const [k, e] of Object.entries(values)) if (!pack.editedKeys.includes(k)) merged[k] = e;
     // Коды страны (слайс KZ): посев кладёт их, пока их не правили руками.
     const codesChanged = !!codes && !pack.editedKeys.includes("tax_codes") && JSON.stringify(readTaxCodes(pack.taxCodes)) !== JSON.stringify(readTaxCodes(s.taxCodes));
-    if (JSON.stringify(merged) === JSON.stringify(cur) && !codesChanged) { out.kept.push(s.country); continue; }
-    await db.countryPack.update({ where: { country: s.country }, data: { values: merged as Prisma.InputJsonValue, checkedOn: s.checkedOn, ...(codesChanged ? { taxCodes: codes } : {}) } });
+    // Шаблон декларации (слайс LA) — так же: пока его не правили руками.
+    const formChanged = !!form && !pack.editedKeys.includes("return_form") && JSON.stringify(readReturnForm(pack.returnForm)) !== JSON.stringify(readReturnForm(s.returnForm));
+    if (JSON.stringify(merged) === JSON.stringify(cur) && !codesChanged && !formChanged) { out.kept.push(s.country); continue; }
+    await db.countryPack.update({ where: { country: s.country }, data: { values: merged as Prisma.InputJsonValue, checkedOn: s.checkedOn, ...(codesChanged ? { taxCodes: codes } : {}), ...(formChanged ? { returnForm: form } : {}) } });
     out.updated.push(s.country);
   }
   return out;

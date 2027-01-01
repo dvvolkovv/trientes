@@ -182,3 +182,17 @@ API ключом организации:
   `tax_code_rate_mismatch`, `tax_code_needs_tax_line`.
 - Сводка НДС отдаёт `codes` (база и налог по коду и направлению) и `uncoded_tax_lines`.
   Панель: `/books/panel/tax-codes`.
+
+### Декларация НДС по форме страны (слайс LA)
+
+- `GET /v1/reports/vat-return?period=2026-12|2026-Q4&locale=` — графы формы страны (у Австрии —
+  U 30, бланк BMF 2026) с базой и налогом из сводки по кодам; `result` — итог формы (графа 095),
+  `summary_payable` и `gap` — сверка со сводкой, `unmapped` — обороты кодов без графы,
+  `uncoded_tax_lines`, `missing_codes`. Графа без правила — `from_books: false`, её вносит человек.
+  Формы у страны нет — `404 return_form_missing`.
+- `PUT /admin/country-packs/:country/return-form` (`{form}` или `{form: null}`) — шаблон формы:
+  `{key, version, source?, ignore?, sections: [{name, boxes: [{id, kz?, line?, name, base?, tax?, result?}]}]}`,
+  слагаемые `{code, dir: output|input, part: base|tax, sign?: -1}` или `{box, col, sign?: -1}`.
+  Отказы: `form_box_duplicate`, `form_ref_unknown`, `form_cycle`, `form_result_invalid`,
+  `form_term_invalid`, `form_ignore_invalid` (с `at`). Правка снимает подпись консультанта.
+- Панель: `/books/panel/reports/vat-return?p=`. Декларацию сервис не подаёт.
