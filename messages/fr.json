@@ -3484,6 +3484,37 @@
         "signOutOthers": "Se déconnecter partout ailleurs",
         "aloneHere": "C’est votre seule session.",
         "closed": "Fermées : {count}"
+      },
+      "passkeys": {
+        "title": "Connexion avec empreinte ou visage (passkeys)",
+        "note": "Une passkey est stockée sur votre téléphone ou votre ordinateur et se déverrouille avec votre empreinte, votre visage ou le code PIN de votre appareil. Elle remplace le mot de passe à la connexion ; votre email, votre Taler ID et votre mot de passe restent utilisables si vous perdez l’appareil.",
+        "staffNote": "Une passkey remplace le mot de passe à la connexion. Le personnel continue de confirmer l’espace d’administration avec un code de l’application d’authentification : la passkey ne compte pas comme deuxième facteur.",
+        "none": "Aucune passkey pour l’instant.",
+        "unsupported": "Ce navigateur ne peut pas créer de passkeys. Ouvrez votre profil sur votre téléphone ou dans un navigateur récent.",
+        "nameLabel": "Nom de l’appareil (facultatif)",
+        "namePlaceholder": "Par exemple : mon iPhone",
+        "add": "Ajouter une passkey sur cet appareil",
+        "added": "Passkey ajoutée. La prochaine fois, vous pourrez vous connecter avec votre empreinte ou votre visage.",
+        "addedOn": "Ajoutée le {date}",
+        "usedOn": "dernière utilisation le {date}",
+        "neverUsed": "pas encore utilisée",
+        "synced": "synchronisée avec le compte de votre appareil",
+        "rename": "Renommer",
+        "save": "Enregistrer le nom",
+        "remove": "Supprimer la passkey",
+        "removeSure": "Appuyez de nouveau pour supprimer",
+        "error": {
+          "generic": "Un problème est survenu. Réessayez.",
+          "cancelled": "La création de la passkey a été annulée sur l’appareil.",
+          "already_added": "Cet appareil a déjà une passkey pour votre compte.",
+          "too_many": "Vous avez déjà 10 passkeys. Supprimez-en une que vous n’utilisez plus.",
+          "challenge_expired": "La demande a expiré. Appuyez de nouveau sur le bouton.",
+          "verify_failed": "La réponse de l’appareil n’a pas passé la vérification. Réessayez.",
+          "name_required": "Saisissez un nom.",
+          "not_found": "Cette passkey n’est plus associée à votre compte.",
+          "unauth": "Connectez-vous de nouveau.",
+          "verify_first": "Confirmez d’abord le code depuis votre application d’authentification."
+        }
       }
     },
     "data": {
@@ -5801,7 +5832,18 @@
     }
   },
   "login": {
-    "subtitle": "Continuez avec votre fournisseur préféré ou connectez-vous avec un mot de passe."
+    "subtitle": "Continuez avec votre fournisseur préféré ou connectez-vous avec un mot de passe.",
+    "passkey": {
+      "button": "Se connecter avec empreinte ou visage",
+      "error": {
+        "generic": "Connexion avec la passkey impossible. Réessayez ou utilisez un autre moyen de connexion.",
+        "cancelled": "La connexion a été annulée sur l’appareil, ou il n’y a pas de passkey Trientes dessus.",
+        "rate_limited": "Trop de tentatives. Attendez quelques minutes et réessayez.",
+        "challenge_expired": "La demande a expiré. Appuyez de nouveau sur le bouton.",
+        "verify_failed": "Cette passkey n’a pas été reconnue. Elle a peut-être été supprimée de votre compte.",
+        "bad_response": "L’appareil a envoyé une réponse que nous n’avons pas pu lire. Réessayez."
+      }
+    }
   },
   "mfa": {
     "kicker": "Deuxième facteur",

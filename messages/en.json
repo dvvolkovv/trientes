@@ -3484,6 +3484,37 @@
         "signOutOthers": "Sign out everywhere else",
         "aloneHere": "This is your only session.",
         "closed": "Closed: {count}"
+      },
+      "passkeys": {
+        "title": "Fingerprint and face sign-in (passkeys)",
+        "note": "A passkey lives on your phone or computer and is unlocked with your fingerprint, face or device PIN. It replaces the password at sign-in; your email, Taler ID and password still work if you lose the device.",
+        "staffNote": "A passkey replaces the password at sign-in. Staff still confirm the admin area with a code from the authenticator app: the passkey does not count as the second factor.",
+        "none": "No passkeys yet.",
+        "unsupported": "This browser cannot create passkeys. Open your profile on your phone or in a recent browser.",
+        "nameLabel": "Name of the device (optional)",
+        "namePlaceholder": "For example: my iPhone",
+        "add": "Add a passkey on this device",
+        "added": "Passkey added. Next time you can sign in with your fingerprint or face.",
+        "addedOn": "Added {date}",
+        "usedOn": "last used {date}",
+        "neverUsed": "not used yet",
+        "synced": "synced with your device account",
+        "rename": "Rename",
+        "save": "Save name",
+        "remove": "Remove passkey",
+        "removeSure": "Press again to remove",
+        "error": {
+          "generic": "Something went wrong. Try again.",
+          "cancelled": "Creating the passkey was cancelled on the device.",
+          "already_added": "This device already has a passkey for your account.",
+          "too_many": "You already have 10 passkeys. Remove one you no longer use.",
+          "challenge_expired": "The request expired. Press the button again.",
+          "verify_failed": "The device answer did not pass the check. Try again.",
+          "name_required": "Enter a name.",
+          "not_found": "This passkey is no longer on your account.",
+          "unauth": "Sign in again.",
+          "verify_first": "Confirm the code from your authenticator app first."
+        }
       }
     },
     "data": {
@@ -5801,7 +5832,18 @@
     }
   },
   "login": {
-    "subtitle": "Continue with your preferred provider or sign in with a password."
+    "subtitle": "Continue with your preferred provider or sign in with a password.",
+    "passkey": {
+      "button": "Sign in with fingerprint or face",
+      "error": {
+        "generic": "Could not sign in with the passkey. Try again or use another way to sign in.",
+        "cancelled": "Sign-in was cancelled on the device, or there is no passkey for Trientes on it.",
+        "rate_limited": "Too many attempts. Wait a few minutes and try again.",
+        "challenge_expired": "The request expired. Press the button again.",
+        "verify_failed": "This passkey was not recognised. It may have been removed from your account.",
+        "bad_response": "The device sent an answer we could not read. Try again."
+      }
+    }
   },
   "mfa": {
     "kicker": "Second factor",

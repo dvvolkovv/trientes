@@ -3484,6 +3484,37 @@
         "signOutOthers": "Esci da tutti gli altri dispositivi",
         "aloneHere": "Questa è la tua unica sessione.",
         "closed": "Chiuse: {count}"
+      },
+      "passkeys": {
+        "title": "Accesso con impronta digitale e volto (passkey)",
+        "note": "Una passkey risiede sul tuo telefono o computer e si sblocca con la tua impronta digitale, volto o PIN del dispositivo. Sostituisce la password all’accesso; la tua email, il tuo Taler ID e la tua password funzionano ancora se perdi il dispositivo.",
+        "staffNote": "Una passkey sostituisce la password all’accesso. Il personale continua a confermare l’area amministratore con un codice dall’app di autenticazione: la passkey non vale come secondo fattore.",
+        "none": "Ancora nessuna passkey.",
+        "unsupported": "Questo browser non può creare passkey. Apri il tuo profilo sul telefono o in un browser recente.",
+        "nameLabel": "Nome del dispositivo (facoltativo)",
+        "namePlaceholder": "Per esempio: il mio iPhone",
+        "add": "Aggiungi una passkey su questo dispositivo",
+        "added": "Passkey aggiunta. La prossima volta puoi accedere con impronta digitale o volto.",
+        "addedOn": "Aggiunta il {date}",
+        "usedOn": "ultimo utilizzo {date}",
+        "neverUsed": "non ancora utilizzata",
+        "synced": "sincronizzata con l’account del dispositivo",
+        "rename": "Rinomina",
+        "save": "Salva nome",
+        "remove": "Rimuovi passkey",
+        "removeSure": "Premi di nuovo per rimuovere",
+        "error": {
+          "generic": "Qualcosa è andato storto. Riprova.",
+          "cancelled": "La creazione della passkey è stata annullata sul dispositivo.",
+          "already_added": "Questo dispositivo ha già una passkey per il tuo account.",
+          "too_many": "Hai già 10 passkey. Rimuovine una che non usi più.",
+          "challenge_expired": "La richiesta è scaduta. Premi di nuovo il pulsante.",
+          "verify_failed": "La risposta del dispositivo non ha superato il controllo. Riprova.",
+          "name_required": "Inserisci un nome.",
+          "not_found": "Questa passkey non è più presente nel tuo account.",
+          "unauth": "Accedi di nuovo.",
+          "verify_first": "Conferma prima il codice dalla tua app di autenticazione."
+        }
       }
     },
     "data": {
@@ -5801,7 +5832,18 @@
     }
   },
   "login": {
-    "subtitle": "Continua con il tuo provider preferito oppure accedi con una password."
+    "subtitle": "Continua con il tuo provider preferito oppure accedi con una password.",
+    "passkey": {
+      "button": "Accedi con impronta digitale o volto",
+      "error": {
+        "generic": "Non è stato possibile accedere con la passkey. Riprova o usa un altro modo per accedere.",
+        "cancelled": "L’accesso è stato annullato sul dispositivo o non c’è nessuna passkey per Trientes su di esso.",
+        "rate_limited": "Troppi tentativi. Attendi qualche minuto e riprova.",
+        "challenge_expired": "La richiesta è scaduta. Premi di nuovo il pulsante.",
+        "verify_failed": "Questa passkey non è stata riconosciuta. Potrebbe essere stata rimossa dal tuo account.",
+        "bad_response": "Il dispositivo ha inviato una risposta che non possiamo leggere. Riprova."
+      }
+    }
   },
   "mfa": {
     "kicker": "Secondo fattore",

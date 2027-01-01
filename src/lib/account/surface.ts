@@ -43,6 +43,8 @@ export const PERSONAL_SURFACE: Record<string, SurfaceEntry> = {
   LoginAttempt: { included: true },
   PasswordResetToken: { included: false, why: "secret" },
   StaffMfa: { included: false, why: "secret" },
+  /// Ключи входа (LF): в файл идут имя и даты, открытый ключ и номер ключа — нет.
+  Passkey: { included: true },
   PushSubscription: { included: true },
 
   // Хозяйственные расходы предприятия, где человек — подпись

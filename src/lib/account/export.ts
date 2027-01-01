@@ -289,6 +289,13 @@ export async function collectMyData(userId: string, now: Date): Promise<MyData> 
     ({ photoName, ...m }) => ({ ...m, photo: photoName ? lifePhotoUrl(m.id, photoName) : null }),
   );
   const lifeHidden = await prisma.lifeHidden.findMany({ where: { userId }, take });
+  // Ключи входа (слайс LF): имя и даты. Открытый ключ и номер ключа — средства
+  // доступа, а не сведения о человеке, в файл не идут.
+  const passkeys = await prisma.passkey.findMany({
+    where: { userId },
+    take,
+    select: { name: true, deviceType: true, backedUp: true, createdAt: true, lastUsedAt: true },
+  });
   const lifeTrips = await prisma.lifeTrip.findMany({
     where: { userId },
     take,
@@ -397,6 +404,7 @@ export async function collectMyData(userId: string, now: Date): Promise<MyData> 
     profile: section(profile),
     logins: section(accounts, ["access_token", "refresh_token", "id_token"]),
     sessions: section(sessions),
+    passkeys: section(passkeys),
     loginAttempts: section(loginAttempts),
     // Ключи веб-push и адрес подписки — средства доступа, а не сведения о человеке:
     // с ними чужой может слать ему уведомления (то же деление, что `ownerKey` в FU и

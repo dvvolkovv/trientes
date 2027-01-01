@@ -3484,6 +3484,37 @@
         "signOutOthers": "Wyloguj z innych urządzeń",
         "aloneHere": "To Twoja jedyna sesja.",
         "closed": "Zamknięte: {count}"
+      },
+      "passkeys": {
+        "title": "Logowanie odciskiem palca i twarzą (passkeys)",
+        "note": "Klucz dostępu (passkey) znajduje się na Twoim telefonie lub komputerze i odblokowujesz go odciskiem palca, twarzą albo kodem PIN urządzenia. Zastępuje hasło przy logowaniu; jeśli zgubisz urządzenie, nadal możesz użyć swojego e-maila, Taler ID i hasła.",
+        "staffNote": "Klucz dostępu zastępuje hasło przy logowaniu. Pracownicy nadal potwierdzają wejście do panelu administracyjnego kodem z aplikacji uwierzytelniającej: klucz dostępu nie liczy się jako drugi składnik.",
+        "none": "Nie masz jeszcze żadnych kluczy dostępu.",
+        "unsupported": "Ta przeglądarka nie może tworzyć kluczy dostępu. Otwórz swój profil na telefonie albo w nowszej przeglądarce.",
+        "nameLabel": "Nazwa urządzenia (opcjonalnie)",
+        "namePlaceholder": "Na przykład: mój iPhone",
+        "add": "Dodaj klucz dostępu na tym urządzeniu",
+        "added": "Klucz dostępu dodany. Następnym razem możesz zalogować się odciskiem palca lub twarzą.",
+        "addedOn": "Dodano {date}",
+        "usedOn": "ostatnio użyto {date}",
+        "neverUsed": "jeszcze nie użyto",
+        "synced": "zsynchronizowany z kontem urządzenia",
+        "rename": "Zmień nazwę",
+        "save": "Zapisz nazwę",
+        "remove": "Usuń klucz dostępu",
+        "removeSure": "Naciśnij ponownie, aby usunąć",
+        "error": {
+          "generic": "Coś poszło nie tak. Spróbuj ponownie.",
+          "cancelled": "Tworzenie klucza dostępu zostało anulowane na urządzeniu.",
+          "already_added": "To urządzenie ma już klucz dostępu do Twojego konta.",
+          "too_many": "Masz już 10 kluczy dostępu. Usuń taki, którego już nie używasz.",
+          "challenge_expired": "Zgłoszenie wygasło. Naciśnij przycisk ponownie.",
+          "verify_failed": "Odpowiedź urządzenia nie przeszła weryfikacji. Spróbuj ponownie.",
+          "name_required": "Wpisz nazwę.",
+          "not_found": "Tego klucza dostępu nie ma już na Twoim koncie.",
+          "unauth": "Zaloguj się ponownie.",
+          "verify_first": "Najpierw potwierdź kod z aplikacji uwierzytelniającej."
+        }
       }
     },
     "data": {
@@ -5801,7 +5832,18 @@
     }
   },
   "login": {
-    "subtitle": "Kontynuuj z wybranym dostawcą lub zaloguj się hasłem."
+    "subtitle": "Kontynuuj z wybranym dostawcą lub zaloguj się hasłem.",
+    "passkey": {
+      "button": "Zaloguj się odciskiem palca lub twarzą",
+      "error": {
+        "generic": "Nie udało się zalogować kluczem dostępu. Spróbuj ponownie albo użyj innej metody logowania.",
+        "cancelled": "Logowanie zostało anulowane na urządzeniu albo nie ma na nim klucza dostępu do Trientes.",
+        "rate_limited": "Za dużo prób. Poczekaj kilka minut i spróbuj ponownie.",
+        "challenge_expired": "Zgłoszenie wygasło. Naciśnij przycisk ponownie.",
+        "verify_failed": "Ten klucz dostępu nie został rozpoznany. Mógł zostać usunięty z Twojego konta.",
+        "bad_response": "Urządzenie wysłało odpowiedź, której nie mogliśmy odczytać. Spróbuj ponownie."
+      }
+    }
   },
   "mfa": {
     "kicker": "Drugi składnik",

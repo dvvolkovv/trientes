@@ -3484,6 +3484,37 @@
         "signOutOthers": "Odjavite se posvuda",
         "aloneHere": "Ovo je vaša jedina sesija.",
         "closed": "Zatvoreno: {count}"
+      },
+      "passkeys": {
+        "title": "Prijava otiskom prsta i licem (passkeys)",
+        "note": "Passkey se nalazi na vašem telefonu ili računalu i otključava se vašim otiskom prsta, licem ili PIN‑om uređaja. Zamjenjuje lozinku pri prijavi; vaša e‑pošta, Taler ID i lozinka i dalje rade ako izgubite uređaj.",
+        "staffNote": "Passkey zamjenjuje lozinku pri prijavi. Osoblje i dalje potvrđuje administratorsko područje kodom iz aplikacije za autentikaciju: passkey se ne računa kao drugi faktor.",
+        "none": "Još nema passkey‑eva.",
+        "unsupported": "Ovaj preglednik ne može stvarati passkey‑eve. Otvorite svoj profil na telefonu ili u novijem pregledniku.",
+        "nameLabel": "Naziv uređaja (neobavezno)",
+        "namePlaceholder": "Na primjer: moj iPhone",
+        "add": "Dodati passkey na ovom uređaju",
+        "added": "Passkey je dodan. Sljedeći put se možete prijaviti otiskom prsta ili licem.",
+        "addedOn": "Dodano {date}",
+        "usedOn": "zadnje korišteno {date}",
+        "neverUsed": "još nije korišteno",
+        "synced": "sinkronizirano s računom vašeg uređaja",
+        "rename": "Preimenovati",
+        "save": "Spremiti naziv",
+        "remove": "Ukloniti passkey",
+        "removeSure": "Pritisnuti ponovno za uklanjanje",
+        "error": {
+          "generic": "Nešto je pošlo po zlu. Pokušajte ponovno.",
+          "cancelled": "Stvaranje passkey‑a je otkazano na uređaju.",
+          "already_added": "Ovaj uređaj već ima passkey za vaš račun.",
+          "too_many": "Već imate 10 passkey‑eva. Uklonite jedan koji više ne koristite.",
+          "challenge_expired": "Zahtjev je istekao. Pritisnite gumb ponovno.",
+          "verify_failed": "Odgovor uređaja nije prošao provjeru. Pokušajte ponovno.",
+          "name_required": "Unesite naziv.",
+          "not_found": "Ovaj passkey više nije na vašem računu.",
+          "unauth": "Prijavite se ponovno.",
+          "verify_first": "Najprije potvrdite kod iz svoje aplikacije za autentikaciju."
+        }
       }
     },
     "data": {
@@ -5801,7 +5832,18 @@
     }
   },
   "login": {
-    "subtitle": "Nastavite s odabranim pružateljem ili se prijavite lozinkom."
+    "subtitle": "Nastavite s odabranim pružateljem ili se prijavite lozinkom.",
+    "passkey": {
+      "button": "Prijava otiskom prsta ili licem",
+      "error": {
+        "generic": "Nije moguće prijaviti se pomoću passkey‑a. Pokušajte ponovno ili upotrijebite drugi način prijave.",
+        "cancelled": "Prijava je otkazana na uređaju ili na njemu nema passkey‑a za Trientes.",
+        "rate_limited": "Previše pokušaja. Pričekajte nekoliko minuta i pokušajte ponovno.",
+        "challenge_expired": "Zahtjev je istekao. Pritisnite gumb ponovno.",
+        "verify_failed": "Ovaj passkey nije prepoznat. Možda je uklonjen s vašeg računa.",
+        "bad_response": "Uređaj je poslao odgovor koji nismo mogli pročitati. Pokušajte ponovno."
+      }
+    }
   },
   "mfa": {
     "kicker": "Drugi faktor",

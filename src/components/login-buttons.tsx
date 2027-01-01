@@ -7,6 +7,7 @@ import { TelegramLogin } from "@/components/telegram-login";
 import { PasswordLoginForm } from "@/components/password-login-form";
 import { TalerIdButton } from "@/components/taler-id-button";
 import { EmailCodeForm } from "@/components/email-code-form";
+import { PasskeyLoginButton } from "@/components/passkey-login-button";
 
 export function LoginButtons({
   locale,
@@ -23,6 +24,7 @@ export function LoginButtons({
   const t = useTranslations("register");
   return (
     <div className="flex flex-col gap-5">
+      <PasskeyLoginButton locale={locale} next={next} />
       {talerIdEnabled ? <TalerIdButton /> : null}
       {talerIdEnabled ? <Separator label={t("orSeparator")} /> : null}
       <EmailCodeForm mode="login" locale={locale} next={next} />

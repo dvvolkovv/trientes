@@ -3483,6 +3483,37 @@
         "signOutOthers": "Encerrar sessões em outros dispositivos",
         "aloneHere": "Esta é a sua única sessão.",
         "closed": "Encerradas: {count}"
+      },
+      "passkeys": {
+        "title": "Login com digital e rosto (chaves de acesso)",
+        "note": "Uma chave de acesso fica no seu telemóvel ou computador e é desbloqueada com a sua digital, rosto ou PIN do dispositivo. Ela substitui a palavra-passe no login; o seu e‑mail, Taler ID e palavra-passe ainda funcionam se você perder o dispositivo.",
+        "staffNote": "Uma chave de acesso substitui a palavra-passe no login. A equipa ainda confirma a área de administração com um código da app autenticadora: a chave de acesso não conta como segundo fator.",
+        "none": "Nenhuma chave de acesso ainda.",
+        "unsupported": "Este navegador não pode criar chaves de acesso. Abra o seu perfil no telemóvel ou num navegador mais recente.",
+        "nameLabel": "Nome do dispositivo (opcional)",
+        "namePlaceholder": "Por exemplo: o meu iPhone",
+        "add": "Adicionar uma chave de acesso neste dispositivo",
+        "added": "Chave de acesso adicionada. Da próxima vez você poderá entrar com sua digital ou rosto.",
+        "addedOn": "Adicionada em {date}",
+        "usedOn": "usada pela última vez em {date}",
+        "neverUsed": "ainda não usada",
+        "synced": "sincronizada com a conta do seu dispositivo",
+        "rename": "Renomear",
+        "save": "Guardar nome",
+        "remove": "Remover chave de acesso",
+        "removeSure": "Prima novamente para remover",
+        "error": {
+          "generic": "Algo deu errado. Tente novamente.",
+          "cancelled": "A criação da chave de acesso foi cancelada no dispositivo.",
+          "already_added": "Este dispositivo já tem uma chave de acesso para sua conta.",
+          "too_many": "Você já tem 10 chaves de acesso. Remova uma que não use mais.",
+          "challenge_expired": "A solicitação expirou. Prima o botão novamente.",
+          "verify_failed": "A resposta do dispositivo não passou na verificação. Tente novamente.",
+          "name_required": "Introduza um nome.",
+          "not_found": "Essa chave de acesso não está mais na sua conta.",
+          "unauth": "Entre novamente.",
+          "verify_first": "Confirme primeiro o código da sua app autenticadora."
+        }
       }
     },
     "data": {
@@ -5800,7 +5831,18 @@
     }
   },
   "login": {
-    "subtitle": "Continue com o seu fornecedor preferido ou inicie sessão com uma palavra-passe."
+    "subtitle": "Continue com o seu fornecedor preferido ou inicie sessão com uma palavra-passe.",
+    "passkey": {
+      "button": "Entrar com digital ou rosto",
+      "error": {
+        "generic": "Não foi possível entrar com a chave de acesso. Tente novamente ou use outra forma de login.",
+        "cancelled": "O login foi cancelado no dispositivo ou não há chave de acesso da Trientes nele.",
+        "rate_limited": "Muitas tentativas. Aguarde alguns minutos e tente novamente.",
+        "challenge_expired": "A solicitação expirou. Prima o botão novamente.",
+        "verify_failed": "Essa chave de acesso não foi reconhecida. Ela pode ter sido removida da sua conta.",
+        "bad_response": "O dispositivo enviou uma resposta que não pudemos ler. Tente novamente."
+      }
+    }
   },
   "mfa": {
     "kicker": "Segundo fator",

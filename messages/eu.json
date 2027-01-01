@@ -3484,6 +3484,37 @@
         "signOutOthers": "Itxi saioa beste gailu guztietan",
         "aloneHere": "Hau da zure saio bakarra.",
         "closed": "Itxita: {count}"
+      },
+      "passkeys": {
+        "title": "Hatz-marka eta aurpegiarekin saioa hasteko (passkeys)",
+        "note": "Passkey bat zure telefonoan edo ordenagailuan gordeta dago eta zure hatz-markarekin, aurpegiarekin edo gailuaren PINarekin desblokeatzen da. Pasahitza ordezkatzen du saioa hastean; zure helbide elektronikoa, Taler ID eta pasahitza oraindik erabil ditzakezu gailua galtzen baduzu.",
+        "staffNote": "Passkey batek pasahitza ordezkatzen du saioa hastean. Langileek oraindik administrazio-gunea egiaztatzen dute autentifikatzaile-aplikazioaren kode batekin: passkey-ak ez du balio bigarren faktoretzat.",
+        "none": "Oraindik ez dago passkey-rik.",
+        "unsupported": "Nabigatzaile honek ezin ditu passkey-ak sortu. Ireki zure profila telefonoan edo nabigatzaile berriago batean.",
+        "nameLabel": "Gailuaren izena (aukerakoa)",
+        "namePlaceholder": "Adibidez: nire iPhone-a",
+        "add": "Gehitu passkey bat gailu honetan",
+        "added": "Passkey-a gehitu da. Hurrengoan zure hatz-markarekin edo aurpegiarekin hasi ahal izango duzu saioa.",
+        "addedOn": "{date} gehituta",
+        "usedOn": "azken erabilera: {date}",
+        "neverUsed": "oraindik ez da erabili",
+        "synced": "zure gailu-kontuarekin sinkronizatuta",
+        "rename": "Aldatu izena",
+        "save": "Gorde izena",
+        "remove": "Kendu passkey-a",
+        "removeSure": "Sakatu berriro kentzeko",
+        "error": {
+          "generic": "Zerbait gaizki joan da. Saiatu berriro.",
+          "cancelled": "Passkey-a sortzea gailuan bertan behera utzi da.",
+          "already_added": "Gailu honek dagoeneko badu passkey bat zure konturako.",
+          "too_many": "Dagoeneko 10 passkey dituzu. Kendu jada erabiltzen ez duzun bat.",
+          "challenge_expired": "Eskaera iraungi da. Sakatu berriro botoia.",
+          "verify_failed": "Gailuaren erantzunak ez du egiaztapena gainditu. Saiatu berriro.",
+          "name_required": "Idatzi izen bat.",
+          "not_found": "Passkey hau ez dago jada zure kontuan.",
+          "unauth": "Hasi saioa berriro.",
+          "verify_first": "Lehenik baieztatu kodea zure autentifikatzaile-aplikaziotik."
+        }
       }
     },
     "data": {
@@ -5801,7 +5832,18 @@
     }
   },
   "login": {
-    "subtitle": "Jarraitu gogoko duzun hornitzailearekin edo hasi saioa pasahitzarekin."
+    "subtitle": "Jarraitu gogoko duzun hornitzailearekin edo hasi saioa pasahitzarekin.",
+    "passkey": {
+      "button": "Hasi saioa hatz-markaz edo aurpegiaren bidez",
+      "error": {
+        "generic": "Ezin izan da passkey-arekin saioa hasi. Saiatu berriro edo erabili saioa hasteko beste modu bat.",
+        "cancelled": "Saio-hasiera gailuan bertan behera utzi da, edo ez dago Trientes-erako passkey-rik bertan.",
+        "rate_limited": "Saiakera gehiegi. Itxaron minutu batzuk eta saiatu berriro.",
+        "challenge_expired": "Eskaera iraungi da. Sakatu berriro botoia.",
+        "verify_failed": "Passkey hau ez da ezagutu. Agian zure kontutik kendu da.",
+        "bad_response": "Gailuak ezin izan dugun erantzun bat bidali du. Saiatu berriro."
+      }
+    }
   },
   "mfa": {
     "kicker": "Bigarren faktorea",

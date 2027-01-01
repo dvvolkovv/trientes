@@ -3484,6 +3484,37 @@
         "signOutOthers": "Diğer tüm yerlerde oturumu kapat",
         "aloneHere": "Bu sizin tek oturumunuz.",
         "closed": "Kapatılan: {count}"
+      },
+      "passkeys": {
+        "title": "Parmak izi ve yüzle giriş (geçiş anahtarları)",
+        "note": "Bir geçiş anahtarı telefonunuzda veya bilgisayarınızda bulunur ve parmak iziniz, yüzünüz veya cihaz PIN’inizle açılır. Oturum açarken parolanın yerini alır; cihazı kaybederseniz e-postanız, Taler ID’niz ve parolanız hâlâ çalışır.",
+        "staffNote": "Bir geçiş anahtarı, oturum açarken parolanın yerini alır. Personel hâlâ yönetici alanını kimlik doğrulama uygulamasındaki kodla onaylar: geçiş anahtarı ikinci faktör olarak sayılmaz.",
+        "none": "Henüz hiç geçiş anahtarı yok.",
+        "unsupported": "Bu tarayıcı geçiş anahtarı oluşturamıyor. Profilinizi telefonunuzda veya daha yeni bir tarayıcıda açın.",
+        "nameLabel": "Cihazın adı (isteğe bağlı)",
+        "namePlaceholder": "Örneğin: iPhone’um",
+        "add": "Bu cihazda geçiş anahtarı ekle",
+        "added": "Geçiş anahtarı eklendi. Bir dahaki sefere parmak izinizi veya yüzünüzü kullanarak oturum açabilirsiniz.",
+        "addedOn": "{date} tarihinde eklendi",
+        "usedOn": "son kullanım {date}",
+        "neverUsed": "henüz kullanılmadı",
+        "synced": "cihaz hesabınızla eşitlendi",
+        "rename": "Yeniden adlandır",
+        "save": "Adı kaydet",
+        "remove": "Geçiş anahtarını kaldır",
+        "removeSure": "Kaldırmak için tekrar basın",
+        "error": {
+          "generic": "Bir şeyler ters gitti. Tekrar deneyin.",
+          "cancelled": "Geçiş anahtarı oluşturma işlemi cihazda iptal edildi.",
+          "already_added": "Bu cihazda hesabınız için zaten bir geçiş anahtarı var.",
+          "too_many": "Zaten 10 geçiş anahtarınız var. Artık kullanmadığınız birini kaldırın.",
+          "challenge_expired": "İstek zaman aşımına uğradı. Düğmeye tekrar basın.",
+          "verify_failed": "Cihazın yanıtı kontrolden geçemedi. Tekrar deneyin.",
+          "name_required": "Bir ad girin.",
+          "not_found": "Bu geçiş anahtarı artık hesabınızda değil.",
+          "unauth": "Yeniden oturum açın.",
+          "verify_first": "Önce kimlik doğrulama uygulamanızdaki kodu onaylayın."
+        }
       }
     },
     "data": {
@@ -5801,7 +5832,18 @@
     }
   },
   "login": {
-    "subtitle": "Tercih ettiğiniz sağlayıcıyla devam edin veya parola ile oturum açın."
+    "subtitle": "Tercih ettiğiniz sağlayıcıyla devam edin veya parola ile oturum açın.",
+    "passkey": {
+      "button": "Parmak izi veya yüzle giriş yap",
+      "error": {
+        "generic": "Geçiş anahtarıyla oturum açılamadı. Tekrar deneyin veya başka bir oturum açma yolu kullanın.",
+        "cancelled": "Oturum açma işlemi cihazda iptal edildi ya da cihazda Trientes için geçiş anahtarı yok.",
+        "rate_limited": "Çok fazla deneme yapıldı. Birkaç dakika bekleyin ve tekrar deneyin.",
+        "challenge_expired": "İstek zaman aşımına uğradı. Düğmeye tekrar basın.",
+        "verify_failed": "Bu geçiş anahtarı tanınmadı. Hesabınızdan kaldırılmış olabilir.",
+        "bad_response": "Cihaz, okuyamadığımız bir yanıt gönderdi. Tekrar deneyin."
+      }
+    }
   },
   "mfa": {
     "kicker": "İkinci faktör",

@@ -3484,6 +3484,37 @@
         "signOutOthers": "Odhlásiť sa všade inde",
         "aloneHere": "Toto je vaša jediná relácia.",
         "closed": "Ukončené: {count}"
+      },
+      "passkeys": {
+        "title": "Prihlásenie odtlačkom prsta a tvárou (passkeys)",
+        "note": "Passkey je uložený vo vašom telefóne alebo počítači a odomyká sa odtlačkom prsta, tvárou alebo PIN kódom zariadenia. Pri prihlásení nahrádza heslo; váš email, Taler ID a heslo budú fungovať aj v prípade, že zariadenie stratíte.",
+        "staffNote": "Passkey pri prihlásení nahrádza heslo. Zamestnanci aj naďalej potvrdzujú administrátorskú časť kódom z aplikácie autentifikátora: passkey sa neráta ako druhý faktor.",
+        "none": "Zatiaľ nemáte žiadne passkeys.",
+        "unsupported": "Tento prehliadač nedokáže vytvárať passkeys. Otvorte si svoj profil v telefóne alebo v novšom prehliadači.",
+        "nameLabel": "Názov zariadenia (nepovinné)",
+        "namePlaceholder": "Napríklad: môj iPhone",
+        "add": "Pridať passkey na tomto zariadení",
+        "added": "Passkey bol pridaný. Nabudúce sa môžete prihlásiť odtlačkom prsta alebo tvárou.",
+        "addedOn": "Pridané {date}",
+        "usedOn": "naposledy použité {date}",
+        "neverUsed": "zatiaľ nepoužité",
+        "synced": "synchronizované s účtom vášho zariadenia",
+        "rename": "Premenovať",
+        "save": "Uložiť názov",
+        "remove": "Odstrániť passkey",
+        "removeSure": "Stlačte znova na odstránenie",
+        "error": {
+          "generic": "Niečo sa pokazilo. Skúste znova.",
+          "cancelled": "Vytvorenie passkey bolo na zariadení zrušené.",
+          "already_added": "Toto zariadenie už má passkey pre váš účet.",
+          "too_many": "Už máte 10 passkeys. Odstráňte ten, ktorý už nepoužívate.",
+          "challenge_expired": "Žiadosť vypršala. Stlačte tlačidlo znova.",
+          "verify_failed": "Odpoveď zariadenia neprešla kontrolou. Skúste znova.",
+          "name_required": "Zadajte názov.",
+          "not_found": "Tento passkey už vo vašom účte nie je.",
+          "unauth": "Prihláste sa znova.",
+          "verify_first": "Najprv potvrďte kód z aplikácie autentifikátora."
+        }
       }
     },
     "data": {
@@ -5801,7 +5832,18 @@
     }
   },
   "login": {
-    "subtitle": "Pokračujte s preferovaným poskytovateľom alebo sa prihláste heslom."
+    "subtitle": "Pokračujte s preferovaným poskytovateľom alebo sa prihláste heslom.",
+    "passkey": {
+      "button": "Prihlásiť sa odtlačkom prsta alebo tvárou",
+      "error": {
+        "generic": "Nepodarilo sa prihlásiť pomocou passkey. Skúste znova alebo použite iný spôsob prihlásenia.",
+        "cancelled": "Prihlásenie bolo na zariadení zrušené alebo na ňom nie je passkey pre Trientes.",
+        "rate_limited": "Príliš veľa pokusov. Počkajte pár minút a skúste znova.",
+        "challenge_expired": "Žiadosť vypršala. Stlačte tlačidlo znova.",
+        "verify_failed": "Tento passkey nebol rozpoznaný. Možno bol z vášho účtu odstránený.",
+        "bad_response": "Zariadenie poslalo odpoveď, ktorú sa nám nepodarilo prečítať. Skúste znova."
+      }
+    }
   },
   "mfa": {
     "kicker": "Druhý faktor",

@@ -3484,6 +3484,37 @@
         "signOutOthers": "Keluar dari semua perangkat lain",
         "aloneHere": "Ini adalah satu-satunya sesi Anda.",
         "closed": "Ditutup: {count}"
+      },
+      "passkeys": {
+        "title": "Masuk dengan sidik jari dan wajah (passkey)",
+        "note": "Passkey tersimpan di ponsel atau komputer Anda dan dibuka dengan sidik jari, wajah, atau PIN perangkat. Passkey menggantikan kata sandi saat masuk; email, Taler ID, dan kata sandi Anda tetap dapat digunakan jika Anda kehilangan perangkat.",
+        "staffNote": "Passkey menggantikan kata sandi saat masuk. Staf tetap mengonfirmasi area admin dengan kode dari aplikasi authenticator: passkey tidak dihitung sebagai faktor kedua.",
+        "none": "Belum ada passkey.",
+        "unsupported": "Browser ini tidak dapat membuat passkey. Buka profil Anda di ponsel atau di browser versi terbaru.",
+        "nameLabel": "Nama perangkat (opsional)",
+        "namePlaceholder": "Misalnya: iPhone saya",
+        "add": "Tambah passkey di perangkat ini",
+        "added": "Passkey telah ditambahkan. Lain kali Anda dapat masuk dengan sidik jari atau wajah.",
+        "addedOn": "Ditambahkan {date}",
+        "usedOn": "terakhir digunakan {date}",
+        "neverUsed": "belum pernah digunakan",
+        "synced": "disinkronkan dengan akun perangkat Anda",
+        "rename": "Ganti nama",
+        "save": "Simpan nama",
+        "remove": "Hapus passkey",
+        "removeSure": "Tekan lagi untuk menghapus",
+        "error": {
+          "generic": "Terjadi kesalahan. Coba lagi.",
+          "cancelled": "Pembuatan passkey dibatalkan di perangkat.",
+          "already_added": "Perangkat ini sudah memiliki passkey untuk akun Anda.",
+          "too_many": "Anda sudah memiliki 10 passkey. Hapus salah satu yang tidak lagi Anda gunakan.",
+          "challenge_expired": "Permintaan kedaluwarsa. Tekan tombol lagi.",
+          "verify_failed": "Jawaban perangkat tidak lolos pemeriksaan. Coba lagi.",
+          "name_required": "Masukkan nama.",
+          "not_found": "Passkey ini sudah tidak ada di akun Anda.",
+          "unauth": "Masuk lagi.",
+          "verify_first": "Konfirmasikan dulu kode dari aplikasi authenticator Anda."
+        }
       }
     },
     "data": {
@@ -5801,7 +5832,18 @@
     }
   },
   "login": {
-    "subtitle": "Lanjutkan dengan penyedia pilihan Anda atau masuk dengan kata sandi."
+    "subtitle": "Lanjutkan dengan penyedia pilihan Anda atau masuk dengan kata sandi.",
+    "passkey": {
+      "button": "Masuk dengan sidik jari atau wajah",
+      "error": {
+        "generic": "Tidak dapat masuk dengan passkey. Coba lagi atau gunakan cara lain untuk masuk.",
+        "cancelled": "Proses masuk dibatalkan di perangkat, atau tidak ada passkey Trientes di perangkat tersebut.",
+        "rate_limited": "Terlalu banyak percobaan. Tunggu beberapa menit lalu coba lagi.",
+        "challenge_expired": "Permintaan kedaluwarsa. Tekan tombol lagi.",
+        "verify_failed": "Passkey ini tidak dikenali. Mungkin telah dihapus dari akun Anda.",
+        "bad_response": "Perangkat mengirim jawaban yang tidak dapat kami baca. Coba lagi."
+      }
+    }
   },
   "mfa": {
     "kicker": "Faktor kedua",

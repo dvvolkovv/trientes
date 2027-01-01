@@ -3483,6 +3483,37 @@
         "signOutOthers": "Cerrar sesión en otros lugares",
         "aloneHere": "Esta es tu única sesión.",
         "closed": "Cerradas: {count}"
+      },
+      "passkeys": {
+        "title": "Inicio de sesión con huella y rostro (claves de acceso)",
+        "note": "Una clave de acceso vive en tu teléfono o computadora y se desbloquea con tu huella, rostro o PIN del dispositivo. Sustituye a la contraseña al iniciar sesión; tu correo, Taler ID y contraseña seguirán funcionando si pierdes el dispositivo.",
+        "staffNote": "Una clave de acceso sustituye a la contraseña al iniciar sesión. El personal sigue confirmando el área de administración con un código de la app autenticadora: la clave de acceso no cuenta como segundo factor.",
+        "none": "Todavía no hay claves de acceso.",
+        "unsupported": "Este navegador no puede crear claves de acceso. Abre tu perfil en tu teléfono o en un navegador reciente.",
+        "nameLabel": "Nombre del dispositivo (opcional)",
+        "namePlaceholder": "Por ejemplo: mi iPhone",
+        "add": "Agregar una clave de acceso en este dispositivo",
+        "added": "Clave de acceso agregada. La próxima vez podrás iniciar sesión con tu huella o rostro.",
+        "addedOn": "Agregada el {date}",
+        "usedOn": "último uso {date}",
+        "neverUsed": "aún no se ha usado",
+        "synced": "sincronizada con la cuenta de tu dispositivo",
+        "rename": "Renombrar",
+        "save": "Guardar nombre",
+        "remove": "Eliminar clave de acceso",
+        "removeSure": "Toca de nuevo para eliminar",
+        "error": {
+          "generic": "Algo salió mal. Inténtalo de nuevo.",
+          "cancelled": "La creación de la clave de acceso se canceló en el dispositivo.",
+          "already_added": "Este dispositivo ya tiene una clave de acceso para tu cuenta.",
+          "too_many": "Ya tienes 10 claves de acceso. Elimina una que ya no uses.",
+          "challenge_expired": "La solicitud ha caducado. Toca el botón de nuevo.",
+          "verify_failed": "La respuesta del dispositivo no superó la verificación. Inténtalo de nuevo.",
+          "name_required": "Introduce un nombre.",
+          "not_found": "Esta clave de acceso ya no está en tu cuenta.",
+          "unauth": "Inicia sesión de nuevo.",
+          "verify_first": "Primero confirma el código de tu app autenticadora."
+        }
       }
     },
     "data": {
@@ -5800,7 +5831,18 @@
     }
   },
   "login": {
-    "subtitle": "Continúa con tu proveedor preferido o inicia sesión con una contraseña."
+    "subtitle": "Continúa con tu proveedor preferido o inicia sesión con una contraseña.",
+    "passkey": {
+      "button": "Iniciar sesión con huella o rostro",
+      "error": {
+        "generic": "No se pudo iniciar sesión con la clave de acceso. Inténtalo de nuevo o usa otra forma de iniciar sesión.",
+        "cancelled": "El inicio de sesión se canceló en el dispositivo o no hay una clave de acceso de Trientes en él.",
+        "rate_limited": "Demasiados intentos. Espera unos minutos e inténtalo de nuevo.",
+        "challenge_expired": "La solicitud ha caducado. Toca el botón de nuevo.",
+        "verify_failed": "Esta clave de acceso no fue reconocida. Es posible que se haya eliminado de tu cuenta.",
+        "bad_response": "El dispositivo envió una respuesta que no pudimos leer. Inténtalo de nuevo."
+      }
+    }
   },
   "mfa": {
     "kicker": "Segundo factor",

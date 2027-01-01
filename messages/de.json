@@ -3484,6 +3484,37 @@
         "signOutOthers": "Auf allen anderen Geräten abmelden",
         "aloneHere": "Dies ist Ihre einzige Sitzung.",
         "closed": "Beendet: {count}"
+      },
+      "passkeys": {
+        "title": "Anmeldung mit Fingerabdruck und Gesicht (Passkeys)",
+        "note": "Ein Passkey liegt auf deinem Handy oder Computer und wird mit deinem Fingerabdruck, Gesicht oder Geräte-PIN entsperrt. Er ersetzt das Passwort bei der Anmeldung; deine E-Mail, Taler ID und dein Passwort funktionieren weiterhin, falls du das Gerät verlierst.",
+        "staffNote": "Ein Passkey ersetzt das Passwort bei der Anmeldung. Mitarbeitende bestätigen den Adminbereich weiterhin mit einem Code aus der Authenticator-App: Der Passkey zählt nicht als zweiter Faktor.",
+        "none": "Noch keine Passkeys.",
+        "unsupported": "Dieser Browser kann keine Passkeys erstellen. Öffne dein Profil auf deinem Handy oder in einem aktuellen Browser.",
+        "nameLabel": "Name des Geräts (optional)",
+        "namePlaceholder": "Zum Beispiel: mein iPhone",
+        "add": "Passkey auf diesem Gerät hinzufügen",
+        "added": "Passkey hinzugefügt. Beim nächsten Mal kannst du dich mit Fingerabdruck oder Gesicht anmelden.",
+        "addedOn": "Hinzugefügt am {date}",
+        "usedOn": "zuletzt verwendet am {date}",
+        "neverUsed": "noch nicht verwendet",
+        "synced": "mit deinem Geräte-Konto synchronisiert",
+        "rename": "Umbenennen",
+        "save": "Name speichern",
+        "remove": "Passkey entfernen",
+        "removeSure": "Zum Entfernen erneut drücken",
+        "error": {
+          "generic": "Etwas ist schiefgelaufen. Versuch es noch einmal.",
+          "cancelled": "Das Erstellen des Passkeys wurde auf dem Gerät abgebrochen.",
+          "already_added": "Dieses Gerät hat bereits einen Passkey für dein Konto.",
+          "too_many": "Du hast bereits 10 Passkeys. Entferne einen, den du nicht mehr verwendest.",
+          "challenge_expired": "Die Anfrage ist abgelaufen. Drücke den Button erneut.",
+          "verify_failed": "Die Antwort des Geräts hat die Prüfung nicht bestanden. Versuch es noch einmal.",
+          "name_required": "Gib einen Namen ein.",
+          "not_found": "Dieser Passkey ist nicht mehr in deinem Konto.",
+          "unauth": "Melde dich erneut an.",
+          "verify_first": "Bestätige zuerst den Code aus deiner Authenticator-App."
+        }
       }
     },
     "data": {
@@ -5801,7 +5832,18 @@
     }
   },
   "login": {
-    "subtitle": "Fahre mit deinem bevorzugten Anbieter fort oder melde dich mit einem Passwort an."
+    "subtitle": "Fahre mit deinem bevorzugten Anbieter fort oder melde dich mit einem Passwort an.",
+    "passkey": {
+      "button": "Mit Fingerabdruck oder Gesicht anmelden",
+      "error": {
+        "generic": "Anmeldung mit dem Passkey nicht möglich. Versuch es noch einmal oder nutze eine andere Anmeldemethode.",
+        "cancelled": "Die Anmeldung wurde auf dem Gerät abgebrochen oder es gibt keinen Passkey für Trientes darauf.",
+        "rate_limited": "Zu viele Versuche. Warte ein paar Minuten und versuch es erneut.",
+        "challenge_expired": "Die Anfrage ist abgelaufen. Drücke den Button erneut.",
+        "verify_failed": "Dieser Passkey wurde nicht erkannt. Er wurde möglicherweise aus deinem Konto entfernt.",
+        "bad_response": "Das Gerät hat eine Antwort gesendet, die wir nicht lesen konnten. Versuch es noch einmal."
+      }
+    }
   },
   "mfa": {
     "kicker": "Zweiter Faktor",
