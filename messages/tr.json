@@ -2022,6 +2022,23 @@
         "TENANT_KEY_ISSUED": "Kuruluş anahtarı verildi",
         "PANEL_LINK_ISSUED": "Panele giriş bağlantısı"
       }
+    },
+    "booksProposals": {
+      "title": "Vergi danışmanlarından gelen teklifler",
+      "intro": "Vergi danışmanları, her biri bir kaynağa dayalı olarak, bir ülkenin ipuçlarına düzeltmeler önerir. Aynı değer, birden fazla danışmandan gelse de, yalnızca bir kez sayılır ve arkasındaki herkes kaydedilir. Kabul etmek, değeri ülkenin ipuçlarına ekler ve danışmanın pakete verdiği onayı kaldırır; reddetmek ise bir gerekçe gerektirir, ki danışman bu gerekçeyi panelinde okur.",
+      "empty": "Bekleyen teklif yok.",
+      "backers": "Arkasındaki danışmanlar: {count}",
+      "source": "Kaynak",
+      "by": "{who} tarafından önerildi",
+      "confirmedBy": "{who} tarafından onaylandı",
+      "noConfirm": "henüz başka bir danışman tarafından onaylanmadı",
+      "accept": "Ülkenin ipuçlarına kabul et",
+      "reject": "Reddet",
+      "reason": "Reddetme gerekçesi",
+      "reasonHint": "Reddetmek için en az 3 karakterden oluşan bir gerekçe gerekir.",
+      "accepted": "Kabul edildi — ipucu güncellendi.",
+      "rejected": "Reddedildi.",
+      "error": "Kaydedilemedi ({code})."
     }
   },
   "exchanges": {

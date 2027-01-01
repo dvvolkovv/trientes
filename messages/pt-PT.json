@@ -2022,6 +2022,23 @@
         "TENANT_KEY_ISSUED": "Chave da organização emitida",
         "PANEL_LINK_ISSUED": "Início de sessão no painel"
       }
+    },
+    "booksProposals": {
+      "title": "Propostas de consultores fiscais",
+      "intro": "Consultores fiscais propõem correções para as dicas de um país, cada uma com uma fonte. O mesmo valor vindo de vários consultores é contado uma vez, com todos eles por trás. Aceitar coloca o valor nas dicas do país e remove a assinatura do consultor do pacote; rejeitar exige um motivo, que o consultor lê no seu painel.",
+      "empty": "Nenhuma proposta está a aguardar.",
+      "backers": "Consultores por trás: {count}",
+      "source": "Fonte",
+      "by": "Proposto por {who}",
+      "confirmedBy": "confirmado por {who}",
+      "noConfirm": "ainda não confirmado por outro consultor",
+      "accept": "Aceitar nas dicas do país",
+      "reject": "Rejeitar",
+      "reason": "Motivo da rejeição",
+      "reasonHint": "É necessário um motivo de pelo menos 3 caracteres para rejeitar.",
+      "accepted": "Aceite — a dica foi atualizada.",
+      "rejected": "Rejeitado.",
+      "error": "Não foi possível guardar ({code})."
     }
   },
   "exchanges": {

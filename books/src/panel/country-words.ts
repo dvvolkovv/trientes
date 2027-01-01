@@ -37,6 +37,21 @@ const EN: W = {
   o_monthly: "monthly", o_quarterly: "quarterly", o_yearly: "yearly", o_FIFO: "FIFO", o_AVERAGE: "moving average",
   o_organization: "organisation", o_wallet: "wallet",
   method_hint: "The coin cost method is the same switch as on the Crypto page; it locks with the first posted result.",
+  // Предложения консультантов в общий пакет (слайс LC)
+  pr_title: "Proposals to the shared Trientes pack",
+  pr_intro: "As a tax advisor you can propose a correction to our hint for {c}. Other advisors confirm it, Trientes reviews it, and once accepted it becomes the hint for every organisation of the country. Your own value for this organisation is set above and does not wait for anyone.",
+  pr_open: "Propose to the shared pack", pr_value: "Proposed value", pr_source: "Source (https, required)", pr_note: "Why (optional)",
+  pr_send: "Send proposal", pr_sent: "Proposal sent.", pr_merged: "The same value was already proposed — counted as your confirmation.",
+  pr_pending: "Waiting for Trientes", pr_accepted: "Accepted {d}", pr_rejected: "Rejected {d}", pr_withdrawn: "Withdrawn",
+  pr_by: "by {who}", pr_backers: "advisors behind it: {n}", pr_confirm: "Confirm", pr_confirmed: "Confirmed.",
+  pr_unconfirm: "Take back my confirmation", pr_withdraw: "Withdraw my proposal", pr_withdrawn_ok: "Withdrawn.", pr_unconfirmed_ok: "Your confirmation is taken back.",
+  pr_reason: "Reason: {r}", pr_mine: "Your proposals for {c}", pr_mine_none: "You have not proposed anything for {c} yet.",
+  pr_yours: "you are behind it",
+  err_source_required: "Name the source — an https address where the value can be checked.", err_source_invalid: "The source must be an https address.",
+  err_same_as_pack: "This is already our hint — nothing to propose.", err_proposals_too_many: "You already have 20 proposals waiting — wait for decisions first.",
+  err_already_backed: "You are already behind this proposal.", err_not_pending: "This proposal is already decided.", err_has_supports: "Others have confirmed it — you can no longer withdraw it.",
+  err_not_advisor: "Only a tax advisor can propose to the shared pack.", err_param_unknown: "Unknown parameter.", err_country_invalid: "The organisation's country is not set.",
+  err_not_found: "Not found.",
 };
 const RU: W = {
   title: "Правила страны",
@@ -71,6 +86,20 @@ const RU: W = {
   o_monthly: "ежемесячно", o_quarterly: "ежеквартально", o_yearly: "раз в год", o_FIFO: "FIFO", o_AVERAGE: "скользящая средняя",
   o_organization: "организации целиком", o_wallet: "каждому кошельку",
   method_hint: "Метод монет — тот же переключатель, что на странице «Криптовалюта»; запирается первым проведённым результатом.",
+  pr_title: "Предложения в общий пакет Trientes",
+  pr_intro: "Как налоговый консультант вы можете предложить поправку к нашей подсказке для {c}. Другие консультанты её подтверждают, Trientes проверяет, и после принятия она становится подсказкой для всех организаций страны. Своё значение для этой организации задаётся выше и никого не ждёт.",
+  pr_open: "Предложить в общий пакет", pr_value: "Предлагаемое значение", pr_source: "Источник (https, обязательно)", pr_note: "Почему (необязательно)",
+  pr_send: "Отправить предложение", pr_sent: "Предложение отправлено.", pr_merged: "Такое же значение уже предложено — засчитано как ваше подтверждение.",
+  pr_pending: "Ждёт решения Trientes", pr_accepted: "Принято {d}", pr_rejected: "Отклонено {d}", pr_withdrawn: "Отозвано",
+  pr_by: "автор: {who}", pr_backers: "консультантов за него: {n}", pr_confirm: "Подтвердить", pr_confirmed: "Подтверждено.",
+  pr_unconfirm: "Снять моё подтверждение", pr_withdraw: "Отозвать моё предложение", pr_withdrawn_ok: "Отозвано.", pr_unconfirmed_ok: "Подтверждение снято.",
+  pr_reason: "Причина: {r}", pr_mine: "Ваши предложения для {c}", pr_mine_none: "Вы ещё ничего не предлагали для {c}.",
+  pr_yours: "вы за него",
+  err_source_required: "Назовите источник — адрес https, где значение можно проверить.", err_source_invalid: "Источник — только адрес https.",
+  err_same_as_pack: "Это уже наша подсказка — предлагать нечего.", err_proposals_too_many: "У вас уже 20 предложений ждут решения — дождитесь ответа.",
+  err_already_backed: "Вы уже за это предложение.", err_not_pending: "По этому предложению уже решено.", err_has_supports: "Его уже подтвердили другие — отозвать нельзя.",
+  err_not_advisor: "Предлагать в общий пакет может только налоговый консультант.", err_param_unknown: "Незнакомый параметр.", err_country_invalid: "Страна организации не названа.",
+  err_not_found: "Не найдено.",
 };
 
 export function cw(locale: PanelLocale, key: string, vars: Record<string, string | number> = {}): string {

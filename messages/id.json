@@ -2022,6 +2022,23 @@
         "TENANT_KEY_ISSUED": "Kunci organisasi diterbitkan",
         "PANEL_LINK_ISSUED": "Masuk ke panel"
       }
+    },
+    "booksProposals": {
+      "title": "Usulan dari konsultan pajak",
+      "intro": "Konsultan pajak mengusulkan koreksi pada petunjuk suatu negara, masing-masing dengan sumber. Nilai yang sama dari beberapa konsultan hanya dihitung sekali, dengan semua pendukung di belakangnya. Menerima akan memasukkan nilai tersebut ke dalam petunjuk negara dan menghapus persetujuan konsultan atas paket; menolak memerlukan alasan, yang akan dibaca konsultan di panel mereka.",
+      "empty": "Tidak ada usulan yang menunggu.",
+      "backers": "Konsultan yang mendukung: {count}",
+      "source": "Sumber",
+      "by": "Diusulkan oleh {who}",
+      "confirmedBy": "dikonfirmasi oleh {who}",
+      "noConfirm": "belum dikonfirmasi oleh konsultan lain",
+      "accept": "Terima ke dalam petunjuk negara",
+      "reject": "Tolak",
+      "reason": "Alasan penolakan",
+      "reasonHint": "Alasan minimal 3 karakter diperlukan untuk menolak.",
+      "accepted": "Diterima — petunjuk telah diperbarui.",
+      "rejected": "Ditolak.",
+      "error": "Tidak dapat menyimpan ({code})."
     }
   },
   "exchanges": {

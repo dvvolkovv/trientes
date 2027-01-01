@@ -2022,6 +2022,23 @@
         "TENANT_KEY_ISSUED": "Ključ organizacije izdan",
         "PANEL_LINK_ISSUED": "Prijava na panel"
       }
+    },
+    "booksProposals": {
+      "title": "Prijedlozi poreznih savjetnika",
+      "intro": "Porezni savjetnici predlažu ispravke savjeta za pojedinu državu, svaki s navedenim izvorom. Ista vrijednost od više savjetnika računa se jednom, s prikazom svih koji je podržavaju. Prihvaćanje unosi vrijednost u savjete za tu državu i uklanja potpis savjetnika s paketa; za odbijanje je potreban razlog, koji savjetnik vidi na svojoj nadzornoj ploči.",
+      "empty": "Nijedan prijedlog ne čeka.",
+      "backers": "Savjetnici koji stoje iza toga: {count}",
+      "source": "Izvor",
+      "by": "Predložio/la {who}",
+      "confirmedBy": "potvrdio/la {who}",
+      "noConfirm": "još nije potvrdio drugi savjetnik",
+      "accept": "Prihvatiti u savjete za državu",
+      "reject": "Odbiti",
+      "reason": "Razlog odbijanja",
+      "reasonHint": "Za odbijanje je potreban razlog od najmanje 3 znaka.",
+      "accepted": "Prihvaćeno — savjet je ažuriran.",
+      "rejected": "Odbijeno.",
+      "error": "Spremanje nije uspjelo ({code})."
     }
   },
   "exchanges": {

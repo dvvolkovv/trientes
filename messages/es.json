@@ -2022,6 +2022,23 @@
         "TENANT_KEY_ISSUED": "Clave de organización emitida",
         "PANEL_LINK_ISSUED": "Acceso al panel"
       }
+    },
+    "booksProposals": {
+      "title": "Propuestas de asesores fiscales",
+      "intro": "Los asesores fiscales proponen correcciones a las sugerencias de un país, cada una con una fuente. El mismo valor de varios asesores se cuenta una sola vez, con todos los que lo respaldan. Al aceptar, el valor pasa a las sugerencias del país y se elimina la firma del asesor del paquete; al rechazar, hace falta un motivo, que el asesor lee en su panel.",
+      "empty": "No hay propuestas en espera.",
+      "backers": "Asesores que lo respaldan: {count}",
+      "source": "Fuente",
+      "by": "Propuesto por {who}",
+      "confirmedBy": "confirmado por {who}",
+      "noConfirm": "aún no confirmado por otro asesor",
+      "accept": "Aceptar en las sugerencias del país",
+      "reject": "Rechazar",
+      "reason": "Motivo del rechazo",
+      "reasonHint": "Se necesita un motivo de al menos 3 caracteres para rechazar.",
+      "accepted": "Aceptado: la sugerencia se ha actualizado.",
+      "rejected": "Rechazado.",
+      "error": "No se pudo guardar ({code})."
     }
   },
   "exchanges": {

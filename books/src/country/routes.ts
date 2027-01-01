@@ -9,6 +9,7 @@ import { deleteOwnTaxCode, readTaxCodeBook, setOwnTaxCode, setPackTaxCodes, setT
 import { readTaxCodes } from "./tax-codes.js";
 import { readReturnForm } from "./return-form.js";
 import { setPackReturnForm } from "../core/vat-return.js";
+import { decideProposal, proposalJson, proposalsOf } from "./proposals.js";
 import { readRules, ruleJson, seedPacks, setPackValue, setTenantRule, verifyPack, type RuleFail } from "./rules.js";
 
 // Правила страны (слайс KM): организация читает подсказки пакета и пишет своё значение;
@@ -28,6 +29,7 @@ const codeBody = z.object({
 });
 const packCodesBody = z.object({ codes: z.array(z.unknown()).max(60), by: by.optional() });
 const packFormBody = z.object({ form: z.unknown(), by: by.optional() });
+const decideBody = z.object({ accept: z.boolean(), reason: z.string().max(500).optional(), by });
 const verifyBody = z.object({ verified_by: z.string().max(120).nullable(), by: by.optional() });
 
 export function registerCountry(app: FastifyInstance, d: CoreDeps & { adminOk: (req: FastifyRequest, reply: FastifyReply) => boolean; admin: Actor }) {
@@ -102,6 +104,23 @@ export function registerCountry(app: FastifyInstance, d: CoreDeps & { adminOk: (
     const b = parse(packFormBody, req.body, reply); if (!b) return;
     const r = await setPackReturnForm(db, d.admin, req.params.country, b.form ?? null, b.by);
     return r.ok ? r : fail(reply, r.status, r.code, r.at ? { at: r.at } : undefined);
+  });
+
+  // ── Админ: предложения консультантов (слайс LC) ──────────────────────────
+  app.get<{ Querystring: { status?: string; country?: string } }>("/admin/country-proposals", async (req, reply) => {
+    if (!d.adminOk(req, reply)) return;
+    const st = req.query.status === "all" ? undefined : (["PENDING", "ACCEPTED", "REJECTED", "WITHDRAWN"].includes(req.query.status ?? "") ? req.query.status : "PENDING");
+    const country = /^[A-Za-z]{2}$/.test(req.query.country ?? "") ? req.query.country!.toUpperCase() : undefined;
+    const rows = await proposalsOf(db, { ...(st ? { status: st as "PENDING" } : {}), ...(country ? { country } : {}) });
+    const pending = await db.countryProposal.groupBy({ by: ["country"], where: { status: "PENDING" }, _count: { _all: true } });
+    return { ok: true, proposals: rows.map(proposalJson), pending_by_country: Object.fromEntries(pending.map((x) => [x.country, x._count._all])) };
+  });
+
+  app.post<{ Params: { id: string } }>("/admin/country-proposals/:id/decide", async (req, reply) => {
+    if (!d.adminOk(req, reply)) return;
+    const b = parse(decideBody, req.body, reply); if (!b) return;
+    const r = await decideProposal(db, d.admin, req.params.id, { accept: b.accept, reason: b.reason, byName: b.by });
+    return r.ok ? r : err(reply, r);
   });
 
   // ── Админ: подсказки пакетов ─────────────────────────────────────────────

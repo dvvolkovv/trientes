@@ -989,3 +989,55 @@ model InvoiceReminder {
 
   @@index([tenantId, counterpartyId])
 }
+
+enum CountryProposalStatus {
+  PENDING
+  ACCEPTED
+  REJECTED
+  WITHDRAWN
+}
+
+/// Предложение консультанта в общий пакет страны (слайс LC): значение параметра с
+/// источником. Похожие (та же страна, тот же параметр, то же значение) сливаются в одно
+/// — второй консультант его подтверждает. Решает платформа: принять — подсказка пакета.
+model CountryProposal {
+  id             String                @id @default(cuid())
+  country        String
+  key            String
+  /// Значение в форме параметра (как `CountryPack.values[key].value`).
+  value          Json
+  /// Отпечаток значения: слияние похожих и одно живое предложение на значение.
+  valueHash      String
+  source         String?
+  note           String?
+  noteLocale     String                @default("en")
+  status         CountryProposalStatus @default(PENDING)
+  /// Ключ живого предложения: `country:key:hash`, пусто у решённых.
+  openKey        String?               @unique
+  proposedBySrc  String
+  proposedByRef  String
+  proposedByName String
+  tenantId       String?
+  decidedAt      DateTime?
+  decidedBy      String?
+  reason         String?
+  createdAt      DateTime              @default(now())
+  supports       CountryProposalSupport[]
+
+  @@index([country, status])
+  @@index([proposedBySrc, proposedByRef])
+}
+
+model CountryProposalSupport {
+  id         String          @id @default(cuid())
+  proposalId String
+  proposal   CountryProposal @relation(fields: [proposalId], references: [id], onDelete: Cascade)
+  userSrc    String
+  userRef    String
+  userName   String
+  tenantId   String?
+  note       String?
+  createdAt  DateTime        @default(now())
+
+  @@unique([proposalId, userSrc, userRef])
+}

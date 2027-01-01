@@ -2022,6 +2022,23 @@
         "TENANT_KEY_ISSUED": "Organisationsschlüssel ausgestellt",
         "PANEL_LINK_ISSUED": "Anmeldung zum Panel"
       }
+    },
+    "booksProposals": {
+      "title": "Vorschläge von Steuerberatern",
+      "intro": "Steuerberater schlagen Korrekturen für die Hinweise eines Landes vor, jeweils mit einer Quelle. Derselbe Wert von mehreren Beratern wird einmal gezählt, mit allen dahinter. Das Annehmen übernimmt den Wert in die Länderhinweise und entfernt die Bestätigung des Beraters für das Paket; beim Ablehnen ist ein Grund erforderlich, den der Berater in seinem Bereich sieht.",
+      "empty": "Es warten keine Vorschläge.",
+      "backers": "Berater dahinter: {count}",
+      "source": "Quelle",
+      "by": "Vorgeschlagen von {who}",
+      "confirmedBy": "bestätigt von {who}",
+      "noConfirm": "noch nicht von einem anderen Berater bestätigt",
+      "accept": "In die Länderhinweise übernehmen",
+      "reject": "Ablehnen",
+      "reason": "Grund für die Ablehnung",
+      "reasonHint": "Für eine Ablehnung wird ein Grund mit mindestens 3 Zeichen benötigt.",
+      "accepted": "Akzeptiert — der Hinweis wurde aktualisiert.",
+      "rejected": "Abgelehnt.",
+      "error": "Konnte nicht gespeichert werden ({code})."
     }
   },
   "exchanges": {

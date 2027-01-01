@@ -5,8 +5,9 @@ import { requireOwner } from "@/lib/authz/guard";
 import { AdminNav } from "@/components/admin/nav";
 import { ADMIN_BUTTON_SECONDARY, ADMIN_COLUMN } from "@/lib/admin-ui";
 import { DirArrow } from "@/components/dir-arrow";
-import { readBooksPacks } from "@/lib/books/admin";
+import { readBooksPacks, readBooksProposals } from "@/lib/books/admin";
 import { BooksPacks } from "@/components/admin/books-packs";
+import { BooksProposals } from "@/components/admin/books-proposals";
 
 export const dynamic = "force-dynamic";
 
@@ -23,7 +24,7 @@ export default async function AdminBooksPacksPage({ params, searchParams }: { pa
   const t = await getTranslations("admin.booksPacks");
   const tk = await getTranslations("common");
   const tt = await getTranslations("admin.tabs");
-  const view = await readBooksPacks();
+  const [view, proposals] = await Promise.all([readBooksPacks(), readBooksProposals()]);
   const country = /^[A-Za-z]{2}$/.test(c ?? "") ? c!.toUpperCase() : "AT";
 
   return (
@@ -35,6 +36,7 @@ export default async function AdminBooksPacksPage({ params, searchParams }: { pa
           <h1 className="text-[32px] md:text-[40px] font-bold tracking-[-0.03em] mb-2">{t("title")}</h1>
           <p className="text-muted">{t("subtitle")}</p>
         </header>
+        {view && proposals ? <BooksProposals proposals={proposals} params={view.params} locale={locale} /> : null}
         {view ? <BooksPacks view={view} country={country} locale={locale} /> : <p className="text-muted">{t("notConfigured")}</p>}
         <p className="mt-8"><Link className={ADMIN_BUTTON_SECONDARY} href={`/${locale}/admin/country-profiles`}><DirArrow back /> {tt("countryProfiles")}</Link></p>
       </div>

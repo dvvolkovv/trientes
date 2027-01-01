@@ -2022,6 +2022,23 @@
         "TENANT_KEY_ISSUED": "Kľúč organizácie vydaný",
         "PANEL_LINK_ISSUED": "Prihlásenie do panela"
       }
+    },
+    "booksProposals": {
+      "title": "Návrhy od daňových poradcov",
+      "intro": "Daňoví poradcovia navrhujú úpravy rád pre krajinu, pričom každý návrh má uvedený zdroj. Rovnaká hodnota od viacerých poradcov sa započítava raz, so všetkými, ktorí ju podporili. Prijatím sa hodnota pridá do rád danej krajiny a odstráni sa potvrdenie balíka od poradcu; zamietnutie vyžaduje dôvod, ktorý si poradca prečíta vo svojom paneli.",
+      "empty": "Žiadne návrhy nečakajú.",
+      "backers": "Poradcovia, ktorí ho podporujú: {count}",
+      "source": "Zdroj",
+      "by": "Navrhol {who}",
+      "confirmedBy": "potvrdil {who}",
+      "noConfirm": "zatiaľ nepotvrdené iným poradcom",
+      "accept": "Prijať do rád krajiny",
+      "reject": "Zamietnuť",
+      "reason": "Dôvod zamietnutia",
+      "reasonHint": "Na zamietnutie je potrebný dôvod s aspoň 3 znakmi.",
+      "accepted": "Prijaté — rada bola aktualizovaná.",
+      "rejected": "Zamietnuté.",
+      "error": "Uloženie sa nepodarilo ({code})."
     }
   },
   "exchanges": {

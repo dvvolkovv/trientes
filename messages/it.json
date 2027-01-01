@@ -2022,6 +2022,23 @@
         "TENANT_KEY_ISSUED": "Chiave dell’organizzazione emessa",
         "PANEL_LINK_ISSUED": "Accesso al pannello"
       }
+    },
+    "booksProposals": {
+      "title": "Proposte dai consulenti fiscali",
+      "intro": "I consulenti fiscali propongono correzioni ai suggerimenti di un paese, ognuna con una fonte. Lo stesso valore da più consulenti viene contato una volta sola, con tutti quelli che lo sostengono. L'accettazione inserisce il valore tra i suggerimenti del paese e rimuove la firma del consulente dal pacchetto; il rifiuto richiede un motivo, che il consulente legge nel proprio pannello.",
+      "empty": "Nessuna proposta in attesa.",
+      "backers": "Consulenti che la sostengono: {count}",
+      "source": "Fonte",
+      "by": "Proposta da {who}",
+      "confirmedBy": "confermata da {who}",
+      "noConfirm": "non ancora confermata da un altro consulente",
+      "accept": "Accetta nei suggerimenti del paese",
+      "reject": "Rifiuta",
+      "reason": "Motivo del rifiuto",
+      "reasonHint": "Per rifiutare è necessario un motivo di almeno 3 caratteri.",
+      "accepted": "Accettata — il suggerimento è stato aggiornato.",
+      "rejected": "Rifiutata.",
+      "error": "Impossibile salvare ({code})."
     }
   },
   "exchanges": {

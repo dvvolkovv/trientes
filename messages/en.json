@@ -2022,6 +2022,23 @@
         "TENANT_KEY_ISSUED": "Organisation key issued",
         "PANEL_LINK_ISSUED": "Sign-in to the panel"
       }
+    },
+    "booksProposals": {
+      "title": "Proposals from tax advisors",
+      "intro": "Tax advisors propose corrections to the hints of a country, each with a source. The same value from several advisors is counted once, with everyone behind it. Accepting puts the value into the country's hints and removes the advisor's sign-off of the pack; rejecting needs a reason, which the advisor reads in their panel.",
+      "empty": "No proposals are waiting.",
+      "backers": "Advisors behind it: {count}",
+      "source": "Source",
+      "by": "Proposed by {who}",
+      "confirmedBy": "confirmed by {who}",
+      "noConfirm": "not yet confirmed by another advisor",
+      "accept": "Accept into the country's hints",
+      "reject": "Reject",
+      "reason": "Reason for rejection",
+      "reasonHint": "A reason of at least 3 characters is needed to reject.",
+      "accepted": "Accepted — the hint is updated.",
+      "rejected": "Rejected.",
+      "error": "Could not save ({code})."
     }
   },
   "exchanges": {

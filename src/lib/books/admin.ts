@@ -82,3 +82,19 @@ export async function readBooksTenant(id: string): Promise<BooksTenantCard | nul
     return r.status === 200 && r.body.ok ? (r.body as unknown as BooksTenantCard) : null;
   } catch { return null; }
 }
+
+// ── Предложения консультантов в общий пакет (слайс LC) ─────────────────────
+
+export type BooksProposal = {
+  id: string; country: string; key: string; text: string; source: string | null; note: string | null; status: string;
+  proposed_by: { src: string; name: string }; created_at: string;
+  supports: { src: string; name: string; note: string | null; at: string }[]; backers: number;
+};
+
+export async function readBooksProposals(): Promise<BooksProposal[] | null> {
+  if (!booksAdminConfigured()) return null;
+  try {
+    const r = await booksAdminCall("GET", "/admin/country-proposals");
+    return r.status === 200 && r.body.ok ? (r.body.proposals as BooksProposal[]) : null;
+  } catch { return null; }
+}

@@ -2022,6 +2022,23 @@
         "TENANT_KEY_ISSUED": "Clé d’organisation émise",
         "PANEL_LINK_ISSUED": "Lien de connexion au panneau"
       }
+    },
+    "booksProposals": {
+      "title": "Propositions des conseillers fiscaux",
+      "intro": "Les conseillers fiscaux proposent des corrections aux indications d’un pays, chacune avec une source. Une même valeur proposée par plusieurs conseillers n’est comptée qu’une fois, avec tous ceux qui la soutiennent. Accepter insère la valeur dans les indications du pays et retire la validation du lot par le conseiller ; rejeter nécessite un motif, que le conseiller lit dans son tableau de bord.",
+      "empty": "Aucune proposition en attente.",
+      "backers": "Conseillers la soutenant : {count}",
+      "source": "Source",
+      "by": "Proposé par {who}",
+      "confirmedBy": "confirmé par {who}",
+      "noConfirm": "pas encore confirmé par un autre conseiller",
+      "accept": "Accepter dans les indications du pays",
+      "reject": "Rejeter",
+      "reason": "Motif du rejet",
+      "reasonHint": "Un motif d’au moins 3 caractères est nécessaire pour rejeter.",
+      "accepted": "Accepté — l’indication est mise à jour.",
+      "rejected": "Rejeté.",
+      "error": "Enregistrement impossible ({code})."
     }
   },
   "exchanges": {

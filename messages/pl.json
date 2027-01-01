@@ -2022,6 +2022,23 @@
         "TENANT_KEY_ISSUED": "Klucz organizacji wydany",
         "PANEL_LINK_ISSUED": "Logowanie do panelu"
       }
+    },
+    "booksProposals": {
+      "title": "Propozycje od doradców podatkowych",
+      "intro": "Doradcy podatkowi proponują korekty podpowiedzi dla kraju, każdą z podaniem źródła. Ta sama wartość od kilku doradców jest liczona raz, ze wszystkimi stojącymi za nią. Akceptacja dodaje wartość do podpowiedzi kraju i usuwa zatwierdzenie pakietu przez doradcę; odrzucenie wymaga powodu, który doradca widzi w swoim panelu.",
+      "empty": "Brak oczekujących propozycji.",
+      "backers": "Doradcy za nią: {count}",
+      "source": "Źródło",
+      "by": "Zaproponowane przez {who}",
+      "confirmedBy": "potwierdzone przez {who}",
+      "noConfirm": "niepotwierdzone jeszcze przez innego doradcę",
+      "accept": "Akceptuj do podpowiedzi kraju",
+      "reject": "Odrzuć",
+      "reason": "Powód odrzucenia",
+      "reasonHint": "Do odrzucenia potrzebny jest powód o długości co najmniej 3 znaków.",
+      "accepted": "Zaakceptowano — podpowiedź została zaktualizowana.",
+      "rejected": "Odrzucono.",
+      "error": "Nie udało się zapisać ({code})."
     }
   },
   "exchanges": {

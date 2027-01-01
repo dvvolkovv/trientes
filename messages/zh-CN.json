@@ -2022,6 +2022,23 @@
         "TENANT_KEY_ISSUED": "组织密钥已发放",
         "PANEL_LINK_ISSUED": "控制面板登录链接"
       }
+    },
+    "booksProposals": {
+      "title": "税务顾问提交的建议",
+      "intro": "税务顾问会为某个国家的提示提出修正，并为每一条给出来源。多个顾问给出相同的数值时只按一次计入，并包含所有支持者。接受后，该数值会写入该国家的提示中，并移除顾问对该资料包的签署；拒绝则需要填写原因，顾问会在其面板中看到该原因。",
+      "empty": "暂无待处理的建议。",
+      "backers": "支持该建议的顾问：{count}",
+      "source": "来源",
+      "by": "由 {who} 提出",
+      "confirmedBy": "由 {who} 确认",
+      "noConfirm": "尚未被其他顾问确认",
+      "accept": "接受并写入该国家的提示",
+      "reject": "拒绝",
+      "reason": "拒绝原因",
+      "reasonHint": "拒绝时需填写至少 3 个字符的原因。",
+      "accepted": "已接受——提示已更新。",
+      "rejected": "已拒绝。",
+      "error": "无法保存（{code}）。"
     }
   },
   "exchanges": {

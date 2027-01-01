@@ -48,3 +48,12 @@ export async function verifyBooksPack(input: { country: string; verifiedBy: stri
   if (!COUNTRY.test(c)) return { ok: false, code: "bad_input" };
   return done(await booksAdminCall("POST", `/admin/country-packs/${c}/verify`, { verified_by: input.verifiedBy, by: me.name }));
 }
+
+/** Решение по предложению консультанта (слайс LC): принять — подсказка пакета, отклонить — с причиной. */
+export async function decideBooksProposal(input: { id: string; accept: boolean; reason?: string }): Promise<PackResult> {
+  const me = await who();
+  if (!me) return { ok: false, code: "forbidden" };
+  if (!booksAdminConfigured()) return { ok: false, code: "not_configured" };
+  if (!/^[a-z0-9]{10,40}$/.test(input.id)) return { ok: false, code: "bad_input" };
+  return done(await booksAdminCall("POST", `/admin/country-proposals/${input.id}/decide`, { accept: input.accept, reason: input.reason, by: me.name }));
+}
