@@ -38,7 +38,7 @@ export function profitAndLoss(rows: readonly TBRow[]) {
 
 /**
  * Баланс на дату: остатки на конец. Незакрытый результат (доходы минус расходы) стоит
- * своей строкой в капитале — закрытия года в ядре пока нет, и молча его не прячем.
+ * своей строкой в капитале, пока год не закрыт (закрытие года — слайс KY).
  */
 export function balanceSheet(rows: readonly TBRow[]) {
   const close = (r: TBRow) => new Dec(r.closing);

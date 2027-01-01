@@ -7,7 +7,7 @@ import {
 import { parseCashAmount } from "./cash-rules.js";
 import { parseDate } from "./journal.js";
 import { Dec, sum } from "./money.js";
-import { PostError, dateGuard, postEntry, type EntryInput, type PostFail } from "./post.js";
+import { PostError, dateGuard, periodClosed, postEntry, type EntryInput, type PostFail } from "./post.js";
 import { accountBalance, applyChart } from "./routes.js";
 import { fiatDecimals } from "./units.js";
 
@@ -287,3 +287,42 @@ export function previewMonth(rows: AssetWithDep[], month: string, dp: number) {
 }
 
 export { cumulativeDue };
+
+/**
+ * Амортизация по расписанию (слайс KY). У организаций с `autoDepreciation` раз в час
+ * проверяем прошлый месяц: есть что начислить — начисляем той же `runDepreciation`, что
+ * кнопка, от имени системы. Закрытый месяц не трогаем: один раз на месяц пишем в журнал
+ * действий, что пропустили, и дальше молчим — иначе журнал заполнился бы каждым часом.
+ */
+export async function runAutoDepreciationSweep(db: PrismaClient, now = new Date()) {
+  const month = prevMonthOf(now.toISOString().slice(0, 7));
+  const tenants = await db.tenant.findMany({ where: { status: "ACTIVE", autoDepreciation: true, baseCurrency: { not: null } } });
+  const out = { month, checked: tenants.length, posted: 0, skippedClosed: 0, failed: 0 };
+  for (const tenant of tenants) {
+    const dp = fiatDecimals(tenant.baseCurrency!);
+    const rows = (await listAssets(db, tenant.id)).filter((a) => a.status === "ACTIVE");
+    if (!previewMonth(rows, month, dp).length) continue;
+    const actor = { kind: "SYSTEM" as const, id: null };
+    if (await periodClosed(db, tenant.id, `${month}-01`)) {
+      const said = await db.auditEvent.findFirst({ where: { tenantId: tenant.id, action: "AUTO_DEPRECIATION_SKIPPED", meta: { path: ["month"], equals: month } } });
+      if (!said) await audit(db, actor, "AUTO_DEPRECIATION_SKIPPED", tenant.id, { month, reason: "period_closed" });
+      out.skippedClosed++;
+      continue;
+    }
+    const r = await runDepreciation(db, tenant, actor, { month, byName: "schedule" });
+    if (!r.ok) { out.failed++; continue; }
+    out.posted += r.posted;
+    await audit(db, actor, "AUTO_DEPRECIATION_RUN", tenant.id, { month, posted: r.posted, total: r.total, skipped: r.skipped.length });
+  }
+  return out;
+}
+
+function prevMonthOf(m: string): string {
+  const [y, mo] = m.split("-").map(Number);
+  return mo === 1 ? `${y - 1}-12` : `${y}-${String(mo - 1).padStart(2, "0")}`;
+}
+
+export async function setAutoDepreciation(db: PrismaClient, tenant: Tenant, actor: Actor, on: boolean, byName?: string) {
+  await db.tenant.update({ where: { id: tenant.id }, data: { autoDepreciation: on } });
+  await audit(db, actor, "AUTO_DEPRECIATION_SET", tenant.id, { on, name: byName });
+}

@@ -3,7 +3,7 @@ import type { PrismaClient } from "@prisma/client";
 import type { Actor } from "../audit.js";
 import { monthIndex, scheduleRows } from "../core/asset-rules.js";
 import {
-  accumulatedOf, assetBookCheck, createAsset, disposeAsset, listAssets, previewMonth, readAsset, runDepreciation, scheduleOf,
+  accumulatedOf, assetBookCheck, createAsset, disposeAsset, listAssets, previewMonth, readAsset, runDepreciation, scheduleOf, setAutoDepreciation,
 } from "../core/fixed-assets.js";
 import { Dec } from "../core/money.js";
 import { fiatDecimals } from "../core/units.js";
@@ -71,6 +71,8 @@ ${preview.length ? h`<div class="scroll"><table><tbody>${preview.map((x) => h`<t
 <tr><td></td><td><b>${t(L, "totals")}</b></td><td class="n"><b>${amt(preview.reduce((acc, x) => acc.plus(x.due), new Dec(0)))}</b></td></tr></tbody></table></div>
 ${edit ? h`<form class="f" method="post" action="${path("depreciation")}">${csrfField(s)}<input type="hidden" name="month" value="${month}"><button type="submit">${t(L, "dep_btn", { m: month })}</button></form>` : ""}`
   : h`<p class="muted">${t(L, "dep_nothing", { m: month })}</p>`}` : ""}
+${live.length ? h`<div class="card"><div><b>${t(L, "auto_dep_title")}</b></div><p class="muted">${t(L, s.tenant.autoDepreciation ? "auto_dep_on" : "auto_dep_off")} ${t(L, "auto_dep_note")}</p>
+${edit ? h`<form class="f" method="post" action="${path("depreciation/auto")}">${csrfField(s)}<input type="hidden" name="on" value="${s.tenant.autoDepreciation ? "0" : "1"}"><button type="submit" class="ghost">${t(L, s.tenant.autoDepreciation ? "auto_dep_disable" : "auto_dep_enable")}</button></form>` : ""}</div>` : ""}
 ${edit ? h`<h2>${t(L, "asset_new")}</h2><p class="muted">${t(L, "asset_new_hint")}</p>
 <form class="f" method="post" action="${path("assets")}">${csrfField(s)}
 <label>${t(L, "col_name")}<input name="name" required maxlength="200"></label>
@@ -100,6 +102,13 @@ ${edit ? h`<h2>${t(L, "asset_new")}</h2><p class="muted">${t(L, "asset_new_hint"
       creditAccount: f.get("credit") || undefined, byName: w.s.userName,
     });
     return reply.redirect(r.ok ? path(`assets/${r.asset.id}?ok=1`) : `${back}?e=${r.code}`, 303);
+  });
+
+  app.post("/panel/depreciation/auto", async (req, reply) => {
+    const back = path("assets");
+    const w = await writer(req, reply, back); if (!w) return;
+    await setAutoDepreciation(db, w.s.tenant, actorOf(w.s), w.f.get("on") === "1", w.s.userName);
+    return reply.redirect(`${back}?ok=1`, 303);
   });
 
   app.post("/panel/depreciation", async (req, reply) => {

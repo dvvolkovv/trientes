@@ -138,7 +138,10 @@ export class PostError extends Error {
  * Записать проводку. Без `tx` — своей транзакцией; с `tx` — внутри чужой (смена кассы
  * пишет свою строку и проводки одним целым), и тогда отказ бросается `PostError`.
  */
-export async function postEntry(db: PrismaClient, tenant: Tenant, actor: Actor, b: EntryInput, tx?: Tx): Promise<PostOk | PostFail> {
+/** `opts.yearClose` — проводка закрытия года (KY): закрытый декабрь её не держит, ведь год закрывают после месяцев. */
+export type PostOpts = { yearClose?: boolean };
+
+export async function postEntry(db: PrismaClient, tenant: Tenant, actor: Actor, b: EntryInput, tx?: Tx, opts: PostOpts = {}): Promise<PostOk | PostFail> {
   const t = tenant;
   const r = db as PrismaClient | Tx;
   const reader = tx ?? r;
@@ -159,7 +162,7 @@ export async function postEntry(db: PrismaClient, tenant: Tenant, actor: Actor, 
   if (!date) return fail(400, "date_invalid");
   const dg = dateGuard(date); if (dg) return fail(400, dg);
   if (!t.baseCurrency) return fail(409, "base_currency_required");
-  if (await periodClosed(reader, t.id, date)) return fail(409, "period_closed");
+  if (!opts.yearClose && (await periodClosed(reader, t.id, date))) return fail(409, "period_closed");
   const pg = await planGuard(reader, t); if (pg) return fail(pg.status, pg.code);
   const keyed = b.lines.filter((l) => l.accountKey);
   if (keyed.some((l) => l.account)) return fail(400, "account_and_key");
@@ -180,7 +183,7 @@ export async function postEntry(db: PrismaClient, tenant: Tenant, actor: Actor, 
   if (!Array.isArray(built)) return fail(400, built.code, { line: built.line, detail: built.detail });
 
   const write = async (w: Tx) => {
-    if (await periodClosed(w, t.id, date)) throw new PostError({ ok: false, status: 409, code: "period_closed" });
+    if (!opts.yearClose && (await periodClosed(w, t.id, date))) throw new PostError({ ok: false, status: 409, code: "period_closed" });
     const { entrySeq } = await w.tenant.update({ where: { id: t.id }, data: { entrySeq: { increment: 1 } }, select: { entrySeq: true } });
     const entry = await w.entry.create({
       data: {
@@ -221,7 +224,7 @@ export type ReverseInput = { date?: string; memo?: string; externalId?: string }
  * Те же строки обратной стороной; один раз и не раньше исходной даты. С `tx` — внутри чужой
  * транзакции, отказ бросается `PostError`.
  */
-export async function reverseEntry(db: PrismaClient, tenant: Tenant, actor: Actor, entryId: string, b: ReverseInput, tx?: Tx): Promise<PostOk | PostFail> {
+export async function reverseEntry(db: PrismaClient, tenant: Tenant, actor: Actor, entryId: string, b: ReverseInput, tx?: Tx, opts: PostOpts = {}): Promise<PostOk | PostFail> {
   const t = tenant;
   const reader = tx ?? db;
   const fail = (status: number, code: string): PostFail => {
@@ -233,11 +236,13 @@ export async function reverseEntry(db: PrismaClient, tenant: Tenant, actor: Acto
   if (!orig) return fail(404, "not_found");
   if (orig.reversesId) return fail(409, "is_reversal");
   if (orig.reversedBy) return fail(409, "already_reversed");
+  // Закрытие года сторнирует только «Открыть год» — иначе сторно попало бы в прибыли и убытки.
+  if (orig.closingYear != null && !opts.yearClose) return fail(409, "year_close_entry");
   const date = b.date ? parseDate(b.date) : new Date().toISOString().slice(0, 10);
   if (!date) return fail(400, "date_invalid");
   const dg = dateGuard(date); if (dg) return fail(400, dg);
   if (date < iso(orig.date)) return fail(400, "date_before_original");
-  if (await periodClosed(reader, t.id, date)) return fail(409, "period_closed");
+  if (!opts.yearClose && (await periodClosed(reader, t.id, date))) return fail(409, "period_closed");
   const raw = await reader.line.findMany({ where: { entryId: orig.id }, orderBy: { n: "asc" }, include: { dimensions: true } });
   const write = async (w: Tx) => {
     const { entrySeq } = await w.tenant.update({ where: { id: t.id }, data: { entrySeq: { increment: 1 } }, select: { entrySeq: true } });

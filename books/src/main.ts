@@ -30,3 +30,23 @@ if (process.env.BOOKS_CHAIN_SWEEP !== "off") {
   setTimeout(tick, 2 * 60_000);
   setInterval(tick, 60 * 60_000);
 }
+
+// Амортизация по расписанию (слайс KY): раз в час — прошлый месяц у тех, кто включил.
+if (process.env.BOOKS_DEP_SWEEP !== "off") {
+  const { runAutoDepreciationSweep } = await import("./core/fixed-assets.js");
+  let busy = false;
+  const tick = async () => {
+    if (busy) return;
+    busy = true;
+    try {
+      const r = await runAutoDepreciationSweep(db);
+      if (r.posted || r.skippedClosed || r.failed) console.log(`[books] depreciation sweep: ${JSON.stringify(r)}`);
+    } catch (e) {
+      console.error("[books] depreciation sweep failed", e instanceof Error ? e.message : e);
+    } finally {
+      busy = false;
+    }
+  };
+  setTimeout(tick, 3 * 60_000);
+  setInterval(tick, 60 * 60_000);
+}

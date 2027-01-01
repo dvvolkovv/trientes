@@ -62,6 +62,8 @@ model Tenant {
   purchaseInvoiceSeq Int              @default(0)
   /// Номера кредитовых счетов — свой ряд (слайс KX).
   creditNoteSeq      Int              @default(0)
+  /// Начислять амортизацию за прошлый месяц самим сервисом (слайс KY).
+  autoDepreciation   Boolean          @default(false)
   /// Метод себестоимости монет. Запирается первой проведённой поправкой: иначе прошлые
   /// результаты пересчитались бы задним числом.
   cryptoMethod       CryptoCostMethod @default(FIFO)
@@ -403,6 +405,9 @@ model Entry {
   actorId    String?
   createdAt  DateTime  @default(now())
   lines      Line[]
+  /// Закрытие года (слайс KY): проводка переноса результата года в нераспределённую прибыль
+  /// и её сторно. Отчёт о прибылях и убытках её не считает — иначе декабрь показал бы ноль.
+  closingYear Int?
 
   @@unique([tenantId, number])
   @@unique([tenantId, externalId])

@@ -167,8 +167,9 @@ export function registerPanel(app: FastifyInstance, { db, base, chainFetch }: { 
     return { from, to };
   }
 
-  async function tb(s: Sess, from: string, to: string, dims?: readonly string[]): Promise<TBRow[]> {
-    return (await trialBalance(db, s.tenantId, from, to, dims)).accounts as TBRow[];
+  /** `pnl` — для отчёта о прибылях и убытках: без проводок закрытия года. */
+  async function tb(s: Sess, from: string, to: string, dims?: readonly string[], pnl = false): Promise<TBRow[]> {
+    return (await trialBalance(db, s.tenantId, from, to, dims, undefined, { excludeClosing: pnl })).accounts as TBRow[];
   }
 
   function reportTable(s: Sess, title: string, b: ReportBlock): Html {
@@ -213,7 +214,7 @@ ${e.lines.map((l) => {
     const s = await session(req, reply); if (!s) return;
     const L = panelLocale(s.locale);
     const now = new Date();
-    const pl = profitAndLoss(await tb(s, monthStartOf(now), ymd(now)));
+    const pl = profitAndLoss(await tb(s, monthStartOf(now), ymd(now), undefined, true));
     const moneyRows = await db.moneyAccount.findMany({ where: { tenantId: s.tenantId, archivedAt: null }, orderBy: { createdAt: "asc" } });
     const bal = await unitBalances(db, moneyRows.map((m) => m.accountId));
     const recent = await loadEntries(s.tenantId, {}, 5);
@@ -299,7 +300,7 @@ ${(r.accounts as TBRow[]).filter((a) => a.postable || a.opening !== "0" || a.deb
     const L = panelLocale(s.locale);
     const { from, to } = range(req.query);
     const dim = await dimPick(s, req.query.dim);
-    const pl = profitAndLoss(await tb(s, from, to, dim.current?.ids));
+    const pl = profitAndLoss(await tb(s, from, to, dim.current?.ids, true));
     const body = h`${periodForm(s, "reports/pnl", from, to, false, dim)}
 ${reportTable(s, t(L, "income"), pl.income)}${reportTable(s, t(L, "expenses"), pl.expense)}
 <div class="card"><b>${t(L, "pnl_result")}: ${money(s, pl.result)}</b></div>`;

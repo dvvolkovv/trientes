@@ -9,6 +9,7 @@ import { dateParam, formatAmount, monthStartOf, panelLocale, ymd } from "./forma
 import { h, page, raw, type PageCtx } from "./html.js";
 import { t, type PanelKey } from "./i18n.js";
 import { makeWriter, messageOf, type Sess } from "./forms.js";
+import { closeYear, reopenYear, yearList } from "../core/year-close.js";
 
 // Закрытие месяца и движение денег в панели (слайс KP). Закрывать и открывать обратно
 // может роль EDIT; лист проверки — тот же `closeChecklist`, что проверит сервер.
@@ -42,7 +43,7 @@ export function registerPeriodPages(app: FastifyInstance, d: PeriodPageDeps) {
     }
   };
 
-  app.get<{ Querystring: { m?: string; e?: string; ok?: string; closed?: string; reopened?: string } }>("/panel/periods", async (req, reply) => {
+  app.get<{ Querystring: { m?: string; e?: string; ok?: string; closed?: string; reopened?: string; yc?: string; yr?: string } }>("/panel/periods", async (req, reply) => {
     const s = await session(req, reply); if (!s) return;
     const L = panelLocale(s.locale);
     const base = s.tenant.baseCurrency;
@@ -56,7 +57,9 @@ export function registerPeriodPages(app: FastifyInstance, d: PeriodPageDeps) {
     const month = req.query.m && MONTH_RE.test(req.query.m) && months.includes(req.query.m) ? req.query.m : firstOpen ?? months[0];
     const edit = s.role === "EDIT";
     const flash = req.query.closed ? h`<div class="msg ok">${t(L, "period_closed_ok", { m: req.query.closed })}</div>`
-      : req.query.reopened ? h`<div class="msg ok">${t(L, "period_reopened_ok", { m: req.query.reopened })}</div>` : "";
+      : req.query.reopened ? h`<div class="msg ok">${t(L, "period_reopened_ok", { m: req.query.reopened })}</div>`
+      : req.query.yc ? h`<div class="msg ok">${t(L, "year_closed_ok", { y: req.query.yc })}</div>`
+      : req.query.yr ? h`<div class="msg ok">${t(L, "year_reopened_ok", { y: req.query.yr })}</div>` : "";
     if (!month) {
       return send(reply, 200, page(ctxOf(s), t(L, "nav_periods"), h`${messageOf(L, req.query)}<p class="muted">${t(L, "periods_intro")}</p><p class="muted">${t(L, "periods_none")}</p>`, "periods"));
     }
@@ -84,7 +87,14 @@ ${items.length ? h`<label class="check"><input type="checkbox" name="force" valu
     const list = h`<h2>${t(L, "periods_list")}</h2><div class="scroll"><table><tbody>
 ${months.map((m) => { const r = rows.get(m); return h`<tr><td><a href="${path(`periods?m=${m}`)}"${m === month ? raw(' aria-current="true"') : ""}>${m === month ? h`<b>${m}</b>` : m}</a></td><td>${r?.closedAt ? h`<span class="ok">${t(L, "period_state_closed")}</span>` : t(L, "period_state_open")}</td><td class="muted">${r?.closedByName ?? ""}</td></tr>`; })}
 </tbody></table></div>`;
-    const body = h`${messageOf(L, req.query)}${flash}<p class="muted">${t(L, "periods_intro")}</p><h2>${month}</h2>${card}${list}`;
+    const years = base ? await yearList(db, s.tenantId) : [];
+    const yearBlock = years.length ? h`<h2>${t(L, "year_title")}</h2><p class="muted">${t(L, "year_intro")}</p>
+${years.map((y) => { const res = amt(y.result.replace(/^-/, "")); const loss = y.result.startsWith("-"); return h`<div class="card"><div><b>${String(y.year)}</b> · ${y.closed ? h`<span class="ok">${t(L, "year_state_closed")}</span>` : t(L, "year_state_open")} · ${t(L, loss ? "year_loss" : "year_profit", { sum: res })}</div>
+${!edit ? "" : y.closed
+  ? h`<details><summary>${t(L, "year_reopen")}</summary><form class="f" method="post" action="${path(`years/${y.year}/reopen`)}">${csrfField(s)}<label>${t(L, "period_reopen_reason")}<input name="reason" required minlength="3" maxlength="300"></label><button type="submit" class="ghost">${t(L, "period_reopen_btn")}</button></form></details>`
+  : y.result === "0" ? h`<p class="muted">${t(L, "year_nothing")}</p>`
+  : h`<form class="f" method="post" action="${path(`years/${y.year}/close`)}">${csrfField(s)}<button type="submit">${t(L, "year_close_btn", { y: String(y.year) })}</button></form>`}</div>`; })}` : "";
+    const body = h`${messageOf(L, req.query)}${flash}<p class="muted">${t(L, "periods_intro")}</p><h2>${month}</h2>${card}${list}${yearBlock}`;
     return send(reply, 200, page(ctxOf(s), t(L, "nav_periods"), body, "periods"));
   });
 
@@ -102,6 +112,18 @@ ${months.map((m) => { const r = rows.get(m); return h`<tr><td><a href="${path(`p
     const w = await writer(req, reply, back); if (!w) return;
     const r = await reopenPeriod(db, w.s.tenant, actorOf(w.s), { month, reason: w.f.get("reason") ?? "", byName: w.s.userName });
     return reply.redirect(r.ok ? path(`periods?m=${month}&reopened=${month}`) : `${back}&e=${r.code}`, 303);
+  });
+
+  app.post<{ Params: { year: string } }>("/panel/years/:year/close", async (req, reply) => {
+    const w = await writer(req, reply, path("periods")); if (!w) return;
+    const r = await closeYear(db, w.s.tenant, actorOf(w.s), { year: req.params.year, byName: w.s.userName });
+    return reply.redirect(r.ok ? path(`periods?yc=${req.params.year}`) : path(`periods?e=${r.code}`), 303);
+  });
+
+  app.post<{ Params: { year: string } }>("/panel/years/:year/reopen", async (req, reply) => {
+    const w = await writer(req, reply, path("periods")); if (!w) return;
+    const r = await reopenYear(db, w.s.tenant, actorOf(w.s), { year: req.params.year, reason: w.f.get("reason") ?? "", byName: w.s.userName });
+    return reply.redirect(r.ok ? path(`periods?yr=${req.params.year}`) : path(`periods?e=${r.code}`), 303);
   });
 
   // ── Движение денег ───────────────────────────────────────────────────────

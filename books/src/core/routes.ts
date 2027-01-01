@@ -414,6 +414,30 @@ export function registerCore(app: FastifyInstance, { db, tenantCtx, parse, fail 
     return { ok: true, open_items: r.openItems };
   });
 
+  // Закрытие года (KY). Модуль грузится по месту: он сам читает отсюда `trialBalance`.
+  app.get("/v1/years", async (req, reply) => {
+    const ctx = await tenantCtx(req, reply); if (!ctx) return;
+    const { yearList } = await import("./year-close.js");
+    return { years: (await yearList(db, ctx.tenant.id)).map((y) => ({ year: y.year, closed: y.closed, result: y.result })) };
+  });
+
+  app.post<{ Params: { year: string } }>("/v1/years/:year/close", async (req, reply) => {
+    const ctx = await tenantCtx(req, reply); if (!ctx) return;
+    const { closeYear } = await import("./year-close.js");
+    const r = await closeYear(db, ctx.tenant, ctx.actor, { year: req.params.year });
+    if (!r.ok) return fail(reply, r.status, r.code);
+    return { ok: true, entry_id: r.entryId, result: r.result };
+  });
+
+  app.post<{ Params: { year: string } }>("/v1/years/:year/reopen", async (req, reply) => {
+    const ctx = await tenantCtx(req, reply); if (!ctx) return;
+    const b = parse(reasonOnly, req.body, reply); if (!b) return;
+    const { reopenYear } = await import("./year-close.js");
+    const r = await reopenYear(db, ctx.tenant, ctx.actor, { year: req.params.year, reason: b.reason });
+    if (!r.ok) return fail(reply, r.status, r.code);
+    return { ok: true };
+  });
+
   app.post<{ Params: { month: string } }>("/v1/periods/:month/reopen", async (req, reply) => {
     const ctx = await tenantCtx(req, reply); if (!ctx) return;
     const b = parse(reasonOnly, req.body, reply); if (!b) return;
@@ -491,10 +515,15 @@ type TBRow = {
  * `dimensions` — аналитика **с потомками** (`reportDimension`): отчёт филиала видит строки
  * его точек и касс, даже если точку отнесли к филиалу после проводки.
  */
-export async function trialBalance(db: PrismaClient, tenantId: string, from: string, to: string, dimensions?: readonly string[], source?: string) {
+/** `excludeClosing` — без проводок закрытия года (KY): их не считает отчёт о прибылях и убытках. */
+export async function trialBalance(db: PrismaClient, tenantId: string, from: string, to: string, dimensions?: readonly string[], source?: string, opts: { excludeClosing?: boolean } = {}) {
+  const entryWhere = {
+    ...(source ? { externalId: { startsWith: `${source}:` } } : {}),
+    ...(opts.excludeClosing ? { closingYear: null } : {}),
+  };
   const dimWhere = {
     ...(dimensions ? { dimensions: { some: { dimensionId: { in: [...dimensions] } } } } : {}),
-    ...(source ? { entry: { externalId: { startsWith: `${source}:` } } } : {}),
+    ...(Object.keys(entryWhere).length ? { entry: entryWhere } : {}),
   };
   const [accounts, before, during] = await Promise.all([
     db.account.findMany({ where: { tenantId }, orderBy: { code: "asc" }, include: { parent: { select: { code: true } } } }),
