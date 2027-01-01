@@ -1,5 +1,6 @@
 import type { PrismaClient, Tenant } from "@prisma/client";
 import { readRules } from "../country/rules.js";
+import { periodSnapshot, type RulesSnapshot } from "../country/snapshot.js";
 import { Dec, sum } from "./money.js";
 import { isSettlement, kindOfFiling, vatSummary, type VatCodeLine, type VatLine, type VatPeriod, type VatPeriodKind, type VatSummary } from "./vat-rules.js";
 
@@ -15,13 +16,22 @@ export type VatReport = {
   filingDue: string | null;
   /** Счетов налога нет в плане — сводку считать не по чему. */
   noAccounts: boolean;
+  /** Все месяцы периода закрыты: правила страны взяты на день закрытия (слайс LD). */
+  snapshot: RulesSnapshot | null;
 };
 
 /**
  * Вид периода и срок декларации по правилам страны. Срок — текстом; у подсказки пакета
  * он написан по-английски, поэтому на другом языке показываем пояснение пакета на нём.
  */
-export async function vatFiling(db: PrismaClient, tenant: Tenant, locale = "en"): Promise<{ kind: VatPeriodKind; due: string | null }> {
+export async function vatFiling(db: PrismaClient, tenant: Tenant, locale = "en", snap: RulesSnapshot | null = null): Promise<{ kind: VatPeriodKind; due: string | null }> {
+  if (snap) {
+    const d = snap.rules.vat_filing_due;
+    let due = d && typeof d.value === "string" && d.value.trim() ? d.value : null;
+    const note = d?.from === "pack" && locale !== "en" ? snap.dueNote?.[locale] : undefined;
+    if (due && note) due = note.replace(/\.$/, "");
+    return { kind: kindOfFiling(snap.rules.vat_filing_period?.value ?? null), due };
+  }
   const book = await readRules(db, tenant);
   const rule = (key: string) => book.rules.find((r) => r.def.key === key);
   const d = rule("vat_filing_due");
@@ -33,11 +43,12 @@ export async function vatFiling(db: PrismaClient, tenant: Tenant, locale = "en")
 
 export async function readVatReport(db: PrismaClient, tenant: Tenant, period: VatPeriod, locale = "en"): Promise<VatReport> {
   const t = tenant.id;
+  const snapshot = await periodSnapshot(db, t, period.from, period.to);
   const [taxAccounts, moneyAccs, transit, filing] = await Promise.all([
     db.account.findMany({ where: { tenantId: t, systemKey: { in: ["vat_output", "vat_input"] } }, select: { id: true, systemKey: true } }),
     db.moneyAccount.findMany({ where: { tenantId: t }, select: { accountId: true } }),
     db.account.findMany({ where: { tenantId: t, systemKey: "transit" }, select: { id: true } }),
-    vatFiling(db, tenant, locale),
+    vatFiling(db, tenant, locale, snapshot),
   ]);
   const keyOf = new Map(taxAccounts.map((a) => [a.id, a.systemKey as "vat_output" | "vat_input"]));
   const money = new Set([...moneyAccs.map((m) => m.accountId), ...transit.map((a) => a.id)]);
@@ -84,7 +95,7 @@ export async function readVatReport(db: PrismaClient, tenant: Tenant, period: Va
       return r.side === "C" ? v : v.negated();
     }));
   }
-  return { period, summary, balanceEnd, filingKind: filing.kind, filingDue: filing.due, noAccounts: taxIds.length === 0 };
+  return { period, summary, balanceEnd, filingKind: filing.kind, filingDue: filing.due, noAccounts: taxIds.length === 0, snapshot };
 }
 
 const sv = (d: Dec | null) => (d === null ? null : d.toString());
@@ -100,5 +111,6 @@ export function vatJson(r: VatReport) {
     codes: r.summary.codes.map((c) => ({ code: c.code, direction: c.direction, base: c.base.toString(), tax: c.tax.toString(), lines: c.lines })),
     uncoded_tax_lines: r.summary.uncoded,
     balance_end: r.balanceEnd.toString(),
+    rules_at: r.snapshot?.takenAt ?? null,
   };
 }

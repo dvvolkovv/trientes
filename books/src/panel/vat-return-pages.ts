@@ -7,6 +7,7 @@ import { parseVatPeriod, periodOf, prevPeriod, recentPeriods, type VatPeriod } f
 import { boxName } from "../country/return-form.js";
 import { formatAmount, panelLocale, ymd } from "./format.js";
 import { h, page, raw } from "./html.js";
+import { snapshotNote } from "./snapshot-note.js";
 import { t } from "./i18n.js";
 import type { PeriodPageDeps } from "./period-pages.js";
 
@@ -33,6 +34,7 @@ export function registerVatReturnPages(app: FastifyInstance, d: PeriodPageDeps) 
       return send(reply, 200, page(ctxOf(s), title, h`${back}<p class="muted">${t(L, "vr_no_form", { country: s.tenant.country ?? "—" })}</p>`, "vat"));
     }
     const f = r.filled;
+    const snapHtml = await snapshotNote(db, s.tenant, r.report.snapshot, L);
     const options = recentPeriods(period.kind, today, 12);
     if (!options.some((o) => o.key === period.key)) options.push(period);
     const label = (p: VatPeriod) => (p.kind === "quarter" ? p.key.replace("-Q", " · Q") : p.key);
@@ -60,6 +62,7 @@ ${sec.boxes.map((b) => {
 <p class="muted">${t(L, "vr_version", { v: r.form.version })}${r.form.source ? h` · <a href="${r.form.source}" rel="noopener noreferrer nofollow" target="_blank">${t(L, "vr_source")}</a>` : ""}</p>
 <p class="${r.verified ? "ok" : "bad"}">${t(L, r.verified ? "vr_verified" : "vr_draft")}</p>
 </div>
+${snapHtml}
 <div class="grid">
 <div class="tile"><div class="muted">${res.lt(0) ? t(L, "vat_refund") : t(L, "vat_payable")} · ${t(L, "vr_col_kz")} ${f.result.id}</div><div class="v ${res.lt(0) ? "ok" : ""}">${amt(res.abs())}</div></div>
 <div class="tile"><div class="muted">${t(L, "vr_summary_payable")}</div><div class="v">${amt(r.report.summary.payable)}</div></div>

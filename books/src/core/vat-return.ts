@@ -21,17 +21,24 @@ export type VatReturn = {
 };
 
 export async function readVatReturn(db: PrismaClient, tenant: Tenant, period: VatPeriod, locale = "en"): Promise<VatReturn> {
-  const [pack, report, book] = await Promise.all([
-    tenant.country ? db.countryPack.findUnique({ where: { country: tenant.country }, select: { returnForm: true, status: true } }) : null,
-    readVatReport(db, tenant, period, locale),
-    readTaxCodeBook(db, tenant),
-  ]);
-  const form = readReturnForm(pack?.returnForm);
+  const report = await readVatReport(db, tenant, period, locale);
+  // Закрытый период — форма и коды на день закрытия (слайс LD), а не нынешние.
+  const snap = report.snapshot;
+  let form: ReturnForm | null, verified: boolean, codes;
+  if (snap) {
+    form = snap.returnForm; verified = snap.returnFormVerified; codes = snap.taxCodes;
+  } else {
+    const [pack, book] = await Promise.all([
+      tenant.country ? db.countryPack.findUnique({ where: { country: tenant.country }, select: { returnForm: true, status: true } }) : null,
+      readTaxCodeBook(db, tenant),
+    ]);
+    form = readReturnForm(pack?.returnForm); verified = pack?.status === "VERIFIED"; codes = book.codes;
+  }
   if (!form) return { form: null, verified: false, report, filled: null, missingCodes: [], gap: null };
   const filled = fillReturnForm(form, report.summary.codes);
-  const live = new Set(book.codes.filter((c) => !c.disabled).map((c) => c.code));
+  const live = new Set(codes.filter((c) => !c.disabled).map((c) => c.code));
   const missingCodes = formCodes(form).filter((c) => !live.has(c));
-  return { form, verified: pack?.status === "VERIFIED", report, filled, missingCodes, gap: filled.result.value.minus(report.summary.payable) };
+  return { form, verified, report, filled, missingCodes, gap: filled.result.value.minus(report.summary.payable) };
 }
 
 const sv = (d: Dec | null) => (d === null ? null : d.toString());
@@ -55,6 +62,7 @@ export function vatReturnJson(r: VatReturn, locale = "en") {
     unmapped: f.unmapped.map((u) => ({ code: u.code, direction: u.direction, part: u.part, amount: u.amount.toString() })),
     uncoded_tax_lines: r.report.summary.uncoded,
     missing_codes: r.missingCodes,
+    rules_at: r.report.snapshot?.takenAt ?? null,
   };
 }
 

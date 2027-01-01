@@ -73,6 +73,7 @@ export function registerPeriodPages(app: FastifyInstance, d: PeriodPageDeps) {
       ? h`<div class="card"><div><b class="ok">${t(L, "period_state_closed")}</b> · ${p!.closedAt!.toISOString().slice(0, 16).replace("T", " ")}${p!.closedByName ? h` · ${p!.closedByName}` : ""}</div>
 ${recorded.length ? h`<div class="muted">${t(L, "period_closed_with")}: ${recorded.map((i) => itemText(i)).join(" · ")}</div>` : ""}
 <p class="muted">${t(L, "period_closed_hint")}</p>
+${p!.rulesSnapshot ? h`<p class="muted">${t(L, "period_rules_fixed")}</p>` : ""}
 ${edit ? h`<details><summary>${t(L, "period_reopen")}</summary><form class="f" method="post" action="${path(`periods/${month}/reopen`)}">${csrfField(s)}
 <label>${t(L, "period_reopen_reason")}<input name="reason" required minlength="3" maxlength="500"></label><button type="submit" class="ghost">${t(L, "period_reopen_btn")}</button></form></details>` : ""}</div>`
       : h`<div class="card"><div><b>${t(L, "period_state_open")}</b>${p?.reopenedAt ? h` · <span class="muted">${t(L, "period_was_reopened", { reason: p.reopenReason ?? "" })}</span>` : ""}</div>

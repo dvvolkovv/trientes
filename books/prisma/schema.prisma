@@ -379,6 +379,8 @@ model Period {
   closedByName String?
   /// Что в листе проверки оставалось открытым, когда месяц всё же закрыли: [{key,count}].
   openItems    Json?
+  /// Правила страны организации в миг закрытия (слайс LD): отчёты закрытого периода читают их.
+  rulesSnapshot Json?
   reopenedAt   DateTime?
   reopenReason String?
 

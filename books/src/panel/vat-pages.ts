@@ -6,6 +6,7 @@ import { codeName } from "../country/tax-codes.js";
 import { readVatReport, vatFiling } from "../core/vat.js";
 import { parseVatPeriod, periodOf, prevPeriod, recentPeriods, type VatPeriod, type VatPeriodKind, type VatRateRow } from "../core/vat-rules.js";
 import { formatAmount, panelLocale, ymd } from "./format.js";
+import { snapshotNote } from "./snapshot-note.js";
 import { h, page } from "./html.js";
 import { t, type PanelKey } from "./i18n.js";
 import type { PeriodPageDeps } from "./period-pages.js";
@@ -32,7 +33,9 @@ export function registerVatPages(app: FastifyInstance, d: PeriodPageDeps) {
     const asked = parseVatPeriod(req.query.p);
     const period: VatPeriod = asked ?? prevPeriod(periodOf(kind, today));
     const [r, codeBook] = await Promise.all([readVatReport(db, s.tenant, period, L), readTaxCodeBook(db, s.tenant)]);
-    const nameOf = (code: string) => { const c = codeBook.codes.find((x) => x.code === code); return c ? codeName(c, L) : ""; };
+    const codeList = r.snapshot?.taxCodes ?? codeBook.codes;
+    const nameOf = (code: string) => { const c = codeList.find((x) => x.code === code); return c ? codeName(c, L) : ""; };
+    const snapHtml = await snapshotNote(db, s.tenant, r.snapshot, L);
     const label = (p: VatPeriod) => p.kind === "month" ? p.key : p.kind === "quarter" ? p.key.replace("-Q", " · Q") : p.key;
     const options = recentPeriods(period.kind, today, 12);
     if (!options.some((o) => o.key === period.key)) options.push(period);
@@ -51,6 +54,7 @@ ${rows.map((x) => h`<tr><td>${rateName(x)}</td><td class="n">${x.base ? amt(x.ba
 <label>${t(L, "vat_period")}<select name="p">${options.map((o) => h`<option value="${o.key}"${o.key === period.key ? " selected" : ""}>${label(o)} (${o.from} — ${o.to})</option>`)}</select></label>
 <button type="submit">${t(L, "show")}</button></form>
 <p class="muted">${t(L, "vat_intro", { cur: base })}</p>
+${snapHtml}
 <p class="muted">${t(L, "vat_filing", { kind: t(L, `vat_kind_${filing.kind}` as PanelKey) })}${filing.due ? h` · ${t(L, "vat_due", { due: filing.due })}` : ""} · <a href="${path("country")}">${t(L, "nav_country")}</a></p>
 ${r.noAccounts ? h`<p class="msg bad">${t(L, "vat_no_accounts")}</p>` : ""}
 <div class="grid">

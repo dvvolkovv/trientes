@@ -1,4 +1,5 @@
-import type { Prisma, PrismaClient, Tenant } from "@prisma/client";
+import { Prisma, type PrismaClient, type Tenant } from "@prisma/client";
+import { takeRulesSnapshot } from "../country/snapshot.js";
 import { audit, type Actor } from "../audit.js";
 import {
   CHECK_KEYS, FLOW_SECTIONS, MONTH_RE, cashFlowByAccount, flowSectionOf, monthBounds, moneyTotal, openItemsOf,
@@ -56,7 +57,13 @@ export async function closePeriod(
   const open = openItemsOf(await closeChecklist(db, tenant, month));
   if (open.length && !b.force) return { ...fail(409, "checklist_open"), openItems: open };
   const by = b.byName?.trim().slice(0, 120) || null;
-  const data = { closedAt: new Date(), closedBy: actor.id, closedByName: by, openItems: open.length ? (open as unknown as Prisma.InputJsonValue) : undefined };
+  // Правила страны на день закрытия (слайс LD): отчёты закрытого месяца читают их, а не нынешние.
+  const snap = await takeRulesSnapshot(db, tenant);
+  const data = {
+    closedAt: new Date(), closedBy: actor.id, closedByName: by,
+    openItems: open.length ? (open as unknown as Prisma.InputJsonValue) : undefined,
+    rulesSnapshot: snap as unknown as Prisma.InputJsonValue,
+  };
   // Два нажатия разом: закрывает одно, второе видит уже закрытый месяц.
   const done = await db.$transaction(async (tx) => {
     await tx.$queryRaw`SELECT id FROM "Tenant" WHERE id = ${t} FOR UPDATE`;
@@ -82,7 +89,7 @@ export async function reopenPeriod(db: PrismaClient, tenant: Tenant, actor: Acto
   const t = tenant.id;
   const r = await db.period.updateMany({
     where: { tenantId: t, month: b.month, closedAt: { not: null } },
-    data: { closedAt: null, reopenedAt: new Date(), reopenReason: reason },
+    data: { closedAt: null, reopenedAt: new Date(), reopenReason: reason, rulesSnapshot: Prisma.DbNull },
   });
   if (r.count === 0) return fail(409, "not_closed");
   await audit(db, actor, "PERIOD_REOPENED", t, { month: b.month, reason, name: b.byName?.trim().slice(0, 120) || null });
