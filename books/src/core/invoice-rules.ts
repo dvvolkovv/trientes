@@ -100,6 +100,8 @@ export type PostLine = {
   item?: string;
   counterparty?: string;
   memo?: string;
+  taxRate?: string;
+  taxBase?: string;
 };
 
 export type Money = { unit: string; base: string; rate: Dec; baseDp: number };
@@ -116,10 +118,13 @@ export function issueLines(kind: Kind, lines: readonly InvLine[], totals: Totals
   const debtSide = kind === "SALE" ? "D" : "C";
   const out: PostLine[] = [];
   const bases: Dec[] = [];
+  const netBaseByRate = new Map<string, Dec>();
   lines.forEach((l, i) => {
     const t = totals.lines[i];
     const base = b(t.net);
     bases.push(base);
+    const k = l.taxPercent.toString();
+    netBaseByRate.set(k, (netBaseByRate.get(k) ?? new Dec(0)).plus(base));
     out.push({
       account: accountOf(l), side: revSide, amount: t.net.toString(), unit: m.unit, baseAmount: foreign ? base.toString() : undefined,
       qty: l.qty.toString(), item: l.item, memo: l.description.slice(0, 300),
@@ -132,6 +137,7 @@ export function issueLines(kind: Kind, lines: readonly InvLine[], totals: Totals
     out.push({
       accountKey: kind === "SALE" ? "vat_output" : "vat_input", side: revSide, amount: g.tax.toString(), unit: m.unit,
       baseAmount: foreign ? base.toString() : undefined, memo: `${memo} · ${g.percent.toString()}%`.slice(0, 300),
+      taxRate: g.percent.toString(), taxBase: (netBaseByRate.get(g.percent.toString()) ?? new Dec(0)).toString(),
     });
   }
   const grossBase = sum(bases);

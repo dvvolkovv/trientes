@@ -12,6 +12,8 @@ import { Dec, parseAmount } from "./money.js";
 import { assetCodeFree, resolveUnit } from "./units.js";
 import { CLASS8, HS6, TCC, normGtin, normTrientesId } from "./wpp.js";
 import { cashFlow, closeChecklist, closePeriod, flowJson, reopenPeriod } from "./close.js";
+import { readVatReport, vatFiling, vatJson } from "./vat.js";
+import { parseVatPeriod, periodOf, prevPeriod } from "./vat-rules.js";
 import { MONTH_RE, openItemsOf } from "./close-rules.js";
 import { ENTRY_INCLUDE, dateGuard, entryView, periodClosed, postEntry, reverseEntry } from "./post.js";
 
@@ -449,6 +451,15 @@ export function registerCore(app: FastifyInstance, { db, tenantCtx, parse, fail 
     const to = parseDate(req.query.to ?? "");
     if (!from || !to || from > to) return fail(reply, 400, "period_invalid");
     return { ok: true, base_currency: ctx.tenant.baseCurrency, from, to, ...flowJson(await cashFlow(db, ctx.tenant.id, from, to)) };
+  });
+
+  // ── Сводка НДС (слайс KS) ───────────────────────────────────────────────
+  app.get<{ Querystring: { period?: string } }>("/v1/reports/vat", async (req, reply) => {
+    const ctx = await tenantCtx(req, reply); if (!ctx) return;
+    let p = req.query.period ? parseVatPeriod(req.query.period) : null;
+    if (req.query.period && !p) return fail(reply, 400, "period_invalid");
+    if (!p) p = prevPeriod(periodOf((await vatFiling(db, ctx.tenant)).kind, new Date().toISOString().slice(0, 10)));
+    return { ok: true, base_currency: ctx.tenant.baseCurrency, ...vatJson(await readVatReport(db, ctx.tenant, p)) };
   });
 
   // ── Отчёт: оборотно-сальдовая ведомость ─────────────────────────────────

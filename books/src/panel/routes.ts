@@ -19,6 +19,7 @@ import { registerCountryPages } from "./country-pages.js";
 import { registerPeriodPages } from "./period-pages.js";
 import { registerUserPages } from "./user-pages.js";
 import { registerExportPages } from "./export-pages.js";
+import { registerVatPages } from "./vat-pages.js";
 import type { Fetcher } from "../chain/read.js";
 
 // Панель клиента (шаг 4). Входа по паролю нет: платформа своим ключом выдаёт одноразовую
@@ -365,4 +366,5 @@ ${rows.map((r) => h`<tr><td class="n">${r.at.toISOString().slice(0, 16).replace(
   registerPeriodPages(app, { db, path, session, send, ctxOf, actorOf, csrfOf });
   registerUserPages(app, { db, path, session, send, ctxOf, actorOf, csrfOf });
   registerExportPages(app, { db, path, session, send, ctxOf, actorOf, csrfOf });
+  registerVatPages(app, { db, path, session, send, ctxOf, actorOf, csrfOf });
 }

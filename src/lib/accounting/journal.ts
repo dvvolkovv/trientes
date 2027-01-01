@@ -17,7 +17,7 @@
  */
 import { writeOffLedger } from "@/lib/warehouse/write-off";
 import type { LedgerAccount, LedgerDocKind, LedgerGap } from "@/lib/accounting/accounts";
-import { lineCost, type CostedLine } from "@/lib/warehouse/cost";
+import { lineCost, lineNet, type CostedLine } from "@/lib/warehouse/cost";
 
 /** Одна проводка: дебет, кредит и сумма. Баланс документа — по построению. */
 export type JournalPosting = {
@@ -40,6 +40,12 @@ export type JournalPosting = {
     | "cert_issue"
     | "cert_redeem"
     | "cert_cancel";
+  /**
+   * Разбивка проводки налога по ставкам (слайс KS): ставка, база и налог строк чека.
+   * Есть, только когда налог по ставкам сходится с итогом чека; Trientes Books кладёт
+   * её в строки налога, и сводка НДС делит оборот по ставкам.
+   */
+  taxRates?: { percent: number; base: number; tax: number }[];
 };
 
 export type JournalRef = {
@@ -104,7 +110,7 @@ export type JournalSale = {
   taxTotal?: number;
   status: "COMPLETED" | "CANCELLED";
   pointName: string | null;
-  lines: readonly (CostedLine & { productId: string | null; name: string })[];
+  lines: readonly (CostedLine & { productId: string | null; name: string; taxPercent?: number | null })[];
   /**
    * Сколько этого чека погашено подарочным сертификатом (слайс IU): расчёт с покупателем
    * закрыт обязательством магазина, а не деньгами.
@@ -182,6 +188,27 @@ function saleDocs(sale: JournalSale): JournalDoc[] {
   return [saleDoc(sale, false), saleDoc(sale, true)];
 }
 
+/**
+ * Налог чека по ставкам из снимков строк (DR). Строка без ставки или сумма, не сошедшаяся
+ * с итогом налога, делает разбивку неизвестной целиком: часть ставок была бы неправдой о
+ * налоге чека.
+ */
+export function taxRatesOf(sale: JournalSale, taxTotal: number): { percent: number; base: number; tax: number }[] | null {
+  const by = new Map<number, { percent: number; base: number; tax: number }>();
+  for (const l of sale.lines) {
+    const tax = l.taxAmount ?? 0;
+    if (tax === 0) continue;
+    if (l.taxPercent === null || l.taxPercent === undefined) return null;
+    const g = by.get(l.taxPercent) ?? { percent: l.taxPercent, base: 0, tax: 0 };
+    g.tax = round2(g.tax + tax);
+    g.base = round2(g.base + lineNet(l));
+    by.set(l.taxPercent, g);
+  }
+  const rows = [...by.values()].sort((a, b) => b.percent - a.percent);
+  const total = round2(rows.reduce((a, r) => a + r.tax, 0));
+  return rows.length && total === round2(taxTotal) ? rows : null;
+}
+
 function saleDoc(sale: JournalSale, cancelled: boolean): JournalDoc {
   // Сторно отменённого чека — те же проводки с обратным знаком: возврата денег в
   // проекте нет (CK), и единственный возврат, который у нас записан, — отмена целиком.
@@ -201,12 +228,14 @@ function saleDoc(sale: JournalSale, cancelled: boolean): JournalDoc {
     });
   }
   if (tax !== 0) {
+    const rates = taxRatesOf(sale, tax);
     postings.push({
       debit: "receivable",
       credit: "taxPayable",
       amount: round2(tax * sign),
       currency: sale.currency,
       reason: "tax",
+      ...(rates ? { taxRates: rates.map((r) => ({ percent: r.percent, base: round2(r.base * sign), tax: round2(r.tax * sign) })) } : {}),
     });
   }
 

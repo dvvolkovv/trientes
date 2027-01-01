@@ -93,6 +93,7 @@ export async function readJournal(
       name: l.name,
       qty: l.qty,
       price: l.price,
+      taxPercent: l.taxPercent ?? null,
       taxAmount: l.taxAmount,
       unitCost: l.unitCost,
       costCurrency: l.costCurrency,

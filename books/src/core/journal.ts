@@ -20,9 +20,16 @@ export type LineInput = {
   counterparty?: string;
   dimensions?: string[];
   memo?: string;
+  /** Ставка налога у строки счёта налога (слайс KS): по ней сводка НДС делит оборот. */
+  taxRate?: string | number;
+  /** Облагаемая база этой строки налога в валюте учёта. */
+  taxBase?: string | number;
 };
 
-export type AccountRef = { id: string; code: string; postable: boolean; archived: boolean; unit: string | null };
+export type AccountRef = { id: string; code: string; postable: boolean; archived: boolean; unit: string | null; systemKey?: string | null };
+
+/** Счета налога: только у их строк бывают ставка и база (слайс KS). */
+export const TAX_KEYS = new Set(["vat_output", "vat_input"]);
 export type MoneyRef = { id: string; accountId: string; unit: string; archived: boolean; dimensionId: string | null };
 export type DimRef = { id: string; kind: DimensionKind; parentId: string | null; archived: boolean };
 
@@ -53,6 +60,8 @@ export type BuiltLine = {
   counterpartyId: string | null;
   moneyAccountId: string | null;
   memo: string | null;
+  taxRate: Dec | null;
+  taxBase: Dec | null;
   dims: { dimensionId: string; kind: DimensionKind }[];
 };
 
@@ -145,6 +154,17 @@ export function buildLines(input: readonly LineInput[], ctx: BuildCtx, entryDims
     if (l.item && !ctx.items.has(l.item)) return err("item_unknown");
     if (l.counterparty && !ctx.counterparties.has(l.counterparty)) return err("counterparty_unknown");
 
+    let taxRate: Dec | null = null;
+    let taxBase: Dec | null = null;
+    if (l.taxRate !== undefined || l.taxBase !== undefined) {
+      if (!acc.systemKey || !TAX_KEYS.has(acc.systemKey)) return err("tax_rate_account");
+      if (l.taxRate === undefined || l.taxBase === undefined) return err("tax_rate_pair");
+      taxRate = parseAmount(l.taxRate);
+      if (!taxRate || taxRate.isNeg() || taxRate.gt(100) || places(taxRate) > 2) return err("tax_rate_value_invalid");
+      taxBase = parseAmount(l.taxBase);
+      if (!taxBase || taxBase.isNeg() || places(taxBase) > ctx.baseDecimals) return err("tax_base_invalid");
+    }
+
     const dimIds = [...entryDims, ...(l.dimensions ?? [])];
     if (money?.dimensionId && !dimIds.includes(money.dimensionId)) dimIds.push(money.dimensionId);
     const dims = expandDims(dimIds, ctx.dims);
@@ -153,7 +173,7 @@ export function buildLines(input: readonly LineInput[], ctx: BuildCtx, entryDims
     out.push({
       n, accountId: acc.id, side: l.side, amount, unit: unit.code, baseAmount: base, rate, qty,
       itemId: l.item ?? null, counterpartyId: l.counterparty ?? null, moneyAccountId: money?.id ?? null,
-      memo: l.memo?.trim() || null, dims,
+      memo: l.memo?.trim() || null, taxRate, taxBase, dims,
     });
   }
   return balanceError(out) ?? out;

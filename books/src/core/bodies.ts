@@ -101,6 +101,8 @@ export const lineBody = z.object({
   counterparty: z.string().trim().max(40).optional(),
   dimensions: z.array(z.string().trim().max(40)).max(6).optional(),
   memo: short(300),
+  taxRate: amount.optional(),
+  taxBase: amount.optional(),
 });
 
 export const entryBody = z.object({

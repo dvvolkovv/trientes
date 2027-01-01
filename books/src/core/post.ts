@@ -38,6 +38,7 @@ export function entryView(e: EntryFull) {
       n: l.n, account: l.account.code, side: l.side, amount: s(l.amount), unit: l.unit,
       base_amount: s(l.baseAmount), rate: s(l.rate), qty: s(l.qty), item: l.itemId,
       counterparty: l.counterpartyId, money_account: l.moneyAccountId, memo: l.memo,
+      tax_rate: s(l.taxRate), tax_base: s(l.taxBase),
       dimensions: l.dimensions.map((d) => ({ kind: d.kind, id: d.dimensionId })),
     })),
   };
@@ -92,7 +93,7 @@ async function buildCtx(db: PrismaClient | Tx, tenant: Tenant, date: string, lin
     itemIds.length ? db.item.findMany({ where: { tenantId: t, id: { in: itemIds } }, select: { id: true } }) : [],
     cpIds.length ? db.counterparty.findMany({ where: { tenantId: t, id: { in: cpIds } }, select: { id: true } }) : [],
   ]);
-  const ref = (a: Account) => ({ id: a.id, code: a.code, postable: a.postable, archived: !!a.archivedAt, unit: a.unit });
+  const ref = (a: Account) => ({ id: a.id, code: a.code, postable: a.postable, archived: !!a.archivedAt, unit: a.unit, systemKey: a.systemKey });
   const accById = new Map(accounts.map((a) => [a.id, ref(a)]));
   const moneyMap = new Map(money.map((m) => [m.id, { id: m.id, accountId: m.accountId, unit: m.unit, archived: !!m.archivedAt, dimensionId: m.dimensionId }]));
   const unitsNeeded = new Set<string>();
@@ -193,6 +194,7 @@ export async function postEntry(db: PrismaClient, tenant: Tenant, actor: Actor, 
           entryId: entry.id, tenantId: t.id, date: new Date(date), n: l.n, accountId: l.accountId, side: l.side,
           amount: l.amount, unit: l.unit, baseAmount: l.baseAmount, rate: l.rate, qty: l.qty,
           itemId: l.itemId, counterpartyId: l.counterpartyId, moneyAccountId: l.moneyAccountId, memo: l.memo,
+          taxRate: l.taxRate, taxBase: l.taxBase,
           dimensions: { create: l.dims.map((d) => ({ dimensionId: d.dimensionId, kind: d.kind })) },
         },
       });
@@ -251,6 +253,7 @@ export async function reverseEntry(db: PrismaClient, tenant: Tenant, actor: Acto
           entryId: entry.id, tenantId: t.id, date: new Date(date), n: l.n, accountId: l.accountId, side: reverseSide(l.side),
           amount: l.amount, unit: l.unit, baseAmount: l.baseAmount, rate: l.rate, qty: l.qty, itemId: l.itemId,
           counterpartyId: l.counterpartyId, moneyAccountId: l.moneyAccountId, memo: l.memo,
+          taxRate: l.taxRate, taxBase: l.taxBase,
           dimensions: { create: l.dimensions.map((d) => ({ dimensionId: d.dimensionId, kind: d.kind })) },
         },
       });

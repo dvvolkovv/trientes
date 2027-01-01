@@ -49,6 +49,9 @@ export type BooksLine = {
   amount: string;
   baseAmount?: string;
   memo?: string;
+  /** Ставка и база строки налога (слайс KS): сервис делит по ним сводку НДС. */
+  taxRate?: string;
+  taxBase?: string;
 };
 
 export type BooksEntryBody = {
@@ -164,7 +167,8 @@ export function mapDoc(doc: JournalDoc, ctx: MapCtx): BooksEntryBody | { skip: M
     const c = side(p.credit, neg ? "D" : "C", fiat);
     if (typeof d === "string") return { skip: d };
     if (typeof c === "string") return { skip: c };
-    lines.push(d, c);
+    const split = p.credit === "taxPayable" && p.taxRates?.length ? taxLines(c, p.taxRates, dp) : null;
+    lines.push(d, ...(split ?? [c]));
   }
 
   return {
@@ -174,6 +178,21 @@ export function mapDoc(doc: JournalDoc, ctx: MapCtx): BooksEntryBody | { skip: M
     docRef: { kind: doc.kind, id: doc.id },
     lines,
   };
+}
+
+/**
+ * Строка налога делится по ставкам; суммы — по модулю, сторона — та же, что у строки
+ * налога (сторно уже сменило её). Не сошлось до цента — строка остаётся одна, без ставки.
+ */
+export function taxLines(line: BooksLine, rates: readonly { percent: number; base: number; tax: number }[], dp: number): BooksLine[] | null {
+  const total = rates.reduce((a, r) => a + Math.abs(r.tax), 0);
+  if (Math.abs(total - Number(line.amount)) >= 0.5 * 10 ** -dp) return null;
+  return rates.map((r) => ({
+    ...line,
+    amount: Math.abs(r.tax).toFixed(dp),
+    taxRate: String(r.percent),
+    taxBase: Math.abs(r.base).toFixed(dp),
+  }));
 }
 
 export type TbRow = { system_key: string | null; debit: string; credit: string };

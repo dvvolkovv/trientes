@@ -431,6 +431,9 @@ model Line {
   moneyAccountId String?
   moneyAccount   MoneyAccount?   @relation(fields: [moneyAccountId], references: [id], onDelete: NoAction)
   memo           String?
+  /// Ставка и облагаемая база (в валюте учёта) у строки счёта налога — для сводки НДС (слайс KS).
+  taxRate        Decimal?        @db.Decimal(5, 2)
+  taxBase        Decimal?        @db.Decimal(38, 4)
   dimensions     LineDimension[]
 
   @@index([tenantId, accountId, date])
