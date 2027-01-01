@@ -8,7 +8,7 @@ import { trialBalance, unitBalances } from "../core/routes.js";
 import { fiatDecimals } from "../core/units.js";
 import { dateParam, formatAmount, formatDate, monthStartOf, panelLocale, ymd, type PanelLocale } from "./format.js";
 import { h, page, raw, type Html, type PageCtx } from "./html.js";
-import { actionLabel, t } from "./i18n.js";
+import { actionLabel, t, type PanelKey } from "./i18n.js";
 import { balanceSheet, csv, profitAndLoss, type ReportBlock, type TBRow } from "./reports.js";
 import { registerCashPages } from "./cash-pages.js";
 import { registerAssetPages } from "./asset-pages.js";
@@ -18,6 +18,8 @@ import { registerCryptoPages } from "./crypto-pages.js";
 import { registerCountryPages } from "./country-pages.js";
 import { registerPeriodPages } from "./period-pages.js";
 import { registerUserPages } from "./user-pages.js";
+import { dimSelect, registerStructurePages } from "./structure-pages.js";
+import { reportDimension } from "../core/dimensions.js";
 import { registerExportPages } from "./export-pages.js";
 import { registerVatPages } from "./vat-pages.js";
 import type { Fetcher } from "../chain/read.js";
@@ -135,11 +137,24 @@ export function registerPanel(app: FastifyInstance, { db, base, chainFetch }: { 
   const dpOf = (tenant: Tenant) => (tenant.baseCurrency ? fiatDecimals(tenant.baseCurrency) : 2);
   const money = (s: Sess, v: string) => formatAmount(v, panelLocale(s.locale), dpOf(s.tenant));
 
-  function periodForm(s: Sess, action: string, from: string, to: string, single = false): Html {
+  function periodForm(s: Sess, action: string, from: string, to: string, single = false, dim?: DimPick): Html {
     const L = panelLocale(s.locale);
+    const sel = dim ? dimSelect(L, dim.all, dim.current?.root.id) : "";
+    const note = dim?.current ? h`<p class="muted">${t(L, "dim_report_for", { name: dim.current.root.name, kind: t(L, `dim_one_${dim.current.root.kind}` as PanelKey) })}</p>` : "";
     return single
       ? h`<form class="f" method="get" action="${path(action)}"><label>${t(L, "at")}<input type="date" name="at" value="${to}"></label><button type="submit">${t(L, "show")}</button></form>`
-      : h`<form class="f" method="get" action="${path(action)}"><label>${t(L, "from")}<input type="date" name="from" value="${from}"></label><label>${t(L, "to")}<input type="date" name="to" value="${to}"></label><button type="submit">${t(L, "show")}</button></form>`;
+      : h`<form class="f" method="get" action="${path(action)}"><label>${t(L, "from")}<input type="date" name="from" value="${from}"></label><label>${t(L, "to")}<input type="date" name="to" value="${to}"></label>${sel}<button type="submit">${t(L, "show")}</button></form>${note}`;
+  }
+
+  type DimPick = { all: Awaited<ReturnType<typeof db.dimension.findMany>>; current: Awaited<ReturnType<typeof reportDimension>> };
+  /** Аналитика отчёта из `?dim=`: чужая или выдуманная — вся организация (правило DC). */
+  async function dimPick(s: Sess, q: unknown): Promise<DimPick> {
+    const id = typeof q === "string" && /^[a-z0-9]{10,40}$/.test(q) ? q : undefined;
+    const [all, current] = await Promise.all([
+      db.dimension.findMany({ where: { tenantId: s.tenantId }, orderBy: [{ kind: "asc" }, { name: "asc" }] }),
+      reportDimension(db, s.tenantId, id),
+    ]);
+    return { all, current };
   }
 
   function range(q: { from?: unknown; to?: unknown }) {
@@ -150,8 +165,8 @@ export function registerPanel(app: FastifyInstance, { db, base, chainFetch }: { 
     return { from, to };
   }
 
-  async function tb(s: Sess, from: string, to: string): Promise<TBRow[]> {
-    return (await trialBalance(db, s.tenantId, from, to)).accounts as TBRow[];
+  async function tb(s: Sess, from: string, to: string, dims?: readonly string[]): Promise<TBRow[]> {
+    return (await trialBalance(db, s.tenantId, from, to, dims)).accounts as TBRow[];
   }
 
   function reportTable(s: Sess, title: string, b: ReportBlock): Html {
@@ -258,12 +273,13 @@ ${rows.map((a) => h`<tr${a.postable ? "" : raw(' class="group"')}><td>${a.code}<
   });
 
   // ── Отчёты ───────────────────────────────────────────────────────────────
-  app.get<{ Querystring: { from?: string; to?: string } }>("/panel/reports/trial-balance", async (req, reply) => {
+  app.get<{ Querystring: { from?: string; to?: string; dim?: string } }>("/panel/reports/trial-balance", async (req, reply) => {
     const s = await session(req, reply); if (!s) return;
     const L = panelLocale(s.locale);
     const { from, to } = range(req.query);
-    const r = await trialBalance(db, s.tenantId, from, to);
-    const body = h`${periodForm(s, "reports/trial-balance", from, to)}
+    const dim = await dimPick(s, req.query.dim);
+    const r = await trialBalance(db, s.tenantId, from, to, dim.current?.ids);
+    const body = h`${periodForm(s, "reports/trial-balance", from, to, false, dim)}
 <div class="scroll"><table><thead><tr><th>${t(L, "col_code")}</th><th>${t(L, "col_name")}</th><th class="n">${t(L, "col_opening")}</th><th class="n">${t(L, "col_debit")}</th><th class="n">${t(L, "col_credit")}</th><th class="n">${t(L, "col_closing")}</th></tr></thead><tbody>
 ${(r.accounts as TBRow[]).filter((a) => a.postable || a.opening !== "0" || a.debit !== "0" || a.credit !== "0").map((a) => h`<tr${a.postable ? "" : raw(' class="group"')}><td>${a.code}</td><td>${a.name}</td><td class="n">${money(s, a.opening)}</td><td class="n">${money(s, a.debit)}</td><td class="n">${money(s, a.credit)}</td><td class="n">${money(s, a.closing)}</td></tr>`)}
 <tr class="total"><td></td><td>${t(L, "totals")}</td><td></td><td class="n">${money(s, r.totals.debit)}</td><td class="n">${money(s, r.totals.credit)}</td><td></td></tr>
@@ -271,12 +287,13 @@ ${(r.accounts as TBRow[]).filter((a) => a.postable || a.opening !== "0" || a.deb
     return send(reply, 200, page(ctxOf(s), t(L, "nav_tb"), body, "tb"));
   });
 
-  app.get<{ Querystring: { from?: string; to?: string } }>("/panel/reports/pnl", async (req, reply) => {
+  app.get<{ Querystring: { from?: string; to?: string; dim?: string } }>("/panel/reports/pnl", async (req, reply) => {
     const s = await session(req, reply); if (!s) return;
     const L = panelLocale(s.locale);
     const { from, to } = range(req.query);
-    const pl = profitAndLoss(await tb(s, from, to));
-    const body = h`${periodForm(s, "reports/pnl", from, to)}
+    const dim = await dimPick(s, req.query.dim);
+    const pl = profitAndLoss(await tb(s, from, to, dim.current?.ids));
+    const body = h`${periodForm(s, "reports/pnl", from, to, false, dim)}
 ${reportTable(s, t(L, "income"), pl.income)}${reportTable(s, t(L, "expenses"), pl.expense)}
 <div class="card"><b>${t(L, "pnl_result")}: ${money(s, pl.result)}</b></div>`;
     return send(reply, 200, page(ctxOf(s), t(L, "nav_pnl"), body, "pnl"));
@@ -365,6 +382,7 @@ ${rows.map((r) => h`<tr><td class="n">${r.at.toISOString().slice(0, 16).replace(
   registerCountryPages(app, { db, path, session, send, ctxOf, actorOf, csrfOf });
   registerPeriodPages(app, { db, path, session, send, ctxOf, actorOf, csrfOf });
   registerUserPages(app, { db, path, session, send, ctxOf, actorOf, csrfOf });
+  registerStructurePages(app, { db, path, session, send, ctxOf, actorOf, csrfOf });
   registerExportPages(app, { db, path, session, send, ctxOf, actorOf, csrfOf });
   registerVatPages(app, { db, path, session, send, ctxOf, actorOf, csrfOf });
 }

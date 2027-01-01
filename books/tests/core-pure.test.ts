@@ -116,3 +116,16 @@ describe("правила проводки", () => {
     expect(expandDims(["nope"], ctx().dims)).toMatchObject({ code: "dimension_unknown" });
   });
 });
+
+import { makesCycle, withDescendants } from "../src/core/dimensions.js";
+describe("структура: потомки и циклы (KU)", () => {
+  const n = [{ id: "b", parentId: null }, { id: "p", parentId: "b" }, { id: "k", parentId: "p" }, { id: "x", parentId: null }];
+  it("филиал вместе с точками и кассами", () => {
+    expect(withDescendants("b", n).sort()).toEqual(["b", "k", "p"]);
+    expect(withDescendants("x", n)).toEqual(["x"]);
+  });
+  it("нельзя войти в свою же часть", () => {
+    expect(makesCycle("b", "k", n)).toBe(true);
+    expect(makesCycle("k", "b", n)).toBe(false);
+  });
+});

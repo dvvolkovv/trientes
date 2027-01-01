@@ -22,7 +22,7 @@ import type { JournalDoc, AccountTotal } from "@/lib/accounting/journal";
 import type { LedgerAccount } from "@/lib/accounting/accounts";
 import { booksCall, booksConfigured } from "@/lib/books/client";
 import {
-  booksProfiles, requisitesOf, coinsOf, COIN_DECIMALS, mapDoc, needsBank, reconcile, type MapSkip, type ReconcileDiff,
+  booksProfiles, requisitesOf, coinsOf, COIN_DECIMALS, mapDoc, needsBank, pointDimCode, reconcile, type MapSkip, type ReconcileDiff,
 } from "@/lib/books/map";
 
 export type CompanySyncResult = {
@@ -142,6 +142,30 @@ async function ensureMoney(tenant: string, base: string, coins: Set<string>, ban
   return { bankId, walletOf: (c: string) => wallets.get(c) ?? null };
 }
 
+type Dim = { id: string; kind: string; code: string; archived: boolean };
+
+/**
+ * Точки продаж → аналитики «точка» сервиса (слайс KU). Код — номер точки Trientes, имя —
+ * название точки при заведении; переименованную в сервисе точку не трогаем — своё
+ * организации сильнее (приём KT). Архивированная организацией аналитика на строки не
+ * кладётся: проводка тогда идёт без неё, а не отказом.
+ */
+async function ensurePoints(tenant: string, points: Map<string, string>) {
+  const out = new Map<string, string>();
+  if (points.size === 0) return out;
+  const list = (await booksCall("GET", "/v1/dimensions?kind=POINT", { tenant })).body.dimensions as Dim[] | undefined ?? [];
+  const byCode = new Map(list.map((d) => [d.code, d]));
+  for (const [pointId, name] of points) {
+    const code = pointDimCode(pointId);
+    const had = byCode.get(code);
+    if (had) { if (!had.archived) out.set(pointId, had.id); continue; }
+    const r = await booksCall("POST", "/v1/dimensions", { tenant, body: { kind: "POINT", code, name: (name || code).slice(0, 120) } });
+    const id = (r.body.dimension as { id: string } | undefined)?.id;
+    if (id) out.set(pointId, id);
+  }
+  return out;
+}
+
 export async function syncCompanyToBooks(companyId: string, now = new Date()): Promise<CompanySyncResult | null> {
   const c = await prisma.company.findUnique({
     where: { id: companyId },
@@ -167,9 +191,12 @@ export async function syncCompanyToBooks(companyId: string, now = new Date()): P
 
   const coins = new Set(docs.flatMap(coinsOf));
   const money = await ensureMoney(t.id, base, coins, docs.some(needsBank));
+  const pointNames = new Map<string, string>();
+  for (const d of docs) if (d.ref.pointId) pointNames.set(d.ref.pointId, d.party ?? "");
+  const pointDims = await ensurePoints(t.id, pointNames);
 
   for (const doc of docs) {
-    const body = mapDoc(doc, { baseCurrency: base, bankId: money.bankId, walletOf: money.walletOf, locale: t.locale });
+    const body = mapDoc(doc, { baseCurrency: base, bankId: money.bankId, walletOf: money.walletOf, locale: t.locale, pointDimOf: (p) => pointDims.get(p) ?? null });
     if ("skip" in body) {
       if (body.skip !== "no_postings") res.skipped[body.skip] = (res.skipped[body.skip] ?? 0) + 1;
       continue;

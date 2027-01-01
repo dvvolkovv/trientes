@@ -51,6 +51,16 @@ describe("документ журнала → проводка сервиса", 
     expect(mapDoc(doc({ postings: [{ debit: "cash", credit: "cryptoAssets", amount: 5, currency: "EUR", reason: "crypto_out" }], ref: { coin: "ETH", coinAmount: 1 } }), ctx)).toEqual({ skip: "wallet_missing" });
   });
 
+  it("точка продажи — аналитикой проводки (слайс KU); нет аналитики — без неё", () => {
+    const d = doc({ ref: { saleId: "s1", pointId: "p1" } });
+    const b = mapDoc(d, { ...ctx, pointDimOf: (p) => (p === "p1" ? "dim1" : null) });
+    if ("skip" in b) throw new Error();
+    expect(b.dimensions).toEqual(["dim1"]);
+    const c = mapDoc(d, ctx);
+    if ("skip" in c) throw new Error();
+    expect(c.dimensions).toBeUndefined();
+  });
+
   it("количество монет без экспоненты", () => {
     expect(coinString(1e-7)).toBe("0.0000001");
     expect(coinString(2)).toBe("2");

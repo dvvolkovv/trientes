@@ -31,6 +31,10 @@ export const patchBody = z
   .object({ name: name.optional(), archived: z.boolean().optional() })
   .refine((v) => v.name !== undefined || v.archived !== undefined, "empty");
 
+export const dimPatchBody = z
+  .object({ name: name.optional(), archived: z.boolean().optional(), parent: z.string().trim().max(40).nullable().optional() })
+  .refine((v) => v.name !== undefined || v.archived !== undefined || v.parent !== undefined, "empty");
+
 export const dimensionBody = z.object({
   kind: z.enum(["BRANCH", "POINT", "CASH_DESK", "WAREHOUSE", "PROJECT", "COST_CENTER"]),
   code,

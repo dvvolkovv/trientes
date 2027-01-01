@@ -88,6 +88,7 @@ export async function readJournal(
     taxTotal: s.taxTotal,
     status: s.status,
     pointName: s.pointName,
+    pointId: s.pointId,
     lines: s.lines.map((l) => ({
       productId: l.productId,
       name: l.name,

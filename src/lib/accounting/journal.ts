@@ -58,6 +58,8 @@ export type JournalRef = {
   productId?: string;
   productName?: string;
   txHash?: string;
+  /** Точка продажи: Trientes Books заводит её аналитикой и кладёт на строки (слайс KU). */
+  pointId?: string;
   /** Монета и её количество у крипто-операции: учёт в монете ведёт Trientes Books (KF). */
   coin?: string;
   coinAmount?: number;
@@ -110,6 +112,7 @@ export type JournalSale = {
   taxTotal?: number;
   status: "COMPLETED" | "CANCELLED";
   pointName: string | null;
+  pointId?: string | null;
   lines: readonly (CostedLine & { productId: string | null; name: string; taxPercent?: number | null })[];
   /**
    * Сколько этого чека погашено подарочным сертификатом (слайс IU): расчёт с покупателем
@@ -285,7 +288,7 @@ function saleDoc(sale: JournalSale, cancelled: boolean): JournalDoc {
     currency: sale.currency,
     amount: round2(sale.total * sign),
     party: sale.pointName,
-    ref: { saleId: sale.id, saleNumber: sale.number },
+    ref: { saleId: sale.id, saleNumber: sale.number, ...(sale.pointId ? { pointId: sale.pointId } : {}) },
     postings,
     gaps,
   };

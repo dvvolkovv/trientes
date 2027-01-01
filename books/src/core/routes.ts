@@ -4,7 +4,7 @@ import { z } from "zod";
 import { audit, type Actor } from "../audit.js";
 import {
   accountBody, assetBody, counterpartyBody, dimensionBody, entryBody, itemBody, moneyBody,
-  patchBody, ratesBody, reverseBody,
+  dimPatchBody, patchBody, ratesBody, reverseBody,
 } from "./bodies.js";
 import { MONEY_PARENT, UNIVERSAL_CHART, chartName } from "./chart.js";
 import { parseDate, reverseSide, type DimRef } from "./journal.js";
@@ -15,6 +15,7 @@ import { cashFlow, closeChecklist, closePeriod, flowJson, reopenPeriod } from ".
 import { readVatReport, vatFiling, vatJson } from "./vat.js";
 import { parseVatPeriod, periodOf, prevPeriod } from "./vat-rules.js";
 import { MONTH_RE, openItemsOf } from "./close-rules.js";
+import { DIM_PARENT, createDimension, reportDimension, updateDimension } from "./dimensions.js";
 import { ENTRY_INCLUDE, dateGuard, entryView, periodClosed, postEntry, reverseEntry } from "./post.js";
 
 type TCtx = { tenant: Tenant; actor: Actor };
@@ -32,14 +33,6 @@ const closeBody = z.object({ force: z.boolean().optional(), by: z.string().trim(
 
 export { RATE_MAX_AGE_DAYS } from "./post.js";
 
-const DIM_PARENT: Record<string, readonly string[] | null> = {
-  BRANCH: null,
-  POINT: ["BRANCH"],
-  CASH_DESK: ["POINT", "BRANCH"],
-  WAREHOUSE: ["POINT", "BRANCH"],
-  PROJECT: ["PROJECT"],
-  COST_CENTER: ["COST_CENTER"],
-};
 
 export type MoneyInput = {
   kind: "CASH" | "BANK" | "ACQUIRING" | "CRYPTO_WALLET" | "EXCHANGE";
@@ -212,33 +205,17 @@ export function registerCore(app: FastifyInstance, { db, tenantCtx, parse, fail 
   app.post("/v1/dimensions", async (req, reply) => {
     const ctx = await tenantCtx(req, reply); if (!ctx) return;
     const b = parse(dimensionBody, req.body, reply); if (!b) return;
-    const allowed = DIM_PARENT[b.kind];
-    let parentId: string | null = null;
-    if (b.parent) {
-      const p = await db.dimension.findFirst({ where: { id: b.parent, tenantId: ctx.tenant.id } });
-      if (!p) return fail(reply, 400, "parent_unknown");
-      if (!allowed || !allowed.includes(p.kind)) return fail(reply, 400, "parent_kind_invalid");
-      parentId = p.id;
-    }
-    try {
-      const d = await db.dimension.create({ data: { tenantId: ctx.tenant.id, kind: b.kind, code: b.code, name: b.name, parentId } });
-      await audit(db, ctx.actor, "DIMENSION_CREATED", ctx.tenant.id, { kind: d.kind, code: d.code });
-      return reply.code(201).send({ ok: true, dimension: { id: d.id, kind: d.kind, code: d.code, name: d.name, parent: d.parentId } });
-    } catch (e) {
-      if ((e as { code?: string }).code === "P2002") return fail(reply, 409, "code_taken");
-      throw e;
-    }
+    const r = await createDimension(db, ctx.tenant.id, ctx.actor, b);
+    if (!r.ok) return fail(reply, r.code === "code_taken" ? 409 : 400, r.code);
+    const d = r.dimension;
+    return reply.code(201).send({ ok: true, dimension: { id: d.id, kind: d.kind, code: d.code, name: d.name, parent: d.parentId } });
   });
 
   app.patch<{ Params: { id: string } }>("/v1/dimensions/:id", async (req, reply) => {
     const ctx = await tenantCtx(req, reply); if (!ctx) return;
-    const b = parse(patchBody, req.body, reply); if (!b) return;
-    const d = await db.dimension.findFirst({ where: { id: req.params.id, tenantId: ctx.tenant.id } });
-    if (!d) return fail(reply, 404, "not_found");
-    await db.dimension.update({
-      where: { id: d.id },
-      data: { name: b.name, archivedAt: b.archived === undefined ? undefined : b.archived ? new Date() : null },
-    });
+    const b = parse(dimPatchBody, req.body, reply); if (!b) return;
+    const r = await updateDimension(db, ctx.tenant.id, ctx.actor, req.params.id, b);
+    if (!r.ok) return fail(reply, r.code === "not_found" ? 404 : 400, r.code);
     return { ok: true };
   });
 
@@ -471,7 +448,13 @@ export function registerCore(app: FastifyInstance, { db, tenantCtx, parse, fail 
       if (!from || !to || from > to) return fail(reply, 400, "period_invalid");
       const src = req.query.source;
       if (src !== undefined && !/^[a-z0-9]{1,20}$/.test(src)) return fail(reply, 400, "source_invalid");
-      const report = await trialBalance(db, ctx.tenant.id, from, to, req.query.dimension, src);
+      let dims: string[] | undefined;
+      if (req.query.dimension) {
+        const d = await reportDimension(db, ctx.tenant.id, req.query.dimension);
+        if (!d) return fail(reply, 404, "dimension_unknown");
+        dims = d.ids;
+      }
+      const report = await trialBalance(db, ctx.tenant.id, from, to, dims, src);
       return { ok: true, base_currency: ctx.tenant.baseCurrency, from, to, ...report };
     });
 }
@@ -504,9 +487,13 @@ type TBRow = {
  * платформы сравнивает то, что она прислала, а не кассовые смены и ручные проводки,
  * которые организация делает здесь сама (слайс KH).
  */
-export async function trialBalance(db: PrismaClient, tenantId: string, from: string, to: string, dimension?: string, source?: string) {
+/**
+ * `dimensions` — аналитика **с потомками** (`reportDimension`): отчёт филиала видит строки
+ * его точек и касс, даже если точку отнесли к филиалу после проводки.
+ */
+export async function trialBalance(db: PrismaClient, tenantId: string, from: string, to: string, dimensions?: readonly string[], source?: string) {
   const dimWhere = {
-    ...(dimension ? { dimensions: { some: { dimensionId: dimension } } } : {}),
+    ...(dimensions ? { dimensions: { some: { dimensionId: { in: [...dimensions] } } } } : {}),
     ...(source ? { entry: { externalId: { startsWith: `${source}:` } } } : {}),
   };
   const [accounts, before, during] = await Promise.all([

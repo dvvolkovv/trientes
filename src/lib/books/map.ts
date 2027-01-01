@@ -59,6 +59,7 @@ export type BooksEntryBody = {
   memo: string;
   externalId: string;
   docRef: { kind: string; id: string };
+  dimensions?: string[];
   lines: BooksLine[];
 };
 
@@ -77,7 +78,12 @@ export type MapCtx = {
   walletOf: (coin: string) => string | null;
   /** Язык учёта организации: на нём пишется описание проводки. */
   locale?: string;
+  /** Аналитика «точка» сервиса по номеру точки Trientes (слайс KU); нет — без аналитики. */
+  pointDimOf?: (pointId: string) => string | null;
 };
+
+/** Код аналитики точки в сервисе: номер точки Trientes, узнаётся при каждом прогоне. */
+export const pointDimCode = (pointId: string) => `tp-${pointId}`;
 
 export const externalIdOf = (doc: Pick<JournalDoc, "id">) => `hj:${doc.id}`;
 
@@ -171,11 +177,13 @@ export function mapDoc(doc: JournalDoc, ctx: MapCtx): BooksEntryBody | { skip: M
     lines.push(d, ...(split ?? [c]));
   }
 
+  const dim = doc.ref.pointId ? ctx.pointDimOf?.(doc.ref.pointId) ?? null : null;
   return {
     date: doc.at.toISOString().slice(0, 10),
     memo: memoOf(doc.kind, doc.number, ctx.locale ?? "en").slice(0, 500),
     externalId: externalIdOf(doc),
     docRef: { kind: doc.kind, id: doc.id },
+    ...(dim ? { dimensions: [dim] } : {}),
     lines,
   };
 }

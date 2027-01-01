@@ -122,6 +122,22 @@ describe("ядро учёта", () => {
     expect((await call("POST", "/v1/periods/2026-11/reopen", { reason: "правка консультанта" })).json().ok).toBe(true);
   });
 
+  it("точка, отнесённая к филиалу позже, входит в отчёт филиала прошлыми проводками (KU)", async () => {
+    const lone = (await call("POST", "/v1/dimensions", { kind: "POINT", code: "tp-x", name: "Киоск" })).json().dimension.id;
+    expect((await call("POST", "/v1/entries", {
+      date: "2026-12-13", memo: "Киоск", dimensions: [lone],
+      lines: [{ account: "16", side: "D", amount: "7" }, { account: "41", side: "C", amount: "7" }],
+    })).statusCode).toBe(201);
+    const q = `/v1/reports/trial-balance?from=2026-12-13&to=2026-12-13&dimension=${branch}`;
+    const sales = (r: { accounts: { code: string; credit: string }[] }) => r.accounts.find((a) => a.code === "41")?.credit;
+    expect(sales((await call("GET", q)).json())).toBeUndefined();
+    expect((await call("PATCH", `/v1/dimensions/${lone}`, { parent: desk })).json().code).toBe("parent_kind_invalid");
+    expect((await call("PATCH", `/v1/dimensions/${branch}`, { parent: lone })).json().code).toBe("parent_kind_invalid");
+    expect((await call("PATCH", `/v1/dimensions/${lone}`, { parent: branch })).json()).toEqual({ ok: true });
+    expect(sales((await call("GET", q)).json())).toBe("7");
+    expect((await call("GET", "/v1/reports/trial-balance?from=2026-12-01&to=2026-12-31&dimension=nope")).json().code).toBe("dimension_unknown");
+  });
+
   it("валюта учёта заперта после первой проводки, архив только с нулём", async () => {
     expect((await call("PATCH", "/v1/me/settings", { baseCurrency: "USD" })).json().code).toBe("base_currency_locked");
     expect((await call("PATCH", "/v1/me/settings", { baseCurrency: "XYZ" })).json().code).toBe("currency_invalid");
