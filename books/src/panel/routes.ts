@@ -16,6 +16,7 @@ import { registerInvoicePages } from "./invoice-pages.js";
 import { registerBankPages } from "./bank-pages.js";
 import { registerCryptoPages } from "./crypto-pages.js";
 import { registerCountryPages } from "./country-pages.js";
+import { registerTaxCodePages } from "./tax-code-pages.js";
 import { registerPeriodPages } from "./period-pages.js";
 import { registerUserPages } from "./user-pages.js";
 import { dimSelect, registerStructurePages } from "./structure-pages.js";
@@ -388,6 +389,7 @@ ${rows.map((r) => h`<tr><td class="n">${r.at.toISOString().slice(0, 16).replace(
   registerBankPages(app, { db, path, session, send, ctxOf, actorOf, csrfOf });
   registerCryptoPages(app, { db, path, session, send, ctxOf, actorOf, csrfOf }, chainFetch);
   registerCountryPages(app, { db, path, session, send, ctxOf, actorOf, csrfOf });
+  registerTaxCodePages(app, { db, path, session, send, ctxOf, actorOf, csrfOf });
   registerPeriodPages(app, { db, path, session, send, ctxOf, actorOf, csrfOf });
   registerUserPages(app, { db, path, session, send, ctxOf, actorOf, csrfOf });
   registerStructurePages(app, { db, path, session, send, ctxOf, actorOf, csrfOf });

@@ -98,6 +98,7 @@ model Tenant {
   moneyAccounts      MoneyAccount[]
   chainChecks        ChainCheck[]
   rules              TenantRule[]
+  taxCodes           TenantTaxCode[]
   rates              Rate[]
   counterparties     Counterparty[]
   items              Item[]
@@ -446,6 +447,8 @@ model Line {
   /// Ставка и облагаемая база (в валюте учёта) у строки счёта налога — для сводки НДС (слайс KS).
   taxRate        Decimal?        @db.Decimal(5, 2)
   taxBase        Decimal?        @db.Decimal(38, 4)
+  /// Налоговый код строки (слайс KZ) — снимком: правка кода позже прошлого не переписывает.
+  taxCode        String?
   dimensions     LineDimension[]
 
   @@index([tenantId, accountId, date])
@@ -836,6 +839,9 @@ model CountryPack {
   values     Json
   /// Поправлено руками (не посевом) — повторный посев таких ключей не трогает.
   editedKeys String[]
+  /// Налоговые коды страны (слайс KZ): [{ code, kind, direction, rate, from?, to?, name, source? }].
+  /// Пусто — набор выводится из ставок `vat_rates`.
+  taxCodes   Json?
   editedAt   DateTime?
   editedBy   String?
   createdAt  DateTime          @default(now())
@@ -843,6 +849,21 @@ model CountryPack {
 }
 
 /// Своё значение организации по параметру пакета: сильнее подсказки.
+/// Свой налоговый код организации или отключение кода страны (слайс KZ).
+model TenantTaxCode {
+  id       String   @id @default(cuid())
+  tenantId String
+  tenant   Tenant   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  code     String
+  /// Свой код целиком; `null` — только отключение кода страны с тем же именем.
+  data     Json?
+  disabled Boolean  @default(false)
+  setBy    String?
+  setAt    DateTime @default(now())
+
+  @@unique([tenantId, code])
+}
+
 model TenantRule {
   id       String   @id @default(cuid())
   tenantId String

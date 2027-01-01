@@ -72,6 +72,22 @@ export type VatLine = {
   base: Dec;
   taxRate: Dec | null;
   taxBase: Dec | null;
+  taxCode?: string | null;
+};
+
+/**
+ * Строка не налога с налоговым кодом (слайс KZ): освобождённая продажа, поставка в ЕС.
+ * Налога у неё нет — есть только облагаемый оборот, и он нужен декларации своей графой.
+ * Чей оборот, решает счёт: доходы — выставленный, прочее — полученный.
+ */
+export type VatCodeLine = { entryId: string; code: string; income: boolean; side: "D" | "C"; base: Dec };
+
+export type VatCodeRow = {
+  code: string;
+  direction: "output" | "input";
+  base: Dec;
+  tax: Dec;
+  lines: number;
 };
 
 export type VatRateRow = {
@@ -94,6 +110,10 @@ export type VatSummary = {
   settled: Dec;
   settlementEntries: number;
   lines: number;
+  /** Обороты по налоговым кодам; строки налога без кода — кодом `null` не считаются. */
+  codes: VatCodeRow[];
+  /** Строк налога без кода: их декларации разнести нечем. */
+  uncoded: number;
 };
 
 /**
@@ -102,11 +122,19 @@ export type VatSummary = {
  * Знак: налог к уплате считается кредитом, к возмещению — дебетом; сторно приходит
  * обратной стороной и вычитается само.
  */
-export function vatSummary(lines: readonly VatLine[], settlement: ReadonlySet<string>): VatSummary {
+export function vatSummary(lines: readonly VatLine[], settlement: ReadonlySet<string>, codeLines: readonly VatCodeLine[] = []): VatSummary {
   const groups = { vat_output: new Map<string, VatRateRow>(), vat_input: new Map<string, VatRateRow>() };
   let settled = new Dec(0);
   const sEntries = new Set<string>();
   let counted = 0;
+  let uncoded = 0;
+  const codes = new Map<string, VatCodeRow>();
+  const codeRow = (code: string, direction: VatCodeRow["direction"]) => {
+    const k = `${direction}|${code}`;
+    const r = codes.get(k) ?? { code, direction, base: new Dec(0), tax: new Dec(0), lines: 0 };
+    codes.set(k, r);
+    return r;
+  };
   for (const l of lines) {
     const positive = l.key === "vat_output" ? l.side === "C" : l.side === "D";
     const sign = positive ? 1 : -1;
@@ -123,7 +151,23 @@ export function vatSummary(lines: readonly VatLine[], settlement: ReadonlySet<st
     if (g.base && l.taxBase) g.base = g.base.plus(l.taxBase.times(sign));
     g.lines += 1;
     groups[l.key].set(k, g);
+    if (l.taxCode) {
+      const r = codeRow(l.taxCode, l.key === "vat_output" ? "output" : "input");
+      r.tax = r.tax.plus(l.base.times(sign));
+      if (l.taxBase) r.base = r.base.plus(l.taxBase.times(sign));
+      r.lines += 1;
+    } else uncoded += 1;
   }
+  for (const l of codeLines) {
+    if (settlement.has(l.entryId)) continue;
+    const positive = l.income ? l.side === "C" : l.side === "D";
+    const r = codeRow(l.code, l.income ? "output" : "input");
+    r.base = r.base.plus(l.base.times(positive ? 1 : -1));
+    r.lines += 1;
+  }
+  const codeRows = [...codes.values()]
+    .filter((r) => !r.base.isZero() || !r.tax.isZero())
+    .sort((a, b) => (a.direction === b.direction ? a.code.localeCompare(b.code) : a.direction === "output" ? -1 : 1));
   const order = (rows: VatRateRow[]) => rows
     .filter((r) => !r.tax.isZero() || (r.base && !r.base.isZero()))
     .sort((a, b) => (a.rate === null ? 1 : b.rate === null ? -1 : new Dec(b.rate).comparedTo(new Dec(a.rate))));
@@ -131,7 +175,7 @@ export function vatSummary(lines: readonly VatLine[], settlement: ReadonlySet<st
   const input = order([...groups.vat_input.values()]);
   const outputTax = sum(output.map((r) => r.tax));
   const inputTax = sum(input.map((r) => r.tax));
-  return { output, input, outputTax, inputTax, payable: outputTax.minus(inputTax), settled, settlementEntries: sEntries.size, lines: counted };
+  return { output, input, outputTax, inputTax, payable: outputTax.minus(inputTax), settled, settlementEntries: sEntries.size, lines: counted, codes: codeRows, uncoded };
 }
 
 /**

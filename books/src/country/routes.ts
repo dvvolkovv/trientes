@@ -5,6 +5,8 @@ import type { Actor } from "../audit.js";
 import type { CoreDeps } from "../core/routes.js";
 import { readNote, readPackValues, valueToText, PARAMS, GROUPS } from "./params.js";
 import { cw } from "../panel/country-words.js";
+import { deleteOwnTaxCode, readTaxCodeBook, setOwnTaxCode, setPackTaxCodes, setTaxCodeDisabled, taxCodeJson } from "./tax-code-book.js";
+import { readTaxCodes } from "./tax-codes.js";
 import { readRules, ruleJson, seedPacks, setPackValue, setTenantRule, verifyPack, type RuleFail } from "./rules.js";
 
 // Правила страны (слайс KM): организация читает подсказки пакета и пишет своё значение;
@@ -16,6 +18,13 @@ const packBody = z.object({
   text: z.string().max(4000).nullable(), source: z.string().max(300).optional(), note: z.string().max(500).optional(),
   note_locale: z.string().max(2).optional(), currency: z.string().max(3).optional(), by: by.optional(),
 });
+const codeBody = z.object({
+  kind: z.string().max(30), direction: z.string().max(10).optional(), rate: z.union([z.number(), z.string().max(8)]).nullable().optional(),
+  from: z.string().max(10).optional(), to: z.string().max(10).optional(),
+  name: z.union([z.string().max(120), z.record(z.string(), z.string().max(120))]).optional(),
+  source: z.string().max(300).optional(), by: by.optional(),
+});
+const packCodesBody = z.object({ codes: z.array(z.unknown()).max(60), by: by.optional() });
 const verifyBody = z.object({ verified_by: z.string().max(120).nullable(), by: by.optional() });
 
 export function registerCountry(app: FastifyInstance, d: CoreDeps & { adminOk: (req: FastifyRequest, reply: FastifyReply) => boolean; admin: Actor }) {
@@ -43,6 +52,46 @@ export function registerCountry(app: FastifyInstance, d: CoreDeps & { adminOk: (
     const ctx = await tenantCtx(req, reply); if (!ctx) return;
     const r = await setTenantRule(db, ctx.tenant, ctx.actor, { key: req.params.key, text: null });
     return r.ok ? r : err(reply, r);
+  });
+
+  // ── Налоговые коды (слайс KZ) ────────────────────────────────────────────
+  app.get<{ Querystring: { locale?: string } }>("/v1/tax-codes", async (req, reply) => {
+    const ctx = await tenantCtx(req, reply); if (!ctx) return;
+    const book = await readTaxCodeBook(db, ctx.tenant);
+    const loc = req.query.locale ?? ctx.tenant.locale;
+    return { ok: true, country: book.country, pack_source: book.packSource, codes: book.codes.map((c) => taxCodeJson(c, loc)) };
+  });
+
+  app.put<{ Params: { code: string } }>("/v1/tax-codes/:code", async (req, reply) => {
+    const ctx = await tenantCtx(req, reply); if (!ctx) return;
+    const b = parse(codeBody, req.body, reply); if (!b) return;
+    const r = await setOwnTaxCode(db, ctx.tenant, ctx.actor, { ...b, code: req.params.code }, b.by);
+    return r.ok ? r : err(reply, r);
+  });
+
+  app.post<{ Params: { code: string } }>("/v1/tax-codes/:code/disable", async (req, reply) => {
+    const ctx = await tenantCtx(req, reply); if (!ctx) return;
+    const r = await setTaxCodeDisabled(db, ctx.tenant, ctx.actor, req.params.code, true);
+    return r.ok ? r : err(reply, r);
+  });
+
+  app.post<{ Params: { code: string } }>("/v1/tax-codes/:code/enable", async (req, reply) => {
+    const ctx = await tenantCtx(req, reply); if (!ctx) return;
+    const r = await setTaxCodeDisabled(db, ctx.tenant, ctx.actor, req.params.code, false);
+    return r.ok ? r : err(reply, r);
+  });
+
+  app.delete<{ Params: { code: string } }>("/v1/tax-codes/:code", async (req, reply) => {
+    const ctx = await tenantCtx(req, reply); if (!ctx) return;
+    const r = await deleteOwnTaxCode(db, ctx.tenant, ctx.actor, req.params.code);
+    return r.ok ? r : err(reply, r);
+  });
+
+  app.put<{ Params: { country: string } }>("/admin/country-packs/:country/tax-codes", async (req, reply) => {
+    if (!d.adminOk(req, reply)) return;
+    const b = parse(packCodesBody, req.body, reply); if (!b) return;
+    const r = await setPackTaxCodes(db, d.admin, req.params.country, b.codes, b.by);
+    return r.ok ? r : fail(reply, r.status, r.code, "index" in r && r.index !== undefined ? { index: r.index } : undefined);
   });
 
   // ── Админ: подсказки пакетов ─────────────────────────────────────────────
@@ -90,11 +139,12 @@ export function registerCountry(app: FastifyInstance, d: CoreDeps & { adminOk: (
   });
 }
 
-export function packJson(p: { country: string; currency: string; status: string; checkedOn: string; verifiedBy: string | null; verifiedAt: Date | null; values: unknown; editedKeys: string[]; editedAt: Date | null; editedBy: string | null }) {
+export function packJson(p: { country: string; currency: string; status: string; checkedOn: string; verifiedBy: string | null; verifiedAt: Date | null; values: unknown; editedKeys: string[]; editedAt: Date | null; editedBy: string | null; taxCodes?: unknown }) {
   const v = readPackValues(p.values);
   return {
     country: p.country, currency: p.currency, status: p.status, checked_on: p.checkedOn,
     verified_by: p.verifiedBy, verified_at: p.verifiedAt?.toISOString() ?? null,
+    tax_codes: readTaxCodes(p.taxCodes),
     edited_keys: p.editedKeys, edited_at: p.editedAt?.toISOString() ?? null, edited_by: p.editedBy,
     values: Object.fromEntries(Object.entries(v).map(([k, e]) => {
       const def = PARAMS.find((p) => p.key === k)!;

@@ -1,6 +1,7 @@
 import type { DimensionKind, Side } from "@prisma/client";
 import { Dec, parseAmount, places, roundTo, sum } from "./money.js";
 import type { UnitInfo } from "./units.js";
+import { checkLineCode, inferTaxCode, type EffectiveCode } from "../country/tax-codes.js";
 
 // Правила проводки — чистые, без базы: их читают запись и тест. База лишь подаёт
 // найденные счета, единицы, курсы и аналитики.
@@ -24,6 +25,8 @@ export type LineInput = {
   taxRate?: string | number;
   /** Облагаемая база этой строки налога в валюте учёта. */
   taxBase?: string | number;
+  /** Налоговый код (слайс KZ): что это за оборот — ставка, освобождение, поставка в ЕС. */
+  taxCode?: string;
 };
 
 export type AccountRef = { id: string; code: string; postable: boolean; archived: boolean; unit: string | null; systemKey?: string | null };
@@ -45,6 +48,9 @@ export type BuildCtx = {
   dims: Map<string, DimRef>;
   items: Set<string>;
   counterparties: Set<string>;
+  /** Действующие налоговые коды организации и дата проводки (слайс KZ). Нет — коды не проверяются и не ставятся. */
+  taxCodes?: readonly EffectiveCode[];
+  date?: string;
 };
 
 export type BuiltLine = {
@@ -62,6 +68,7 @@ export type BuiltLine = {
   memo: string | null;
   taxRate: Dec | null;
   taxBase: Dec | null;
+  taxCode: string | null;
   dims: { dimensionId: string; kind: DimensionKind }[];
 };
 
@@ -158,11 +165,32 @@ export function buildLines(input: readonly LineInput[], ctx: BuildCtx, entryDims
     let taxBase: Dec | null = null;
     if (l.taxRate !== undefined || l.taxBase !== undefined) {
       if (!acc.systemKey || !TAX_KEYS.has(acc.systemKey)) return err("tax_rate_account");
-      if (l.taxRate === undefined || l.taxBase === undefined) return err("tax_rate_pair");
-      taxRate = parseAmount(l.taxRate);
-      if (!taxRate || taxRate.isNeg() || taxRate.gt(100) || places(taxRate) > 2) return err("tax_rate_value_invalid");
+      // Ставку может назвать код (слайс KZ) — тогда достаточно базы.
+      if (l.taxBase === undefined || (l.taxRate === undefined && !l.taxCode?.trim())) return err("tax_rate_pair");
+      if (l.taxRate !== undefined) {
+        taxRate = parseAmount(l.taxRate);
+        if (!taxRate || taxRate.isNeg() || taxRate.gt(100) || places(taxRate) > 2) return err("tax_rate_value_invalid");
+      }
       taxBase = parseAmount(l.taxBase);
       if (!taxBase || taxBase.isNeg() || places(taxBase) > ctx.baseDecimals) return err("tax_base_invalid");
+    }
+
+    // Налоговый код: названный проверяется, у строки налога без кода — угадывается по
+    // ставке, если такой код единственный (внутренний оборот).
+    let taxCode: string | null = null;
+    const isTax = !!acc.systemKey && TAX_KEYS.has(acc.systemKey);
+    if (l.taxCode !== undefined && l.taxCode.trim()) {
+      if (!ctx.taxCodes) return err("tax_code_unknown");
+      const chk = checkLineCode(ctx.taxCodes, l.taxCode, ctx.date ?? "", { taxAccount: isTax, rate: taxRate ? taxRate.toNumber() : null });
+      if (!chk.ok) return err(chk.code);
+      if (isTax && !taxBase) return err("tax_rate_pair");
+      if (isTax && !taxRate && chk.rate !== null) {
+        taxRate = new Dec(chk.rate);
+        if (taxRate.gt(100) || places(taxRate) > 2) return err("tax_rate_value_invalid");
+      }
+      taxCode = chk.code;
+    } else if (isTax && taxRate && ctx.taxCodes && ctx.date) {
+      taxCode = inferTaxCode(ctx.taxCodes, taxRate.toNumber(), acc.systemKey === "vat_output" ? "OUTPUT" : "INPUT", ctx.date);
     }
 
     const dimIds = [...entryDims, ...(l.dimensions ?? [])];
@@ -173,7 +201,7 @@ export function buildLines(input: readonly LineInput[], ctx: BuildCtx, entryDims
     out.push({
       n, accountId: acc.id, side: l.side, amount, unit: unit.code, baseAmount: base, rate, qty,
       itemId: l.item ?? null, counterpartyId: l.counterparty ?? null, moneyAccountId: money?.id ?? null,
-      memo: l.memo?.trim() || null, taxRate, taxBase, dims,
+      memo: l.memo?.trim() || null, taxRate, taxBase, taxCode, dims,
     });
   }
   return balanceError(out) ?? out;

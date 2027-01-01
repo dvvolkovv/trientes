@@ -107,6 +107,7 @@ export const lineBody = z.object({
   memo: short(300),
   taxRate: amount.optional(),
   taxBase: amount.optional(),
+  taxCode: z.string().trim().max(16).optional(),
 });
 
 export const entryBody = z.object({

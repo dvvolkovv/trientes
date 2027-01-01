@@ -1,7 +1,7 @@
 import type { PrismaClient, Tenant } from "@prisma/client";
 import { readRules } from "../country/rules.js";
 import { Dec, sum } from "./money.js";
-import { isSettlement, kindOfFiling, vatSummary, type VatLine, type VatPeriod, type VatPeriodKind, type VatSummary } from "./vat-rules.js";
+import { isSettlement, kindOfFiling, vatSummary, type VatCodeLine, type VatLine, type VatPeriod, type VatPeriodKind, type VatSummary } from "./vat-rules.js";
 
 // Сводка НДС за период (слайс KS): чтение журнала. Правила — в `vat-rules.ts`.
 
@@ -46,7 +46,7 @@ export async function readVatReport(db: PrismaClient, tenant: Tenant, period: Va
   const raw = taxIds.length
     ? await db.line.findMany({
         where: { tenantId: t, accountId: { in: taxIds }, date: { gte: from, lte: to } },
-        select: { entryId: true, accountId: true, side: true, baseAmount: true, taxRate: true, taxBase: true },
+        select: { entryId: true, accountId: true, side: true, baseAmount: true, taxRate: true, taxBase: true, taxCode: true },
       })
     : [];
   const entryIds = [...new Set(raw.map((l) => l.entryId))];
@@ -61,9 +61,15 @@ export async function readVatReport(db: PrismaClient, tenant: Tenant, period: Va
   }
   const settlement = new Set([...byEntry].filter(([, ls]) => isSettlement(ls)).map(([id]) => id));
   const lines: VatLine[] = raw.map((l) => ({
-    entryId: l.entryId, key: keyOf.get(l.accountId)!, side: l.side, base: l.baseAmount, taxRate: l.taxRate, taxBase: l.taxBase,
+    entryId: l.entryId, key: keyOf.get(l.accountId)!, side: l.side, base: l.baseAmount, taxRate: l.taxRate, taxBase: l.taxBase, taxCode: l.taxCode,
   }));
-  const summary = vatSummary(lines, settlement);
+  // Строки не налога с кодом (освобождение, поставка в ЕС): оборот без налога.
+  const coded = await db.line.findMany({
+    where: { tenantId: t, taxCode: { not: null }, date: { gte: from, lte: to }, ...(taxIds.length ? { accountId: { notIn: taxIds } } : {}) },
+    select: { entryId: true, side: true, baseAmount: true, taxCode: true, account: { select: { type: true } } },
+  });
+  const codeLines: VatCodeLine[] = coded.map((l) => ({ entryId: l.entryId, code: l.taxCode!, income: l.account.type === "INCOME", side: l.side, base: l.baseAmount }));
+  const summary = vatSummary(lines, settlement, codeLines);
 
   // Сальдо по книге на конец периода — проверка глазом: сводка считает обороты периода.
   let balanceEnd = new Dec(0);
@@ -91,6 +97,8 @@ export function vatJson(r: VatReport) {
     output: rows(r.summary.output), input: rows(r.summary.input),
     output_tax: r.summary.outputTax.toString(), input_tax: r.summary.inputTax.toString(), payable: r.summary.payable.toString(),
     settled: r.summary.settled.toString(), settlement_entries: r.summary.settlementEntries,
+    codes: r.summary.codes.map((c) => ({ code: c.code, direction: c.direction, base: c.base.toString(), tax: c.tax.toString(), lines: c.lines })),
+    uncoded_tax_lines: r.summary.uncoded,
     balance_end: r.balanceEnd.toString(),
   };
 }

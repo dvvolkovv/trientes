@@ -7,6 +7,7 @@ import type { entryBody } from "./bodies.js";
 import { buildLines, monthOf, parseDate, reverseSide, type BuildCtx } from "./journal.js";
 import { Dec } from "./money.js";
 import { fiatDecimals, resolveUnit } from "./units.js";
+import { taxCodesFor } from "../country/tax-code-book.js";
 
 // Запись проводки — одна дверь (шаг 5, слайс KH): её зовут и маршрут `POST /v1/entries`,
 // и кассовая смена. Вторая копия правил записи разошлась бы с первой первой же правкой.
@@ -38,7 +39,7 @@ export function entryView(e: EntryFull) {
       n: l.n, account: l.account.code, side: l.side, amount: s(l.amount), unit: l.unit,
       base_amount: s(l.baseAmount), rate: s(l.rate), qty: s(l.qty), item: l.itemId,
       counterparty: l.counterpartyId, money_account: l.moneyAccountId, memo: l.memo,
-      tax_rate: s(l.taxRate), tax_base: s(l.taxBase),
+      tax_rate: s(l.taxRate), tax_base: s(l.taxBase), tax_code: l.taxCode,
       dimensions: l.dimensions.map((d) => ({ kind: d.kind, id: d.dimensionId })),
     })),
   };
@@ -123,6 +124,9 @@ async function buildCtx(db: PrismaClient | Tx, tenant: Tenant, date: string, lin
     dims: new Map(dims.map((d) => [d.id, { id: d.id, kind: d.kind, parentId: d.parentId, archived: !!d.archivedAt }])),
     items: new Set(items.map((i) => i.id)),
     counterparties: new Set(cps.map((c) => c.id)),
+    // Коды читаются, только когда строкам они нужны: названы или угадываются по ставке.
+    taxCodes: lines.some((l) => l.taxCode || l.taxRate !== undefined) ? await taxCodesFor(db, tenant) : undefined,
+    date,
   };
 }
 
@@ -197,7 +201,7 @@ export async function postEntry(db: PrismaClient, tenant: Tenant, actor: Actor, 
           entryId: entry.id, tenantId: t.id, date: new Date(date), n: l.n, accountId: l.accountId, side: l.side,
           amount: l.amount, unit: l.unit, baseAmount: l.baseAmount, rate: l.rate, qty: l.qty,
           itemId: l.itemId, counterpartyId: l.counterpartyId, moneyAccountId: l.moneyAccountId, memo: l.memo,
-          taxRate: l.taxRate, taxBase: l.taxBase,
+          taxRate: l.taxRate, taxBase: l.taxBase, taxCode: l.taxCode,
           dimensions: { create: l.dims.map((d) => ({ dimensionId: d.dimensionId, kind: d.kind })) },
         },
       });
@@ -258,7 +262,7 @@ export async function reverseEntry(db: PrismaClient, tenant: Tenant, actor: Acto
           entryId: entry.id, tenantId: t.id, date: new Date(date), n: l.n, accountId: l.accountId, side: reverseSide(l.side),
           amount: l.amount, unit: l.unit, baseAmount: l.baseAmount, rate: l.rate, qty: l.qty, itemId: l.itemId,
           counterpartyId: l.counterpartyId, moneyAccountId: l.moneyAccountId, memo: l.memo,
-          taxRate: l.taxRate, taxBase: l.taxBase,
+          taxRate: l.taxRate, taxBase: l.taxBase, taxCode: l.taxCode,
           dimensions: { create: l.dimensions.map((d) => ({ dimensionId: d.dimensionId, kind: d.kind })) },
         },
       });

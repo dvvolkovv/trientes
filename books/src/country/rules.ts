@@ -3,6 +3,7 @@ import { audit, type Actor } from "../audit.js";
 import { setCryptoMethod } from "../core/crypto.js";
 import { checkValue, paramDef, parseParam, parseSource, PARAMS, readNote, readPackValues, valueToText, type Note, type PackEntry, type PackValues, type ParamDef, type ParamValue, type Rate } from "./params.js";
 import { SEED_PACKS } from "./seed.js";
+import { readTaxCodes } from "./tax-codes.js";
 
 // Страновой пакет и свои значения организации (слайс KM). Действует своё значение,
 // иначе подсказка пакета. Подсказку правит платформа (админ), своё — организация.
@@ -165,16 +166,19 @@ export async function seedPacks(db: PrismaClient): Promise<{ created: string[]; 
   for (const s of SEED_PACKS) {
     const values = readPackValues(s.values);
     const pack = await db.countryPack.findUnique({ where: { country: s.country } });
+    const codes = s.taxCodes?.length ? (s.taxCodes as unknown as Prisma.InputJsonValue) : undefined;
     if (!pack) {
-      await db.countryPack.create({ data: { country: s.country, currency: s.currency, checkedOn: s.checkedOn, values: values as Prisma.InputJsonValue, editedKeys: [] } });
+      await db.countryPack.create({ data: { country: s.country, currency: s.currency, checkedOn: s.checkedOn, values: values as Prisma.InputJsonValue, editedKeys: [], taxCodes: codes } });
       out.created.push(s.country); continue;
     }
     if (pack.status === "VERIFIED") { out.kept.push(s.country); continue; }
     const cur = readPackValues(pack.values);
     const merged: PackValues = { ...cur };
     for (const [k, e] of Object.entries(values)) if (!pack.editedKeys.includes(k)) merged[k] = e;
-    if (JSON.stringify(merged) === JSON.stringify(cur)) { out.kept.push(s.country); continue; }
-    await db.countryPack.update({ where: { country: s.country }, data: { values: merged as Prisma.InputJsonValue, checkedOn: s.checkedOn } });
+    // Коды страны (слайс KZ): посев кладёт их, пока их не правили руками.
+    const codesChanged = !!codes && !pack.editedKeys.includes("tax_codes") && JSON.stringify(readTaxCodes(pack.taxCodes)) !== JSON.stringify(readTaxCodes(s.taxCodes));
+    if (JSON.stringify(merged) === JSON.stringify(cur) && !codesChanged) { out.kept.push(s.country); continue; }
+    await db.countryPack.update({ where: { country: s.country }, data: { values: merged as Prisma.InputJsonValue, checkedOn: s.checkedOn, ...(codesChanged ? { taxCodes: codes } : {}) } });
     out.updated.push(s.country);
   }
   return out;

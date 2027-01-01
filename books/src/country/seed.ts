@@ -1,10 +1,11 @@
 import type { PackValues } from "./params.js";
+import type { TaxCode } from "./tax-codes.js";
 
 // Посев страновых пакетов (слайс KM). Это наши подсказки, собранные из официальных
 // источников, — не закон: пакет «не проверен», пока его не подписал консультант страны.
 // Повторный посев не затирает того, что поправили руками (см. seedPacks).
 
-export type SeedPack = { country: string; currency: string; checkedOn: string; values: PackValues };
+export type SeedPack = { country: string; currency: string; checkedOn: string; values: PackValues; taxCodes?: TaxCode[] };
 
 const RIS = (law: string, para: string) => `https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=${law}&Paragraf=${para}`;
 const USTG = "10004873", BAO = "10003940", ESTG = "10004570";
@@ -108,6 +109,22 @@ const AT: SeedPack = {
     rates_source: { value: "ECB euro foreign exchange reference rates", source: "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html" },
   },
 };
+
+// Налоговые коды Австрии (слайс KZ, сверено 01.01.2027 по UStG 1994 на RIS). Графы UVA к
+// кодам привяжет шаблон декларации — здесь только что это за оборот.
+const UST_GF = "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10004873";
+AT.taxCodes = [
+  { code: "N20", kind: "STANDARD", direction: "BOTH", rate: 20, source: RIS(USTG, "10"), name: { en: "Standard rate 20 %", ru: "Основная ставка 20 %", de: "Normalsteuersatz 20 %" } },
+  { code: "R13", kind: "REDUCED", direction: "BOTH", rate: 13, source: RIS(USTG, "10"), name: { en: "Reduced rate 13 %", ru: "Пониженная ставка 13 %", de: "Ermäßigter Steuersatz 13 %" } },
+  { code: "R10", kind: "REDUCED", direction: "BOTH", rate: 10, source: RIS(USTG, "10"), name: { en: "Reduced rate 10 %", ru: "Пониженная ставка 10 %", de: "Ermäßigter Steuersatz 10 %" } },
+  { code: "R4_9", kind: "REDUCED", direction: "BOTH", rate: 4.9, from: "2026-07-01", source: RIS(USTG, "10"), name: { en: "Basic foods 4.9 %", ru: "Основные продукты 4,9 %", de: "Grundnahrungsmittel 4,9 %" } },
+  { code: "Z0", kind: "ZERO", direction: "BOTH", rate: 0, source: RIS(USTG, "28"), name: { en: "Zero rate (solar installations)", ru: "Нулевая ставка (солнечные установки)", de: "Nullsteuersatz (Photovoltaik)" } },
+  { code: "EX", kind: "EXEMPT", direction: "BOTH", rate: null, source: RIS(USTG, "6"), name: { en: "Exempt (§ 6 UStG)", ru: "Освобождено (§ 6 UStG)", de: "Steuerfrei (§ 6 UStG)" } },
+  { code: "EXP", kind: "EXPORT", direction: "OUTPUT", rate: null, source: RIS(USTG, "7"), name: { en: "Export supply", ru: "Вывоз за пределы ЕС", de: "Ausfuhrlieferung" } },
+  { code: "IG", kind: "INTRA_EU_SUPPLY", direction: "OUTPUT", rate: null, source: UST_GF, name: { en: "Intra-EU supply (Art. 7 BMR)", ru: "Поставка в другую страну ЕС (ст. 7 BMR)", de: "Innergemeinschaftliche Lieferung" } },
+  { code: "IE20", kind: "INTRA_EU_ACQUISITION", direction: "INPUT", rate: 20, source: UST_GF, name: { en: "Intra-EU acquisition 20 % (Art. 1 BMR)", ru: "Приобретение в ЕС 20 % (ст. 1 BMR)", de: "Innergemeinschaftlicher Erwerb 20 %" } },
+  { code: "RC20", kind: "REVERSE_CHARGE", direction: "INPUT", rate: 20, source: RIS(USTG, "19"), name: { en: "Reverse charge 20 % (§ 19 UStG)", ru: "Обратное начисление 20 % (§ 19 UStG)", de: "Reverse Charge 20 % (§ 19 UStG)" } },
+];
 
 // Германия (слайс KW, сверено 01.01.2027 по gesetze-im-internet.de, BMF и DIHK).
 const GII = (law: string, para: string) => `https://www.gesetze-im-internet.de/${law}/__${para}.html`;
@@ -228,6 +245,18 @@ const DE: SeedPack = {
 
 // Остальные страны пока несут только ставки налога (копия реестра сайта
 // `src/lib/tax/vat.ts`, сверено 05.12.2026). Дальше — по стране за раз, как Австрия.
+// Налоговые коды Германии (слайс KZ, сверено 01.01.2027 по UStG на gesetze-im-internet.de).
+DE.taxCodes = [
+  { code: "S19", kind: "STANDARD", direction: "BOTH", rate: 19, source: GII("ustg_1980", "12"), name: { en: "Standard rate 19 %", ru: "Основная ставка 19 %", de: "Regelsteuersatz 19 %" } },
+  { code: "R7", kind: "REDUCED", direction: "BOTH", rate: 7, source: GII("ustg_1980", "12"), name: { en: "Reduced rate 7 %", ru: "Пониженная ставка 7 %", de: "Ermäßigter Steuersatz 7 %" } },
+  { code: "Z0", kind: "ZERO", direction: "BOTH", rate: 0, source: GII("ustg_1980", "12"), name: { en: "Zero rate (solar installations)", ru: "Нулевая ставка (солнечные установки)", de: "Nullsteuersatz (Photovoltaik)" } },
+  { code: "EX", kind: "EXEMPT", direction: "BOTH", rate: null, source: GII("ustg_1980", "4"), name: { en: "Exempt (§ 4 UStG)", ru: "Освобождено (§ 4 UStG)", de: "Steuerfrei (§ 4 UStG)" } },
+  { code: "EXP", kind: "EXPORT", direction: "OUTPUT", rate: null, source: GII("ustg_1980", "6"), name: { en: "Export supply (§ 6 UStG)", ru: "Вывоз за пределы ЕС (§ 6 UStG)", de: "Ausfuhrlieferung (§ 6 UStG)" } },
+  { code: "IG", kind: "INTRA_EU_SUPPLY", direction: "OUTPUT", rate: null, source: GII("ustg_1980", "6a"), name: { en: "Intra-EU supply (§ 6a UStG)", ru: "Поставка в другую страну ЕС (§ 6a UStG)", de: "Innergemeinschaftliche Lieferung (§ 6a UStG)" } },
+  { code: "IE19", kind: "INTRA_EU_ACQUISITION", direction: "INPUT", rate: 19, source: GII("ustg_1980", "1a"), name: { en: "Intra-EU acquisition 19 % (§ 1a UStG)", ru: "Приобретение в ЕС 19 % (§ 1a UStG)", de: "Innergemeinschaftlicher Erwerb 19 %" } },
+  { code: "RC19", kind: "REVERSE_CHARGE", direction: "INPUT", rate: 19, source: GII("ustg_1980", "13b"), name: { en: "Reverse charge 19 % (§ 13b UStG)", ru: "Обратное начисление 19 % (§ 13b UStG)", de: "Steuerschuldnerschaft des Leistungsempfängers 19 %" } },
+];
+
 const RATES: Record<string, { cur: string; rates: number[] }> = {
   BE: { cur: "EUR", rates: [21, 12, 6, 0] }, BG: { cur: "EUR", rates: [20, 9, 0] }, CH: { cur: "CHF", rates: [8.1, 3.8, 2.6, 0] },
   CY: { cur: "EUR", rates: [19, 9, 5, 0] }, CZ: { cur: "CZK", rates: [21, 12, 0] },

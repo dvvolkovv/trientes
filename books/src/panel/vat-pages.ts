@@ -1,6 +1,8 @@
 import type { FastifyInstance } from "fastify";
 import type { Dec } from "../core/money.js";
 import { fiatDecimals } from "../core/units.js";
+import { readTaxCodeBook } from "../country/tax-code-book.js";
+import { codeName } from "../country/tax-codes.js";
 import { readVatReport, vatFiling } from "../core/vat.js";
 import { parseVatPeriod, periodOf, prevPeriod, recentPeriods, type VatPeriod, type VatPeriodKind, type VatRateRow } from "../core/vat-rules.js";
 import { formatAmount, panelLocale, ymd } from "./format.js";
@@ -29,7 +31,8 @@ export function registerVatPages(app: FastifyInstance, d: PeriodPageDeps) {
     // По умолчанию — последний завершившийся период: его и декларируют.
     const asked = parseVatPeriod(req.query.p);
     const period: VatPeriod = asked ?? prevPeriod(periodOf(kind, today));
-    const r = await readVatReport(db, s.tenant, period, L);
+    const [r, codeBook] = await Promise.all([readVatReport(db, s.tenant, period, L), readTaxCodeBook(db, s.tenant)]);
+    const nameOf = (code: string) => { const c = codeBook.codes.find((x) => x.code === code); return c ? codeName(c, L) : ""; };
     const label = (p: VatPeriod) => p.kind === "month" ? p.key : p.kind === "quarter" ? p.key.replace("-Q", " · Q") : p.key;
     const options = recentPeriods(period.kind, today, 12);
     if (!options.some((o) => o.key === period.key)) options.push(period);
@@ -60,6 +63,12 @@ ${table(r.summary.output, r.summary.outputTax, "vat_output_total")}
 <h2>${t(L, "vat_input_h")}</h2>
 ${table(r.summary.input, r.summary.inputTax, "vat_input_total")}
 ${unknown ? h`<p class="muted">${t(L, "vat_unknown_hint")}</p>` : ""}
+<h2>${t(L, "vat_codes_h")}</h2>
+${r.summary.codes.length ? h`<div class="scroll"><table><thead><tr><th>${t(L, "vat_col_code")}</th><th>${t(L, "vat_col_dir")}</th><th class="n">${t(L, "vat_col_base")}</th><th class="n">${t(L, "vat_col_tax")}</th></tr></thead><tbody>
+${r.summary.codes.map((c) => h`<tr><td><span class="mono">${c.code}</span> ${nameOf(c.code)}</td><td>${t(L, c.direction === "output" ? "vat_dir_output" : "vat_dir_input")}</td><td class="n">${amt(c.base)}</td><td class="n">${amt(c.tax)}</td></tr>`)}
+</tbody></table></div>` : h`<p class="muted">${t(L, "vat_codes_none")}</p>`}
+${r.summary.uncoded ? h`<p class="bad">${t(L, "vat_uncoded", { n: String(r.summary.uncoded) })}</p>` : ""}
+<p class="muted"><a href="${path("tax-codes")}">${t(L, "nav_tax_codes")}</a> · ${t(L, "vat_codes_hint")}</p>
 <div class="card"><dl class="z">
 <dt>${t(L, "vat_settled", { n: String(r.summary.settlementEntries) })}</dt><dd>${amt(r.summary.settled)}</dd>
 <dt>${t(L, "vat_balance_end", { d: period.to })}</dt><dd>${amt(r.balanceEnd)}</dd>
