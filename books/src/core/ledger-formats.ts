@@ -358,3 +358,31 @@ export function parseRequisites(input: Record<string, unknown>): { ok: true; val
   }
   return { ok: true, value: out };
 }
+
+export const REQUISITE_KEYS = Object.keys(REQ_MAX) as (keyof Requisites)[];
+
+/**
+ * Реквизиты от источника (слайс KT). Источник — Trientes, где реквизиты проверяет
+ * модератор (BV), — пишет поле, если оно пустое или записано им же; поле, которое
+ * организация правила в панели, он не трогает. Пустое значение от источника стирает
+ * только своё поле. Не переданное поле не меняется.
+ */
+export function mergeSourceRequisites(current: Requisites, fromSource: readonly string[], incoming: Partial<Requisites>): { value: Requisites; fromSource: string[]; changed: (keyof Requisites)[] } {
+  const value = { ...current };
+  const mine = new Set(fromSource);
+  const changed: (keyof Requisites)[] = [];
+  for (const k of REQUISITE_KEYS) {
+    if (!(k in incoming)) continue;
+    const v = incoming[k] ?? null;
+    const owned = mine.has(k) || current[k] === null;
+    if (!owned) continue;
+    if (v === null) {
+      if (mine.has(k) && current[k] !== null) { value[k] = null; changed.push(k); }
+      mine.delete(k);
+      continue;
+    }
+    if (current[k] !== v) { value[k] = v; changed.push(k); }
+    mine.add(k);
+  }
+  return { value, fromSource: REQUISITE_KEYS.filter((k) => mine.has(k)), changed };
+}

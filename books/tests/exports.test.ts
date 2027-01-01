@@ -93,3 +93,20 @@ describe("файлы", () => {
     expect(f).toMatchObject({ transactions: 1, lines: 3 });
   });
 });
+
+import { mergeSourceRequisites } from "../src/core/ledger-formats.js";
+
+describe("реквизиты от источника (слайс KT)", () => {
+  const empty = { legalName: null, registrationNumber: null, taxNumber: null, street: null, city: null, postalCode: null };
+  it("пишет пустые и свои поля, чужую правку не трогает, пустое стирает только своё", () => {
+    const a = mergeSourceRequisites(empty, [], { legalName: "Café GmbH", taxNumber: "ATU1", city: "Wien" });
+    expect(a.changed).toEqual(["legalName", "taxNumber", "city"]);
+    expect(a.fromSource).toEqual(["legalName", "taxNumber", "city"]);
+    // Организация поправила город в панели — он уже не источника.
+    const own = { ...a.value, city: "Vienna" };
+    const b = mergeSourceRequisites(own, ["legalName", "taxNumber"], { legalName: "Café Neu GmbH", taxNumber: null, city: "Wien" });
+    expect(b.value).toMatchObject({ legalName: "Café Neu GmbH", taxNumber: null, city: "Vienna" });
+    expect(b.fromSource).toEqual(["legalName"]);
+    expect(mergeSourceRequisites(b.value, b.fromSource, { legalName: "Café Neu GmbH" }).changed).toEqual([]);
+  });
+});

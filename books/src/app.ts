@@ -1,3 +1,4 @@
+import { applySourceRequisites, saveRequisites, tenantRequisites } from "./core/ledger-exports.js";
 import Fastify, { type FastifyReply, type FastifyRequest } from "fastify";
 import type { PrismaClient, ApiKey, Tenant } from "@prisma/client";
 import { z } from "zod";
@@ -231,6 +232,20 @@ export function buildApp({ db, adminKey, publicBase = "/books", chainFetch }: Ap
   app.get("/v1/me", async (req, reply) => {
     const ctx = await tenantCtx(req, reply); if (!ctx) return;
     return { ok: true, tenant: tenantView(ctx.tenant) };
+  });
+
+  /**
+   * Реквизиты организации (слайс KT). Ключ платформы — это источник (Trientes): пишет только
+   * пустые поля и свои; ключ организации правит как панель — своё сильнее источника.
+   */
+  app.put("/v1/me/requisites", async (req, reply) => {
+    const ctx = await tenantCtx(req, reply); if (!ctx) return;
+    const body = (req.body && typeof req.body === "object" ? req.body : {}) as Record<string, unknown>;
+    const fromSource = ctx.actor.kind === "PLATFORM_KEY";
+    const r = fromSource ? await applySourceRequisites(db, ctx.tenant, ctx.actor, body) : await saveRequisites(db, ctx.tenant, ctx.actor, body);
+    if (!r.ok) return fail(reply, 400, r.code, { field: r.field });
+    const t = await db.tenant.findUniqueOrThrow({ where: { id: ctx.tenant.id } });
+    return { ok: true, changed: "changed" in r ? r.changed : undefined, requisites: tenantRequisites(t), from_source: t.requisitesFromSource };
   });
 
   app.patch("/v1/me/settings", async (req, reply) => {

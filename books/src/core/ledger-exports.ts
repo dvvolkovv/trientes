@@ -2,7 +2,7 @@ import type { PrismaClient, Tenant } from "@prisma/client";
 import { audit, type Actor } from "../audit.js";
 import { Dec } from "./money.js";
 import {
-  DATEV_HINTS, parseRequisites, parseSettings, readSettings,
+  DATEV_HINTS, mergeSourceRequisites, parseRequisites, REQUISITE_KEYS, parseSettings, readSettings,
   type DatevSettings, type ExpEntry, type ExportSettings, type Requisites, type Target,
 } from "./ledger-formats.js";
 
@@ -77,9 +77,27 @@ export async function saveExportSettings(
 export async function saveRequisites(db: PrismaClient, tenant: Tenant, actor: Actor, input: Record<string, unknown>, byName?: string | null) {
   const p = parseRequisites(input);
   if (!p.ok) return { ok: false as const, code: p.reason, field: p.field };
-  await db.tenant.update({ where: { id: tenant.id }, data: p.value });
+  // Своя правка сильнее источника: изменённое поле источник больше не обновляет.
+  const cur = tenantRequisites(tenant);
+  const fromSource = tenant.requisitesFromSource.filter((k) => cur[k as keyof Requisites] === p.value[k as keyof Requisites]);
+  await db.tenant.update({ where: { id: tenant.id }, data: { ...p.value, requisitesFromSource: fromSource } });
   await audit(db, actor, "REQUISITES_SET", tenant.id, { name: byName ?? undefined });
   return { ok: true as const };
+}
+
+/** Реквизиты от источника (Trientes): только пустые поля и поля, записанные им же. */
+export async function applySourceRequisites(db: PrismaClient, tenant: Tenant, actor: Actor, input: Record<string, unknown>) {
+  const present = Object.fromEntries(REQUISITE_KEYS.filter((k) => k in input).map((k) => [k, input[k] ?? ""]));
+  const p = parseRequisites(present);
+  if (!p.ok) return { ok: false as const, code: p.reason, field: p.field };
+  const incoming = Object.fromEntries(REQUISITE_KEYS.filter((k) => k in input).map((k) => [k, p.value[k]])) as Partial<Requisites>;
+  const m = mergeSourceRequisites(tenantRequisites(tenant), tenant.requisitesFromSource, incoming);
+  const same = m.fromSource.join() === tenant.requisitesFromSource.join();
+  if (m.changed.length || !same) {
+    await db.tenant.update({ where: { id: tenant.id }, data: { ...m.value, requisitesFromSource: m.fromSource } });
+  }
+  if (m.changed.length) await audit(db, actor, "REQUISITES_FROM_SOURCE", tenant.id, { fields: m.changed });
+  return { ok: true as const, changed: m.changed, requisites: m.value, fromSource: m.fromSource };
 }
 
 export type { ExportSettings };

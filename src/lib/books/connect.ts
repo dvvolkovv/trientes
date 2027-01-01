@@ -9,7 +9,7 @@
  */
 import { prisma } from "@/lib/prisma";
 import { booksConfigured } from "@/lib/books/client";
-import { ensureTenant } from "@/lib/books/sync";
+import { BOOKS_COMPANY_SELECT, ensureTenant } from "@/lib/books/sync";
 
 export type BooksConnectResult =
   | { ok: true; tenantId: string; created: boolean }
@@ -19,10 +19,7 @@ export async function connectCompanyToBooks(companyId: string, locale: string): 
   if (!booksConfigured()) return { ok: false, reason: "not_configured" };
   const c = await prisma.company.findUnique({
     where: { id: companyId },
-    select: {
-      id: true, displayName: true, countryCode: true, accountingCurrency: true, activities: true,
-      moduleOverrides: true, kybStatus: true, booksTenantId: true,
-    },
+    select: { ...BOOKS_COMPANY_SELECT, booksTenantId: true },
   });
   if (!c) return { ok: false, reason: "not_found" };
   const t = await ensureTenant(c, locale === "ru" ? "ru" : "en");

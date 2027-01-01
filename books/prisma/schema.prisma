@@ -80,6 +80,9 @@ model Tenant {
   street             String?
   city               String?
   postalCode         String?
+  /// Поля реквизитов, которые последним записал источник (Trientes): их он вправе обновлять.
+  /// Правка в панели убирает поле отсюда — своё значение организации сильнее (слайс KT).
+  requisitesFromSource String[] @default([])
   billingInvoices    BillingInvoice[]
   createdAt          DateTime         @default(now())
   updatedAt          DateTime         @updatedAt

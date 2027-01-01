@@ -22,7 +22,7 @@ import type { JournalDoc, AccountTotal } from "@/lib/accounting/journal";
 import type { LedgerAccount } from "@/lib/accounting/accounts";
 import { booksCall, booksConfigured } from "@/lib/books/client";
 import {
-  booksProfiles, coinsOf, COIN_DECIMALS, mapDoc, needsBank, reconcile, type MapSkip, type ReconcileDiff,
+  booksProfiles, requisitesOf, coinsOf, COIN_DECIMALS, mapDoc, needsBank, reconcile, type MapSkip, type ReconcileDiff,
 } from "@/lib/books/map";
 
 export type CompanySyncResult = {
@@ -70,7 +70,22 @@ export type BooksCompany = {
   activities: string[];
   moduleOverrides: unknown;
   kybStatus: string | null;
+  /** Реквизиты карточки (BV): уходят в сервис, и там их правка организацией сильнее. */
+  legalName?: string | null;
+  registrationNumber?: string | null;
+  taxNumber?: string | null;
+  street?: string | null;
+  houseNumber?: string | null;
+  postalCode?: string | null;
+  city?: string | null;
 };
+
+/** Одна выборка предприятия на перенос и на подключение. */
+export const BOOKS_COMPANY_SELECT = {
+  id: true, displayName: true, countryCode: true, accountingCurrency: true, activities: true,
+  moduleOverrides: true, kybStatus: true,
+  legalName: true, registrationNumber: true, taxNumber: true, street: true, houseNumber: true, postalCode: true, city: true,
+} as const;
 
 export async function ensureTenant(c: BooksCompany, locale: string): Promise<{ id: string; base: string | null; locale: string } | { error: string }> {
   const r = await booksCall("POST", "/v1/tenants", {
@@ -85,6 +100,11 @@ export async function ensureTenant(c: BooksCompany, locale: string): Promise<{ i
   });
   const t = r.body.tenant as { id: string; base_currency: string | null; locale: string } | undefined;
   if (!t) return { error: String(r.body.code ?? `http_${r.status}`) };
+  // Реквизиты — каждый раз: сервис сам решает, какие поля ещё наши (слайс KT), и повтор
+  // без изменений ничего не пишет. Сбой реквизитов перенос не роняет.
+  if (c.legalName !== undefined) {
+    await booksCall("PUT", "/v1/me/requisites", { tenant: t.id, body: requisitesOf(c) }).catch(() => null);
+  }
   // Язык организации закреплён в сервисе: описание проводки входит в её отпечаток, и
   // язык владельца, сменённый завтра, не должен делать вчерашние документы «другими».
   if (t.base_currency === c.accountingCurrency) return { id: t.id, base: t.base_currency, locale: t.locale };
@@ -126,8 +146,7 @@ export async function syncCompanyToBooks(companyId: string, now = new Date()): P
   const c = await prisma.company.findUnique({
     where: { id: companyId },
     select: {
-      id: true, displayName: true, countryCode: true, accountingCurrency: true, activities: true,
-      moduleOverrides: true, kybStatus: true,
+      ...BOOKS_COMPANY_SELECT,
       members: { where: { role: "OWNER" }, take: 1, select: { user: { select: { preferredLocale: true } } } },
     },
   });

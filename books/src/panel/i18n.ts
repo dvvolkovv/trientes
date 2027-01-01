@@ -666,6 +666,8 @@ const EN = {
   err_tax_rate_pair: "A tax line needs both the rate and the taxable amount.",
   err_tax_rate_value_invalid: "Enter the tax rate as a number from 0 to 100.",
   err_tax_base_invalid: "Enter the taxable amount as a number.",
+  exp_req_from_trientes: "from Trientes",
+  exp_req_source_hint: "Fields marked “from Trientes” follow the company card on Trientes, where they are checked by a moderator. Change one here and it stays yours — Trientes will no longer update it.",
 } as const;
 
 export type PanelKey = keyof typeof EN;
@@ -1333,6 +1335,8 @@ const RU: Record<PanelKey, string> = {
   err_tax_rate_pair: "У строки налога нужны и ставка, и облагаемая база.",
   err_tax_rate_value_invalid: "Укажите ставку налога числом от 0 до 100.",
   err_tax_base_invalid: "Укажите облагаемую базу числом.",
+  exp_req_from_trientes: "из Trientes",
+  exp_req_source_hint: "Поля с пометкой «из Trientes» следуют за карточкой предприятия на Trientes, где их проверяет модератор. Поправите поле здесь — оно станет вашим, и Trientes больше его не обновит.",
 };
 
 export function t(locale: PanelLocale, key: PanelKey, vars: Record<string, string | number> = {}): string {
@@ -1366,6 +1370,7 @@ const ACTION: Record<string, { en: string; ru: string }> = {
   PANEL_EXPORTED: { en: "Exported a file", ru: "Выгрузил файл" },
   EXPORT_SETTINGS_SET: { en: "Export settings changed", ru: "Изменены настройки выгрузки" },
   REQUISITES_SET: { en: "Company details changed", ru: "Изменены реквизиты организации" },
+  REQUISITES_FROM_SOURCE: { en: "Company details updated from Trientes", ru: "Реквизиты обновлены из Trientes" },
   CASH_DESK_CREATED: { en: "Cash desk created", ru: "Заведена касса" },
   CASH_SHIFT_OPENED: { en: "Shift opened", ru: "Открыта смена" },
   CASH_SHIFT_CLOSED: { en: "Shift closed (Z-report)", ru: "Закрыта смена (Z-отчёт)" },

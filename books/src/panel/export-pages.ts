@@ -109,11 +109,13 @@ ${accountFields(L, fieldCodes(target), names, set?.accounts ?? {})}
       const b = saftBlock({ country: tenant.country, req: req0, baseCurrency: tenant.baseCurrency, entries });
       return b ? blockText(L, b, names) : h`<p><a class="btn" href="${path(`exports/saft.xml?${q}`)}">${t(L, "exp_download", { f: "SAF-T" })}</a></p>`;
     })();
-    const reqField = (k: keyof typeof req0, key: PanelKey) => h`<label>${t(L, key)}<input name="${k}" value="${req0[k] ?? ""}" maxlength="200"></label>`;
+    const fromSrc = new Set(tenant.requisitesFromSource);
+    const reqField = (k: keyof typeof req0, key: PanelKey) => h`<label>${t(L, key)}${fromSrc.has(k) ? h` <span class="muted">· ${t(L, "exp_req_from_trientes")}</span>` : ""}<input name="${k}" value="${req0[k] ?? ""}" maxlength="200"></label>`;
     const saftForm = h`<details${req0.registrationNumber || req0.taxNumber ? "" : raw(" open")}><summary>${t(L, "exp_requisites")}</summary>
 <form method="post" action="${path(`exports/requisites?${q}`)}">${csrfField(s)}<div class="row">
 ${reqField("legalName", "exp_req_legal")}${reqField("registrationNumber", "exp_req_reg")}${reqField("taxNumber", "exp_req_tax")}
 ${reqField("street", "exp_req_street")}${reqField("postalCode", "exp_req_postal")}${reqField("city", "exp_req_city")}</div>
+${fromSrc.size ? h`<p class="muted">${t(L, "exp_req_source_hint")}</p>` : ""}
 <p><button type="submit">${t(L, "exp_save")}</button></p></form></details>`;
 
     const body = h`${err}${periodForm}

@@ -195,6 +195,23 @@ export function taxLines(line: BooksLine, rates: readonly { percent: number; bas
   }));
 }
 
+/**
+ * Реквизиты карточки предприятия → реквизиты организации в сервисе (слайс KT). Улица и
+ * дом — одной строкой, как их пишут на конверте. Пустое — пустое: источник стирает только
+ * своё поле, а своё организации не тронет.
+ */
+export function requisitesOf(c: {
+  legalName?: string | null; registrationNumber?: string | null; taxNumber?: string | null;
+  street?: string | null; houseNumber?: string | null; postalCode?: string | null; city?: string | null;
+}) {
+  const v = (x: string | null | undefined) => x?.trim() || null;
+  const street = [v(c.street), v(c.houseNumber)].filter(Boolean).join(" ") || null;
+  return {
+    legalName: v(c.legalName), registrationNumber: v(c.registrationNumber), taxNumber: v(c.taxNumber),
+    street, postalCode: v(c.postalCode), city: v(c.city),
+  };
+}
+
 export type TbRow = { system_key: string | null; debit: string; credit: string };
 export type ReconcileDiff = { key: string; journal: number; books: number };
 
