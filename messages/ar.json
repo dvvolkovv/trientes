@@ -15034,6 +15034,25 @@
     "bookkeeping": {
       "SIMPLE": "محاسبة بسيطة",
       "DOUBLE": "محاسبة القيد المزدوج"
+    },
+    "books": {
+      "title": "Trientes Books",
+      "lastClosed": "مغلقة حتى {month}",
+      "neverClosed": "لا يوجد أي شهر مغلق بعد",
+      "openMonths": "أشهر بحاجة للإغلاق: {count}",
+      "allClosed": "جميع الأشهر المنتهية مغلَقة",
+      "blocking": "لا يزال مفتوحًا في {month}: {items}",
+      "item": {
+        "open_shifts": "الورديات المفتوحة {n}",
+        "bank_open": "العمليات البنكية غير المتطابقة {n}",
+        "draft_invoices": "مسودات الفواتير {n}",
+        "depreciation_due": "الاستهلاك المستحق {n}",
+        "crypto_due": "نتيجة العملات المشفرة {n}"
+      },
+      "notEntered": "افتحوا اللوحة مرة واحدة — بعدها ستظهر حالتها هنا.",
+      "silent": "لم يستجب Trientes Books — لم يتم عرض الحالة.",
+      "open": "افتحوا في Trientes Books",
+      "nothingYet": "لا يوجد ما يمكن إقفاله بعد: لا توجد قيود في الأشهر المنتهية"
     }
   },
   "gift": {

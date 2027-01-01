@@ -18,6 +18,7 @@ import { billingOf, registerBilling } from "./billing-routes.js";
 import { limitsOf } from "./billing.js";
 import { seatVerdict } from "./core/panel-users.js";
 import { packCryptoMethod } from "./country/rules.js";
+import { advisorClientJson, advisorClients } from "./core/advisor.js";
 import { PANEL_LINK_TTL_MS, newPanelToken, panelHash, registerPanel } from "./panel/routes.js";
 import {
   createTenantBody, keyBody, panelLinkBody, reasonBody, settingsBody, zodCode,
@@ -30,6 +31,8 @@ export type AppDeps = {
   publicBase?: string;
   /** Чтение узлов для сверки с цепью; тесты подставляют свой. */
   chainFetch?: Fetcher;
+  /** Вход через источник к организации по её номеру (слайс LB): источник → шаблон адреса. */
+  sourceEntry?: Record<string, string>;
 };
 
 type Ctx = { key: ApiKey; actor: Actor };
@@ -57,7 +60,7 @@ export function tenantView(t: Tenant) {
   };
 }
 
-export function buildApp({ db, adminKey, publicBase = "/books", chainFetch }: AppDeps) {
+export function buildApp({ db, adminKey, publicBase = "/books", chainFetch, sourceEntry }: AppDeps) {
   const app = Fastify({ logger: false, bodyLimit: 64 * 1024 });
   const base = publicBase.replace(/\/+$/, "");
   // Формы панели (выход) отправляются браузером как urlencoded; тела у них нет смысла
@@ -197,12 +200,25 @@ export function buildApp({ db, adminKey, publicBase = "/books", chainFetch }: Ap
       await tx.panelLink.create({
         data: {
           tenantId: t.id, hash: panelHash(raw), userRef: body.userRef, userName: body.userName,
-          role: body.role, manager: body.manager ?? false, locale: body.locale ?? t.locale, expiresAt: new Date(Date.now() + PANEL_LINK_TTL_MS),
+          role: body.role, manager: body.manager ?? false, advisor: body.advisor ?? false, locale: body.locale ?? t.locale, expiresAt: new Date(Date.now() + PANEL_LINK_TTL_MS),
         },
       });
-      await audit(tx, ctx.actor, "PANEL_LINK_ISSUED", t.id, { userRef: body.userRef, role: body.role, manager: body.manager ?? false });
+      await audit(tx, ctx.actor, "PANEL_LINK_ISSUED", t.id, { userRef: body.userRef, role: body.role, manager: body.manager ?? false, advisor: body.advisor ?? false });
     });
     return reply.code(201).send({ ok: true, path: `${base}/panel/enter?t=${raw}`, expires_in: PANEL_LINK_TTL_MS / 1000 });
+  });
+
+  /**
+   * Клиенты консультанта (слайс LB): организации этого источника, где человек входил
+   * консультантом и не закрыт. Платформа спрашивает ровно о своём человеке — номер записи у
+   * неё; чужой источник видит пустой список, а не «нет такого».
+   */
+  app.get<{ Params: { userRef: string }; Querystring: { locale?: string } }>("/v1/advisors/:userRef/clients", async (req, reply) => {
+    const ctx = await keyCtx(req, reply, "PLATFORM"); if (!ctx) return;
+    const ref = req.params.userRef;
+    if (!ref || ref.length > 100) return fail(reply, 400, "user_ref_invalid");
+    const list = await advisorClients(db, ctx.key.source!, ref, req.query.locale === "ru" ? "ru" : "en");
+    return { ok: true, clients: list.map(advisorClientJson) };
   });
 
   // ── Организация своим ключом ──────────────────────────────────────────────
@@ -271,7 +287,7 @@ export function buildApp({ db, adminKey, publicBase = "/books", chainFetch }: Ap
   registerCrypto(app, { db, tenantCtx, parse, fail });
   registerCountry(app, { db, tenantCtx, parse, fail, adminOk, admin: ADMIN });
   registerChain(app, { db, tenantCtx, parse, fail }, chainFetch);
-  registerPanel(app, { db, base, chainFetch });
+  registerPanel(app, { db, base, chainFetch, sourceEntry });
 
   // ── Админка продаж (наша сторона) ─────────────────────────────────────────
   app.post("/admin/platform-keys", async (req, reply) => {

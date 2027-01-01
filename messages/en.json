@@ -15034,6 +15034,25 @@
     "bookkeeping": {
       "SIMPLE": "simple bookkeeping",
       "DOUBLE": "double-entry bookkeeping"
+    },
+    "books": {
+      "title": "Trientes Books",
+      "lastClosed": "closed up to {month}",
+      "neverClosed": "no month closed yet",
+      "openMonths": "months to close: {count}",
+      "allClosed": "all finished months are closed",
+      "blocking": "Still open in {month}: {items}",
+      "item": {
+        "open_shifts": "open shifts {n}",
+        "bank_open": "unmatched bank lines {n}",
+        "draft_invoices": "invoice drafts {n}",
+        "depreciation_due": "depreciation {n}",
+        "crypto_due": "crypto result {n}"
+      },
+      "notEntered": "Open the panel once — then its state shows here.",
+      "silent": "Trientes Books did not answer — the state is not shown.",
+      "open": "Open in Trientes Books",
+      "nothingYet": "nothing to close yet: no entries in finished months"
     }
   },
   "gift": {

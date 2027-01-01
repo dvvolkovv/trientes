@@ -15034,6 +15034,25 @@
     "bookkeeping": {
       "SIMPLE": "단식부기",
       "DOUBLE": "복식부기"
+    },
+    "books": {
+      "title": "Trientes Books",
+      "lastClosed": "{month}까지 마감됨",
+      "neverClosed": "아직 마감된 월 없음",
+      "openMonths": "마감할 월: {count}",
+      "allClosed": "완료된 월은 모두 마감됨",
+      "blocking": "{month}에 아직 미마감: {items}",
+      "item": {
+        "open_shifts": "미마감 교대 {n}개",
+        "bank_open": "미대사 은행 내역 {n}개",
+        "draft_invoices": "송장 초안 {n}개",
+        "depreciation_due": "감가상각 {n}건",
+        "crypto_due": "암호화폐 손익 {n}건"
+      },
+      "notEntered": "패널을 한 번 열면 — 그 상태가 여기 표시됩니다.",
+      "silent": "Trientes Books에서 응답하지 않아 — 상태가 표시되지 않습니다.",
+      "open": "Trientes Books에서 열기",
+      "nothingYet": "아직 마감할 항목이 없습니다: 종료된 월에 기록이 없습니다"
     }
   },
   "gift": {

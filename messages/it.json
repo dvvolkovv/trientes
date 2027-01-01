@@ -15034,6 +15034,25 @@
     "bookkeeping": {
       "SIMPLE": "contabilità semplificata",
       "DOUBLE": "contabilità in partita doppia"
+    },
+    "books": {
+      "title": "Trientes Books",
+      "lastClosed": "chiuso fino a {month}",
+      "neverClosed": "nessun mese ancora chiuso",
+      "openMonths": "mesi da chiudere: {count}",
+      "allClosed": "tutti i mesi conclusi sono chiusi",
+      "blocking": "Ancora aperto in {month}: {items}",
+      "item": {
+        "open_shifts": "turni aperti {n}",
+        "bank_open": "righe bancarie non abbinate {n}",
+        "draft_invoices": "bozze di fatture {n}",
+        "depreciation_due": "ammortamenti {n}",
+        "crypto_due": "risultato crypto {n}"
+      },
+      "notEntered": "Apri il pannello almeno una volta — poi il suo stato verrà mostrato qui.",
+      "silent": "Trientes Books non ha risposto — lo stato non è mostrato.",
+      "open": "Apri in Trientes Books",
+      "nothingYet": "niente da chiudere per ora: nessuna voce nei mesi conclusi"
     }
   },
   "gift": {

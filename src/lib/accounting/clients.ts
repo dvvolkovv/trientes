@@ -31,6 +31,8 @@ export type AdvisorClientRow = {
   accountingOn: boolean;
   /** Валюта учёта; `null` — итогов журнала нет (HJ), закрыть период нельзя. */
   accountingCurrency: string | null;
+  /** Подключён ли Trientes Books (KG): номер организации в сервисе. */
+  booksTenantId: string | null;
   /** Правит ли консультант настройки этой компании (`tax: EDIT`) или только смотрит. */
   canEdit: boolean;
   /** Срок подачи по НДС и вид учёта из профиля страны; `null` — профиля нет. */
@@ -60,6 +62,7 @@ export async function readAdvisorClients(userId: string, now = new Date()): Prom
           country: true,
           taxRegime: true,
           accountingCurrency: true,
+          booksTenantId: true,
           activities: true,
           createdAt: true,
           moduleOverrides: true,
@@ -101,6 +104,7 @@ export async function readAdvisorClients(userId: string, now = new Date()): Prom
         country: company.countryCode ?? company.country ?? null,
         accountingOn: companyModules(company).modules.includes("accounting"),
         accountingCurrency: company.accountingCurrency,
+        booksTenantId: company.booksTenantId,
         canEdit: can(permissions, "tax", "EDIT"),
         vatFiling: taxView?.vatFiling ?? null,
         bookkeeping: taxView?.bookkeeping ?? null,

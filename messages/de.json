@@ -15034,6 +15034,25 @@
     "bookkeeping": {
       "SIMPLE": "einfache Buchführung",
       "DOUBLE": "doppelte Buchführung"
+    },
+    "books": {
+      "title": "Trientes Books",
+      "lastClosed": "abgeschlossen bis {month}",
+      "neverClosed": "noch kein Monat abgeschlossen",
+      "openMonths": "abzuschließende Monate: {count}",
+      "allClosed": "alle abgeschlossenen Monate sind verbucht",
+      "blocking": "Noch offen in {month}: {items}",
+      "item": {
+        "open_shifts": "offene Schichten {n}",
+        "bank_open": "nicht abgeglichene Bankzeilen {n}",
+        "draft_invoices": "Rechnungsentwürfe {n}",
+        "depreciation_due": "Abschreibungen {n}",
+        "crypto_due": "Kryptoergebnis {n}"
+      },
+      "notEntered": "Öffne das Panel einmal – dann wird sein Status hier angezeigt.",
+      "silent": "Trientes Books hat nicht geantwortet – der Status wird nicht angezeigt.",
+      "open": "In Trientes Books öffnen",
+      "nothingYet": "noch nichts zum Abschließen: keine Einträge in abgeschlossenen Monaten"
     }
   },
   "gift": {

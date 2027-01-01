@@ -43,13 +43,13 @@ export async function seatVerdict(db: Db, tenantId: string, userRef: string, max
 /** Вход по ссылке: человек записывается, права источника освежаются, сеанс получает суженное. */
 export async function recordEntry(
   tx: Prisma.TransactionClient,
-  link: { tenantId: string; userRef: string; userName: string; role: PanelRole; manager: boolean },
+  link: { tenantId: string; userRef: string; userName: string; role: PanelRole; manager: boolean; advisor: boolean },
 ): Promise<PanelUser> {
   const now = new Date();
   return tx.panelUser.upsert({
     where: { tenantId_userRef: { tenantId: link.tenantId, userRef: link.userRef } },
-    create: { tenantId: link.tenantId, userRef: link.userRef, userName: link.userName, platformRole: link.role, manager: link.manager, firstSeenAt: now, lastSeenAt: now },
-    update: { userName: link.userName, platformRole: link.role, manager: link.manager, lastSeenAt: now },
+    create: { tenantId: link.tenantId, userRef: link.userRef, userName: link.userName, platformRole: link.role, manager: link.manager, advisor: link.advisor, firstSeenAt: now, lastSeenAt: now },
+    update: { userName: link.userName, platformRole: link.role, manager: link.manager, advisor: link.advisor, lastSeenAt: now },
   });
 }
 

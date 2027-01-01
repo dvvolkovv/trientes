@@ -18,7 +18,7 @@ export function booksConfigured(): boolean {
 export async function booksCall(
   method: "GET" | "POST" | "PATCH" | "PUT",
   path: string,
-  opts: { tenant?: string; body?: unknown } = {},
+  opts: { tenant?: string; body?: unknown; timeoutMs?: number } = {},
 ): Promise<BooksResponse> {
   const base = process.env.BOOKS_API_URL!.replace(/\/$/, "");
   const headers: Record<string, string> = { authorization: `Bearer ${process.env.BOOKS_PLATFORM_KEY}` };
@@ -28,7 +28,7 @@ export async function booksCall(
     method,
     headers,
     body: opts.body === undefined ? undefined : JSON.stringify(opts.body),
-    signal: AbortSignal.timeout(TIMEOUT_MS),
+    signal: AbortSignal.timeout(opts.timeoutMs ?? TIMEOUT_MS),
   });
   let body: BooksResponse["body"] = {};
   try {

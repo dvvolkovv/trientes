@@ -15034,6 +15034,25 @@
     "bookkeeping": {
       "SIMPLE": "הנהלת חשבונות פשוטה",
       "DOUBLE": "הנהלת חשבונות כפולה"
+    },
+    "books": {
+      "title": "Trientes Books",
+      "lastClosed": "נסגר עד {month}",
+      "neverClosed": "אף חודש לא נסגר עדיין",
+      "openMonths": "חודשים לסגירה: {count}",
+      "allClosed": "כל החודשים שהסתיימו נסגרו",
+      "blocking": "עדיין פתוח ב-{month}: {items}",
+      "item": {
+        "open_shifts": "משמרות פתוחות {n}",
+        "bank_open": "שורות בנק ללא התאמה {n}",
+        "draft_invoices": "טיוטות חשבוניות {n}",
+        "depreciation_due": "פחת {n}",
+        "crypto_due": "תוצאות קריפטו {n}"
+      },
+      "notEntered": "לפתוח את הפאנל פעם אחת — ואז מצבו יוצג כאן.",
+      "silent": "Trientes Books לא הגיב — המצב לא מוצג.",
+      "open": "לפתוח ב-Trientes Books",
+      "nothingYet": "אין עדיין מה לסגור: אין רשומות בחודשים שהסתיימו"
     }
   },
   "gift": {

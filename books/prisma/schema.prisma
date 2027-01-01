@@ -488,6 +488,9 @@ model PanelLink {
   role      PanelRole
   /// Может ли человек управлять доступом других в панели (у источника — владелец).
   manager   Boolean   @default(false)
+  /// Внешний налоговый консультант (слайс LB): у источника — член команды с правом на
+  /// налоги, но не владелец. Видит в панели список своих клиентов.
+  advisor   Boolean   @default(false)
   locale    String
   expiresAt DateTime
   usedAt    DateTime?
@@ -506,6 +509,7 @@ model PanelSession {
   userName  String
   role      PanelRole
   manager   Boolean   @default(false)
+  advisor   Boolean   @default(false)
   locale    String
   expiresAt DateTime
   endedAt   DateTime?
@@ -526,6 +530,8 @@ model PanelUser {
   /// Права, которые источник назвал при последнем входе.
   platformRole PanelRole
   manager      Boolean    @default(false)
+  /// Источник назвал человека консультантом при последнем входе (слайс LB).
+  advisor      Boolean    @default(false)
   roleCap      PanelRole?
   blockedAt    DateTime?
   blockedBy    String?
@@ -534,6 +540,7 @@ model PanelUser {
   lastSeenAt   DateTime   @default(now())
 
   @@unique([tenantId, userRef])
+  @@index([userRef, advisor])
 }
 
 // ── Кассы и смены (шаг 5) ──────────────────────────────────────────────────

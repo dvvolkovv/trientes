@@ -15034,6 +15034,25 @@
     "bookkeeping": {
       "SIMPLE": "簡易簿記",
       "DOUBLE": "複式簿記"
+    },
+    "books": {
+      "title": "Trientes Books",
+      "lastClosed": "{month}まで締め済み",
+      "neverClosed": "まだ一度も月次を締めていません",
+      "openMonths": "未締めの月数: {count}",
+      "allClosed": "すべての確定済み月は締められています",
+      "blocking": "{month}でまだ未処理: {items}",
+      "item": {
+        "open_shifts": "未締めシフト {n}",
+        "bank_open": "未照合の銀行明細行 {n}",
+        "draft_invoices": "請求書ドラフト {n}",
+        "depreciation_due": "減価償却 {n}",
+        "crypto_due": "暗号資産損益 {n}"
+      },
+      "notEntered": "一度パネルを開くと、その状態がここに表示されます。",
+      "silent": "Trientes Books から応答がないため、状態は表示されていません。",
+      "open": "Trientes Books で開く",
+      "nothingYet": "まだ締めるものはありません：完了した月のエントリーがありません"
     }
   },
   "gift": {

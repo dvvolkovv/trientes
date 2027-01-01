@@ -15034,6 +15034,25 @@
     "bookkeeping": {
       "SIMPLE": "простое ведение учёта",
       "DOUBLE": "двойная запись"
+    },
+    "books": {
+      "title": "Trientes Books",
+      "lastClosed": "закрыто по {month}",
+      "neverClosed": "ни один месяц ещё не закрыт",
+      "openMonths": "к закрытию месяцев: {count}",
+      "allClosed": "все завершившиеся месяцы закрыты",
+      "blocking": "Открыто в {month}: {items}",
+      "item": {
+        "open_shifts": "открытые смены {n}",
+        "bank_open": "неразнесённые строки выписки {n}",
+        "draft_invoices": "черновики счетов {n}",
+        "depreciation_due": "амортизация {n}",
+        "crypto_due": "результат по криптовалюте {n}"
+      },
+      "notEntered": "Откройте панель один раз — после этого её состояние будет показываться здесь.",
+      "silent": "Trientes Books не ответил — состояние не отображается.",
+      "open": "Открыть в Trientes Books",
+      "nothingYet": "пока нечего закрывать: нет проводок в завершённых месяцах"
     }
   },
   "gift": {

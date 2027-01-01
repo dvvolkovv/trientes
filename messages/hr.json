@@ -15034,6 +15034,25 @@
     "bookkeeping": {
       "SIMPLE": "jednostavno knjigovodstvo",
       "DOUBLE": "dvojno knjigovodstvo"
+    },
+    "books": {
+      "title": "Trientes Books",
+      "lastClosed": "zatvoreno zaključno s {month}",
+      "neverClosed": "još nijedan mjesec nije zatvoren",
+      "openMonths": "mjeseci za zatvaranje: {count}",
+      "allClosed": "svi završeni mjeseci su zatvoreni",
+      "blocking": "Još je otvoreno u {month}: {items}",
+      "item": {
+        "open_shifts": "otvorene smjene {n}",
+        "bank_open": "nepodudane stavke na računu {n}",
+        "draft_invoices": "nacrti računa {n}",
+        "depreciation_due": "amortizacija {n}",
+        "crypto_due": "rezultat za kripto {n}"
+      },
+      "notEntered": "Otvorite ploču jednom — tada će se njezino stanje prikazivati ovdje.",
+      "silent": "Trientes Books nije odgovorio — stanje nije prikazano.",
+      "open": "Otvoriti u Trientes Books",
+      "nothingYet": "još ništa za zatvoriti: nema unosa u završenim mjesecima"
     }
   },
   "gift": {

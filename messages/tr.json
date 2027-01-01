@@ -15034,6 +15034,25 @@
     "bookkeeping": {
       "SIMPLE": "basit muhasebe",
       "DOUBLE": "çift taraflı muhasebe"
+    },
+    "books": {
+      "title": "Trientes Books",
+      "lastClosed": "{month} ayına kadar kapatıldı",
+      "neverClosed": "henüz hiçbir ay kapatılmadı",
+      "openMonths": "kapatılacak aylar: {count}",
+      "allClosed": "tamamlanmış tüm aylar kapatıldı",
+      "blocking": "{month} ayında hâlâ açık: {items}",
+      "item": {
+        "open_shifts": "açık vardiyalar {n}",
+        "bank_open": "eşleşmemiş banka satırları {n}",
+        "draft_invoices": "fatura taslakları {n}",
+        "depreciation_due": "amortisman {n}",
+        "crypto_due": "kripto sonuç {n}"
+      },
+      "notEntered": "Paneli bir kez açın — sonra durumu burada gösterilir.",
+      "silent": "Trientes Books yanıt vermedi — durum gösterilmiyor.",
+      "open": "Trientes Books’ta aç",
+      "nothingYet": "kapatılacak bir şey yok: tamamlanmış aylarda kayıt yok"
     }
   },
   "gift": {

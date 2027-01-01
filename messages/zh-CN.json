@@ -15034,6 +15034,25 @@
     "bookkeeping": {
       "SIMPLE": "简易记账",
       "DOUBLE": "复式记账"
+    },
+    "books": {
+      "title": "Trientes 账簿",
+      "lastClosed": "已结至 {month}",
+      "neverClosed": "尚未结账的月份",
+      "openMonths": "待结月份：{count}",
+      "allClosed": "所有已完成月份均已结账",
+      "blocking": "{month} 中仍未完成：{items}",
+      "item": {
+        "open_shifts": "未结束的班次 {n}",
+        "bank_open": "未匹配的银行流水 {n}",
+        "draft_invoices": "发票草稿 {n}",
+        "depreciation_due": "折旧 {n}",
+        "crypto_due": "加密货币结果 {n}"
+      },
+      "notEntered": "先打开一次面板——然后其状态会在此显示。",
+      "silent": "Trientes 账簿未响应——状态未显示。",
+      "open": "在 Trientes 账簿中打开",
+      "nothingYet": "暂无可结算内容：已完成月份中没有记录"
     }
   },
   "gift": {

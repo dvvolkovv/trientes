@@ -5,7 +5,13 @@ const { makeDb } = await import("./db.js");
 
 const port = Number(process.env.PORT ?? 3300);
 const db = makeDb();
-const app = buildApp({ db, adminKey: process.env.BOOKS_ADMIN_KEY, publicBase: process.env.BOOKS_PUBLIC_BASE ?? "/books" });
+// Вход к клиенту через источник (слайс LB): BOOKS_SOURCE_ENTRY_<ИСТОЧНИК>=https://…/{externalId}?lang={locale}
+const sourceEntry = Object.fromEntries(
+  Object.entries(process.env)
+    .filter(([k, v]) => k.startsWith("BOOKS_SOURCE_ENTRY_") && v && /^https:\/\//.test(v))
+    .map(([k, v]) => [k.slice("BOOKS_SOURCE_ENTRY_".length).toLowerCase(), v!]),
+);
+const app = buildApp({ db, adminKey: process.env.BOOKS_ADMIN_KEY, publicBase: process.env.BOOKS_PUBLIC_BASE ?? "/books", sourceEntry });
 // Только на localhost: наружу смотрит nginx.
 await app.listen({ host: "127.0.0.1", port });
 console.log(`[books] listening on 127.0.0.1:${port}`);

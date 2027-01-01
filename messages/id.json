@@ -15034,6 +15034,25 @@
     "bookkeeping": {
       "SIMPLE": "pembukuan sederhana",
       "DOUBLE": "pembukuan berpasangan"
+    },
+    "books": {
+      "title": "Trientes Books",
+      "lastClosed": "ditutup sampai {month}",
+      "neverClosed": "belum ada bulan yang ditutup",
+      "openMonths": "bulan yang perlu ditutup: {count}",
+      "allClosed": "semua bulan yang selesai sudah ditutup",
+      "blocking": "Masih terbuka di {month}: {items}",
+      "item": {
+        "open_shifts": "shift terbuka {n}",
+        "bank_open": "baris bank tidak cocok {n}",
+        "draft_invoices": "draf invoice {n}",
+        "depreciation_due": "depresiasi {n}",
+        "crypto_due": "hasil crypto {n}"
+      },
+      "notEntered": "Buka panel sekali — lalu statusnya akan ditampilkan di sini.",
+      "silent": "Trientes Books tidak merespons — status tidak ditampilkan.",
+      "open": "Buka di Trientes Books",
+      "nothingYet": "belum ada yang bisa ditutup: tidak ada entri di bulan yang sudah selesai"
     }
   },
   "gift": {

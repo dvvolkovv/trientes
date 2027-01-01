@@ -19,6 +19,7 @@ import { registerCountryPages } from "./country-pages.js";
 import { registerTaxCodePages } from "./tax-code-pages.js";
 import { registerPeriodPages } from "./period-pages.js";
 import { registerUserPages } from "./user-pages.js";
+import { registerClientPages } from "./client-pages.js";
 import { dimSelect, registerStructurePages } from "./structure-pages.js";
 import { reportDimension } from "../core/dimensions.js";
 import { registerExportPages } from "./export-pages.js";
@@ -56,7 +57,7 @@ function askedLocale(req: FastifyRequest): PanelLocale {
 
 type Sess = PanelSession & { tenant: Tenant };
 
-export function registerPanel(app: FastifyInstance, { db, base, chainFetch }: { db: PrismaClient; base: string; chainFetch?: Fetcher }) {
+export function registerPanel(app: FastifyInstance, { db, base, chainFetch, sourceEntry = {} }: { db: PrismaClient; base: string; chainFetch?: Fetcher; sourceEntry?: Record<string, string> }) {
   const path = (sub = "") => `${base}/panel/${sub}`;
   const cookiePath = `${base}/panel`;
 
@@ -69,7 +70,7 @@ export function registerPanel(app: FastifyInstance, { db, base, chainFetch }: { 
       .header("content-security-policy", "default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'")
       .send(html);
   }
-  const ctxOf = (s: Sess): PageCtx => ({ base, locale: panelLocale(s.locale), tenantName: s.tenant.name, userName: s.userName, role: s.role });
+  const ctxOf = (s: Sess): PageCtx => ({ base, locale: panelLocale(s.locale), tenantName: s.tenant.name, userName: s.userName, role: s.role, advisor: s.advisor });
   const actorOf = (s: Sess): Actor => ({ kind: "PANEL_USER", id: s.userRef });
 
   function notice(reply: FastifyReply, status: number, locale: PanelLocale, title: "enter_failed_title" | "session_gone_title", text: "enter_failed" | "session_gone" | "suspended" | "user_blocked" | "enter_users_limit") {
@@ -111,7 +112,7 @@ export function registerPanel(app: FastifyInstance, { db, base, chainFetch }: { 
       await tx.panelSession.create({
         data: {
           tenantId: link.tenantId, hash: panelHash(raw), userRef: link.userRef, userName: link.userName,
-          role: effectiveRole(link.role, u.roleCap), manager: link.manager, locale: link.locale,
+          role: effectiveRole(link.role, u.roleCap), manager: link.manager, advisor: link.advisor, locale: link.locale,
           expiresAt: new Date(Date.now() + PANEL_SESSION_TTL_MS),
         },
       });
@@ -393,6 +394,13 @@ ${rows.map((r) => h`<tr><td class="n">${r.at.toISOString().slice(0, 16).replace(
   registerTaxCodePages(app, { db, path, session, send, ctxOf, actorOf, csrfOf });
   registerPeriodPages(app, { db, path, session, send, ctxOf, actorOf, csrfOf });
   registerUserPages(app, { db, path, session, send, ctxOf, actorOf, csrfOf });
+  // Вход к другому клиенту — через источник (слайс LB): шаблон адреса с {externalId} и {locale}.
+  const entryOf = (source: string | null, externalId: string | null, locale: string) => {
+    const tpl = source ? sourceEntry[source] : undefined;
+    if (!tpl || !externalId) return null;
+    return tpl.replaceAll("{externalId}", encodeURIComponent(externalId)).replaceAll("{locale}", encodeURIComponent(locale));
+  };
+  registerClientPages(app, { db, session, send, ctxOf, entryOf });
   registerStructurePages(app, { db, path, session, send, ctxOf, actorOf, csrfOf });
   registerExportPages(app, { db, path, session, send, ctxOf, actorOf, csrfOf });
   registerVatPages(app, { db, path, session, send, ctxOf, actorOf, csrfOf });

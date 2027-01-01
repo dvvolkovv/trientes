@@ -84,5 +84,7 @@ export const panelLinkBody = z.object({
   role: z.enum(["VIEW", "EDIT"]),
   /** Управляет доступом других в панели (у Trientes — владелец предприятия). */
   manager: z.boolean().optional(),
+  /** Внешний налоговый консультант (слайс LB): видит в панели список своих клиентов. */
+  advisor: z.boolean().optional(),
   locale: z.enum(["en", "ru"]).optional(),
 });

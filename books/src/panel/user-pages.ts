@@ -58,7 +58,7 @@ ${sessions ? btn("end_sessions", "users_end_sessions") : ""}
 <details><summary>${t(L, "users_block")}</summary><form class="f" method="post" action="${path(`users/${u.id}/block`)}">${csrfField(s)}
 <label>${t(L, "users_block_reason")}<input name="reason" required minlength="3" maxlength="300"></label><button type="submit" class="ghost">${t(L, "users_block_btn")}</button></form></details>`;
       return h`<div class="card">
-<div><b>${u.userName}</b>${u.userRef === s.userRef ? h` · <span class="muted">${t(L, "users_you")}</span>` : ""}${u.manager ? h` · ${t(L, "users_manager")}` : ""}</div>
+<div><b>${u.userName}</b>${u.userRef === s.userRef ? h` · <span class="muted">${t(L, "users_you")}</span>` : ""}${u.manager ? h` · ${t(L, "users_manager")}` : ""}${u.advisor ? h` · ${t(L, "users_advisor")}` : ""}</div>
 <div>${u.blockedAt ? h`<b class="bad">${t(L, "users_blocked", { who: u.blockedBy ?? "", d: formatDate(ymd(u.blockedAt), L) })}</b>` : h`${t(L, "users_role")}: <b>${roleWord(u)}</b>${u.roleCap ? h` · <span class="muted">${t(L, "users_limited_note")}</span>` : ""}`}</div>
 ${u.blockedAt && u.blockReason ? h`<div class="muted">${t(L, "users_reason", { reason: u.blockReason })}</div>` : ""}
 <div class="muted">${t(L, "users_seen", { first: formatDate(ymd(u.firstSeenAt), L), last: formatDate(ymd(u.lastSeenAt), L) })}${sessions ? h` · ${t(L, "users_sessions", { n: String(sessions) })}` : ""}</div>

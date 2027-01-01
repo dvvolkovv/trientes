@@ -15034,6 +15034,25 @@
     "bookkeeping": {
       "SIMPLE": "kontabilitate sinplea",
       "DOUBLE": "partida bikoitzeko kontabilitatea"
+    },
+    "books": {
+      "title": "Trientes Books",
+      "lastClosed": "{month} arte itxita",
+      "neverClosed": "oraindik ez da hilabeterik itxi",
+      "openMonths": "itzeko hilabeteak: {count}",
+      "allClosed": "amaituta dauden hilabete guztiak itxita daude",
+      "blocking": "Oraindik irekita {month}: {items}",
+      "item": {
+        "open_shifts": "txanda irekiak {n}",
+        "bank_open": "parekatu gabeko banku-lerroak {n}",
+        "draft_invoices": "faktura-zirriborroak {n}",
+        "depreciation_due": "amortizazioa {n}",
+        "crypto_due": "crypto emaitza {n}"
+      },
+      "notEntered": "Ireki panela behin — ondoren bere egoera hemen agertuko da.",
+      "silent": "Trientes Books-ek ez du erantzun — egoera ez da erakusten.",
+      "open": "Ireki Trientes Books-en",
+      "nothingYet": "oraindik ez dago ezer ixteko: ez dago sarrerarik amaitutako hilabetetan"
     }
   },
   "gift": {

@@ -15034,6 +15034,25 @@
     "bookkeeping": {
       "SIMPLE": "prosta księgowość",
       "DOUBLE": "pełna księgowość"
+    },
+    "books": {
+      "title": "Trientes Books",
+      "lastClosed": "zamknięte do {month}",
+      "neverClosed": "nie zamknięto jeszcze żadnego miesiąca",
+      "openMonths": "miesiące do zamknięcia: {count}",
+      "allClosed": "wszystkie zakończone miesiące są zamknięte",
+      "blocking": "Wciąż otwarte w {month}: {items}",
+      "item": {
+        "open_shifts": "otwarte zmiany {n}",
+        "bank_open": "niedopasowane linie bankowe {n}",
+        "draft_invoices": "szkice faktur {n}",
+        "depreciation_due": "amortyzacja {n}",
+        "crypto_due": "wynik krypto {n}"
+      },
+      "notEntered": "Wejdź raz do panelu — wtedy jego stan pokaże się tutaj.",
+      "silent": "Trientes Books nie odpowiedział — stan nie jest pokazany.",
+      "open": "Otwórz w Trientes Books",
+      "nothingYet": "na razie nic do zamknięcia: brak wpisów w zakończonych miesiącach"
     }
   },
   "gift": {

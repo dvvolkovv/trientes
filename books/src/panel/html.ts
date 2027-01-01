@@ -27,8 +27,9 @@ function part(v: unknown): string {
   return esc(v);
 }
 
-export type NavKey = "summary" | "journal" | "cash" | "invoices" | "bank" | "crypto" | "assets" | "periods" | "country" | "taxcodes" | "accounts" | "tb" | "pnl" | "balance" | "cf" | "vat" | "exports" | "users" | "structure" | "activity";
+export type NavKey = "summary" | "journal" | "cash" | "invoices" | "bank" | "crypto" | "assets" | "periods" | "country" | "taxcodes" | "accounts" | "tb" | "pnl" | "balance" | "cf" | "vat" | "exports" | "users" | "structure" | "activity" | "clients";
 const NAV: readonly [NavKey, string, PanelKey][] = [
+  ["clients", "clients", "nav_clients"],
   ["summary", "", "nav_summary"],
   ["journal", "journal", "nav_journal"],
   ["cash", "cash", "nav_cash"],
@@ -92,13 +93,13 @@ dl.z{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;margin:0
 @media print{header,nav,form,.noprint{display:none}body{background:#fff;color:#000}.card,.scroll{border-color:#999}}
 `;
 
-export type PageCtx = { base: string; locale: PanelLocale; tenantName?: string; userName?: string; role?: "VIEW" | "EDIT" };
+export type PageCtx = { base: string; locale: PanelLocale; tenantName?: string; userName?: string; role?: "VIEW" | "EDIT"; advisor?: boolean };
 
 export function page(ctx: PageCtx, title: string, body: Html, active?: NavKey): string {
   const L = ctx.locale;
   const p = (sub: string) => `${ctx.base}/panel/${sub}`;
   const nav = ctx.userName
-    ? h`<nav>${NAV.map(([k, sub, label]) => h`<a href="${p(sub)}"${active === k ? raw(' aria-current="page"') : ""}>${t(L, label)}</a>`)}</nav>`
+    ? h`<nav>${NAV.filter(([k]) => k !== "clients" || ctx.advisor).map(([k, sub, label]) => h`<a href="${p(sub)}"${active === k ? raw(' aria-current="page"') : ""}>${t(L, label)}</a>`)}</nav>`
     : raw("");
   const head = ctx.userName
     ? h`<header><div><div class="brand">${t(L, "brand")} · ${ctx.tenantName}</div>

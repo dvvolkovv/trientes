@@ -15034,6 +15034,25 @@
     "bookkeeping": {
       "SIMPLE": "comptabilité simplifiée",
       "DOUBLE": "comptabilité en partie double"
+    },
+    "books": {
+      "title": "Trientes Books",
+      "lastClosed": "clos jusqu’à {month}",
+      "neverClosed": "aucun mois encore clôturé",
+      "openMonths": "mois à clôturer : {count}",
+      "allClosed": "tous les mois terminés sont clôturés",
+      "blocking": "Encore ouvert en {month} : {items}",
+      "item": {
+        "open_shifts": "équipes ouvertes {n}",
+        "bank_open": "lignes bancaires non rapprochées {n}",
+        "draft_invoices": "brouillons de factures {n}",
+        "depreciation_due": "amortissements {n}",
+        "crypto_due": "résultat crypto {n}"
+      },
+      "notEntered": "Ouvrez le panneau une fois — ensuite son état s’affichera ici.",
+      "silent": "Trientes Books n’a pas répondu — l’état n’est pas affiché.",
+      "open": "Ouvrir dans Trientes Books",
+      "nothingYet": "rien à clôturer pour l’instant : aucune entrée dans les mois terminés"
     }
   },
   "gift": {

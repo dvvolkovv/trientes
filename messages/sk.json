@@ -15034,6 +15034,25 @@
     "bookkeeping": {
       "SIMPLE": "jednoduché účtovníctvo",
       "DOUBLE": "podvojné účtovníctvo"
+    },
+    "books": {
+      "title": "Trientes Books",
+      "lastClosed": "uzavreté do {month}",
+      "neverClosed": "zatiaľ nie je uzavretý žiadny mesiac",
+      "openMonths": "mesiace na uzavretie: {count}",
+      "allClosed": "všetky ukončené mesiace sú uzavreté",
+      "blocking": "Stále otvorené v {month}: {items}",
+      "item": {
+        "open_shifts": "otvorené zmeny {n}",
+        "bank_open": "nespárované bankové riadky {n}",
+        "draft_invoices": "návrhy faktúr {n}",
+        "depreciation_due": "odpisy {n}",
+        "crypto_due": "krypto výsledok {n}"
+      },
+      "notEntered": "Otvorili ste panel aspoň raz — potom sa jeho stav zobrazí tu.",
+      "silent": "Trientes Books neodpovedal — stav nie je zobrazený.",
+      "open": "Otvoriť v Trientes Books",
+      "nothingYet": "zatiaľ nič na uzavretie: žiadne záznamy v ukončených mesiacoch"
     }
   },
   "gift": {
