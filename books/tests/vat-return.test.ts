@@ -3,10 +3,11 @@ import { buildApp } from "../src/app.js";
 import { makeDb } from "../src/db.js";
 import { purgeTenants } from "../src/core/purge.js";
 import { Dec } from "../src/core/money.js";
-import { fillReturnForm, formCodes, parseReturnForm, type CodeAmount } from "../src/country/return-form.js";
+import { applyReportAs, fillReturnForm, formCodes, parseReturnForm, type CodeAmount } from "../src/country/return-form.js";
 import { AT_U30 } from "../src/country/forms/at-u30.js";
+import { DE_USTVA } from "../src/country/forms/de-ustva.js";
 import { SEED_PACKS } from "../src/country/seed.js";
-import { readTaxCodes } from "../src/country/tax-codes.js";
+import { parseTaxCode, readTaxCodes, reportAsMap, reportAsProblem, type EffectiveCode } from "../src/country/tax-codes.js";
 
 const ca = (code: string, direction: "output" | "input", base: string, tax: string): CodeAmount => ({ code, direction, base: new Dec(base), tax: new Dec(tax) });
 
@@ -59,6 +60,63 @@ describe("шаблон декларации — правила", () => {
     expect(f.result).toMatchObject({ id: "095" });
     expect(f.result.value.toString()).toBe("13"); // 20 + 1 + 6 + 40 − 54
     expect(f.unmapped.map((u) => [u.code, u.direction, u.part, u.amount.toString()])).toEqual([["Z0", "output", "base", "70"]]);
+  });
+});
+
+describe("немецкая USt 1 A и свои коды «в декларации как» — правила", () => {
+  it("USt 1 A 2027 проходит разбор, ссылается только на коды пакета DE, номера граф не повторяются", () => {
+    expect(parseReturnForm(DE_USTVA).ok).toBe(true);
+    const de = readTaxCodes(SEED_PACKS.find((x) => x.country === "DE")!.taxCodes).map((c) => c.code);
+    expect(formCodes(DE_USTVA).every((c) => de.includes(c))).toBe(true);
+    const boxes = DE_USTVA.sections.flatMap((s) => s.boxes);
+    const kz = boxes.flatMap((b) => [b.kz, b.kzTax]).filter(Boolean);
+    expect(new Set(kz).size).toBe(kz.length);
+    for (const k of ["81", "86", "87", "41", "43", "48", "89", "61", "46", "47", "67", "66", "83"]) expect(kz).toContain(k);
+    expect(boxes.every((b) => b.name.de && b.name.en && b.name.ru)).toBe(true);
+    expect(SEED_PACKS.find((x) => x.country === "DE")!.returnForm?.key).toBe("USTVA");
+  });
+
+  it("заполнение: 81/86, освобождения, ЕС, 13b, строки 37/45/48 и итог 83", () => {
+    const f = fillReturnForm(DE_USTVA, [
+      ca("S19", "output", "1000", "190"), ca("R7", "output", "100", "7"), ca("EX", "output", "50", "0"),
+      ca("EXP", "output", "200", "0"), ca("IG", "output", "300", "0"), ca("Z0", "output", "70", "0"),
+      ca("S19", "input", "400", "76"), ca("IE19", "output", "100", "19"), ca("IE19", "input", "100", "19"),
+      ca("RC19", "output", "50", "9.5"), ca("RC19", "input", "50", "9.5"),
+    ]);
+    const v = (id: string) => f.boxes.get(id)!;
+    expect([v("81").base, v("81").tax].map(String)).toEqual(["1000", "190"]);
+    expect(v("86").tax!.toString()).toBe("7");
+    expect(v("87").base!.toString()).toBe("70");
+    expect(v("48").base!.toString()).toBe("50");
+    expect(v("43").base!.toString()).toBe("200");
+    expect(v("41").base!.toString()).toBe("300");
+    expect([v("89").base, v("89").tax].map(String)).toEqual(["100", "19"]);
+    expect([v("46").base, v("46").tax].map(String)).toEqual(["50", "9.5"]);
+    expect(v("L37").tax!.toString()).toBe("225.5"); // 190 + 7 + 19 + 9,5
+    expect(v("66").tax!.toString()).toBe("76");
+    expect(v("L45").tax!.toString()).toBe("121"); // 225,5 − 76 − 19 − 9,5
+    expect(v("62").tax).toBeNull();
+    expect(f.result).toMatchObject({ id: "83" });
+    expect(f.result.value.toString()).toBe("121");
+    expect(f.unmapped).toEqual([]);
+  });
+
+  it("«в декларации как»: разбор, проверка вида и ставки, подмена имени до заполнения", () => {
+    expect(parseTaxCode({ code: "S19B", kind: "STANDARD", rate: 19, reportAs: "s19" })).toMatchObject({ ok: true, value: { reportAs: "S19" } });
+    expect(parseTaxCode({ code: "S19B", kind: "STANDARD", rate: 19, reportAs: "S19B" })).toMatchObject({ code: "tax_code_report_as_invalid" });
+    const pack = (c: Partial<EffectiveCode> & { code: string }): EffectiveCode => ({ kind: "STANDARD", direction: "BOTH", rate: 19, name: {}, from_: "pack", disabled: false, overridesPack: false, ...c });
+    const codes = [pack({ code: "S19" }), pack({ code: "EX", kind: "EXEMPT", rate: null }), pack({ code: "MY", from_: "own" })];
+    const own = (x: object) => (parseTaxCode({ code: "S19B", kind: "STANDARD", rate: 19, ...x }) as unknown as { value: import("../src/country/tax-codes.js").TaxCode }).value;
+    expect(reportAsProblem(own({ reportAs: "S19" }), codes)).toBeNull();
+    expect(reportAsProblem(own({ reportAs: "EX" }), codes)).toBe("tax_code_report_as_mismatch");
+    expect(reportAsProblem(own({ reportAs: "MY" }), codes)).toBe("tax_code_report_as_unknown");
+    expect(reportAsProblem(own({ reportAs: "NOPE" }), codes)).toBe("tax_code_report_as_unknown");
+    expect(reportAsProblem(own({ rate: 7, reportAs: "S19" }), codes)).toBe("tax_code_report_as_mismatch");
+    const m = reportAsMap([...codes, { ...pack({ code: "S19B", from_: "own" }), reportAs: "S19", disabled: true }]);
+    expect([...m]).toEqual([["S19B", "S19"]]); // отключённый тоже: строки с ним были
+    const f = fillReturnForm(DE_USTVA, applyReportAs([ca("S19", "output", "100", "19"), ca("S19B", "output", "50", "9.5")], m));
+    expect([f.boxes.get("81")!.base, f.boxes.get("81")!.tax].map(String)).toEqual(["150", "28.5"]);
+    expect(f.unmapped).toEqual([]);
   });
 });
 
@@ -121,6 +179,31 @@ describe("декларация по форме в API", () => {
     expect(r2.uncoded_tax_lines).toBe(1);
     expect(r2.missing_codes).toContain("N20");
     expect((await call("GET", "/v1/reports/vat-return?period=2026-13")).json().code).toBe("period_invalid");
+  });
+
+  it("немецкая организация: свой код «как S19» идёт в графу 81, несовместимый отвергнут", async () => {
+    const call = await tenant("de1", "DE");
+    const e = async (date: string, lines: unknown[]) => expect((await call("POST", "/v1/entries", { date, lines })).json().ok).toBe(true);
+    expect((await call("PUT", "/v1/tax-codes/S19B", { kind: "STANDARD", rate: 19, reportAs: "EX" })).json().code).toBe("tax_code_report_as_mismatch");
+    expect((await call("PUT", "/v1/tax-codes/S19", { kind: "STANDARD", rate: 19, reportAs: "R7" })).json().code).toBe("tax_code_report_as_invalid");
+    expect((await call("PUT", "/v1/tax-codes/S19B", { kind: "STANDARD", rate: 19, reportAs: "S19", name: "19 % — онлайн" })).json()).toMatchObject({ ok: true, code: "S19B" });
+    await e("2026-12-03", [{ accountKey: "receivables", side: "D", amount: "119" }, { accountKey: "sales", side: "C", amount: "100" }, { accountKey: "vat_output", side: "C", amount: "19", taxCode: "S19", taxBase: "100" }]);
+    await e("2026-12-04", [{ accountKey: "receivables", side: "D", amount: "59.5" }, { accountKey: "sales", side: "C", amount: "50" }, { accountKey: "vat_output", side: "C", amount: "9.5", taxCode: "S19B", taxBase: "50" }]);
+    await e("2026-12-05", [{ accountKey: "inventory", side: "D", amount: "40" }, { accountKey: "payables", side: "C", amount: "47.6" }, { accountKey: "vat_input", side: "D", amount: "7.6", taxCode: "S19", taxBase: "40" }]);
+    const r = (await call("GET", "/v1/reports/vat-return?period=2026-12")).json();
+    expect(r.form.key).toBe("USTVA");
+    const box = (id: string) => r.sections.flatMap((s: { boxes: { id: string }[] }) => s.boxes).find((b: { id: string }) => b.id === id);
+    expect([box("81").base, box("81").tax]).toEqual(["150", "28.5"]);
+    expect(box("35")).toMatchObject({ kz: "35", kz_tax: "36" });
+    expect(box("66").tax).toBe("7.6");
+    expect(r.result).toEqual({ box: "83", value: "20.9" });
+    expect(r.gap).toBe("0");
+    expect(r.unmapped).toEqual([]);
+    const codes = (await call("GET", "/v1/tax-codes")).json().codes;
+    expect(codes.find((c: { code: string }) => c.code === "S19B").report_as).toBe("S19");
+    // Отключённый код страны, в который считается живой свой код, у формы не «пропал».
+    await call("POST", "/v1/tax-codes/S19/disable");
+    expect((await call("GET", "/v1/reports/vat-return?period=2026-12")).json().missing_codes).not.toContain("S19");
   });
 
   it("страна без формы — 404; правка формы платформой снимает подпись и переживает посев", async () => {

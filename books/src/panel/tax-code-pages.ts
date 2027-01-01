@@ -46,7 +46,7 @@ export function registerTaxCodePages(app: FastifyInstance, d: BankPageDeps) {
     const rows = book.codes.map((x) => h`<tr id="c-${x.code}"${x.disabled ? raw(' class="muted"') : ""}><td class="mono"><b>${x.code}</b></td>
 <td>${codeName(x, L)}<br><span class="muted">${tw(L, `k_${x.kind}`)}${x.source ? h` · <a href="${x.source}" rel="noopener noreferrer nofollow" target="_blank">${tw(L, "source")}</a>` : ""}</span></td>
 <td>${tw(L, `d_${x.direction}`)}</td><td class="n">${rate(x)}</td><td>${valid(x)}</td>
-<td>${tw(L, `origin_${x.from_}`)}${x.overridesPack ? h`<br><span class="muted">${tw(L, "overrides")}</span>` : ""}${x.disabled ? h`<br><span class="bad">${tw(L, "disabled")}</span>` : ""}</td>
+<td>${tw(L, `origin_${x.from_}`)}${x.reportAs ? h`<br><span class="muted">${tw(L, "report_as_row", { c: x.reportAs })}</span>` : ""}${x.overridesPack ? h`<br><span class="muted">${tw(L, "overrides")}</span>` : ""}${x.disabled ? h`<br><span class="bad">${tw(L, "disabled")}</span>` : ""}</td>
 <td>${actions(x)}</td></tr>`);
     const opt = (v: string, label: string, sel = false) => h`<option value="${v}"${sel ? raw(" selected") : ""}>${label}</option>`;
     const form = edit ? h`<h2>${tw(L, "new_h")}</h2><form class="f" method="post" action="${path("tax-codes")}">${csrfField(s)}
@@ -58,6 +58,8 @@ export function registerTaxCodePages(app: FastifyInstance, d: BankPageDeps) {
 <label>${tw(L, "f_from")}<input name="from" type="date"></label>
 <label>${tw(L, "f_to")}<input name="to" type="date"></label>
 <p class="muted">${tw(L, "f_rate_hint")}</p>
+<label>${tw(L, "f_report_as")}<select name="reportAs">${opt("", tw(L, "f_report_as_none"), true)}${book.codes.filter((x) => x.from_ !== "own").map((x) => opt(x.code, `${x.code} · ${codeName(x, L)}`))}</select></label>
+<p class="muted">${tw(L, "f_report_as_hint")}</p>
 <p class="row"><button type="submit">${tw(L, "save")}</button></p></form>` : h`<p class="muted">${tw(L, "forbidden")}</p>`;
     const body = h`${msg}<p class="muted">${tw(L, "intro")}</p><div class="card"><p>${src}</p><p class="muted">${tw(L, "infer")}</p></div>
 <div class="scroll"><table><thead><tr><th>${tw(L, "col_code")}</th><th>${tw(L, "col_kind")}</th><th>${tw(L, "col_dir")}</th><th class="n">${tw(L, "col_rate")}</th><th>${tw(L, "col_valid")}</th><th>${tw(L, "col_from")}</th><th></th></tr></thead>
@@ -73,7 +75,7 @@ export function registerTaxCodePages(app: FastifyInstance, d: BankPageDeps) {
     const name = (f.get("name") ?? "").trim();
     const r = await setOwnTaxCode(db, w.s.tenant, actorOf(w.s), {
       code: f.get("code") ?? "", kind: f.get("kind"), direction: f.get("direction"), rate: f.get("rate") ?? "",
-      from: f.get("from") ?? "", to: f.get("to") ?? "", name: name ? { [L]: name } : undefined,
+      from: f.get("from") ?? "", to: f.get("to") ?? "", reportAs: f.get("reportAs") ?? "", name: name ? { [L]: name } : undefined,
     }, w.s.userName);
     const code = (f.get("code") ?? "").trim();
     return reply.redirect(r.ok ? `${back}?ok=1#c-${r.code}` : `${back}?e=${r.code}${CODE.test(code) ? `&c=${encodeURIComponent(code)}` : ""}`, 303);

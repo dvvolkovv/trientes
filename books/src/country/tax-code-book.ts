@@ -2,7 +2,7 @@ import { Prisma, type PrismaClient, type Tenant } from "@prisma/client";
 import { audit, type Actor } from "../audit.js";
 import type { Rate } from "./params.js";
 import { readRules } from "./rules.js";
-import { deriveTaxCodes, effectiveTaxCodes, parseTaxCode, readTaxCodes, type EffectiveCode, type TaxCode } from "./tax-codes.js";
+import { deriveTaxCodes, effectiveTaxCodes, parseTaxCode, readTaxCodes, reportAsProblem, type EffectiveCode, type TaxCode } from "./tax-codes.js";
 
 // Налоговые коды (слайс KZ): чтение и запись. Правила — в `tax-codes.ts`.
 
@@ -45,13 +45,20 @@ export async function setOwnTaxCode(db: PrismaClient, tenant: Tenant, actor: Act
   const p = parseTaxCode(raw);
   if (!p.ok) return { ok: false, status: 400, code: p.code };
   const c = p.value;
+  if (c.reportAs) {
+    const book = await readTaxCodeBook(db, tenant);
+    // Код с тем же именем, что у страны, сам и есть этот код — подмена ему не нужна.
+    if (book.codes.some((x) => x.code === c.code && x.from_ !== "own")) return { ok: false, status: 400, code: "tax_code_report_as_invalid" };
+    const bad = reportAsProblem(c, book.codes);
+    if (bad) return { ok: false, status: 400, code: bad };
+  }
   await db.$transaction(async (tx) => {
     await tx.tenantTaxCode.upsert({
       where: { tenantId_code: { tenantId: tenant.id, code: c.code } },
       create: { tenantId: tenant.id, code: c.code, data: c as unknown as Prisma.InputJsonValue, setBy: byName ?? null },
       update: { data: c as unknown as Prisma.InputJsonValue, disabled: false, setBy: byName ?? null, setAt: new Date() },
     });
-    await audit(tx, actor, "TAX_CODE_SET", tenant.id, { code: c.code, kind: c.kind, rate: c.rate, ...(byName ? { name: byName } : {}) });
+    await audit(tx, actor, "TAX_CODE_SET", tenant.id, { code: c.code, kind: c.kind, rate: c.rate, ...(c.reportAs ? { reportAs: c.reportAs } : {}), ...(byName ? { name: byName } : {}) });
   });
   return { ok: true, code: c.code };
 }
@@ -126,6 +133,6 @@ export function taxCodeJson(c: EffectiveCode, locale: string) {
   return {
     code: c.code, kind: c.kind, direction: c.direction, rate: c.rate, from: c.from ?? null, to: c.to ?? null,
     name: c.name[locale] ?? c.name.en ?? null, names: c.name, source: c.source ?? null,
-    origin: c.from_, disabled: c.disabled, overrides_pack: c.overridesPack,
+    origin: c.from_, disabled: c.disabled, overrides_pack: c.overridesPack, report_as: c.reportAs ?? null,
   };
 }

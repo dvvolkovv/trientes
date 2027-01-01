@@ -2,6 +2,7 @@ import type { PackValues } from "./params.js";
 import type { TaxCode } from "./tax-codes.js";
 import type { ReturnForm } from "./return-form.js";
 import { AT_U30 } from "./forms/at-u30.js";
+import { DE_USTVA } from "./forms/de-ustva.js";
 
 // Посев страновых пакетов (слайс KM). Это наши подсказки, собранные из официальных
 // источников, — не закон: пакет «не проверен», пока его не подписал консультант страны.
@@ -261,6 +262,8 @@ DE.taxCodes = [
   { code: "IE19", kind: "INTRA_EU_ACQUISITION", direction: "INPUT", rate: 19, source: GII("ustg_1980", "1a"), name: { en: "Intra-EU acquisition 19 % (§ 1a UStG)", ru: "Приобретение в ЕС 19 % (§ 1a UStG)", de: "Innergemeinschaftlicher Erwerb 19 %" } },
   { code: "RC19", kind: "REVERSE_CHARGE", direction: "INPUT", rate: 19, source: GII("ustg_1980", "13b"), name: { en: "Reverse charge 19 % (§ 13b UStG)", ru: "Обратное начисление 19 % (§ 13b UStG)", de: "Steuerschuldnerschaft des Leistungsempfängers 19 %" } },
 ];
+
+DE.returnForm = DE_USTVA;
 
 const RATES: Record<string, { cur: string; rates: number[] }> = {
   BE: { cur: "EUR", rates: [21, 12, 6, 0] }, BG: { cur: "EUR", rates: [20, 9, 0] }, CH: { cur: "CHF", rates: [8.1, 3.8, 2.6, 0] },

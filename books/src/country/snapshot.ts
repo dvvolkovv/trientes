@@ -109,7 +109,7 @@ export function changedSince(snap: RulesSnapshot, nowRules: Record<string, Param
   const canon = (v: unknown) => JSON.stringify(sortKeys(v ?? null));
   const keys = new Set([...Object.keys(snap.rules), ...Object.keys(nowRules).filter((k) => nowRules[k] !== null)]);
   for (const k of keys) if (canon(snap.rules[k]?.value) !== canon(nowRules[k])) return true;
-  const sig = (cs: readonly EffectiveCode[]) => canon(cs.filter((c) => !c.disabled).map((c) => [c.code, c.kind, c.direction, c.rate, c.from ?? null, c.to ?? null]).sort());
+  const sig = (cs: readonly EffectiveCode[]) => canon(cs.filter((c) => !c.disabled).map((c) => [c.code, c.kind, c.direction, c.rate, c.from ?? null, c.to ?? null, c.reportAs ?? null]).sort());
   return sig(snap.taxCodes) !== sig(nowCodes);
 }
 

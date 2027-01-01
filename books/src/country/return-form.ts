@@ -23,6 +23,8 @@ export type FormBox = {
   id: string;
   /** Номер графы на бланке (Kennzahl); у промежуточной суммы его нет. */
   kz?: string;
+  /** Второй номер графы, когда у налога свой (у Германии: 35 — база, 36 — налог). */
+  kzTax?: string;
   /** Номер строки бланка (4.14). */
   line?: string;
   name: Note;
@@ -110,6 +112,7 @@ export function parseReturnForm(raw: unknown): FormParse {
       ids.add(id);
       const box: FormBox = { id, name: note(x.name) };
       if (typeof x.kz === "string" && /^\d{1,4}$/.test(x.kz.trim())) box.kz = x.kz.trim();
+      if (typeof x.kzTax === "string" && /^\d{1,4}$/.test(x.kzTax.trim())) box.kzTax = x.kzTax.trim();
       if (typeof x.line === "string" && /^[0-9.]{1,8}$/.test(x.line.trim())) box.line = x.line.trim();
       for (const col of ["base", "tax"] as const) {
         if (x[col] === undefined || x[col] === null) continue;
@@ -234,6 +237,16 @@ export function fillReturnForm(form: ReturnForm, codes: readonly CodeAmount[]): 
   unmapped.sort((a, b) => a.code.localeCompare(b.code) || a.direction.localeCompare(b.direction) || a.part.localeCompare(b.part));
   const rv = memo.get(res.id)!;
   return { boxes: memo, result: { id: res.id, value: rv.tax ?? rv.base ?? new Dec(0) }, unmapped };
+}
+
+/**
+ * Свои коды организации, названные «в декларации как» код страны (слайс LE): их обороты
+ * идут в графы того кода. Подмена имени — до заполнения формы, поэтому правила граф
+ * остаются правилами страны, а не копиями под каждый свой код.
+ */
+export function applyReportAs(codes: readonly CodeAmount[], aliases: ReadonlyMap<string, string>): CodeAmount[] {
+  if (!aliases.size) return [...codes];
+  return codes.map((c) => { const to = aliases.get(c.code); return to ? { ...c, code: to } : c; });
 }
 
 /** Коды, на которые ссылается форма, — для проверки, что у организации они есть. */

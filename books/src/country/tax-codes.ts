@@ -35,6 +35,8 @@ export type TaxCode = {
   to?: string;
   name: Note;
   source?: string;
+  /** Свой код: в декларации считать его как этот код страны (слайс LE). */
+  reportAs?: string;
 };
 
 export type CodeSource = "pack" | "derived" | "own";
@@ -81,7 +83,31 @@ export function parseTaxCode(raw: unknown): CodeParse {
     }
   } else if (typeof r.name === "string" && r.name.trim()) out.name.en = r.name.trim().slice(0, 120);
   if (typeof r.source === "string" && /^https:\/\//.test(r.source)) out.source = r.source.slice(0, 300);
+  if (r.reportAs !== undefined && r.reportAs !== null && r.reportAs !== "") {
+    const to = typeof r.reportAs === "string" ? r.reportAs.trim().toUpperCase() : "";
+    if (!CODE.test(to) || to === code) return { ok: false, code: "tax_code_report_as_invalid" };
+    out.reportAs = to;
+  }
   return { ok: true, value: out };
+}
+
+/**
+ * «В декларации как»: цель — код страны (не свой), того же вида и той же ставки. Иначе
+ * освобождённая продажа легла бы в графу облагаемых, а база и налог графы разошлись бы.
+ */
+export function reportAsProblem(own: TaxCode, codes: readonly EffectiveCode[]): string | null {
+  if (!own.reportAs) return null;
+  const to = codes.find((c) => c.code === own.reportAs);
+  if (!to || to.from_ === "own") return "tax_code_report_as_unknown";
+  if (to.kind !== own.kind || (to.rate ?? null) !== (own.rate ?? null)) return "tax_code_report_as_mismatch";
+  return null;
+}
+
+/** Своё имя → код страны, в котором его считать. Отключённый код тоже: строки с ним были. */
+export function reportAsMap(codes: readonly EffectiveCode[]): Map<string, string> {
+  const m = new Map<string, string>();
+  for (const c of codes) if (c.from_ === "own" && c.reportAs) m.set(c.code, c.reportAs);
+  return m;
 }
 
 /** Список кодов из базы: негодное отбрасывается (fail-closed), повтор кода — первый. */

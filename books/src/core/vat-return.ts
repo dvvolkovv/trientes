@@ -1,7 +1,8 @@
 import { Prisma, type PrismaClient, type Tenant } from "@prisma/client";
 import { audit, type Actor } from "../audit.js";
 import { readTaxCodeBook } from "../country/tax-code-book.js";
-import { fillReturnForm, formCodes, parseReturnForm, readReturnForm, type FilledForm, type ReturnForm } from "../country/return-form.js";
+import { reportAsMap } from "../country/tax-codes.js";
+import { applyReportAs, fillReturnForm, formCodes, parseReturnForm, readReturnForm, type FilledForm, type ReturnForm } from "../country/return-form.js";
 import { Dec } from "./money.js";
 import { readVatReport, type VatReport } from "./vat.js";
 import type { VatPeriod } from "./vat-rules.js";
@@ -35,8 +36,11 @@ export async function readVatReturn(db: PrismaClient, tenant: Tenant, period: Va
     form = readReturnForm(pack?.returnForm); verified = pack?.status === "VERIFIED"; codes = book.codes;
   }
   if (!form) return { form: null, verified: false, report, filled: null, missingCodes: [], gap: null };
-  const filled = fillReturnForm(form, report.summary.codes);
+  const aliases = reportAsMap(codes);
+  const filled = fillReturnForm(form, applyReportAs(report.summary.codes, aliases));
   const live = new Set(codes.filter((c) => !c.disabled).map((c) => c.code));
+  // Код страны, в который считается живой свой код, у формы есть, даже если отключён.
+  for (const c of codes) if (!c.disabled && c.reportAs && aliases.has(c.code)) live.add(c.reportAs);
   const missingCodes = formCodes(form).filter((c) => !live.has(c));
   return { form, verified, report, filled, missingCodes, gap: filled.result.value.minus(report.summary.payable) };
 }
@@ -53,7 +57,7 @@ export function vatReturnJson(r: VatReturn, locale = "en") {
       name: s.name[locale] ?? s.name.en ?? null,
       boxes: s.boxes.map((b) => {
         const v = f.boxes.get(b.id)!;
-        return { id: b.id, kz: b.kz ?? null, line: b.line ?? null, name: b.name[locale] ?? b.name.en ?? null, base: sv(v.base), tax: sv(v.tax), from_books: !!(b.base || b.tax), result: !!b.result };
+        return { id: b.id, kz: b.kz ?? null, kz_tax: b.kzTax ?? null, line: b.line ?? null, name: b.name[locale] ?? b.name.en ?? null, base: sv(v.base), tax: sv(v.tax), from_books: !!(b.base || b.tax), result: !!b.result };
       }),
     })),
     result: { box: f.result.id, value: f.result.value.toString() },

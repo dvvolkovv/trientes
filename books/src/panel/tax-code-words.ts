@@ -29,6 +29,12 @@ const EN: W = {
   err_tax_code_date_invalid: "Dates must be YYYY-MM-DD, «to» not before «from».",
   err_tax_code_unknown: "There is no such code.", err_generic: "Could not save. Try again.", err_csrf: "The page is out of date — reload it.",
   err_forbidden: "Only a person who can edit the books can change codes.",
+  f_report_as: "In the VAT return, count as", f_report_as_none: "— under its own name —",
+  f_report_as_hint: "Your code goes into the return boxes of the country code you name here. It must be a code of the same kind and rate — otherwise a base and its tax would land in different boxes.",
+  report_as_row: "in the return: as {c}",
+  err_tax_code_report_as_invalid: "A code with the country's own name is already that code — it needs no «count as».",
+  err_tax_code_report_as_unknown: "Choose a country code to count it as.",
+  err_tax_code_report_as_mismatch: "The country code must be of the same kind and rate as yours.",
 };
 const RU: W = {
   title: "Налоговые коды",
@@ -56,6 +62,12 @@ const RU: W = {
   err_tax_code_date_invalid: "Даты в виде ГГГГ-ММ-ДД, «по» не раньше «с».",
   err_tax_code_unknown: "Такого кода нет.", err_generic: "Не удалось сохранить. Попробуйте ещё раз.", err_csrf: "Страница устарела — обновите её.",
   err_forbidden: "Менять коды может тот, кому открыта правка учёта.",
+  f_report_as: "В декларации считать как", f_report_as_none: "— под своим именем —",
+  f_report_as_hint: "Ваш код попадёт в графы декларации того кода страны, который вы здесь назовёте. Вид и ставка должны совпадать — иначе база и её налог легли бы в разные графы.",
+  report_as_row: "в декларации: как {c}",
+  err_tax_code_report_as_invalid: "Код с тем же именем, что у страны, и есть этот код — считать его «как» ничего не нужно.",
+  err_tax_code_report_as_unknown: "Выберите код страны, как который его считать.",
+  err_tax_code_report_as_mismatch: "Код страны должен быть того же вида и той же ставки, что ваш.",
 };
 
 export function tw(locale: PanelLocale, key: string, vars: Record<string, string | number> = {}): string {

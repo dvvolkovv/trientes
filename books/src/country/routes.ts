@@ -25,7 +25,7 @@ const codeBody = z.object({
   kind: z.string().max(30), direction: z.string().max(10).optional(), rate: z.union([z.number(), z.string().max(8)]).nullable().optional(),
   from: z.string().max(10).optional(), to: z.string().max(10).optional(),
   name: z.union([z.string().max(120), z.record(z.string(), z.string().max(120))]).optional(),
-  source: z.string().max(300).optional(), by: by.optional(),
+  source: z.string().max(300).optional(), reportAs: z.string().max(16).nullable().optional(), by: by.optional(),
 });
 const packCodesBody = z.object({ codes: z.array(z.unknown()).max(60), by: by.optional() });
 const packFormBody = z.object({ form: z.unknown(), by: by.optional() });

@@ -49,7 +49,7 @@ ${sec.boxes.map((b) => {
   const v = f.boxes.get(b.id)!;
   const fromBooks = !!(b.base || b.tax);
   const cls = b.result ? ' class="total"' : "";
-  return h`<tr${cls}><td class="mono">${b.kz ?? ""}</td><td style="overflow-wrap:anywhere;min-width:0">${boxName(b, L)}${b.name.de ? h`<div class="muted" style="font-size:12px">${b.name.de}</div>` : ""}${fromBooks ? "" : h`<div class="muted" style="font-size:12px">${t(L, "vr_manual")}</div>`}</td><td class="n">${b.base ? h`<div><span class="muted" style="font-size:12px;white-space:normal">${t(L, "vat_col_base")}</span><br>${amt(v.base)}</div>` : ""}${b.tax ? h`<div${b.base ? raw(' style="margin-top:6px"') : ""}><span class="muted" style="font-size:12px">${t(L, "vat_col_tax")}</span><br>${amt(v.tax)}</div>` : ""}</td></tr>`;
+  return h`<tr${cls}><td class="mono">${b.kz ?? ""}${b.kzTax ? ` / ${b.kzTax}` : ""}</td><td style="overflow-wrap:anywhere;min-width:0">${boxName(b, L)}${b.name.de ? h`<div class="muted" style="font-size:12px">${b.name.de}</div>` : ""}${fromBooks ? "" : h`<div class="muted" style="font-size:12px">${t(L, "vr_manual")}</div>`}</td><td class="n">${b.base ? h`<div><span class="muted" style="font-size:12px;white-space:normal">${t(L, "vat_col_base")}</span><br>${amt(v.base)}</div>` : ""}${b.tax ? h`<div${b.base ? raw(' style="margin-top:6px"') : ""}><span class="muted" style="font-size:12px">${t(L, "vat_col_tax")}</span><br>${amt(v.tax)}</div>` : ""}</td></tr>`;
 })}
 </tbody></table></div>`);
 
