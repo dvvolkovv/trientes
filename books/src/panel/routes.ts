@@ -22,6 +22,8 @@ import { dimSelect, registerStructurePages } from "./structure-pages.js";
 import { reportDimension } from "../core/dimensions.js";
 import { registerExportPages } from "./export-pages.js";
 import { registerVatPages } from "./vat-pages.js";
+import { registerEntryPages, reverseForm } from "./entry-pages.js";
+import { messageOf } from "./forms.js";
 import type { Fetcher } from "../chain/read.js";
 
 // Панель клиента (шаг 4). Входа по паролю нет: платформа своим ключом выдаёт одноразовую
@@ -191,10 +193,12 @@ ${b.lines.map((l) => h`<tr><td>${l.code}</td><td>${l.name}</td><td class="n">${m
 
   function entryBlock(s: Sess, e: EntryRow, link: boolean): Html {
     const L = panelLocale(s.locale);
-    const ref = (e.docRef as { id?: string } | null)?.id ?? (e.externalId?.startsWith("hj:") ? e.externalId.slice(3) : null);
+    const dr = e.docRef as { id?: string; kind?: string } | null;
+    const handMade = dr?.kind === "manual" || dr?.kind === "opening";
+    const ref = handMade ? null : dr?.id ?? (e.externalId?.startsWith("hj:") ? e.externalId.slice(3) : null);
     const head = link ? h`<a href="${path(`entries/${e.id}`)}">№ ${e.number}</a>` : h`№ ${e.number}`;
     return h`<div class="card"><div><b>${head}</b> · ${formatDate(ymd(e.date), L)} · ${e.memo ?? ""}</div>
-<div class="muted">${e.reverses ? h`${t(L, "storno_of", { n: e.reverses.number })} · ` : ""}${e.reversedBy ? h`${t(L, "reversed_by")} · ` : ""}${ref ? t(L, "source_doc", { id: ref }) : ""}</div>
+<div class="muted">${[handMade ? t(L, dr?.kind === "opening" ? "me_opening_title" : "me_by_hand") : "", e.reverses ? t(L, "storno_of", { n: e.reverses.number }) : "", e.reversedBy ? t(L, "reversed_by") : "", ref ? t(L, "source_doc", { id: ref }) : ""].filter(Boolean).join(" · ")}</div>
 <div class="scroll"><table><thead><tr><th>${t(L, "col_account")}</th><th class="n">${t(L, "col_debit")}</th><th class="n">${t(L, "col_credit")}</th><th class="n">${t(L, "col_amount")}</th></tr></thead><tbody>
 ${e.lines.map((l) => {
   const v = money(s, l.baseAmount.toString());
@@ -248,17 +252,19 @@ ${recent.length ? h`<p><a class="btn ghost" href="${path("journal")}">${t(L, "al
     const L = panelLocale(s.locale);
     const before = /^\d{1,9}$/.test(req.query.before ?? "") ? Number(req.query.before) : undefined;
     const rows = await loadEntries(s.tenantId, { before }, PAGE);
-    const body = h`${rows.length ? rows.map((e) => entryBlock(s, e, true)) : h`<p class="muted">${t(L, "entries_none")}</p>`}
+    const actions = s.role === "EDIT" && s.tenant.baseCurrency
+      ? h`<div class="row"><a class="btn" href="${path("entries/new")}">${t(L, "me_new_title")}</a><a class="btn ghost" href="${path("entries/new?opening=1")}">${t(L, "me_opening_title")}</a></div>` : h``;
+    const body = h`${actions}${rows.length ? rows.map((e) => entryBlock(s, e, true)) : h`<p class="muted">${t(L, "entries_none")}</p>`}
 ${rows.length === PAGE ? h`<p><a class="btn ghost" href="${path(`journal?before=${rows[rows.length - 1].number}`)}">${t(L, "older")}</a></p>` : ""}`;
     return send(reply, 200, page(ctxOf(s), t(L, "nav_journal"), body, "journal"));
   });
 
-  app.get<{ Params: { id: string } }>("/panel/entries/:id", async (req, reply) => {
+  app.get<{ Params: { id: string }; Querystring: { e?: string; ok?: string } }>("/panel/entries/:id", async (req, reply) => {
     const s = await session(req, reply); if (!s) return;
     const L = panelLocale(s.locale);
     const [e] = await loadEntries(s.tenantId, { id: req.params.id }, 1);
     if (!e) return send(reply, 404, page(ctxOf(s), t(L, "not_found"), h``, "journal"));
-    return send(reply, 200, page(ctxOf(s), `№ ${e.number}`, entryBlock(s, e, false), "journal"));
+    return send(reply, 200, page(ctxOf(s), `№ ${e.number}`, h`${messageOf(L, req.query)}${entryBlock(s, e, false)}${reverseForm(L, path, csrfOf(s), s, e)}`, "journal"));
   });
 
   // ── План счетов ──────────────────────────────────────────────────────────
@@ -385,4 +391,5 @@ ${rows.map((r) => h`<tr><td class="n">${r.at.toISOString().slice(0, 16).replace(
   registerStructurePages(app, { db, path, session, send, ctxOf, actorOf, csrfOf });
   registerExportPages(app, { db, path, session, send, ctxOf, actorOf, csrfOf });
   registerVatPages(app, { db, path, session, send, ctxOf, actorOf, csrfOf });
+  registerEntryPages(app, { db, path, session, send, ctxOf, actorOf, csrfOf });
 }
