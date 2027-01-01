@@ -34,7 +34,8 @@
 - `PUT/GET /v1/rates` — курсы на дату (не старше 10 дней к дате проводки).
 - `GET/POST /v1/counterparties`, `GET/POST /v1/items` — контрагенты и номенклатура с кодами паспорта.
 - `POST/GET /v1/entries`, `GET /v1/entries/:id`, `POST /v1/entries/:id/reverse` — журнал; `externalId` — ключ идемпотентности.
-- `GET /v1/periods`, `POST /v1/periods/:month/close|reopen` — закрытие месяца.
+- `GET /v1/periods`, `GET /v1/periods/:month/checklist`, `POST /v1/periods/:month/close` (`{force?, by?}`) и `/reopen` (`{reason}`) — закрытие месяца. Открытые пункты листа (смены, выписки, черновики, амортизация, результат по монетам) держат закрытие (`409 checklist_open` с `open_items`), пока не передан `force: true`; тогда они записываются в месяц.
+- `GET /v1/reports/cash-flow?from&to` — движение денег прямым методом по счетам той стороны проводки, что не деньги.
 - `GET /v1/reports/trial-balance?from&to&dimension` — оборотно-сальдовая ведомость в валюте учёта.
 
 Снос организации — `npx tsx scripts/purge-tenant.ts <id>` (строки проводок держат счета ссылкой NO ACTION).

@@ -11,6 +11,8 @@ import { parseDate, reverseSide, type DimRef } from "./journal.js";
 import { Dec, parseAmount } from "./money.js";
 import { assetCodeFree, resolveUnit } from "./units.js";
 import { CLASS8, HS6, TCC, normGtin, normTrientesId } from "./wpp.js";
+import { cashFlow, closeChecklist, closePeriod, flowJson, reopenPeriod } from "./close.js";
+import { MONTH_RE, openItemsOf } from "./close-rules.js";
 import { ENTRY_INCLUDE, dateGuard, entryView, periodClosed, postEntry, reverseEntry } from "./post.js";
 
 type TCtx = { tenant: Tenant; actor: Actor };
@@ -24,6 +26,7 @@ export type CoreDeps = {
 type Tx = Prisma.TransactionClient;
 
 const reasonOnly = z.object({ reason: z.string().trim().min(3, "reason_required").max(500) });
+const closeBody = z.object({ force: z.boolean().optional(), by: z.string().trim().max(120).optional() });
 
 export { RATE_MAX_AGE_DAYS } from "./post.js";
 
@@ -412,39 +415,40 @@ export function registerCore(app: FastifyInstance, { db, tenantCtx, parse, fail 
     const rows = await db.period.findMany({ where: { tenantId: ctx.tenant.id }, orderBy: { month: "desc" } });
     return { ok: true, periods: rows.map((p) => ({
       month: p.month, closed: !!p.closedAt, closed_at: p.closedAt?.toISOString() ?? null,
+      closed_by: p.closedByName, open_items: p.closedAt ? (p.openItems ?? []) : [],
       reopened_at: p.reopenedAt?.toISOString() ?? null, reopen_reason: p.reopenReason,
     })) };
   });
 
+  app.get<{ Params: { month: string } }>("/v1/periods/:month/checklist", async (req, reply) => {
+    const ctx = await tenantCtx(req, reply); if (!ctx) return;
+    if (!MONTH_RE.test(req.params.month)) return fail(reply, 400, "month_invalid");
+    const items = await closeChecklist(db, ctx.tenant, req.params.month);
+    return { ok: true, month: req.params.month, items, open: openItemsOf(items).map((i) => i.key) };
+  });
+
   app.post<{ Params: { month: string } }>("/v1/periods/:month/close", async (req, reply) => {
     const ctx = await tenantCtx(req, reply); if (!ctx) return;
-    const month = req.params.month;
-    if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(month)) return fail(reply, 400, "month_invalid");
-    if (month >= new Date().toISOString().slice(0, 7)) return fail(reply, 409, "month_not_over");
-    const t = ctx.tenant.id;
-    const p = await db.period.findUnique({ where: { tenantId_month: { tenantId: t, month } } });
-    if (p?.closedAt) return fail(reply, 409, "already_closed");
-    await db.period.upsert({
-      where: { tenantId_month: { tenantId: t, month } },
-      create: { tenantId: t, month, closedAt: new Date(), closedBy: ctx.actor.id },
-      update: { closedAt: new Date(), closedBy: ctx.actor.id },
-    });
-    await audit(db, ctx.actor, "PERIOD_CLOSED", t, { month });
-    return { ok: true };
+    const b = parse(closeBody, req.body ?? {}, reply); if (!b) return;
+    const r = await closePeriod(db, ctx.tenant, ctx.actor, { month: req.params.month, force: b.force, byName: b.by });
+    if (!r.ok) return reply.code(r.status).send({ ok: false, code: r.code, ...(r.openItems ? { open_items: r.openItems } : {}) });
+    return { ok: true, open_items: r.openItems };
   });
 
   app.post<{ Params: { month: string } }>("/v1/periods/:month/reopen", async (req, reply) => {
     const ctx = await tenantCtx(req, reply); if (!ctx) return;
     const b = parse(reasonOnly, req.body, reply); if (!b) return;
-    const t = ctx.tenant.id;
-    const p = await db.period.findUnique({ where: { tenantId_month: { tenantId: t, month: req.params.month } } });
-    if (!p?.closedAt) return fail(reply, 409, "not_closed");
-    await db.period.update({
-      where: { tenantId_month: { tenantId: t, month: p.month } },
-      data: { closedAt: null, reopenedAt: new Date(), reopenReason: b.reason },
-    });
-    await audit(db, ctx.actor, "PERIOD_REOPENED", t, { month: p.month, reason: b.reason });
+    const r = await reopenPeriod(db, ctx.tenant, ctx.actor, { month: req.params.month, reason: b.reason });
+    if (!r.ok) return fail(reply, r.status, r.code);
     return { ok: true };
+  });
+
+  app.get<{ Querystring: { from?: string; to?: string } }>("/v1/reports/cash-flow", async (req, reply) => {
+    const ctx = await tenantCtx(req, reply); if (!ctx) return;
+    const from = parseDate(req.query.from ?? "");
+    const to = parseDate(req.query.to ?? "");
+    if (!from || !to || from > to) return fail(reply, 400, "period_invalid");
+    return { ok: true, base_currency: ctx.tenant.baseCurrency, from, to, ...flowJson(await cashFlow(db, ctx.tenant.id, from, to)) };
   });
 
   // ── Отчёт: оборотно-сальдовая ведомость ─────────────────────────────────

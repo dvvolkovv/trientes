@@ -354,6 +354,10 @@ model Period {
   month        String
   closedAt     DateTime?
   closedBy     String?
+  /// Кто закрыл словами (человек панели или источник) — номер актора глазом не читается.
+  closedByName String?
+  /// Что в листе проверки оставалось открытым, когда месяц всё же закрыли: [{key,count}].
+  openItems    Json?
   reopenedAt   DateTime?
   reopenReason String?
 

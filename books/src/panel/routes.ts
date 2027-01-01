@@ -15,6 +15,7 @@ import { registerInvoicePages } from "./invoice-pages.js";
 import { registerBankPages } from "./bank-pages.js";
 import { registerCryptoPages } from "./crypto-pages.js";
 import { registerCountryPages } from "./country-pages.js";
+import { registerPeriodPages } from "./period-pages.js";
 import type { Fetcher } from "../chain/read.js";
 
 // Панель клиента (шаг 4). Входа по паролю нет: платформа своим ключом выдаёт одноразовую
@@ -363,4 +364,5 @@ ${rows.map((r) => h`<tr><td class="n">${r.at.toISOString().slice(0, 16).replace(
   registerBankPages(app, { db, path, session, send, ctxOf, actorOf, csrfOf });
   registerCryptoPages(app, { db, path, session, send, ctxOf, actorOf, csrfOf }, chainFetch);
   registerCountryPages(app, { db, path, session, send, ctxOf, actorOf, csrfOf });
+  registerPeriodPages(app, { db, path, session, send, ctxOf, actorOf, csrfOf });
 }
