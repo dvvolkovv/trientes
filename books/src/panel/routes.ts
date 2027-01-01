@@ -1,4 +1,5 @@
 import { createHash, randomBytes } from "node:crypto";
+import { billingState } from "../billing.js";
 import type { FastifyInstance, FastifyReply, FastifyRequest } from "fastify";
 import type { PanelSession, PrismaClient, Tenant } from "@prisma/client";
 import { audit, type Actor } from "../audit.js";
@@ -184,7 +185,12 @@ ${e.lines.map((l) => {
     const recent = await loadEntries(s.tenantId, {}, 5);
     const count = await db.entry.count({ where: { tenantId: s.tenantId } });
     const cur = s.tenant.baseCurrency;
+    const plan = await db.plan.findUnique({ where: { key: s.tenant.planKey } });
+    const bill = plan ? billingState(plan, s.tenant, now) : null;
+    const billLine = !bill || bill.state === "free" ? ""
+      : h`<div class="msg ${bill.state === "due" || bill.state === "lapsed" ? "bad" : "ok"}">${t(L, `billing_${bill.state}`, { d: bill.until ? formatDate(bill.until, L) : "" })}</div>`;
     const body = h`
+${billLine}
 <p class="muted">${cur ? t(L, "base_currency", { cur }) : t(L, "no_base")} · ${t(L, "entries_count", { n: count })}</p>
 <p class="muted">${t(L, "readonly_note")}</p>
 <h2>${t(L, "month_to_date")}</h2>

@@ -63,7 +63,7 @@ afterAll(async () => { await wipe(); await app.close(); await db.$disconnect(); 
 
 describe("основные средства по API", () => {
   let id = "";
-  const totals = async () => (await call("GET", "/v1/reports/trial-balance?from=2020-01-01&to=2026-12-31")).json().totals as { debit: string; credit: string };
+  const totals = async () => (await call("GET", "/v1/reports/trial-balance?from=2020-01-01&to=2099-12-31")).json().totals as { debit: string; credit: string };
   it("отказы словами", async () => {
     const base = { name: "Станок", acquiredOn: "2026-01-10", cost: "1200", lifeMonths: 36 };
     expect((await call("POST", "/v1/fixed-assets", { ...base, cost: "0" })).json().code).toBe("cost_invalid");
@@ -81,7 +81,7 @@ describe("основные средства по API", () => {
     expect(a.number).toBe(1);
     expect(a.first_month).toBe("2026-02");
     expect(a.acquisition_entry).toBeTruthy();
-    expect((await call("POST", "/v1/depreciation", { month: "2027-01" })).json().code).toBe("month_future");
+    expect((await call("POST", "/v1/depreciation", { month: "2099-01" })).json().code).toBe("month_future");
     const run = (await call("POST", "/v1/depreciation", { month: "2026-02" })).json();
     expect(run.posted).toBe(1);
     expect(run.total).toBe("33.33");

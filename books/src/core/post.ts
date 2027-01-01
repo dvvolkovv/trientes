@@ -1,4 +1,5 @@
 import { createHash } from "node:crypto";
+import { billingState, limitsOf, monthStart } from "../billing.js";
 import type { Account, Prisma, PrismaClient, Tenant } from "@prisma/client";
 import type { z } from "zod";
 import type { Actor } from "../audit.js";
@@ -60,13 +61,19 @@ export function dateGuard(date: string): string | null {
   return date > tomorrow ? "date_future" : null;
 }
 
-async function planLimitHit(db: PrismaClient | Tx, tenant: Tenant): Promise<boolean> {
+/**
+ * Тариф держит запись проводок двумя правилами (слайс KO): подписка, у которой кончилась
+ * отсрочка, принимает только чтение; и предел документов в месяц. Отказ, а не обрезание:
+ * проводка — утверждение, и молча не записать её нельзя.
+ */
+async function planGuard(db: PrismaClient | Tx, tenant: Tenant): Promise<{ status: number; code: string } | null> {
   const plan = await db.plan.findUnique({ where: { key: tenant.planKey } });
-  const lim = (plan?.limits as { documentsPerMonth?: number | null } | null)?.documentsPerMonth;
-  if (!lim) return false;
-  const now = new Date();
-  const start = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 1));
-  return (await db.entry.count({ where: { tenantId: tenant.id, createdAt: { gte: start } } })) >= lim;
+  if (!plan) return null;
+  if (billingState(plan, tenant).state === "lapsed") return { status: 402, code: "subscription_lapsed" };
+  const lim = limitsOf(plan.limits).documentsPerMonth;
+  if (!lim) return null;
+  const used = await db.entry.count({ where: { tenantId: tenant.id, createdAt: { gte: monthStart() } } });
+  return used >= lim ? { status: 402, code: "plan_limit" } : null;
 }
 
 async function buildCtx(db: PrismaClient | Tx, tenant: Tenant, date: string, lines: EntryInput["lines"]): Promise<BuildCtx | null> {
@@ -152,7 +159,7 @@ export async function postEntry(db: PrismaClient, tenant: Tenant, actor: Actor, 
   const dg = dateGuard(date); if (dg) return fail(400, dg);
   if (!t.baseCurrency) return fail(409, "base_currency_required");
   if (await periodClosed(reader, t.id, date)) return fail(409, "period_closed");
-  if (await planLimitHit(reader, t)) return fail(402, "plan_limit");
+  const pg = await planGuard(reader, t); if (pg) return fail(pg.status, pg.code);
   const keyed = b.lines.filter((l) => l.accountKey);
   if (keyed.some((l) => l.account)) return fail(400, "account_and_key");
   let lines = b.lines;

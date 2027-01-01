@@ -1,5 +1,6 @@
 {
  "admin.case.docs.kinds.KYB_REGISTRATION_CERT": "Acta constitutiva",
+ "admin.booksSales.invoice.number": "Factura núm. {n}",
  "cryptoMap.dataNote": "Lugares de colaboradores de OpenStreetMap (etiquetas de pago con criptomonedas); rutas por OSRM (a pie/auto) y Transitous (transporte público); geocodificación por Nominatim. La cobertura proviene de la comunidad y está sesgada hacia Bitcoin/Lightning.",
  "cryptoMap.nav.roundabout": "En la glorieta, continúa",
  "cryptoMap.nav.roundaboutExit": "En la glorieta, toma la salida {exit}",

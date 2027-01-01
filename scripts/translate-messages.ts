@@ -508,6 +508,12 @@ const GLOSSARY: Record<string, string> = {
     "trademark → товарный знак; registry (trademark office) → реестр",
     "moderator / reviewer → проверяющий (never «согласующий» вне раздела согласования)",
     "branch (of the category tree) → ветка (never «ветвь»)",
+    "plan (a subscription plan of Trientes Books) → тариф (never «план» — «план счетов» is a different thing)",
+    "entry (accounting) → проводка (never «запись»)",
+    "suspend / resume (an organisation) → приостановить / возобновить (never «заморозить», never «заблокировать»)",
+    "grace period → отсрочка (never «льготный период»)",
+    "payment reference → номер платежа (never «референс», never «назначение платежа»)",
+    "void (an invoice) → аннулировать",
     "item type → тип позиции; basics (first wizard step) → основное",
     // Там же: «Preview and publish» прогон перевёл как «Предпросмотр и опубликовать» —
     // в названии шага обе части обязаны быть существительными.

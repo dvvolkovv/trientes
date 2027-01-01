@@ -40,3 +40,45 @@ export async function readBooksPacks(): Promise<BooksPacksView | null> {
     return r.status === 200 && r.body.ok ? (r.body as unknown as BooksPacksView) : null;
   } catch { return null; }
 }
+
+// ── Админка продаж Trientes Books (слайс KO) ───────────────────────────────
+
+export type BooksLimits = { users: number | null; documentsPerMonth: number | null; countries: number | null; features: string[] };
+export type BooksPlan = {
+  key: string; name: string; active: boolean; limits: BooksLimits; price: string | null; currency: string;
+  period: "MONTH" | "YEAR"; trial_days: number; paid: boolean; tenants: number;
+};
+export type BooksBillingState = "free" | "trial" | "paid" | "due" | "lapsed";
+export type BooksBilling = { state: BooksBillingState; until: string | null; plan_since: string; trial_ends_at: string | null; paid_until: string | null };
+export type BooksTenantRow = {
+  id: string; name: string; status: "ACTIVE" | "SUSPENDED"; plan: string; country: string | null; base_currency: string | null;
+  source: string | null; external_id: string | null; created_at: string; suspended_at: string | null; suspend_reason: string | null;
+  billing: BooksBilling; usage: { documents_month: number; users: number }; open_invoices?: number;
+};
+export type BooksBillingInvoice = {
+  id: string; number: number; plan: string; period_from: string; period_to: string; amount: string; currency: string;
+  status: "ISSUED" | "PAID" | "VOID"; issued_at: string; due_at: string; issued_by: string | null;
+  paid_at: string | null; paid_ref: string | null; paid_by: string | null; void_at: string | null; void_reason: string | null;
+};
+export type BooksTenantCard = {
+  tenant: BooksTenantRow; plan: BooksPlan | null; billing: BooksBilling; usage: { documents_month: number; users: number };
+  next_period: { from: string; to: string } | null; invoices: BooksBillingInvoice[];
+  events: { action: string; actor: string; at: string; meta: unknown }[];
+};
+
+export async function readBooksSales(): Promise<{ plans: BooksPlan[]; tenants: BooksTenantRow[]; truncated: boolean } | null> {
+  if (!booksAdminConfigured()) return null;
+  try {
+    const [p, t] = await Promise.all([booksAdminCall("GET", "/admin/plans"), booksAdminCall("GET", "/admin/tenants")]);
+    if (!p.body.ok || !t.body.ok) return null;
+    return { plans: p.body.plans as BooksPlan[], tenants: t.body.tenants as BooksTenantRow[], truncated: !!t.body.truncated };
+  } catch { return null; }
+}
+
+export async function readBooksTenant(id: string): Promise<BooksTenantCard | null> {
+  if (!booksAdminConfigured() || !/^[a-z0-9]{10,40}$/.test(id)) return null;
+  try {
+    const r = await booksAdminCall("GET", `/admin/tenants/${id}`);
+    return r.status === 200 && r.body.ok ? (r.body as unknown as BooksTenantCard) : null;
+  } catch { return null; }
+}

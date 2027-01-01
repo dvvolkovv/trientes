@@ -73,7 +73,7 @@ describe("правила счёта", () => {
 describe("счета продажи и покупки", () => {
   let customer: string, supplier: string, bank: string, usdBank: string, inv: string, bill: string;
   const tb = async () => {
-    const r = (await call("GET", "/v1/reports/trial-balance?from=2026-01-01&to=2026-12-31")).json();
+    const r = (await call("GET", "/v1/reports/trial-balance?from=2026-01-01&to=2099-12-31")).json();
     return new Map<string, string>(r.accounts.map((x: { system_key: string | null; code: string; closing: string }) => [x.system_key ?? x.code, x.closing]));
   };
 

@@ -66,6 +66,8 @@ export const ADMIN_TABS: AdminTab[] = [
   // Программа лояльности (слайс IE): уровни сети, реестр чеков и ставки продавцов.
   // Группа «Деньги и споры» была заведена пустой в GX и ждала первого раздела.
   { key: "loyalty", path: "loyalty", group: "money", owner: true },
+  // Админка продаж Trientes Books (слайс KO): тарифы, подписки организаций, счета за период.
+  { key: "books", path: "books", group: "money", owner: true },
 
   { key: "staff", path: "staff", group: "manage", owner: true },
   { key: "audit", path: "audit", group: "manage", owner: true },

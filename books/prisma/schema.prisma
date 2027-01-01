@@ -34,11 +34,11 @@ enum ActorKind {
 /// Организация — арендатор сервиса. Любой тип организации и вид деятельности:
 /// конфигурацию задают профили (реестр в коде) и страна.
 model Tenant {
-  id                 String          @id @default(cuid())
+  id                 String           @id @default(cuid())
   name               String
-  status             TenantStatus    @default(ACTIVE)
-  planKey            String          @default("free")
-  plan               Plan            @relation(fields: [planKey], references: [key])
+  status             TenantStatus     @default(ACTIVE)
+  planKey            String           @default("free")
+  plan               Plan             @relation(fields: [planKey], references: [key])
   /// Страна (ISO 3166-1 alpha-2) — выбирает страновой пакет. Пусто — пакета нет.
   country            String?
   /// Валюта учёта (ISO 4217). Пусто — ещё не названа.
@@ -51,22 +51,28 @@ model Tenant {
   suspendedAt        DateTime?
   suspendReason      String?
   /// Язык названий из шаблона плана счетов (en, ru). Своё имя счёта — как есть.
-  locale             String          @default("en")
+  locale             String           @default("en")
   /// Сквозной номер проводки организации.
-  entrySeq           Int             @default(0)
+  entrySeq           Int              @default(0)
   /// Сквозной номер кассовой смены организации.
-  shiftSeq           Int             @default(0)
+  shiftSeq           Int              @default(0)
   /// Сквозные номера счетов: исходящих (продажа) и входящих (поставщик). Номер даёт
   /// выставление, а не черновик — у исходящих номеров нет дыр.
-  saleInvoiceSeq     Int             @default(0)
-  purchaseInvoiceSeq Int             @default(0)
+  saleInvoiceSeq     Int              @default(0)
+  purchaseInvoiceSeq Int              @default(0)
   /// Метод себестоимости монет. Запирается первой проведённой поправкой: иначе прошлые
   /// результаты пересчитались бы задним числом.
   cryptoMethod       CryptoCostMethod @default(FIFO)
   /// Сквозной номер основного средства организации.
-  assetSeq           Int             @default(0)
-  createdAt          DateTime        @default(now())
-  updatedAt          DateTime        @updatedAt
+  assetSeq           Int              @default(0)
+  /// Подписка (слайс KO): с какого мига действует нынешний тариф, до какого дня идёт
+  /// пробный период и по какой день оплачено. Состояние выводится, а не хранится.
+  planSince          DateTime         @default(now())
+  trialEndsAt        DateTime?
+  paidUntil          DateTime?        @db.Date
+  billingInvoices    BillingInvoice[]
+  createdAt          DateTime         @default(now())
+  updatedAt          DateTime         @updatedAt
   keys               ApiKey[]
   audit              AuditEvent[]
   assets             CryptoAsset[]
@@ -109,14 +115,25 @@ model ApiKey {
   @@index([tenantId])
 }
 
+enum BillingPeriod {
+  MONTH
+  YEAR
+}
+
 /// Тариф. Лимиты — JSON: { users, documentsPerMonth, countries, features[] }.
+/// Цена пустая или ноль — бесплатный: подписки и отсрочки у него нет.
 model Plan {
-  key       String   @id
+  key       String        @id
   name      String
   limits    Json
-  active    Boolean  @default(true)
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  active    Boolean       @default(true)
+  price     Decimal?      @db.Decimal(18, 2)
+  currency  String        @default("EUR")
+  period    BillingPeriod @default(MONTH)
+  /// Пробный период при первом переходе на этот тариф, дней. Даётся один раз.
+  trialDays Int           @default(0)
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
   tenants   Tenant[]
 }
 
@@ -786,29 +803,29 @@ enum FixedAssetStatus {
 /// Основное средство (шаг 7, слайс KN). Стоимость — в валюте учёта. Деньги двигают
 /// проводки: поступление (если не проведено счётом поставщика), амортизация, выбытие.
 model FixedAsset {
-  id                  String           @id @default(cuid())
-  tenantId            String
-  tenant              Tenant           @relation(fields: [tenantId], references: [id], onDelete: Cascade)
-  number              Int
-  name                String
-  inventoryNo         String?
-  acquiredOn          DateTime         @db.Date
-  inServiceOn         DateTime         @db.Date
-  cost                Decimal          @db.Decimal(38, 18)
-  salvage             Decimal          @default(0) @db.Decimal(38, 18)
-  lifeMonths          Int
+  id                   String              @id @default(cuid())
+  tenantId             String
+  tenant               Tenant              @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  number               Int
+  name                 String
+  inventoryNo          String?
+  acquiredOn           DateTime            @db.Date
+  inServiceOn          DateTime            @db.Date
+  cost                 Decimal             @db.Decimal(38, 18)
+  salvage              Decimal             @default(0) @db.Decimal(38, 18)
+  lifeMonths           Int
   /// Амортизация, накопленная до того, как средство попало в эту книгу (перенос остатков).
-  priorDepreciation   Decimal          @default(0) @db.Decimal(38, 18)
-  acquisitionEntryId  String?
-  status              FixedAssetStatus @default(ACTIVE)
-  disposedOn          DateTime?        @db.Date
-  disposalEntryId     String?
+  priorDepreciation    Decimal             @default(0) @db.Decimal(38, 18)
+  acquisitionEntryId   String?
+  status               FixedAssetStatus    @default(ACTIVE)
+  disposedOn           DateTime?           @db.Date
+  disposalEntryId      String?
   /// Досчитанная при выбытии амортизация (вошла в проводку выбытия).
-  disposalDepreciation Decimal?        @db.Decimal(38, 18)
-  disposalNote        String?
-  createdByName       String?
-  createdAt           DateTime         @default(now())
-  depreciations       AssetDepreciation[]
+  disposalDepreciation Decimal?            @db.Decimal(38, 18)
+  disposalNote         String?
+  createdByName        String?
+  createdAt            DateTime            @default(now())
+  depreciations        AssetDepreciation[]
 
   @@unique([tenantId, number])
   @@index([tenantId, status])
@@ -827,4 +844,37 @@ model AssetDepreciation {
 
   @@unique([assetId, month])
   @@index([tenantId, month])
+}
+
+// ── Подписка (слайс KO) ────────────────────────────────────────────────────
+
+enum BillingInvoiceStatus {
+  ISSUED
+  PAID
+  VOID
+}
+
+/// Счёт организации за период подписки. Оплата идёт вне сервиса (перевод), отметку ставит
+/// админка продаж; повторяющихся платежей в проекте нет.
+model BillingInvoice {
+  id         String               @id @default(cuid())
+  number     Int                  @unique @default(autoincrement())
+  tenantId   String
+  tenant     Tenant               @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  planKey    String
+  periodFrom DateTime             @db.Date
+  periodTo   DateTime             @db.Date
+  amount     Decimal              @db.Decimal(18, 2)
+  currency   String
+  status     BillingInvoiceStatus @default(ISSUED)
+  issuedAt   DateTime             @default(now())
+  dueAt      DateTime             @db.Date
+  issuedBy   String?
+  paidAt     DateTime?
+  paidRef    String?
+  paidBy     String?
+  voidAt     DateTime?
+  voidReason String?
+
+  @@index([tenantId, issuedAt])
 }

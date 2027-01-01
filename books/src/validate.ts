@@ -44,6 +44,29 @@ export const planBody = z.object({
     features: z.array(z.string().max(40)).max(50),
   }),
   active: z.boolean().optional(),
+  /** Цена за период; пусто или ноль — бесплатный тариф. Две цифры после точки, не больше. */
+  price: z.union([z.string(), z.number()]).nullable().optional()
+    .transform((v) => (v === null || v === undefined || String(v).trim() === "" ? null : String(v).trim().replace(",", ".")))
+    .refine((v) => v === null || (/^\d{1,12}(\.\d{1,2})?$/.test(v)), "price_invalid"),
+  currency: currency.optional(),
+  period: z.enum(["MONTH", "YEAR"]).optional(),
+  trialDays: z.number().int().min(0, "trial_invalid").max(365, "trial_invalid").optional(),
+});
+
+export const trialBody = z.object({
+  days: z.number().int().min(0, "trial_invalid").max(365, "trial_invalid"),
+  reason: z.string().trim().min(3, "reason_required").max(500),
+  by: z.string().trim().max(120).optional(),
+});
+
+export const issueBillingBody = z.object({ by: z.string().trim().max(120).optional() });
+export const payBillingBody = z.object({
+  ref: z.string().trim().min(2, "ref_required").max(200),
+  by: z.string().trim().max(120).optional(),
+});
+export const voidBillingBody = z.object({
+  reason: z.string().trim().min(3, "reason_required").max(500),
+  by: z.string().trim().max(120).optional(),
 });
 
 export const reasonBody = z.object({ reason: z.string().trim().min(3, "reason_required").max(500) });

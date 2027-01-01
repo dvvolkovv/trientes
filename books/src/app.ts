@@ -13,10 +13,12 @@ import { registerChain } from "./chain/routes.js";
 import type { Fetcher } from "./chain/read.js";
 import { registerCrypto } from "./core/crypto-routes.js";
 import { registerCountry } from "./country/routes.js";
+import { billingOf, registerBilling } from "./billing-routes.js";
+import { limitsOf } from "./billing.js";
 import { packCryptoMethod } from "./country/rules.js";
 import { PANEL_LINK_TTL_MS, newPanelToken, panelHash, registerPanel } from "./panel/routes.js";
 import {
-  createTenantBody, keyBody, panelLinkBody, planBody, reasonBody, settingsBody, zodCode,
+  createTenantBody, keyBody, panelLinkBody, reasonBody, settingsBody, zodCode,
 } from "./validate.js";
 
 export type AppDeps = {
@@ -148,7 +150,8 @@ export function buildApp({ db, adminKey, publicBase = "/books", chainFetch }: Ap
     const ctx = await keyCtx(req, reply, "PLATFORM"); if (!ctx) return;
     const t = await platformTenant(ctx, req.params.id);
     if (!t) return fail(reply, 404, "not_found");
-    return { ok: true, tenant: tenantView(t) };
+    const plan = await db.plan.findUnique({ where: { key: t.planKey } });
+    return { ok: true, tenant: tenantView(t), billing: billingOf(plan ?? undefined, t) };
   });
 
   app.post<{ Params: { id: string } }>("/v1/tenants/:id/keys", async (req, reply) => {
@@ -180,6 +183,14 @@ export function buildApp({ db, adminKey, publicBase = "/books", chainFetch }: Ap
     const t = await platformTenant(ctx, req.params.id);
     if (!t) return fail(reply, 404, "not_found");
     if (t.status !== "ACTIVE") return fail(reply, 409, "tenant_suspended");
+    // Предел пользователей тарифа (слайс KO): считаются разные люди, когда-либо входившие
+    // в панель. Вошедший прежде входит всегда — отказывать ему значило бы запереть своего.
+    const plan = await db.plan.findUnique({ where: { key: t.planKey } });
+    const maxUsers = plan ? limitsOf(plan.limits).users : null;
+    if (maxUsers && !(await db.panelLink.findFirst({ where: { tenantId: t.id, userRef: body.userRef }, select: { id: true } }))) {
+      const seen = await db.panelLink.groupBy({ by: ["userRef"], where: { tenantId: t.id } });
+      if (seen.length >= maxUsers) return fail(reply, 402, "users_limit");
+    }
     const raw = newPanelToken();
     await db.$transaction(async (tx) => {
       await tx.panelLink.create({
@@ -274,63 +285,7 @@ export function buildApp({ db, adminKey, publicBase = "/books", chainFetch }: Ap
     return { ok: true };
   });
 
-  app.get("/admin/tenants", async (req, reply) => {
-    if (!adminOk(req, reply)) return;
-    const rows = await db.tenant.findMany({ orderBy: { createdAt: "desc" }, take: 500 });
-    return { ok: true, tenants: rows.map(tenantView), truncated: rows.length === 500 };
-  });
-
-  app.get("/admin/plans", async (req, reply) => {
-    if (!adminOk(req, reply)) return;
-    return { ok: true, plans: await db.plan.findMany({ orderBy: { key: "asc" } }) };
-  });
-
-  app.put("/admin/plans", async (req, reply) => {
-    if (!adminOk(req, reply)) return;
-    const body = parse(planBody, req.body, reply); if (!body) return;
-    const p = await db.plan.upsert({
-      where: { key: body.key },
-      create: { key: body.key, name: body.name, limits: body.limits, active: body.active ?? true },
-      update: { name: body.name, limits: body.limits, active: body.active ?? true },
-    });
-    await audit(db, ADMIN, "PLAN_SET", null, { key: p.key });
-    return { ok: true, plan: p };
-  });
-
-  for (const [path, status, action] of [
-    ["suspend", "SUSPENDED", "TENANT_SUSPENDED"],
-    ["resume", "ACTIVE", "TENANT_RESUMED"],
-  ] as const) {
-    app.post<{ Params: { id: string } }>(`/admin/tenants/:id/${path}`, async (req, reply) => {
-      if (!adminOk(req, reply)) return;
-      const body = parse(reasonBody, req.body, reply); if (!body) return;
-      const t = await db.tenant.findUnique({ where: { id: req.params.id } });
-      if (!t) return fail(reply, 404, "not_found");
-      if (t.status === status) return fail(reply, 409, "already_" + status.toLowerCase());
-      const u = await db.$transaction(async (tx) => {
-        const x = await tx.tenant.update({
-          where: { id: t.id },
-          data: status === "SUSPENDED"
-            ? { status, suspendedAt: new Date(), suspendReason: body.reason }
-            : { status, suspendedAt: null, suspendReason: null },
-        });
-        await audit(tx, ADMIN, action, t.id, { reason: body.reason });
-        return x;
-      });
-      return { ok: true, tenant: tenantView(u) };
-    });
-  }
-
-  app.put<{ Params: { id: string } }>("/admin/tenants/:id/plan", async (req, reply) => {
-    if (!adminOk(req, reply)) return;
-    const body = parse(z.object({ planKey: z.string().trim().max(40) }), req.body, reply); if (!body) return;
-    if (!(await planExists(body.planKey))) return fail(reply, 400, "plan_unknown");
-    const t = await db.tenant.findUnique({ where: { id: req.params.id } });
-    if (!t) return fail(reply, 404, "not_found");
-    const u = await db.tenant.update({ where: { id: t.id }, data: { planKey: body.planKey } });
-    await audit(db, ADMIN, "TENANT_PLAN_SET", t.id, { from: t.planKey, to: body.planKey });
-    return { ok: true, tenant: tenantView(u) };
-  });
+  registerBilling(app, { db, adminOk, parse, fail, admin: ADMIN, tenantView });
 
   app.setNotFoundHandler((_req, reply) => fail(reply, 404, "no_route"));
   app.setErrorHandler((err, _req, reply) => {
