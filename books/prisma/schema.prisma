@@ -60,6 +60,8 @@ model Tenant {
   /// выставление, а не черновик — у исходящих номеров нет дыр.
   saleInvoiceSeq     Int              @default(0)
   purchaseInvoiceSeq Int              @default(0)
+  /// Номера кредитовых счетов — свой ряд (слайс KX).
+  creditNoteSeq      Int              @default(0)
   /// Метод себестоимости монет. Запирается первой проведённой поправкой: иначе прошлые
   /// результаты пересчитались бы задним числом.
   cryptoMethod       CryptoCostMethod @default(FIFO)
@@ -105,6 +107,7 @@ model Tenant {
   shifts             CashShift[]
   bankStatements     BankStatement[]
   invoices           Invoice[]
+  invoiceReminders   InvoiceReminder[]
   fixedAssets        FixedAsset[]
 
   @@unique([source, externalId])
@@ -331,6 +334,7 @@ model Counterparty {
   createdAt  DateTime         @default(now())
   lines      Line[]
   invoices   Invoice[]
+  reminders  InvoiceReminder[]
 
   @@unique([tenantId, externalId])
 }
@@ -643,8 +647,14 @@ model Invoice {
   createdAt        DateTime         @default(now())
   lines            InvoiceLine[]
   payments         InvoicePayment[]
+  /// Кредитовый счёт (слайс KX): уменьшает долг исходного счёта на свою сумму.
+  isCredit         Boolean          @default(false)
+  creditOfId       String?
+  creditOf         Invoice?         @relation("CreditNotes", fields: [creditOfId], references: [id], onDelete: NoAction)
+  creditNotes      Invoice[]        @relation("CreditNotes")
 
-  @@unique([tenantId, kind, number])
+  @@unique([tenantId, kind, isCredit, number])
+  @@index([creditOfId])
   @@unique([tenantId, externalId])
   @@unique([tenantId, counterpartyId, supplierRef])
   @@index([tenantId, kind, status])
@@ -923,4 +933,24 @@ model BillingInvoice {
   voidReason String?
 
   @@index([tenantId, issuedAt])
+}
+
+/// Напоминание должнику (слайс KX): письмо готовит панель, отправляет человек — отметка
+/// «отправлено» и есть эта строка. Уровень — по счёту прежних напоминаний тем же счетам.
+model InvoiceReminder {
+  id             String       @id @default(cuid())
+  tenantId       String
+  tenant         Tenant       @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  counterpartyId String
+  counterparty   Counterparty @relation(fields: [counterpartyId], references: [id], onDelete: Cascade)
+  level          Int
+  date           DateTime     @db.Date
+  invoiceIds     String[]
+  unit           String
+  total          Decimal      @db.Decimal(38, 18)
+  locale         String
+  sentBy         String
+  createdAt      DateTime     @default(now())
+
+  @@index([tenantId, counterpartyId])
 }

@@ -195,7 +195,8 @@ ${b.lines.map((l) => h`<tr><td>${l.code}</td><td>${l.name}</td><td class="n">${m
     const L = panelLocale(s.locale);
     const dr = e.docRef as { id?: string; kind?: string } | null;
     const handMade = dr?.kind === "manual" || dr?.kind === "opening";
-    const ref = handMade ? null : dr?.id ?? (e.externalId?.startsWith("hj:") ? e.externalId.slice(3) : null);
+    // «Документ Trientes» — только у того, что прислал Trientes; у своих документов книги (счёт, касса, выписка) его нет.
+    const ref = handMade || e.actorKind !== "PLATFORM_KEY" ? null : dr?.id ?? (e.externalId?.startsWith("hj:") ? e.externalId.slice(3) : null);
     const head = link ? h`<a href="${path(`entries/${e.id}`)}">№ ${e.number}</a>` : h`№ ${e.number}`;
     return h`<div class="card"><div><b>${head}</b> · ${formatDate(ymd(e.date), L)} · ${e.memo ?? ""}</div>
 <div class="muted">${[handMade ? t(L, dr?.kind === "opening" ? "me_opening_title" : "me_by_hand") : "", e.reverses ? t(L, "storno_of", { n: e.reverses.number }) : "", e.reversedBy ? t(L, "reversed_by") : "", ref ? t(L, "source_doc", { id: ref }) : ""].filter(Boolean).join(" · ")}</div>

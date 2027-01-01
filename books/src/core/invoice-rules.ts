@@ -212,6 +212,10 @@ export const INVOICE_MEMO = {
   purchase_pay: { en: "Payment of supplier invoice No. {n} · {cp}", ru: "Оплата счёта поставщика № {n} · {cp}" },
   cancel: { en: "Invoice No. {n} cancelled", ru: "Отмена счёта № {n}" },
   pay_reverse: { en: "Payment of invoice No. {n} reversed", ru: "Отмена оплаты счёта № {n}" },
+  sale_credit: { en: "Credit note No. {n} to invoice No. {ref} · {cp}", ru: "Кредитовый счёт № {n} к счёту № {ref} · {cp}" },
+  purchase_credit: { en: "Supplier credit note No. {n} to invoice No. {ref} · {cp}", ru: "Кредитовый счёт поставщика № {n} к счёту № {ref} · {cp}" },
+  credit_cancel: { en: "Credit note No. {n} cancelled", ru: "Отмена кредитового счёта № {n}" },
+  pay_many: { en: "Payment of invoices {ref} · {cp}", ru: "Оплата счетов {ref} · {cp}" },
 } as const;
 
 export function invoiceMemo(key: keyof typeof INVOICE_MEMO, locale: string, v: { n: number; cp?: string; ref?: string | null }): string {
@@ -219,6 +223,33 @@ export function invoiceMemo(key: keyof typeof INVOICE_MEMO, locale: string, v: {
   return (locale === "ru" ? w.ru : w.en)
     .replace("{n}", String(v.n))
     .replace("{cp}", v.cp ?? "")
-    .replace("{ref}", v.ref ? ` (${v.ref})` : "")
+    .replace("{ref}", v.ref ? (key === "sale_credit" || key === "purchase_credit" || key === "pay_many" ? v.ref : ` (${v.ref})`) : "")
     .slice(0, 500);
+}
+
+/** Строки кредитового счёта — строки выставления обратной стороной: долг и выручка (или расход) уменьшаются. */
+export function creditLines(built: readonly PostLine[]): PostLine[] {
+  return built.map((l) => ({ ...l, side: l.side === "D" ? "C" : "D" }));
+}
+
+/**
+ * Кредитовый счёт, закрывающий остаток долга целиком, гасит ровно остаток в валюте учёта:
+ * сумма оценок строк может разойтись с ним на копейку округления, и копейка уходит курсовой
+ * строкой, а не остаётся висеть на расчётах.
+ */
+export function creditDebtBase(kind: Kind, lines: PostLine[], remainingBase: Dec, base: string, memo: string): PostLine[] {
+  const debtKey = kind === "SALE" ? "receivables" : "payables";
+  const i = lines.findIndex((l) => l.accountKey === debtKey);
+  if (i < 0 || lines[i].baseAmount === undefined) return lines;
+  const was = new Dec(lines[i].baseAmount!);
+  const diff = remainingBase.minus(was);
+  if (diff.isZero()) return lines;
+  const out = lines.slice();
+  out[i] = { ...out[i], baseAmount: remainingBase.toString() };
+  // Продажа: долг уменьшили больше, чем выручку — расход; покупка — наоборот.
+  const loss = kind === "SALE" ? diff.gt(0) : diff.lt(0);
+  out.push(loss
+    ? { accountKey: "fx_loss", side: "D", amount: diff.abs().toString(), unit: base, memo }
+    : { accountKey: "fx_gain", side: "C", amount: diff.abs().toString(), unit: base, memo });
+  return out;
 }

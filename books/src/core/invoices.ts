@@ -2,7 +2,7 @@ import type { Account, Invoice, InvoiceKind, Prisma, PrismaClient, Tenant } from
 import { audit, type Actor } from "../audit.js";
 import {
   BUCKETS, DEFAULT_DUE_DAYS, MAX_DUE_DAYS, addDays, agingBucket, baseCleared, daysBetween, invoiceMemo, invoiceTotals,
-  issueLines, parseInvoiceLines, payState, paymentLines, type Bucket, type InvLine, type Kind, type RawLine,
+  creditDebtBase, creditLines, issueLines, parseInvoiceLines, payState, paymentLines, type Bucket, type InvLine, type Kind, type PostLine, type RawLine,
 } from "./invoice-rules.js";
 import { parseDate } from "./journal.js";
 import { Dec, roundTo, sum } from "./money.js";
@@ -64,6 +64,8 @@ export type CreateInput = {
   externalId?: string;
   lines: RawLine[];
   byName: string;
+  /** Кредитовый счёт к этому выставленному счёту (слайс KX): контрагент, валюта и вид — от него. */
+  creditOf?: string;
 };
 
 /** Новый черновик. Номера нет: его даёт выставление. */
@@ -74,12 +76,19 @@ export async function createInvoice(db: PrismaClient, tenant: Tenant, actor: Act
     if (prev) return { ok: true as const, created: false, invoice: prev };
   }
   if (!tenant.baseCurrency) return no(409, "base_currency_required");
+  if (b.creditOf) {
+    const orig = await db.invoice.findFirst({ where: { id: b.creditOf, tenantId: t } });
+    if (!orig) return no(404, "not_found");
+    if (orig.isCredit) return no(409, "credit_of_credit");
+    if (orig.status !== "ISSUED") return no(409, orig.status === "DRAFT" ? "not_issued" : "invoice_cancelled");
+    b = { ...b, kind: orig.kind as Kind, counterparty: orig.counterpartyId, unit: orig.unit, pricesIncludeTax: orig.pricesIncludeTax, dueDate: undefined };
+  }
   const unit = (b.unit ?? tenant.baseCurrency).trim().toUpperCase();
   if (!isFiat(unit)) return no(400, "unit_must_be_fiat");
   const date = b.date ? parseDate(b.date) : today();
   if (!date) return no(400, "date_invalid");
   const dg = dateGuard(date); if (dg) return no(400, dg);
-  const due = b.dueDate ? parseDate(b.dueDate) : addDays(date, DEFAULT_DUE_DAYS);
+  const due = b.creditOf ? date : b.dueDate ? parseDate(b.dueDate) : addDays(date, DEFAULT_DUE_DAYS);
   if (!due) return no(400, "due_date_invalid");
   if (due < date) return no(400, "due_before_date");
   if (daysBetween(date, due) > MAX_DUE_DAYS) return no(400, "due_too_far");
@@ -113,11 +122,11 @@ export async function createInvoice(db: PrismaClient, tenant: Tenant, actor: Act
         data: {
           tenantId: t, kind: b.kind, counterpartyId: cp.id, date: new Date(date), dueDate: new Date(due), unit,
           pricesIncludeTax: !!b.pricesIncludeTax, supplierRef, note: (b.note ?? "").trim().slice(0, NOTE_MAX) || null,
-          externalId: b.externalId ?? null, createdBy: b.byName,
+          externalId: b.externalId ?? null, createdBy: b.byName, isCredit: !!b.creditOf, creditOfId: b.creditOf ?? null,
           lines: { create: lines.map((l) => ({ n: l.n, description: l.description, qty: l.qty, price: l.price, taxPercent: l.taxPercent, account: l.account, itemId: l.item ?? null })) },
         },
       });
-      await audit(tx, actor, "INVOICE_CREATED", t, { name: b.byName, invoice: row.id, kind: b.kind, counterparty: cp.name, gross: tot.gross.toString(), unit });
+      await audit(tx, actor, b.creditOf ? "CREDIT_NOTE_CREATED" : "INVOICE_CREATED", t, { name: b.byName, invoice: row.id, kind: b.kind, counterparty: cp.name, gross: tot.gross.toString(), unit, ...(b.creditOf ? { creditOf: b.creditOf } : {}) });
       return row;
     });
     return { ok: true as const, created: true, invoice: inv };
@@ -157,28 +166,51 @@ export async function issueInvoice(db: PrismaClient, tenant: Tenant, actor: Acto
   const lines: InvLine[] = inv.lines.map((l) => ({ n: l.n, description: l.description, qty: l.qty, price: l.price, taxPercent: l.taxPercent, account: l.account, item: l.itemId ?? undefined }));
   const tot = invoiceTotals(lines, inv.pricesIncludeTax, dp);
   if ("code" in tot) return no(400, tot.code, tot.line);
-  const rate = await rateOn(db, tenant.id, inv.unit, base, date);
-  if (!rate) return no(409, "rate_missing");
   const kind = inv.kind as Kind;
+  const orig = inv.creditOfId ? await db.invoice.findFirst({ where: { id: inv.creditOfId, tenantId: tenant.id } }) : null;
+  if (inv.isCredit && (!orig || orig.status !== "ISSUED")) return no(409, "invoice_cancelled");
+  if (orig && date < iso(orig.date)) return no(400, "credit_before_invoice");
+  // Кредитовый счёт уменьшает долг по курсу исходного счёта: иначе часть долга в валюте учёта висела бы вечно.
+  const rate = orig ? orig.rate : await rateOn(db, tenant.id, inv.unit, base, date);
+  if (!rate) return no(409, "rate_missing");
   try {
     const out = await db.$transaction(async (tx) => {
+      let remainingBase: Dec | null = null;
+      if (orig) {
+        await lockInvoice(tx, orig.id);
+        const live = await tx.invoice.findUniqueOrThrow({ where: { id: orig.id } });
+        if (live.status !== "ISSUED") throw abort(409, "invoice_cancelled");
+        const p = await paidOf(tx, orig.id);
+        const c = await creditedOf(tx, orig.id);
+        const due = live.gross!.minus(p.paid).minus(c.gross);
+        if (tot.gross.gt(due)) throw abort(409, "credit_exceeds_due");
+        if (tot.gross.equals(due)) remainingBase = live.grossBase!.minus(p.cleared).minus(c.base);
+      }
       const won = await tx.invoice.updateMany({ where: { id: inv.id, status: "DRAFT" }, data: { status: "ISSUED" } });
       if (won.count === 0) throw abort(409, "not_draft");
       const seq = await tx.tenant.update({
         where: { id: tenant.id },
-        data: kind === "SALE" ? { saleInvoiceSeq: { increment: 1 } } : { purchaseInvoiceSeq: { increment: 1 } },
-        select: { saleInvoiceSeq: true, purchaseInvoiceSeq: true },
+        data: orig ? { creditNoteSeq: { increment: 1 } } : kind === "SALE" ? { saleInvoiceSeq: { increment: 1 } } : { purchaseInvoiceSeq: { increment: 1 } },
+        select: { saleInvoiceSeq: true, purchaseInvoiceSeq: true, creditNoteSeq: true },
       });
-      const number = kind === "SALE" ? seq.saleInvoiceSeq : seq.purchaseInvoiceSeq;
-      const memo = invoiceMemo(kind === "SALE" ? "sale_issue" : "purchase_issue", tenant.locale, { n: number, cp: inv.counterparty.name, ref: inv.supplierRef });
+      const number = orig ? seq.creditNoteSeq : kind === "SALE" ? seq.saleInvoiceSeq : seq.purchaseInvoiceSeq;
+      const memo = orig
+        ? invoiceMemo(kind === "SALE" ? "sale_credit" : "purchase_credit", tenant.locale, { n: number, cp: inv.counterparty.name, ref: String(orig.number) })
+        : invoiceMemo(kind === "SALE" ? "sale_issue" : "purchase_issue", tenant.locale, { n: number, cp: inv.counterparty.name, ref: inv.supplierRef });
       const built = issueLines(kind, lines, tot, (l) => l.account!, inv.counterpartyId, { unit: inv.unit, base, rate, baseDp: fiatDecimals(base) }, memo);
-      const entry: EntryInput = { date, memo, externalId: `inv:${inv.id}:issue`, docRef: { kind: kind === "SALE" ? "INVOICE" : "BILL", id: inv.id }, lines: built.lines } as EntryInput;
+      let postLines: PostLine[] = built.lines;
+      if (orig) {
+        postLines = creditLines(built.lines);
+        if (remainingBase && inv.unit !== base) postLines = creditDebtBase(kind, postLines, remainingBase, base, memo);
+      }
+      const entry: EntryInput = { date, memo, externalId: `inv:${inv.id}:issue`, docRef: { kind: orig ? "CREDIT_NOTE" : kind === "SALE" ? "INVOICE" : "BILL", id: inv.id }, lines: postLines } as EntryInput;
       const r = await postEntry(db, tenant, actor, entry, tx);
       if (!r.ok) throw abort(r.status, r.code);
-      await audit(tx, actor, "INVOICE_ISSUED", tenant.id, { name: byName, invoice: inv.id, kind, number, gross: tot.gross.toString(), unit: inv.unit });
+      await audit(tx, actor, orig ? "CREDIT_NOTE_ISSUED" : "INVOICE_ISSUED", tenant.id, { name: byName, invoice: inv.id, kind, number, gross: tot.gross.toString(), unit: inv.unit, ...(orig ? { creditOf: orig.id, creditOfNumber: orig.number } : {}) });
+      const debtBase = orig && remainingBase && inv.unit !== base ? remainingBase : built.grossBase;
       return tx.invoice.update({
         where: { id: inv.id },
-        data: { number, net: tot.net, tax: tot.tax, gross: tot.gross, grossBase: built.grossBase, rate, entryId: r.entry.id, issuedAt: new Date(), issuedBy: byName },
+        data: { number, net: tot.net, tax: tot.tax, gross: tot.gross, grossBase: debtBase, rate, entryId: r.entry.id, issuedAt: new Date(), issuedBy: byName },
       });
     });
     return { ok: true as const, invoice: out };
@@ -189,6 +221,12 @@ export async function issueInvoice(db: PrismaClient, tenant: Tenant, actor: Acto
 
 async function lockInvoice(tx: Tx, id: string) {
   await tx.$queryRaw`SELECT id FROM "Invoice" WHERE id = ${id} FOR UPDATE`;
+}
+
+/** Выставленные кредитовые счета к счёту: их сумма и доля долга в валюте учёта. */
+async function creditedOf(tx: PrismaClient | Tx, invoiceId: string) {
+  const live = await tx.invoice.findMany({ where: { creditOfId: invoiceId, status: "ISSUED" }, select: { gross: true, grossBase: true } });
+  return { gross: sum(live.map((c) => c.gross ?? new Dec(0))), base: sum(live.map((c) => c.grossBase ?? new Dec(0))), count: live.length };
 }
 
 async function paidOf(tx: PrismaClient | Tx, invoiceId: string) {
@@ -206,6 +244,7 @@ export async function payInvoice(db: PrismaClient, tenant: Tenant, actor: Actor,
     const prev = await db.invoicePayment.findUnique({ where: { invoiceId_externalId: { invoiceId: inv.id, externalId: b.externalId } } });
     if (prev) return { ok: true as const, created: false, payment: prev };
   }
+  if (inv.isCredit) return no(409, "is_credit_note");
   if (inv.status !== "ISSUED") return no(409, inv.status === "DRAFT" ? "not_issued" : "invoice_cancelled");
   const base = tenant.baseCurrency!;
   const money = await db.moneyAccount.findFirst({ where: { id: b.moneyAccount, tenantId: tenant.id } });
@@ -226,7 +265,8 @@ export async function payInvoice(db: PrismaClient, tenant: Tenant, actor: Actor,
       const live = await tx.invoice.findUniqueOrThrow({ where: { id: inv.id } });
       if (live.status !== "ISSUED") throw abort(409, "invoice_cancelled");
       const p = await paidOf(tx, inv.id);
-      const due = live.gross!.minus(p.paid);
+      const c = await creditedOf(tx, inv.id);
+      const due = live.gross!.minus(p.paid).minus(c.gross);
       if (due.lte(0)) throw abort(409, "already_paid");
       let amount: Dec;
       if (b.amount === undefined || b.amount === "" || b.amount === null) amount = due;
@@ -238,7 +278,7 @@ export async function payInvoice(db: PrismaClient, tenant: Tenant, actor: Actor,
       }
       if (amount.gt(due)) throw abort(400, "amount_exceeds_due");
       const baseDp = fiatDecimals(base);
-      const cleared = baseCleared(amount, live.gross!, live.grossBase!, p.paid, p.cleared, baseDp);
+      const cleared = baseCleared(amount, live.gross!.minus(c.gross), live.grossBase!.minus(c.base), p.paid, p.cleared, baseDp);
       const moneyBase = roundTo(amount.times(rate), baseDp);
       const memo = invoiceMemo(kind === "SALE" ? "sale_pay" : "purchase_pay", tenant.locale, { n: live.number!, cp: inv.counterparty.name });
       const pay = await tx.invoicePayment.create({
@@ -260,6 +300,94 @@ export async function payInvoice(db: PrismaClient, tenant: Tenant, actor: Actor,
   }
 }
 
+export const PAY_MANY_MAX = 50;
+export type PayManyInput = { moneyAccount: string; date?: string; allocations: { invoice: string; amount?: unknown }[]; externalId?: string; byName: string };
+
+/**
+ * Одна оплата на несколько счетов одного контрагента (слайс KX): одно поступление денег —
+ * одна проводка, в ней по паре строк на счёт. Сумма каждого счёта — не больше его остатка;
+ * пустая сумма — весь остаток. Счета одного вида и одной валюты с деньгами.
+ */
+export async function payInvoices(db: PrismaClient, tenant: Tenant, actor: Actor, b: PayManyInput) {
+  const ids = b.allocations.map((a) => a.invoice);
+  if (!ids.length) return no(400, "allocations_required");
+  if (ids.length > PAY_MANY_MAX) return no(400, "too_many");
+  if (new Set(ids).size !== ids.length) return no(400, "invoice_twice");
+  const ext = b.externalId ? `inv:many:${b.externalId}` : null;
+  if (ext) {
+    const prev = await db.entry.findUnique({ where: { tenantId_externalId: { tenantId: tenant.id, externalId: ext } } });
+    if (prev) return { ok: true as const, created: false, payments: await db.invoicePayment.findMany({ where: { entryId: prev.id } }) };
+  }
+  const invs = await db.invoice.findMany({ where: { id: { in: ids }, tenantId: tenant.id }, include: { counterparty: true } });
+  if (invs.length !== ids.length) return no(404, "not_found");
+  const byId = new Map(invs.map((i) => [i.id, i]));
+  const first = invs[0];
+  for (const i of invs) {
+    if (i.isCredit) return no(409, "is_credit_note");
+    if (i.status !== "ISSUED") return no(409, i.status === "DRAFT" ? "not_issued" : "invoice_cancelled");
+    if (i.kind !== first.kind) return no(400, "kinds_differ");
+    if (i.counterpartyId !== first.counterpartyId) return no(400, "counterparties_differ");
+    if (i.unit !== first.unit) return no(400, "units_differ");
+  }
+  const base = tenant.baseCurrency!;
+  const money = await db.moneyAccount.findFirst({ where: { id: b.moneyAccount, tenantId: tenant.id } });
+  if (!money) return no(400, "money_account_unknown");
+  if (money.archivedAt) return no(400, "money_account_archived");
+  if (money.unit !== first.unit) return no(400, "money_unit_mismatch");
+  const date = b.date ? parseDate(b.date) : today();
+  if (!date) return no(400, "date_invalid");
+  const dg = dateGuard(date); if (dg) return no(400, dg);
+  if (invs.some((i) => date < iso(i.date))) return no(400, "pay_before_invoice");
+  const rate = await rateOn(db, tenant.id, first.unit, base, date);
+  if (!rate) return no(409, "rate_missing");
+  const dp = fiatDecimals(first.unit);
+  const baseDp = fiatDecimals(base);
+  const kind = first.kind as Kind;
+  try {
+    const out = await db.$transaction(async (tx) => {
+      for (const id of [...ids].sort()) await lockInvoice(tx, id);
+      const lines: PostLine[] = [];
+      const rows: { invoiceId: string; amount: Dec; cleared: Dec }[] = [];
+      for (const a of b.allocations) {
+        const live = await tx.invoice.findUniqueOrThrow({ where: { id: a.invoice } });
+        if (live.status !== "ISSUED") throw abort(409, "invoice_cancelled");
+        const p = await paidOf(tx, live.id);
+        const c = await creditedOf(tx, live.id);
+        const due = live.gross!.minus(p.paid).minus(c.gross);
+        if (due.lte(0)) throw abort(409, "already_paid");
+        let amount: Dec;
+        if (a.amount === undefined || a.amount === "" || a.amount === null) amount = due;
+        else {
+          const s = typeof a.amount === "number" ? String(a.amount) : String(a.amount).replace(/[\s\u202f]/g, "").replace(",", ".");
+          if (!/^\d{1,24}(\.\d{1,18})?$/.test(s)) throw abort(400, "amount_invalid");
+          amount = new Dec(s);
+          if (amount.isZero() || amount.decimalPlaces() > dp) throw abort(400, "amount_invalid");
+        }
+        if (amount.gt(due)) throw abort(400, "amount_exceeds_due");
+        const cleared = baseCleared(amount, live.gross!.minus(c.gross), live.grossBase!.minus(c.base), p.paid, p.cleared, baseDp);
+        const memo = invoiceMemo(kind === "SALE" ? "sale_pay" : "purchase_pay", tenant.locale, { n: live.number!, cp: first.counterparty.name });
+        lines.push(...paymentLines(kind, money.id, live.counterpartyId, amount, { unit: live.unit, base, rate, baseDp }, roundTo(amount.times(rate), baseDp), cleared, memo));
+        rows.push({ invoiceId: live.id, amount, cleared });
+      }
+      const nums = b.allocations.map((a) => `№ ${byId.get(a.invoice)!.number}`).join(", ");
+      const memo = invoiceMemo("pay_many", tenant.locale, { n: 0, cp: first.counterparty.name, ref: nums });
+      const r = await postEntry(db, tenant, actor, { date, memo, externalId: ext ?? `inv:many:${ids.join(",").slice(0, 100)}:${Date.now()}`, docRef: { kind: "INVOICE_PAYMENTS", id: ids[0] }, lines } as EntryInput, tx);
+      if (!r.ok) throw abort(r.status, r.code);
+      const created = [];
+      for (const row of rows) {
+        created.push(await tx.invoicePayment.create({
+          data: { invoiceId: row.invoiceId, moneyAccountId: money.id, date: new Date(date), amount: row.amount, baseCleared: row.cleared, entryId: r.entry.id, byName: b.byName },
+        }));
+      }
+      await audit(tx, actor, "INVOICES_PAID", tenant.id, { name: b.byName, invoices: ids, counterparty: first.counterparty.name, total: sum(rows.map((x) => x.amount)).toString(), unit: first.unit });
+      return created;
+    });
+    return { ok: true as const, created: true, payments: out };
+  } catch (e) {
+    return fromPost(e);
+  }
+}
+
 /** Отменить оплату: сторно её проводки. Строка оплаты остаётся — с отметкой. */
 export async function reversePayment(db: PrismaClient, tenant: Tenant, actor: Actor, invoiceId: string, paymentId: string, byName: string, date?: string) {
   const pay = await db.invoicePayment.findFirst({ where: { id: paymentId, invoiceId, invoice: { tenantId: tenant.id } }, include: { invoice: true } });
@@ -267,14 +395,18 @@ export async function reversePayment(db: PrismaClient, tenant: Tenant, actor: Ac
   if (pay.reversedAt) return no(409, "already_reversed");
   try {
     const out = await db.$transaction(async (tx) => {
-      await lockInvoice(tx, pay.invoiceId);
-      const won = await tx.invoicePayment.updateMany({ where: { id: pay.id, reversedAt: null }, data: { reversedAt: new Date() } });
+      // Одна оплата на несколько счетов — одна проводка; отменяется она целиком, иначе строки
+      // прочих счетов оказались бы сторнированы при «живых» оплатах.
+      const group = await tx.invoicePayment.findMany({ where: { entryId: pay.entryId }, select: { id: true, invoiceId: true } });
+      for (const g of [...new Set(group.map((x) => x.invoiceId))].sort()) await lockInvoice(tx, g);
+      const won = await tx.invoicePayment.updateMany({ where: { entryId: pay.entryId, reversedAt: null }, data: { reversedAt: new Date() } });
       if (won.count === 0) throw abort(409, "already_reversed");
       const memo = invoiceMemo("pay_reverse", tenant.locale, { n: pay.invoice.number ?? 0 });
       const r = await reverseEntry(db, tenant, actor, pay.entryId, { memo, date, externalId: `inv:${pay.invoiceId}:pay:${pay.id}:rev` }, tx);
       if (!r.ok) throw abort(r.status, r.code);
-      await audit(tx, actor, "INVOICE_PAYMENT_REVERSED", tenant.id, { name: byName, invoice: pay.invoiceId, payment: pay.id });
-      return tx.invoicePayment.update({ where: { id: pay.id }, data: { reverseEntryId: r.entry.id } });
+      await audit(tx, actor, "INVOICE_PAYMENT_REVERSED", tenant.id, { name: byName, invoice: pay.invoiceId, payment: pay.id, together: group.length });
+      await tx.invoicePayment.updateMany({ where: { entryId: pay.entryId }, data: { reverseEntryId: r.entry.id } });
+      return tx.invoicePayment.findUniqueOrThrow({ where: { id: pay.id } });
     });
     return { ok: true as const, payment: out };
   } catch (e) {
@@ -294,9 +426,10 @@ export async function cancelInvoice(db: PrismaClient, tenant: Tenant, actor: Act
     const out = await db.$transaction(async (tx) => {
       await lockInvoice(tx, inv.id);
       if ((await paidOf(tx, inv.id)).count) throw abort(409, "has_payments");
+      if ((await creditedOf(tx, inv.id)).count) throw abort(409, "has_credits");
       const won = await tx.invoice.updateMany({ where: { id: inv.id, status: "ISSUED" }, data: { status: "CANCELLED" } });
       if (won.count === 0) throw abort(409, "invoice_cancelled");
-      const memo = invoiceMemo("cancel", tenant.locale, { n: inv.number ?? 0 });
+      const memo = invoiceMemo(inv.isCredit ? "credit_cancel" : "cancel", tenant.locale, { n: inv.number ?? 0 });
       const r = await reverseEntry(db, tenant, actor, inv.entryId!, { memo, externalId: `inv:${inv.id}:cancel` }, tx);
       if (!r.ok) throw abort(r.status, r.code);
       await audit(tx, actor, "INVOICE_CANCELLED", tenant.id, { name: b.byName, invoice: inv.id, number: inv.number, reason: reason.slice(0, 500) });
@@ -314,6 +447,8 @@ export const INVOICE_INCLUDE = {
   lines: { orderBy: { n: "asc" } },
   counterparty: { select: { id: true, name: true, taxId: true, regNo: true, country: true, email: true } },
   payments: { orderBy: { createdAt: "asc" }, include: { moneyAccount: { select: { name: true } } } },
+  creditNotes: { orderBy: { createdAt: "asc" }, select: { id: true, number: true, status: true, gross: true, date: true } },
+  creditOf: { select: { id: true, number: true } },
 } satisfies Prisma.InvoiceInclude;
 export type InvoiceFull = Prisma.InvoiceGetPayload<{ include: typeof INVOICE_INCLUDE }>;
 
@@ -322,12 +457,15 @@ export function readInvoice(db: PrismaClient, tenantId: string, id: string) {
 }
 
 /** Сводка счёта: что уплачено, сколько осталось, просрочен ли. «Оплачен» не хранится. */
-export function invoiceState(inv: Invoice & { payments: { amount: Dec; reversedAt: Date | null }[] }, at = today()) {
+export function invoiceState(inv: Invoice & { payments: { amount: Dec; reversedAt: Date | null }[]; creditNotes?: { status: string; gross: Dec | null }[] }, at = today()) {
   const paid = sum(inv.payments.filter((p) => !p.reversedAt).map((p) => p.amount));
-  const due = inv.gross ? inv.gross.minus(paid) : null;
-  const pay = inv.status === "ISSUED" ? payState(inv.gross, paid) : null;
+  const credited = sum((inv.creditNotes ?? []).filter((c) => c.status === "ISSUED").map((c) => c.gross ?? new Dec(0)));
+  if (inv.isCredit) return { paid, credited, due: null, pay: null, overdue: false, daysOverdue: 0 };
+  const owed = inv.gross ? inv.gross.minus(credited) : null;
+  const due = owed ? owed.minus(paid) : null;
+  const pay = inv.status === "ISSUED" ? payState(owed, paid) : null;
   const overdue = inv.status === "ISSUED" && pay !== "paid" && iso(inv.dueDate) < at;
-  return { paid, due, pay, overdue, daysOverdue: overdue ? daysBetween(iso(inv.dueDate), at) : 0 };
+  return { paid, credited, due, pay, overdue, daysOverdue: overdue ? daysBetween(iso(inv.dueDate), at) : 0 };
 }
 
 export function invoiceView(inv: InvoiceFull) {
@@ -338,7 +476,9 @@ export function invoiceView(inv: InvoiceFull) {
     counterparty: inv.counterparty, date: iso(inv.date), due_date: iso(inv.dueDate), unit: inv.unit,
     prices_include_tax: inv.pricesIncludeTax, note: inv.note, external_id: inv.externalId,
     net: s(inv.net), tax: s(inv.tax), gross: s(inv.gross), gross_base: s(inv.grossBase), rate: s(inv.rate),
-    paid: st.paid.toString(), due: s(st.due), pay_state: st.pay, overdue: st.overdue, days_overdue: st.daysOverdue,
+    paid: st.paid.toString(), credited: st.credited.toString(), due: s(st.due), pay_state: st.pay, overdue: st.overdue, days_overdue: st.daysOverdue,
+    is_credit: inv.isCredit, credit_of: inv.creditOf ? { id: inv.creditOf.id, number: inv.creditOf.number } : null,
+    credit_notes: inv.creditNotes.map((c) => ({ id: c.id, number: c.number, status: c.status, gross: s(c.gross), date: iso(c.date) })),
     entry: inv.entryId, issued_at: inv.issuedAt?.toISOString() ?? null, cancelled_at: inv.cancelledAt?.toISOString() ?? null,
     cancel_reason: inv.cancelReason, cancel_entry: inv.cancelEntryId,
     lines: inv.lines.map((l) => ({ n: l.n, description: l.description, qty: l.qty.toString(), price: l.price.toString(), tax_percent: l.taxPercent.toString(), account: l.account, item: l.itemId })),
@@ -351,7 +491,7 @@ export type ListFilter = "open" | "overdue" | "draft" | "all";
 export async function listInvoices(db: PrismaClient, tenantId: string, kind: InvoiceKind, filter: ListFilter = "all", take = 200) {
   const where: Prisma.InvoiceWhereInput = { tenantId, kind };
   if (filter === "draft") where.status = "DRAFT";
-  if (filter === "open" || filter === "overdue") where.status = "ISSUED";
+  if (filter === "open" || filter === "overdue") { where.status = "ISSUED"; where.isCredit = false; }
   if (filter === "overdue") where.dueDate = { lt: new Date(today()) };
   const rows = await db.invoice.findMany({ where, orderBy: [{ date: "desc" }, { createdAt: "desc" }], take, include: INVOICE_INCLUDE });
   const out = rows.map((r) => ({ row: r, st: invoiceState(r) }));
@@ -363,7 +503,7 @@ export async function listInvoices(db: PrismaClient, tenantId: string, kind: Inv
  * валютам (валюты не складываем).
  */
 export async function agingReport(db: PrismaClient, tenantId: string, kind: InvoiceKind, at = today()) {
-  const rows = await db.invoice.findMany({ where: { tenantId, kind, status: "ISSUED" }, include: INVOICE_INCLUDE });
+  const rows = await db.invoice.findMany({ where: { tenantId, kind, status: "ISSUED", isCredit: false }, include: INVOICE_INCLUDE });
   type Row = { counterparty: string; name: string; unit: string; buckets: Record<Bucket, Dec>; total: Dec; count: number };
   const map = new Map<string, Row>();
   for (const inv of rows) {

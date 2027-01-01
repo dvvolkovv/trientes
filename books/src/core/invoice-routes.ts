@@ -1,9 +1,10 @@
 import type { FastifyInstance } from "fastify";
 import { z } from "zod";
 import {
-  agingReport, cancelInvoice, createInvoice, deleteDraft, invoiceView, issueInvoice, listInvoices, payInvoice,
-  readInvoice, reversePayment, type InvFail, type ListFilter,
+  PAY_MANY_MAX, agingReport, cancelInvoice, createInvoice, deleteDraft, invoiceView, issueInvoice, listInvoices, payInvoice,
+  payInvoices, readInvoice, reversePayment, type InvFail, type ListFilter,
 } from "./invoices.js";
+import { LETTER_LOCALES, readDebtors, recordReminder } from "./reminders.js";
 import type { CoreDeps } from "./routes.js";
 
 // API счетов ключом организации (шаг 5, слайс KI). Кто действовал — слово клиента API
@@ -35,6 +36,17 @@ const createBody = z.object({
 });
 const payBody = z.object({ moneyAccount: z.string().trim().min(1).max(40), amount: amount.optional(), date: z.string().optional(), externalId: z.string().trim().min(1).max(120).optional(), by });
 const byBody = z.object({ by });
+const creditBody = z.object({
+  date: z.string().optional(), note: z.string().max(500).optional(), externalId: z.string().trim().min(1).max(120).optional(),
+  supplierRef: z.string().max(60).optional(), issue: z.boolean().optional(),
+  lines: z.array(lineBody).min(1, "lines_required").max(100, "too_many_lines"), by,
+});
+const payManyBody = z.object({
+  moneyAccount: z.string().trim().min(1).max(40), date: z.string().optional(), externalId: z.string().trim().min(1).max(120).optional(),
+  allocations: z.array(z.object({ invoice: z.string().trim().min(1).max(40), amount: amount.optional() })).min(1, "allocations_required").max(PAY_MANY_MAX, "too_many"),
+  by,
+});
+const reminderBody = z.object({ counterparty: z.string().trim().min(1).max(40), unit: z.string().trim().length(3), locale: z.enum(LETTER_LOCALES).optional(), by });
 const cancelBody = z.object({ reason: z.string().max(500), by });
 
 export function registerInvoices(app: FastifyInstance, { db, tenantCtx, parse, fail }: CoreDeps) {
@@ -114,5 +126,45 @@ export function registerInvoices(app: FastifyInstance, { db, tenantCtx, parse, f
     const b = parse(cancelBody, req.body, reply); if (!b) return;
     const r = await cancelInvoice(db, ctx.tenant, ctx.actor, req.params.id, { reason: b.reason, byName: b.by });
     return r.ok ? { ok: true, invoice: await view(ctx.tenant.id, r.invoice.id) } : err(reply, r);
+  });
+
+  app.post<{ Params: { id: string } }>("/v1/invoices/:id/credit-notes", async (req, reply) => {
+    const ctx = await tenantCtx(req, reply); if (!ctx) return;
+    const b = parse(creditBody, req.body, reply); if (!b) return;
+    const r = await createInvoice(db, ctx.tenant, ctx.actor, { kind: "SALE", counterparty: "", lines: b.lines, date: b.date, note: b.note, externalId: b.externalId, supplierRef: b.supplierRef, byName: b.by, creditOf: req.params.id });
+    if (!r.ok) return err(reply, r);
+    if (b.issue && r.invoice.status === "DRAFT") {
+      const i = await issueInvoice(db, ctx.tenant, ctx.actor, r.invoice.id, b.by);
+      if (!i.ok) return err(reply, { ...i, detail: `draft:${r.invoice.id}` });
+    }
+    return reply.code(r.created ? 201 : 200).send({ ok: true, created: r.created, invoice: await view(ctx.tenant.id, r.invoice.id) });
+  });
+
+  app.post("/v1/invoice-payments", async (req, reply) => {
+    const ctx = await tenantCtx(req, reply); if (!ctx) return;
+    const b = parse(payManyBody, req.body, reply); if (!b) return;
+    const r = await payInvoices(db, ctx.tenant, ctx.actor, { moneyAccount: b.moneyAccount, date: b.date, externalId: b.externalId, allocations: b.allocations, byName: b.by });
+    if (!r.ok) return err(reply, r);
+    return reply.code(r.created ? 201 : 200).send({ ok: true, created: r.created, entry: r.payments[0]?.entryId ?? null, payments: r.payments.map((p) => ({ id: p.id, invoice: p.invoiceId, amount: p.amount.toString() })) });
+  });
+
+  app.get("/v1/reminders", async (req, reply) => {
+    const ctx = await tenantCtx(req, reply); if (!ctx) return;
+    const rows = await readDebtors(db, ctx.tenant.id);
+    return {
+      ok: true,
+      debtors: rows.map((d) => ({
+        counterparty: d.counterparty, unit: d.unit, total: d.total.toString(), next_level: d.nextLevel, last_reminder: d.lastReminder,
+        invoices: d.invoices.map((i) => ({ id: i.id, number: i.number, date: i.date, due_date: i.dueDate, due: i.due.toString(), days_overdue: i.daysOverdue })),
+      })),
+    };
+  });
+
+  app.post("/v1/reminders", async (req, reply) => {
+    const ctx = await tenantCtx(req, reply); if (!ctx) return;
+    const b = parse(reminderBody, req.body, reply); if (!b) return;
+    const r = await recordReminder(db, ctx.tenant, ctx.actor, { counterparty: b.counterparty, unit: b.unit.toUpperCase(), locale: b.locale ?? "en", byName: b.by });
+    if (!r.ok) return err(reply, r);
+    return reply.code(201).send({ ok: true, reminder: { id: r.reminder.id, level: r.reminder.level, invoices: r.reminder.invoiceIds, total: r.reminder.total.toString() } });
   });
 }

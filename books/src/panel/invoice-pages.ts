@@ -4,8 +4,9 @@ import type { Actor } from "../audit.js";
 import { BUCKETS, invoiceTotals, type InvLine, type Totals } from "../core/invoice-rules.js";
 import {
   agingReport, cancelInvoice, createInvoice, deleteDraft, invoiceState, issueInvoice, lineAccounts, listInvoices,
-  payInvoice, readInvoice, reversePayment, type ListFilter,
+  payInvoice, payInvoices, readInvoice, reversePayment, type ListFilter,
 } from "../core/invoices.js";
+import { registerReminderPages } from "./reminder-pages.js";
 import { Dec, sum } from "../core/money.js";
 import { fiatDecimals, isFiat } from "../core/units.js";
 import { formatAmount, formatDate, panelLocale, ymd, type PanelLocale } from "./format.js";
@@ -44,11 +45,13 @@ export function registerInvoicePages(app: FastifyInstance, d: InvoicePageDeps) {
   const csrfField = (s: Sess) => h`<input type="hidden" name="csrf" value="${csrfOf(s)}">`;
   const amt = (v: Dec | string | null | undefined, L: PanelLocale, unit: string) =>
     v == null ? "" : `${formatAmount(v.toString(), L, fiatDecimals(unit))} ${unit}`;
-  const no = (inv: { number: number | null }, L: PanelLocale) => (inv.number ? `№ ${inv.number}` : t(L, "inv_draft_no"));
+  const no = (inv: { number: number | null; isCredit?: boolean }, L: PanelLocale) =>
+    inv.number ? (inv.isCredit ? t(L, "cn_no", { n: inv.number }) : `№ ${inv.number}`) : t(L, "inv_draft_no");
 
   function stateLabel(L: PanelLocale, inv: { status: string }, st: ReturnType<typeof invoiceState>): Html {
     if (inv.status === "DRAFT") return h`<span class="muted">${t(L, "inv_state_draft")}</span>`;
     if (inv.status === "CANCELLED") return h`<span class="muted">${t(L, "inv_state_cancelled")}</span>`;
+    if ((inv as { isCredit?: boolean }).isCredit) return h`<span>${t(L, "cn_state_issued")}</span>`;
     if (st.pay === "paid") return h`<span class="ok">${t(L, "inv_state_paid")}</span>`;
     const base = t(L, st.pay === "partial" ? "inv_state_partial" : "inv_state_open");
     return st.overdue ? h`<span class="bad">${base} · ${t(L, "inv_overdue_days", { n: st.daysOverdue })}</span>` : h`${base}`;
@@ -89,10 +92,17 @@ ${aging.map((r) => h`<tr><td>${r.name}</td>${BUCKETS.map((b) => h`<td class="n${
 </tbody></table></div>`
       : raw("");
     const body = h`${messageOf(L, req.query)}<p class="muted">${t(L, kind === "SALE" ? "inv_intro_SALE" : "inv_intro_PURCHASE")}</p>${tabs}
-${s.role === "EDIT" ? h`<p><a class="btn" href="${path(`invoices/new?k=${slug(kind)}`)}">${t(L, kind === "SALE" ? "inv_new_SALE" : "inv_new_PURCHASE")}</a></p>` : h`<p class="muted">${t(L, "inv_forbidden")}</p>`}
+${s.role === "EDIT" ? h`<p class="row"><a class="btn" href="${path(`invoices/new?k=${slug(kind)}`)}">${t(L, kind === "SALE" ? "inv_new_SALE" : "inv_new_PURCHASE")}</a>${kind === "SALE" ? h` <a class="btn ghost" href="${path("invoices/reminders")}">${t(L, "rm_nav")}</a>` : ""}</p>` : h`<p class="muted">${t(L, "inv_forbidden")}</p>`}
 ${tiles}${table}${agingTable}`;
     return send(reply, 200, page(ctxOf(s), t(L, "nav_invoices"), body, "invoices"));
   });
+
+  function readFormLines(f: URLSearchParams) {
+    const descs = f.getAll("desc"), qtys = f.getAll("qty"), prices = f.getAll("price"), taxes = f.getAll("tax"), accts = f.getAll("acct");
+    return descs.map((desc, i) => ({ description: desc, qty: qtys[i], price: prices[i], taxPercent: taxes[i], account: accts[i] }))
+      // В пустом ряду формы стоит лишь выбранный по умолчанию счёт — это не строка.
+      .map((l) => (!l.description.trim() && !(l.qty ?? "").trim() && !(l.price ?? "").trim() && !(l.taxPercent ?? "").trim() ? { ...l, account: undefined } : l));
+  }
 
   function draftGross(row: { lines: { n: number; description: string; qty: Dec; price: Dec; taxPercent: Dec }[]; pricesIncludeTax: boolean; unit: string }): Dec | null {
     const tot = invoiceTotals(row.lines.map(toInvLine), row.pricesIncludeTax, fiatDecimals(row.unit));
@@ -102,11 +112,14 @@ ${tiles}${table}${agingTable}`;
     ({ n: l.n, description: l.description, qty: l.qty, price: l.price, taxPercent: l.taxPercent });
 
   // ── Новый счёт ───────────────────────────────────────────────────────────
-  app.get<{ Querystring: { k?: string; e?: string; line?: string } }>("/panel/invoices/new", async (req, reply) => {
+  app.get<{ Querystring: { k?: string; e?: string; line?: string; credit?: string } }>("/panel/invoices/new", async (req, reply) => {
     const s = await session(req, reply); if (!s) return;
     const L = panelLocale(s.locale);
-    const kind = kindOf(req.query.k);
+    const orig = req.query.credit && ID.test(req.query.credit) ? await readInvoice(db, s.tenantId, req.query.credit) : null;
+    const kind = orig ? orig.kind : kindOf(req.query.k);
     if (s.role !== "EDIT") return reply.redirect(path(`invoices?k=${slug(kind)}&e=forbidden`), 303);
+    if (req.query.credit && (!orig || orig.isCredit || orig.status !== "ISSUED")) return reply.redirect(path(`invoices?k=${slug(kind)}&e=not_found`), 303);
+    const origSt = orig ? invoiceState(orig) : null;
     const cps = await db.counterparty.findMany({ where: { tenantId: s.tenantId, archivedAt: null, kind: { in: CP_KINDS[kind] } }, orderBy: { name: "asc" }, take: 500 });
     const accs = await lineAccounts(db, s.tenantId, kind);
     const defKey = kind === "SALE" ? "sales" : "other_exp";
@@ -121,8 +134,15 @@ ${tiles}${table}${agingTable}`;
 <td><input name="price" inputmode="decimal" size="8" aria-label="${t(L, "inv_line_price")}"></td><td><input name="tax" inputmode="decimal" size="4" list="vat-rates" aria-label="${t(L, "inv_line_tax")}"></td>
 <td><select name="acct" aria-label="${t(L, "inv_line_account")}">${accs.map((a) => h`<option value="${a.code}"${a.systemKey === defKey ? raw(" selected") : ""}>${a.code} · ${a.name}</option>`)}</select></td></tr>`);
     }
+    const head = orig
+      ? h`<input type="hidden" name="credit" value="${orig.id}"><div class="card"><p>${t(L, "cn_for", { n: orig.number ?? 0, cp: orig.counterparty.name })}</p>
+<p class="muted">${t(L, "cn_left", { v: amt(origSt!.due, L, orig.unit) })} · ${t(L, "cn_hint")}</p>
+<div class="f"><label>${t(L, "inv_date")}<input type="date" name="date" value="${today}"></label>
+${kind === "PURCHASE" ? h`<label>${t(L, "inv_supplier_ref")}<input name="ref" maxlength="60" size="14"></label>` : ""}</div>
+${orig.pricesIncludeTax ? h`<p class="muted">${t(L, "inv_prices_incl")}</p>` : ""}</div>`
+      : null;
     const body = h`${err}<datalist id="vat-rates">${rates.map((r) => h`<option value="${String(r)}">`)}</datalist><form method="post" action="${path("invoices")}">${csrfField(s)}<input type="hidden" name="kind" value="${slug(kind)}">
-<div class="card"><div class="f">
+${head ?? h`<div class="card"><div class="f">
 <label>${t(L, "inv_counterparty")}<select name="cp"><option value="">${t(L, "inv_cp_pick")}</option>${cps.map((c) => h`<option value="${c.id}">${c.name}${c.taxId ? ` · ${c.taxId}` : ""}</option>`)}<option value="new">${t(L, "inv_cp_new")}</option></select></label>
 <label>${t(L, "inv_cp_new_name")}<input name="cp_name" maxlength="200"></label>
 <label>${t(L, "inv_cp_new_tax")}<input name="cp_tax" maxlength="40" size="14"></label>
@@ -133,24 +153,35 @@ ${tiles}${table}${agingTable}`;
 <label>${t(L, "inv_currency")}<input name="unit" value="${cur}" maxlength="3" size="4"></label>
 ${kind === "PURCHASE" ? h`<label>${t(L, "inv_supplier_ref")}<input name="ref" maxlength="60" size="14"></label>` : ""}
 <label class="check"><span><input type="checkbox" name="incl" value="1"> ${t(L, "inv_prices_incl")}</span></label>
-</div><p class="muted">${t(L, "inv_due_hint")}</p></div>
+</div><p class="muted">${t(L, "inv_due_hint")}</p></div>`}
 <h2>${t(L, "inv_lines")}</h2>
 <div class="scroll"><table><thead><tr><th>${t(L, "inv_line_desc")}</th><th>${t(L, "inv_line_qty")}</th><th>${t(L, "inv_line_price")}</th><th>${t(L, "inv_line_tax")}</th><th>${t(L, "inv_line_account")}</th></tr></thead><tbody>${rows}</tbody></table></div>
 <p class="muted">${t(L, "inv_lines_hint")}</p>
 <label>${t(L, "inv_note")}<textarea name="note" maxlength="500" rows="2"></textarea></label>
-<p class="row"><button type="submit" name="action" value="issue">${t(L, kind === "SALE" ? "inv_issue_SALE" : "inv_issue_PURCHASE")}</button> <button class="ghost" type="submit" name="action" value="draft">${t(L, "inv_save_draft")}</button></p>
+<p class="row"><button type="submit" name="action" value="issue">${t(L, orig ? "cn_issue" : kind === "SALE" ? "inv_issue_SALE" : "inv_issue_PURCHASE")}</button> <button class="ghost" type="submit" name="action" value="draft">${t(L, "inv_save_draft")}</button></p>
 </form>`;
-    return send(reply, 200, page(ctxOf(s), t(L, kind === "SALE" ? "inv_new_SALE" : "inv_new_PURCHASE"), body, "invoices"));
+    return send(reply, 200, page(ctxOf(s), t(L, orig ? "cn_new" : kind === "SALE" ? "inv_new_SALE" : "inv_new_PURCHASE"), body, "invoices"));
   });
 
   app.post("/panel/invoices", async (req, reply) => {
     const s0 = await session(req, reply); if (!s0) return;
     const pre = new URLSearchParams(typeof req.body === "string" ? req.body : "");
     const kind = kindOf(pre.get("kind"));
-    const back = path(`invoices/new?k=${slug(kind)}`);
+    const credit = pre.get("credit") ?? "";
+    const back = credit && ID.test(credit) ? path(`invoices/new?credit=${credit}`) : path(`invoices/new?k=${slug(kind)}`);
     const w = await writer(req, reply, back); if (!w) return;
     const { s, f } = w;
     const actor = actorOf(s);
+    if (credit && ID.test(credit)) {
+      const lines = readFormLines(f);
+      const r = await createInvoice(db, s.tenant, actor, { kind, counterparty: "", date: f.get("date") || undefined, supplierRef: f.get("ref") ?? undefined, note: f.get("note") ?? undefined, lines, byName: s.userName, creditOf: credit });
+      if (!r.ok) return reply.redirect(`${back}&e=${r.code}${r.line ? `&line=${r.line}` : ""}`, 303);
+      if (f.get("action") === "issue") {
+        const i = await issueInvoice(db, s.tenant, actor, r.invoice.id, s.userName);
+        if (!i.ok) return reply.redirect(path(`invoices/${r.invoice.id}?e=${i.code}`), 303);
+      }
+      return reply.redirect(path(`invoices/${r.invoice.id}?ok=1`), 303);
+    }
     let cp = f.get("cp") ?? "";
     if (cp === "new" || (!cp && (f.get("cp_name") ?? "").trim())) {
       const name = (f.get("cp_name") ?? "").trim();
@@ -163,10 +194,7 @@ ${kind === "PURCHASE" ? h`<label>${t(L, "inv_supplier_ref")}<input name="ref" ma
     if (!cp) return reply.redirect(`${back}&e=counterparty_required`, 303);
     const unit = (f.get("unit") ?? "").trim().toUpperCase();
     if (unit && !isFiat(unit)) return reply.redirect(`${back}&e=unit_must_be_fiat`, 303);
-    const descs = f.getAll("desc"), qtys = f.getAll("qty"), prices = f.getAll("price"), taxes = f.getAll("tax"), accts = f.getAll("acct");
-    const lines = descs.map((desc, i) => ({ description: desc, qty: qtys[i], price: prices[i], taxPercent: taxes[i], account: accts[i] }))
-      // В пустом ряду формы стоит лишь выбранный по умолчанию счёт — это не строка.
-      .map((l) => (!l.description.trim() && !(l.qty ?? "").trim() && !(l.price ?? "").trim() && !(l.taxPercent ?? "").trim() ? { ...l, account: undefined } : l));
+    const lines = readFormLines(f);
     const r = await createInvoice(db, s.tenant, actor, {
       kind, counterparty: cp, date: f.get("date") || undefined, dueDate: f.get("due") || undefined, unit: unit || undefined,
       pricesIncludeTax: f.get("incl") === "1", supplierRef: f.get("ref") ?? undefined, note: f.get("note") ?? undefined, lines, byName: s.userName,
@@ -191,10 +219,10 @@ ${kind === "PURCHASE" ? h`<label>${t(L, "inv_supplier_ref")}<input name="ref" ma
     const tot = invoiceTotals(inv.lines.map(toInvLine), inv.pricesIncludeTax, fiatDecimals(unit));
     const T = "code" in tot ? null : (tot as Totals);
     const edit = s.role === "EDIT";
-    const title = `${t(L, inv.kind === "SALE" ? "inv_title_SALE" : "inv_title_PURCHASE")} ${no(inv, L)}`;
+    const title = inv.isCredit ? (inv.number ? t(L, "cn_no", { n: inv.number }) : t(L, "cn_new")) : `${t(L, inv.kind === "SALE" ? "inv_title_SALE" : "inv_title_PURCHASE")} ${no(inv, L)}`;
     const cp = inv.counterparty;
     const lineRows = inv.lines.map((l, i) => h`<tr><td>${l.n}</td><td>${l.description}<div class="muted noprint">${l.account}</div></td><td class="n">${formatAmount(l.qty.toString(), L, 0)}</td><td class="n">${amt(l.price, L, unit)}</td><td class="n">${formatAmount(l.taxPercent.toString(), L, 0)} %</td><td class="n">${T ? amt(T.lines[i].net, L, unit) : ""}</td></tr>`);
-    const moneys = edit && inv.status === "ISSUED" && st.pay !== "paid"
+    const moneys = edit && inv.status === "ISSUED" && !inv.isCredit && st.pay !== "paid"
       ? await db.moneyAccount.findMany({ where: { tenantId: s.tenantId, unit, archivedAt: null }, orderBy: { createdAt: "asc" } })
       : [];
     const plain = (v: Dec) => v.toFixed(fiatDecimals(unit));
@@ -203,7 +231,12 @@ ${kind === "PURCHASE" ? h`<label>${t(L, "inv_supplier_ref")}<input name="ref" ma
       actions.push(h`<form class="f noprint" method="post" action="${path(`invoices/${inv.id}/issue`)}">${csrfField(s)}<button type="submit">${t(L, inv.kind === "SALE" ? "inv_issue_SALE" : "inv_issue_PURCHASE")}</button></form>
 <form class="f noprint" method="post" action="${path(`invoices/${inv.id}/delete`)}">${csrfField(s)}<button class="ghost" type="submit">${t(L, "inv_delete_draft")}</button></form>`);
     }
-    if (edit && inv.status === "ISSUED" && st.pay !== "paid") {
+    const others = edit && inv.status === "ISSUED" && !inv.isCredit && st.pay !== "paid"
+      ? await db.invoice.count({ where: { tenantId: s.tenantId, kind: inv.kind, counterpartyId: inv.counterpartyId, unit, status: "ISSUED", isCredit: false, id: { not: inv.id } } })
+      : 0;
+    if (edit && inv.status === "ISSUED" && !inv.isCredit && st.pay !== "paid") {
+      if (others) actions.push(h`<p class="noprint"><a class="btn ghost" href="${path(`invoices/pay-many?cp=${inv.counterpartyId}&k=${slug(inv.kind)}&u=${unit}`)}">${t(L, "pm_link")}</a></p>`);
+      actions.push(h`<p class="noprint"><a class="btn ghost" href="${path(`invoices/new?credit=${inv.id}`)}">${t(L, "cn_make")}</a></p>`);
       actions.push(moneys.length
         ? h`<h2 class="noprint">${t(L, inv.kind === "SALE" ? "inv_pay_title_SALE" : "inv_pay_title_PURCHASE")}</h2><form class="f noprint" method="post" action="${path(`invoices/${inv.id}/pay`)}">${csrfField(s)}
 <label>${t(L, "inv_pay_money")}<select name="money">${moneys.map((m) => h`<option value="${m.id}">${m.name}</option>`)}</select></label>
@@ -212,8 +245,10 @@ ${kind === "PURCHASE" ? h`<label>${t(L, "inv_supplier_ref")}<input name="ref" ma
 <button type="submit">${t(L, "inv_pay_btn")}</button></form>`
         : h`<p class="muted noprint">${t(L, "inv_pay_no_money", { cur: unit })}</p>`);
     }
+    const liveCredits = inv.creditNotes.filter((c) => c.status === "ISSUED");
     if (edit && inv.status === "ISSUED" && !st.paid.isZero()) actions.push(h`<p class="muted noprint">${t(L, "inv_cancel_has_payments")}</p>`);
-    if (edit && inv.status === "ISSUED" && st.paid.isZero()) {
+    else if (edit && inv.status === "ISSUED" && liveCredits.length) actions.push(h`<p class="muted noprint">${t(L, "cn_cancel_has_credits")}</p>`);
+    if (edit && inv.status === "ISSUED" && st.paid.isZero() && !liveCredits.length) {
       actions.push(h`<details class="noprint"><summary>${t(L, "inv_cancel_open")}</summary><form class="f" method="post" action="${path(`invoices/${inv.id}/cancel`)}">${csrfField(s)}
 <label>${t(L, "inv_cancel_reason")}<input name="reason" minlength="3" maxlength="500" required></label><button class="ghost" type="submit">${t(L, "inv_cancel_btn")}</button></form><p class="muted">${t(L, "inv_cancel_hint")}</p></details>`);
     }
@@ -231,18 +266,62 @@ ${inv.supplierRef ? h`<dt>${t(L, "inv_supplier_ref")}</dt><dd>${inv.supplierRef}
 ${T ? h`<div class="card"><dl class="z"><dt>${t(L, "inv_net")}</dt><dd>${amt(T.net, L, unit)}</dd>
 ${T.byRate.filter((g) => !g.tax.isZero()).map((g) => h`<dt>${t(L, "inv_tax_at", { p: formatAmount(g.percent.toString(), L, 0) })}</dt><dd>${amt(g.tax, L, unit)}</dd>`)}
 <dt><b>${t(L, "inv_total")}</b></dt><dd><b>${amt(T.gross, L, unit)}</b></dd>
-${inv.status === "ISSUED" ? h`<dt>${t(L, "inv_paid")}</dt><dd>${amt(st.paid, L, unit)}</dd><dt><b>${t(L, "inv_left")}</b></dt><dd><b>${amt(st.due ?? new Dec(0), L, unit)}</b></dd>` : ""}
+${inv.status === "ISSUED" && !inv.isCredit ? h`${st.credited.isZero() ? "" : h`<dt>${t(L, "cn_credited")}</dt><dd>${amt(st.credited, L, unit)}</dd>`}<dt>${t(L, "inv_paid")}</dt><dd>${amt(st.paid, L, unit)}</dd><dt><b>${t(L, "inv_left")}</b></dt><dd><b>${amt(st.due ?? new Dec(0), L, unit)}</b></dd>` : ""}
 ${inv.grossBase && unit !== s.tenant.baseCurrency ? h`<dt>${t(L, "inv_in_base")}</dt><dd>${amt(inv.grossBase, L, s.tenant.baseCurrency!)}</dd>` : ""}
 </dl>${inv.pricesIncludeTax ? h`<p class="muted">${t(L, "inv_prices_incl")}</p>` : ""}</div>` : ""}
+${inv.creditOf ? h`<p>${t(L, "cn_to")} <a href="${path(`invoices/${inv.creditOf.id}`)}">№ ${inv.creditOf.number ?? ""}</a></p>` : ""}
+${inv.creditNotes.length ? h`<h2>${t(L, "cn_list")}</h2><div class="scroll"><table><tbody>${inv.creditNotes.map((c) => h`<tr${c.status === "ISSUED" ? "" : raw(' class="muted"')}><td><a href="${path(`invoices/${c.id}`)}">${c.number ? t(L, "cn_no", { n: c.number }) : t(L, "inv_draft_no")}</a></td><td>${formatDate(ymd(c.date), L)}</td><td class="n">${amt(c.gross, L, unit)}</td><td>${t(L, c.status === "ISSUED" ? "cn_state_issued" : c.status === "DRAFT" ? "inv_state_draft" : "inv_state_cancelled")}</td></tr>`)}</tbody></table></div>` : ""}
 ${inv.note ? h`<p>${inv.note}</p>` : ""}
 ${inv.cancelReason ? h`<div class="msg bad">${t(L, "inv_cancelled_because", { r: inv.cancelReason })}</div>` : ""}
 ${inv.entryId ? h`<p class="muted noprint"><a href="${path(`entries/${inv.entryId}`)}">${t(L, "inv_issue_entry")}</a>${inv.cancelEntryId ? h` · <a href="${path(`entries/${inv.cancelEntryId}`)}">${t(L, "inv_cancel_entry")}</a>` : ""}</p>` : ""}
-${inv.payments.length ? h`<h2>${t(L, "inv_payments")}</h2><div class="scroll"><table><tbody>${payRows}</tbody></table></div>` : ""}
+${inv.payments.length ? h`<h2>${t(L, "inv_payments")}</h2><div class="scroll"><table><tbody>${payRows}</tbody></table></div><p class="muted noprint">${t(L, "pm_reverse_note")}</p>` : ""}
 ${actions}
 <p class="muted noprint">${t(L, "z_print")}</p>
 <p class="noprint"><a class="btn ghost" href="${path(`invoices?k=${slug(inv.kind)}`)}">${t(L, inv.kind === "SALE" ? "inv_tab_SALE" : "inv_tab_PURCHASE")}</a></p>`;
     return send(reply, 200, page(ctxOf(s), title, body, "invoices"));
   });
+
+  // ── Одна оплата на несколько счетов ──────────────────────────────────────
+  app.get<{ Querystring: { cp?: string; k?: string; u?: string; e?: string } }>("/panel/invoices/pay-many", async (req, reply) => {
+    const s = await session(req, reply); if (!s) return;
+    const L = panelLocale(s.locale);
+    const kind = kindOf(req.query.k);
+    const unit = /^[A-Z]{3}$/.test(req.query.u ?? "") ? req.query.u! : s.tenant.baseCurrency ?? "EUR";
+    if (s.role !== "EDIT") return reply.redirect(path(`invoices?k=${slug(kind)}&e=forbidden`), 303);
+    const cp = req.query.cp && ID.test(req.query.cp) ? await db.counterparty.findFirst({ where: { id: req.query.cp, tenantId: s.tenantId } }) : null;
+    if (!cp) return reply.redirect(path(`invoices?k=${slug(kind)}&e=not_found`), 303);
+    const rows = (await listInvoices(db, s.tenantId, kind, "open", 500)).filter((x) => x.row.counterpartyId === cp.id && x.row.unit === unit)
+      .sort((a, b) => a.row.dueDate.getTime() - b.row.dueDate.getTime()); // платят обычно с самого старого
+    const moneys = await db.moneyAccount.findMany({ where: { tenantId: s.tenantId, unit, archivedAt: null }, orderBy: { createdAt: "asc" } });
+    const dp = fiatDecimals(unit);
+    const body = h`${messageOf(L, req.query)}<p>${t(L, "pm_intro", { cp: cp.name, cur: unit })}</p>
+${rows.length && moneys.length ? h`<form method="post" action="${path("invoices/pay-many")}">${csrfField(s)}<input type="hidden" name="cp" value="${cp.id}"><input type="hidden" name="k" value="${slug(kind)}"><input type="hidden" name="u" value="${unit}">
+<div class="scroll"><table><thead><tr><th></th><th>${t(L, "col_no")}</th><th>${t(L, "inv_due_date")}</th><th class="n">${t(L, "inv_left")}</th><th class="n">${t(L, "pm_amount", { cur: unit })}</th></tr></thead><tbody>
+${rows.map(({ row, st }) => h`<tr><td><input type="checkbox" name="inv" value="${row.id}" checked aria-label="${no(row, L)}"></td><td>${no(row, L)}</td><td${st.overdue ? raw(' class="bad"') : ""}>${formatDate(ymd(row.dueDate), L)}</td><td class="n">${amt(st.due, L, unit)}</td><td class="n"><input name="amt_${row.id}" inputmode="decimal" size="10" value="${st.due ? st.due.toFixed(dp) : ""}"></td></tr>`)}
+</tbody></table></div>
+<div class="f"><label>${t(L, "inv_pay_money")}<select name="money">${moneys.map((m) => h`<option value="${m.id}">${m.name}</option>`)}</select></label>
+<label>${t(L, "inv_pay_date")}<input type="date" name="date" value="${ymd(new Date())}"></label>
+<button type="submit">${t(L, "pm_btn")}</button></div><p class="muted">${t(L, "pm_hint")}</p></form>`
+  : h`<p class="muted">${t(L, rows.length ? "inv_pay_no_money" : "pm_none", { cur: unit })}</p>`}`;
+    return send(reply, 200, page(ctxOf(s), t(L, "pm_title"), body, "invoices"));
+  });
+
+  app.post("/panel/invoices/pay-many", async (req, reply) => {
+    const pre = new URLSearchParams(typeof req.body === "string" ? req.body : "");
+    const back = path(`invoices/pay-many?cp=${encodeURIComponent(pre.get("cp") ?? "")}&k=${pre.get("k") === "purchase" ? "purchase" : "sale"}&u=${encodeURIComponent(pre.get("u") ?? "")}`);
+    const w = await writer(req, reply, back); if (!w) return;
+    const { s, f } = w;
+    const ids = f.getAll("inv").filter((x) => ID.test(x));
+    if (!ids.length) return reply.redirect(`${back}&e=allocations_required`, 303);
+    const r = await payInvoices(db, s.tenant, actorOf(s), {
+      moneyAccount: f.get("money") ?? "", date: f.get("date") || undefined, byName: s.userName,
+      allocations: ids.map((id) => ({ invoice: id, amount: f.get(`amt_${id}`) ?? "" })),
+    });
+    if (!r.ok) return reply.redirect(`${back}&e=${r.code}`, 303);
+    return reply.redirect(path(`entries/${r.payments[0].entryId}?ok=1`), 303);
+  });
+
+  registerReminderPages(app, d);
 
   const act = (sub: string, run: (w: { s: Sess; f: URLSearchParams }, id: string, extra?: string) => Promise<{ ok: boolean; code?: string }>, done?: (id: string) => string) =>
     async (req: FastifyRequest<{ Params: { id: string; pid?: string } }>, reply: FastifyReply) => {
