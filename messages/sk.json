@@ -14481,7 +14481,9 @@
         "not_configured": "Účtovná služba momentálne nie je zo stránky dostupná.",
         "service_error": "Účtovná služba neodpovedala. Skúste to znova o minútu.",
         "not_connected": "Trientes Books ešte nie je pripojené.",
-        "suspended": "Účtovníctvo tejto firmy je pozastavené. Napíšte podpore."
+        "suspended": "Účtovníctvo tejto firmy je pozastavené. Napíšte podpore.",
+        "blocked": "Firma vám zablokovala prístup k svojim účtovným knihám. Obráťte sa na majiteľa.",
+        "users_limit": "Plán Trientes Books tejto firmy nemá voľné miesto pre ďalšiu osobu. Obráťte sa na majiteľa."
       }
     }
   },

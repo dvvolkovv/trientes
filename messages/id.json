@@ -14481,7 +14481,9 @@
         "not_configured": "Layanan akuntansi tidak dapat dijangkau dari situs saat ini.",
         "service_error": "Layanan akuntansi tidak merespons. Coba lagi dalam satu menit.",
         "not_connected": "Trientes Books belum terhubung.",
-        "suspended": "Pembukuan bisnis ini ditangguhkan. Tulis ke dukungan."
+        "suspended": "Pembukuan bisnis ini ditangguhkan. Tulis ke dukungan.",
+        "blocked": "Usaha ini menutup akses Anda ke pembukuan mereka. Silakan hubungi pemiliknya.",
+        "users_limit": "Paket Trientes Books untuk usaha ini tidak memiliki slot kosong bagi orang lain. Silakan hubungi pemiliknya."
       }
     }
   },

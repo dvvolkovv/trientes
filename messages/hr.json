@@ -14481,7 +14481,9 @@
         "not_configured": "Buhalterijska usluga trenutačno nije dostupna s ove stranice.",
         "service_error": "Buhalterijska usluga nije odgovorila. Pokušajte ponovno za minutu.",
         "not_connected": "Trientes Books još nije povezan.",
-        "suspended": "Knjige ovog poslovanja su obustavljene. Pišite podršci."
+        "suspended": "Knjige ovog poslovanja su obustavljene. Pišite podršci.",
+        "blocked": "Tvrtka je zatvorila vaš pristup svojim knjigama. Obratite se vlasniku.",
+        "users_limit": "Trientes Books paket ove tvrtke nema slobodnog mjesta za još jednu osobu. Obratite se vlasniku."
       }
     }
   },

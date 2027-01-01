@@ -14481,7 +14481,9 @@
         "not_configured": "Usługa księgowa jest teraz niedostępna z tej strony.",
         "service_error": "Usługa księgowa nie odpowiedziała. Spróbuj ponownie za minutę.",
         "not_connected": "Trientes Books nie jest jeszcze połączony.",
-        "suspended": "Księgi tej firmy są zawieszone. Napisz do supportu."
+        "suspended": "Księgi tej firmy są zawieszone. Napisz do supportu.",
+        "blocked": "Firma zamknęła Ci dostęp do swoich ksiąg. Skontaktuj się z właścicielem.",
+        "users_limit": "Plan Trientes Books tej firmy nie ma już wolnego miejsca dla kolejnej osoby. Skontaktuj się z właścicielem."
       }
     }
   },

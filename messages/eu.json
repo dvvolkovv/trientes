@@ -14481,7 +14481,9 @@
         "not_configured": "Kontabilitate-zerbitzura ezin da saretik iritsi une honetan.",
         "service_error": "Kontabilitate-zerbitzuak ez du erantzun. Saiatu berriro minutu batean.",
         "not_connected": "Trientes Books oraindik ez dago konektatuta.",
-        "suspended": "Enpresa honen liburuak etenda daude. Idatzi euskarri-taldeari."
+        "suspended": "Enpresa honen liburuak etenda daude. Idatzi euskarri-taldeari.",
+        "blocked": "Enpresak bere liburuetarako sarbidea itxi dizu. Galdetu jabearekin.",
+        "users_limit": "Enpresa honen Trientes Books planak ez du leku librerik beste pertsona baterako. Galdetu jabearekin."
       }
     }
   },

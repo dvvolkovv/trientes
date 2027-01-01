@@ -11720,6 +11720,8 @@
  "cabinetAccounting.books.error.service_error": "b985db4402b0",
  "cabinetAccounting.books.error.not_connected": "c025c555dd1c",
  "cabinetAccounting.books.error.suspended": "88350b4ab9a4",
+ "cabinetAccounting.books.error.blocked": "016b65c14011",
+ "cabinetAccounting.books.error.users_limit": "7cabd881c22e",
  "employment.title": "e35a6780fc6c",
  "employment.subtitle": "049178709e5e",
  "employment.backToCompany": "a4b1ff8ed3a3",

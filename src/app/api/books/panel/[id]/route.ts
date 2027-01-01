@@ -28,7 +28,7 @@ export async function GET(req: Request, { params }: { params: Promise<{ id: stri
   const back = (reason: string) =>
     NextResponse.redirect(`${ORIGIN}/${locale}/cabinet/companies/${id}/accounting?books=${reason}#books`, 303);
 
-  const { userId, company, permissions } = await getViewerCompanyById(id);
+  const { userId, company, permissions, role } = await getViewerCompanyById(id);
   if (!userId) return NextResponse.redirect(`${ORIGIN}/${locale}/login?next=/${locale}/cabinet/companies/${id}/accounting`, 303);
   if (!company) return NextResponse.json({ error: "not_found" }, { status: 404 });
   if (!can(permissions, "reports", "VIEW") && !can(permissions, "tax", "VIEW")) {
@@ -45,6 +45,9 @@ export async function GET(req: Request, { params }: { params: Promise<{ id: stri
       userRef: userId,
       userName,
       role: panelRoleFor(can(permissions, "reports", "EDIT")),
+      // Управлять доступом других в панели может владелец предприятия — тот же, кто выдаёт
+      // права команде здесь (BE). Панель права только сужает и поднять их не может (KQ).
+      manager: role === "OWNER",
       // Языки панели — английский и русский (как у плана счетов); прочим — английский.
       locale: locale === "ru" ? "ru" : "en",
     },
@@ -52,7 +55,8 @@ export async function GET(req: Request, { params }: { params: Promise<{ id: stri
   const path = typeof r.body.path === "string" && r.body.path.startsWith("/") ? r.body.path : null;
   if (r.status !== 201 || !path) {
     console.error("[books] panel link failed", company.id, r.status, r.body.code);
-    return back(r.body.code === "tenant_suspended" ? "suspended" : "service_error");
+    const code = r.body.code;
+    return back(code === "tenant_suspended" ? "suspended" : code === "user_blocked" ? "blocked" : code === "users_limit" ? "users_limit" : "service_error");
   }
   return NextResponse.redirect(`${ORIGIN}${path}`, 303);
 }

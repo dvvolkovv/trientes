@@ -1,5 +1,6 @@
 import { createHash, randomBytes } from "node:crypto";
-import { billingState } from "../billing.js";
+import { billingState, limitsOf } from "../billing.js";
+import { effectiveRole, recordEntry, seatVerdict } from "../core/panel-users.js";
 import type { FastifyInstance, FastifyReply, FastifyRequest } from "fastify";
 import type { PanelSession, PrismaClient, Tenant } from "@prisma/client";
 import { audit, type Actor } from "../audit.js";
@@ -16,6 +17,7 @@ import { registerBankPages } from "./bank-pages.js";
 import { registerCryptoPages } from "./crypto-pages.js";
 import { registerCountryPages } from "./country-pages.js";
 import { registerPeriodPages } from "./period-pages.js";
+import { registerUserPages } from "./user-pages.js";
 import type { Fetcher } from "../chain/read.js";
 
 // Панель клиента (шаг 4). Входа по паролю нет: платформа своим ключом выдаёт одноразовую
@@ -62,7 +64,7 @@ export function registerPanel(app: FastifyInstance, { db, base, chainFetch }: { 
   const ctxOf = (s: Sess): PageCtx => ({ base, locale: panelLocale(s.locale), tenantName: s.tenant.name, userName: s.userName, role: s.role });
   const actorOf = (s: Sess): Actor => ({ kind: "PANEL_USER", id: s.userRef });
 
-  function notice(reply: FastifyReply, status: number, locale: PanelLocale, title: "enter_failed_title" | "session_gone_title", text: "enter_failed" | "session_gone" | "suspended") {
+  function notice(reply: FastifyReply, status: number, locale: PanelLocale, title: "enter_failed_title" | "session_gone_title", text: "enter_failed" | "session_gone" | "suspended" | "user_blocked" | "enter_users_limit") {
     return send(reply, status, page({ base, locale }, t(locale, title), h`<p>${t(locale, text)}</p><p><a class="btn" href="/">${t(locale, "back_to_trientes")}</a></p>`));
   }
 
@@ -90,14 +92,23 @@ export function registerPanel(app: FastifyInstance, { db, base, chainFetch }: { 
       : { count: 0 };
     if (!link || used.count === 0) return notice(reply, 410, L, "enter_failed_title", "enter_failed");
     if (link.tenant.status !== "ACTIVE") return notice(reply, 403, L, "enter_failed_title", "suspended");
+    // Решение организации проверяется и здесь: между выдачей ссылки и переходом две минуты,
+    // и за них человека могли закрыть или занять последнее место (KQ).
+    const plan = await db.plan.findUnique({ where: { key: link.tenant.planKey } });
+    const seat = await seatVerdict(db, link.tenantId, link.userRef, plan ? limitsOf(plan.limits).users : null);
+    if (seat !== "ok") return notice(reply, 403, L, "enter_failed_title", seat === "blocked" ? "user_blocked" : "enter_users_limit");
     const raw = newPanelToken();
-    await db.panelSession.create({
-      data: {
-        tenantId: link.tenantId, hash: panelHash(raw), userRef: link.userRef, userName: link.userName,
-        role: link.role, locale: link.locale, expiresAt: new Date(Date.now() + PANEL_SESSION_TTL_MS),
-      },
+    await db.$transaction(async (tx) => {
+      const u = await recordEntry(tx, link);
+      await tx.panelSession.create({
+        data: {
+          tenantId: link.tenantId, hash: panelHash(raw), userRef: link.userRef, userName: link.userName,
+          role: effectiveRole(link.role, u.roleCap), manager: link.manager, locale: link.locale,
+          expiresAt: new Date(Date.now() + PANEL_SESSION_TTL_MS),
+        },
+      });
+      await audit(tx, { kind: "PANEL_USER", id: link.userRef }, "PANEL_ENTERED", link.tenantId, { name: link.userName, role: effectiveRole(link.role, u.roleCap) });
     });
-    await audit(db, { kind: "PANEL_USER", id: link.userRef }, "PANEL_ENTERED", link.tenantId, { name: link.userName, role: link.role });
     return reply
       .header("set-cookie", `${COOKIE}=${raw}; Path=${cookiePath}; HttpOnly; Secure; SameSite=Lax; Max-Age=${PANEL_SESSION_TTL_MS / 1000}`)
       .header("cache-control", "no-store")
@@ -365,4 +376,5 @@ ${rows.map((r) => h`<tr><td class="n">${r.at.toISOString().slice(0, 16).replace(
   registerCryptoPages(app, { db, path, session, send, ctxOf, actorOf, csrfOf }, chainFetch);
   registerCountryPages(app, { db, path, session, send, ctxOf, actorOf, csrfOf });
   registerPeriodPages(app, { db, path, session, send, ctxOf, actorOf, csrfOf });
+  registerUserPages(app, { db, path, session, send, ctxOf, actorOf, csrfOf });
 }

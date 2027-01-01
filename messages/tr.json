@@ -14481,7 +14481,9 @@
         "not_configured": "Muhasebe hizmetine şu anda siteden ulaşılamıyor.",
         "service_error": "Muhasebe hizmeti yanıt vermedi. Bir dakika sonra yeniden deneyin.",
         "not_connected": "Trientes Books henüz bağlı değil.",
-        "suspended": "Bu işletmenin kayıtları askıya alınmış. Desteğe yazın."
+        "suspended": "Bu işletmenin kayıtları askıya alınmış. Desteğe yazın.",
+        "blocked": "İşletme, defterlerine erişiminizi kapattı. Sahibiyle görüşün.",
+        "users_limit": "Bu işletmenin Trientes Books planında başka bir kişi için boş yer yok. Sahibiyle görüşün."
       }
     }
   },

@@ -2554,6 +2554,8 @@
  "cabinetAccounting.books.needCurrency": "Os lançamentos começam a chegar assim que indicar a moeda contábil acima.",
  "cabinetAccounting.books.error.unauth": "Inicie sessão novamente.",
  "cabinetAccounting.books.error.forbidden": "Não pode conectar o serviço: ele precisa do direito de alterar as configurações de impostos.",
+ "cabinetAccounting.books.error.blocked": "A empresa bloqueou o seu acesso aos livros de contabilidade. Fale com o proprietário.",
+ "cabinetAccounting.books.error.users_limit": "O plano Trientes Books desta empresa não tem vaga disponível para outra pessoa. Fale com o proprietário.",
  "employment.title": "Equipa e contratos",
  "employment.subtitle": "Contratação por contrato: termos, duas assinaturas, cessação com período de aviso. Controlo de ponto e recibos de vencimento vêm depois.",
  "employment.personLabel": "Nome de utilizador ou e-mail da pessoa",

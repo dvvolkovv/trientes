@@ -14481,7 +14481,9 @@
         "not_configured": "Le service de comptabilité n’est pas accessible depuis le site pour le moment.",
         "service_error": "Le service de comptabilité n’a pas répondu. Réessayez dans une minute.",
         "not_connected": "Trientes Books n’est pas encore connecté.",
-        "suspended": "Les livres de cette entreprise sont suspendus. Écrivez au support."
+        "suspended": "Les livres de cette entreprise sont suspendus. Écrivez au support.",
+        "blocked": "L’entreprise a fermé votre accès à ses livres. Veuillez contacter le propriétaire.",
+        "users_limit": "L’offre Trientes Books de cette entreprise n’a plus de place disponible pour une autre personne. Veuillez contacter le propriétaire."
       }
     }
   },

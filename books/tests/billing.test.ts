@@ -104,11 +104,17 @@ describe("админка продаж по API", () => {
     const list = (await app.inject({ url: "/admin/tenants", headers: admin })).json().tenants.find((x: { id: string }) => x.id === tenant.id);
     expect(list.billing.state).toBe("lapsed");
 
-    // Предел пользователей: третий новый человек не входит, вошедший прежде — входит.
+    // Предел пользователей: место занимает вошедший (KQ); третий новый человек не входит,
+    // вошедший прежде — входит.
     await db.tenant.update({ where: { id: tenant.id }, data: { paidUntil: D("2099-01-01") } });
     const link = (ref: string) => app.inject({ method: "POST", url: `/v1/tenants/${tenant.id}/panel-links`, headers: ph, payload: { userRef: ref, userName: ref, role: "VIEW" } });
-    expect((await link("u1")).statusCode).toBe(201);
-    expect((await link("u2")).statusCode).toBe(201);
+    const enter = async (ref: string) => {
+      const r = await link(ref);
+      if (r.statusCode === 201) await app.inject({ url: r.json().path.replace(/^\/books/, "") });
+      return r;
+    };
+    expect((await enter("u1")).statusCode).toBe(201);
+    expect((await enter("u2")).statusCode).toBe(201);
     expect((await link("u3")).json().code).toBe("users_limit");
     expect((await link("u1")).statusCode).toBe(201);
     expect((await app.inject({ url: `/admin/tenants/${tenant.id}`, headers: admin })).json().usage.users).toBe(2);

@@ -14481,7 +14481,9 @@
         "not_configured": "目前无法从本站访问该会计服务。",
         "service_error": "会计服务未响应。请一分钟后重试。",
         "not_connected": "Trientes Books 还未连接。",
-        "suspended": "此企业的账簿已被暂停。请联系支持。"
+        "suspended": "此企业的账簿已被暂停。请联系支持。",
+        "blocked": "该企业已关闭你对其账簿的访问权限。请联系所有者。",
+        "users_limit": "该企业当前的 Trientes Books 方案已无空余名额供其他人员使用。请联系所有者。"
       }
     }
   },

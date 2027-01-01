@@ -15,6 +15,7 @@ import { registerCrypto } from "./core/crypto-routes.js";
 import { registerCountry } from "./country/routes.js";
 import { billingOf, registerBilling } from "./billing-routes.js";
 import { limitsOf } from "./billing.js";
+import { seatVerdict } from "./core/panel-users.js";
 import { packCryptoMethod } from "./country/rules.js";
 import { PANEL_LINK_TTL_MS, newPanelToken, panelHash, registerPanel } from "./panel/routes.js";
 import {
@@ -183,23 +184,22 @@ export function buildApp({ db, adminKey, publicBase = "/books", chainFetch }: Ap
     const t = await platformTenant(ctx, req.params.id);
     if (!t) return fail(reply, 404, "not_found");
     if (t.status !== "ACTIVE") return fail(reply, 409, "tenant_suspended");
-    // Предел пользователей тарифа (слайс KO): считаются разные люди, когда-либо входившие
-    // в панель. Вошедший прежде входит всегда — отказывать ему значило бы запереть своего.
+    // Предел пользователей тарифа (слайс KO): место занимает вошедший и не закрытый
+    // организацией человек (KQ). Вошедший прежде входит всегда — отказывать ему значило
+    // бы запереть своего; закрытый организацией не входит вовсе.
     const plan = await db.plan.findUnique({ where: { key: t.planKey } });
-    const maxUsers = plan ? limitsOf(plan.limits).users : null;
-    if (maxUsers && !(await db.panelLink.findFirst({ where: { tenantId: t.id, userRef: body.userRef }, select: { id: true } }))) {
-      const seen = await db.panelLink.groupBy({ by: ["userRef"], where: { tenantId: t.id } });
-      if (seen.length >= maxUsers) return fail(reply, 402, "users_limit");
-    }
+    const seat = await seatVerdict(db, t.id, body.userRef, plan ? limitsOf(plan.limits).users : null);
+    if (seat === "blocked") return fail(reply, 403, "user_blocked");
+    if (seat === "users_limit") return fail(reply, 402, "users_limit");
     const raw = newPanelToken();
     await db.$transaction(async (tx) => {
       await tx.panelLink.create({
         data: {
           tenantId: t.id, hash: panelHash(raw), userRef: body.userRef, userName: body.userName,
-          role: body.role, locale: body.locale ?? t.locale, expiresAt: new Date(Date.now() + PANEL_LINK_TTL_MS),
+          role: body.role, manager: body.manager ?? false, locale: body.locale ?? t.locale, expiresAt: new Date(Date.now() + PANEL_LINK_TTL_MS),
         },
       });
-      await audit(tx, ctx.actor, "PANEL_LINK_ISSUED", t.id, { userRef: body.userRef, role: body.role });
+      await audit(tx, ctx.actor, "PANEL_LINK_ISSUED", t.id, { userRef: body.userRef, role: body.role, manager: body.manager ?? false });
     });
     return reply.code(201).send({ ok: true, path: `${base}/panel/enter?t=${raw}`, expires_in: PANEL_LINK_TTL_MS / 1000 });
   });

@@ -14481,7 +14481,9 @@
         "not_configured": "Der Buchhaltungsdienst ist von der Website aus gerade nicht erreichbar.",
         "service_error": "Der Buchhaltungsdienst hat nicht geantwortet. Versuche es in einer Minute erneut.",
         "not_connected": "Trientes Books ist noch nicht verbunden.",
-        "suspended": "Die Bücher dieses Unternehmens sind ausgesetzt. Schreib den Support an."
+        "suspended": "Die Bücher dieses Unternehmens sind ausgesetzt. Schreib den Support an.",
+        "blocked": "Das Unternehmen hat deinen Zugriff auf seine Bücher gesperrt. Bitte wende dich an den Inhaber.",
+        "users_limit": "Der Trientes-Books-Tarif dieses Unternehmens hat keinen freien Platz mehr für eine weitere Person. Bitte wende dich an den Inhaber."
       }
     }
   },

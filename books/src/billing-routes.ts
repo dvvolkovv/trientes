@@ -46,11 +46,10 @@ export async function usageOf(db: PrismaClient, tenantIds: string[]) {
   const since = monthStart();
   const [docs, users] = await Promise.all([
     db.entry.groupBy({ by: ["tenantId"], where: { tenantId: { in: tenantIds }, createdAt: { gte: since } }, _count: { _all: true } }),
-    db.panelLink.groupBy({ by: ["tenantId", "userRef"], where: { tenantId: { in: tenantIds } } }),
+    db.panelUser.groupBy({ by: ["tenantId"], where: { tenantId: { in: tenantIds }, blockedAt: null }, _count: { _all: true } }),
   ]);
   const d = new Map(docs.map((x) => [x.tenantId, x._count._all]));
-  const u = new Map<string, number>();
-  for (const x of users) u.set(x.tenantId, (u.get(x.tenantId) ?? 0) + 1);
+  const u = new Map(users.map((x) => [x.tenantId, x._count._all]));
   return (id: string) => ({ documents_month: d.get(id) ?? 0, users: u.get(id) ?? 0 });
 }
 

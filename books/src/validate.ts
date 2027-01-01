@@ -82,5 +82,7 @@ export const panelLinkBody = z.object({
   userRef: z.string().trim().min(1).max(100),
   userName: z.string().trim().min(1, "user_name_required").max(120),
   role: z.enum(["VIEW", "EDIT"]),
+  /** Управляет доступом других в панели (у Trientes — владелец предприятия). */
+  manager: z.boolean().optional(),
   locale: z.enum(["en", "ru"]).optional(),
 });
