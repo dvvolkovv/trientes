@@ -103,6 +103,34 @@ const AT: SeedPack = {
       source: "https://www.bmf.gv.at/themen/steuern/fuer-unternehmen/registrierkassen.html",
       note: { ru: "Касса с устройством подписи, зарегистрированная в FinanzOnline (RKSV); чек обязателен. Trientes Books фискальной подписи не ставит." },
     },
+    // Зарплата (слайс LJ), сверено 02.01.2027.
+    payroll_si_employee: {
+      value: 18.07, source: "https://www.wko.at/entlohnung/beitragswesen-dienstnehmer-2027",
+      note: { en: "Employee share: health 3.87, pension 10.25, unemployment 2.95, housing 0.5, chamber 0.5. Low earners pay a reduced unemployment share (0.5–2.5 % up to €2,751) — not modelled; check.", ru: "Доля работника: здоровье 3,87, пенсия 10,25, безработица 2,95, жильё 0,5, палата 0,5. При малом доходе взнос на безработицу снижен (0,5–2,5 % до 2 751 €) — это не считается, проверьте." },
+    },
+    payroll_si_employer: {
+      value: 21.065, source: "https://www.wko.at/entlohnung/beitragswesen-dienstnehmer-2027",
+      note: { en: "Employer share of social insurance only. Not included: MV/BV 1.53 %, DB 3.615 %, DZ (by state) and municipal tax 3 % — book them separately.", ru: "Только соцстрахование работодателя. Не входят: BV 1,53 %, DB 3,615 %, DZ (по земле) и коммунальный налог 3 % — их проводят отдельно." },
+    },
+    payroll_si_ceiling: {
+      value: "7410", source: "https://kpmg.com/at/de/media/newsletter/tax-news/2026/10/tn-kmu-sozialversicherungswerte-2027.html",
+      note: { en: "Monthly Höchstbeitragsgrundlage 2027 — expected value, not yet in the Federal Law Gazette at the time of checking.", ru: "Höchstbeitragsgrundlage 2027 в месяц — ожидаемое значение, на день сверки ещё не в BGBl." },
+    },
+    payroll_si_floor: {
+      value: "551.1", source: "https://www.wko.at/entlohnung/beitragswesen-dienstnehmer-2027",
+      note: { en: "Geringfügigkeitsgrenze: below it the employee pays no social insurance. For marginal employment the employer pays only accident insurance (and possibly a lump sum) — adjust the employer share by hand.", ru: "Geringfügigkeitsgrenze: ниже неё работник взносов не платит. При малой занятости работодатель платит только страхование от несчастных случаев (и, возможно, паушальный взнос) — долю работодателя поправьте руками." },
+    },
+    payroll_tax_mode: { value: "brackets" },
+    payroll_tax_brackets: {
+      value: [{ from: 0, rate: 0 }, { from: 13846, rate: 20 }, { from: 22491, rate: 30 }, { from: 37285, rate: 40 }, { from: 71960, rate: 48 }, { from: 107236, rate: 50 }, { from: 1000000, rate: 55 }],
+      source: "https://ris.bka.gv.at/Dokumente/BgblAuth/BGBLA_2026_II_260/BGBLA_2026_II_260.rtf",
+      note: { en: "Tariff 2027 (§ 33 EStG, indexed, BGBl. II 260/2026). The estimate ignores tax credits (Verkehrsabsetzbetrag and others), so it is slightly too high — check.", ru: "Тариф 2027 (§ 33 EStG, индексирован, BGBl. II 260/2026). Оценка не учитывает вычеты (Verkehrsabsetzbetrag и другие) и поэтому чуть выше настоящей — проверьте." },
+    },
+    payroll_salaries_per_year: {
+      value: 14,
+      note: { en: "13th and 14th salaries are taxed separately (§ 67 EStG: €620 free, then 6 %) — enter them as a separate month line by hand.", ru: "13-я и 14-я зарплаты облагаются отдельно (§ 67 EStG: 620 € без налога, дальше 6 %) — их вносят отдельной строкой руками." },
+    },
+    payroll_note: { value: "Estimate only: check every payroll with your payroll advisor (Lohnverrechnung) before paying." },
     retention_years: { value: 7, source: RIS(BAO, "132") },
     saft_variant: {
       value: "SAF-T AT on request of the tax audit",
@@ -225,6 +253,27 @@ const DE: SeedPack = {
       value: "Technische Sicherheitseinrichtung (TSE), Belegausgabepflicht, Mitteilung elektronischer Kassen an das Finanzamt; DSFinV-K export",
       source: "https://www.gesetze-im-internet.de/kassensichv/",
       note: { ru: "Модуль TSE, обязанность выдать чек, заявление электронной кассы в налоговую; выгрузка DSFinV-K. Trientes Books фискальной подписи не ставит." },
+    },
+    // Зарплата (слайс LJ), сверено 02.01.2027.
+    payroll_si_employee: {
+      value: 21.15, source: "https://www.bundesgesundheitsministerium.de/presse/pressemitteilungen/zusatzbeitragssatz-gkv-2027-festgelegt.html",
+      note: { en: "Employee share 2027: pension 9.3, unemployment 1.3, health 7.3 + half the average Zusatzbeitrag 1.45, care 1.8. Childless employees pay care +0.9 (22.05 %). Each fund sets its own Zusatzbeitrag.", ru: "Доля работника 2027: пенсия 9,3, безработица 1,3, здоровье 7,3 + половина среднего дополнительного взноса 1,45, уход 1,8. Бездетные платят за уход ещё 0,9 (22,05 %). Свой дополнительный взнос у каждой кассы." },
+    },
+    payroll_si_employer: {
+      value: 21.15, source: "https://www.tk.de/firmenkunden/versicherung/jahreswechsel/jw-beitraege-und-rechengroessen/pv-beitrag-2027-2148006",
+      note: { en: "Employer share of the same branches. Not included: U1/U2 and insolvency levy, accident insurance (Berufsgenossenschaft).", ru: "Доля работодателя по тем же видам. Не входят: U1/U2, взнос на случай банкротства, страхование от несчастных случаев (BG)." },
+    },
+    payroll_si_floor: {
+      value: "633", source: "https://www.barmer.de/firmenkunden/sozialversicherung/aenderungen-2027/sozialversicherungswerte-2027-1239210",
+      note: { en: "Minijob limit 2027 (expected). A minijob has its own flat employer rates — adjust by hand.", ru: "Порог мини-работы 2027 (ожидаемый). У мини-работы свои паушальные ставки работодателя — поправьте руками." },
+    },
+    payroll_tax_mode: {
+      value: "manual", source: "https://www.bundesfinanzministerium.de/Content/DE/Downloads/Steuern/Steuerarten/Lohnsteuer/Programmablaufplan/2026-10-08-PAP-2027-anlage-1-Entwurf.pdf",
+      note: { en: "German wage tax is computed only by the official BMF program (PAP, § 39b EStG), and the 2027 PAP is not final yet — enter Lohnsteuer and Solidaritätszuschlag/church tax from your payroll program.", ru: "Налог с зарплаты в Германии считает только официальная программа BMF (PAP, § 39b EStG), а PAP 2027 ещё не окончательный — вводите Lohnsteuer, солидарный и церковный налог из программы расчёта." },
+    },
+    payroll_salaries_per_year: { value: 12 },
+    payroll_note: {
+      value: "Ceilings differ by branch (pension/unemployment €8,850, health/care €6,375 a month, expected) and are not applied — check pay above €6,375 by hand.",
     },
     retention_years: {
       value: 10, source: GII("ao_1977", "147"),

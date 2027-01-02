@@ -5,8 +5,8 @@
 // Подсказка — не закон: пакет помечен «не проверен», пока его не подписал консультант
 // страны, и рядом с каждым числом стоит источник, по которому его можно проверить.
 
-export type ParamType = "rates" | "money" | "percent" | "int" | "bool" | "choice" | "list" | "text";
-export type ParamGroup = "vat" | "invoice" | "crypto" | "cash" | "records";
+export type ParamType = "rates" | "brackets" | "money" | "percent" | "int" | "bool" | "choice" | "list" | "text";
+export type ParamGroup = "vat" | "invoice" | "crypto" | "cash" | "payroll" | "records";
 
 export type ParamDef = {
   key: string;
@@ -38,18 +38,31 @@ export const PARAMS: readonly ParamDef[] = [
   { key: "fiscal_turnover_limit", group: "cash", type: "money" },
   { key: "fiscal_cash_limit", group: "cash", type: "money" },
   { key: "fiscal_note", group: "cash", type: "text" },
+  // Зарплата (слайс LJ): оценка расчёта, которую проверяет человек. Налог по шкале — только
+  // там, где закон даёт шкалу; иначе (Германия — официальная программа расчёта) он вводится.
+  { key: "payroll_si_employee", group: "payroll", type: "percent" },
+  { key: "payroll_si_employer", group: "payroll", type: "percent" },
+  { key: "payroll_si_ceiling", group: "payroll", type: "money" },
+  { key: "payroll_si_floor", group: "payroll", type: "money" },
+  { key: "payroll_tax_mode", group: "payroll", type: "choice", options: ["brackets", "manual"] },
+  { key: "payroll_tax_brackets", group: "payroll", type: "brackets" },
+  { key: "payroll_salaries_per_year", group: "payroll", type: "int", min: 12, max: 14 },
+  { key: "payroll_note", group: "payroll", type: "text" },
   { key: "retention_years", group: "records", type: "int", min: 1, max: 30 },
   { key: "saft_variant", group: "records", type: "text" },
   { key: "chart_standard", group: "records", type: "text" },
   { key: "rates_source", group: "records", type: "text" },
 ] as const;
 
-export const GROUPS: readonly ParamGroup[] = ["vat", "invoice", "crypto", "cash", "records"];
+export const GROUPS: readonly ParamGroup[] = ["vat", "invoice", "crypto", "cash", "payroll", "records"];
 export const paramDef = (key: string) => PARAMS.find((p) => p.key === key) ?? null;
+
+/** Ступень шкалы налога: доход за год свыше `from` облагается по `rate`. */
+export type Bracket = { from: number; rate: number };
 
 /** Ставка налога с датами действия: «с» включительно, «по» включительно. */
 export type Rate = { rate: number; from?: string; to?: string; note?: string };
-export type ParamValue = Rate[] | string | number | boolean | string[];
+export type ParamValue = Rate[] | Bracket[] | string | number | boolean | string[];
 
 /** Значение в пакете: число плюс то, по чему его проверить. */
 /** Пояснение — на языках панели; не названо на языке страницы — берётся английское. */
@@ -107,6 +120,24 @@ export function parseParam(def: ParamDef, raw: string): ParseResult {
       if (out.length > 20) return { ok: false, code: "too_many" };
       return { ok: true, value: out };
     }
+    case "brackets": {
+      // «0 0», «13539 20»… — с какого годового дохода и по какой ставке; первая ступень с нуля.
+      const out: Bracket[] = [];
+      const lines = text.split("\n");
+      for (let i = 0; i < lines.length; i++) {
+        const toks = lines[i].split("#")[0].replace(/[%;]/g, " ").trim().split(/\s+/).filter(Boolean);
+        if (!toks.length) continue;
+        const from = toks.length === 2 ? num(toks[0].replace(/['’]/g, "")) : null;
+        const rate = toks.length === 2 ? num(toks[1]) : null;
+        if (from === null || rate === null || rate >= 100) return { ok: false, code: "bracket_invalid", line: i + 1 };
+        if (out.length && from <= out.at(-1)!.from) return { ok: false, code: "bracket_order", line: i + 1 };
+        out.push({ from, rate });
+      }
+      if (!out.length) return { ok: false, code: "value_required" };
+      if (out[0].from !== 0) return { ok: false, code: "bracket_order", line: 1 };
+      if (out.length > 12) return { ok: false, code: "too_many" };
+      return { ok: true, value: out };
+    }
     case "money": {
       const v = num(text.replace(/[\s']/g, ""));
       return v === null ? { ok: false, code: "money_invalid" } : { ok: true, value: String(v) };
@@ -151,6 +182,8 @@ export function valueToText(def: ParamDef, v: ParamValue | null | undefined): st
   switch (def.type) {
     case "rates":
       return Array.isArray(v) ? (v as Rate[]).map((r) => `${r.rate}${r.from ? ` from ${r.from}` : ""}${r.to ? ` to ${r.to}` : ""}${r.note ? ` # ${r.note}` : ""}`).join("\n") : "";
+    case "brackets":
+      return Array.isArray(v) ? (v as Bracket[]).map((b) => `${b.from} ${b.rate}`).join("\n") : "";
     case "bool": return v === true ? "yes" : v === false ? "no" : "";
     case "list": return Array.isArray(v) ? (v as string[]).join("\n") : "";
     default: return String(v);

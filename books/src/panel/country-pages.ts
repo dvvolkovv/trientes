@@ -1,5 +1,5 @@
 import type { FastifyInstance, FastifyReply, FastifyRequest } from "fastify";
-import { GROUPS, noteIn, valueToText, type ParamValue, type Rate } from "../country/params.js";
+import { GROUPS, noteIn, valueToText, type ParamValue, type Rate, type Bracket } from "../country/params.js";
 import { readRules, setTenantRule, type RuleView } from "../country/rules.js";
 import { backers, proposalsOf, propose, supportProposal, withdrawOwn, type ProposalRow, type Who } from "../country/proposals.js";
 import type { BankPageDeps } from "./bank-pages.js";
@@ -25,6 +25,8 @@ export function showValue(r: RuleView, v: ParamValue | null, L: PanelLocale, cur
   switch (r.def.type) {
     case "rates":
       return h`${(v as Rate[]).map((x, i) => h`${i ? " · " : ""}<span class="mono">${pct(x.rate)}</span>${x.from ? ` ${L === "ru" ? "с" : "from"} ${formatDate(x.from, L)}` : ""}${x.to ? ` ${L === "ru" ? "по" : "to"} ${formatDate(x.to, L)}` : ""}${x.note ? h` <span class="muted">(${x.note})</span>` : ""}`)}`;
+    case "brackets":
+      return h`${(v as Bracket[]).map((b, i) => h`${i ? " · " : ""}<span class="mono">${b.from ? `${L === "ru" ? "свыше" : "over"} ${formatAmount(String(b.from), L, 0)} ${currency}: ` : ""}${pct(b.rate)}</span>`)}`;
     case "money": return h`<span class="mono">${formatAmount(String(v), L, 0)} ${currency}</span>`;
     case "percent": return h`<span class="mono">${pct(Number(v))}</span>`;
     case "int": return h`<span class="mono">${String(v)}</span>`;
@@ -71,6 +73,7 @@ export function registerCountryPages(app: FastifyInstance, d: BankPageDeps) {
       switch (r.def.type) {
         case "rates": return h`<label>${cw(L, "own")}<textarea name="v" rows="5">${cur}</textarea></label><p class="muted">${cw(L, "rates_help")}</p>`;
         case "list": return h`<label>${cw(L, "own")}<textarea name="v" rows="6">${cur}</textarea></label><p class="muted">${cw(L, "list_help")}</p>`;
+        case "brackets": return h`<label>${cw(L, "own")}<textarea name="v" rows="7">${cur}</textarea></label><p class="muted">${cw(L, "brackets_help")}</p>`;
         case "text": return h`<label>${cw(L, "own")}<textarea name="v" rows="3">${cur}</textarea></label>`;
         case "bool": return h`<label>${cw(L, "own")}<select name="v">${["yes", "no"].map((o) => h`<option value="${o}"${cur === o ? raw(" selected") : ""}>${cw(L, o)}</option>`)}</select></label>`;
         case "choice": return h`<label>${cw(L, "own")}<select name="v">${(r.def.options ?? []).map((o) => h`<option value="${o}"${cur === o ? raw(" selected") : ""}>${cw(L, `o_${o}`)}</option>`)}</select></label>`;
@@ -98,7 +101,7 @@ ${p.note ? h`<p class="muted">${p.note}</p>` : ""}${p.reason ? h`<p class="bad">
       const key = r.def.key;
       const open = props.filter((p) => p.key === key && p.status === "PENDING");
       const cur = valueToText(r.def, r.effective);
-      const field = r.def.type === "rates" || r.def.type === "list" || r.def.type === "text"
+      const field = r.def.type === "rates" || r.def.type === "brackets" || r.def.type === "list" || r.def.type === "text"
         ? h`<label>${cw(L, "pr_value")}<textarea name="v" rows="4">${cur}</textarea></label>`
         : r.def.type === "bool" ? h`<label>${cw(L, "pr_value")}<select name="v">${["yes", "no"].map((o) => h`<option value="${o}"${cur === o ? raw(" selected") : ""}>${cw(L, o)}</option>`)}</select></label>`
         : r.def.type === "choice" ? h`<label>${cw(L, "pr_value")}<select name="v">${(r.def.options ?? []).map((o) => h`<option value="${o}"${cur === o ? raw(" selected") : ""}>${cw(L, `o_${o}`)}</option>`)}</select></label>`

@@ -49,7 +49,8 @@ describe("параметры пакета — чистые правила", () =
     // Германия (KW): всё, что у неё есть в законе; чего нет (допуска сверх порога, порогов кассы,
     // особой ставки на крипту), в пакете нет — пустое поле честнее выдуманного числа.
     const de = SEED_PACKS.find((p) => p.country === "DE")!;
-    const absent = ["vat_small_business_tolerance", "fiscal_turnover_limit", "fiscal_cash_limit", "crypto_gains_rate"];
+    // Зарплата (LJ): единого потолка взносов нет (у ветвей страхования свои), налог — руками (PAP 2027 не окончателен).
+    const absent = ["vat_small_business_tolerance", "fiscal_turnover_limit", "fiscal_cash_limit", "crypto_gains_rate", "payroll_si_ceiling", "payroll_tax_brackets"];
     expect(Object.keys(de.values).sort()).toEqual(PARAMS.map((p) => p.key).filter((k) => !absent.includes(k)).sort());
     expect(ratesOn(de.values.vat_rates.value as Rate[], "2027-01-01")).toEqual([19, 7, 0]);
     expect(de.values.crypto_method.value).toBe("FIFO");

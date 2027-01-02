@@ -13,6 +13,7 @@ import { balanceSheet, csv, profitAndLoss, type ReportBlock, type TBRow } from "
 import { registerCashPages } from "./cash-pages.js";
 import { registerAssetPages } from "./asset-pages.js";
 import { registerStockPages } from "./stock-pages.js";
+import { registerPayrollPages } from "./payroll-pages.js";
 import { registerInvoicePages } from "./invoice-pages.js";
 import { registerBankPages } from "./bank-pages.js";
 import { registerCryptoPages } from "./crypto-pages.js";
@@ -389,6 +390,7 @@ ${rows.map((r) => h`<tr><td class="n">${r.at.toISOString().slice(0, 16).replace(
   registerCashPages(app, { db, path, session, send, ctxOf, actorOf, csrfOf });
   registerAssetPages(app, { db, path, session, send, ctxOf, actorOf, csrfOf });
   registerStockPages(app, { db, path, session, send, ctxOf, actorOf, csrfOf });
+  registerPayrollPages(app, { db, path, session, send, ctxOf, actorOf, csrfOf });
   registerInvoicePages(app, { db, path, session, send, ctxOf, actorOf, csrfOf });
   registerBankPages(app, { db, path, session, send, ctxOf, actorOf, csrfOf });
   registerCryptoPages(app, { db, path, session, send, ctxOf, actorOf, csrfOf }, chainFetch);

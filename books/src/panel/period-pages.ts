@@ -40,6 +40,7 @@ export function registerPeriodPages(app: FastifyInstance, d: PeriodPageDeps) {
       case "draft_invoices": return path("invoices?f=draft");
       case "depreciation_due": return path(`assets?m=${month}`);
       case "crypto_due": return path(`crypto?d=${to}`);
+      case "payroll_draft": return path(`payroll/run?m=${month}`);
     }
   };
 

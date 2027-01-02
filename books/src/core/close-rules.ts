@@ -8,7 +8,7 @@ import { Dec } from "./money.js";
 // строка бывает следующего месяца по смыслу, — но только явным «всё равно», и что осталось
 // открытым, записывается в сам месяц.
 
-export const CHECK_KEYS = ["open_shifts", "bank_open", "draft_invoices", "depreciation_due", "crypto_due"] as const;
+export const CHECK_KEYS = ["open_shifts", "bank_open", "draft_invoices", "depreciation_due", "crypto_due", "payroll_draft"] as const;
 export type CheckKey = (typeof CHECK_KEYS)[number];
 export type CheckItem = { key: CheckKey; count: number; amount: string | null };
 

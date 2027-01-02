@@ -46,7 +46,7 @@ function ParamRow({ param, entry, country, currency, locale, help }: { param: Bo
       router.refresh();
     }
   });
-  const multi = param.type === "rates" || param.type === "list" || param.type === "text";
+  const multi = param.type === "rates" || param.type === "brackets" || param.type === "list" || param.type === "text";
   return (
     <div className="border border-hairline rounded-xl p-4 min-w-0" id={param.key}>
       <div className="flex flex-wrap items-baseline justify-between gap-2 mb-2">

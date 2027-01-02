@@ -24,12 +24,13 @@ export async function closeChecklist(db: PrismaClient, tenant: Tenant, month: st
   const { from, to } = monthBounds(month);
   const next = new Date(day(to).getTime() + 86_400_000);
   const inMonth = { gte: day(from), lte: day(to) };
-  const [shifts, bank, drafts, assets, crypto] = await Promise.all([
+  const [shifts, bank, drafts, assets, crypto, payroll] = await Promise.all([
     db.cashShift.count({ where: { tenantId: tenant.id, status: "OPEN", openedAt: { lt: next } } }),
     db.bankLine.count({ where: { tenantId: tenant.id, status: "OPEN", bookingDate: inMonth } }),
     db.invoice.count({ where: { tenantId: tenant.id, status: "DRAFT", date: inMonth } }),
     listAssets(db, tenant.id),
     tenant.baseCurrency ? readCryptoBook(db, tenant, to) : Promise.resolve(null),
+    db.payrollRun.count({ where: { tenantId: tenant.id, month, status: "DRAFT" } }),
   ]);
   const dp = tenant.baseCurrency ? fiatDecimals(tenant.baseCurrency) : 2;
   const dep = previewMonth(assets, month, dp);
@@ -40,6 +41,7 @@ export async function closeChecklist(db: PrismaClient, tenant: Tenant, month: st
     { key: "draft_invoices", count: drafts, amount: null },
     { key: "depreciation_due", count: dep.length, amount: dep.length ? sum(dep.map((x) => x.due)).toString() : null },
     { key: "crypto_due", count: coins.length, amount: coins.length ? sum(coins.map((c) => c.toPost)).toString() : null },
+    { key: "payroll_draft", count: payroll, amount: null },
   ];
   return CHECK_KEYS.map((k) => items.find((i) => i.key === k)!);
 }

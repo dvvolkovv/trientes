@@ -73,6 +73,8 @@ model Tenant {
   /// Метод запирается первым расходом: иначе прошлая себестоимость пересчиталась бы.
   stockDocSeq        Int              @default(0)
   stockMethod        CryptoCostMethod @default(AVERAGE)
+  /// Сквозной табельный номер работника (слайс LJ).
+  employeeSeq        Int              @default(0)
   /// Подписка (слайс KO): с какого мига действует нынешний тариф, до какого дня идёт
   /// пробный период и по какой день оплачено. Состояние выводится, а не хранится.
   planSince          DateTime         @default(now())
@@ -120,6 +122,8 @@ model Tenant {
   invoiceReminders   InvoiceReminder[]
   fixedAssets        FixedAsset[]
   stockDocs          StockDoc[]
+  employees          Employee[]
+  payrollRuns        PayrollRun[]
 
   @@unique([source, externalId])
 }
@@ -355,6 +359,7 @@ model Counterparty {
   lines      Line[]
   invoices   Invoice[]
   reminders  InvoiceReminder[]
+  employee   Employee?
 
   @@unique([tenantId, externalId])
 }
@@ -1124,4 +1129,84 @@ model StockDocLine {
   booked  Decimal? @db.Decimal(38, 6)
 
   @@index([docId])
+}
+
+// ── Зарплата (слайс LJ) ──────────────────────────────────────────────────
+
+enum PayType {
+  MONTHLY
+  HOURLY
+}
+
+/// Работник. Его строка расчётов — контрагент вида EMPLOYEE: по нему видно, сколько
+/// начислено и сколько ещё не выплачено. Личные данные — только то, что нужно расчёту.
+model Employee {
+  id             String        @id @default(cuid())
+  tenantId       String
+  tenant         Tenant        @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  number         Int
+  name           String
+  counterpartyId String        @unique
+  counterparty   Counterparty  @relation(fields: [counterpartyId], references: [id], onDelete: Cascade)
+  position       String?
+  startDate      DateTime      @db.Date
+  endDate        DateTime?     @db.Date
+  payType        PayType       @default(MONTHLY)
+  /// Месячный оклад или ставка за час — в валюте учёта.
+  grossMonthly   Decimal?      @db.Decimal(38, 4)
+  hourlyRate     Decimal?      @db.Decimal(38, 4)
+  iban           String?
+  taxId          String?
+  socialNo       String?
+  note           String?
+  createdByName  String?
+  createdAt      DateTime      @default(now())
+  lines          PayrollLine[]
+
+  @@unique([tenantId, number])
+}
+
+enum PayrollStatus {
+  DRAFT
+  POSTED
+}
+
+/// Ведомость месяца: одна на месяц. Черновик правится, проведение пишет одну проводку,
+/// выплата и уплата взносов — свои. Отмена проведения возвращает черновик (сторно).
+model PayrollRun {
+  id             String        @id @default(cuid())
+  tenantId       String
+  tenant         Tenant        @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  month          String
+  status         PayrollStatus @default(DRAFT)
+  /// Правила, по которым считали (снимок): ставки, потолок, шкала, откуда взяты.
+  rates          Json?
+  entryId        String?
+  payEntryId     String?
+  duesEntryId    String?
+  postedAt       DateTime?
+  postedByName   String?
+  createdByName  String?
+  createdAt      DateTime      @default(now())
+  lines          PayrollLine[]
+
+  @@unique([tenantId, month])
+}
+
+model PayrollLine {
+  id          String     @id @default(cuid())
+  runId       String
+  run         PayrollRun @relation(fields: [runId], references: [id], onDelete: Cascade)
+  employeeId  String
+  employee    Employee   @relation(fields: [employeeId], references: [id], onDelete: Cascade)
+  hours       Decimal?   @db.Decimal(10, 2)
+  gross       Decimal    @db.Decimal(38, 4)
+  siEmployee  Decimal    @db.Decimal(38, 4)
+  tax         Decimal    @db.Decimal(38, 4)
+  net         Decimal    @db.Decimal(38, 4)
+  siEmployer  Decimal    @db.Decimal(38, 4)
+  /// Какие числа человек поправил руками — пересчёт по правилам их не трогает.
+  manual      String[]   @default([])
+
+  @@unique([runId, employeeId])
 }
