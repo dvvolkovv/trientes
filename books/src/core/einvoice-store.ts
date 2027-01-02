@@ -5,6 +5,7 @@ import { Dec } from "./money.js";
 import { fiatDecimals } from "./units.js";
 import { invoiceTotals, type Totals } from "./invoice-rules.js";
 import { readInvoice } from "./invoices.js";
+import { buildCii, buildZugferdPdf } from "./zugferd.js";
 import {
   buildEInvoice, einvoiceBlock, parseEndpoint, ZERO_CATEGORIES,
   type EBlock, type EInput, type EProfile, type ZeroCategory,
@@ -177,5 +178,14 @@ export async function einvoiceFile(db: PrismaClient, tenant: Tenant, invoiceId: 
   const p = await prepareEInvoice(db, tenant, invoiceId, profile);
   if (!p.ok) return p;
   if (p.blocks.length || !p.input) return { ok: false as const, code: "einvoice_incomplete" as const, blocks: p.blocks };
-  return { ok: true as const, xml: buildEInvoice(p.input), number: p.input.number, isCredit: p.input.isCredit };
+  const base = { ok: true as const, number: p.input.number, isCredit: p.input.isCredit };
+  if (profile === "zugferd") {
+    const pdf = await buildZugferdPdf(p.input, buildCii(p.input));
+    return { ...base, contentType: "application/pdf", ext: "pdf", body: Buffer.from(pdf) };
+  }
+  return { ...base, contentType: "application/xml; charset=utf-8", ext: "xml", body: buildEInvoice(p.input) };
 }
+
+/** Имя файла: `invoice-17-xrechnung.xml`, `credit-note-3-zugferd.pdf`. */
+export const einvoiceFileName = (f: { isCredit: boolean; number: number; ext: string }, profile: EProfile) =>
+  `${f.isCredit ? "credit-note" : "invoice"}-${f.number}-${profile}.${f.ext}`;

@@ -8,7 +8,7 @@ import {
 } from "../core/invoices.js";
 import { registerReminderPages } from "./reminder-pages.js";
 import { E_PROFILES, ZERO_CATEGORIES, endpointText, type EBlock, type EProfile } from "../core/einvoice.js";
-import { einvoiceFile, prepareEInvoice, saveBuyer, saveInvoiceE, saveSellerSettings } from "../core/einvoice-store.js";
+import { einvoiceFile, einvoiceFileName, prepareEInvoice, saveBuyer, saveInvoiceE, saveSellerSettings } from "../core/einvoice-store.js";
 import { audit } from "../audit.js";
 import { Dec, sum } from "../core/money.js";
 import { fiatDecimals, isFiat } from "../core/units.js";
@@ -335,7 +335,7 @@ ${rows.map(({ row, st }) => h`<tr><td><input type="checkbox" name="inv" value="$
     const cp = await db.invoice.findUnique({ where: { id }, select: { counterparty: true } }).then((x) => x!.counterparty);
     const state = (p: EProfile, blocks: EBlock[]) => blocks.length
       ? h`<p>${t(L, "ei_missing")}</p><ul>${blocks.map((b) => h`<li>${t(L, `ei_block_${b}` as PanelKey)}</li>`)}</ul>`
-      : h`<p class="ok">${t(L, "ei_ready")}</p><p><a class="btn" href="${path(`invoices/${id}/einvoice.xml?p=${p}`)}">${t(L, "ei_download", { f: t(L, `ei_profile_${p}` as PanelKey) })}</a></p>`;
+      : h`<p class="ok">${t(L, "ei_ready")}</p><p><a class="btn" href="${path(`invoices/${id}/einvoice.${p === "zugferd" ? "pdf" : "xml"}?p=${p}`)}">${t(L, "ei_download", { f: t(L, `ei_profile_${p}` as PanelKey) })}</a></p>`;
     const profiles = preps.map(({ p, r }) => h`<h3>${t(L, `ei_profile_${p}` as PanelKey)}</h3>${r.ok ? state(p, r.blocks) : ""}`);
     const edit = s.role === "EDIT";
     const input = (name: string, label: PanelKey, value: string | null | undefined, max = 200) =>
@@ -366,17 +366,19 @@ ${banks.length ? h`<label>${t(L, "ei_money")}<select name="moneyAccountId"><opti
     return h`<h2 class="noprint">${t(L, "ei_title")}</h2><div class="card noprint"><p class="muted">${t(L, "ei_intro")}</p>${profiles}${forms}<p class="muted">${t(L, "ei_checked")}</p></div>`;
   }
 
-  app.get<{ Params: { id: string }; Querystring: { p?: string } }>("/panel/invoices/:id/einvoice.xml", async (req, reply) => {
+  const einvoiceDownload = async (req: FastifyRequest<{ Params: { id: string }; Querystring: { p?: string } }>, reply: FastifyReply) => {
     const s = await session(req, reply); if (!s) return;
     const profile = (req.query.p ?? "") as EProfile;
     if (!ID.test(req.params.id) || !E_PROFILES.includes(profile)) return reply.redirect(path("invoices"), 303);
     const f = await einvoiceFile(db, s.tenant, req.params.id, profile);
     if (!f.ok) return reply.redirect(path(f.code === "not_found" ? "invoices" : `invoices/${req.params.id}?e=einvoice_incomplete`), 303);
     await audit(db, actorOf(s), "PANEL_EXPORTED", s.tenantId, { name: s.userName, file: `einvoice_${profile}`, invoice: req.params.id, number: f.number });
-    return reply.header("content-type", "application/xml; charset=utf-8")
-      .header("content-disposition", `attachment; filename="${f.isCredit ? "credit-note" : "invoice"}-${f.number}-${profile}.xml"`)
-      .header("cache-control", "no-store").send(f.xml);
-  });
+    return reply.header("content-type", f.contentType)
+      .header("content-disposition", `attachment; filename="${einvoiceFileName(f, profile)}"`)
+      .header("cache-control", "no-store").send(f.body);
+  };
+  app.get("/panel/invoices/:id/einvoice.xml", einvoiceDownload);
+  app.get("/panel/invoices/:id/einvoice.pdf", einvoiceDownload);
 
   registerReminderPages(app, d);
 

@@ -76,6 +76,13 @@
   `scripts/einvoice-validate.sh <файлы>` (KoSIT + XRechnung 3.0.2, схематрон OpenPEPPOL;
   инструменты — `$EINVOICE_TOOLS`, по умолчанию `/home/dv/trientes-artifacts/einvoice`).
   Панель: блок «Электронный счёт» в карточке счёта.
+- `?profile=zugferd` (слайс LH) — ZUGFeRD 2.3 / Factur-X, профиль EN 16931: PDF/A-3b со
+  страницей счёта (немецкий и английский) и вложением `factur-x.xml` в синтаксисе CII,
+  `application/pdf`. Требует меньше, чем UBL: электронные адреса и номер покупателя не нужны,
+  нужны реквизиты продавца и страна покупателя. Даты поставки у счёта нет — пишется дата
+  счёта. Шрифт DejaVu Sans и профиль sRGB лежат в `assets/` со своими лицензиями. Проверка
+  того же скрипта — Mustang (veraPDF + правила EN 16931 и ZUGFeRD), печатает
+  `PDFA=valid XML=valid`.
 
 ## Банк: выписки и сверка (шаг 5, слайс KJ)
 

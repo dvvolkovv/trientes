@@ -9,14 +9,16 @@ import { xmlText } from "./ledger-formats.js";
 // Чего в файле нет и почему: единица количества — всегда C62 («штука»: у строки счёта
 // единицы нет), скидок и надбавок по строке нет (их нет в счёте), вложений нет.
 
-export type EProfile = "xrechnung" | "peppol";
-export const E_PROFILES: readonly EProfile[] = ["xrechnung", "peppol"];
+export type EProfile = "xrechnung" | "peppol" | "zugferd";
+export const E_PROFILES: readonly EProfile[] = ["xrechnung", "peppol", "zugferd"];
+/** Профили файлом UBL; ZUGFeRD — PDF/A-3 с CII внутри (`zugferd.ts`, слайс LH). */
+export const UBL_PROFILES: readonly EProfile[] = ["xrechnung", "peppol"];
 
 /** Категория налога строк 0 % (UNCL 5305): ставкой «ноль» не сказать, почему налога нет. */
 export type ZeroCategory = "Z" | "E" | "AE" | "K" | "G";
 export const ZERO_CATEGORIES: readonly ZeroCategory[] = ["Z", "E", "AE", "K", "G"];
 /** Код причины освобождения (VATEX) там, где он однозначен. */
-const VATEX: Partial<Record<ZeroCategory, string>> = { AE: "VATEX-EU-AE", K: "VATEX-EU-IC", G: "VATEX-EU-G" };
+export const VATEX: Partial<Record<ZeroCategory, string>> = { AE: "VATEX-EU-AE", K: "VATEX-EU-IC", G: "VATEX-EU-G" };
 
 export type EParty = {
   name: string;
@@ -95,26 +97,29 @@ export function looksLikeVatId(v: string | null | undefined, country?: string | 
   return !country || p === country || (country === "GR" && p === "EL");
 }
 
-const filled = (v: string | null | undefined) => !!v && v.trim().length > 0;
+export const filled = (v: string | null | undefined) => !!v && v.trim().length > 0;
 
 /** Чего не хватает, чтобы файл прошёл правила профиля. Пусто — можно выгружать. */
 export function einvoiceBlock(i: Omit<EInput, "net" | "tax" | "gross" | "byRate" | "lines" | "number"> & { lines: { taxPercent: Dec }[] }): EBlock[] {
   const out: EBlock[] = [];
   const s = i.seller, b = i.buyer, xr = i.profile === "xrechnung";
+  // У ZUGFeRD (профиль EN 16931) электронных адресов и номера покупателя ядро стандарта не
+  // требует: это требования XRechnung (BR-DE-15) и Peppol (R003, R020): файл едет внутри PDF.
+  const net = i.profile !== "zugferd";
   if (!filled(s.legalName) && !filled(s.name)) out.push("seller_name");
   if (!filled(s.country) || (xr && (!filled(s.city) || !filled(s.postalCode)))) out.push("seller_address");
   if (!filled(s.taxId)) out.push("seller_tax");
   if (xr && (!filled(s.contactName) || !filled(s.contactPhone) || !filled(s.contactEmail))) out.push("seller_contact");
-  if (!filled(s.endpointId)) out.push("seller_endpoint");
+  if (net && !filled(s.endpointId)) out.push("seller_endpoint");
   // Peppol (PEPPOL-EN16931-CL008) почту электронным адресом не принимает: нужен номер
   // участника сети — 9915 (номер НДС Австрии), 9930 (Германии), 0088 (GLN)…
-  else if (!xr && s.endpointScheme === "EM") out.push("seller_endpoint_peppol");
+  else if (net && !xr && s.endpointScheme === "EM") out.push("seller_endpoint_peppol");
   if (xr && !i.isCredit && !filled(s.iban)) out.push("payment_missing");
   if (!filled(b.country)) out.push("buyer_country");
   if (xr && (!filled(b.city) || !filled(b.postalCode))) out.push("buyer_address");
-  if (!filled(b.endpointId)) out.push("buyer_endpoint");
-  else if (!xr && b.endpointScheme === "EM") out.push("buyer_endpoint_peppol");
-  if (!filled(i.buyerReference)) out.push("buyer_reference");
+  if (net && !filled(b.endpointId)) out.push("buyer_endpoint");
+  else if (net && !xr && b.endpointScheme === "EM") out.push("buyer_endpoint_peppol");
+  if (net && !filled(i.buyerReference)) out.push("buyer_reference");
   if (i.lines.some((l) => l.taxPercent.isZero())) {
     if (!i.zero) out.push("zero_category");
     else if (i.zero.category === "E" && !filled(i.zero.reason)) out.push("zero_reason");
@@ -128,7 +133,7 @@ export function einvoiceBlock(i: Omit<EInput, "net" | "tax" | "gross" | "byRate"
 
 const a2 = (v: Dec) => v.toFixed(2);
 /** Цена за единицу без налога: из суммы строки, без хвостовых нулей (до 6 знаков). */
-const unitPrice = (net: Dec, qty: Dec) => net.div(qty).toDecimalPlaces(6).toString();
+export const unitPrice = (net: Dec, qty: Dec) => net.div(qty).toDecimalPlaces(6).toString();
 
 function el(name: string, v: string | null | undefined, attrs = ""): string {
   return v === null || v === undefined || v === "" ? "" : `<${name}${attrs}>${xmlText(v)}</${name}>`;
@@ -155,7 +160,7 @@ function party(p: EParty & Partial<ESeller>, seller: boolean): string {
     + `</cac:Party>`;
 }
 
-function category(percent: Dec, zero: EInput["zero"]): ZeroCategory | "S" {
+export function category(percent: Dec, zero: EInput["zero"]): ZeroCategory | "S" {
   return percent.isZero() ? (zero?.category ?? "Z") : "S";
 }
 
@@ -170,6 +175,7 @@ function taxCategory(tag: "cac:TaxCategory" | "cac:ClassifiedTaxCategory", perce
 export const CUSTOMIZATION: Record<EProfile, string> = {
   xrechnung: "urn:cen.eu:en16931:2017#compliant#urn:xeinkauf.de:kosit:xrechnung_3.0",
   peppol: "urn:cen.eu:en16931:2017#compliant#urn:fdc:peppol.eu:2017:poacc:billing:3.0",
+  zugferd: "urn:cen.eu:en16931:2017",
 };
 const PEPPOL_PROFILE = "urn:fdc:peppol.eu:2017:poacc:billing:01:1.0";
 

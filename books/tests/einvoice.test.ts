@@ -9,6 +9,7 @@ import { purgeTenants } from "../src/core/purge.js";
 import { Dec } from "../src/core/money.js";
 import { buildEInvoice, einvoiceBlock, looksLikeVatId, parseEndpoint, type EInput } from "../src/core/einvoice.js";
 import { readInvoiceE, readSellerSettings } from "../src/core/einvoice-store.js";
+import { buildCii, buildZugferdPdf } from "../src/core/zugferd.js";
 
 const D = (v: string) => new Dec(v);
 const SELLER = {
@@ -77,6 +78,36 @@ if (!url || !/\/trientes_books_test(\?|$)/.test(url)) throw new Error("TEST_DATA
 const db = makeDb(url);
 const ADMIN = "f".repeat(48);
 const app = buildApp({ db, adminKey: ADMIN });
+describe("ZUGFeRD (CII внутри PDF/A-3)", () => {
+  const Z: EInput = { ...INPUT, profile: "zugferd", buyerReference: null, seller: { ...SELLER, endpointId: null, endpointScheme: null, contactName: null, iban: null }, buyer: { name: "Kunde", country: "DE" } };
+  it("профиль EN 16931 не требует адресов сети и номера покупателя", () => {
+    expect(einvoiceBlock(Z)).toEqual([]);
+    expect(einvoiceBlock({ ...Z, profile: "xrechnung" })).toEqual(expect.arrayContaining(["seller_endpoint", "buyer_endpoint", "buyer_reference"]));
+    expect(einvoiceBlock({ ...Z, buyer: { name: "Kunde" } })).toEqual(["buyer_country"]);
+  });
+  it("CII несёт спецификацию, итоги и дату поставки = дате счёта", () => {
+    const x = buildCii(Z);
+    expect(x).toContain("<ram:ID>urn:cen.eu:en16931:2017</ram:ID>");
+    expect(x).toContain("<ram:GrandTotalAmount>35.70</ram:GrandTotalAmount>");
+    expect(x).toContain('<ram:TaxTotalAmount currencyID="EUR">5.70</ram:TaxTotalAmount>');
+    expect(x).toContain('<udt:DateTimeString format="102">20270102</udt:DateTimeString></ram:OccurrenceDateTime>');
+    expect(x).toContain("Tee &amp; &lt;Kaffee&gt;");
+    expect(x).toContain('<ram:ID schemeID="VA">DE123456789</ram:ID>');
+    expect(x).not.toContain("PaymentMeans");
+  });
+  it("PDF/A-3: вложение factur-x.xml, отметка PDF/A и схема fx в XMP", async () => {
+    const pdf = Buffer.from(await buildZugferdPdf(Z, buildCii(Z), new Date("2027-01-02T10:00:00Z"))).toString("latin1");
+    expect(pdf).toContain("/AFRelationship /Alternative");
+    expect(pdf).toContain("/AF [");
+    expect(pdf).toContain("(factur-x.xml)");
+    expect(pdf).toContain("<pdfaid:part>3</pdfaid:part>");
+    expect(pdf).toContain("<fx:ConformanceLevel>EN 16931</fx:ConformanceLevel>");
+    expect(pdf).toContain("<xmp:CreateDate>2027-01-02T10:00:00Z</xmp:CreateDate>");
+    expect(pdf).toContain("/CreationDate (D:20270102100000Z)");
+    expect(pdf).toContain("/S /GTS_PDFA1");
+  });
+});
+
 let h: Record<string, string>;
 const call = (method: string, path: string, payload?: unknown) => app.inject({ method: method as "GET", url: path, headers: h, payload: payload as object });
 const by = "Anna";
@@ -84,10 +115,11 @@ let customer: string;
 
 const TOOLS = process.env.EINVOICE_TOOLS ?? "/home/dv/trientes-artifacts/einvoice";
 const canValidate = existsSync(join(TOOLS, "kosit/validator-1.6.3-standalone.jar"));
-function validate(xml: string): string {
+const canValidatePdf = existsSync(join(TOOLS, "mustang/Mustang-CLI-2.27.0.jar"));
+function validate(body: string | Buffer): string {
   const dir = mkdtempSync(join(tmpdir(), "einv-"));
-  const f = join(dir, "i.xml");
-  writeFileSync(f, xml);
+  const f = join(dir, typeof body === "string" ? "i.xml" : "i.pdf");
+  writeFileSync(f, body);
   return execFileSync(join(import.meta.dirname, "../scripts/einvoice-validate.sh"), [f], { env: { ...process.env, EINVOICE_TOOLS: TOOLS }, encoding: "utf8" });
 }
 
@@ -142,7 +174,17 @@ describe("электронный счёт через API", () => {
     expect(cx.body).toContain("<cbc:CreditNoteTypeCode>381</cbc:CreditNoteTypeCode>");
     if (canValidate) expect(validate(cx.body)).toContain("ACCEPTABLE");
 
-    expect((await call("GET", `/v1/invoices/${inv.id}/einvoice?profile=zugferd`)).json().code).toBe("profile_invalid");
+    // ZUGFeRD: PDF/A-3 с CII внутри; электронных адресов и номера покупателя не требует.
+    const zf = await call("GET", `/v1/invoices/${inv.id}/einvoice?profile=zugferd`);
+    expect(zf.statusCode).toBe(200);
+    expect(zf.headers["content-type"]).toBe("application/pdf");
+    expect(zf.headers["content-disposition"]).toContain("invoice-1-zugferd.pdf");
+    expect(zf.rawPayload.subarray(0, 5).toString()).toBe("%PDF-");
+    if (canValidatePdf) expect(validate(zf.rawPayload)).toContain("PDFA=valid XML=valid");
+    const zc = await call("GET", `/v1/invoices/${cn.id}/einvoice?profile=zugferd`);
+    expect(zc.headers["content-disposition"]).toContain("credit-note-1-zugferd.pdf");
+    if (canValidatePdf) expect(validate(zc.rawPayload)).toContain("PDFA=valid XML=valid");
+    expect((await call("GET", `/v1/invoices/${inv.id}/einvoice?profile=ebinterface`)).json().code).toBe("profile_invalid");
     expect((await call("GET", "/v1/invoices/nonexistent00000000000/einvoice")).statusCode).toBe(404);
   }, 120_000);
 

@@ -7,7 +7,7 @@ import {
 import { LETTER_LOCALES, readDebtors, recordReminder } from "./reminders.js";
 import type { CoreDeps } from "./routes.js";
 import { E_PROFILES, endpointText, type EProfile } from "./einvoice.js";
-import { einvoiceFile, readSellerSettings, saveBuyer, saveInvoiceE, saveSellerSettings } from "./einvoice-store.js";
+import { einvoiceFile, einvoiceFileName, readSellerSettings, saveBuyer, saveInvoiceE, saveSellerSettings } from "./einvoice-store.js";
 
 // API счетов ключом организации (шаг 5, слайс KI). Кто действовал — слово клиента API
 // (`by`): у ключа организации нет человека.
@@ -93,9 +93,9 @@ export function registerInvoices(app: FastifyInstance, { db, tenantCtx, parse, f
     if (!E_PROFILES.includes(profile)) return fail(reply, 400, "profile_invalid");
     const f = await einvoiceFile(db, ctx.tenant, req.params.id, profile);
     if (!f.ok) return f.code === "not_found" ? fail(reply, 404, "not_found") : fail(reply, 409, f.code, { blocks: f.blocks });
-    return reply.header("content-type", "application/xml; charset=utf-8")
-      .header("content-disposition", `attachment; filename="${f.isCredit ? "credit-note" : "invoice"}-${f.number}-${profile}.xml"`)
-      .header("cache-control", "no-store").send(f.xml);
+    return reply.header("content-type", f.contentType)
+      .header("content-disposition", `attachment; filename="${einvoiceFileName(f, profile)}"`)
+      .header("cache-control", "no-store").send(f.body);
   });
 
   app.put<{ Params: { id: string } }>("/v1/invoices/:id/einvoice", async (req, reply) => {
