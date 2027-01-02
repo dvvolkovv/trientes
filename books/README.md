@@ -59,6 +59,24 @@
 `GET /v1/reports/aging?kind` — старение долгов по контрагентам и валютам. Все тела несут `by` — кто действовал.
 Панель: `/panel/invoices` (роль EDIT ведёт счета).
 
+## Электронный счёт EN 16931 (слайс LG)
+
+- `GET /v1/invoices/:id/einvoice?profile=xrechnung|peppol` — файл UBL 2.1 выставленного счёта
+  покупателю или кредитового счёта (`Invoice` 380 / `CreditNote` 381). Чего не хватает —
+  `409 einvoice_incomplete` со списком `blocks` (`seller_contact`, `buyer_endpoint`,
+  `buyer_reference`, `zero_category`, `seller_endpoint_peppol`…).
+- `GET|PUT /v1/me/einvoice` — контакт продавца, электронный адрес (`endpoint`: почта или
+  `схема:номер`, EAS), `moneyAccountId` — денежный счёт с IBAN для платёжных реквизитов.
+  Адрес и налоговый номер продавца — реквизиты (`PUT /v1/me/requisites`).
+- `PUT /v1/counterparties/:id/einvoice` — адрес покупателя, страна, номер НДС, электронный
+  адрес, обычный номер покупателя (BT-10, Leitweg-ID).
+- `PUT /v1/invoices/:id/einvoice` — номер покупателя этого счёта и категория строк 0 %
+  (`Z`, `E` с `zeroReason`, `AE`, `K`, `G`).
+- Файл не отправляется — его загружают в портал или сеть получателя. Проверка:
+  `scripts/einvoice-validate.sh <файлы>` (KoSIT + XRechnung 3.0.2, схематрон OpenPEPPOL;
+  инструменты — `$EINVOICE_TOOLS`, по умолчанию `/home/dv/trientes-artifacts/einvoice`).
+  Панель: блок «Электронный счёт» в карточке счёта.
+
 ## Банк: выписки и сверка (шаг 5, слайс KJ)
 
 - `GET|POST /v1/bank-accounts` — банковские счета (`name`, `unit`, `iban`, `bankName`).

@@ -7,6 +7,9 @@ import {
   payInvoice, payInvoices, readInvoice, reversePayment, type ListFilter,
 } from "../core/invoices.js";
 import { registerReminderPages } from "./reminder-pages.js";
+import { E_PROFILES, ZERO_CATEGORIES, endpointText, type EBlock, type EProfile } from "../core/einvoice.js";
+import { einvoiceFile, prepareEInvoice, saveBuyer, saveInvoiceE, saveSellerSettings } from "../core/einvoice-store.js";
+import { audit } from "../audit.js";
 import { Dec, sum } from "../core/money.js";
 import { fiatDecimals, isFiat } from "../core/units.js";
 import { formatAmount, formatDate, panelLocale, ymd, type PanelLocale } from "./format.js";
@@ -252,6 +255,7 @@ ${kind === "PURCHASE" ? h`<label>${t(L, "inv_supplier_ref")}<input name="ref" ma
       actions.push(h`<details class="noprint"><summary>${t(L, "inv_cancel_open")}</summary><form class="f" method="post" action="${path(`invoices/${inv.id}/cancel`)}">${csrfField(s)}
 <label>${t(L, "inv_cancel_reason")}<input name="reason" minlength="3" maxlength="500" required></label><button class="ghost" type="submit">${t(L, "inv_cancel_btn")}</button></form><p class="muted">${t(L, "inv_cancel_hint")}</p></details>`);
     }
+    const einvoice = inv.kind === "SALE" && inv.status === "ISSUED" ? await einvoiceSection(s, L, inv.id) : h``;
     const payRows = inv.payments.map((p) => h`<tr${p.reversedAt ? raw(' class="muted"') : ""}><td>${formatDate(ymd(p.date), L)}</td><td>${p.moneyAccount.name}</td><td>${p.byName}</td><td class="n">${amt(p.amount, L, unit)}</td>
 <td>${p.reversedAt ? t(L, "inv_pay_reversed") : h`<a href="${path(`entries/${p.entryId}`)}">${t(L, "z_entry")}</a>${edit && inv.status === "ISSUED" ? h` <form class="inline noprint" method="post" action="${path(`invoices/${inv.id}/payments/${p.id}/reverse`)}">${csrfField(s)}<button class="ghost small" type="submit">${t(L, "inv_pay_reverse")}</button></form>` : ""}`}</td></tr>`);
     const body = h`${messageOf(L, req.query)}
@@ -276,6 +280,7 @@ ${inv.cancelReason ? h`<div class="msg bad">${t(L, "inv_cancelled_because", { r:
 ${inv.entryId ? h`<p class="muted noprint"><a href="${path(`entries/${inv.entryId}`)}">${t(L, "inv_issue_entry")}</a>${inv.cancelEntryId ? h` · <a href="${path(`entries/${inv.cancelEntryId}`)}">${t(L, "inv_cancel_entry")}</a>` : ""}</p>` : ""}
 ${inv.payments.length ? h`<h2>${t(L, "inv_payments")}</h2><div class="scroll"><table><tbody>${payRows}</tbody></table></div><p class="muted noprint">${t(L, "pm_reverse_note")}</p>` : ""}
 ${actions}
+${einvoice}
 <p class="muted noprint">${t(L, "z_print")}</p>
 <p class="noprint"><a class="btn ghost" href="${path(`invoices?k=${slug(inv.kind)}`)}">${t(L, inv.kind === "SALE" ? "inv_tab_SALE" : "inv_tab_PURCHASE")}</a></p>`;
     return send(reply, 200, page(ctxOf(s), title, body, "invoices"));
@@ -321,6 +326,58 @@ ${rows.map(({ row, st }) => h`<tr><td><input type="checkbox" name="inv" value="$
     return reply.redirect(path(`entries/${r.payments[0].entryId}?ok=1`), 303);
   });
 
+
+  // ── Электронный счёт (слайс LG) ──────────────────────────────────────────
+  async function einvoiceSection(s: Sess, L: PanelLocale, id: string): Promise<Html> {
+    const preps = await Promise.all(E_PROFILES.map(async (p) => ({ p, r: await prepareEInvoice(db, s.tenant, id, p) })));
+    const first = preps[0].r;
+    if (!first.ok) return h``;
+    const cp = await db.invoice.findUnique({ where: { id }, select: { counterparty: true } }).then((x) => x!.counterparty);
+    const state = (p: EProfile, blocks: EBlock[]) => blocks.length
+      ? h`<p>${t(L, "ei_missing")}</p><ul>${blocks.map((b) => h`<li>${t(L, `ei_block_${b}` as PanelKey)}</li>`)}</ul>`
+      : h`<p class="ok">${t(L, "ei_ready")}</p><p><a class="btn" href="${path(`invoices/${id}/einvoice.xml?p=${p}`)}">${t(L, "ei_download", { f: t(L, `ei_profile_${p}` as PanelKey) })}</a></p>`;
+    const profiles = preps.map(({ p, r }) => h`<h3>${t(L, `ei_profile_${p}` as PanelKey)}</h3>${r.ok ? state(p, r.blocks) : ""}`);
+    const edit = s.role === "EDIT";
+    const input = (name: string, label: PanelKey, value: string | null | undefined, max = 200) =>
+      h`<label>${t(L, label)}<input name="${name}" value="${value ?? ""}" maxlength="${max}"></label>`;
+    let forms: Html = h``;
+    if (edit) {
+      const banks = await db.moneyAccount.findMany({ where: { tenantId: s.tenantId, archivedAt: null, iban: { not: null } }, orderBy: { createdAt: "asc" }, select: { id: true, name: true, iban: true } });
+      const se = first.seller;
+      const ie = first.invoiceE;
+      const buyerForm = h`<details${first.blocks.some((b) => b.startsWith("buyer_") && b !== "buyer_reference") ? raw(" open") : ""}><summary>${t(L, "ei_buyer_form")}</summary>
+<form method="post" action="${path(`invoices/${id}/einvoice/buyer`)}">${csrfField(s)}<div class="row">
+${input("street", "ei_street", cp.street)}${input("postalCode", "ei_postal", cp.postalCode, 20)}${input("city", "ei_city", cp.city, 100)}${input("country", "ei_country", cp.country, 2)}
+${input("taxId", "ei_tax_id", cp.taxId, 40)}${input("endpoint", "ei_endpoint", endpointText(cp.endpointScheme, cp.endpointId), 210)}${input("buyerReference", "ei_buyer_reference_default", cp.buyerReference, 100)}</div>
+<p class="muted">${t(L, "ei_endpoint_hint")} ${t(L, "ei_buyer_hint")}</p><p><button type="submit">${t(L, "ei_save")}</button></p></form></details>`;
+      const zeroSelect = first.hasZero
+        ? h`<label>${t(L, "ei_zero_category")}<select name="zeroCategory"><option value="">${t(L, "ei_zero_none")}</option>${ZERO_CATEGORIES.map((c) => h`<option value="${c}"${ie.zero?.category === c ? raw(" selected") : ""}>${t(L, `ei_zero_${c}` as PanelKey)}</option>`)}</select></label>${input("zeroReason", "ei_zero_reason", ie.zero?.reason, 300)}`
+        : h``;
+      const invForm = h`<details${first.blocks.some((b) => b === "buyer_reference" || b.startsWith("zero_")) ? raw(" open") : ""}><summary>${t(L, "ei_invoice_form")}</summary>
+<form method="post" action="${path(`invoices/${id}/einvoice/invoice`)}">${csrfField(s)}<div class="row">${input("buyerReference", "ei_buyer_reference", ie.buyerReference, 100)}${zeroSelect}</div>
+<p class="muted">${t(L, "ei_buyer_reference_hint")}</p><p><button type="submit">${t(L, "ei_save")}</button></p></form></details>`;
+      const sellerForm = h`<details${first.blocks.some((b) => b.startsWith("seller_") || b === "payment_missing") ? raw(" open") : ""}><summary>${t(L, "ei_seller_form")}</summary>
+<form method="post" action="${path(`invoices/${id}/einvoice/seller`)}">${csrfField(s)}<div class="row">
+${input("contactName", "ei_contact_name", se.contactName, 100)}${input("contactPhone", "ei_contact_phone", se.contactPhone, 40)}${input("contactEmail", "ei_contact_email", se.contactEmail)}${input("endpoint", "ei_endpoint", endpointText(se.endpointScheme, se.endpointId), 210)}
+${banks.length ? h`<label>${t(L, "ei_money")}<select name="moneyAccountId"><option value="">${t(L, "ei_money_none")}</option>${banks.map((b) => h`<option value="${b.id}"${se.moneyAccountId === b.id ? raw(" selected") : ""}>${b.name} · ${b.iban}</option>`)}</select></label>` : h`<p class="muted">${t(L, "ei_money_no_iban")}</p>`}</div>
+<p class="muted">${t(L, "ei_endpoint_hint")} ${t(L, "ei_seller_hint")} <a href="${path("exports")}">${t(L, "ei_requisites_link")}</a></p><p><button type="submit">${t(L, "ei_save")}</button></p></form></details>`;
+      forms = h`${buyerForm}${invForm}${sellerForm}`;
+    }
+    return h`<h2 class="noprint">${t(L, "ei_title")}</h2><div class="card noprint"><p class="muted">${t(L, "ei_intro")}</p>${profiles}${forms}<p class="muted">${t(L, "ei_checked")}</p></div>`;
+  }
+
+  app.get<{ Params: { id: string }; Querystring: { p?: string } }>("/panel/invoices/:id/einvoice.xml", async (req, reply) => {
+    const s = await session(req, reply); if (!s) return;
+    const profile = (req.query.p ?? "") as EProfile;
+    if (!ID.test(req.params.id) || !E_PROFILES.includes(profile)) return reply.redirect(path("invoices"), 303);
+    const f = await einvoiceFile(db, s.tenant, req.params.id, profile);
+    if (!f.ok) return reply.redirect(path(f.code === "not_found" ? "invoices" : `invoices/${req.params.id}?e=einvoice_incomplete`), 303);
+    await audit(db, actorOf(s), "PANEL_EXPORTED", s.tenantId, { name: s.userName, file: `einvoice_${profile}`, invoice: req.params.id, number: f.number });
+    return reply.header("content-type", "application/xml; charset=utf-8")
+      .header("content-disposition", `attachment; filename="${f.isCredit ? "credit-note" : "invoice"}-${f.number}-${profile}.xml"`)
+      .header("cache-control", "no-store").send(f.xml);
+  });
+
   registerReminderPages(app, d);
 
   const act = (sub: string, run: (w: { s: Sess; f: URLSearchParams }, id: string, extra?: string) => Promise<{ ok: boolean; code?: string }>, done?: (id: string) => string) =>
@@ -340,5 +397,18 @@ ${rows.map(({ row, st }) => h`<tr><td><input type="checkbox" name="inv" value="$
     moneyAccount: w.f.get("money") ?? "", amount: w.f.get("amount") ?? "", date: w.f.get("date") || undefined, byName: w.s.userName,
   })));
   app.post("/panel/invoices/:id/cancel", act("cancel", (w, id) => cancelInvoice(db, w.s.tenant, actorOf(w.s), id, { reason: w.f.get("reason") ?? "", byName: w.s.userName })));
+  const fields = (f: URLSearchParams, keys: string[]) => Object.fromEntries(keys.map((k) => [k, f.get(k) ?? ""]));
+  app.post("/panel/invoices/:id/einvoice/buyer", act("ei_buyer", async (w, id) => {
+    const inv = await db.invoice.findFirst({ where: { id, tenantId: w.s.tenantId }, select: { counterpartyId: true } });
+    if (!inv) return { ok: false, code: "not_found" };
+    return saveBuyer(db, w.s.tenant, actorOf(w.s), inv.counterpartyId, fields(w.f, ["street", "postalCode", "city", "country", "taxId", "endpoint", "buyerReference"]), w.s.userName);
+  }));
+  app.post("/panel/invoices/:id/einvoice/invoice", act("ei_invoice", (w, id) => {
+    const b = fields(w.f, ["buyerReference", "zeroReason"]);
+    const zc = w.f.get("zeroCategory");
+    return saveInvoiceE(db, w.s.tenant, actorOf(w.s), id, { ...b, zeroCategory: zc ? zc : null }, w.s.userName);
+  }));
+  app.post("/panel/invoices/:id/einvoice/seller", act("ei_seller", (w, _id) =>
+    saveSellerSettings(db, w.s.tenant, actorOf(w.s), fields(w.f, ["contactName", "contactPhone", "contactEmail", "endpoint", "moneyAccountId"]), w.s.userName)));
   app.post("/panel/invoices/:id/payments/:pid/reverse", act("reverse", (w, id, pid) => reversePayment(db, w.s.tenant, actorOf(w.s), id, pid!, w.s.userName)));
 }

@@ -6,6 +6,8 @@ import {
 } from "./invoices.js";
 import { LETTER_LOCALES, readDebtors, recordReminder } from "./reminders.js";
 import type { CoreDeps } from "./routes.js";
+import { E_PROFILES, endpointText, type EProfile } from "./einvoice.js";
+import { einvoiceFile, readSellerSettings, saveBuyer, saveInvoiceE, saveSellerSettings } from "./einvoice-store.js";
 
 // API счетов ключом организации (шаг 5, слайс KI). Кто действовал — слово клиента API
 // (`by`): у ключа организации нет человека.
@@ -82,6 +84,45 @@ export function registerInvoices(app: FastifyInstance, { db, tenantCtx, parse, f
       ok: true, kind,
       rows: rows.map((r) => ({ counterparty: r.counterparty, name: r.name, unit: r.unit, count: r.count, total: r.total.toString(), buckets: Object.fromEntries(Object.entries(r.buckets).map(([k, v]) => [k, v.toString()])) })),
     };
+  });
+
+  // ── Электронный счёт (слайс LG) ──────────────────────────────────────────
+  app.get<{ Params: { id: string }; Querystring: { profile?: string } }>("/v1/invoices/:id/einvoice", async (req, reply) => {
+    const ctx = await tenantCtx(req, reply); if (!ctx) return;
+    const profile = (req.query.profile ?? "xrechnung") as EProfile;
+    if (!E_PROFILES.includes(profile)) return fail(reply, 400, "profile_invalid");
+    const f = await einvoiceFile(db, ctx.tenant, req.params.id, profile);
+    if (!f.ok) return f.code === "not_found" ? fail(reply, 404, "not_found") : fail(reply, 409, f.code, { blocks: f.blocks });
+    return reply.header("content-type", "application/xml; charset=utf-8")
+      .header("content-disposition", `attachment; filename="${f.isCredit ? "credit-note" : "invoice"}-${f.number}-${profile}.xml"`)
+      .header("cache-control", "no-store").send(f.xml);
+  });
+
+  app.put<{ Params: { id: string } }>("/v1/invoices/:id/einvoice", async (req, reply) => {
+    const ctx = await tenantCtx(req, reply); if (!ctx) return;
+    const b = (req.body && typeof req.body === "object" ? req.body : {}) as Record<string, unknown>;
+    const r = await saveInvoiceE(db, ctx.tenant, ctx.actor, req.params.id, b, typeof b.by === "string" ? b.by : null);
+    return r.ok ? { ok: true } : fail(reply, r.code === "not_found" ? 404 : 400, r.code);
+  });
+
+  app.put<{ Params: { id: string } }>("/v1/counterparties/:id/einvoice", async (req, reply) => {
+    const ctx = await tenantCtx(req, reply); if (!ctx) return;
+    const b = (req.body && typeof req.body === "object" ? req.body : {}) as Record<string, unknown>;
+    const r = await saveBuyer(db, ctx.tenant, ctx.actor, req.params.id, b, typeof b.by === "string" ? b.by : null);
+    return r.ok ? { ok: true } : fail(reply, r.code === "not_found" ? 404 : 400, r.code);
+  });
+
+  app.get("/v1/me/einvoice", async (req, reply) => {
+    const ctx = await tenantCtx(req, reply); if (!ctx) return;
+    const s = readSellerSettings(ctx.tenant.einvoiceSettings);
+    return { ok: true, settings: { contactName: s.contactName, contactPhone: s.contactPhone, contactEmail: s.contactEmail, endpoint: endpointText(s.endpointScheme, s.endpointId) || null, moneyAccountId: s.moneyAccountId } };
+  });
+
+  app.put("/v1/me/einvoice", async (req, reply) => {
+    const ctx = await tenantCtx(req, reply); if (!ctx) return;
+    const b = (req.body && typeof req.body === "object" ? req.body : {}) as Record<string, unknown>;
+    const r = await saveSellerSettings(db, ctx.tenant, ctx.actor, b, typeof b.by === "string" ? b.by : null);
+    return r.ok ? { ok: true } : fail(reply, 400, r.code);
   });
 
   app.get<{ Params: { id: string } }>("/v1/invoices/:id", async (req, reply) => {

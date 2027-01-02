@@ -87,6 +87,9 @@ model Tenant {
   /// Поля реквизитов, которые последним записал источник (Trientes): их он вправе обновлять.
   /// Правка в панели убирает поле отсюда — своё значение организации сильнее (слайс KT).
   requisitesFromSource String[] @default([])
+  /// Электронный счёт (слайс LG): контакт продавца, его электронный адрес и денежный счёт
+  /// с IBAN для платёжных реквизитов. Негодная запись читается как «не задано».
+  einvoiceSettings   Json?
   billingInvoices    BillingInvoice[]
   createdAt          DateTime         @default(now())
   updatedAt          DateTime         @updatedAt
@@ -332,6 +335,15 @@ model Counterparty {
   taxId      String?
   regNo      String?
   email      String?
+  /// Адрес и электронный адрес для электронного счёта (слайс LG).
+  street         String?
+  city           String?
+  postalCode     String?
+  /// Электронный адрес EN 16931 (BT-49): схема EAS (EM, 9930, 0204…) и номер.
+  endpointScheme String?
+  endpointId     String?
+  /// Номер, который покупатель просит ставить в счёт (BT-10: Leitweg-ID у госзаказчика).
+  buyerReference String?
   externalId String?
   archivedAt DateTime?
   createdAt  DateTime         @default(now())
@@ -666,6 +678,8 @@ model Invoice {
   payments         InvoicePayment[]
   /// Кредитовый счёт (слайс KX): уменьшает долг исходного счёта на свою сумму.
   isCredit         Boolean          @default(false)
+  /// Электронный счёт (слайс LG): номер покупателя и категория налога строк 0 %.
+  einvoice         Json?
   creditOfId       String?
   creditOf         Invoice?         @relation("CreditNotes", fields: [creditOfId], references: [id], onDelete: NoAction)
   creditNotes      Invoice[]        @relation("CreditNotes")
