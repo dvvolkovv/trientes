@@ -69,6 +69,10 @@ model Tenant {
   cryptoMethod       CryptoCostMethod @default(FIFO)
   /// Сквозной номер основного средства организации.
   assetSeq           Int              @default(0)
+  /// Склад (слайс LI): сквозной номер складского документа и метод себестоимости позиций.
+  /// Метод запирается первым расходом: иначе прошлая себестоимость пересчиталась бы.
+  stockDocSeq        Int              @default(0)
+  stockMethod        CryptoCostMethod @default(AVERAGE)
   /// Подписка (слайс KO): с какого мига действует нынешний тариф, до какого дня идёт
   /// пробный период и по какой день оплачено. Состояние выводится, а не хранится.
   planSince          DateTime         @default(now())
@@ -115,6 +119,7 @@ model Tenant {
   invoices           Invoice[]
   invoiceReminders   InvoiceReminder[]
   fixedAssets        FixedAsset[]
+  stockDocs          StockDoc[]
 
   @@unique([source, externalId])
 }
@@ -371,9 +376,13 @@ model Item {
   hs            String?
   originCountry String?
   externalId    String?
+  /// Вести остаток по складам (слайс LI). Ставится первым приходом сам; продажа такой
+  /// позиции счётом списывает себестоимость.
+  trackStock    Boolean   @default(false)
   archivedAt    DateTime?
   createdAt     DateTime  @default(now())
   lines         Line[]
+  stockLines    StockDocLine[]
 
   @@unique([tenantId, trientesId])
   @@unique([tenantId, gtin])
@@ -683,6 +692,8 @@ model Invoice {
   creditOfId       String?
   creditOf         Invoice?         @relation("CreditNotes", fields: [creditOfId], references: [id], onDelete: NoAction)
   creditNotes      Invoice[]        @relation("CreditNotes")
+  /// Склад счёта (аналитика WAREHOUSE, слайс LI): приход покупки и расход продажи.
+  warehouseId      String?
 
   @@unique([tenantId, kind, isCredit, number])
   @@index([creditOfId])
@@ -1056,4 +1067,61 @@ model CountryProposalSupport {
   createdAt  DateTime        @default(now())
 
   @@unique([proposalId, userSrc, userRef])
+}
+
+// ── Склад (слайс LI) ─────────────────────────────────────────────────────
+
+enum StockDocKind {
+  RECEIPT  // приход против названного счёта
+  ISSUE    // расход: продажа вне счёта, списание, на нужды
+  TRANSFER // перемещение между складами
+  COUNT    // инвентаризация: излишек и недостача
+}
+
+/// Складской документ. Остаток и стоимость не хранятся — выводятся из строк счёта «Запасы»
+/// с позицией и количеством; документ лишь пишет проводку и помнит, что именно сделали.
+model StockDoc {
+  id             String         @id @default(cuid())
+  tenantId       String
+  tenant         Tenant         @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  number         Int
+  kind           StockDocKind
+  date           DateTime       @db.Date
+  /// Склад (аналитика WAREHOUSE): откуда расход и перемещение, куда приход, где пересчёт.
+  warehouseId    String?
+  toWarehouseId  String?
+  /// Встречный счёт: кредит прихода, дебет расхода.
+  account        String?
+  reason         String?
+  note           String?
+  entryId        String?
+  reversedAt     DateTime?
+  reverseEntryId String?
+  reverseReason  String?
+  byName         String?
+  externalId     String?
+  createdAt      DateTime       @default(now())
+  lines          StockDocLine[]
+
+  @@unique([tenantId, number])
+  @@unique([tenantId, externalId])
+  @@index([tenantId, date])
+}
+
+model StockDocLine {
+  id      String   @id @default(cuid())
+  docId   String
+  doc     StockDoc @relation(fields: [docId], references: [id], onDelete: Cascade)
+  n       Int
+  itemId  String
+  item    Item     @relation(fields: [itemId], references: [id], onDelete: NoAction)
+  /// Количество движения: у пересчёта — разница (плюс — излишек).
+  qty     Decimal  @db.Decimal(38, 6)
+  /// Стоимость строки в валюте учёта (у расхода — себестоимость из партий).
+  cost    Decimal  @db.Decimal(38, 4)
+  /// У пересчёта — сколько насчитали и сколько было по книге.
+  counted Decimal? @db.Decimal(38, 6)
+  booked  Decimal? @db.Decimal(38, 6)
+
+  @@index([docId])
 }

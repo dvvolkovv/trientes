@@ -8,6 +8,7 @@ import { modulesFor } from "./profiles.js";
 import { applyChart, registerCore } from "./core/routes.js";
 import { registerCash } from "./core/cash-routes.js";
 import { registerAssets } from "./core/asset-routes.js";
+import { registerStock } from "./core/stock-routes.js";
 import { registerInvoices } from "./core/invoice-routes.js";
 import { registerBank } from "./core/bank-routes.js";
 import { registerChain } from "./chain/routes.js";
@@ -282,6 +283,7 @@ export function buildApp({ db, adminKey, publicBase = "/books", chainFetch, sour
   registerCore(app, { db, tenantCtx, parse, fail });
   registerCash(app, { db, tenantCtx, parse, fail });
   registerAssets(app, { db, tenantCtx, parse, fail });
+  registerStock(app, { db, tenantCtx, parse, fail });
   registerInvoices(app, { db, tenantCtx, parse, fail });
   registerBank(app, { db, tenantCtx, parse, fail });
   registerCrypto(app, { db, tenantCtx, parse, fail });

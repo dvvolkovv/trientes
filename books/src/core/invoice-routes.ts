@@ -33,6 +33,7 @@ const createBody = z.object({
   note: z.string().max(500).optional(),
   externalId: z.string().trim().min(1).max(120).optional(),
   issue: z.boolean().optional(),
+  warehouse: z.string().trim().max(40).optional(),
   lines: z.array(lineBody).min(1, "lines_required").max(100, "too_many_lines"),
   by,
 });

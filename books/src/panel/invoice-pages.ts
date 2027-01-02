@@ -101,10 +101,19 @@ ${tiles}${table}${agingTable}`;
   });
 
   function readFormLines(f: URLSearchParams) {
-    const descs = f.getAll("desc"), qtys = f.getAll("qty"), prices = f.getAll("price"), taxes = f.getAll("tax"), accts = f.getAll("acct");
-    return descs.map((desc, i) => ({ description: desc, qty: qtys[i], price: prices[i], taxPercent: taxes[i], account: accts[i] }))
+    const descs = f.getAll("desc"), qtys = f.getAll("qty"), prices = f.getAll("price"), taxes = f.getAll("tax"), accts = f.getAll("acct"), items = f.getAll("item");
+    return descs.map((desc, i) => ({ description: desc, qty: qtys[i], price: prices[i], taxPercent: taxes[i], account: accts[i], item: items[i] || undefined }))
       // В пустом ряду формы стоит лишь выбранный по умолчанию счёт — это не строка.
-      .map((l) => (!l.description.trim() && !(l.qty ?? "").trim() && !(l.price ?? "").trim() && !(l.taxPercent ?? "").trim() ? { ...l, account: undefined } : l));
+      .map((l) => (!l.description.trim() && !l.item && !(l.qty ?? "").trim() && !(l.price ?? "").trim() && !(l.taxPercent ?? "").trim() ? { ...l, account: undefined } : l));
+  }
+
+  /** Позиция выбрана, а описание пусто — описанием становится название позиции. */
+  async function fillItemNames(tenantId: string, lines: ReturnType<typeof readFormLines>) {
+    const ids = lines.flatMap((l) => (l.item && !l.description.trim() ? [l.item] : []));
+    if (!ids.length) return lines;
+    const rows = await db.item.findMany({ where: { tenantId, id: { in: ids } }, select: { id: true, name: true } });
+    const name = new Map(rows.map((r) => [r.id, r.name]));
+    return lines.map((l) => (l.item && !l.description.trim() ? { ...l, description: name.get(l.item) ?? "" } : l));
   }
 
   function draftGross(row: { lines: { n: number; description: string; qty: Dec; price: Dec; taxPercent: Dec }[]; pricesIncludeTax: boolean; unit: string }): Dec | null {
@@ -130,12 +139,17 @@ ${tiles}${table}${agingTable}`;
     const cur = s.tenant.baseCurrency ?? "EUR";
     // Ставки страны на сегодня — подсказкой полю налога (правила страны, слайс KM).
     const rates = await vatRatesOn(db, s.tenant, today);
+    const [items, warehouses] = await Promise.all([
+      db.item.findMany({ where: { tenantId: s.tenantId, archivedAt: null }, orderBy: { name: "asc" }, take: 500, select: { id: true, name: true, uom: true } }),
+      db.dimension.findMany({ where: { tenantId: s.tenantId, kind: "WAREHOUSE", archivedAt: null }, orderBy: { code: "asc" }, select: { id: true, name: true } }),
+    ]);
+    const itemCell = items.length ? h`<td><select name="item" aria-label="${t(L, "inv_line_item")}"><option value="">—</option>${items.map((i) => h`<option value="${i.id}">${i.name} · ${i.uom}</option>`)}</select></td>` : raw("");
     const err = req.query.e ? h`${messageOf(L, { e: req.query.e })}${req.query.line && /^\d{1,3}$/.test(req.query.line) ? h`<p class="bad">${t(L, "inv_line_n", { n: req.query.line })}</p>` : ""}` : raw("");
     const rows: Html[] = [];
     for (let i = 0; i < FORM_ROWS; i++) {
       rows.push(h`<tr><td><input name="desc" maxlength="300" aria-label="${t(L, "inv_line_desc")}"></td><td><input name="qty" inputmode="decimal" size="5" aria-label="${t(L, "inv_line_qty")}"></td>
 <td><input name="price" inputmode="decimal" size="8" aria-label="${t(L, "inv_line_price")}"></td><td><input name="tax" inputmode="decimal" size="4" list="vat-rates" aria-label="${t(L, "inv_line_tax")}"></td>
-<td><select name="acct" aria-label="${t(L, "inv_line_account")}">${accs.map((a) => h`<option value="${a.code}"${a.systemKey === defKey ? raw(" selected") : ""}>${a.code} · ${a.name}</option>`)}</select></td></tr>`);
+<td><select name="acct" aria-label="${t(L, "inv_line_account")}">${accs.map((a) => h`<option value="${a.code}"${a.systemKey === defKey ? raw(" selected") : ""}>${a.code} · ${a.name}</option>`)}</select></td>${itemCell}</tr>`);
     }
     const head = orig
       ? h`<input type="hidden" name="credit" value="${orig.id}"><div class="card"><p>${t(L, "cn_for", { n: orig.number ?? 0, cp: orig.counterparty.name })}</p>
@@ -156,10 +170,11 @@ ${head ?? h`<div class="card"><div class="f">
 <label>${t(L, "inv_currency")}<input name="unit" value="${cur}" maxlength="3" size="4"></label>
 ${kind === "PURCHASE" ? h`<label>${t(L, "inv_supplier_ref")}<input name="ref" maxlength="60" size="14"></label>` : ""}
 <label class="check"><span><input type="checkbox" name="incl" value="1"> ${t(L, "inv_prices_incl")}</span></label>
+${warehouses.length ? h`<label>${t(L, "inv_warehouse")}<select name="wh"><option value="">${t(L, "stock_no_warehouse")}</option>${warehouses.map((w) => h`<option value="${w.id}">${w.name}</option>`)}</select></label>` : ""}
 </div><p class="muted">${t(L, "inv_due_hint")}</p></div>`}
 <h2>${t(L, "inv_lines")}</h2>
-<div class="scroll"><table><thead><tr><th>${t(L, "inv_line_desc")}</th><th>${t(L, "inv_line_qty")}</th><th>${t(L, "inv_line_price")}</th><th>${t(L, "inv_line_tax")}</th><th>${t(L, "inv_line_account")}</th></tr></thead><tbody>${rows}</tbody></table></div>
-<p class="muted">${t(L, "inv_lines_hint")}</p>
+<div class="scroll"><table><thead><tr><th>${t(L, "inv_line_desc")}</th><th>${t(L, "inv_line_qty")}</th><th>${t(L, "inv_line_price")}</th><th>${t(L, "inv_line_tax")}</th><th>${t(L, "inv_line_account")}</th>${items.length ? h`<th>${t(L, "inv_line_item")}</th>` : ""}</tr></thead><tbody>${rows}</tbody></table></div>
+<p class="muted">${t(L, "inv_lines_hint")}</p>${items.length ? h`<p class="muted">${t(L, orig ? "inv_stock_hint_credit" : kind === "SALE" ? "inv_stock_hint_SALE" : "inv_stock_hint_PURCHASE")}</p>` : ""}
 <label>${t(L, "inv_note")}<textarea name="note" maxlength="500" rows="2"></textarea></label>
 <p class="row"><button type="submit" name="action" value="issue">${t(L, orig ? "cn_issue" : kind === "SALE" ? "inv_issue_SALE" : "inv_issue_PURCHASE")}</button> <button class="ghost" type="submit" name="action" value="draft">${t(L, "inv_save_draft")}</button></p>
 </form>`;
@@ -176,7 +191,7 @@ ${kind === "PURCHASE" ? h`<label>${t(L, "inv_supplier_ref")}<input name="ref" ma
     const { s, f } = w;
     const actor = actorOf(s);
     if (credit && ID.test(credit)) {
-      const lines = readFormLines(f);
+      const lines = await fillItemNames(s.tenantId, readFormLines(f));
       const r = await createInvoice(db, s.tenant, actor, { kind, counterparty: "", date: f.get("date") || undefined, supplierRef: f.get("ref") ?? undefined, note: f.get("note") ?? undefined, lines, byName: s.userName, creditOf: credit });
       if (!r.ok) return reply.redirect(`${back}&e=${r.code}${r.line ? `&line=${r.line}` : ""}`, 303);
       if (f.get("action") === "issue") {
@@ -197,8 +212,9 @@ ${kind === "PURCHASE" ? h`<label>${t(L, "inv_supplier_ref")}<input name="ref" ma
     if (!cp) return reply.redirect(`${back}&e=counterparty_required`, 303);
     const unit = (f.get("unit") ?? "").trim().toUpperCase();
     if (unit && !isFiat(unit)) return reply.redirect(`${back}&e=unit_must_be_fiat`, 303);
-    const lines = readFormLines(f);
+    const lines = await fillItemNames(s.tenantId, readFormLines(f));
     const r = await createInvoice(db, s.tenant, actor, {
+      warehouse: f.get("wh") || undefined,
       kind, counterparty: cp, date: f.get("date") || undefined, dueDate: f.get("due") || undefined, unit: unit || undefined,
       pricesIncludeTax: f.get("incl") === "1", supplierRef: f.get("ref") ?? undefined, note: f.get("note") ?? undefined, lines, byName: s.userName,
     });

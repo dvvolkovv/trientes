@@ -7,6 +7,7 @@ import {
 import { parseDate } from "./journal.js";
 import { Dec, roundTo, sum } from "./money.js";
 import { PostError, dateGuard, postEntry, rateOn, reverseEntry, type EntryInput } from "./post.js";
+import { laterStockMoves, saleCostLines } from "./stock.js";
 import { applyChart } from "./routes.js";
 import { fiatDecimals, isFiat } from "./units.js";
 
@@ -66,6 +67,8 @@ export type CreateInput = {
   byName: string;
   /** Кредитовый счёт к этому выставленному счёту (слайс KX): контрагент, валюта и вид — от него. */
   creditOf?: string;
+  /** Склад (аналитика WAREHOUSE, слайс LI): приход покупки и расход продажи позиций с остатком. */
+  warehouse?: string | null;
 };
 
 /** Новый черновик. Номера нет: его даёт выставление. */
@@ -94,6 +97,8 @@ export async function createInvoice(db: PrismaClient, tenant: Tenant, actor: Act
   if (daysBetween(date, due) > MAX_DUE_DAYS) return no(400, "due_too_far");
   const cp = await db.counterparty.findFirst({ where: { id: b.counterparty, tenantId: t } });
   if (!cp) return no(400, "counterparty_unknown");
+  const warehouseId = b.warehouse?.trim() || null;
+  if (warehouseId && !(await db.dimension.findFirst({ where: { id: warehouseId, tenantId: t, kind: "WAREHOUSE", archivedAt: null } }))) return no(400, "warehouse_unknown");
   if (cp.archivedAt) return no(400, "counterparty_archived");
   const supplierRef = b.kind === "PURCHASE" ? (b.supplierRef ?? "").trim().slice(0, REF_MAX) || null : null;
   const parsed = parseInvoiceLines(b.lines, fiatDecimals(unit));
@@ -122,7 +127,7 @@ export async function createInvoice(db: PrismaClient, tenant: Tenant, actor: Act
         data: {
           tenantId: t, kind: b.kind, counterpartyId: cp.id, date: new Date(date), dueDate: new Date(due), unit,
           pricesIncludeTax: !!b.pricesIncludeTax, supplierRef, note: (b.note ?? "").trim().slice(0, NOTE_MAX) || null,
-          externalId: b.externalId ?? null, createdBy: b.byName, isCredit: !!b.creditOf, creditOfId: b.creditOf ?? null,
+          externalId: b.externalId ?? null, createdBy: b.byName, isCredit: !!b.creditOf, creditOfId: b.creditOf ?? null, warehouseId,
           lines: { create: lines.map((l) => ({ n: l.n, description: l.description, qty: l.qty, price: l.price, taxPercent: l.taxPercent, account: l.account, itemId: l.item ?? null })) },
         },
       });
@@ -173,6 +178,11 @@ export async function issueInvoice(db: PrismaClient, tenant: Tenant, actor: Acto
   // Кредитовый счёт уменьшает долг по курсу исходного счёта: иначе часть долга в валюте учёта висела бы вечно.
   const rate = orig ? orig.rate : await rateOn(db, tenant.id, inv.unit, base, date);
   if (!rate) return no(409, "rate_missing");
+  // Склад (слайс LI): строки «Запасы» с позицией — движение остатка. Кредитовый счёт
+  // остаток не двигает: возврат товара оформляют документом склада по себестоимости.
+  const invAcc = await db.account.findFirst({ where: { tenantId: tenant.id, systemKey: "inventory" }, select: { code: true } });
+  const stockLine = (l: InvLine) => !!l.item && !!invAcc && l.account === invAcc.code;
+  if (orig && lines.some(stockLine)) return no(409, "credit_stock_item");
   try {
     const out = await db.$transaction(async (tx) => {
       let remainingBase: Dec | null = null;
@@ -199,6 +209,16 @@ export async function issueInvoice(db: PrismaClient, tenant: Tenant, actor: Acto
         : invoiceMemo(kind === "SALE" ? "sale_issue" : "purchase_issue", tenant.locale, { n: number, cp: inv.counterparty.name, ref: inv.supplierRef });
       const built = issueLines(kind, lines, tot, (l) => l.account!, inv.counterpartyId, { unit: inv.unit, base, rate, baseDp: fiatDecimals(base) }, memo);
       let postLines: PostLine[] = built.lines;
+      if (!orig && kind === "PURCHASE" && inv.warehouseId && invAcc) {
+        postLines = postLines.map((l) => (l.account === invAcc.code && l.item ? { ...l, dimensions: [inv.warehouseId!] } : l));
+      }
+      if (!orig && kind === "PURCHASE") {
+        const bought = lines.filter(stockLine).map((l) => l.item!);
+        if (bought.length) await tx.item.updateMany({ where: { tenantId: tenant.id, id: { in: bought }, trackStock: false }, data: { trackStock: true } });
+      }
+      if (!orig && kind === "SALE") {
+        postLines = [...postLines, ...((await saleCostLines(tx, tenant, date, lines.map((l) => ({ n: l.n, item: l.item, qty: l.qty })), inv.warehouseId, memo)) as PostLine[])];
+      }
       if (orig) {
         postLines = creditLines(built.lines);
         if (remainingBase && inv.unit !== base) postLines = creditDebtBase(kind, postLines, remainingBase, base, memo);
@@ -427,6 +447,7 @@ export async function cancelInvoice(db: PrismaClient, tenant: Tenant, actor: Act
       await lockInvoice(tx, inv.id);
       if ((await paidOf(tx, inv.id)).count) throw abort(409, "has_payments");
       if ((await creditedOf(tx, inv.id)).count) throw abort(409, "has_credits");
+      if (inv.entryId && (await laterStockMoves(tx, tenant.id, inv.entryId))) throw abort(409, "stock_later_moves");
       const won = await tx.invoice.updateMany({ where: { id: inv.id, status: "ISSUED" }, data: { status: "CANCELLED" } });
       if (won.count === 0) throw abort(409, "invoice_cancelled");
       const memo = invoiceMemo(inv.isCredit ? "credit_cancel" : "cancel", tenant.locale, { n: inv.number ?? 0 });
@@ -474,7 +495,7 @@ export function invoiceView(inv: InvoiceFull) {
   return {
     id: inv.id, kind: inv.kind, status: inv.status, number: inv.number, supplier_ref: inv.supplierRef,
     counterparty: inv.counterparty, date: iso(inv.date), due_date: iso(inv.dueDate), unit: inv.unit,
-    prices_include_tax: inv.pricesIncludeTax, note: inv.note, external_id: inv.externalId,
+    prices_include_tax: inv.pricesIncludeTax, note: inv.note, external_id: inv.externalId, warehouse: inv.warehouseId,
     net: s(inv.net), tax: s(inv.tax), gross: s(inv.gross), gross_base: s(inv.grossBase), rate: s(inv.rate),
     paid: st.paid.toString(), credited: st.credited.toString(), due: s(st.due), pay_state: st.pay, overdue: st.overdue, days_overdue: st.daysOverdue,
     is_credit: inv.isCredit, credit_of: inv.creditOf ? { id: inv.creditOf.id, number: inv.creditOf.number } : null,

@@ -90,6 +90,7 @@ export function invoiceTotals(lines: readonly InvLine[], pricesIncludeTax: boole
 
 export type PostLine = {
   account?: string;
+  dimensions?: string[];
   accountKey?: string;
   moneyAccount?: string;
   side: "D" | "C";
